@@ -20,4 +20,4 @@
 - conflicts.md 余下 open 项：需动态验证或厂商确认（见各条 status/下一步）
 - 全库深度 II：尚无 III 运行验证窗口（各卡 unknowns 已列明）
 - report/ 为内部工作台账（含过程笔记），不随公开仓库发布（.gitignore）
-- 设备上的项目期注入（防关机守卫 antishutdown、mitm/ssh 脚本等）：项目结束需还原
+- 设备上的项目期注入已还原（2026-12-16）：antishutdown_off.sh（守卫/标记/钩子） + mitm_off.sh（停 mitm、hosts 还原、CA 回 148）——见 report/w11-restore.md；sshd（/userdisk/ssh）保留供收尾访问
