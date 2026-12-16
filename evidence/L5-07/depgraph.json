@@ -1,0 +1,52 @@
+{
+ "nodes": [
+  "Constant-2d727919.js.bin",
+  "app.js.bin",
+  "back-ec59a8fd.js.bin",
+  "globalManager-842ef7f6.js.bin",
+  "index.js.bin",
+  "providers/video-player.js.bin",
+  "screenCast.js.bin",
+  "services/video-service.js.bin"
+ ],
+ "edges": {
+  "Constant-2d727919.js.bin": [],
+  "app.js.bin": [
+   "globalManager-842ef7f6.js.bin"
+  ],
+  "back-ec59a8fd.js.bin": [],
+  "globalManager-842ef7f6.js.bin": [],
+  "index.js.bin": [
+   "Constant-2d727919.js.bin",
+   "back-ec59a8fd.js.bin",
+   "globalManager-842ef7f6.js.bin"
+  ],
+  "providers/video-player.js.bin": [],
+  "screenCast.js.bin": [
+   "back-ec59a8fd.js.bin",
+   "globalManager-842ef7f6.js.bin"
+  ],
+  "services/video-service.js.bin": [
+   "Constant-2d727919.js.bin"
+  ]
+ },
+ "edge_count": 7,
+ "roots": [
+  "app.js.bin",
+  "index.js.bin",
+  "providers/video-player.js.bin",
+  "screenCast.js.bin",
+  "services/video-service.js.bin"
+ ],
+ "dangling": [],
+ "indegree": {
+  "Constant-2d727919.js.bin": 2,
+  "app.js.bin": 0,
+  "back-ec59a8fd.js.bin": 2,
+  "globalManager-842ef7f6.js.bin": 3,
+  "index.js.bin": 0,
+  "providers/video-player.js.bin": 0,
+  "screenCast.js.bin": 0,
+  "services/video-service.js.bin": 0
+ }
+}

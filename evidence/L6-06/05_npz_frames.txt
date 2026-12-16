@@ -1,0 +1,28 @@
+L6-06 · frames_weight_h256_w256.npz 结构（Wav2Lip 帧权重/帧序列）
+文件：oem/YoudaoDictPen/output/vhuman/frames_weight_h256_w256.npz；14,785,482 B；sha256 51a3e2ab7d16c2f648b0ac2aa16676f38897bc8da16ebdc4c0a332b6bea265fb
+
+一、容器
+- ZIP（store，compress_type=0）；成员 150 个；成员未压缩合计 14,767,200 B；文件 14,785,482 B；ZIP 开销 18,282 B。
+- 150 个成员 = 75 个 coords_i.npy + 75 个 frames_i.npy（i=0..74，成对）。
+
+二、成员规格
+成员	数量	dtype	shape	ZIP 条目字节（含 128 B npy 头）	payload 字节
+coords_i.npy	75	<i8（int64）	(1, 4)	160	32
+frames_i.npy	75	|u1（uint8）	(1, 256, 256, 3)	196736	196608
+
+三、样本（i=0）
+- coords_0 = (51, 184, 87, 175)（int64；四元组语义未实测）。
+- frames_0：196,608 个 uint8；min 0，max 245，mean 103.332；首 16 字节 [168, 210, 213, 168, 210, 213, 171, 211, 214, 171, 211, 214, 178, 210, 215, 179]（连续像素三元组，推断为 RGB 排布）。
+- frames_74：min 0，max 247，mean 104.393。
+
+四、75 个 coords 的取值范围（逐列 min..max）
+列0: 46..52
+列1: 178..187
+列2: 86..88
+列3: 175..176
+前 5 个：[(51,184,87,175),(51,183,87,175),(50,184,86,176),(49,183,87,176),(49,183,86,176)]
+- 若按 [x1,x2,y1,y2] 解读，第 0 个为 x 51..184、y 87..175（约 133×88 的区域，位于 256×256 画布内）；但列序与用途未经运行时验证，仅为推断。
+
+五、与配置关系
+- conf.json video_stage.frame_weight_file = frames_weight_h256_w256.npz；video_pusher_img_width/height = 256。
+- 库字符串含 frame_weight_file、BaseFrameWeightInfo npz_file={}、frame_counter != frames_num、coords_counter != frames_num、coords.dtype != uint8 等。

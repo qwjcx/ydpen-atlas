@@ -1,0 +1,279 @@
+{
+ "modules_loaded": {
+  "count": 42,
+  "names": [
+   "fake_keys",
+   "gs_da267",
+   "dio4480",
+   "rk_vcodec",
+   "hci_uart",
+   "usb_device_notify",
+   "xhci_plat_hcd",
+   "xhci_hcd",
+   "uvcvideo",
+   "usbmon",
+   "usbhid",
+   "dwc3_of_simple",
+   "dwc3",
+   "gspca_main",
+   "usb_f_uvc",
+   "usb_f_mtp",
+   "snd_usb_audio",
+   "snd_usbmidi_lib",
+   "snd_seq_midi",
+   "snd_seq_midi_event",
+   "snd_rawmidi",
+   "snd_hwdep",
+   "tcpc_husb320_cc",
+   "tcpci_core_cc",
+   "roles",
+   "typec_displayport",
+   "usb_f_fs",
+   "libcomposite",
+   "udc_core",
+   "usbcore",
+   "rfcomm",
+   "bluetooth",
+   "typec",
+   "bes2600",
+   "mac80211",
+   "libarc4",
+   "cfg80211",
+   "rfkill_rk",
+   "rfkill",
+   "hynitron_touch",
+   "dw9714",
+   "gc05a2"
+  ]
+ },
+ "dt_compat": {
+  "total": 169,
+  "top_level": 0,
+  "qos_syscon_nodes": 29
+ },
+ "dt_status": {
+  "okay": [
+   "\nadb_mtp_notify",
+   "charge-animation",
+   "csi2-dphy0",
+   "csi2-dphy0-hw@ff3c0000",
+   "csi2-dphy1-hw@ff3d0000",
+   "csi2-dphy3",
+   "dfi@ff4c0000",
+   "display-subsystem",
+   "dmc",
+   "dsi@ffb10000",
+   "fiq-debugger",
+   "i2c@ff200000",
+   "i2c@ffa00000",
+   "i2c@ffa10000",
+   "i2c@ffa40000",
+   "iommu@ff30a000",
+   "iommu@ff340800",
+   "iommu@ff407e00",
+   "iommu@ff440f00",
+   "iommu@ff450480",
+   "isp@ff3f0000",
+   "jpegd@ff450000",
+   "led_control",
+   "mipi0-csi2",
+   "mipi0-csi2-hw@ff380000",
+   "mipi1-csi2-hw@ff390000",
+   "mipi2-csi2",
+   "mipi2-csi2-hw@ff3a0000",
+   "mipi3-csi2-hw@ff3b0000",
+   "mmc@ff870000",
+   "mmc@ff890000",
+   "mpp-srv",
+   "npu@ff300000",
+   "pdm@ff830000",
+   "phy@ffb20000",
+   "pwm@ff230030",
+   "rga@ff440000",
+   "rkcif-mipi-lvds",
+   "rkcif-mipi-lvds-sditf",
+   "rkcif-mipi-lvds2",
+   "rkcif-mipi-lvds2-sditf",
+   "rkcif@ff3e0000",
+   "rkisp-vir0",
+   "rkisp-vir1",
+   "rkvdec@ff340100",
+   "rng@ff8e0000",
+   "rockchip-suspend",
+   "sai@ff800000",
+   "saradc@ff730000",
+   "serial@ff670000",
+   "tsadc@ffa70000",
+   "usb2-phy@ff740000",
+   "usbdrd",
+   "vop@ff400000",
+   "watchdog@ffa60000",
+   "wireless-bluetooth",
+   "wireless-wlan"
+  ],
+  "disabled": [
+   "gpu@ff320000",
+   "i2c@ffa20000",
+   "i2c@ffa30000",
+   "iommu@ff36f000",
+   "iommu@ff3e0800",
+   "iommu@ff3f7f00",
+   "serial@ff210000",
+   "spi@ff220000"
+  ],
+  "okay_count": 57,
+  "disabled_count": 8
+ },
+ "dt_iommu_nodes": [
+  "iommu@ff30a000/compatible",
+  "iommu@ff340800/compatible",
+  "iommu@ff36f000/compatible",
+  "iommu@ff3e0800/compatible",
+  "iommu@ff3f7f00/compatible",
+  "iommu@ff407e00/compatible",
+  "iommu@ff440f00/compatible",
+  "iommu@ff450480/compatible"
+ ],
+ "cpufreq_available_khz": [
+  "408000",
+  "600000",
+  "816000",
+  "1008000",
+  "1200000",
+  "1416000"
+ ],
+ "cpu_governor": "userspace",
+ "opp_summary_npu": [
+  [
+   "300000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "400000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "500000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "600000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "700000000",
+   "850000",
+   "850000"
+  ],
+  [
+   "800000000",
+   "900000",
+   "900000"
+  ]
+ ],
+ "opp_summary_cpu": [
+  [
+   "408000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "600000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "816000000",
+   "825000",
+   "825000"
+  ],
+  [
+   "1008000000",
+   "850000",
+   "850000"
+  ],
+  [
+   "1200000000",
+   "925000",
+   "925000"
+  ],
+  [
+   "1416000000",
+   "1000000",
+   "1000000"
+  ]
+ ],
+ "opp_summary_dmc": [
+  [
+   "324000000",
+   "850000",
+   "850000"
+  ],
+  [
+   "528000000",
+   "850000",
+   "850000"
+  ],
+  [
+   "780000000",
+   "850000",
+   "850000"
+  ],
+  [
+   "1272000000",
+   "850000",
+   "850000"
+  ]
+ ],
+ "libs": {
+  "etc/miniapp/jsapis/libjsapi_export_core.so": {
+   "s": 1210280,
+   "h": "88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535",
+   "t": "f"
+  },
+  "oem/YoudaoDictPen/output/libs/librknnrt.so": {
+   "s": 4892776,
+   "h": "59f7b1a6f8acd952331954165f9a6f6e64d075914739885957c2b8e6d4849a3f",
+   "t": "f"
+  },
+  "usr/lib/librockchip_mpp.so.0": {
+   "s": 1622048,
+   "h": "354f692c2e0744328bd98056c54fc7860266ee1aa76c7393700447054f4371b9",
+   "t": "f"
+  },
+  "usr/lib/libdrm.so.2.4.0": {
+   "s": 79664,
+   "h": "529e85432ddc9b571282f265832102392118248121eea947e46211d93dfacffc",
+   "t": "f"
+  },
+  "usr/lib/librknn_api.so": {
+   "s": 12,
+   "h": null,
+   "t": "l"
+  },
+  "usr/lib/librga.so.2.1.0": {
+   "s": 170200,
+   "h": "8935a536e27ec6a88b258a7886ab656076317d5aedfa9edd9aa0019a752ebc3c",
+   "t": "f"
+  },
+  "usr/lib/librknnrt.so": {
+   "s": 4892656,
+   "h": "668b1e2e90690ff47995a372c160cf3f3d3c93c9de67f723328a156b67985c96",
+   "t": "f"
+  },
+  "usr/lib/librockchip_vpu.so.0": {
+   "s": 63192,
+   "h": "c44fec9a31c5fada5835485224f5ef93ccd62dd6ce10b14fa04c8038aa7f11a2",
+   "t": "f"
+  }
+ },
+ "inventory_totals": {
+  "files": 4035,
+  "links": 1114,
+  "bytes": 2308723547
+ }
+}

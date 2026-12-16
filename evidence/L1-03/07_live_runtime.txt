@@ -1,0 +1,106 @@
+# L1-03 07 活体只读采集（recorded）
+# 条件: 通过 ssh 只读登录设备执行；未写设备、未重启、未切槽；update_engine --misc=display 为只读显示子命令
+## uptime (/proc/uptime)
+15404.41 56403.91
+## /proc/cmdline
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+## /proc/mounts (root/userdata/misc filtered)
+/dev/root / erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/root /etc/asound.conf erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/mmcblk0p11 /etc/input-event-daemon.conf ext4 rw,relatime 0 0
+## /dev/block/by-name
+total 0
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_a -> /dev/mmcblk0p6
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_b -> /dev/mmcblk0p7
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 misc -> /dev/mmcblk0p5
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 recovery -> /dev/mmcblk0p8
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 system_a -> /dev/mmcblk0p9
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 system_b -> /dev/mmcblk0p10
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_a -> /dev/mmcblk0p3
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_b -> /dev/mmcblk0p4
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_a -> /dev/mmcblk0p1
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_b -> /dev/mmcblk0p2
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdata -> /dev/mmcblk0p11
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdisk -> /dev/mmcblk0p12
+## ps (ota/update/guardian)
+  137 root      0:00 /usr/bin/guardian_run ubusd
+  159 root      0:00 /usr/bin/guardian_run /usr/bin/runDictPen
+  322 root      0:00 /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  323 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  373 root      0:00 /usr/bin/guardian_run /usr/bin/runCapFrame
+  423 root      0:00 /usr/bin/guardian_run /usr/bin/runWpas
+  424 root      0:00 /usr/bin/guardian_run /usr/bin/runWifiMgr
+  746 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+ 1036 root      0:00 /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+ 1050 root      0:00 /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+ 1059 root      0:00 /usr/bin/guardian_run /usr/bin/runBluez
+ 1072 root      0:00 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1085 root      0:00 /usr/bin/guardian_run /usr/bin/runBtMgr
+ 1100 root      0:00 /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1106 root      0:00 {runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+ 1144 root      0:00 /usr/bin/ota_mgr
+## misc 0x800..0x83f (64 B)
+ 00 41 42 30 01 00 00 00 0f 03 00 00 0e 03 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 1a e5 8d 3e
+ 00 fa f5 03 00 00 00 00 00 fa f5 03 00 00 00 00
+ c0 f9 f5 03 00 00 00 00 c8 ff ff ff 80 ff ff ff
+## misc 0x4330..0x435f (48 B)
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 66 61 6c 73 65 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+## misc 0x100000..0x10002f (48 B)
+ 49 4e 46 00 76 65 72 73 69 6f 6e 5f 61 3d 34 2e
+ 38 2e 37 20 76 65 72 73 69 6f 6e 5f 62 3d 34 2e
+ 38 2e 37 20 73 74 61 74 75 73 3d 30 00 00 00 00
+## misc 0x1001f0..0x1001ff (16 B)
+ 00 00 00 00 00 00 00 00 00 00 00 00 c4 c2 cd 89
+## /usr/bin/update_engine --misc=display (只读显示)
+LOG_INFO :*** update_engine: Version V1.1.0 ***.
+ 
+===============Linux A/B=============
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+magic : .
+version_major = 1.
+version_minor = 0.
+slot.[0]->priority = 15.
+slot.[0]->successful_boot = 0.
+slot.[0]->tries_remaining = 3.
+slot.[1]->priority = 14.
+slot.[1]->successful_boot = 0.
+slot.[1]->tries_remaining = 3.
+last_boot : 0.
+calculate crc32: 3e8de51a.
+local crc32: 3e8de51a.
+sizeof(struct AvbABData) = 32
+==============wipe================
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+cmdline = .
+==============recovery============
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+bootloader.command = .
+bootloader.recovery = .
+bootloader.status = .
+bootloader.needupdate = 0.
+bootloader.systemFlag = false.
+==============update============
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+update.info = version_a=4.8.7 version_b=4.8.7 status=0.
+## live binary sha256 (rootfs 文件，只读)
+f74a0a30c138f7f1d4f6d1bb11fb3480a96d287ae6a8de635f120c38fdf3ee7b  /usr/bin/update_engine
+f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce  /usr/bin/ota_mgr
+085f7a0cf9b8ddece28b0b88d65f6eebc7b538f8c25a8fa21a7fd83e1761b773  /usr/bin/ota_download
+a44a0961bfb97f5fcadc1d240b3cbbe0b37523d411685749af08fe112625abec  /usr/bin/switchPartition
+dde47fd3738fd698f39e833f03f123465da8b3cb3696ab43c181f161370c5d14  /usr/bin/runOtaMgr
+d24479f284fc6042c2b67b9957d6deed4bd2e6c4ba7e35fd37fd74e7b13ae554  /usr/bin/runDictPen
+12c9fa4e43e1d5cc453f61ec3dbf88d61ef03ff7ec6464afca54f74431b7f948  /usr/bin/recovery_other_system
+ecfc6c30a896027458e54e6f57a5ad0b9c09cfecd770f6afd209e892afc73e57  /usr/bin/yd_misc_info_tool
+e930168ec70f303acfa601c2fda4312fc54403d65ab811483f2dfe8c7c71359a  /usr/lib/libydhal_ota.so
+ls: cannot access '/usr/bin/force_go_back_system_a': No such file or directory
+## dmesg grep slot/recovery/misc
+(dmesg grep exit=0)
+## END

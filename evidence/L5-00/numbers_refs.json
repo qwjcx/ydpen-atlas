@@ -1,0 +1,144 @@
+{
+ "snapshot": "SNAP-2026-12-15",
+ "checker": "evidence/L5-00/numbers_refs.json",
+ "items": [
+  {
+   "key": "apps_total",
+   "numbers_value": 38,
+   "recomputed": 38,
+   "status": "match"
+  },
+  {
+   "key": "app_buckets_L5",
+   "numbers_value": 39,
+   "recomputed": null,
+   "status": "cited (38 apps + L5-00)"
+  },
+  {
+   "key": "app_modules_jsapi",
+   "numbers_value": 34,
+   "recomputed": 34,
+   "status": "match"
+  },
+  {
+   "key": "jsapi_core_classes",
+   "numbers_value": 16,
+   "recomputed": null,
+   "status": "cited from L4-01"
+  },
+  {
+   "key": "jsapi_core_methods",
+   "numbers_value": 493,
+   "recomputed": null,
+   "status": "cited from L4-01"
+  },
+  {
+   "key": "jsapi_secondary_classes",
+   "numbers_value": 10,
+   "recomputed": null,
+   "status": "cited from L4-02"
+  },
+  {
+   "key": "jsapi_secondary_methods",
+   "numbers_value": 122,
+   "recomputed": null,
+   "status": "cited from L4-02"
+  },
+  {
+   "key": "falcon_export_symbols",
+   "numbers_value": 19828,
+   "recomputed": null,
+   "status": "cited from L3-01"
+  },
+  {
+   "key": "quickjs_export_symbols_defined",
+   "numbers_value": 401,
+   "recomputed": null,
+   "status": "cited from L3-02"
+  },
+  {
+   "key": "l4_06_preset_amr_total",
+   "numbers_value": 39,
+   "recomputed": null,
+   "status": "cited from L4-06"
+  },
+  {
+   "key": "l4_06_preset_amr_bytes",
+   "numbers_value": 693591921,
+   "recomputed": null,
+   "status": "cited from L4-06"
+  },
+  {
+   "key": "l4_06_preset_amr_zip_members",
+   "numbers_value": 17238,
+   "recomputed": null,
+   "status": "cited from L4-06"
+  },
+  {
+   "key": "l4_06_preset_amr_cert_entries",
+   "numbers_value": 17170,
+   "recomputed": null,
+   "status": "cited from L4-06"
+  },
+  {
+   "key": "l4_06_preset_amr_cert_md5_ok",
+   "numbers_value": 17170,
+   "recomputed": null,
+   "status": "cited from L4-06"
+  },
+  {
+   "key": "app_8001735023580768_js_bin",
+   "numbers_value": 39,
+   "recomputed": 39,
+   "status": "match"
+  },
+  {
+   "key": "app_8001735023580768_js_atoms",
+   "numbers_value": 6965,
+   "recomputed": 6965,
+   "status": "match"
+  },
+  {
+   "key": "app_8001735023580768_require_edges",
+   "numbers_value": 147,
+   "recomputed": 147,
+   "status": "match"
+  },
+  {
+   "key": "app_8001735023580768_jsapi_classes",
+   "numbers_value": 2,
+   "recomputed": null,
+   "status": "cited from L5-24"
+  },
+  {
+   "key": "app_8001735023580768_jsapi_methods",
+   "numbers_value": 9,
+   "recomputed": null,
+   "status": "cited from L5-24"
+  },
+  {
+   "key": "quickjs_framework_js_bin",
+   "numbers_value": 5,
+   "recomputed": 6,
+   "status": "MISMATCH -> Proposal (inventory has 6: framework 3 + js_modules 3)"
+  },
+  {
+   "key": "camera_apps_js_atoms",
+   "numbers_value": 6,
+   "recomputed": null,
+   "status": "cited from L0-05; distinct scope from our module-literal camera=9"
+  },
+  {
+   "key": "falcon_jsapi",
+   "numbers_value": 261,
+   "recomputed": null,
+   "status": "cited from L3-01/L4-03; C-038 open"
+  },
+  {
+   "key": "l4_05_route_class_member_symbols",
+   "numbers_value": 178,
+   "recomputed": null,
+   "status": "cited from L4-05"
+  }
+ ]
+}

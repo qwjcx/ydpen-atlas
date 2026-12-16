@@ -1,0 +1,385 @@
+{
+ "libs": {
+  "libjsapi_newtextbook.so": {
+   "strings_ascii4": 1938,
+   "strings_unique": 1895,
+   "filtered": 156,
+   "urls": [],
+   "domains": [
+    "www.w3.org"
+   ],
+   "api_paths": [],
+   "paths": [],
+   "keyish": []
+  },
+  "libbusiness_newtextbook.so": {
+   "strings_ascii4": 3478,
+   "strings_unique": 3312,
+   "filtered": 371,
+   "urls": [
+    "https://aitextbook.youdao.com/",
+    "https://textbook-server-test.youdao.com/"
+   ],
+   "domains": [
+    "aitextbook.youdao.com",
+    "textbook-server-test.youdao.com",
+    "www.w3.org"
+   ],
+   "api_paths": [
+    "/front/order/checkStatus",
+    "/front/order/price0Pay",
+    "/front/refresh/check",
+    "front/info/getAllBookList",
+    "front/info/getAllBookList/newStandard",
+    "front/info/getBookPrice",
+    "front/info/getDownloadInfo",
+    "front/info/getDownloadJsonInfo",
+    "front/info/getGradeVolumeList",
+    "front/info/getGradeVolumeList/newStandard",
+    "front/info/getUserBookPay",
+    "front/info/getUserBookPayList",
+    "front/info/textbook/newStandard/bookCenter/content",
+    "front/info/textbook/newStandard/bookCenter/dialogContent",
+    "front/info/textbook/newStandard/bookCenter/practice",
+    "front/info/textbook/newStandard/bookCenter/unitList",
+    "front/info/textbook/newStandard/listenResource",
+    "front/order/aliNative",
+    "front/order/wxNative"
+   ],
+   "paths": [
+    "/cover.",
+    "/front/order/checkStatus",
+    "/front/order/price0Pay",
+    "/front/refresh/check",
+    "/output.json",
+    "/package",
+    "/userdisk/Music/",
+    "/userdisk/database/newtextbook.db",
+    "/userdisk/resource/NewTextBook"
+   ],
+   "keyish": [
+    "apollo_keyid",
+    "dictpen_keyid"
+   ]
+  }
+ },
+ "endpoints_summary": [
+  {
+   "scheme": "https",
+   "host": "aitextbook.youdao.com",
+   "env": "prod",
+   "source": "libbusiness_newtextbook.so"
+  },
+  {
+   "scheme": "https",
+   "host": "textbook-server-test.youdao.com",
+   "env": "test",
+   "source": "libbusiness_newtextbook.so"
+  },
+  {
+   "scheme": "https",
+   "host": "smart.youdao.com",
+   "path": "/m/",
+   "env": "n/a",
+   "source": "JS atom (bookPay.js.bin)"
+  }
+ ],
+ "js_paths": [
+  [
+   "ApolloSelectUnit-41a381ff.js.bin",
+   "falcon://"
+  ],
+  [
+   "ApolloSelectUnit-41a381ff.js.bin",
+   "/wifi"
+  ],
+  [
+   "NeedNetwork-f992529f.js.bin",
+   "falcon://"
+  ],
+  [
+   "NeedNetwork-f992529f.js.bin",
+   "/wifi"
+  ],
+  [
+   "RequestNetwork-fab3f016.js.bin",
+   "falcon://"
+  ],
+  [
+   "RequestNetwork-fab3f016.js.bin",
+   "/wifi"
+  ],
+  [
+   "SpellSection-91e447b8.js.bin",
+   "/cache"
+  ],
+  [
+   "StrengthenWordResult-b562d05a.js.bin",
+   "falcon://8080212246010681/wordbook"
+  ],
+  [
+   "StrengthenWordResult-b562d05a.js.bin",
+   "/"
+  ],
+  [
+   "WordsExerciseSlider-60d468ba.js.bin",
+   "/cache"
+  ],
+  [
+   "WordsExerciseSlider-60d468ba.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-right.mp3"
+  ],
+  [
+   "WordsExerciseSlider-60d468ba.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-wrong.mp3"
+  ],
+  [
+   "WordsExerciseSlider-60d468ba.js.bin",
+   "/"
+  ],
+  [
+   "WordsLearning-6d6bea24.js.bin",
+   "/"
+  ],
+  [
+   "WordsLearning-6d6bea24.js.bin",
+   "falcon://"
+  ],
+  [
+   "WordsLearning-6d6bea24.js.bin",
+   "/index"
+  ],
+  [
+   "WordsLearningSlider-0b10860d.js.bin",
+   "/"
+  ],
+  [
+   "WordsLearningSlider-0b10860d.js.bin",
+   "falcon://"
+  ],
+  [
+   "WordsLearningSlider-0b10860d.js.bin",
+   "/index"
+  ],
+  [
+   "aiCorrectList.js.bin",
+   "falcon://"
+  ],
+  [
+   "aiCorrectList.js.bin",
+   "/index"
+  ],
+  [
+   "aiCorrectList.js.bin",
+   "/ "
+  ],
+  [
+   "apolloSpecializedExpansion.js.bin",
+   "/specialized_learn"
+  ],
+  [
+   "apolloSpecializedExpansion.js.bin",
+   "falcon://"
+  ],
+  [
+   "apolloSpecializedExpansion.js.bin",
+   "/listeningBookViewProvider"
+  ],
+  [
+   "blockList.js.bin",
+   "falcon://"
+  ],
+  [
+   "blockList.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "blockList.js.bin",
+   "/index"
+  ],
+  [
+   "bookPay.js.bin",
+   "/"
+  ],
+  [
+   "bookPay.js.bin",
+   "/errorCorrectLevel:"
+  ],
+  [
+   "bookScan.js.bin",
+   "falcon://"
+  ],
+  [
+   "bookScan.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "dictpenRoleRead.js.bin",
+   "falcon://8001670668055425/record-service"
+  ],
+  [
+   "dictpenRoleRead.js.bin",
+   "/"
+  ],
+  [
+   "dictpenRoleRead.js.bin",
+   "falcon://"
+  ],
+  [
+   "dictpenRoleRead.js.bin",
+   "/wifi"
+  ],
+  [
+   "index-3244a59e.js.bin",
+   "/"
+  ],
+  [
+   "index-d93cbd0e.js.bin",
+   "/package"
+  ],
+  [
+   "index.js.bin",
+   "falcon://8001671616562847/parentcontrol-service"
+  ],
+  [
+   "index.js.bin",
+   "falcon://"
+  ],
+  [
+   "index.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "index.js.bin",
+   "falcon://8001689142645268/index"
+  ],
+  [
+   "index.js.bin",
+   "/assets/images/y03/index/"
+  ],
+  [
+   "index.js.bin",
+   "/"
+  ],
+  [
+   "learnWords-764f3cae.js.bin",
+   "/wordDetails"
+  ],
+  [
+   "learnWords-764f3cae.js.bin",
+   "/"
+  ],
+  [
+   "learnWords-764f3cae.js.bin",
+   "falcon://"
+  ],
+  [
+   "learnWords-764f3cae.js.bin",
+   "/index"
+  ],
+  [
+   "learnWords-764f3cae.js.bin",
+   "falcon://8080262605498742/spell"
+  ],
+  [
+   "learnWords-764f3cae.js.bin",
+   "/userdisk/my_record"
+  ],
+  [
+   "listenReciteWords.js.bin",
+   "/wordDetails"
+  ],
+  [
+   "listenReciteWords.js.bin",
+   "/"
+  ],
+  [
+   "lookupServiceManager-036da1b4.js.bin",
+   "falcon://8080252464522508/lookup"
+  ],
+  [
+   "mediaPlayerService-b54d999e.js.bin",
+   "falcon://8001650599023931/mediaPlayerService"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/cache"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-right.mp3"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-wrong.mp3"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/"
+  ],
+  [
+   "soundPlayer.js.bin",
+   "/"
+  ],
+  [
+   "specialExpansion.js.bin",
+   "/specialized_learn"
+  ],
+  [
+   "specialExpansion.js.bin",
+   "falcon://"
+  ],
+  [
+   "specialExpansion.js.bin",
+   "/listeningBookViewProvider"
+  ],
+  [
+   "specialExpansionY03.js.bin",
+   "/specialized_learn"
+  ],
+  [
+   "specialExpansionY03.js.bin",
+   "falcon://"
+  ],
+  [
+   "specialExpansionY03.js.bin",
+   "/listeningBookViewProvider"
+  ],
+  [
+   "unitTest.js.bin",
+   "/"
+  ],
+  [
+   "unitTest.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-right.mp3"
+  ],
+  [
+   "unitTest.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-wrong.mp3"
+  ],
+  [
+   "userCenterManager-2812d8a9.js.bin",
+   "falcon://8080282263329158/userCenter"
+  ],
+  [
+   "userCenterManager-2812d8a9.js.bin",
+   "falcon://"
+  ],
+  [
+   "userCenterManager-2812d8a9.js.bin",
+   "/unloggedPage"
+  ],
+  [
+   "providers/mediaPlayerListProvider.js.bin",
+   "falcon://"
+  ],
+  [
+   "providers/mediaPlayerListProvider.js.bin",
+   "/mediaPlayerService"
+  ],
+  [
+   "providers/mediaPlayerListProvider.js.bin",
+   "falcon://8001670662488112/learningCenter"
+  ]
+ ]
+}

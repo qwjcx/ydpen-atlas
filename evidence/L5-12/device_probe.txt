@@ -1,0 +1,73 @@
+# device_probe.txt  (recorded, 2026-12-16, read-only ssh; pen addr redacted as <pen-ip>)
+# commands: see probe_tree.sh / raw probe scripts
+
+## install tree (ls -ld)
+<pkg>/8001673244388308/a  (dir, 6 entries)
+<pkg>/8001673244388308/data (dir)
+du -sk a=13640  data=412   (KB, block rounded)
+a/ top-level entries: 105
+a/libs: libbusiness_studygroup_115424459.so 1284568 ; libjsapi_studygroup_115424459.so 1262216
+
+## app data dir
+data/database/studygroup.db  413696 bytes  (Dec 5 10:03)
+data/ file count (find -type f): 1
+
+## /userdisk/database (global dir)
+history.db, parentcontrol.db, studytimespan.db, translator.db, wordbook.db  (no studygroup.db here)
+
+## processes
+ps w | grep miniapp -> pid not recorded here (one /usr/bin/miniapp process running)
+grep -i studygroup /proc/<miniapp pid>/maps -> no match (app .so not currently mapped)
+
+## sqlite schema (names only, no row contents)
+sqlite3 studygroup.db "select count(*) from sqlite_master where type='table' and name like 'table_study_group%'" -> 47
+live tables == strings-extracted tables in libbusiness_studygroup: true
+
+## live tables (47)
+table_study_group_arena_pk_detail
+table_study_group_arena_rules
+table_study_group_arena_season_history
+table_study_group_arena_task_list
+table_study_group_arena_user_info
+table_study_group_avatar
+table_study_group_grade
+table_study_group_ket_exercise_info
+table_study_group_ket_exercise_local_info
+table_study_group_ket_exercise_local_task
+table_study_group_ket_exercise_task
+table_study_group_module_version
+table_study_group_province_city
+table_study_group_publisher
+table_study_group_rank
+table_study_group_rank_by_group_type_user_info
+table_study_group_rank_user_info
+table_study_group_recommend
+table_study_group_signin
+table_study_group_sync
+table_study_group_sync_study_audio_info
+table_study_group_sync_study_info
+table_study_group_sync_study_media_history_record
+table_study_group_sync_study_resource_info
+table_study_group_sync_study_task
+table_study_group_sync_study_temp_audio_info
+table_study_group_sync_study_time_task_list
+table_study_group_toefl_junior_info1
+table_study_group_toefl_junior_info2
+table_study_group_toefl_junior_info3
+table_study_group_toefl_junior_local_info1
+table_study_group_toefl_junior_local_info2
+table_study_group_toefl_junior_local_info3
+table_study_group_toefl_junior_local_task1
+table_study_group_toefl_junior_local_task2
+table_study_group_toefl_junior_local_task3
+table_study_group_toefl_junior_task1
+table_study_group_toefl_junior_task2
+table_study_group_toefl_junior_task3
+table_study_group_treehole_article_available_count
+table_study_group_treehole_article_content
+table_study_group_treehole_article_get
+table_study_group_treehole_message_count
+table_study_group_treehole_message_list
+table_study_group_treehole_official_article_content
+table_study_group_user_group_info
+table_study_group_user_group_list

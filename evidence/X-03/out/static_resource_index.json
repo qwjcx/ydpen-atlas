@@ -1,0 +1,2062 @@
+{
+ "root": "rootfs_x (SNAP-2026-12-15)",
+ "inventory_totals": {
+  "files": 4035,
+  "links": 1114,
+  "bytes": 2308723547
+ },
+ "domains": {
+  "system_other": {
+   "files": 2,
+   "bytes": 47
+  },
+  "oem_miniapp_resources": {
+   "files": 79,
+   "bytes": 689472385
+  },
+  "oem_output/(top)": {
+   "files": 3,
+   "bytes": 977152
+  },
+  "oem_output/ocr": {
+   "files": 22,
+   "bytes": 151583154
+  },
+  "oem_output/nmt": {
+   "files": 27,
+   "bytes": 394350285
+  },
+  "oem_output/asr": {
+   "files": 7,
+   "bytes": 75516315
+  },
+  "oem_output/configs": {
+   "files": 10,
+   "bytes": 2870
+  },
+  "oem_output/libs": {
+   "files": 41,
+   "bytes": 81859425
+  },
+  "oem_output/vhuman": {
+   "files": 7,
+   "bytes": 72666903
+  },
+  "oem_output/localres": {
+   "files": 1,
+   "bytes": 11538
+  },
+  "oem_output/tts": {
+   "files": 101,
+   "bytes": 424073714
+  },
+  "zoneinfo": {
+   "files": 5,
+   "bytes": 43290
+  }
+ },
+ "file_count": 316,
+ "files": [
+  {
+   "p": "etc/localtime",
+   "t": "l",
+   "s": 35,
+   "to": "../usr/share/zoneinfo/Asia/Shanghai",
+   "m": null
+  },
+  {
+   "p": "etc/timezone",
+   "s": 14,
+   "sha256": "45a80d24b8ada8b84d991a6bc25246e462d3a8cabd046171b0150b6b6c76b59d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/local_packages.json",
+   "s": 8594,
+   "sha256": "df95109dd22dde5a9562c7d25d82c4e9805159302801256f777b992ede7987c0",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansGurmukhi.ttf",
+   "s": 141720,
+   "sha256": "2dc757563bb67fbf4bf0185b016f6181208fd4f3c48b6fc3bc517f3948a2cd1f",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansGujarati.ttf",
+   "s": 204360,
+   "sha256": "a8c5d551ad944d505a72260ade951685b0122ad3a629049b8ff248253e42a53e",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSans-Regular.ttf",
+   "s": 556216,
+   "sha256": "4c8d67001d3c2977e5d6bf0a4f8add80cd564bd1df60b7569fd23751e7dda02a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansMyanmar.ttf",
+   "s": 196004,
+   "sha256": "06b818a06a612231181e74b3b31e186a6aef65dca2d4d98857e1b8aaab38b7f6",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/gkai00mp.ttf",
+   "s": 4633128,
+   "sha256": "61519fb9bdda4a1a3aa02a12cbb76c2ef897ce879775d7ea2265d0a65fe54d16",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSerifDevanagari.ttf",
+   "s": 724676,
+   "sha256": "3feb2c71219814a47b484448654b3c1c6d81ad53003940609a136d2ae7e5e497",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/Adobe.otf",
+   "s": 10149768,
+   "sha256": "468e526d7e2b7493ab2edea7453f5c7f9666b77880172f7fa90028c30b020b48",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/Alibaba-PuHuiTi-Regular.otf",
+   "s": 7291828,
+   "sha256": "af8f7e04c3bab5dba42925225b17fe61955834c5bad03ae344f6db62338a005c",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansSC-Regular.otf",
+   "s": 8481960,
+   "sha256": "63fdadb47c21197170f3cda6c60e98e481b8a1eb28e5f44102da51bec17d123b",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSans-BoldItalic.ttf",
+   "s": 290436,
+   "sha256": "8bedb0127e914ac3ade237b402d33e573acc4bdba0b9e3981272cae34ff9857a",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansEthiopic.ttf",
+   "s": 228444,
+   "sha256": "d86ed0b304d11d5cbc1128f637bdbd04ad5f70c1876ec51fa1f49d5f2807db7d",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSerifKannada-Regular.ttf",
+   "s": 144376,
+   "sha256": "153f50fe1b843809df2764afc9dc250e6eaf64f74fd351547a9bfa05df989b03",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/OFL.txt",
+   "s": 4393,
+   "sha256": "7f18ec1ebb6b50e3ed0f74b2c61f25b8d7cd69e43f4de66e991bcfd3c419a8bb",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSerifGeorgian.ttf",
+   "s": 226204,
+   "sha256": "180c827440da45d557ddbe59d7f59cf6d8228bb47fab527f62b36a2a5b807f22",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansKhmer.ttf",
+   "s": 53036,
+   "sha256": "20efdb65eb71e000932100c53cc0685c01995675494cf955c1a0c62550cca23f",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansThai-Medium.ttf",
+   "s": 21796,
+   "sha256": "57f64e876e966fd6609045471b810dbebeac91b6ad0931419c7883d1eecc5141",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansBengali.ttf",
+   "s": 531812,
+   "sha256": "dc0e334c70406b5719e01440c7527e9f2fcce7295935f8839581161dc4a629fa",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/HarmonyOS_Sans_SC_Bold.ttf",
+   "s": 8158996,
+   "sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/Castoro-Italic.ttf",
+   "s": 128064,
+   "sha256": "4a4c5417efa66061792f85b98047f78f152a4f63bc3bf35f9d425b5069dece93",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansHebrew.ttf",
+   "s": 17388,
+   "sha256": "0c98b58b91705dab3c288817eade459c7e7c353cd4584a3cfa9fd105921390ae",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/HarmonyOS_Sans_SC_Regular.ttf",
+   "s": 8261128,
+   "sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/falcon-icons.ttf",
+   "s": 55956,
+   "sha256": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansTelugu.ttf",
+   "s": 663496,
+   "sha256": "50982f2b26237056d8d9582489428c045fc82ef0d5e13df86385a204924c3a9c",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSans-Bold.ttf",
+   "s": 415132,
+   "sha256": "68bdd57a1e1e62663a0b372c7224204b82a89820b9cf30391337f61f0c5e7123",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansMalayalam.ttf",
+   "s": 390544,
+   "sha256": "537e488ae0944d7fd277ce8773d15266231c75d8be48c5d4d9969120906ebc90",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSerifTamil.ttf",
+   "s": 281796,
+   "sha256": "3f09afad2196c81253b26a395c8b69d24914f437a9341b947723481a9b9d481e",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoNaskhArabic.ttf",
+   "s": 196420,
+   "sha256": "a2eaeb53ca5046f33f798d440bc89f478cd339a4d661baae0dd88af8b55750ed",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansLao.ttf",
+   "s": 19660,
+   "sha256": "446c955c55ce2d2722e93029ca1c2c8e566fe38788cb5f8f40a6c0de189b0b35",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansKR-Regular.otf",
+   "s": 4744692,
+   "sha256": "29445948e432137e0de104dec389e956d72633aa0e4cb04ca572bb8e378e3d35",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSerifKannada.ttf",
+   "s": 415248,
+   "sha256": "273438fe72d8a966cb367fc6fca6975104df05fc71483bd7c49144bbb8ea8a11",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/LICENSE.txt",
+   "s": 11560,
+   "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/HarmonyOS_Sans_SC_Medium.ttf",
+   "s": 8227312,
+   "sha256": "6ed1553edccddc48eb27ff25d134a4a715cf54211238d4840b3038576cba1944",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSans-Italic.ttf",
+   "s": 279268,
+   "sha256": "7d614e7ee6d32cfba2631bf986bc7ec65a1d9973bb414cb9e5aeb7dad85c8787",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/Castoro-Regular.ttf",
+   "s": 124916,
+   "sha256": "f7fff7a39c0a8ce9d51103c51cbf0588068e9beca6f512c3ac594fea21f4d0c6",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/fonts.xml",
+   "s": 6459,
+   "sha256": "ee4d51e54f1153b993e9cd4c7188be96ee73e856061bfac82ff4583ec7ae9f7b",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansKR-Medium.otf",
+   "s": 4768768,
+   "sha256": "256bb06b91d974ddbc0e3c063c85522cda6187cc638f0c6ae5d752efa63fe093",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansArmenian.ttf",
+   "s": 93048,
+   "sha256": "393579210c43a4ca78e6fc0d24ad75cf8f287c7c1efcdf2778df57442626cc95",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansThai-Regular.ttf",
+   "s": 21720,
+   "sha256": "1c393689b64b48945fdb14bf1a211c42a2dede6b1e8d73adb603d4571cff96bb",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansJP.otf",
+   "s": 4548208,
+   "sha256": "34b41de3f65166440ea2ce40121eb1c9b9c2bb92d188bd32a8e6091cd92316db",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/STXihei_CP.ttf",
+   "s": 13887204,
+   "sha256": "1b71afb1ade0d7716d36021aa3ea70fe3e08430222c2f97d8ea295fc38fcb313",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/fonts/NotoSansSinhala.ttf",
+   "s": 216516,
+   "sha256": "35d536428982968b8a2559b226dc342f4a3dc7f1c0dd05b961bf0b3e8217e2c9",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080282263329158.amr",
+   "s": 2327775,
+   "sha256": "5fdec1ff160a7c8f49d1fe65468c94e33c93d49af717053025df881cb4debac3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080272425914438.amr",
+   "s": 7309909,
+   "sha256": "ab0e94fe8b8d682edad7b2a9d19e1496361f459c473cc96a147707c689d024a8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080282888534774.amr",
+   "s": 146497875,
+   "sha256": "a8baa1be6c45e9aa25c30060dbb0352f03881b66b8209393752ecefb67a2f200",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080222501178405.amr",
+   "s": 2851310,
+   "sha256": "2c70e934b2cdbd265b9beaf0f262a6a1996dc6db30bec643c078005cf302c277",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001699004677776.amr",
+   "s": 2924512,
+   "sha256": "6ff360e318befd4033fa93422d77e2a35ee288cc11813e3c9235dc7451e9f1c3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001679380845889.amr",
+   "s": 8527787,
+   "sha256": "dd86d5d0d1d99dc6bc62fdcd20db6f13e88889a981eba77385e349f3df852985",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001671616562847.amr",
+   "s": 167823,
+   "sha256": "344f2fa4be919415ea758a334dda4ed1417ef8c995c2cf612d7933c5da85c56f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001666679481944.amr",
+   "s": 668185,
+   "sha256": "2874f4b15a4427e29c0d5ec0ab50ac60dccd7e0f055beda114b86be552051b34",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212335092787.amr",
+   "s": 14229799,
+   "sha256": "20227bd6586d0db819d08f66ffdd63db942d953abb23856becedbaff9587e488",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080292157485624.amr",
+   "s": 1545029,
+   "sha256": "f1e1d6e3f4dee1261997c28dab4fba5490b9336a384de6b26a0995402d1b45fe",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001654057944134.amr",
+   "s": 3414207,
+   "sha256": "56d4b235f7ae173c87f71eda5ed014a22b3180a3a9df6838910771e0416c0366",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080232418330628.amr",
+   "s": 14418150,
+   "sha256": "7759bca0c328e2f0279fba519d2c502265bbf0267486d6da7375db98ecefae91",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080272808953200.amr",
+   "s": 4834326,
+   "sha256": "2e63b1fc94fea25016520b1960a005f315b3a418e1609e6ee5167b9549cf648e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001661999525016.amr",
+   "s": 981174,
+   "sha256": "35e7c91bb27d1e74931d300a9859943c68186de76b2650b0911d8a62958b151d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001733817189797.amr",
+   "s": 7254866,
+   "sha256": "d4a27b1bce3bdae376cc8faaf3238fa21c3bf7b0934ae5a99e7869810809a7e2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001680085293935.amr",
+   "s": 6328526,
+   "sha256": "05132929fc3794ccdec105066b95aa95bcefa615c44b90db321287386e1ebee9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001730445555047.amr",
+   "s": 5561584,
+   "sha256": "29a67a23470eed89b2b01ac8e55883e42701b99468c14394e3cb5bb4e169ab9e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001678699362882.amr",
+   "s": 13514822,
+   "sha256": "1f294c443ba9c4e02ad161f2195469525931b80884104286c086257e19f79755",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001667273038889.amr",
+   "s": 6401011,
+   "sha256": "78333d96934357eb3c464bcad63569926d77ad0df47e5d8126994fd996536636",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001707294117702.amr",
+   "s": 82771797,
+   "sha256": "e5a9686659f4f553b9454eeffc85bd729a5ba78645385d23b844bf4c8dc883fe",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212246010681.amr",
+   "s": 3320438,
+   "sha256": "e3387b1589c450ff86a3aaf89fc30c2c35b7f60378ee5cb427dd1b9d88dd0d42",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001673244388308.amr",
+   "s": 8369947,
+   "sha256": "4e2c1808c3b978130da762b7162c40691692f9c15f98c41de4da2e20b7627741",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001712908385557.amr",
+   "s": 177054107,
+   "sha256": "a1c1df1f61c09a272d810b0632e727cde8458a895159bd4251c7dffb0b40d346",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001657592345846.amr",
+   "s": 1548882,
+   "sha256": "dbf2356f3c6181bda997305b56bc31797a07f8fda1e5ef2ad2a67389df28ec8e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001732611320145.amr",
+   "s": 11758561,
+   "sha256": "de6a34e6556e4190882920644ac9e5d0cfb0494185e99ef53931b77acf41988a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001670668055425.amr",
+   "s": 127150,
+   "sha256": "7079c0630a18416299509a6467d6898844d1ae9b8c45c8ac18f18c01c1d14675",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001736586947101.amr",
+   "s": 18722130,
+   "sha256": "88f4b76b850b15c9b16a7d2f5d0e728ae70fefd0086cadc2e827aa2e81efe099",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001735023580768.amr",
+   "s": 3984465,
+   "sha256": "7cbe3365b17ad3276ba98d0a5500ee8c5ae53df494bf4c9ce21de091bd99a261",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001657101235091.amr",
+   "s": 2588213,
+   "sha256": "44978c783850f019ab57659e99452ddbc805ee8c575b638d08ec18773d0011d2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001684209830578.amr",
+   "s": 3907732,
+   "sha256": "c1b78bd77f9c0a41fce441520f24bbbfadcea095846438e4510bc8ae25d329f9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212680903142.amr",
+   "s": 4856735,
+   "sha256": "27476935f40726c23cc4b66e880fbd850f7fcc362ae1184720075b18c55accff",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080262605498742.amr",
+   "s": 812742,
+   "sha256": "58d2e62b1f20438db1706aad767160fb64d3e2fb2f3eea7a2f5e2f26b828c951",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212693101341.amr",
+   "s": 4588351,
+   "sha256": "4152f9b0200bbe39eeef83ab64041157f966551d23a2cace496cfc66a6cbe96f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001660789649766.amr",
+   "s": 12323519,
+   "sha256": "b66e2875550f131384e545124f38ac7252026393985832e576d6b7780af37be7",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001650599023931.amr",
+   "s": 9480123,
+   "sha256": "60714955d70a648b404863243a19e69936a187bf321c59c27c6d08d6ee60c697",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8001680774523517.amr",
+   "s": 1180733,
+   "sha256": "b780e27e825e028b717fc61eeace36bb521516b833a4af9c4be91bbfb1fe00f3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212483527402.amr",
+   "s": 2495840,
+   "sha256": "6751fbd25aa1760439a288b302ab16c6bd6db29b0fe15cf91b65d1f683c681ce",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/localdict",
+   "t": "l",
+   "s": 29,
+   "to": "/userdisk/uresource/localdict",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ResourceManager",
+   "s": 206944,
+   "sha256": "0d8643f1b1e729d2bac6a4e19433e2d4679f2d937677923fa708fca5a2a46d25",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/SoundPlayer",
+   "s": 395344,
+   "sha256": "cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/localsound",
+   "t": "l",
+   "s": 30,
+   "to": "/userdisk/uresource/localsound",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/SoundRecord",
+   "s": 374864,
+   "sha256": "e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt",
+   "s": 3667546,
+   "sha256": "c1324409ab3e980f79a17390be6e9c2150f691ecb0e9efd0b1be4e591b2dc1d0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt",
+   "s": 406108,
+   "sha256": "d730605bdac51a534dd0a20f7583daf472213305ca8a7033d964c3012e1286d2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/formula_cnn_v1.1.6.bin",
+   "s": 1633020,
+   "sha256": "ab678f78e8f5d25caa3c13804e9bbdbfd57942dd286a3ce61e2a7f5ad6dd04ee",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/version.info",
+   "s": 4225,
+   "sha256": "04f76804007b283bcc9b77d9708ed34a685b0c8e71be93a19c650ee55aef6ea7",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt",
+   "s": 2568795,
+   "sha256": "360adc59d2bec2e37fd5a86158554dcffa3e59ed1dc1f4069641a93246f6199f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/formula_cnn_v1.1.6.param",
+   "s": 1974,
+   "sha256": "c838090f41bd74db8e1e30121f602d20fd9887c3d6c22dd957af4eb802b04821",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt",
+   "s": 18391006,
+   "sha256": "1bd37ad1c8db7f968107512cc122430a4036e69328a0c613f48ff297762c8a5b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/conver.list",
+   "s": 1405,
+   "sha256": "51f75d8b4d19928fe3cb2cd3f027ceb6935a1c07d91faac2722cd77c89ea6ebc",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-parag-fp16-v6.0.2.2.rknn.encrypt",
+   "s": 18293184,
+   "sha256": "50c8d8d044280e0e39f01aab433ab0134c4d9ce8515b1e09bbf8704f6b8658d8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/ocr_patch.bin.md5",
+   "s": 99,
+   "sha256": "cb33beee2de1ca1d8488bbd3fb6aa395685eeb4fd665cac6fc7a9835fcb47fee",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/ocr_patch.bin",
+   "s": 12269,
+   "sha256": "bc85ee280c8eff208c44a2adc46e8d7768fbaee783bf93c40f81b46ae280c44b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-rec-32x320-v9.0.1.2.rknn.encrypt",
+   "s": 576540,
+   "sha256": "06dfac02cc0c3f9bcc32d5d58f33afa5fce03594d27025b5ab936425b9682ddb",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/formula_decode_table_v1.1.6.txt",
+   "s": 74516,
+   "sha256": "8e76e93c96d9fcf7fefb57df67b68a35708dcdf6d1d5b0a6e3fec57f1c689ab5",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/label.skq.23377",
+   "s": 222541,
+   "sha256": "e9616c61400fcaf8e87bc5d3c8e0c133f5f7e3f84f6463b24f14ff136adf815a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/stroke_table.txt",
+   "s": 572534,
+   "sha256": "e8a6577bef259db33a67a380f6817255495121364588c63eb63eaa0370eeaa36",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/formula_v1.1.6.npz",
+   "s": 19431894,
+   "sha256": "eee1c6afcb87b3ac132f76d21809ebe13ed161d2a414f98d09ef661d47f4ed83",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-rec-32x1280-v9.0.1.2.rknn.encrypt",
+   "s": 77503454,
+   "sha256": "bccd9acaf724881f0300bc4a136681d289d365575c6d9d5b6af2cfe83427e416",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt",
+   "s": 413276,
+   "sha256": "57e5eb0a19cd31eb53a30ca4427dccf7369191a46c909fb293b516f0dfb6e491",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/cascade_0507.xml",
+   "s": 50012,
+   "sha256": "605346cab1f26d71071aef15ab6f215fe15254f6323e42d3342fabe11c789796",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/rk3562.cfg",
+   "s": 1030,
+   "sha256": "d5e42df54b7e76de83b9b7696ebddafc0179fd84e49f3a4da1865b4688525f47",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-rec-32x640-v9.0.1.2.rknn.encrypt",
+   "s": 607517,
+   "sha256": "e9e9dd96af5ce4181e42b1d96df66d257c7907fb77a68b52025f0b5c80e6db5a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/ocr/orange-formula_det-v9.0.1.0.rknn.encrypt",
+   "s": 7150209,
+   "sha256": "736894caffa18528c2d7af57803cd3e7c90e3ed45f2c84b4fa62d90e7cb320ee",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/model.cfg",
+   "s": 341,
+   "sha256": "555e58a823191c5226d00cdeba3797f0e236abd8ac27c8b41f60dbe896f8d86c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/model-140000-qsh64.bin",
+   "s": 53283520,
+   "sha256": "22c5c9028fc4198abdb9729709e2bdbe95a9926b60ffe802a9b10f024916bea3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/truecase.vocab.bin",
+   "s": 6714,
+   "sha256": "8f08820984a128dccea16387b710a557486417eade895bc24db37a9ba6e97c7d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/checklist",
+   "s": 1307,
+   "sha256": "36ad937f276e8b878c7c4b349074e85e3f737789a6e1eaed839c985c2292f16a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/cnen.codec.bin",
+   "s": 1195957,
+   "sha256": "e340e583ea9aea0959eb056aaa4ad5ee4d4cd94a825c18367755b53904edccb8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/bpe_exclude.voc",
+   "s": 114,
+   "sha256": "2a89871cc4cb60f0af1cf56e8ecacbcdb1c37a6319e733b59812e539541b6e53",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/en.vocab.bin",
+   "s": 1859622,
+   "sha256": "e4dc58cd466e2fd1955e30274b4c92d5c4a506e0495deb69064e54104a325a6d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_url_domainName_suffix",
+   "s": 19,
+   "sha256": "d2789eb222aab09fffb6ea436ef0ac8bce768cdc144666a53ef6b3a33025e83a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_winpath_suffix",
+   "s": 79,
+   "sha256": "cee7de5774e717fa51f0b1edc4a3a747c71ad414ec233179aac64550e25f4e7c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_placeholder_url_domainName_suffix",
+   "s": 44,
+   "sha256": "ef6546bd07abec46085092776a9993a9e5299b3df4c4a17cd38058a4cb6c665b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_url_prefix",
+   "s": 32,
+   "sha256": "ebbc2ac13ea9a9ff6525fd6e5c0010147724e9e1e86d10350884d0098ccf664b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_emoji",
+   "s": 181974,
+   "sha256": "2ebb8f3d649dd3324c2e60255cd2a066740bef7fd3a3faf1f0e43d33c727937a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/engBiWord.dic",
+   "s": 5876,
+   "sha256": "f142eea16c288fe8b8b87053acd2122ac7a7e1c808f123b79e845d1ebda02177",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_linuxpath_suffix",
+   "s": 44,
+   "sha256": "eee9022f5998914456e53ca5cb029bfcdea731d7970978b89e6dd32daecfadf0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_prefix.en",
+   "s": 263,
+   "sha256": "589a163c3e64188eb0a26ad1b72f1466fa40bf02d8f92fc8976e0ae0d889a112",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/HONORIFICS",
+   "s": 366,
+   "sha256": "b8d272faf1f807e881b6258ce3d6bee690b9cd42c0005c0dad727b099e3df787",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/chnWordSegVocab",
+   "s": 1798807,
+   "sha256": "9904bd026067201b821de344ba1da385a1e93223daaf2bce721ab3f267d9e04f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_postfix",
+   "s": 17,
+   "sha256": "a3b86a8a80e0a82f091bd9c498aa937ab0804487a3f49a1e0588017a15c6ae24",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/engWord.dic",
+   "s": 28045,
+   "sha256": "79bab0f6e7a7bd68b6c6f416e1250b67b2eed4bdb70bb65d721d51c1c257ace8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_placeholder_url_prefix",
+   "s": 32,
+   "sha256": "ebbc2ac13ea9a9ff6525fd6e5c0010147724e9e1e86d10350884d0098ccf664b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/Dic/jieba.dict.utf8.bin",
+   "s": 1617607,
+   "sha256": "e0ce9d1ff3b3790f1044469465bc480923b5473561499ed3e7f2f7b4c7a0ff38",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/llmModel/model.cfg",
+   "s": 64,
+   "sha256": "72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/llmModel/model.npz",
+   "s": 273048446,
+   "sha256": "4aebd2fbbb7808afea6acfdd495f842a9d42d4b93fd11afebfeb56c2e901bafb",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/llmModel/tokenizer.txt",
+   "s": 2029087,
+   "sha256": "b709b23575b3ade39f7cd9e5b02c9d45ccd79882495ac1a3b555e2adec9598f1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_e2c/model.bin",
+   "s": 57735936,
+   "sha256": "e4ae8c5955bbe0fe366430b768e15059d3888d0108f497ae408ee907ac462dc5",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_e2c/checklist",
+   "s": 92,
+   "sha256": "4c9bd50914b0f43bd555870b2426e0baff24c7f34361d7f951ad08294da70386",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/nmt/transformer_e2c/model.dat",
+   "s": 1555880,
+   "sha256": "e7b8ab7dc479a609e28af6bf00e7460942628d5858b9090056ac81f3da707b63",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin",
+   "s": 23562001,
+   "sha256": "3c2b285ef0163974f3068497959d677aed8b7cc41cfbc28e4daeafc9b20be4a8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/cnn.onnx",
+   "s": 2371161,
+   "sha256": "8d09d16313d94f6c779481edeabb01bc7850cfcb4fc66a7bdd904e8ee620ab6e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/model-weight.npz",
+   "s": 47084051,
+   "sha256": "9af88bcd3377a47c4bf13b1ab1a8b92c128dbfd3a2286253735ea0bf747060d9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/conf.json",
+   "s": 2302,
+   "sha256": "1e210e300889329ae3b009cc1aaadc2bcfe8ecb44fbdde0b3c7573bea71ddaa0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/words.txt",
+   "s": 125831,
+   "sha256": "6b4be0f6383e6a8718f8b2ccd4274aaca517d441edf3789886335e5fff6e2e7f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/cnnblock/model.param",
+   "s": 401,
+   "sha256": "1e7b818d87ec1ebce130f03c104277c83af326598747434beccbfc803588678b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/asr/cnnblock/model.model",
+   "s": 2370568,
+   "sha256": "2bd6bbb1f2215fb0ca25ba21ea3346dffdd287497fbe8b7f320a3b5aa9f6c048",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/bf.bin",
+   "s": 192,
+   "sha256": "706fbccc5de8377feede9d0cf9eadddc279f148960d96e4082814148327588d7",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/zlog_miniapp.conf",
+   "s": 394,
+   "sha256": "9762bdd59ae8972f1f2b420b70cd92d6047ad59b18ebba80f7b5576891a536b8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/youdao_afe_lim.bin",
+   "s": 160,
+   "sha256": "8451e483b2f096b80f4dd6c7b7fa4dfbe5bf338a101c4b4bd1bd252016860368",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf",
+   "s": 398,
+   "sha256": "234c2dea2b26e0085d7669a980a0c3db9355cafdc6c1d207bdff59af6d89c2fb",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf",
+   "s": 402,
+   "sha256": "aa26561cd5465db946b6804dddb6927bf3d2d6712b20d2812e474e18fa41b378",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf",
+   "s": 398,
+   "sha256": "b52abbaeff26be947cf9354ef6970f65e7d0f7f5322ed851bd66447bfbbdcabd",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/yd_dbus_session.conf",
+   "s": 645,
+   "sha256": "54861d0dfa32847fcad882237caba57b64cfe2008f7bd0ab02e0aa81beeec6c0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/audiogain/youdao_player_lim.bin",
+   "s": 115,
+   "sha256": "f6a5f4f22492c011866f81d9b49451d6fe37d9023bea2781cdd69789976329e1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/poemrecite/poemrecite.json",
+   "s": 87,
+   "sha256": "98cec8c5a72c6bc5e67deb7f8b252aa01899216a22ca6e2e88620808caedab5a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/configs/speechasr/speechasr.json",
+   "s": 79,
+   "sha256": "1eb60e3bb7204e8fae416e44c9d42fcac6381f5ceab4e6b395d34b9747fe4b6a",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.so",
+   "t": "l",
+   "s": 24,
+   "to": "libopencv_imgproc.so.3.4",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.3",
+   "s": 370720,
+   "sha256": "b97ba5f279a6e9b768309b22c0883e8492ebf9526c02a01e89ed7e2177c6e72c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libpcre32.so.0.0.12",
+   "s": 165816,
+   "sha256": "cdf2b6ce2a93adf5dbfa4292ed55c1a170b6fe67798782e4c0578eec04fe1921",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base_dict.so",
+   "s": 71576,
+   "sha256": "bd9f4c8d8e5fb79db3b39f27c093e0c674e25282a1e3fc21c92ec08c07fe595a",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "s": 1716232,
+   "sha256": "c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.3",
+   "s": 2754952,
+   "sha256": "a91a8c9e970e6fc7b90f31478d376cf8c0c5b4b6d6cac1dd2e2c30f5fd07f976",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+   "s": 153512,
+   "sha256": "9bbc147ccc7f11d99e2d0d28871d4794c4d16b6c439649f839c057f57993c9b3",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libytts.so",
+   "s": 8328928,
+   "sha256": "1e758e85b05f217901eb2bdf35eda1bc52fd66310f3695500ea9bb827f199c30",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+   "s": 17453864,
+   "sha256": "0f50711fc20bed0f60a614204823d824ece99e7a41e1be09f0f3d809bed72b7c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4",
+   "t": "l",
+   "s": 23,
+   "to": "libopencv_core.so.3.4.3",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/cacert.pem",
+   "s": 222477,
+   "sha256": "6ed95025fba2aef0ce7b647607225745624497f876d74ef6ec22b26e73e9de77",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libfuzzy_search.so",
+   "s": 130032,
+   "sha256": "2bf7806f3720fbd4f7411d5e36bf913499fbd2ecb07ea44343e49418f37f991d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libfspTst_RK3326_Release.so",
+   "s": 118344,
+   "sha256": "dcc5df905486522c4d006b7f11ad0355f82661e72f254ce992c46d1610c801e1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_adapter.so",
+   "s": 247824,
+   "sha256": "7e69b35c81cad99fb6d3a90a0318123ab4c7bbec0a127f8ff894d280bf6fcf60",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libYoudaoStitch.so",
+   "s": 1062416,
+   "sha256": "04e8917ba6b28445c8493df83e3d10a3d968b4a19c8b0a7e642b837085f4ea6f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_db.so",
+   "s": 145304,
+   "sha256": "5ac71f754c96dadfb7ff938c5ab0000e86dc7de1b50a0fdf44333151b67cc39c",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base_controls.so",
+   "s": 14064,
+   "sha256": "104eae6457360cf60a298b41db590c1ff32a4e93075826421c78e5eee9e0efd8",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.so",
+   "t": "l",
+   "s": 28,
+   "to": "libopencv_objdetect.so.3.4.3",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so",
+   "s": 18520,
+   "sha256": "0476ba0df1bcddc1ab85cdcf339425fc939e841b52bc166932a0d76e5eb8187f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.so",
+   "t": "l",
+   "s": 21,
+   "to": "libopencv_core.so.3.4",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base.so",
+   "s": 968704,
+   "sha256": "295335c048e4581b2e0e5bd672383a29bd031ead416f77819762795c80032ef4",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so",
+   "s": 422384,
+   "sha256": "fa66966d965fd26ce1145a9d5d932a0041919411e6901b9b85ee7792e9074d5a",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libpcre32.so.0",
+   "s": 165816,
+   "sha256": "cdf2b6ce2a93adf5dbfa4292ed55c1a170b6fe67798782e4c0578eec04fe1921",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so",
+   "s": 464832,
+   "sha256": "5de9e0bb67ba41f84adfb23c1244369c4e7ab242c015dc4e2480fb7b76c84977",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libbf.so",
+   "s": 55488,
+   "sha256": "e31197106f56d7daaf6264ff93f5272c8dc1dd8249ece2442497c6c0eefcf8ad",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/.DS_Store",
+   "s": 6148,
+   "sha256": "bc59c43e590b726ea89eaababebcc1703e4e0a5b014a086b39201583fb2ba1f1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so",
+   "s": 18520,
+   "sha256": "8b1060a99f74d8e9a0b525f99d794c6e9d883388f6f0d39398599f94642f1867",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libmini-llm.so",
+   "s": 530352,
+   "sha256": "4560701c18a0c17907f1e49283ad1d37d7e2d188ad12f7aa2ecaae5d85d73bd2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so",
+   "s": 108456,
+   "sha256": "862e9f5dc0be017dd0986b6f17cf7941cea93059884a757c6a2a4d6e853bceea",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.so",
+   "t": "l",
+   "s": 26,
+   "to": "libopencv_imgcodecs.so.3.4",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencc.so",
+   "s": 219056,
+   "sha256": "b0c2958294ed65f23438e5700177acb896ace3e4f4f90592a11de15efa1848dd",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "s": 2026552,
+   "sha256": "ea4f9da4ece70c23d3bc8a5b49ee04399d853bf35f0378b40c9670e82dcb8de7",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4",
+   "t": "l",
+   "s": 28,
+   "to": "libopencv_objdetect.so.3.4.3",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_common_videoplayer.so",
+   "s": 26520,
+   "sha256": "fd2383d182358ce7c2bad5360d4309666dd7fe1c9020c1a36cb29e247baa185c",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so",
+   "s": 83864,
+   "sha256": "823b0be54be1e5a13e89c51a22076f36f2cdf1b377d63488308797b78b36cbc3",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/librknnrt.so",
+   "s": 4892776,
+   "sha256": "59f7b1a6f8acd952331954165f9a6f6e64d075914739885957c2b8e6d4849a3f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libcpr.so",
+   "s": 100248,
+   "sha256": "359a7d1d9cf599bf12ef8da1109e5c49a290ce70c0b57747afdde1981c8d1125",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyocr.so",
+   "s": 9865008,
+   "sha256": "8aa3cac221f04d7ad6315e419ac4241a9dc8b95f0acb3f40761739b862d43786",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyasr2.so",
+   "s": 17578016,
+   "sha256": "1ea0f5db6023d323b8d8ac9352f37e53ef4575f88623a58a386746fd211b0f27",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4",
+   "t": "l",
+   "s": 26,
+   "to": "libopencv_imgproc.so.3.4.3",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so",
+   "s": 161688,
+   "sha256": "7c4cc15cf2445ce2cbca6f9247b3a41b2a6450e4b2999fa3b06644b7fe2d21cd",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libpcre32.so",
+   "s": 104360,
+   "sha256": "266a4d600d8d2b715157e915e06e6bd974df5ddbcb6008b575613ca68308de3b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base_core.so",
+   "s": 1126672,
+   "sha256": "9bb76133b57c091c2731e6fba09269fe732fbf94e094b567c617eb62ef5817e8",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3",
+   "s": 3224520,
+   "sha256": "18223b35f27e5134333dbafc95d3b3c508274d0159f1c9d9d78156da6963530c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libmini-nmt.so",
+   "s": 2981024,
+   "sha256": "33c1b9e0afed40a0800b9ce907ada69fc264dd1528b07183e8678c55af165984",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4",
+   "t": "l",
+   "s": 28,
+   "to": "libopencv_imgcodecs.so.3.4.3",
+   "m": null
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_base_log.so",
+   "s": 30616,
+   "sha256": "6a8233bd1021fa72ca92f4d514737f0b09b13411636bc5e312c2d6d31256270d",
+   "mode": "0o755"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+   "s": 383064,
+   "sha256": "9775a5942e2e9d50dcdd5b46382f46c70487f9f9081013c430706e71c998dcce",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3",
+   "s": 3340160,
+   "sha256": "4ce7050a29306313fa45f80da76f83bb7e64d98bb94e290052d0253b5d681dee",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/frames_weight_h256_w256.npz",
+   "s": 14785482,
+   "sha256": "51a3e2ab7d16c2f648b0ac2aa16676f38897bc8da16ebdc4c0a332b6bea265fb",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/model-weight-hash.npz",
+   "s": 30729233,
+   "sha256": "66e3e6c6459a3373eb8d13e1ba3c47229a1b6160b7179b9c26dc9a92cd2f8ec4",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/conf.json",
+   "s": 2294,
+   "sha256": "b11df4bb854040beb38043c78598b2ba27605380fb39e12637217863007f44d6",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/vhuman_96x96_fp16.rknn",
+   "s": 24769639,
+   "sha256": "e8f6192485199dbf9711b16244b1eabb182ad3a8fa7f4d435c5c13d07496b9ae",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/scaling_frequency.sh.tmp",
+   "s": 9286,
+   "sha256": "a2fc3226d2e7db8f26f1ea3a04c42fa257c4d445ea035a35eb1a4c5c81cb3cd3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/cnnblock/model.param",
+   "s": 401,
+   "sha256": "1e7b818d87ec1ebce130f03c104277c83af326598747434beccbfc803588678b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/vhuman/cnnblock/model.model",
+   "s": 2370568,
+   "sha256": "2bd6bbb1f2215fb0ca25ba21ea3346dffdd287497fbe8b7f320a3b5aa9f6c048",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/localres/recording.json",
+   "s": 11538,
+   "sha256": "5362a6479bbf8f86fd32ae31bec568325d8cda4cd9c48ac042142a8c2dfcb4b0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/conf.json",
+   "s": 8647,
+   "sha256": "a45577518f005eedd979d759d3ce5e087abae99868e98242960f586ecdb5fffb",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_prosody_en_int8.uk.npz",
+   "s": 4385197,
+   "sha256": "0175c14572e5fec59cb092897063da0ffa66ec14c626bb9667cbcbee62ced7b1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/table.csv",
+   "s": 5396,
+   "sha256": "4602e03b1c445c51292e87aae5a9dc2fb2e73f78be6d3d4529209bbf30cc89e2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/sys.dic",
+   "s": 51401626,
+   "sha256": "307c81db180500bd9b677e3d5dccdb60ad2f8e4739fb00b523e29a73bb49f192",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/front_zh_singlealbert_g2p_prosody.mnn.bin.deletejb.serialize.multi_prosody_pos.merge_dyz_table",
+   "s": 8970586,
+   "sha256": "22e2bc7dc55c73928f51e730c75e97f9aabc8793e7905c620c9113308f55ac86",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/U+31xx.txt",
+   "s": 2543,
+   "sha256": "e0131f2782de6d6ce94efaca332e1a44dafa47b7662504e7d86604f7b06320ca",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/U+11xx.txt",
+   "s": 7910,
+   "sha256": "cc78a12c193d145e954ab6db35fac649849002a89ca74420a2d9ebde70245df5",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/rules.txt",
+   "s": 14803,
+   "sha256": "b7e6b3ddeec1b1406aac0ba98665da9921a2088faaf4843a1f8120e83c4ce33f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/engdict.dat",
+   "s": 3218349,
+   "sha256": "05c7333eb74a895d61ed5fba89f77ed6ec93f7dd89e3fb4675ce1d0129780654",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/rule.link",
+   "s": 77465,
+   "sha256": "a106c3dce8ad450d2a95d1abf0764f425f3c71529414b82d5ddc0297800d2498",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/Ordinal_concat.fst",
+   "s": 30716,
+   "sha256": "ad50196c6a34d0c9988cca7e4dacff6d5594ccf89b3c4b92c5b642b92eff24fb",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/engdict.dat.link",
+   "s": 3218349,
+   "sha256": "05c7333eb74a895d61ed5fba89f77ed6ec93f7dd89e3fb4675ce1d0129780654",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/en_ko.txt",
+   "s": 1258289,
+   "sha256": "12eb147528a0226f6f224c40a3b29feeafd912540ff41466cfcd7db0107bba85",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/england_engdict.dat.link",
+   "s": 3044249,
+   "sha256": "b78d10a93991c8a9c70210bff6e3c36eaf594357f5c46d201edd0f3612bb8eb5",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/unit_singular_concat.fst",
+   "s": 53640,
+   "sha256": "ac0ffa2d591caffa0cc9d04044d4fa6d978e39caa8c34f933195e6d1bd33269c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/abbr_concat.fst.bak",
+   "s": 11950,
+   "sha256": "8e8b76ecc46405a45ab8010aaa25577987f6ebb250455e44bc86418ca477b413",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/en_ko.txt.bin",
+   "s": 1253160,
+   "sha256": "bbf9c404794d255a32d8b6837e2efee64da53214785ee8b14707f80a92ec4628",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/tokens_jsut.txt",
+   "s": 133,
+   "sha256": "2f6130b6c968fddd103006e714f3d1011a6977da648476563881009839ca24c0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/phone_ids.txt",
+   "s": 187,
+   "sha256": "178b9e82c7e9570412cd36136db4dae5860fa4f7bd442c3a4a3632c204076588",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/Fraction_in_concat.fst",
+   "s": 83876,
+   "sha256": "ff78bcb558e5a2cd9ceaed1986b0ed1bb885de55b118ef485be9fc7454d572a1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/england_engdict.dat",
+   "s": 3044249,
+   "sha256": "b78d10a93991c8a9c70210bff6e3c36eaf594357f5c46d201edd0f3612bb8eb5",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model.uk.fst",
+   "s": 9909582,
+   "sha256": "0b85684ac2fb31f29e7b4ee2fd36942ba5e15158ba81254884e95cc8817912a7",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/abbr_concat.fst",
+   "s": 11894,
+   "sha256": "01c042d76932fef8bf2e68149166f72802de030d754b2ef0940161f042637000",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/eng_t2s.txt",
+   "s": 19,
+   "sha256": "487ae01837b9d699ff00900632bd9f742c1b49c83412cb6eefdc9c23e3d80532",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/unit_plural_concat.fst",
+   "s": 54340,
+   "sha256": "6b165c885ead6141dbac5218e0b6b241556cf6d243cbbb2c94f33eca000b69d3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_dyz_int8.npz",
+   "s": 3329187,
+   "sha256": "af2cae423b9502f0e119f5e4a5b16dd93bb160888d7e2e645dc39d16f1752a48",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/england_engdict_nowfst.dat.link",
+   "s": 2251867,
+   "sha256": "d03decd77b9310763e444f1f1679731c6a87b634bde875d104d6347fb71b1404",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/homographmodel.mnn.bin.uk",
+   "s": 261665,
+   "sha256": "99670cc279a9cfc875478d1b7f9cf473ab7ff27a4aaffa3071421a602e15a894",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/char_word_dict.bin.link",
+   "s": 6258463,
+   "sha256": "6fe723974bfd6ec5e04c30157caaa616b46d439df63d3b08fe44f0cc46e3bd34",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/char.bin",
+   "s": 262496,
+   "sha256": "1a3ade6a84c0e6b1cfbd04f3803f32aefe37139724359f2a6cc72abf68099b06",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/tn_rules.txt",
+   "s": 6715,
+   "sha256": "ef51c8b4e68eab38359de8e10248541914ab609ee02606a98975e7645c3b7be2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/tokens.txt",
+   "s": 240,
+   "sha256": "467cf6ea6af88f6980e1ea11a2543664620aaee0c17368619a8d92b86933141c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/Time_concat.fst",
+   "s": 36304,
+   "sha256": "53305a0dab16efea5e28252027fbdabf422069ec5499e788ed707a4802d70c9c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_homograph_int8.npz",
+   "s": 4407019,
+   "sha256": "fd12a008ace5bc6f07d4bbff27509182d5b2358ce3c82c639291be3e83c9d2f2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/homographmodel.mnn.bin.xcx.v4",
+   "s": 262459,
+   "sha256": "1e536ece2dc10818898fa8f7d312bf31ca6d20f4206990cc348500f8dcdc85a6",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/Date_new_concat.fst",
+   "s": 92944,
+   "sha256": "8dee06b020f4acd43244f5070eef0c9bccdd76c2fcc7280401d5480875d295b6",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/bert_prosody_eng.bin.uk",
+   "s": 14,
+   "sha256": "8dfc8ab412a6079a0fad8abdf1b57fbf19fbf6634997e462907c9fe9fa9dae24",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/bert_prosody_eng.bin.us",
+   "s": 14,
+   "sha256": "8dfc8ab412a6079a0fad8abdf1b57fbf19fbf6634997e462907c9fe9fa9dae24",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/char_word_dict.bin",
+   "s": 6258463,
+   "sha256": "6cdb6cb67f4a4f7e53ff6b34119008f2ae5286c6af2bcc3eaa981a75a70ecdb2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_multi_prosody_pos_int8.npz",
+   "s": 4565321,
+   "sha256": "053407f8f424644814c0ff79e5772de1b4b974cf8fcf2f47c1e2275d0837e5ca",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/decimal_concat.fst",
+   "s": 31728,
+   "sha256": "b894e6b3f7117119084185ee7d0f0ec286bdd7b6899c776968a0e4afb1b621b9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/patch.txt.bin",
+   "s": 968,
+   "sha256": "bf305977c7d0f49956c103ede2673d9169668d585bc431cc805cbe88d3d625f1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/idioms.txt",
+   "s": 2399,
+   "sha256": "74f29e73defe64ff1005d78f82ee2e461a0d869081f9f66198a256b51e4f755e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_dyz_int8.npz.link",
+   "s": 3329187,
+   "sha256": "af2cae423b9502f0e119f5e4a5b16dd93bb160888d7e2e645dc39d16f1752a48",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_multi_prosody_pos_int8.npz.link",
+   "s": 4565321,
+   "sha256": "053407f8f424644814c0ff79e5772de1b4b974cf8fcf2f47c1e2275d0837e5ca",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/rule",
+   "s": 77465,
+   "sha256": "a106c3dce8ad450d2a95d1abf0764f425f3c71529414b82d5ddc0297800d2498",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model.uk.fst.lnik",
+   "s": 9909582,
+   "sha256": "0b85684ac2fb31f29e7b4ee2fd36942ba5e15158ba81254884e95cc8817912a7",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/matrix.bin",
+   "s": 3792262,
+   "sha256": "0bc1006d5ca9ab9414600c5be7e315dc361622284c7d2e0fb87d4e263c69f0f9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/latex_rule.txt",
+   "s": 3220,
+   "sha256": "571d00560f40e74c423c11b0230d274d41c04057898de7fe3afea14a15d5d7ff",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_homograph_int8.npz.link",
+   "s": 4407019,
+   "sha256": "fd12a008ace5bc6f07d4bbff27509182d5b2358ce3c82c639291be3e83c9d2f2",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/vocabulary.txt",
+   "s": 361,
+   "sha256": "43dd0e958fa643dbbfce490306b291e48a0419fcc6fa3c7e3c6fca4ba5ba4e40",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/decimal_integer_concat.fst",
+   "s": 6420,
+   "sha256": "1dccf7d8bd76d24dba436cb66a4a484ec59de776fbe6c2dc032076922f3ecbb1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_homograph_int8.uk.npz",
+   "s": 4472285,
+   "sha256": "5c82939bf3a5b10d811b258489e8c4c61837fa24b1bd6b595908b68ccf79ff95",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/england_engdict_nowfst.dat",
+   "s": 2251867,
+   "sha256": "d03decd77b9310763e444f1f1679731c6a87b634bde875d104d6347fb71b1404",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/digit_kmbt_concat.fst",
+   "s": 7332,
+   "sha256": "581f6ba256c5c3a61857de050d5abcc1da118c364f53045ffdbd7a5b580eab46",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_homograph_int8.uk.npz.link",
+   "s": 4472285,
+   "sha256": "5c82939bf3a5b10d811b258489e8c4c61837fa24b1bd6b595908b68ccf79ff95",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/currency_unit_singular_concat.fst",
+   "s": 60772,
+   "sha256": "b18b91d1ec034196854102e9aea7869d345d0e7156a467451bea16c9d072193b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/currency_unit_plural_concat.fst",
+   "s": 57636,
+   "sha256": "ec943d672122d86634410e2d09d2d69f7cd145fb08696cc5679a7b20932f6977",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/model_prosody_en_int8.us.npz",
+   "s": 4385197,
+   "sha256": "0175c14572e5fec59cb092897063da0ffa66ec14c626bb9667cbcbee62ced7b1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/unk.dic",
+   "s": 3026,
+   "sha256": "b4fe2f513880407eea4937bdc713c7f11bd3475d052b9a57bad7496677fd00d8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/sys.dic",
+   "s": 41211294,
+   "sha256": "7343b65a8ed316c5dc20b5ce645779decb49caeaa9f0503e92cdac1f33b169ab",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/rewrite.def",
+   "s": 2479,
+   "sha256": "b498893b6cdd7d7d3bb6f56e34efa3d848a31d384d3225c6971439a6f63b2739",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/model.bin",
+   "s": 10583428,
+   "sha256": "280f55219aef084b97d0545861a92e488fff048ce81ed3be5dce9dda3198c9e9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/char.bin",
+   "s": 262560,
+   "sha256": "3d23b2d8f416f2c04f16cef28a1733f6634d0db004bb164d95ea88df3c6fe8db",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/dicrc",
+   "s": 1419,
+   "sha256": "f8451a62428211d5af66ec59adf918ac9e4766e4f6c59da1a149c547c08f5df8",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/pos-id.def",
+   "s": 1550,
+   "sha256": "650137376848e2fdafa6c73583bab85d1a90409859a56f6d89acc3caa0fe88b9",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/right-id.def",
+   "s": 114511,
+   "sha256": "7827bb62ffb6674ccc1badde69b172b69b97533da2d813c1d357179cf3f32959",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/matrix.bin",
+   "s": 20585296,
+   "sha256": "e558a8064721b4492c465f9ed55dabd5655257b63bbe68fb15bf7d054bb5a7cc",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/left-id.def",
+   "s": 76393,
+   "sha256": "1069548642547be316a56c8c7af641855f2611f9ee22b63ebb8bede55767f1d0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/mecab-darts/unk.dic",
+   "s": 1530,
+   "sha256": "14a1ab48d74934c333f64b1ba510503b51cc0d169e21124a99ffff2e26a44240",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_64.rknn",
+   "s": 5675813,
+   "sha256": "7d939b7f0caf56968fda299a10a83b2c75f71c4e3b1fed2f27a6a62369c8d981",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaokai/voc_en_youxiaokai_20221117_24k_fp16_2d.rknn",
+   "s": 2343489,
+   "sha256": "2bac1a369d4c073f6c28efcdc969581d2c9fba768fb0f597fa490a37cd128f6b",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_512.rknn",
+   "s": 7998057,
+   "sha256": "23d7f8d5e5a899b16cd20fb5085fb857505eb3be68d2e2a35b920405a0416585",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_192.rknn",
+   "s": 6346729,
+   "sha256": "b7331f6a1609cf382d78cb890795d0f529de2e0a6ae03d18de924645351205ea",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaokai/am_dec_en_youxiaokai_20221117_int8_256.rknn",
+   "s": 4984907,
+   "sha256": "4aa0fb3b028f3e31f60aea32c5c3634ea11be74a788a6844cbaed9a797ca28c5",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaoke/voc_en_youxiaoke_20220715_24k_fp16_2d.rknn",
+   "s": 2344705,
+   "sha256": "ce826ed7d9c2662f1d385dc672916f8351c563089227e02427a4639108b2781f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_512.rknn",
+   "s": 6758023,
+   "sha256": "77b757e77fb45e229b278c9ad60e7ce05ecc998e9fb14d44b114a3fe67640a24",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_192.rknn",
+   "s": 5979143,
+   "sha256": "3dcc7aa73484e825352da6795e104f08264a466ca2b543e5c2ae785412b0e3ae",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_64.rknn",
+   "s": 5659330,
+   "sha256": "d73ab3484ae439202abcc07ee3aea89934cf70d2e8777d5d44dd745a0043e832",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/en_youxiaoke/am_dec_en_youxiaoke_20230104_int8_256.rknn",
+   "s": 5137356,
+   "sha256": "744bbddcedc4354e2ca262763f61572c63f3efe28de10e142eccdaf82cdca2f0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_64.rknn",
+   "s": 10351881,
+   "sha256": "7900e9a4feeb353bef3b7d9f6545246c6ff8667522a06ef3fe62dd9d63a9cc06",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/ko_youxiaoshan/file",
+   "s": 335,
+   "sha256": "87ecd6df333c44dfe97a7a1a1169710e24b08645852b8a2a3e8d3bfb96d70ca0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_192.rknn",
+   "s": 10514189,
+   "sha256": "22455e3d06d996e536852ab155f03ac3ec574e4038a0228d91cc65cf03b0cb9c",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/ko_youxiaoshan/voc_ko_24k_fp16_2d.rknn",
+   "s": 2344705,
+   "sha256": "c2074b754d2cc78cebfde1b02b7b8496b34708f221eae9f06cb4752ec85a5c22",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_512.rknn",
+   "s": 10931789,
+   "sha256": "049384dfef2fbac0c272a23292bca4dfd7f46db550d8249d350ee2f85cd69f31",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/ko_youxiaoshan/am_dec_ko_youxiaoshan_int8_256.rknn",
+   "s": 9263730,
+   "sha256": "022c5d5f56537101ba1619a3a16204575ee67267dce01485d8ae3bdfd482a45d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaopi/npu_voc140_cn_youxiaopi_24k_float16_20240605.rknn",
+   "s": 2341569,
+   "sha256": "35e4b2c96bee7beba33749d7adf09f8c2aee37acb03179e0108e8375d9b1f562",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaopi/am_dec_cn_youxiaopi_20240605_int8_256.rknn",
+   "s": 5137292,
+   "sha256": "3773fe76a0cce6eccfbda3a2a19555e815a528879af035c38e133e05ca4fc775",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_64.rknn",
+   "s": 5573411,
+   "sha256": "6e4e2ba5507374b95febf13fee91d5c95232497a4057f6466cac19ab51de50be",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_512.rknn",
+   "s": 6659431,
+   "sha256": "6a143ba53765601ceafc44fc740f37a7ce6d3d7fbae3e5317e80810cedddfe88",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_192.rknn",
+   "s": 5887911,
+   "sha256": "1513ec2fac874e69e9a7961ebc81bcc29b2ac84121503414d1a5e3091f6630f1",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/jp_youxiaoying/voc_jp_youxiaoying_20221117_24k_fp16_2d.rknn",
+   "s": 2341569,
+   "sha256": "4dac25c8e106028741b35cce1eee3e1f24c62baf367b6971d58d8bcdb533eef0",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/jp_youxiaoying/am_enc_jp_1117_int8_512.rknn",
+   "s": 11030156,
+   "sha256": "becfe994413067eefea119831a68fcece0337c6587f5318b7a282fb56be4c415",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/jp_youxiaoying/am_enc_jp_1117_int8_64.rknn",
+   "s": 10326152,
+   "sha256": "1c1e6a6a8ca17be376f2820d1cb1beb6d093c1e58c3a408e6bd312d8a81ea04e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/jp_youxiaoying/am_enc_jp_1117_int8_192.rknn",
+   "s": 10538444,
+   "sha256": "31db47175c75cab45858036702945862f75f6a1fd9cb7024dce07887668c555f",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/jp_youxiaoying/am_dec_jp_1117_int8_256.rknn",
+   "s": 9263730,
+   "sha256": "9662da9843e325e0911aadeb30cfb67ab5b03fcb7104b74afb61253e83510450",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_64.rknn",
+   "s": 5573411,
+   "sha256": "305ae66f5f787dc6e061bd5332a1ca6765910704f2e5a1dbe139c9a2013af044",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_512.rknn",
+   "s": 6659431,
+   "sha256": "4198d468a7eed57383982dcbcf0f4e498c4bba1731185dd3d962c2f73059cb8d",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaoqin/am_dec_cn_youxiaoqin_20230208_int8_256.rknn",
+   "s": 5137292,
+   "sha256": "fd24d8ddd63aa218453b1befef94739ec50fa959fae602969d66d98acedbb70e",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaoqin/voc_cn_youxiaoqin_20220620_24k_fp16_2d.rknn",
+   "s": 2344705,
+   "sha256": "532c559702dc502015ce5bc71930ae8a8ba2089eaef1591803df654c294eefb3",
+   "mode": "0o644"
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/tts/Fontsyd/model/cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_192.rknn",
+   "s": 5887911,
+   "sha256": "a9e98c44a2d3ad9722becc4c3702e55b2becf36147fab4381c44099097162a78",
+   "mode": "0o644"
+  },
+  {
+   "p": "usr/share/.font_cache",
+   "s": 33,
+   "sha256": "734247242e22889ef670127480ef4985385afa6c90771256dc0df5846b97b071",
+   "mode": "0o444"
+  },
+  {
+   "p": "usr/share/zoneinfo/iso3166.tab",
+   "s": 4463,
+   "sha256": "04c87fc98ecc5e9f03304cbbd636ab157dc8252369c2e132223228d872945c3e",
+   "mode": "0o644"
+  },
+  {
+   "p": "usr/share/zoneinfo/zone1970.tab",
+   "s": 17835,
+   "sha256": "1019220a999e8a8ef71105c297b4fd9461414f5f4d27058fc3cb6a9027344112",
+   "mode": "0o644"
+  },
+  {
+   "p": "usr/share/zoneinfo/zone.tab",
+   "s": 19321,
+   "sha256": "db0cec68e09f62e86133166c14ef72d5c9003e00f8bb305f6df7fae17575a965",
+   "mode": "0o644"
+  },
+  {
+   "p": "usr/share/zoneinfo/posix/Asia/Shanghai",
+   "s": 561,
+   "sha256": "64ffc2e43a94435a043c040d1d3af7e92d031adc78e7737af1861baa4eeef3e6",
+   "mode": "0o644"
+  },
+  {
+   "p": "usr/share/zoneinfo/right/Asia/Shanghai",
+   "s": 1110,
+   "sha256": "03172f685f99888d8082403dce4b9a817c85b8bd0898dac466ae0b360b0703f8",
+   "mode": "0o644"
+  }
+ ],
+ "fonts_summary": {
+  "count": 41,
+  "bytes": 89813656,
+  "ext": {
+   ".ttf": 32,
+   ".otf": 6,
+   ".txt": 2,
+   ".xml": 1
+  }
+ },
+ "hash_check": {
+  "oem/YoudaoDictPen/output/ResourceManager": {
+   "inventory": "0d8643f1b1e729d2bac6a4e19433e2d4679f2d937677923fa708fca5a2a46d25",
+   "live": "0d8643f1b1e729d2bac6a4e19433e2d4679f2d937677923fa708fca5a2a46d25",
+   "match": true
+  },
+  "oem/YoudaoDictPen/output/SoundPlayer": {
+   "inventory": "cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140",
+   "live": "cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140",
+   "match": true
+  },
+  "oem/YoudaoDictPen/output/SoundRecord": {
+   "inventory": "e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6",
+   "live": "e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6",
+   "match": true
+  },
+  "oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so": {
+   "inventory": "7c4cc15cf2445ce2cbca6f9247b3a41b2a6450e4b2999fa3b06644b7fe2d21cd",
+   "live": "7c4cc15cf2445ce2cbca6f9247b3a41b2a6450e4b2999fa3b06644b7fe2d21cd",
+   "match": true
+  }
+ },
+ "fonts_xml": {
+  "sha256": "ee4d51e54f1153b993e9cd4c7188be96ee73e856061bfac82ff4583ec7ae9f7b",
+  "families": 59,
+  "named_families": 32,
+  "font_refs": 72,
+  "missing_files": [
+   "NotoSansMalayalam-Regular.ttf"
+  ],
+  "unreferenced_font_files": [
+   "Castoro-Italic.ttf",
+   "NotoSans-BoldItalic.ttf",
+   "NotoSans-Italic.ttf"
+  ]
+ },
+ "local_packages": {
+  "version": "4.8.7",
+  "packages": 33,
+  "categories": {
+   "GUIDE": 1,
+   "SETTING": 1,
+   "TOP_PANEL": 1,
+   "IM_PANEL_DICT": 1,
+   "USER_CENTER": 1,
+   "APPSTORE": 1,
+   "PARENTCONTROL": 1,
+   "MEDIAPLAYER": 1,
+   "VIDEOPLAYER": 1,
+   "RECORD_SERVICES": 1,
+   "SCAN_QA": 1,
+   "LISTENING": 1,
+   "SPELL": 1,
+   "REPEAT_AFTER": 1,
+   "TEXT_MEMORY": 1,
+   "WORD_BOOK": 1,
+   "HISTORY": 1,
+   "ESSAY_CHECKER": 1,
+   "TEXTBOOK": 1,
+   "RECITER": 1,
+   "TRANSLATOR": 1,
+   "CHINESEBOOK": 1,
+   "CLOUDDISK": 1,
+   "Hi_Echo": 1,
+   "LITTLE_P": 1,
+   "StudyGroup": 1,
+   "AI_CAMERA": 1,
+   "DICTATION": 1,
+   "NEWTEXTBOOK": 1,
+   "PHOTOGRAPH_READING": 1,
+   "youdao_openear": 1,
+   "CHINESE_ARTICLE": 1,
+   "MATHBOOK": 1
+  },
+  "system_app": 33,
+  "important": 3,
+  "path_not_in_presetpkgs": [],
+  "presetpkgs_not_listed": [
+   "8001680085293935.amr",
+   "8001680774523517.amr",
+   "8080212483527402.amr",
+   "8080272808953200.amr"
+  ]
+ }
+}

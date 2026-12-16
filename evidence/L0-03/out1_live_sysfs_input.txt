@@ -1,0 +1,496 @@
+=== uname
+Linux <pen-host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+=== cmdline
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+=== dev fb and dri
+ls: cannot access '/dev/fb*': No such file or directory
+/dev/dri:
+total 0
+crw-rw---- 1 root root 226,   0 Dec 15 22:22 card0
+crw-rw---- 1 root root 226,   1 Dec 15 22:22 card1
+crw-rw---- 1 root root 226, 128 Dec 15 22:22 renderD128
+crw-rw---- 1 root root 226, 129 Dec 15 22:22 renderD129
+=== sys class graphics
+ls: cannot access '/sys/class/graphics': No such file or directory
+=== sys class backlight
+total 0
+lrwxrwxrwx 1 root root 0 Dec 16 00:37 backlight -> ../../devices/platform/backlight/backlight/backlight
+-- /sys/class/backlight/backlight
+brightness=255 
+max_brightness=255 
+actual_brightness=255 
+type=raw 
+device/uevent=DRIVER=pwm-backlight OF_NAME=backlight OF_FULLNAME=/backlight OF_COMPATIBLE_0=pwm-backlight OF_COMPATIBLE_N=1 MODALIAS=of:NbacklightT(null)Cpwm-backlight 
+real=/sys/devices/platform/backlight
+device_files=backlight driver driver_override modalias of_node power subsystem supplier:platform:ff230030.pwm supplier:regulator:regulator.0 uevent 
+=== sys class drm
+/sys/class/drm/card0 -> /sys/devices/platform/display-subsystem/drm/card0
+/sys/class/drm/card0-DSI-1 -> /sys/devices/platform/display-subsystem/drm/card0/card0-DSI-1
+/sys/class/drm/card0-Writeback-1 -> /sys/devices/platform/display-subsystem/drm/card0/card0-Writeback-1
+/sys/class/drm/card1 -> /sys/devices/platform/ff300000.npu/drm/card1
+/sys/class/drm/renderD128 -> /sys/devices/platform/display-subsystem/drm/renderD128
+/sys/class/drm/renderD129 -> /sys/devices/platform/ff300000.npu/drm/renderD129
+/sys/class/drm/version -> /sys/class/drm/version
+/sys/class/drm/card0-DSI-1/status=connected 
+/sys/class/drm/card0-DSI-1/enabled=enabled 
+/sys/class/drm/card0-DSI-1/modes=480x960 
+/sys/class/drm/card0-DSI-1/dpms=Off 
+edid_bytes=0
+=== card0 uevent
+DRIVER=rockchip-drm
+OF_NAME=display-subsystem
+OF_FULLNAME=/display-subsystem
+OF_COMPATIBLE_0=rockchip,display-subsystem
+OF_COMPATIBLE_N=1
+MODALIAS=of:Ndisplay-subsystemT(null)Crockchip,display-subsystem
+=== drm version
+drm 1.1.0 20060810
+=== debugfs dri
+0
+1
+128
+129
+-- /sys/kernel/debug/dri/0/name
+rockchip dev=display-subsystem unique=display-subsystem
+-- /sys/kernel/debug/dri/0/clients
+             command   pid dev master a   uid      magic
+             miniapp   222   0   y    y     0          0
+-- /sys/kernel/debug/dri/0/framebuffer
+framebuffer[127]:
+	allocated by = miniapp
+	refcount=2
+	format=AR24 little-endian (0x34325241)
+	modifier=0x0
+	size=480x960
+	layers:
+		size[0]=480x960
+		pitch[0]=1920
+		offset[0]=0
+		obj[0]:
+			name=0
+			refcount=3
+			start=001001c2
+			size=1843200
+			imported=no
+framebuffer[125]:
+	allocated by = miniapp
+	refcount=1
+	format=AR24 little-endian (0x34325241)
+	modifier=0x0
+	size=480x960
+	layers:
+		size[0]=480x960
+		pitch[0]=1920
+=== proc fb
+cat: /proc/fb: No such file or directory
+=== input devices
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="rk805 pwrkey"
+P: Phys=rk805_pwrkey/input0
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+U: Uniq=
+H: Handlers=kbd event0 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0001 Product=0001 Version=0100
+N: Name="lcd_gamma"
+P: Phys=
+S: Sysfs=/devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=0
+B: EV=3
+B: KEY=1000000 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="adc-keys"
+P: Phys=adc-keys/input0
+S: Sysfs=/devices/platform/adc-keys/input/input2
+U: Uniq=
+H: Handlers=kbd event2 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000 0
+
+I: Bus=0000 Vendor=0001 Product=0001 Version=0100
+N: Name="led_control"
+P: Phys=
+S: Sysfs=/devices/platform/led_control/input/input3
+U: Uniq=
+H: Handlers=event3 
+B: PROP=0
+B: EV=3
+B: KEY=40 0 0
+
+I: Bus=0018 Vendor=0000 Product=0000 Version=0000
+N: Name="hyn_ts"
+P: Phys=
+S: Sysfs=/devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+U: Uniq=
+H: Handlers=event4 dmcfreq 
+B: PROP=2
+B: EV=b
+B: KEY=420 0 0 0 0 0
+B: ABS=265800000000000
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="Typec_Headphone"
+P: Phys=typec/input0
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0021/input/input5
+U: Uniq=
+H: Handlers=event5 
+B: PROP=0
+B: EV=21
+B: SW=4
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor_wakeup"
+P: Phys=
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+U: Uniq=
+H: Handlers=event6 
+B: PROP=0
+B: EV=3
+B: KEY=8000 0 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor_xyz"
+P: Phys=
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+U: Uniq=
+H: Handlers=event7 
+B: PROP=0
+B: EV=9
+B: ABS=7
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor_orient"
+P: Phys=
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+U: Uniq=
+H: Handlers=event8 
+B: PROP=0
+B: EV=9
+B: ABS=38
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="fake-keys"
+P: Phys=fake-keys/input0
+S: Sysfs=/devices/virtual/input/input9
+U: Uniq=
+H: Handlers=kbd event9 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=200000000000000 0 0 0
+
+=== dev input
+total 0
+drwxrwxrwx 2 root root    260 Dec 15 22:22 by-path
+crw-rw-rw- 1 root root 13, 64 Jan  1  1970 event0
+crw-rw-rw- 1 root root 13, 65 Dec 15 22:22 event1
+crw-rw-rw- 1 root root 13, 66 Dec 15 22:22 event2
+crw-rw-rw- 1 root root 13, 67 Dec 15 22:22 event3
+crw-rw-rw- 1 root root 13, 68 Dec 15 22:22 event4
+crw-rw-rw- 1 root root 13, 69 Dec 15 22:22 event5
+crw-rw-rw- 1 root root 13, 70 Dec 15 22:22 event6
+crw-rw-rw- 1 root root 13, 71 Dec 15 22:22 event7
+crw-rw-rw- 1 root root 13, 72 Dec 15 22:22 event8
+crw-rw-rw- 1 root root 13, 73 Dec 15 22:22 event9
+--- by-path
+total 0
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 Typec_Headphone -> /dev/input/event5
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 adc-keys -> /dev/input/event2
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 fake-keys -> /dev/input/event9
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 gsensor_orient -> /dev/input/event8
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 gsensor_wakeup -> /dev/input/event6
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 gsensor_xyz -> /dev/input/event7
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 hyn_ts -> /dev/input/event4
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 lcd_gamma -> /dev/input/event1
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 led_control -> /dev/input/event3
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 platform-gsensor_wakeup-event -> /dev/input/event6
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 rk805-pwrkey -> /dev/input/event0
+--- by-id
+ls: cannot access '/dev/input/by-id': No such file or directory
+=== evdev4 sysfs
+name=hyn_ts 
+phys= 
+uniq= 
+id/bustype=0018 
+id/vendor=0000 
+id/product=0000 
+id/version=0000 
+dev=cat: /sys/class/input/input4/dev: No such file or directory 
+capabilities/ev=b 
+capabilities/abs=265800000000000 
+capabilities/key=420 0 0 0 0 0 
+capabilities/prop=cat: /sys/class/input/input4/capabilities/prop: No such file or directory 
+=== input4 uevent
+PRODUCT=18/0/0/0
+NAME="hyn_ts"
+PROP=2
+EV=b
+KEY=420 0 0 0 0 0
+ABS=265800000000000
+MODALIAS=input:b0018v0000p0000e0000-e0,1,3,k145,14A,ra2F,30,32,35,36,39,mlsfw
+=== normalize name map
+/sys/class/input/input0 name=rk805 pwrkey
+/sys/class/input/input1 name=lcd_gamma
+/sys/class/input/input2 name=adc-keys
+/sys/class/input/input3 name=led_control
+/sys/class/input/input4 name=hyn_ts
+/sys/class/input/input5 name=Typec_Headphone
+/sys/class/input/input6 name=gsensor_wakeup
+/sys/class/input/input7 name=gsensor_xyz
+/sys/class/input/input8 name=gsensor_orient
+/sys/class/input/input9 name=fake-keys
+=== i2c 1-001a
+driver
+input
+modalias
+name
+of_node
+power
+subsystem
+supplier:i2c:0-0020
+supplier:platform:ff260000.gpio
+supplier:regulator:regulator.11
+uevent
+driver=../../../../../bus/i2c/drivers/hyn_ts
+name=hyn_ts
+modalias=of:NhynitronT(null)Chynitron,hyn_ts
+=== hyn custom attrs
+=== input event daemon conf
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+570s = hal-screen down
+600s = len_onoff.sh off; hal-screen off; freq_adj low
+1200s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+
+[Extend]
+gsensor = /usr/bin/runGsorChger
+
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+=== init S99
+#! /bin/sh
+
+[ -f /usr/bin/input-event-daemon ] || exit 0
+
+pcba=`get_pcba_version`
+
+start() {
+	if [ "$pcba" == "Dictpen2.0_V4" ] ;then
+		cp /etc/input-event-daemon_V4.conf /data/cfg/input-event-daemon.conf
+	elif [ "" != "`echo $pcba | grep Cherry_V0`" ] ;then
+		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+	elif [ "" != "`echo $pcba | grep Cherry-3566`" ] || [ `get_pcba_version` == "Kiwi-3566_V0" ] ;then
+		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Almond_V0" ];then
+		echo 25 > /sys/devices/platform/fdd40000.i2c/i2c-0/0-005c/ndt_mod_sleep_cycle
+        cp /etc/input-event-daemon_Almond.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Melon_V0" ];then
+        cp /etc/input-event-daemon_Melon_pro.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Olive_V0" ];then
+        cp /etc/input-event-daemon_Olive.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Orange_V0" ];then
+        cp /etc/input-event-daemon_Orange.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Y02_V0" ];then
+		hw_id=$(cat /sys/devices/platform/ff730000.saradc/iio:device0/in_voltage2_raw)
+		if [ $hw_id -ge 300 ] && [ $hw_id -le 400 ]; then
+			#for Y02 dvt2
+			cp /etc/input-event-daemon_Y02_dvt2.conf /data/cfg/input-event-daemon.conf
+		else
+			cp /etc/input-event-daemon_Y02.conf /data/cfg/input-event-daemon.conf
+		fi
+    elif [ "$pcba" == "RK3562_Y02-1_V0" ];then
+		hw_id=$(cat /sys/devices/platform/ff730000.saradc/iio:device0/in_voltage2_raw)
+		if [ $hw_id -ge 300 ] && [ $hw_id -le 400 ]; then
+			#for Y02 dvt2
+			cp /etc/input-event-daemon_Y02-1_dvt2.conf /data/cfg/input-event-daemon.conf
+		else
+			cp /etc/input-event-daemon_Y02-1.conf /data/cfg/input-event-daemon.conf
+		fi
+    elif [ "$pcba" == "RK3562_Y03_V0" ];then
+        cp /etc/input-event-daemon_Y03.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3326S_Y05_V0" ];then
+        cp /etc/input-event-daemon_Y05.conf /data/cfg/input-event-daemon.conf
+	elif [ "$pcba" == "RK3562_Y07_V0" ];then
+        cp /etc/input-event-daemon_Y07.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Popcorn_V0" ];then
+        cp /etc/input-event-daemon_Popcorn.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Cherry-3566_V0" ];then
+		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Cherry_V0" ];then
+		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Apollo_V0" ] || [ "$pcba" == "Apollo_Pro_V0" ]; then
+		cp /etc/input-event-daemon_Apollo.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Cherry_Cvitek_1826_V0" ] || [ "${pcba}" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba}" == "CV1826_Melon_V0" ]; then
+		cp /etc/input-event-daemon_Coco.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Plum_V0" ]; then
+		cp /etc/input-event-daemon_Plum.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Exam_V0" ]; then
+		cp /etc/input-event-daemon_Exam.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "PineApple_V0" ]; then
+		cp /etc/input-event-daemon_Pineapple.conf /data/cfg/input-event-daemon.conf
+=== leds
+mmc0::
+=== backlight raw files
+/sys/class/backlight/backlight/actual_brightness=255 
+/sys/class/backlight/backlight/bl_power=4 
+/sys/class/backlight/backlight/brightness=255 
+/sys/class/backlight/backlight/max_brightness=255 
+/sys/class/backlight/backlight/scale=linear 
+/sys/class/backlight/backlight/type=raw 
+/sys/class/backlight/backlight/uevent=
+=== pwm
+pwmchip0
+device
+export
+npwm
+power
+subsystem
+uevent
+unexport
+=== dt base
+#address-cells
+#size-cells
+adb_mtp_notify
+adc-keys
+aliases
+arm-pmu
+backlight
+bus-soc
+charge-animation
+chosen
+clock-controller@ff100000
+clocks
+compatible
+cpu0-opp-table
+cpuinfo
+cpus
+csi2-dphy0
+csi2-dphy0-hw@ff3c0000
+csi2-dphy1-hw@ff3d0000
+csi2-dphy3
+debug@fed90000
+dfi@ff4c0000
+display-subsystem
+dma-controller@ff990000
+dma-controller@ff9a0000
+dmc
+dmc-opp-table
+dsi@ffb10000
+fiq-debugger
+firmware
+gpu-opp-table
+gpu@ff320000
+i2c@ff200000
+i2c@ffa00000
+i2c@ffa10000
+i2c@ffa20000
+i2c@ffa30000
+i2c@ffa40000
+interrupt-controller@fe901000
+interrupt-parent
+iommu@ff30a000
+iommu@ff340800
+iommu@ff36f000
+iommu@ff3e0800
+iommu@ff3f7f00
+iommu@ff407e00
+iommu@ff440f00
+iommu@ff450480
+isp@ff3f0000
+jpegd@ff450000
+=== dt backlight
+brightness-levels
+compatible
+default-brightness-level
+name
+phandle
+pwms
+pwm-backlight
+/proc/device-tree/backlight/brightness-levels:  00 00 00 00 00 00 00 01 00 00 00 02 00 00 00 03  00 00 00 04 00 00 00 05 00 00 00 06 00 00 00 07  00 00 00 08 00 00 00 09 00 00 00 0a 00 00 00 0b  00 00 00 0c 00 00 00 0d 00 00 00 0e 00 00 00 0f  00 
+/proc/device-tree/backlight/compatible=pwm-backlight
+/proc/device-tree/backlight/default-brightness-level:  00 00 00 3c 
+/proc/device-tree/backlight/name=backlight
+/proc/device-tree/backlight/phandle:  00 00 00 b9 
+/proc/device-tree/backlight/pwms:  00 00 00 d5 00 00 00 00 00 00 61 a8 00 00 00 00 
+=== dt dsi
+#address-cells
+#size-cells
+clock-names
+clocks
+compatible
+interrupts
+name
+panel@0
+phy-names
+phys
+ports
+reg
+reset-names
+resets
+rockchip,grf
+rockchip,lane-rate
+status
+compatible=rockchip,rk3562-mipi-dsi
+status=okay
+sh: can't open /proc/device-tree/dsi@ffb10000/panel@0/status: no such file
+panel@0/compatible=simple-panel-dsi
+panel@0/status=
+=== dt i2c1 hyn
+#address-cells
+#size-cells
+clock-frequency
+clock-names
+clocks
+compatible
+hynitron@1a
+interrupts
+name
+pinctrl-0
+pinctrl-names
+reg
+status
+=== fd users
+1070 input_subsytem_ -> /dev/input/event5
+1391 input-event-dae -> /dev/input/event1
+1391 input-event-dae -> /dev/input/event2
+1391 input-event-dae -> /dev/input/event3
+1391 input-event-dae -> /dev/input/event4
+1391 input-event-dae -> /dev/input/event9
+222 miniapp -> /dev/dri/card0
+222 miniapp -> /dev/dri/card1
+222 miniapp -> /dev/input/event0
+222 miniapp -> /dev/input/event2
+222 miniapp -> /dev/input/event3
+222 miniapp -> /dev/input/event4
+222 miniapp -> /dev/input/event8
+483 CaptureFrame -> /dev/input/event3
+=== done

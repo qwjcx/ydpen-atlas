@@ -1,0 +1,144 @@
+# fw_dump/meta/dmesg.txt (SNAP-2026-12-15) selected lines, numbered
+77: [    0.304677] thermal_sys: Registered thermal governor 'step_wise'
+78: [    0.304862] cpuidle: using governor menu
+117: [    0.368777] rockchip-thermal ffa70000.tsadc: tsadc is probed successfully!
+179: [    0.470341] rk808-rtc rk808-rtc: registered as rtc0
+180: [    0.471042] rk808-rtc rk808-rtc: setting system clock to 2026-12-15T14:22:49 UTC (1797344569)
+338: [    0.704990] rk817-charger rk817-charger: DMA mask not set
+339: [    0.705038] rk817-charger rk817-charger: power_dc2otg missing!
+340: [    0.710158] rk817-codec rk817-codec: rk817_probe: chip_name:0x81, chip_ver:0x75
+341: [    0.713965] led_control_probe() led control wakeup-source=1 and debounce-interval=1
+342: [    0.714075] input: led_control as /devices/platform/led_control/input/input3
+343: [    0.714513] led_control_probe() can not get hall-down gpio
+344: [    0.715031] rk817-battery rk817-battery: DMA mask not set
+345: [    0.715054] rk817_battery_probe<4079> ===>
+346: [    0.718069] rk817-bat: bat_type_res len 4, size 1
+347: [    0.718085] rk817-battery rk817-battery: choose bat type 0, reason: adc value 582, res value 585, diff 3(30)
+348: [    0.718098] OCV[0]: 3400
+349: [    0.718103] OCV[1]: 3666
+350: [    0.718107] OCV[2]: 3682
+351: [    0.718111] OCV[3]: 3709
+352: [    0.718116] OCV[4]: 3737
+353: [    0.718120] OCV[5]: 3760
+354: [    0.718124] OCV[6]: 3786
+355: [    0.718128] OCV[7]: 3806
+356: [    0.718132] OCV[8]: 3826
+357: [    0.718137] OCV[9]: 3849
+358: [    0.718141] OCV[10]: 3877
+359: [    0.718145] OCV[11]: 3913
+360: [    0.718149] OCV[12]: 3973
+361: [    0.718154] OCV[13]: 4024
+362: [    0.718158] OCV[14]: 4072
+363: [    0.718163] OCV[15]: 4123
+364: [    0.718167] OCV[16]: 4176
+365: [    0.718171] OCV[17]: 4232
+366: [    0.718175] OCV[18]: 4287
+367: [    0.718179] OCV[19]: 4339
+368: [    0.718184] OCV[20]: 4388
+369: [    0.718188] OCV[21]: 0
+370: [    0.718196] rk817-battery rk817-battery: fb_temperature missing!
+371: [    0.718202] rk817-battery rk817-battery: energy_mode missing!
+372: [    0.718211] rk817-battery rk817-battery: zero_reserve_dsoc missing!
+373: [    0.718219] rk817-battery rk817-battery: sleep_max_current missing use default value:8!
+374: [    0.718226] rk817-battery rk817-battery: sleep_min_current missing use default value:4!
+375: [    0.718234] rk817-battery rk817-battery: max_chrg_voltage_sel missing!
+376: [    0.718241] rk817-battery rk817-battery: temperature_high missing!
+377: [    0.718248] rk817-battery rk817-battery: rockchip, use-low-voltage-battery missing!
+378: [    0.718254] rk817-battery rk817-battery: temperature_stop missing!
+379: [    0.718261] rk817-battery rk817-battery: high_temp_use_1500ma missing!
+380: [    0.718277] rk817-bat: the battery dts info dump:
+381: [    0.718277] bat_res:121
+382: [    0.718277] res_sample:25
+383: [    0.718277] design_capacity:1289
+384: [    0.718277] design_qmax :1418
+385: [    0.718277] sleep_enter_current:30
+386: [    0.718277] sleep_exit_current:30
+387: [    0.718277] sleep_filter_current:20
+388: [    0.718277] zero_algorithm_vol:3000
+389: [    0.718277] zero_reserve_dsoc:10000000
+390: [    0.718277] monitor_sec:5
+391: [    0.718277] max_soc_offset:60
+392: [    0.718277] virtual_power:0
+393: [    0.718277] pwroff_vol:3400
+394: [    0.718277] sleep_max_current:8
+395: [    0.718277] sleep_min_current:4
+396: [    0.718277] low_voltage_bat_flag:0
+397: [    0.718285] rk817-bat: battery->qmax :1418
+398: [    0.721049] rk817-bat: <rk817_bat_set_relax_sample>. sleep_enter_current = 30, sleep_exit_current = 30
+399: [    0.721976] rk817-bat: rk817_bat_rsoc_init, is_first_power_on = 0, pwroff_min = 0, pwron_voltage = 3722,  value: 0
+400: [    0.728032] rk817-bat: system halt last time... cap: pre=1049, now=1049
+401: [    0.728208] rk817-bat: Q_INIT_H3 = 0x3
+402: [    0.728382] rk817-bat: Q_INIT_H2 = 0x97
+403: [    0.728556] rk817-bat: Q_INIT_L1 = 0xc8
+404: [    0.728729] rk817-bat: Q_INIT_L0 = 0xd9
+405: [    0.728734] rk817-bat: new cap: 0x3458a28
+406: [    0.729989] rk817-bat: new remaincap: 1049000
+407: [    0.733580] rk817-bat: RELAX_STS: 0
+408: [    0.733586] rk817-bat: RELAX_VOL1_UPD: 0
+409: [    0.733591] rk817-bat: RELAX_VOL2_UPD: 0
+410: [    0.734606] rk817-bat: dsoc=81425 cap=1049 v=4133 ov=4120 rv=0 min=0 psoc=81425 pcap=1049
+411: [    0.736089] rk817-bat: 
+412: [    0.736089] 
+413: [    0.736089] ======rk817_bat_init_ts_detect REGE9 ======
+414: [    0.736089] 
+415: [    0.736432] rk817-bat: 
+416: [    0.736432] 
+417: [    0.736432] ====== REGE9 ====== 0xaa
+418: [    0.736438] rk817-bat: rsoc81380, fcc = 1289
+419: [    0.739405] rk817-bat: charge off...
+420: [    0.739413] rk817-bat: <rk817_bat_smooth_algo_prepare>. dsoc=81425, dsoc:smooth_soc=81425
+421: [    0.739972] rk817-bat: xxxxxxxxfirst_on_flag: 0,ocv_soc: 4157, ocv_soc: 78
+422: [    0.739980] rk817-bat: lower_power_check: 0, linek: -1000 battery->dsoc / 1000: 81, battery->rsoc / 1000: 81
+423: [    0.739987] rk817-bat: rk817_bat_init_dsoc_algorithm, sm_remain_cap = 1049000, smooth_soc = 81425
+424: [    0.744413] rk817-bat: probe init: battery->dsoc = 81425, rsoc = 81380
+425: [    0.744413] remain_cap = 1049000
+426: [    0.744413] , battery_vol = 4133
+427: [    0.744413] , system_vol = 4133, qmax = 1417, m_cur = 6
+428: [    0.744602] rk817-bat: OCV_THRE_VOL: 0xff
+429: [    0.749785] rk817-bat: Caloffset: 0x8064
+430: [    0.749793] rk817-bat: IOFFSET: 0x8064
+431: [    0.750467] rk817-bat: Caloffset: 0x8064
+432: [    0.754031] rk817-bat: capactiy = 1048
+433: [    0.758035] rk817-bat: value = 0x3458a29
+434: [    0.758711] rk817-bat: xxxxxxxxxxxxxxvalue = 0x3458a29
+435: [    0.758717] rk817-bat: capacity = 1048924
+436: [    0.761057] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+437: [    0.761063] rk817-bat: valtage usb: 20
+438: [    0.761385] rk817-bat: UPDATE: voltage_avg = 4133
+439: [    0.761385] voltage_sys = 4133
+440: [    0.761385] curren_avg = -164
+441: [    0.761385] rsoc = 81375
+442: [    0.761385] chrg_status = 0
+443: [    0.761385] PWRON_CUR = 494
+444: [    0.761385] remain_cap = 1048924
+445: [    0.761392] rk817-bat: info start:
+446: [    0.761397] rk817-bat: info: voltage_k = 70
+447: [    0.761402] rk817-bat: info: voltage_b = 16
+448: [    0.761407] rk817-bat: info: voltage = 4133
+449: [    0.761411] rk817-bat: info: voltage_sys = 4133
+450: [    0.761415] rk817-bat: info: current = -164
+451: [    0.761420] rk817-bat: info: FCC = 1289
+452: [    0.761424] rk817-bat: info: remain_cap = 1048924
+453: [    0.761429] rk817-bat: info: sm_remain_cap = 1049000
+454: [    0.761433] rk817-bat: info: sm_link = -1000
+455: [    0.761438] rk817-bat: info: smooth_soc = 81425
+456: [    0.761442] rk817-bat: info: zero_remain_cap = 0
+457: [    0.761446] rk817-bat: info: zero_link = 0
+458: [    0.761451] rk817-bat: info: zero_dsoc = 0
+459: [    0.761455] rk817-bat: info: remain_cap = 1048924
+460: [    0.761460] rk817-bat: info: dsoc = 81425, dsoc/1000 = 81
+461: [    0.761465] rk817-bat: info: rsoc = 81375
+462: [    0.761469] rk817-bat: info: temperature_high_vol = 4200mv
+463: [    0.761474] rk817-bat: info: max_chrg_voltage_sel = 4400mv
+464: [    0.761481] rk817-bat: dsoc/1000 = 81, dsoc = 81425, rsoc = 81375, info: zero_link = 0, voltage = 4133, sm_link = -1000, remain_cap = 1048924
+465: [    0.761486] rk817-bat: info END.
+466: [    0.761489] rk817-bat: info END.
+467: [    0.762083] rk817-bat: name: 0x81
+468: [    0.762253] rk817-bat: 75
+469: [    0.762261] rk817 driver version 2024.07.17
+470: [    0.762749] rk817-bat: RK817 set PWRON_ON_TIME to 100ms 
+483: [    0.768601] rockchip-pm rockchip-suspend: not set pwm-regulator-config
+484: [    0.768621] rockchip-suspend not set sleep-mode-config for mem-lite
+485: [    0.768627] rockchip-suspend not set wakeup-config for mem-lite
+486: [    0.768635] rockchip-suspend not set sleep-mode-config for mem-ultra
+487: [    0.768640] rockchip-suspend not set wakeup-config for mem-ultra

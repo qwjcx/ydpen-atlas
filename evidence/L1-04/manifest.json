@@ -1,0 +1,346 @@
+{
+  "bucket": "L1-04",
+  "title": "文件系统与挂载",
+  "rubric": "F",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-16",
+  "capture": {
+    "source": "fw_dump/meta (SNAP-2026-12-15 snapshot of /proc, df, dmesg) + fw_dump/rootfs.tar (etc members, runtime copy) + server rootfs_x extracted from system_a erofs + one read-only live probe (device clock 2026-12-15T18:06Z)",
+    "method": "本地离线解析 tar.exe -xf 选择性抽取、Python 3.14 派生；服务器 rootfs_x 只读 base64/sha256sum；笔只读 SSH 经 stdin 执行 probe_mounts_live.sh（无挂载/卸载/写入）",
+    "verification": "snapshot meta 三件（mounts/df/cmdline）原样复制；rootfs_x 关键文件 sha256 与 inventory.json 一致；live sha256 与运行态 tar 副本一致（hosts/asound/input-event-daemon.conf）；挂载表逐行与 live /proc/mounts 一致（live 多 configfs）"
+  },
+  "redaction": "主机名后缀→<suffix>；不写序列号、密钥/私钥/CA 文件名与内容、本机或服务器绝对路径、内网地址；live 探针未列出证书目录清单",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为文件整文件哈希；path 相对仓库根",
+  "evidence": [
+    {
+      "id": "E-0331053cc12e",
+      "sha256": "0331053cc12e7ce48d7edfc2203c01138a3b9e53b1ba6c2e2546f1fc76ad21d4",
+      "bytes": 1120,
+      "path": "evidence/L1-04/01_mounts_snapshot.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "快照 /proc/mounts 原文副本（18 行，含 bind 重复项）"
+    },
+    {
+      "id": "E-1359d88deca2",
+      "sha256": "1359d88deca24fc1cecec94a29abbc7b8d087452908cc8cbac2855fa6bda7554",
+      "bytes": 369,
+      "path": "evidence/L1-04/02_df_snapshot.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "快照 df 原文副本（容量与使用率）"
+    },
+    {
+      "id": "E-2263f748c396",
+      "sha256": "2263f748c3963cba93e82ea4d1cc866ac23039c5bfd87f88b26b65a580a195fc",
+      "bytes": 183,
+      "path": "evidence/L1-04/03_cmdline_snapshot.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "快照 /proc/cmdline 原文（ro root=/dev/mmcblk0p9）"
+    },
+    {
+      "id": "E-2b2de6428170",
+      "sha256": "2b2de64281708884567885856b010c7b15b37f3d105099ba4290f701189e99fb",
+      "bytes": 332,
+      "path": "evidence/L1-04/04_meminfo_excerpt.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "快照 meminfo 摘录：MemTotal/SwapTotal/SwapFree/Shmem 等"
+    },
+    {
+      "id": "E-3af2c26ce9b1",
+      "sha256": "3af2c26ce9b168f90a13fa43640d7b58601a3da06f076f8ea06bd8292c6fe065",
+      "bytes": 3034,
+      "path": "evidence/L1-04/05_dmesg_mount_excerpt.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "快照 dmesg 挂载/swap 时序摘录（带原行号）"
+    },
+    {
+      "id": "E-047e3cd5ad6e",
+      "sha256": "047e3cd5ad6e037c45a65c2c25a1232418aa888757e3e0b1675acdce78431c3e",
+      "bytes": 5838,
+      "path": "evidence/L1-04/06_analysis_summary.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "派生摘要：mounts 分解、bind 源、tmpfs 计算、swap、原件/运行态哈希、overlay 检查、时间线"
+    },
+    {
+      "id": "E-94f23dde5773",
+      "sha256": "94f23dde5773bde9188b8dfb45911cee66b3b61acd717592d0fc7542f38de595",
+      "bytes": 1522,
+      "path": "evidence/L1-04/07_inventory_crosscheck.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "inventory.json 交叉核对：关键 etc 文件哈希/尺寸；/data 链接缺项说明"
+    },
+    {
+      "id": "E-e70b9082a315",
+      "sha256": "e70b9082a31520f09ddbecbdc10966a2a51e6cd248b731355f682d9d951812c7",
+      "bytes": 4015,
+      "path": "evidence/L1-04/EVIDENCE.md",
+      "tier": "Tier 1",
+      "kind": "doc",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-450635a13f1c",
+      "sha256": "450635a13f1cc45b5e27d0b98ab06e847e88e0066e1ec81abcfd77611615fb27",
+      "bytes": 7366,
+      "path": "evidence/L1-04/probe_mounts_live.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "只读 live 探针输出（已脱敏主机名）：mounts/mountinfo/df/swaps/sha256/overlay 检查"
+    },
+    {
+      "id": "E-b18392c1c9bf",
+      "sha256": "b18392c1c9bf3bc6b38445138ca2c835e577b64a5b83a369c019914881dec84c",
+      "bytes": 10073,
+      "path": "evidence/L1-04/scripts/build_evidence.py",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replay",
+      "description": "生成 01–07 的 Python 脚本（相对路径）"
+    },
+    {
+      "id": "E-36441b32d609",
+      "sha256": "36441b32d60967ede226fb3d9012b924b5e45af0f1a415adf59d3644974b0171",
+      "bytes": 4260,
+      "path": "evidence/L1-04/scripts/build_manifest.py",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "build_manifest.py"
+    },
+    {
+      "id": "E-50157d59f7d8",
+      "sha256": "50157d59f7d8f5f9e23e8609cd10d6ef6f76ff7cabd1d8c47fc3be5bd1ee1884",
+      "bytes": 1149,
+      "path": "evidence/L1-04/scripts/extract_sources.ps1",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replay",
+      "description": "从 fw_dump/rootfs.tar 抽取 etc 成员的脚本（相对路径；尾部截断为已知）"
+    },
+    {
+      "id": "E-581ee262d4bf",
+      "sha256": "581ee262d4bf4f82773225d2de681582dbd91157bf1d09059f67422a82676b33",
+      "bytes": 2156,
+      "path": "evidence/L1-04/scripts/probe_mounts_live.sh",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replay",
+      "description": "只读 live 探针脚本（经 ssh stdin 执行，无写操作）"
+    },
+    {
+      "id": "E-7072f4a8c98d",
+      "sha256": "7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d",
+      "bytes": 2864,
+      "path": "evidence/L1-04/sources/rootfs/etc/asound.conf.VOrange-dvt",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/asound.conf.VOrange-dvt"
+    },
+    {
+      "id": "E-83946b704838",
+      "sha256": "83946b704838859e331c6a25e53faa45e47bdfccec74a2203694bce329bdda10",
+      "bytes": 503,
+      "path": "evidence/L1-04/sources/rootfs/etc/fstab",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/fstab"
+    },
+    {
+      "id": "E-4d27e18bc8d1",
+      "sha256": "4d27e18bc8d1000a3635aece25bfcc4e7b26e2ae2058410788f9d81cfb88c2e8",
+      "bytes": 122,
+      "path": "evidence/L1-04/sources/rootfs/etc/fstab_userdisk",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/fstab_userdisk"
+    },
+    {
+      "id": "E-54b02927eb7d",
+      "sha256": "54b02927eb7df1f32303377a2c33abccd29f873f3e344296bf136e2822520027",
+      "bytes": 112,
+      "path": "evidence/L1-04/sources/rootfs/etc/hosts",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/hosts"
+    },
+    {
+      "id": "E-75103f450cea",
+      "sha256": "75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff",
+      "bytes": 428,
+      "path": "evidence/L1-04/sources/rootfs/etc/init.d/rcS",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/init.d/rcS"
+    },
+    {
+      "id": "E-1727ccfffeea",
+      "sha256": "1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778",
+      "bytes": 20590,
+      "path": "evidence/L1-04/sources/rootfs/etc/init.d/S01systeminit",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/init.d/S01systeminit"
+    },
+    {
+      "id": "E-0ac6214ca339",
+      "sha256": "0ac6214ca339065fc0311424d9c0598a147b6130f7c903d1cb6f930eaff9b4d1",
+      "bytes": 626,
+      "path": "evidence/L1-04/sources/rootfs/etc/init.d/S20blocklink",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/init.d/S20blocklink"
+    },
+    {
+      "id": "E-8e6dc89f6565",
+      "sha256": "8e6dc89f65651b07fb2ee8aac68d70cdb534b0b8c1d8b2d3ab05d3500a77dd8d",
+      "bytes": 11894,
+      "path": "evidence/L1-04/sources/rootfs/etc/init.d/S21mountall.sh",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/init.d/S21mountall.sh"
+    },
+    {
+      "id": "E-5af932440360",
+      "sha256": "5af93244036060e0bfc1b8d66d3e736085d3b86a19b69feb1a166793b483b3f0",
+      "bytes": 1683,
+      "path": "evidence/L1-04/sources/rootfs/etc/init.d/S50launcher",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/init.d/S50launcher"
+    },
+    {
+      "id": "E-d85093772603",
+      "sha256": "d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e",
+      "bytes": 5585,
+      "path": "evidence/L1-04/sources/rootfs/etc/init.d/S99input-event-daemon",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/init.d/S99input-event-daemon"
+    },
+    {
+      "id": "E-9b22c6927551",
+      "sha256": "9b22c6927551b2084be1447287f8e2f8bfcaa107cb7078edb16fe50996138ee1",
+      "bytes": 1056,
+      "path": "evidence/L1-04/sources/rootfs/etc/inittab",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/inittab"
+    },
+    {
+      "id": "E-bb2491cd77d6",
+      "sha256": "bb2491cd77d6c4041c932a0f9fc09028cddc959a2038cb942a5a4a10e6dc12fd",
+      "bytes": 764,
+      "path": "evidence/L1-04/sources/rootfs/etc/input-event-daemon.conf",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "rootfs.tar 抽出的运行态副本：etc/input-event-daemon.conf"
+    },
+    {
+      "id": "E-c340c2ec61cd",
+      "sha256": "c340c2ec61cd2e8fa41252fddf97cf4d471cdd004a341c66477e0feab18fd1c3",
+      "bytes": 3769,
+      "path": "evidence/L1-04/sources/rootfs_x/etc/asound.conf",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：etc/asound.conf"
+    },
+    {
+      "id": "E-4df3d0efc7e6",
+      "sha256": "4df3d0efc7e6fda85c62e2bccbd32029ec95707c5c49551dd8ed795dda626842",
+      "bytes": 42,
+      "path": "evidence/L1-04/sources/rootfs_x/etc/hosts",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：etc/hosts"
+    },
+    {
+      "id": "E-42f65293015d",
+      "sha256": "42f65293015da4b272922d07fe37a36ccb16721d002c51f613a91e9739983607",
+      "bytes": 675,
+      "path": "evidence/L1-04/sources/rootfs_x/etc/input-event-daemon.conf",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：etc/input-event-daemon.conf"
+    },
+    {
+      "id": "E-980fcee259fe",
+      "sha256": "980fcee259fe60ca60167750cd173f7973c36edc0aee8cde016742cb1bf30d0a",
+      "bytes": 761,
+      "path": "evidence/L1-04/sources/rootfs_x/etc/input-event-daemon_Orange.conf",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：etc/input-event-daemon_Orange.conf"
+    },
+    {
+      "id": "E-1db2c6919897",
+      "sha256": "1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695",
+      "bytes": 3092,
+      "path": "evidence/L1-04/sources/rootfs_x/usr/bin/check_ota_version",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：usr/bin/check_ota_version"
+    },
+    {
+      "id": "E-431214aff1d8",
+      "sha256": "431214aff1d8e0b8d00ae88136a1b77dd65e8e506c32304b1140df431665166c",
+      "bytes": 869,
+      "path": "evidence/L1-04/sources/rootfs_x/usr/bin/en_swap.sh",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：usr/bin/en_swap.sh"
+    },
+    {
+      "id": "E-201a07805bac",
+      "sha256": "201a07805bace07043162d97d20abf475dbe41d354b55dd949a4f1bb8814956d",
+      "bytes": 1883,
+      "path": "evidence/L1-04/sources/rootfs_x/usr/bin/mount-helper",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：usr/bin/mount-helper"
+    },
+    {
+      "id": "E-7d0b121387ea",
+      "sha256": "7d0b121387eae4f0b59e096c579535600e3b87490ab0172c2cec41bd7b814b26",
+      "bytes": 264,
+      "path": "evidence/L1-04/sources/rootfs_x/usr/bin/set_rk817_config",
+      "tier": "Tier 1",
+      "kind": "source",
+      "replay": "recorded",
+      "description": "erofs 解包原件（rootfs_x）：usr/bin/set_rk817_config"
+    }
+  ]
+}

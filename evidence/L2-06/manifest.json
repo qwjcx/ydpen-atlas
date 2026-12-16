@@ -1,0 +1,153 @@
+{
+  "bucket": "L2-06",
+  "title": "用户权限与进程模型",
+  "rubric": "F",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-16T02:04:46+08:00",
+  "capture_condition": "静态：服务器 system_a.img（erofs, slot _a）解包树 rootfs_x + inventory.json + 镜像 inode 原始字节；运行态：同一设备 root 只读 SSH（2026-12-16 02:04–02:10 CST，uptime 13316 s，开机约 2026-12-15 22:22 CST，内核 5.10.160，/ erofs ro，/tmp tmpfs，/userdata /userdisk ext4 rw）。未写设备文件、未发信号、未重启服务。采集期间有并发只读采集会话（临时 guardian_run/miniapp），已从原厂计数剔除。",
+  "replay_command": "详见 evidence/L2-06/EVIDENCE.md「重放」段（脚本经 SSH stdin 在服务器/笔上以 sudo/sh 执行；地址用 <server>/<pen-ip> 占位）",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+  "redaction": "无完整 SN（写 MEB0...）、无内网 IP（写 <pen-ip>）、无主机名、无完整密钥/口令哈希（shadow 仅留 LOCKED/HASH 标记与算法前缀）；environ 仅变量名与 PATH/HOME/USER/PWD/SHELL/LOGNAME 值；原始未脱敏采集件已删除。",
+  "entries": [
+    {
+      "id": "E-9262b1a16001",
+      "sha256": "9262b1a1600189cbbff4263dc5b9b05638bc67b6be6147a52f61812bb65b9423",
+      "path": "evidence/L2-06/EVIDENCE.md",
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "size": 6451,
+      "description": "本桶证据说明：采集条件、文件清单、重放命令、脱敏与局限"
+    },
+    {
+      "id": "E-540adbac4f02",
+      "sha256": "540adbac4f0208971ee152cd8c1315be4ce5faca8d94ec52dfae47ed6717313d",
+      "path": "evidence/L2-06/out_static_rootfs.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 14209,
+      "description": "静态 rootfs_x（system_a.img erofs 解包树）：passwd/group/shadow(脱敏)/inittab 原文、关键路径 stat、SUID/SGID 扫描、世界可写、busybox 链接计数、dbus 配置与 runDbus"
+    },
+    {
+      "id": "E-f2ba1f016b34",
+      "sha256": "f2ba1f016b3432b9b1e3b6cab1a43650e53853308887ad4858a72c6f242ec890",
+      "path": "evidence/L2-06/out_image_inode_bytes.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 652,
+      "description": "system_a.img erofs inode 原始 32 字节（nid×32 处）：i_mode 小端 0x89ed→0104755（busybox/mount）、0x89c9→0104711（ssh-keysign）、0x81a4→0100644（passwd）"
+    },
+    {
+      "id": "E-4a603cae5246",
+      "sha256": "4a603cae5246837e1fb69949b75341484e6c0d1dd919607585a0928ea00e74c4",
+      "path": "evidence/L2-06/out_image_dump_erofs.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 4918,
+      "description": "dump.erofs --path 对 system_a.img 的输出；其 Access 字段只显示 0755/0711（不打印 SUID），作为工具口径冲突证据保留"
+    },
+    {
+      "id": "E-af69ce738e3d",
+      "sha256": "af69ce738e3d06eb0fa689a73d6956751baed099545476690c8a3ffb4407824f",
+      "path": "evidence/L2-06/out_inventory_modes.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 1772,
+      "description": "inventory.json m 字段统计：0 个 SUID 文件、usr/bin/busybox 0o755、仅 etc/mdev.conf 0666 与 0 个世界可写目录（解包/清单口径丢失 SUID 位）"
+    },
+    {
+      "id": "E-2559d4a7384f",
+      "sha256": "2559d4a7384fee4f2c52688c6b2f4a04f41999217ca2cbbc941226ac022a6e8e",
+      "path": "evidence/L2-06/out_live_runtime.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "size": 42858,
+      "description": "设备只读 SSH 运行态（2026-12-16 02:04–02:10 CST，已脱敏）：ps、/proc/<pid>/status 凭据表、/proc/net/unix、socket inode→属主、environ 变量名、关键 stat、mount、SUID/SGID/world-writable、/root 与 /run"
+    },
+    {
+      "id": "E-516011d01e46",
+      "sha256": "516011d01e46bbb0410039d0b9a7de894eed13a97ecf9913886ac5820adf7907",
+      "path": "evidence/L2-06/out_summary.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 5005,
+      "description": "由 out_live_runtime.txt 派生的计数汇总：任务数/uid/CapEff/CapBnd/NoNewPrivs 分布、非 root 任务清单、UNIX socket→属主、关键 stat"
+    },
+    {
+      "id": "E-dbf2fc8bec3f",
+      "sha256": "dbf2fc8bec3f5b2e8ac358a57a699f0e532c8e2ec58259e7fc95000ebcef9039",
+      "path": "evidence/L2-06/scripts/collect_static_server.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 3583,
+      "description": "静态只读采集脚本：sh collect_static_server.sh <rootfs_x>"
+    },
+    {
+      "id": "E-d1cb95a06824",
+      "sha256": "d1cb95a0682467356b9524293f296b0c8c670b6bf4e0c04920ecb215d5afa3a0",
+      "path": "evidence/L2-06/scripts/collect_live.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 5836,
+      "description": "设备端只读采集脚本 v2（经 SSH stdin 执行）：passwd/stat/ps/proc/net/unix/fd/environ(仅名称)/root/run"
+    },
+    {
+      "id": "E-8d34975eb8ef",
+      "sha256": "8d34975eb8efa36fb5c63f77212064d7b4a0e8de4acdee273975ef66a9534d52",
+      "path": "evidence/L2-06/scripts/probe_image_modes.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 585,
+      "description": "dump.erofs --path 只读查询脚本：sh probe_image_modes.sh <system_a.img>"
+    },
+    {
+      "id": "E-ea08d306bb84",
+      "sha256": "ea08d306bb84d4a02a7b6ab6e67173fa5f8bd67d9e3bfda9e92621be3e975011",
+      "path": "evidence/L2-06/scripts/probe_inode_bytes.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 256,
+      "description": "erofs inode 原始字节只读提取脚本：dd skip=nid*32 count=32 | od -A d -t x1"
+    },
+    {
+      "id": "E-f5e47565bb3f",
+      "sha256": "f5e47565bb3f8afbe0006e8fdc1eb64c09d41a424ead40f2193805343a4aac51",
+      "path": "evidence/L2-06/scripts/sanitize_live.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 1194,
+      "description": "运行态原始采集脱敏：SN→MEB0...、内网 IP→<pen-ip>、MAC/主机名替换，并自检残留；argv[1] 为原始文件"
+    },
+    {
+      "id": "E-77b9fef739cb",
+      "sha256": "77b9fef739cbd5dee45c8cabe81e9a51313d07e54308ffcdd8f49f126a8bbb89",
+      "path": "evidence/L2-06/scripts/derive_summary.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 3349,
+      "description": "从 out_live_runtime.txt 重算 out_summary.txt（json 任务表、UNIX socket 属主映射）"
+    },
+    {
+      "id": "E-d1d86f9c536c",
+      "sha256": "d1d86f9c536c508584a93437b25ca829463658bb139c79c0011a21816c5f932a",
+      "path": "evidence/L2-06/scripts/analyze_inventory.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "size": 2803,
+      "description": "从 inventory.json 统计 SUID/SGID、世界可写、busybox 条目（复现静态清单口径）"
+    }
+  ]
+}

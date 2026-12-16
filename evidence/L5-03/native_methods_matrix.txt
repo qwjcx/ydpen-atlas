@@ -1,0 +1,66 @@
+﻿asyncWordbooks                        1  index
+getPublisherList                      1  mixins-8143986a
+getWordBooks                          5  bookChooseScan, mixins-0663371d, mixins-19a913b7, mixins-85816abc, planInfo-0b64bd46
+getPlanProcess                        3  index, mixins-86bacc8e, services/reciter
+createPlan                            1  mixins-49e12d0d
+getDownloadedWordBooks                2  mixins-b0b66e51, mixins-ded81de0
+getCurDownloadBookKey                 1  bookDownload-23b5761c
+downloadWordBooks                     1  bookDownload-23b5761c
+switchWordBook                        1  mixins-b0b66e51
+delWordBookBy                         1  mixins-ded81de0
+resetPlan                             4  PlanInfo-69c9330c, PlanInfo-861c0b0b, planInfo-0b64bd46, services/reciter
+savaTempWords                         1  scan
+getTempWords                          2  mixins-19a913b7, scanWordPreview
+createScanBook                        1  scanWordPreview
+deleteWordByWord                      2  mixins-19a913b7, scanWordPreview
+deleteAllWords                        2  mixins-19a913b7, scan
+startLearn                            1  mixins-86bacc8e
+getLearnWords                         2  mixins-86bacc8e, services/reciter
+learnWord                             1  mixins-86bacc8e
+getCurrentWordBookMastered            3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+getCurrentWordBookWordNum             3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+getCurrentWordBookReviewNum           3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+getCurrentWordBookCompletedReviewNum  2  mixins-86bacc8e, services/reciter
+getCurrentWordBookCompletedWordNum    3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+getCurrentWordBookUnShowWordlNum      3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+translateOffline                      1  mixins-86bacc8e
+isNeedAsyncWordBookData               1  index
+onAsyncWordbooks                      1  index
+onGetPublisherList                    1  mixins-8143986a
+onGetWordBooks                        5  bookChooseScan, mixins-0663371d, mixins-19a913b7, mixins-85816abc, planInfo-0b64bd46
+onGetPlanProcess                      3  index, mixins-86bacc8e, services/reciter
+onGetDownloadedWordBooks              2  mixins-b0b66e51, mixins-ded81de0
+onGetCurDownloadBookKey               1  bookDownload-23b5761c
+onGetWordsFromWordBook                1  mixins-19a913b7
+onCreateWordBook                      2  mixins-19a913b7, mixins-49e12d0d
+onSwitchWordBook                      1  mixins-b0b66e51
+onDelWordBookBy                       1  mixins-ded81de0
+onResetPlan                           2  planInfo-0b64bd46, services/reciter
+onGetTempWords                        2  mixins-19a913b7, scanWordPreview
+onCreateScanBook                      1  scanWordPreview
+onDeleteAllWords                      1  mixins-19a913b7
+onStartLearn                          1  mixins-86bacc8e
+onGetLearnWords                       2  mixins-86bacc8e, services/reciter
+onLearnWord                           1  mixins-86bacc8e
+onGetCurrentWordBookMastered          3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+onGetCurrentWordBookWordNum           3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+onGetCurrentWordBookReviewNum         3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+onGetCurrentWordBookCompletedReviewNum  2  mixins-86bacc8e, services/reciter
+onGetCurrentWordBookCompletedWordNum  3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+onGetCurrentWordBookUnShowWordlNum    3  mixins-86bacc8e, planInfo-0b64bd46, services/reciter
+onTranslateOffline                    1  mixins-86bacc8e
+onUploadLog                           1  mixins-e9cdb606
+uploadLog                             4  PlanInfo-69c9330c, app, mixins-e9cdb606, setting
+getLastUpdateTS                       2  mixins-19a913b7, planInfo-0b64bd46
+setBookKey                            1  mixins-19a913b7
+getWordsFromWordTagTable              1  mixins-19a913b7
+handleLoadItemsFinished               1  mixins-19a913b7
+handleLoadIncItemsFinished            1  mixins-19a913b7
+isNeedAsyncWordBookData               1  index
+setIsGetIncWordCnt                    2  mixins-19a913b7, planInfo-0b64bd46
+getMemWordsManager                   17  bookChooseScan, bookDownload-23b5761c, index, memWordsManager-46886b38, mixins-0663371d, mixins-19a913b7, mixins-49e12d0d, mixins-8143986a, mixins-85816abc, mixins-86bacc8e, mixins-b0b66e51, mixins-ded81de0
+getWordbookManager                    3  mixins-19a913b7, planInfo-0b64bd46, wordBookManager-86103848
+getSoundPlayerManager                 3  apolloBookChooseWord-0dc4d827, mixins-86bacc8e, soundPlayerManager-80713fba
+getLogManager                         6  ChooseBook-2e6cfe67, PlanInfo-861c0b0b, app, logManager-2eb961c4, mixins-86bacc8e, planInfo-0b64bd46
+getGlobalManager                     12  BookItem-f8f591b0, app, bookDownload-23b5761c, globalManager-842ef7f6, index-5fcf32d3, index, mixins-19a913b7, mixins-86bacc8e, mixins-e9cdb606, planInfo-0b64bd46, scan, scanWordPreview
+getButtonEventManager                 1  app

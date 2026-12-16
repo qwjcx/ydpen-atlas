@@ -1,0 +1,100 @@
+{
+ "libjsapi": "libjsapi_mathbook.so",
+ "JSMathBookProxy": {
+  "js_async_count": 5,
+  "js_async": {
+   "getKnowledgePoint": "(JQAsyncCallbackInfo&)",
+   "getLearningContent": "(JQAsyncCallbackInfo&)",
+   "getMathSeniorTextbook": "(JQAsyncCallbackInfo&)",
+   "getTextbook": "(JQAsyncCallbackInfo&)",
+   "knowledgePointStudyInfoRecord": "(JQAsyncCallbackInfo&)"
+  },
+  "lifecycle_and_other": {
+   "~JSMathBookProxy": "()",
+   "OnGCCollect": "()",
+   "<SetProtoMethodAsync<JSMathBookProxy>>": "std::_Function_handler<void (JQAsyncCallbackInfo&), JQFunctionTemplate::SetProtoMethodAsync<JSMathBookProxy>(char const*, void (JSMathBookProxy::*)(JQAsyncCallbackInfo&), int)::{lambda(JQAsyncCallbackInfo&)#1}>::_M_invoke(std::_Any_data con"
+  },
+  "total_exports_named_JSMathBookProxy": 17
+ },
+ "module_init_exports": [
+  {
+   "name": "mathbook_module_init_jsapis",
+   "size": 20
+  },
+  {
+   "name": "custom_init_jsapis",
+   "size": 28
+  }
+ ],
+ "plain_objects": [],
+ "libbusiness": {
+  "app_classes": {
+   "YDALAPI::Internal::YMathBookModulePrivate": [
+    "YDALAPI::Internal::YMathBookModulePrivate::YMathBookModulePrivate(YDALAPI::YMathBookModule*)",
+    "YDALAPI::Internal::YMathBookModulePrivate::YMathBookModulePrivate(YDALAPI::YMathBookModule*)",
+    "YDALAPI::Internal::YMathBookModulePrivate::addAppParams(cpr::Parameters&)",
+    "YDALAPI::Internal::YMathBookModulePrivate::checkResponse(cpr::Response const&, rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>, rapidjson::CrtAllocator>&)",
+    "YDALAPI::Internal::YMathBookModulePrivate::getKnowledgePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx1",
+    "YDALAPI::Internal::YMathBookModulePrivate::getLearningContent(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx",
+    "YDALAPI::Internal::YMathBookModulePrivate::getMathSeniorTextbook(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__",
+    "YDALAPI::Internal::YMathBookModulePrivate::getTextbook(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::bas",
+    "YDALAPI::Internal::YMathBookModulePrivate::knowledgePointStudyInfoRecord(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >,",
+    "YDALAPI::Internal::YMathBookModulePrivate::packCommonGetResponse(cpr::ErrorCode const&, int const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&)",
+    "YDALAPI::Internal::YMathBookModulePrivate::requestData(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::bas",
+    "YDALAPI::Internal::YMathBookModulePrivate::~YMathBookModulePrivate()",
+    "YDALAPI::Internal::YMathBookModulePrivate::~YMathBookModulePrivate()"
+   ],
+   "YDALAPI::YMathBookModule": [
+    "YDALAPI::YMathBookModule::YMathBookModule()",
+    "YDALAPI::YMathBookModule::YMathBookModule()",
+    "YDALAPI::YMathBookModule::getKnowledgePoint(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<c",
+    "YDALAPI::YMathBookModule::getLearningContent(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<",
+    "YDALAPI::YMathBookModule::getMathSeniorTextbook(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_stri",
+    "YDALAPI::YMathBookModule::getTextbook(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, s",
+    "YDALAPI::YMathBookModule::knowledgePointStudyInfoRecord(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::function<void (bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::ba",
+    "YDALAPI::YMathBookModule::~YMathBookModule()",
+    "YDALAPI::YMathBookModule::~YMathBookModule()"
+   ],
+   "YDALAPI::YMathBookCommon": [
+    "YDALAPI::YMathBookCommon::formatMathBookUrl(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "YDALAPI::YMathBookCommon::getMathBookSignKey[abi:cxx11]()",
+    "YDALAPI::YMathBookCommon::getMathBookSignSecretkey[abi:cxx11]()",
+    "YDALAPI::YMathBookCommon::getMathBookTestUrl[abi:cxx11]()",
+    "YDALAPI::YMathBookCommon::getMathBookUrl[abi:cxx11]()",
+    "YDALAPI::YMathBookCommon::shouldUseTestServer(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)"
+   ]
+  },
+  "app_class_method_counts": {
+   "YDALAPI::Internal::YMathBookModulePrivate": 13,
+   "YDALAPI::YMathBookModule": 9,
+   "YDALAPI::YMathBookCommon": 6
+  },
+  "exported_func_total": 85,
+  "namespace_heads": [
+   [
+    "std",
+    29
+   ],
+   [
+    "YDALAPI",
+    28
+   ],
+   [
+    "rapidjson",
+    14
+   ],
+   [
+    "void rapidjson",
+    9
+   ],
+   [
+    "cpr",
+    4
+   ],
+   [
+    "unsigned int rapidjson",
+    1
+   ]
+  ]
+ }
+}

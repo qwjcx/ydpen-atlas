@@ -1,0 +1,105 @@
+﻿===DT_SC2356_STRINGS===
+rockchip,camera-module-name=default 
+rockchip,camera-module-lens-name=default 
+rockchip,camera-module-index=    
+rockchip,camera-module-facing=front 
+clock-names=xvclk 
+status=okay 
+===SC2356_WINDOW_STAT===
+Show sc2356 window [496x360@184,192]
+===MODULES_VERSION===
+video_rkcif initstate=
+video_rkisp initstate=
+videobuf2_v4l2 initstate=
+===PLAT_DRV===
+/sys/bus/platform/drivers/rkcif:
+bind
+rkcif-mipi-lvds
+rkcif-mipi-lvds2
+uevent
+unbind
+
+/sys/bus/platform/drivers/rkisp:
+bind
+rkisp-vir0
+rkisp-vir1
+uevent
+unbind
+===V4L_SUBDEV===
+/dev/v4l-subdev0 /dev/v4l-subdev1 /dev/v4l-subdev10 /dev/v4l-subdev2 /dev/v4l-subdev3 /dev/v4l-subdev4 /dev/v4l-subdev5 /dev/v4l-subdev6 /dev/v4l-subdev7 /dev/v4l-subdev8 /dev/v4l-subdev9 
+===MEDIA0_ENTITIES===
+            device node name /dev/video0
+            device node name /dev/video1
+            device node name /dev/video2
+             device node name /dev/video3
+             device node name /dev/video4
+             device node name /dev/video5
+             device node name /dev/video6
+             device node name /dev/video7
+             device node name /dev/video8
+             device node name /dev/video9
+             device node name /dev/video10
+             device node name /dev/v4l-subdev0
+             device node name /dev/v4l-subdev1
+             device node name /dev/v4l-subdev2
+===MEDIA2_ENTITIES===
+            device node name /dev/v4l-subdev3
+            device node name /dev/video22
+             device node name /dev/video23
+             device node name /dev/video24
+             device node name /dev/video25
+             device node name /dev/video26
+             device node name /dev/video27
+             device node name /dev/video28
+             device node name /dev/v4l-subdev4
+===MEDIA2_SC2356_LINKS===
+===MEDIA0_SC2356_LINKS===
+		<- "rockchip-csi2-dphy0":1 [ENABLED]
+- entity 58: rockchip-csi2-dphy0 (2 pads, 2 links)
+		<- "m00_f_sc2356 5-0030":0 [ENABLED]
+- entity 63: m00_f_sc2356 5-0030 (1 pad, 1 link)
+		-> "rockchip-csi2-dphy0":0 [ENABLED]
+===LIB_SEARCH===
+-- /oem/YoudaoDictPen/output/libs
+libopencv_core.so.3.4
+libopencv_core.so.3.4.3
+libopencv_core.so.3.4.so
+libyddal_adapter.so
+libyddal_adapter_core.so
+libyddal_base.so
+libyddal_base_controls.so
+libyddal_base_core.so
+libyddal_base_dict.so
+libyddal_base_ipc.so
+libyddal_base_log.so
+libyddal_base_nmt.so
+libyddal_business.so
+libyddal_business_core.so
+libyddal_common_resourcemanager.so
+libyddal_common_soundplayer.so
+libyddal_common_soundrecord.so
+libyddal_common_videoplayer.so
+libyddal_db.so
+-- /etc/miniapp/jsapis
+libjsapi_export_core.so
+-- /usr/lib
+libcam_helpers.so
+libcam_media.so
+libcam_rga.so
+libevent_core-2.1.so.7
+libevent_core-2.1.so.7.0.1
+libevent_core.so
+libgstbasecamerabinsrc-1.0.so
+libgstbasecamerabinsrc-1.0.so.0
+libgstbasecamerabinsrc-1.0.so.0.2200.0
+libjsapi_proxy.so
+libopencv_core.so
+libopencv_core.so.3.4
+libopencv_core.so.3.4.15
+librkcam.so
+librkcam.so.1
+librkcam.so.1.0
+===GREP_JSAPI_LIB===
+/etc/miniapp/jsapis/libjsapi_export_core.so
+===DONE===
+

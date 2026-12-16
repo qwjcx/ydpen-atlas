@@ -1,0 +1,65 @@
+## core
+  addUseOcrAppId [1]: index
+  currentAppId [1]: index
+  isHaveChinese [3]: BilingualPage, ResultDetail-395a2e9b, StringUtils-3f82d8ee
+  isOnline [3]: BilingualPage, ResultDetail-395a2e9b, index
+  resetFactory [1]: SoundButton-c6d22f70
+  showToast [3]: BilingualPage, ResultDetail-395a2e9b, index
+  translate [3]: PolyPhonePage, ResultDetail-395a2e9b, SoundButton-c6d22f70
+  playOnlineAudioByMoreTransApp [2]: BilingualPage, ResultDetail-395a2e9b
+  queryUserInfo [1]: index
+  userAvatarPath [1]: index
+  userGender [1]: index
+  userGradeKey [1]: index
+  userGradeName [1]: index
+  userIdentity [1]: index
+  userName [1]: index
+## translator
+  OnGCCollect [0]: 
+  addWordIntoFavorites [1]: ResultDetail-395a2e9b
+  addWordIntoFavoritesFinished [2]: ResultDetail-395a2e9b, index
+  checkAlreadyInFavorites [1]: ResultDetail-395a2e9b
+  checkAlreadyInFavoritesFailed [1]: ResultDetail-395a2e9b
+  checkAlreadyInFavoritesFinished [1]: ResultDetail-395a2e9b
+  disableOcr [1]: index
+  enableOcr [1]: index
+  getHistory [1]: index
+  getLanguageList [1]: index
+  getLanguageListFailed [0]: 
+  getLanguageListFinished [0]: 
+  initModule [1]: index
+  initObserver [0]: 
+  isJaKoOffline [1]: index
+  loadAllWordsInFavorites [1]: index
+  loadAllWordsInFavoritesFailed [1]: index
+  loadAllWordsInFavoritesFinished [1]: index
+  offLineSubmitSentence [2]: ResultDetail-395a2e9b, index
+  onOffLineSubmitSentence [1]: index
+  onTranslatorFeedback [1]: ResultDetail-395a2e9b
+  onlineOCRFinished [1]: index
+  removeWordFromFavorites [1]: ResultDetail-395a2e9b
+  removeWordFromFavoritesFinished [2]: ResultDetail-395a2e9b, index
+  resetOcr [1]: index
+  startOnlineOcr [1]: index
+  submitSentence [2]: ResultDetail-395a2e9b, index
+  submitSentenceFinished [1]: index
+  syncAllWordsInFavorites [1]: index
+  syncFinished [1]: index
+  translatorFeedback [1]: ResultDetail-395a2e9b
+  updateHistory [1]: index
+## other
+  getTranslatorManager [2]: ResultDetail-395a2e9b, index
+  $service_proxy [1]: index
+  service_proxy [1]: index
+  $falcon [11]: BilingualPage, ChKoDetailPage, KoChDetailPage, NetworkPage, PolyPhonePage, ResultDetail-395a2e9b, ResultDetail, SoundButton-c6d22f70, app, index-bbbd62dd, index
+  translator [3]: ResultDetail-395a2e9b, ResultDetail, index
+  translatorFeedback [1]: ResultDetail-395a2e9b
+  requestTranslatorFeedBackChanged [1]: ResultDetail-395a2e9b
+  translate [3]: PolyPhonePage, ResultDetail-395a2e9b, SoundButton-c6d22f70
+  submitSentence [2]: ResultDetail-395a2e9b, index
+---- context around getTranslatorManager in index.js.bin ----
+["150px","#1a1b1f","letter-container","100px","letters-row","54px","letter","#28c7b2","letter-selected","bottom","slider-outer","marginLeft","left-mask","44px","right-mask","data-v-8836bd16","src/components/LettersIndex.vue","VerticalPicker.vue","activeIndex","52px","gap","#4E89FF","22px","data-v-7da8f058","src/components/VerticalPicker.vue","getTranslatorManager","getLogManager","LanguageDialog","Dialog","VerticalScroller","SelectButton","LanguageSelectButton","LettersIndex","ConfirmToolButton","VerticalPicker","maskClicked","autoDetectButtonClicked","confirmButtonClicked","languageDialogCanceled","isShow","show","close","selectButtonClicked","languageSelected","langItemWidth","autoDetectLanguageChange","showLetterIndex","hideLetterIndex","exchangeTranslateDirection","guideClickToElement","scrolling","onLoadMore","setRecentLanguages","setLanguagesList","refreshLangsSetting"]
+---- context around getTranslatorManager in ResultDetail-395a2e9b ----
+["../../../../yd-dictpen-haasui/ui/commons/Dialog.vue","ConfirmToolButton","enabled","greeen","iconColor","centerIcon","data-v-5e3af894","../../../../yd-dictpen-haasui/ui/commons/toolbuttons/ConfirmToolButton.vue","overScroll","overFling","scrollAnimationDuration","scrollable","scrollEventInterval","scrollSpeedMultiplier","touchSlop","showScrollbar","scroll","data-v-675c273e","../../../../yd-dictpen-haasui/ui/commons/HorizontalScroller.vue","Translator","getTranslatorManager","ReportCheckBox","selected","label","green","onClicked","radioStyle","labelStyle","bgStyle","iconStyle","cancelSrc","40px","flex","display","row","flexDirection","flex-start","radio-button-container","36px","radio-button-bg","220px","radio-label","icon","data-v-1b2e0192","../../../../yd-dictpen-haasui/ui/commons/ReportCheckBox.vue"]
+---- context around translator in ResultDetail.js.bin ----
+["ResultDetail.js","./ResultDetail-395a2e9b.js","./index-bbbd62dd.js","./SoundButton-c6d22f70.js","./StringUtils-3f82d8ee.js","./soundPlayerManager-80713fba.js","soundPlayer","translator","./logManager-2eb961c4.js","logmanager","I","t","o","$falcon","Page","onLoad","onNewOptions","onShow","onHide","onUnload","setRootComponent","$root","pageShowing","pageHidden"]

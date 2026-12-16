@@ -1,0 +1,526 @@
+=== probe: date / uptime ===
+Wed Dec 16 00:56:30 CST 2026
+9221.36 32644.28
+=== kernel (uname -srmo, 不含主机名) ===
+Linux 5.10.160 aarch64 GNU/Linux
+=== pcba / model ===
+RK3562_Orange_V0
+Rockchip RK3562 ORANGE LP4 V10 Board 
+=== /proc/bus/input/devices ===
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="rk805 pwrkey"
+P: Phys=rk805_pwrkey/input0
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+U: Uniq=
+H: Handlers=kbd event0 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0001 Product=0001 Version=0100
+N: Name="lcd_gamma"
+P: Phys=
+S: Sysfs=/devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=0
+B: EV=3
+B: KEY=1000000 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="adc-keys"
+P: Phys=adc-keys/input0
+S: Sysfs=/devices/platform/adc-keys/input/input2
+U: Uniq=
+H: Handlers=kbd event2 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000 0
+
+I: Bus=0000 Vendor=0001 Product=0001 Version=0100
+N: Name="led_control"
+P: Phys=
+S: Sysfs=/devices/platform/led_control/input/input3
+U: Uniq=
+H: Handlers=event3 
+B: PROP=0
+B: EV=3
+B: KEY=40 0 0
+
+I: Bus=0018 Vendor=0000 Product=0000 Version=0000
+N: Name="hyn_ts"
+P: Phys=
+S: Sysfs=/devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+U: Uniq=
+H: Handlers=event4 dmcfreq 
+B: PROP=2
+B: EV=b
+B: KEY=420 0 0 0 0 0
+B: ABS=265800000000000
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="Typec_Headphone"
+P: Phys=typec/input0
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0021/input/input5
+U: Uniq=
+H: Handlers=event5 
+B: PROP=0
+B: EV=21
+B: SW=4
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor_wakeup"
+P: Phys=
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+U: Uniq=
+H: Handlers=event6 
+B: PROP=0
+B: EV=3
+B: KEY=8000 0 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor_xyz"
+P: Phys=
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+U: Uniq=
+H: Handlers=event7 
+B: PROP=0
+B: EV=9
+B: ABS=7
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor_orient"
+P: Phys=
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+U: Uniq=
+H: Handlers=event8 
+B: PROP=0
+B: EV=9
+B: ABS=38
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="fake-keys"
+P: Phys=fake-keys/input0
+S: Sysfs=/devices/virtual/input/input9
+U: Uniq=
+H: Handlers=kbd event9 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=200000000000000 0 0 0
+
+=== /sys/class/input/input* name ===
+/sys/class/input/input0 name=rk805 pwrkey
+/sys/class/input/input1 name=lcd_gamma
+/sys/class/input/input2 name=adc-keys
+/sys/class/input/input3 name=led_control
+/sys/class/input/input4 name=hyn_ts
+/sys/class/input/input5 name=Typec_Headphone
+/sys/class/input/input6 name=gsensor_wakeup
+/sys/class/input/input7 name=gsensor_xyz
+/sys/class/input/input8 name=gsensor_orient
+/sys/class/input/input9 name=fake-keys
+=== /dev/input ===
+total 0
+drwxrwxrwx 2 root root    260 Dec 15 22:22 by-path
+crw-rw-rw- 1 root root 13, 64 Jan  1  1970 event0
+crw-rw-rw- 1 root root 13, 65 Dec 15 22:22 event1
+crw-rw-rw- 1 root root 13, 66 Dec 15 22:22 event2
+crw-rw-rw- 1 root root 13, 67 Dec 15 22:22 event3
+crw-rw-rw- 1 root root 13, 68 Dec 15 22:22 event4
+crw-rw-rw- 1 root root 13, 69 Dec 15 22:22 event5
+crw-rw-rw- 1 root root 13, 70 Dec 15 22:22 event6
+crw-rw-rw- 1 root root 13, 71 Dec 15 22:22 event7
+crw-rw-rw- 1 root root 13, 72 Dec 15 22:22 event8
+crw-rw-rw- 1 root root 13, 73 Dec 15 22:22 event9
+=== /dev/input/by-path ===
+total 0
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 Typec_Headphone -> /dev/input/event5
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 adc-keys -> /dev/input/event2
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 fake-keys -> /dev/input/event9
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 gsensor_orient -> /dev/input/event8
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 gsensor_wakeup -> /dev/input/event6
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 gsensor_xyz -> /dev/input/event7
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 hyn_ts -> /dev/input/event4
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 lcd_gamma -> /dev/input/event1
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 led_control -> /dev/input/event3
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 platform-gsensor_wakeup-event -> /dev/input/event6
+lrwxrwxrwx 1 root root 17 Dec 15 22:22 rk805-pwrkey -> /dev/input/event0
+=== DT: numeric props (od -tx1, big-endian cells) ===
+adc-keys/io-channels = 0000004f00000001
+adc-keys/keyup-threshold-microvolt = 001b7740
+adc-keys/poll-interval = 00000032
+adc-keys/home-key/linux,code = 00000066
+adc-keys/home-key/press-threshold-microvolt = 000c4888
+led_control/debounce-interval = 00000001
+led_control/ir-gpio = 000000ce0000000c00000000
+led_control/left_gpio = 000000470000000800000001
+led_control/right_gpio = 000000470000000600000001
+led_control/white-gpio = 000000ce0000000b00000000
+i2c@ff200000/sensor@26/reg = 00000026
+i2c@ff200000/sensor@26/type = 00000002
+i2c@ff200000/sensor@26/layout = 00000002
+i2c@ff200000/sensor@26/poll_delay_ms = 0000001e
+i2c@ff200000/sensor@26/irq_enable = 00000001
+i2c@ff200000/sensor@26/irq-gpio = 000000470000000000000002
+i2c@ff200000/sensor@26/irq1-gpio = 000000470000000500000002
+i2c@ffa00000/hynitron@1a/reg = 0000001a
+i2c@ffa00000/hynitron@1a/hynitron,display-coords = 000001e0000003c0
+i2c@ffa00000/hynitron@1a/hynitron,irq-gpio = 000000470000000d00000008
+i2c@ffa00000/hynitron@1a/hynitron,reset-gpio = 000000470000000e00000000
+i2c@ffa00000/hynitron@1a/hynitron,max-touch-number = 00000002
+i2c@ffa00000/hynitron@1a/power-supply = 000000aa
+=== DT: string props ===
+adc-keys/compatible = adc-keys 
+adc-keys/name = adc-keys 
+adc-keys/io-channel-names = buttons 
+adc-keys/home-key/label = home 
+adc-keys/home-key/name = home-key 
+led_control/compatible = led_control 
+led_control/status = okay 
+led_control/name = led_control 
+led_control/pinctrl-names = default 
+i2c@ff200000/sensor@26/compatible = gs_mir3da 
+i2c@ff200000/sensor@26/status = okay 
+i2c@ff200000/sensor@26/name = sensor 
+i2c@ffa00000/hynitron@1a/compatible = hynitron,hyn_ts 
+i2c@ffa00000/hynitron@1a/status = okay 
+i2c@ffa00000/hynitron@1a/name = hynitron 
+=== DT: node listings ===
+-- adc-keys
+compatible
+home-key
+io-channel-names
+io-channels
+keyup-threshold-microvolt
+name
+poll-interval
+-- adc-keys/home-key
+label
+linux,code
+name
+press-threshold-microvolt
+-- led_control
+compatible
+debounce-interval
+ir-gpio
+left_gpio
+name
+pinctrl-0
+pinctrl-names
+right_gpio
+status
+wakeup-source
+white-gpio
+-- i2c@ff200000/sensor@26
+compatible
+irq-gpio
+irq1-gpio
+irq_enable
+layout
+name
+poll_delay_ms
+reg
+status
+type
+-- i2c@ffa00000/hynitron@1a
+compatible
+hynitron,display-coords
+hynitron,irq-gpio
+hynitron,max-touch-number
+hynitron,reset-gpio
+name
+power-supply
+reg
+status
+-- i2c@ff200000/pmic@20/pwrkey
+name
+status
+=== drivers (platform / i2c) ===
+adc_keys
+flash-led-gpio
+gpio-keys
+gpio-keys-polled
+led_control
+pwrseq_simple
+rk805-pinctrl
+rk805-pwrkey
+rk808-clkout
+rk808-regulator
+rk808-rtc
+rockchip-saradc
+hyn_ts
+mir3da
+rk808
+=== platform dev: adc-keys ===
+driver
+driver_override
+input
+modalias
+of_node
+power
+subsystem
+uevent
+=== platform dev: led_control ===
+driver
+driver_override
+input
+modalias
+of_node
+power
+subsystem
+supplier:platform:ff620000.gpio
+supplier:platform:pinctrl
+uevent
+wakeup
+=== led_control driver dir ===
+total 0
+--w------- 1 root root 4096 Dec 16 00:54 bind
+lrwxrwxrwx 1 root root    0 Dec 16 00:54 led_control -> ../../../../devices/platform/led_control
+--w------- 1 root root 4096 Dec 16 00:54 uevent
+--w------- 1 root root 4096 Dec 16 00:54 unbind
+driver
+driver_override
+input
+modalias
+of_node
+power
+subsystem
+supplier:platform:ff620000.gpio
+supplier:platform:pinctrl
+uevent
+wakeup
+=== led_control hall_down ===
+ls: cannot access '/sys/bus/platform/drivers/led_control/led_control/hall_down': No such file or directory
+cat: /sys/bus/platform/drivers/led_control/led_control/hall_down: No such file or directory
+=== i2c 1-001a (hyn_ts) ===
+driver
+input
+modalias
+name
+of_node
+power
+subsystem
+supplier:i2c:0-0020
+supplier:platform:ff260000.gpio
+supplier:regulator:regulator.11
+uevent
+=== i2c 0-0026 (gsensor) ===
+driver
+input
+modalias
+name
+of_node
+power
+subsystem
+supplier:platform:ff260000.gpio
+uevent
+=== touchscreen tp_suspend ===
+total 0
+-rw-rw-r-- 1 root root 4096 Dec 16 00:32 tp_suspend
+1
+
+=== /proc/modules (filter) ===
+fake_keys 16384 0 - Live 0xffffffc000974000
+gs_da267 28672 0 - Live 0xffffffc00094f000
+hynitron_touch 233472 0 - Live 0xffffffc00065f000
+=== module dirs ===
+i2c:mir3da
+0
+coresize drivers holders initsize initstate notes refcnt sections taint uevent 
+=== /proc/interrupts (input/charger) ===
+ 43:     161730          0          0          0     GICv2  72 Level     ff730000.saradc
+ 64:         35          0          0          0  rockchip_gpio_irq   3 Level     rk817
+ 65:          0          0         16          0     rk817   0 Edge      rk805_pwrkey_fall
+ 66:          0          0         16          0     rk817   1 Edge      rk805_pwrkey_rise
+ 70:          0          0          0          0     rk817   5 Edge      RTC alarm
+ 73:          0          0          2          0     rk817   8 Edge      rk817_plug_in
+ 74:          0          0          1          0     rk817   9 Edge      rk817_plug_out
+ 95:       3038          0          0          0  rockchip_gpio_irq  13 Edge      Hynitron Touch Int
+100:          2          0          0          0  rockchip_gpio_irq   5 Edge      gsensor-irq
+IPI4:     72168     108927      93734     102799       Timer broadcast interrupts
+=== gsensor: /proc/gsensor ===
+total 0
+dr-xr-xr-x   3 root root 0 Dec 16 00:54 .
+dr-xr-xr-x 226 root root 0 Dec 15 22:22 ..
+-rwxrwxrwx   1 root root 0 Dec 16 00:54 chip_id
+0x0011
+=== gsensor: /sys/kernel/gsensor ===
+total 0
+-r--r--r-- 1 root root 4096 Dec 16 00:54 axis_data
+-rw-rw-r-- 1 root root 4096 Dec 16 00:54 cali_data
+-rw-r--r-- 1 root root 4096 Dec 16 00:54 log_level
+-r--r--r-- 1 root root 4096 Dec 16 00:54 primary_offset
+-rw-r--r-- 1 root root 4096 Dec 16 00:54 reg_data
+-rw-rw-r-- 1 root root 4096 Dec 16 00:54 report_active
+-rw-rw-r-- 1 root root 4096 Dec 16 00:54 report_frequency
+-rw-rw-r-- 1 root root 4096 Dec 16 00:22 wake_enable
+-rw-rw-r-- 1 root root 4096 Dec 16 00:54 x_threshold
+-rw-rw-r-- 1 root root 4096 Dec 16 00:54 y_threshold
+-rw-rw-r-- 1 root root 4096 Dec 16 00:54 z_threshold
+axis_data: x=0;y=0;z=1024
+
+cali_data: [Cali]( +0,  +0,  +0)
+
+log_level: 15
+
+primary_offset: x=0 ,y=0 ,z=0
+
+report_active: 0
+
+report_frequency: 5 HZ
+
+wake_enable: 0
+
+x_threshold: 100
+
+y_threshold: 100
+
+z_threshold: 100
+
+=== gsensor input caps ===
+-- input6 gsensor_wakeup
+abs: 0
+ev: 3
+ff: 0
+key: 8000 0 0
+led: 0
+msc: 0
+rel: 0
+snd: 0
+sw: 0
+-- input7 gsensor_xyz
+abs: 7
+ev: 9
+ff: 0
+key: 0
+led: 0
+msc: 0
+rel: 0
+snd: 0
+sw: 0
+-- input8 gsensor_orient
+abs: 38
+ev: 9
+ff: 0
+key: 0
+led: 0
+msc: 0
+rel: 0
+snd: 0
+sw: 0
+=== power_supply ===
+ac
+battery
+usb
+ac/online = 1
+usb/online = 0
+ac/type = Mains
+usb/type = USB
+battery/type = Battery
+ac/status = Charging
+usb/status = Charging
+battery/status = Charging
+battery/capacity = 90
+battery/voltage_now = 4396000
+battery/current_now = 333000
+battery/health = Good
+=== rk817_cur ===
+total 0
+-rw-r--r-- 1 root root 4096 Dec 16 00:32 charge_cur
+6
+
+=== /tmp/.screen_state ===
+screen_on=0
+
+=== /data/cfg/sys_config.conf bright_time ===
+bright_time=600
+=== wakeup sources ===
+/sys/class/wakeup/wakeup1 name=rk805-pwrkey
+/sys/class/wakeup/wakeup9 name=led_control
+=== runtime input-event-daemon config (/data/cfg/input-event-daemon.conf) ===
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+570s = hal-screen down
+600s = len_onoff.sh off; hal-screen off; freq_adj low
+1200s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+
+[Extend]
+gsensor = /usr/bin/runGsorChger
+
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+=== ps (input related) ===
+ 1070 /usr/bin/input_subsytem_monitor
+ 1391 input-event-daemon -v
+=== fds: input-event-daemon ===
+pid=1391
+lr-x------ 1 root root 64 Dec 16 00:54 3 -> /dev/input/event3
+lr-x------ 1 root root 64 Dec 16 00:54 4 -> /dev/input/event4
+lr-x------ 1 root root 64 Dec 16 00:54 5 -> /dev/input/event2
+lr-x------ 1 root root 64 Dec 16 00:54 6 -> /dev/input/event9
+lr-x------ 1 root root 64 Dec 16 00:54 7 -> /dev/input/event1
+=== fds: input_subsytem_monitor ===
+pid=1070
+l-wx------ 1 root root 64 Dec 16 00:54 1 -> /userdata/applog/input_subsytem_monitor.log
+l-wx------ 1 root root 64 Dec 16 00:54 2 -> /userdata/applog/input_subsytem_monitor.log
+lrwx------ 1 root root 64 Dec 16 00:54 3 -> anon_inode:[eventpoll]
+lrwx------ 1 root root 64 Dec 16 00:54 4 -> /tmp/zlog_input_evt_mon.lock
+lr-x------ 1 root root 64 Dec 16 00:54 9 -> /dev/input/event5
+=== /dev/input/event* openers ===
+1070 input_subsytem_ -> /dev/input/event5
+1391 input-event-dae -> /dev/input/event3
+1391 input-event-dae -> /dev/input/event4
+1391 input-event-dae -> /dev/input/event2
+1391 input-event-dae -> /dev/input/event9
+1391 input-event-dae -> /dev/input/event1
+1612 system_sleep_wa -> /dev/input/event3
+1612 system_sleep_wa -> /dev/input/event4
+1612 system_sleep_wa -> /dev/input/event2
+1612 system_sleep_wa -> /dev/input/event9
+1612 system_sleep_wa -> /dev/input/event1
+222 miniapp -> /dev/input/event2
+222 miniapp -> /dev/input/event4
+222 miniapp -> /dev/input/event0
+222 miniapp -> /dev/input/event3
+222 miniapp -> /dev/input/event8
+2677 sleep -> /dev/input/event3
+2677 sleep -> /dev/input/event4
+2677 sleep -> /dev/input/event2
+2677 sleep -> /dev/input/event9
+2677 sleep -> /dev/input/event1
+483 CaptureFrame -> /dev/input/event3
+=== live dmesg ring: first line (说明 ring 已回绕) ===
+[ 6328.894965] rk817-bat: info: remain_cap = 638464
+=== live dmesg: gsensor runtime (wake/read) ===
+[ 7155.099361] [MIR3DA] mir3da_close_interrupt
+[ 7155.100153] [MIR3DA] gsensor_wake_status_store, wake_enable=0
+[ 8843.120406] read gsensor raw data
+[ 8843.211851] [MIR3DA] mir3da_report_wakeup is called, line: 356
+[ 9117.493860] read gsensor raw data
+[ 9117.543217] [MIR3DA] mir3da_report_wakeup is called, line: 356
+[ 9222.686867] read gsensor raw data
+[ 9222.742351] [MIR3DA] mir3da_report_wakeup is called, line: 356
+=== probe end ===

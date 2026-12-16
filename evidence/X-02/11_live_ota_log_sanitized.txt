@@ -1,0 +1,175 @@
+# X-02 /userdata/applog/ota.log (recorded; sanitized)
+# raw Tier 0 copy: vault_evidence_raw/X-02/ota.log.raw (contains productSecret; not in public evidence/)
+# raw bytes=7113 decoded_lines=170; redactions={'pen_ip': 0, 'ip': 10, 'token_path': 4, 'hex_cred': 4, 'longnum': 0, 'sn': 0, 'winpath': 0}
+# productSecret values replaced by <REDACTED-CRED len=32>; URL token segment replaced; IPs replaced
+# ---------- sanitized log lines ----------
+001| SN=
+002| ####(get_sku)(680) sku (serial=28,region=0,hw_cfg=1,ip_type=0).
+003| ####(get_sku)(569)vs_sku read from _g_sku(version=28,region=0,hw_cfg=1,ip_type=0)
+004| msg_action_str:set_dl_status
+005| msg_str:{"action":"set_dl_status","status":"-1"}
+006| msg_action_str:init
+007| msg_str:{"action":"init","status":"0"}
+008| msg_action_str:chk_ver
+009| ota_pkg_status :0
+010| policy.server_transfer_opt is 0x24
+011| kobject: 'dm' (0x7fb8000ea0): kobject_add_internal: parent: '(null)'
+012| [ADUPS] [0000010e] <ERROR> core/json_db_file.c:121:jdb_load_file: Failed
+013| [OTA]test_ctx->DEVINFO_OEM=youdao-OVERHEAD_Y01_SKU_CHN_PRO
+014| [OTA]test_ctx->DEVINFO_PRODUCTID=1715159243
+015| [OTA]test_ctx->DEVINFO_PRODUCTSECRET=<REDACTED-CRED len=32>
+016| [ADUPS] [0000010f] <ERROR> core/json_db_file.c:121:jdb_load_file: Failed
+017| kobject: 'cloned_dm' (0x7fb0000cc0): kobject_add_internal: parent: 'dm'
+018| [ADUPS] [00000110] <ERROR> core/json_db_file.c:121:jdb_load_file: Failed
+019| [ADUPS] [00000111] <ERROR> core/json_db_file.c:121:jdb_load_file: Failed
+020| kobject: 'cloned_dm' (0x7fb0000cc0): kobject_cleanup, p*   Trying <IP>...
+021| * TCP_NODELAY set
+022| * Connected to iotapi.abupdate.com (<IP>) port 80 (#0)
+023| > POST /register/1715159243 HTTP/1.1
+024| Host: iotapi.abupdate.com
+025| Accept: */*
+026| Content-Type: application/json
+027| Content-Length: 290
+028| 
+029| * upload completely sent off: 290 out of 290 bytes
+030| < HTTP/1.1 200 OK
+031| < Date: Wed, 16 Dec 2026 00:08:45 GMT
+032| < Content-Type: application/json
+033| < Transfer-Encoding: chunked
+034| < Connection: keep-alive
+035| < Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+036| < 
+037| * Connection #0 to host iotapi.abupdate.com left intact
+038| *   Trying <IP>...
+039| * TCP_NODELAY set
+040| * Connected to iotapi.abupdate.com (<IP>) port 80 (#0)
+041| > POST /product/1715159243/<TOKEN-REDACTED>/ota/checkVersion HTTP/1.1
+042| Host: iotapi.abupdate.com
+043| Accept: */*
+044| Content-Type: application/json
+045| Content-Length: 168
+046| 
+047| * upload completely sent off: 168 out of 168 bytes
+048| < HTTP/1.1 200 OK
+049| < Date: Wed, 16 Dec 2026 00:08:45 GMT
+050| < Content-Type: application/json
+051| < Transfer-Encoding: chunked
+052| < Connection: keep-alive
+053| < Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+054| < 
+055| * Connection #0 to host iotapi.abupdate.com left intact
+056| arent (nil)
+057| kobject: 'cloned_dm' (0x7fb0000cc0): auto cleanup kobject_del
+058| kobject: 'cloned_dm' (0x7fb0000cc0): calling ktype release
+059| kobject: 'cloned_dm': free name
+060| [ADUPS] [00000112] <ERROR> core/json_db_file.c:121:jdb_load_file: Failed
+061| [ADUPS] [08000113] <ERROR> core/json_db_file.c:121:jdb_load_file: Failed
+062| [callback: checkversion_prepare]
+063| [callback: checkversion_finished]
+064| has no new version
+065| kobject: 'dm' (0x7fb8000ea0): kobject_cleanup, parent (nil)
+066| kobject: 'dm' (0x7fb8000ea0): auto cleanup kobject_del
+067| kobject: 'dm' (0x7fb8000ea0): calling ktype release
+068| kobject: 'dm': free name
+069| msg_str:{"action":"chk_ver","status":"0","md5":"","file_size":"","version_name":"4.8.7","release_note":""}
+070| msg_action_str:chk_ver
+071| ota_pkg_status :0
+072| policy.server_transfer_opt is 0x24
+073| kobject: 'dm' (0x7fb0000ea0): kobject_add_internal: parent: '(null)'
+074| [OTA]test_ctx->DEVINFO_OEM=youdao-OVERHEAD_Y01_SKU_CHN_PRO
+075| [OTA]test_ctx->DEVINFO_PRODUCTID=1715159243
+076| [OTA]test_ctx->DEVINFO_PRODUCTSECRET=<REDACTED-CRED len=32>
+077| [callback:*   Trying <IP>...
+078| * TCP_NODELAY set
+079| * Connected to iotapi.abupdate.com (<IP>) port 80 (#0)
+080| > POST /product/1715159243/<TOKEN-REDACTED>/ota/checkVersion HTTP/1.1
+081| Host: iotapi.abupdate.com
+082| Accept: */*
+083| Content-Type: application/json
+084| Content-Length: 168
+085| 
+086| * upload completely sent off: 168 out of 168 bytes
+087| < HTTP/1.1 200 OK
+088| < Date: Wed, 16 Dec 2026 00:09:36 GMT
+089| < Content-Type: application/json
+090| < Transfer-Encoding: chunked
+091| < Connection: keep-alive
+092| < Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+093| < 
+094| * Connection #0 to host iotapi.abupdate.com left intact
+095|  checkversion_prepare]
+096| kobject: 'cloned_dm' (0x7fb8028f20): kobject_add_internal: parent: 'dm'
+097| kobject: 'cloned_dm' (0x7fb8028f20): kobject_cleanup, parent (nil)
+098| kobject: 'cloned_dm' (0x7fb8028f20): auto cleanup kobject_del
+099| kobject: 'cloned_dm' (0x7fb8028f20): calling ktype release
+100| kobject: 'cloned_dm': free name
+101| [callback: checkversion_finished]
+102| has no new version
+103| kobject: 'dm' (0x7fb0000ea0): kobject_cleanup, parent (nil)
+104| kobject: 'dm' (0x7fb0000ea0): auto cleanup kobject_del
+105| kobject: 'dm' (0x7fb0000ea0): calling ktype release
+106| kobject: 'dm': free name
+107| msg_str:{"action":"chk_ver","status":"0","md5":"","file_size":"","version_name":"4.8.7","release_note":""}
+108| msg_action_str:chk_ver
+109| ota_pkg_status :0
+110| policy.server_transfer_opt is 0x24
+111| kobject: 'dm' (0x7fb8001ac0): kobject_add_internal: parent: '(null)'
+112| [OTA]test_ctx->DEVINFO_OEM=youdao-OVERHEAD_Y01_SKU_CHN_PRO
+113| [OTA]test_ctx->DEVINFO_PRODUCTID=1715159243
+114| [OTA]test_ctx->DEVINFO_PRODUCTSECRET=<REDACTED-CRED len=32>
+115| [callback: checkversion_prepare]
+116| kobjec*   Trying <IP>...
+117| * TCP_NODELAY set
+118| * Connected to iotapi.abupdate.com (<IP>) port 80 (#0)
+119| > POST /product/1715159243/<TOKEN-REDACTED>/ota/checkVersion HTTP/1.1
+120| Host: iotapi.abupdate.com
+121| Accept: */*
+122| Content-Type: application/json
+123| Content-Length: 168
+124| 
+125| * upload completely sent off: 168 out of 168 bytes
+126| < HTTP/1.1 200 OK
+127| < Date: Wed, 16 Dec 2026 00:09:39 GMT
+128| < Content-Type: application/json
+129| < Transfer-Encoding: chunked
+130| < Connection: keep-alive
+131| < Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+132| < 
+133| * Connection #0 to host iotapi.abupdate.com left intact
+134| t: 'cloned_dm' (0x7fb0000cc0): kobject_add_internal: parent: 'dm'
+135| kobject: 'cloned_dm' (0x7fb0000cc0): kobject_cleanup, parent (nil)
+136| kobject: 'cloned_dm' (0x7fb0000cc0): auto cleanup kobject_del
+137| kobject: 'cloned_dm' (0x7fb0000cc0): calling ktype release
+138| kobject: 'cloned_dm': free name
+139| [callback: checkversion_finished]
+140| has no new version
+141| kobject: 'dm' (0x7fb8001ac0): kobject_cleanup, parent (nil)
+142| kobject: 'dm' (0x7fb8001ac0): auto cleanup kobject_del
+143| kobject: 'dm' (0x7fb8001ac0): calling ktype release
+144| kobject: 'dm': free name
+145| msg_str:{"action":"chk_ver","status":"0","md5":"","file_size":"","version_name":"4.8.7","release_note":""}
+146| msg_action_str:chk_ver
+147| ota_pkg_status :0
+148| policy.server_transfer_opt is 0x24
+149| kobject: 'dm' (0x7fb8001ac0): kobject_add_internal: parent: '(null)'
+150| [OTA]test_ctx->DEVINFO_OEM=youdao-OVERHEAD_Y01_SKU_CHN_PRO
+151| [OTA]test_ctx->DEVINFO_PRODUCTID=1715159243
+152| [OTA]test_ctx->DEVINFO_PRODUCTSECRET=<REDACTED-CRED len=32>
+153| kobject: 'cloned_dm' (0x7fac000cc0): kobject_add_internal: parent: '*   Trying <IP>...
+154| * TCP_NODELAY set
+155| * Connected to iotapi.abupdate.com (<IP>) port 80 (#0)
+156| > POST /product/1715159243/<TOKEN-REDACTED>/ota/checkVersion HTTP/1.1
+157| Host: iotapi.abupdate.com
+158| Accept: */*
+159| Content-Type: application/json
+160| Content-Length: 168
+161| 
+162| * upload completely sent off: 168 out of 168 bytes
+163| < HTTP/1.1 200 OK
+164| < Date: Wed, 16 Dec 2026 00:09:39 GMT
+165| < Content-Type: application/json
+166| < Transfer-Encoding: chunked
+167| < Connection: keep-alive
+168| < Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+169| < 
+170| * Connection #0 to host iotapi.abupdate.com left intact

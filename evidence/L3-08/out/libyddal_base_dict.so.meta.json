@@ -1,0 +1,314 @@
+{
+  "file": "libyddal_base_dict.so",
+  "sha256": "bd9f4c8d8e5fb79db3b39f27c093e0c674e25282a1e3fc21c92ec08c07fe595a",
+  "bytes": 71576,
+  "e_type": 3,
+  "e_machine": 183,
+  "e_entry": 0,
+  "e_flags": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "build_id": null,
+  "soname": "libyddal_base_dict.so",
+  "needed": [
+    "libyddal_base_core.so",
+    "libfuzzy_search.so",
+    "libssl.so.1.1",
+    "libcpr.so",
+    "libcurl.so.4",
+    "libopencc.so",
+    "libyddal_base_controls.so",
+    "libiconv.so.2",
+    "libFLAC.so.8",
+    "libspeex.so.1",
+    "libyddal_base_ipc.so",
+    "libev.so.4",
+    "libyddal_base_log.so",
+    "libydhal_logging.so",
+    "libydubus_center.so",
+    "libydubus_sender.so",
+    "libuuid.so.1",
+    "libcrypto.so.1.1",
+    "libydhal_devices.so",
+    "libz.so.1",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+  ],
+  "rpath_redacted": null,
+  "runpath_redacted": null,
+  "flags": "0x0",
+  "flags_1": "0x1",
+  "bind_now": true,
+  "version_needs": [
+    {
+      "lib": "ld-linux-aarch64.so.1",
+      "versions": [
+        "GLIBC_2.17"
+      ]
+    },
+    {
+      "lib": "libgcc_s.so.1",
+      "versions": [
+        "GCC_3.0"
+      ]
+    },
+    {
+      "lib": "libc.so.6",
+      "versions": [
+        "GLIBC_2.32",
+        "GLIBC_2.17"
+      ]
+    },
+    {
+      "lib": "libstdc++.so.6",
+      "versions": [
+        "GLIBCXX_3.4.14",
+        "GLIBCXX_3.4.9",
+        "GLIBCXX_3.4.29",
+        "CXXABI_1.3",
+        "GLIBCXX_3.4",
+        "GLIBCXX_3.4.21"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": ".hash",
+      "type": 5,
+      "flags": "0x2",
+      "addr": "0x190",
+      "offset": "0x190",
+      "size": 1312,
+      "entsize": 4
+    },
+    {
+      "name": ".gnu.hash",
+      "type": 1879048182,
+      "flags": "0x2",
+      "addr": "0x6b0",
+      "offset": "0x6b0",
+      "size": 940,
+      "entsize": 0
+    },
+    {
+      "name": ".dynsym",
+      "type": 11,
+      "flags": "0x2",
+      "addr": "0xa60",
+      "offset": "0xa60",
+      "size": 4680,
+      "entsize": 24
+    },
+    {
+      "name": ".dynstr",
+      "type": 3,
+      "flags": "0x2",
+      "addr": "0x1ca8",
+      "offset": "0x1ca8",
+      "size": 10938,
+      "entsize": 0
+    },
+    {
+      "name": ".gnu.version",
+      "type": 1879048191,
+      "flags": "0x2",
+      "addr": "0x4762",
+      "offset": "0x4762",
+      "size": 390,
+      "entsize": 2
+    },
+    {
+      "name": ".gnu.version_r",
+      "type": 1879048190,
+      "flags": "0x2",
+      "addr": "0x48e8",
+      "offset": "0x48e8",
+      "size": 224,
+      "entsize": 0
+    },
+    {
+      "name": ".rela.dyn",
+      "type": 4,
+      "flags": "0x2",
+      "addr": "0x49c8",
+      "offset": "0x49c8",
+      "size": 792,
+      "entsize": 24
+    },
+    {
+      "name": ".rela.plt",
+      "type": 4,
+      "flags": "0x42",
+      "addr": "0x4ce0",
+      "offset": "0x4ce0",
+      "size": 3360,
+      "entsize": 24
+    },
+    {
+      "name": ".init",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x5a00",
+      "offset": "0x5a00",
+      "size": 24,
+      "entsize": 0
+    },
+    {
+      "name": ".plt",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x5a20",
+      "offset": "0x5a20",
+      "size": 2272,
+      "entsize": 0
+    },
+    {
+      "name": ".text",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x6300",
+      "offset": "0x6300",
+      "size": 30352,
+      "entsize": 0
+    },
+    {
+      "name": ".fini",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0xd990",
+      "offset": "0xd990",
+      "size": 20,
+      "entsize": 0
+    },
+    {
+      "name": ".rodata",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0xd9a4",
+      "offset": "0xd9a4",
+      "size": 3640,
+      "entsize": 0
+    },
+    {
+      "name": ".eh_frame_hdr",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0xe7dc",
+      "offset": "0xe7dc",
+      "size": 900,
+      "entsize": 0
+    },
+    {
+      "name": ".eh_frame",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0xeb60",
+      "offset": "0xeb60",
+      "size": 5116,
+      "entsize": 0
+    },
+    {
+      "name": ".gcc_except_table",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0xff5c",
+      "offset": "0xff5c",
+      "size": 1296,
+      "entsize": 0
+    },
+    {
+      "name": ".init_array",
+      "type": 14,
+      "flags": "0x3",
+      "addr": "0x206f0",
+      "offset": "0x106f0",
+      "size": 40,
+      "entsize": 8
+    },
+    {
+      "name": ".fini_array",
+      "type": 15,
+      "flags": "0x3",
+      "addr": "0x20718",
+      "offset": "0x10718",
+      "size": 8,
+      "entsize": 8
+    },
+    {
+      "name": ".data.rel.ro",
+      "type": 1,
+      "flags": "0x3",
+      "addr": "0x20720",
+      "offset": "0x10720",
+      "size": 120,
+      "entsize": 0
+    },
+    {
+      "name": ".dynamic",
+      "type": 6,
+      "flags": "0x3",
+      "addr": "0x20798",
+      "offset": "0x10798",
+      "size": 912,
+      "entsize": 16
+    },
+    {
+      "name": ".got",
+      "type": 1,
+      "flags": "0x3",
+      "addr": "0x20b28",
+      "offset": "0x10b28",
+      "size": 1240,
+      "entsize": 8
+    },
+    {
+      "name": ".data",
+      "type": 1,
+      "flags": "0x3",
+      "addr": "0x21000",
+      "offset": "0x11000",
+      "size": 16,
+      "entsize": 0
+    },
+    {
+      "name": ".bss",
+      "type": 8,
+      "flags": "0x3",
+      "addr": "0x21010",
+      "offset": "0x11010",
+      "size": 464,
+      "entsize": 0
+    },
+    {
+      "name": ".comment",
+      "type": 1,
+      "flags": "0x30",
+      "addr": "0x0",
+      "offset": "0x11010",
+      "size": 37,
+      "entsize": 1
+    },
+    {
+      "name": ".shstrtab",
+      "type": 3,
+      "flags": "0x0",
+      "addr": "0x0",
+      "offset": "0x11035",
+      "size": 224,
+      "entsize": 0
+    }
+  ],
+  "dynsym": {
+    "total": 195,
+    "named": 192,
+    "defined": 102,
+    "undefined": 90,
+    "defined_func": 89,
+    "defined_object": 6,
+    "defined_func_unique_addr": 73
+  },
+  "comment": "GCC: (Buildroot -g2da3584d01) 11.3.0"
+}

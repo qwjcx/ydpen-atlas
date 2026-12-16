@@ -1,0 +1,114 @@
+{
+  "bucket": "L1-01",
+  "title": "引导链",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "capture": {
+    "method": "PC 本地离线只读：解析 fw_dump 静态快照（SHA256SUMS/boot_a/b/recovery/uboot_a/b/trust_a/b/misc/meta/*/rootfs.tar）",
+    "tools": "Python 3.14 标准库 hashlib/struct/tarfile/re；无第三方依赖",
+    "note": "未连线设备、未重启、未做故障注入。system_a/b、userdata、rootfs.tar 的 sha256 仅引用 SHA256SUMS（未重算）。tar 仅顺序读取到所需 etc 文件即停。"
+  },
+  "redaction": "输出已屏蔽 MAC/IP/主机名编号；仅相对路径；无完整 SN/密钥。",
+  "evidence": [
+    {
+      "id": "E-a7c464cc9815",
+      "sha256": "a7c464cc98153a79e45afc731cac1a18792ff50fcf0e1dd649220dbdb1e030ad",
+      "bytes": 1943,
+      "path": "evidence/L1-01/README.md",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "说明与重放方法（L1-01 证据包）",
+      "command": ""
+    },
+    {
+      "id": "E-993d0d29252b",
+      "sha256": "993d0d29252bb5f36d7281a452e5820c3afba9f0599664e3ffad771db430dc72",
+      "bytes": 2157,
+      "path": "evidence/L1-01/01_image_hashes.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "镜像尺寸/sha256 重算与 SHA256SUMS 核对、a/b 同槽比较",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-9b962e6f78b7",
+      "sha256": "9b962e6f78b7c3ebdc04ae68eeaef815ca80053206784d9856ce33e248e27403",
+      "bytes": 7126,
+      "path": "evidence/L1-01/02_fit_boot.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "boot_a/b、recovery、uboot_a/b 的 FIT 结构；kernel ARM64 头/banner；DTB model；ramdisk gzip 魔数",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-2299e22f3d0c",
+      "sha256": "2299e22f3d0c2a25dc93d268f70a58f9f251db0bb55f9de0ba07dead28770129",
+      "bytes": 4340,
+      "path": "evidence/L1-01/03_trust_misc.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "trust_a/b 非零区与字符串；misc.img 非零区/十六进制/文本",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-4e498d68942e",
+      "sha256": "4e498d68942e2fb3e914ef91a77084f4804754637270b75cf2164d9656a44937",
+      "bytes": 3601,
+      "path": "evidence/L1-01/04_uboot_slots.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "uboot_a bootcmd 全文、A/B/AVB 字符串命中、a/b 字节差异与 FIT 尺寸",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-e9f33f0d473b",
+      "sha256": "e9f33f0d473b9cfb01b07454524345054e5eeb583c118ab274031c6077351ca6",
+      "bytes": 7106,
+      "path": "evidence/L1-01/05_cmdline_dmesg.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "meta/cmdline.txt 拆解与 dmesg 启动段摘录（脱敏）",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-78ec8d85c285",
+      "sha256": "78ec8d85c2854f6161442aa124f697240c446e1ccac3c848d487c20174ad4cf9",
+      "bytes": 4104,
+      "path": "evidence/L1-01/06_partitions_mounts.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "by-name、/proc/partitions、/proc/mounts、/etc/init.d 列表",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-0f3b5c4ff473",
+      "sha256": "0f3b5c4ff47381c7fa25c384d310ccba285df4a6ea64c0071d3c8dafc6c18ed2",
+      "bytes": 3669,
+      "path": "evidence/L1-01/07_init_scripts.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "rootfs.tar 内 inittab/rcS/rcK/S01DisableDebugUart 原文+哈希与 S 脚本顺序",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-859535f8583b",
+      "sha256": "859535f8583b8b49a00112b642405b42c69319cc0f5606370443b2d357e142ea",
+      "bytes": 20116,
+      "path": "evidence/L1-01/scripts/collect_boot_chain.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "生成 01–07 的只读分析脚本（Python 3.14 标准库）",
+      "command": "python evidence/L1-01/scripts/collect_boot_chain.py <fw_dump>"
+    },
+    {
+      "id": "E-075a2b81ff9d",
+      "sha256": "075a2b81ff9d11353038d5853a686d564a0869b292b1c328cb63e3f77fd025b4",
+      "bytes": 3840,
+      "path": "evidence/L1-01/scripts/make_manifest.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "生成 manifest.json 的脚本",
+      "command": "python evidence/L1-01/scripts/make_manifest.py"
+    }
+  ]
+}

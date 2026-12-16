@@ -1,0 +1,372 @@
+{
+ "appid": "8001699004677776",
+ "appName": "AI拍照",
+ "version": "2.8.10",
+ "otaVersion": "4.8.6",
+ "amr": {
+  "file": "8001699004677776.amr",
+  "bytes": 2924512,
+  "sha256": "6ff360e318befd4033fa93422d77e2a35ee288cc11813e3c9235dc7451e9f1c3",
+  "md5": "d6d8fc937036bd5a3f463d8130114b5a"
+ },
+ "zip_entries": 212,
+ "kinds": {
+  "bin": 34,
+  "png": 175,
+  "json": 1,
+  "so": 2
+ },
+ "bytes_by_kind": {
+  "bin": 686460,
+  "png": 2573309,
+  "json": 27009,
+  "so": 569160
+ },
+ "uncompressed_bytes": 3855938,
+ "cert": {
+  "entries": 210,
+  "matched": 210,
+  "mismatched": 0,
+  "missing": 0,
+  "uncovered": [
+   "camera.png",
+   "manifest.json"
+  ],
+  "size_sum": 3823216
+ },
+ "js": {
+  "modules": 34,
+  "atoms": 8432,
+  "wide_atoms": 139,
+  "js_bin_bytes": 686460,
+  "edges": 92,
+  "roots": [
+   "app.js.bin",
+   "cleanUp.js.bin",
+   "cut.js.bin",
+   "cutRect.js.bin",
+   "index.js.bin",
+   "multiPreview.js.bin",
+   "setting.js.bin"
+  ],
+  "unresolved": []
+ },
+ "images": {
+  "disk": 174,
+  "referenced": 174,
+  "unreferenced": 0,
+  "bytes": 2567596,
+  "modules_with_refs": 18
+ },
+ "ui_wide": {
+  "total": 139,
+  "modules": 15
+ },
+ "modules": {
+  "AiCameraManager-38951c26.js.bin": {
+   "atoms": 7,
+   "wide": 0,
+   "file_size": 172,
+   "outdeg": 0,
+   "indeg": 9
+  },
+  "ApolloButton-4c106ceb.js.bin": {
+   "atoms": 109,
+   "wide": 0,
+   "file_size": 6117,
+   "outdeg": 0,
+   "indeg": 2
+  },
+  "ApolloPage-300b089e.js.bin": {
+   "atoms": 186,
+   "wide": 0,
+   "file_size": 11599,
+   "outdeg": 5,
+   "indeg": 1
+  },
+  "BackButton-1ffd0c13.js.bin": {
+   "atoms": 97,
+   "wide": 0,
+   "file_size": 3798,
+   "outdeg": 2,
+   "indeg": 2
+  },
+  "BackToolButton-ce7ccee5.js.bin": {
+   "atoms": 77,
+   "wide": 0,
+   "file_size": 2228,
+   "outdeg": 1,
+   "indeg": 7
+  },
+  "Button-c2223322.js.bin": {
+   "atoms": 97,
+   "wide": 0,
+   "file_size": 3652,
+   "outdeg": 0,
+   "indeg": 4
+  },
+  "CloseButton-15154737.js.bin": {
+   "atoms": 102,
+   "wide": 0,
+   "file_size": 8540,
+   "outdeg": 1,
+   "indeg": 3
+  },
+  "CloseToolButton-0521679a.js.bin": {
+   "atoms": 121,
+   "wide": 0,
+   "file_size": 6597,
+   "outdeg": 0,
+   "indeg": 9
+  },
+  "Dialog-4c955822.js.bin": {
+   "atoms": 164,
+   "wide": 0,
+   "file_size": 9512,
+   "outdeg": 2,
+   "indeg": 2
+  },
+  "DialogCloseToolButton-5cca19d3.js.bin": {
+   "atoms": 79,
+   "wide": 0,
+   "file_size": 2986,
+   "outdeg": 0,
+   "indeg": 4
+  },
+  "NeedNetworkComponentY03-a05f049e.js.bin": {
+   "atoms": 138,
+   "wide": 2,
+   "file_size": 5083,
+   "outdeg": 3,
+   "indeg": 3
+  },
+  "PageBackground-61f86246.js.bin": {
+   "atoms": 114,
+   "wide": 0,
+   "file_size": 6968,
+   "outdeg": 0,
+   "indeg": 4
+  },
+  "QuitConfirmDialog-3a30874a.js.bin": {
+   "atoms": 194,
+   "wide": 3,
+   "file_size": 7551,
+   "outdeg": 4,
+   "indeg": 1
+  },
+  "QuitConfirmDialog-79949201.js.bin": {
+   "atoms": 261,
+   "wide": 4,
+   "file_size": 25474,
+   "outdeg": 5,
+   "indeg": 1
+  },
+  "QuitConfirmDialogY03-c752e28f.js.bin": {
+   "atoms": 175,
+   "wide": 4,
+   "file_size": 8302,
+   "outdeg": 1,
+   "indeg": 1
+  },
+  "RequestNetwork-19ded2bd.js.bin": {
+   "atoms": 217,
+   "wide": 3,
+   "file_size": 12213,
+   "outdeg": 7,
+   "indeg": 3
+  },
+  "RequestNetwork-dedfe9bc.js.bin": {
+   "atoms": 279,
+   "wide": 3,
+   "file_size": 16974,
+   "outdeg": 6,
+   "indeg": 3
+  },
+  "SettingPage-00bf82f1.js.bin": {
+   "atoms": 231,
+   "wide": 0,
+   "file_size": 12274,
+   "outdeg": 5,
+   "indeg": 1
+  },
+  "Switch-32e37c1e.js.bin": {
+   "atoms": 128,
+   "wide": 0,
+   "file_size": 9742,
+   "outdeg": 0,
+   "indeg": 1
+  },
+  "SwitchOption-a003ea09.js.bin": {
+   "atoms": 223,
+   "wide": 0,
+   "file_size": 19699,
+   "outdeg": 0,
+   "indeg": 1
+  },
+  "TitleBar-b69a8918.js.bin": {
+   "atoms": 226,
+   "wide": 3,
+   "file_size": 27912,
+   "outdeg": 2,
+   "indeg": 2
+  },
+  "VerticalScroller-2736f438.js.bin": {
+   "atoms": 45,
+   "wide": 0,
+   "file_size": 1187,
+   "outdeg": 0,
+   "indeg": 3
+  },
+  "app.js.bin": {
+   "atoms": 175,
+   "wide": 0,
+   "file_size": 10987,
+   "outdeg": 1,
+   "indeg": 0
+  },
+  "background_y05-37d881b5.js.bin": {
+   "atoms": 6,
+   "wide": 0,
+   "file_size": 177,
+   "outdeg": 0,
+   "indeg": 2
+  },
+  "builtinFeature-8f22f873.js.bin": {
+   "atoms": 429,
+   "wide": 54,
+   "file_size": 16430,
+   "outdeg": 2,
+   "indeg": 8
+  },
+  "cleanUp.js.bin": {
+   "atoms": 312,
+   "wide": 3,
+   "file_size": 32840,
+   "outdeg": 4,
+   "indeg": 0
+  },
+  "cut.js.bin": {
+   "atoms": 430,
+   "wide": 6,
+   "file_size": 30426,
+   "outdeg": 9,
+   "indeg": 0
+  },
+  "cutRect.js.bin": {
+   "atoms": 399,
+   "wide": 4,
+   "file_size": 32017,
+   "outdeg": 9,
+   "indeg": 0
+  },
+  "index-089f8357.js.bin": {
+   "atoms": 117,
+   "wide": 0,
+   "file_size": 5702,
+   "outdeg": 0,
+   "indeg": 10
+  },
+  "index.js.bin": {
+   "atoms": 1533,
+   "wide": 17,
+   "file_size": 179160,
+   "outdeg": 4,
+   "indeg": 0
+  },
+  "multiPreview.js.bin": {
+   "atoms": 1202,
+   "wide": 29,
+   "file_size": 120820,
+   "outdeg": 14,
+   "indeg": 0
+  },
+  "network-3ef4f005.js.bin": {
+   "atoms": 17,
+   "wide": 0,
+   "file_size": 620,
+   "outdeg": 1,
+   "indeg": 3
+  },
+  "pic_submit-7ea019c1.js.bin": {
+   "atoms": 390,
+   "wide": 1,
+   "file_size": 37178,
+   "outdeg": 0,
+   "indeg": 2
+  },
+  "setting.js.bin": {
+   "atoms": 152,
+   "wide": 3,
+   "file_size": 11523,
+   "outdeg": 4,
+   "indeg": 0
+  }
+ },
+ "native": {
+  "libbusiness_ai_camera.so": {
+   "bytes": 354224,
+   "sha256": "54c552766a8008d4ee962556809c710b07be4fcb83f8951d6fc377f5078aa20b",
+   "md5": "1e6accc896110e8983d7addc287c5df6",
+   "soname": "libbusiness_ai_camera.so",
+   "needed": 66,
+   "dynsym": 933,
+   "exported": 713,
+   "exported_func": 540,
+   "imported": 219,
+   "js_classes": 0,
+   "js_methods": 0,
+   "jsapi": {},
+   "rpath_segments": 14
+  },
+  "libjsapi_ai_camera.so": {
+   "bytes": 214936,
+   "sha256": "ab00afb36f41a6e97842024c1e2efe997984b84acdb57eee653b85bc775bbee4",
+   "md5": "074368e775210c69d158bd43ded90169",
+   "soname": "libjsapi_ai_camera.so",
+   "needed": 67,
+   "dynsym": 661,
+   "exported": 514,
+   "exported_func": 398,
+   "imported": 146,
+   "js_classes": 2,
+   "js_methods": 30,
+   "jsapi": {
+    "JSYAiCameraProxy": [
+     "OnGCCollect",
+     "cleanUp",
+     "getCameraList",
+     "getLatestPicture",
+     "initObserver",
+     "initPictureDir",
+     "onCameraChange",
+     "onCameraStartFinish",
+     "onCurrentCameraChange",
+     "onFrameVideo",
+     "onTakePictureFinish",
+     "releaseImageDataBuffer",
+     "selectCamera",
+     "setCameraOptions",
+     "setCamerarotation",
+     "setImageDataBuffer",
+     "setPictureFormat",
+     "setPictureRotation",
+     "setPreviewFormat",
+     "start",
+     "stop",
+     "takePicture"
+    ],
+    "JSYAiCameraUtilsProxy": [
+     "OnGCCollect",
+     "baseUrl",
+     "cropPicture",
+     "excuteCmd",
+     "getBase64StringDataFromFile",
+     "initObserver",
+     "rotatePicture",
+     "submitOcr"
+    ]
+   },
+   "rpath_segments": 14
+  }
+ }
+}

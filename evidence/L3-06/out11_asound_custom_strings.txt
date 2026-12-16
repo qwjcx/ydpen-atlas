@@ -1,0 +1,49 @@
+==== libasound.so.2.0.0 hits=19
+  _snd_pcm_softvol_open
+  __snd_pcm_softvol_open_dlsym_pcm_001
+  1.2.4
+  %s/alsa-lib
+  /usr/lib/alsa-lib
+  ALSA_LIB_IS_DMIC
+  alsa is data mic
+  ALSA_LIB_ADD_GAIN
+  plug:mic_and_ref
+  softvol_cap
+  alsa is anolog mic
+  softvol
+  SOFTVOL
+  softvol supports only S16_LE, S16_BE, S24_LE, S24_3LE, S32_LE or S32_BE
+  pcm_softvol.c
+  No card defined for softvol control
+  @snd_pcm_softvol_hw_params
+  softvol_load_control
+  snd_pcm_softvol_open
+==== alsa-lib/libasound_module_rate_speexrate.so hits=28
+  alsa_lib_resampler_process_interleaved_int
+  alsa_lib_resampler_set_rate_frac
+  alsa_lib_resampler_reset_mem
+  alsa_lib_resampler_destroy
+  alsa_lib_resampler_init_frac
+  alsa_lib_resampler_get_ratio
+  _snd_pcm_rate_speexrate_open
+  _snd_pcm_rate_speexrate_best_open
+  _snd_pcm_rate_speexrate_medium_open
+  alsa_lib_resampler_process_float
+  alsa_lib_resampler_process_int
+  alsa_lib_resampler_process_interleaved_float
+  alsa_lib_resampler_get_rate
+  alsa_lib_resampler_set_rate
+  alsa_lib_resampler_set_quality
+  alsa_lib_resampler_init
+  alsa_lib_resampler_get_quality
+  alsa_lib_resampler_set_input_stride
+  alsa_lib_resampler_get_input_stride
+  alsa_lib_resampler_set_output_stride
+  alsa_lib_resampler_get_output_stride
+  alsa_lib_resampler_skip_zeros
+  alsa_lib_resampler_strerror
+  libasound_module_rate_speexrate.so
+  Converter: libspeex (builtin)
+  Unknown error. Bad error code or strange version mismatch.
+  .gnu.version
+  .gnu.version_r

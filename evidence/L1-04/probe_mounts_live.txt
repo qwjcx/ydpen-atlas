@@ -1,0 +1,149 @@
+== date
+Tue Dec 15 18:06:37 UTC 2026
+== uname
+Linux YoudaoDictionaryPen-<suffix> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+== mounts
+/dev/root / erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=442032k,nr_inodes=110508,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,gid=5,mode=620,ptmxmode=000 0 0
+tmpfs /dev/shm tmpfs rw,relatime,mode=777 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,relatime,mode=755 0 0
+sysfs /sys sysfs rw,relatime 0 0
+debug /sys/kernel/debug debugfs rw,relatime 0 0
+pstore /sys/fs/pstore pstore rw,relatime 0 0
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/root /etc/asound.conf erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/ssl/certs/ca-certificates.crt ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/ssl/certs/ca-certificates.crt ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/hosts ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/hosts ext4 rw,relatime 0 0
+/dev/mmcblk0p11 /etc/input-event-daemon.conf ext4 rw,relatime 0 0
+none /sys/kernel/config configfs rw,relatime 0 0
+== df_h
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        2.2G  2.2G     0 100% /
+devtmpfs         432M     0  432M   0% /dev
+tmpfs            497M   56K  497M   1% /dev/shm
+tmpfs            497M  1.4M  495M   1% /tmp
+tmpfs            497M   28K  497M   1% /run
+/dev/mmcblk0p11  247M  162M   76M  69% /userdata
+/dev/mmcblk0p12   24G   14G  9.1G  60% /userdisk
+== df_k
+Filesystem      1K-blocks     Used Available Use% Mounted on
+/dev/root         2252452  2252452         0 100% /
+devtmpfs           442032        0    442032   0% /dev
+tmpfs              508144       56    508088   1% /dev/shm
+tmpfs              508144     1428    506716   1% /tmp
+tmpfs              508144       28    508116   1% /run
+/dev/mmcblk0p11    252063   165353     77318  69% /userdata
+/dev/mmcblk0p12  24410532 13894024   9467156  60% /userdisk
+== swaps
+Filename				Type		Size		Used		Priority
+/userdisk/swap/swap.file                file		524284		9984		-2
+== meminfo
+MemTotal:        1016288 kB
+MemFree:          267168 kB
+MemAvailable:     419608 kB
+SwapTotal:        524284 kB
+SwapFree:         514300 kB
+Shmem:            201324 kB
+== swappiness
+60
+== mountinfo
+15 1 179:9 / / ro,relatime - erofs /dev/root ro,user_xattr,acl,cache_strategy=readaround
+16 15 0:5 / /dev rw,relatime - devtmpfs devtmpfs rw,size=442032k,nr_inodes=110508,mode=755
+17 15 0:14 / /proc rw,relatime - proc proc rw
+18 16 0:15 / /dev/pts rw,relatime - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+19 16 0:16 / /dev/shm rw,relatime - tmpfs tmpfs rw,mode=777
+20 15 0:17 / /tmp rw,relatime - tmpfs tmpfs rw
+21 15 0:18 / /run rw,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=755
+22 15 0:19 / /sys rw,relatime - sysfs sysfs rw
+23 22 0:6 / /sys/kernel/debug rw,relatime - debugfs debug rw
+24 22 0:20 / /sys/fs/pstore rw,relatime - pstore pstore rw
+25 15 179:11 / /userdata rw,relatime - ext4 /dev/mmcblk0p11 rw
+26 15 179:9 /etc/asound.conf.VOrange-dvt /etc/asound.conf ro,relatime - erofs /dev/root ro,user_xattr,acl,cache_strategy=readaround
+27 15 179:12 / /userdisk rw,relatime - ext4 /dev/mmcblk0p12 rw
+29 15 179:12 /mitm_ca/ca-bundle-merged.crt /etc/ssl/certs/ca-certificates.crt rw,relatime - ext4 /dev/mmcblk0p12 rw
+30 29 179:12 /mitm_ca/ca-bundle-merged.crt /etc/ssl/certs/ca-certificates.crt rw,relatime - ext4 /dev/mmcblk0p12 rw
+31 15 179:12 /mitm_state/hosts.new /etc/hosts rw,relatime - ext4 /dev/mmcblk0p12 rw
+32 31 179:12 /mitm_state/hosts.new /etc/hosts rw,relatime - ext4 /dev/mmcblk0p12 rw
+33 15 179:11 /cfg/input-event-daemon.conf /etc/input-event-daemon.conf rw,relatime - ext4 /dev/mmcblk0p11 rw
+34 22 0:21 / /sys/kernel/config rw,relatime - configfs none rw
+== links
+lrwxrwxrwx  1 root root      8 Apr 22  2026 /data -> userdata
+drwxrwxrwx  2 root root    320 Dec 15 22:22 /dev/shm
+-rw-r--r--  1 root root   2864 Apr 22  2026 /etc/asound.conf
+-rw-r--r--  1 root root    112 Dec 15 10:15 /etc/hosts
+-rw-r--r--  1 root root    764 Dec 15 22:22 /etc/input-event-daemon.conf
+-rw-r--r--  1 root root 234550 Dec 15 22:22 /etc/ssl/certs/ca-certificates.crt
+lrwxrwxrwx  1 root root     11 Apr 22  2026 /linuxrc -> bin/busybox
+lrwxrwxrwx  1 root root     11 Apr 22  2026 /media/sdcard0 -> /mnt/sdcard
+drwxr-xr-x  4 root root    108 Apr 22  2026 /mnt
+drwxr-xr-x  8 root root    320 Dec 15 22:22 /run
+drwxrwxrwt  5 root root    860 Dec 16 00:22 /tmp
+drwxr-xr-x 12 root root   1024 Dec 15 10:13 /userdata
+drwxr-xr-x 20 root root   4096 Dec 15 22:46 /userdisk
+== readlink
+userdata
+/userdata
+bin/busybox
+== stat
+/|directory|663|755|0:0|dev=b309|ino=36
+/userdata|directory|1024|755|0:0|dev=b30b|ino=2
+/userdisk|directory|4096|755|0:0|dev=b30c|ino=2
+/tmp|directory|860|1777|0:0|dev=11|ino=1
+/run|directory|320|755|0:0|dev=12|ino=1
+/dev/shm|directory|320|777|0:0|dev=10|ino=1
+/etc/hosts|regular file|112|644|0:0|dev=b30c|ino=260611
+/etc/ssl/certs/ca-certificates.crt|regular file|234550|644|0:0|dev=b30c|ino=912137
+/etc/asound.conf|regular file|2864|644|0:0|dev=b309|ino=1920
+/etc/input-event-daemon.conf|regular file|764|644|0:0|dev=b30b|ino=17443
+/etc/asound.conf.VOrange-dvt|regular file|2864|644|0:0|dev=b309|ino=1920
+/userdata/cfg/input-event-daemon.conf|regular file|764|644|0:0|dev=b30b|ino=17443
+/userdisk/mitm_state/hosts.new|regular file|112|644|0:0|dev=b30c|ino=260611
+/userdisk/mitm_ca/ca-bundle-merged.crt|regular file|234550|644|0:0|dev=b30c|ino=912137
+== sha256
+83946b704838859e331c6a25e53faa45e47bdfccec74a2203694bce329bdda10  /etc/fstab
+4d27e18bc8d1000a3635aece25bfcc4e7b26e2ae2058410788f9d81cfb88c2e8  /etc/fstab_userdisk
+54b02927eb7df1f32303377a2c33abccd29f873f3e344296bf136e2822520027  /etc/hosts
+7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d  /etc/asound.conf
+bb2491cd77d6c4041c932a0f9fc09028cddc959a2038cb942a5a4a10e6dc12fd  /etc/input-event-daemon.conf
+7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d  /etc/asound.conf.VOrange-dvt
+601183c345f912ca2e6e79680a2189bbad7da9bd9e5c05dec9801d86b5cb5458  /etc/ssl/certs/ca-certificates.crt
+bb2491cd77d6c4041c932a0f9fc09028cddc959a2038cb942a5a4a10e6dc12fd  /userdata/cfg/input-event-daemon.conf
+54b02927eb7df1f32303377a2c33abccd29f873f3e344296bf136e2822520027  /userdisk/mitm_state/hosts.new
+601183c345f912ca2e6e79680a2189bbad7da9bd9e5c05dec9801d86b5cb5458  /userdisk/mitm_ca/ca-bundle-merged.crt
+== dirs_stat
+/etc|directory|3629|755|0:0
+/etc/ssl|directory|189|755|0:0
+/etc/ssl/certs|directory|9829|755|0:0
+/userdisk/mitm_ca|directory|4096|755|0:0
+/userdisk/mitm_state|directory|4096|755|0:0
+/userdata/cfg|directory|1024|755|0:0
+/userdisk/swap|directory|4096|755|0:0
+== swapfile_stat
+/userdisk/swap/swap.file|regular file|536870912|644|0:0|blocks=1048584
+== filesystems
+nodev	tmpfs
+nodev	devtmpfs
+	ext4
+	erofs
+== overlay_mounts_count
+0
+no_overlay_ko
+== overlay_modules
+0
+== erofs_dmesg
+== procs
+ 1221 sh /userdisk/mitm_watchdog.sh
+ 1247 /userdisk/node /userdisk/mitm_server.js
+== scripts_hit
+/userdisk/netctl.sh
+/userdisk/deploy_boot.sh
+/userdata/local/tmp/fix_netctl.sh
+/userdata/local/tmp/netctl_v2.sh
+/userdata/local/tmp/diag_start.sh
+== eof

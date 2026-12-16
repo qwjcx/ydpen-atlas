@@ -1,0 +1,5764 @@
+{
+ "libbusiness_record.so": {
+  "name": "libbusiness_record.so",
+  "size": 190360,
+  "sha256": "2d2a25e2badd9cf56f4e80473c710c125d133e6f1d39dfe772b71d96f707488c",
+  "e_type": 3,
+  "e_machine": 183,
+  "sec_count": 26,
+  "needed": [
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "soname": "libbusiness_record.so",
+  "rpath": [
+   "<redacted-build-path>"
+  ],
+  "runpath": [],
+  "summary": {
+   "dynsym": 534,
+   "exported": 404,
+   "exported_func": 298,
+   "imported": 127,
+   "js_classes": 0,
+   "js_methods": 0
+  },
+  "jsapi": {},
+  "nonJS_class_prefix_top": [
+   [
+    "YDALAPI",
+    180
+   ],
+   [
+    "rapidjson",
+    26
+   ],
+   [
+    "YDALBASEAPI",
+    23
+   ],
+   [
+    "cpr",
+    8
+   ],
+   [
+    "YLogger",
+    2
+   ]
+  ],
+  "exported_named": [
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivate14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 208
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseValueILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 504
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate8truncateENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 600
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE10FindMemberIS5_EENS_21GenericMemberIteratorILb0ES2_S5_EERKNS0_IS2_T_EE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 224
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate26onSoundRecordStatusChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 232
+   },
+   {
+    "name": "_ZZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEixIS5_EERS6_RKNS0_IS2_T_EEE6buffer",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 24
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI24YPoemReciteModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 133
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviESt5_BindIFMN7YDALAPI18YCaptModulePrivateEFviEPS3_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSC_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEE4emitIJS5_mEEEvDpRKT_EUlvE_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI18YCaptModulePrivateEFviEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI18YCaptModulePrivateEFviEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 74
+   },
+   {
+    "name": "_ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEELN9__gnu_cxx12_Lock_policyE2EEC2ERKSD_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 12
+   },
+   {
+    "name": "_ZNSt6vectorIN3cpr4PartESaIS1_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2ERKSt12__weak_countILS1_2EE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88
+   },
+   {
+    "name": "_ZTSSt23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 131
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI18YCaptModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI20YRecordModulePrivateEFvPcmEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 63
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImERKN3cpr8ResponseEEPS1_S3_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 114
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivateC1EPNS_13YSpeechModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 696
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFviEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI20YSpeechModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEELN9__gnu_cxx12_Lock_policyE2EEC1ISaIS5_EJEEESt20_Sp_alloc_shared_tagIT_EDpOT0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivateC2EPNS_13YSpeechModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 696
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivateC2EPNS_17YPoemReciteModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 520
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate12onCaptResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 272
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFviEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKS9_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvS5_EPS9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 228
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate19queryResourceDetailENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1092
+   },
+   {
+    "name": "_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 16
+   },
+   {
+    "name": "_ZTISt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI24YPoemReciteModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSN11YDALBASEAPI8observer6detail12ObserverBaseE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 46
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModuleC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 240
+   },
+   {
+    "name": "_ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModuleC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 192
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI20YRecordModulePrivateEFvPcmELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImERKN3cpr8ResponseEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 107
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivateD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 204
+   },
+   {
+    "name": "_ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 268
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSA_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE4emitIJS8_EEEvDpRKT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 480
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE7connectESt8functionIFvS8_EESt10shared_ptrINS1_9SchedulerEE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 332
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_ibS6_S6_i",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 388
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC1ERKSt12__weak_countILS1_2EE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88
+   },
+   {
+    "name": "_ZTIZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE4emitIJiEEEvDpRKT_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 80
+   },
+   {
+    "name": "_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 208
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseStringILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_b",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 648
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI20YSpeechModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEELN9__gnu_cxx12_Lock_policyE2EEC2ISaISA_EJEEESt20_Sp_alloc_shared_tagIT_EDpOT0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate11onWordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 272
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI20YRecordModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 123
+   },
+   {
+    "name": "_end",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 132
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_EC1EPS5_mPS4_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 116
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivateC1EPNS_13YRecordModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate17onShortAsrOneTimeERKSt10shared_ptrImERKN3cpr8ResponseE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 320
+   },
+   {
+    "name": "_ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseArrayILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 368
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ISt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvRKS5_EPSB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImERKN3cpr8ResponseEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate16onGenieAsrResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivateC2EPNS_13YRecordModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate18getShortAsrOneTimeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_S6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 2744
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate18onBrightnessChangeEb",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 4
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ISt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvRKS5_EPSB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZTIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule17stopSpeechServiceEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTVN11YDALBASEAPI8observer6detail12ObserverImplIJiEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate26onSoundRecordStatusChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 704
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI20YSpeechModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 129
+   },
+   {
+    "name": "_ZNKSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI24YPoemReciteModulePrivateEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSK_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate20currentTimeInSecondsB5cxx11Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 172
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate12badwordsSentEf",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 220
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1500
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI24YPoemReciteModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 118
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate18startSpeechServiceEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 204
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 276
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate14startRemoteWkpEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 20
+   },
+   {
+    "name": "_ZTSSt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 47
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_b",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 448
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 316
+   },
+   {
+    "name": "_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate14onBadwordsSentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 272
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModuleC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 240
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE23_M_add_ref_lock_nothrowEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 76
+   },
+   {
+    "name": "_ZNKSt9type_infoeqERKS_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate11onAsrResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 276
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate14onSpeechResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI20YSpeechModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_ED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivateD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 204
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 292
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1652
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI20YRecordModulePrivateEFvPcmEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_EC2EPS5_mPS4_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 116
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 76
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI20YSpeechModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 125
+   },
+   {
+    "name": "_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 201
+   },
+   {
+    "name": "_ZTISt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivate14onRecordResultEPcm",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 272
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModule14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEELN9__gnu_cxx12_Lock_policyE2EEC2ISaIS5_EJEEESt20_Sp_alloc_shared_tagIT_EDpOT0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZTISt19_Sp_make_shared_tag",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTVN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEE4emitIJS3_mEEEvDpRKT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 416
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE7DestroyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 212
+   },
+   {
+    "name": "_ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt8functionIFvRKN3cpr8ResponseEEEC2ISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImES3_EPS9_SB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 140
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 208
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvS5_EPSB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvS5_EPS9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer7DisposeD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivate12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1020
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate21onScreenStatusChangedEb",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 276
+   },
+   {
+    "name": "__end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvS5_EPSB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule14startRemoteWkpEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI18YCaptModulePrivateEFviEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 59
+   },
+   {
+    "name": "_edata",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE11ShrinkToFitEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 64
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI18YCaptModulePrivateEFvbEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 59
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate21getStringDataFromFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 260
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI24YPoemReciteModulePrivateEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate17stopSpeechServiceEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 204
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule12badwordsSentEf",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule17resetSelfWkpCountEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 488
+   },
+   {
+    "name": "_ZN3cpr9ParameterC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvbESt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvbEPS3_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSC_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "__bss_start__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZNSt8functionIFvRKN3cpr8ResponseEEEC1ISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImES3_EPS9_SB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 140
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule9startCaptERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 164
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_ED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZTVN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 128
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivateD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 236
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvPcmEPS1_St12_PlaceholderILi1EES6_ILi2EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTISt23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviESt5_BindIFMN7YDALAPI18YCaptModulePrivateEFviEPS3_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_b",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 308
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISI_ESt4lessIjESaISI_EE17_M_emplace_uniqueIJRjSH_EEES0_ISt17_Rb_tree_iteratorISI_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 340
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivateC1EPNS_11YCaptModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 512
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModule14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 256
+   },
+   {
+    "name": "_ZTSZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE4emitIJiEEEvDpRKT_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 75
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 428
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule18getShortAsrOneTimeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_S6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 348
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEELN9__gnu_cxx12_Lock_policyE2EEC1ERKSD_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 12
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseNumberILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 1904
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImERKN3cpr8ResponseEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 116
+   },
+   {
+    "name": "_ZNSt14_Function_baseD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer7DisposeD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate13processIpcMsgEPc",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1340
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI18YCaptModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEELN9__gnu_cxx12_Lock_policyE2EEC2ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 12
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvbEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 74
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 127
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 80
+   },
+   {
+    "name": "_ZN3cpr4PartD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 360
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate13stopRemoteWkpEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 20
+   },
+   {
+    "name": "_ZTIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvbESt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvbEPS3_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOb",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivate10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 276
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModuleD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 108
+   },
+   {
+    "name": "_ZNSt12__mutex_baseC1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSN11YDALBASEAPI11noncopyableE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 29
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 36
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 336
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModuleD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 220
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvPcmESt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvS0_mEPS4_St12_PlaceholderILi1EES8_ILi2EEEEE9_M_invokeERKSt9_Any_dataOS0_Om",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZTIN11YDALBASEAPI8observer6detail12ObserverBaseE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISD_ESt4lessIjESaISD_EE17_M_emplace_uniqueIJRjSC_EEES0_ISt17_Rb_tree_iteratorISD_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 340
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule18startSpeechServiceEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI20YSpeechModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZTSN11YDALBASEAPI8observer6detail12ObserverImplIJiEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 51
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate16onAsrTransResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivate11startRecordEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 204
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E4BoolEb",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate17resetSelfWkpCountEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 20
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 127
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10disconnectEj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 364
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivateD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 236
+   },
+   {
+    "name": "_ZNK9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE9GetStringEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEE10disconnectEj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 364
+   },
+   {
+    "name": "_ZN9rapidjson19MemoryPoolAllocatorINS_12CrtAllocatorEE6MallocEm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZTIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_b",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 216
+   },
+   {
+    "name": "_ZN3cpr9ParameterC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 432
+   },
+   {
+    "name": "_ZTISt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSSt23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 82
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSK_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate22onAsrXunfeiTransResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 92
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImERKN3cpr8ResponseEEPS1_S3_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 252
+   },
+   {
+    "name": "_ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 124
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI18YCaptModulePrivateEFviELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 70
+   },
+   {
+    "name": "_ZTSSt23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 80
+   },
+   {
+    "name": "_ZNSt14_Function_baseD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvbEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate21onQueryResourceResultERKSt10shared_ptrImERKN3cpr8ResponseE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 352
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivateD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 236
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI20YRecordModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEE4emitIJS5_mEEEvDpRKT_EUlvE_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 12
+   },
+   {
+    "name": "_ZN3cpr4PartD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ResizeEm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate18onPoemReciteResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 268
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer7Dispose7disposeEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 292
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModuleD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 68
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImERKN3cpr8ResponseEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 96
+   },
+   {
+    "name": "_ZNSt12__mutex_baseC2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModuleD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 108
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModule28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI20YSpeechModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 123
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSK_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModuleD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 220
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvRKN3cpr8ResponseEESt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImES3_EPS7_S9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSK_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 192
+   },
+   {
+    "name": "_ZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEixIKcEENS_8internal9DisableIfINS9_15RemoveSfinaeTagIPFRNS9_9SfinaeTagENS9_7NotExprINS9_6IsSameINS9_11RemoveConstIT_E4TypeEcEEEEEE4TypeERS6_E4TypeEPSH_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 200
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivateC2EPNS_11YCaptModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 512
+   },
+   {
+    "name": "_ZTISt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTVSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModule14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 102
+   },
+   {
+    "name": "_ZN9rapidjson4UTF8IcE6EncodeINS_13GenericReaderIS1_S1_NS_12CrtAllocatorEE11StackStreamIcEEEEvRT_j",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 412
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivateD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 248
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 388
+   },
+   {
+    "name": "_ZTIZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE4emitIJS8_EEEvDpRKT_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI18YCaptModulePrivateEFvbELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 70
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSA_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI24YPoemReciteModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt10lock_guardISt5mutexED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI18YCaptModulePrivateEFviEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE4emitIJiEEEvDpRKT_EUlvE_E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI24YPoemReciteModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 129
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFviEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKS9_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivateC1EPNS_17YPoemReciteModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 520
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate11onAsrResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 268
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI18YCaptModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIMN7YDALAPI18YCaptModulePrivateEFvbEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC1ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 76
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 152
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI24YPoemReciteModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate26onSoundRecordStatusChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 580
+   },
+   {
+    "name": "_ZZN9rapidjson8internal5Pow10EiE1e",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 2472
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 127
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvPcmESt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvS0_mEPS4_St12_PlaceholderILi1EES8_ILi2EEEEE10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "__bss_start",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate21onServiceStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 4
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate16onAsrShortResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 124
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseObjectILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 476
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule8stopCaptENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 152
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivateD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 236
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZTSN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 53
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE19ParseStringToStreamILj0ES2_S2_NS_19GenericStringStreamIS2_EENS4_11StackStreamIcEEEEvRT2_RT3_E6escape",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 256
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ISt5_BindIFMN7YDALAPI24YPoemReciteModulePrivateEFvRKS5_EPSB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI20YSpeechModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 114
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModuleD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 60
+   },
+   {
+    "name": "_ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModuleD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 68
+   },
+   {
+    "name": "_ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEEJEESt10shared_ptrIT_EDpOT0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate18onGenieAsrQuestionENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E11ParseStreamILj0ES2_NS_19GenericStringStreamIS2_EEEERS6_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 380
+   },
+   {
+    "name": "_ZTIZN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEE4emitIJS3_mEEEvDpRKT_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_b",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 436
+   },
+   {
+    "name": "_ZNKSt8functionIFvPcmEEclES0_m",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvRKN3cpr8ResponseEESt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvRKSt10shared_ptrImES3_EPS7_S9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataS3_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModule10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 132
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModule12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModule14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvPcmEPS1_St12_PlaceholderILi1EES6_ILi2EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 87
+   },
+   {
+    "name": "_ZN3cpr4PartC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 120
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivateD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 248
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEELN9__gnu_cxx12_Lock_policyE2EEC1ISaISA_EJEEESt20_Sp_alloc_shared_tagIT_EDpOT0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E5ParseILj0ES2_EERS6_PKNT0_2ChE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 384
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE10disconnectEj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 364
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE4emitIJSA_EEEvDpRKT_EUlvE_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZTIN11YDALBASEAPI11noncopyableE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt10lock_guardISt5mutexED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZTISt23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandIcEEvm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZTISt23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_ibS6_S6_i",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 508
+   },
+   {
+    "name": "_ZTSZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE4emitIJS8_EEEvDpRKT_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 128
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvbEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISC_ESt4lessIjESaISC_EE17_M_emplace_uniqueIJRjSB_EEES0_ISt17_Rb_tree_iteratorISC_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 348
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI20YRecordModulePrivateEFvS5_EPS9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 168
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvS5_EPS9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 168
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE9ParseHex4INS_19GenericStringStreamIS2_EEEEjRT_m",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 256
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModuleC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 300
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule19queryResourceDetailENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 188
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI18YCaptModulePrivateEFviELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModuleC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 640
+   },
+   {
+    "name": "_ZN7YDALAPI20YRecordModulePrivate17onRecordFileSavedENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 288
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate8stopCaptENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 348
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorIS2_EEEEEEvm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI20YRecordModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 276
+   },
+   {
+    "name": "_ZNSt6vectorIN3cpr9ParameterESaIS1_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 80
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate16onAsrLocalResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI20YSpeechModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI18YCaptModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 123
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate14speechFeedbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 2768
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 160
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModuleD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 60
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_releaseEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZNSt6vectorIN3cpr4PartESaIS1_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule13stopRemoteWkpEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt19_Sp_make_shared_tag",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 212
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE4emitIJSA_EEEvDpRKT_EUlvE_E10_M_managerERSt9_Any_dataRKSJ_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 208
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule14speechFeedbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModule15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE4emitIJiEEEvDpRKT_EUlvE_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 12
+   },
+   {
+    "name": "_ZTSSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 167
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate28isTheLastQueryResourceResultERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 664
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate15onAsrLongResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate24onBrightnessValueChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 4
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_add_ref_copyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE4emitIJiEEEvDpRKT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 384
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIMN7YDALAPI18YCaptModulePrivateEFvbELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFviEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNK9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE9HasMemberEPKc",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZN9rapidjson8internal8FastPathEdi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "__bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZTSZN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEE4emitIJS3_mEEEvDpRKT_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 80
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ISt5_BindIFMN7YDALAPI24YPoemReciteModulePrivateEFvRKS5_EPSB_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate9startCaptERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 500
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFviEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISC_ESt4lessIjESaISC_EE17_M_emplace_uniqueIJRjSB_EEES0_ISt17_Rb_tree_iteratorISC_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 340
+   },
+   {
+    "name": "_ZTVSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZNSt5mutex4lockEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 28
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZTISt5_BindIFMN7YDALAPI18YCaptModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNKSt8functionIFviEEclEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate14unInitObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIMN7YDALAPI20YRecordModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN7YDALAPI24YPoemReciteModulePrivate19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 212
+   },
+   {
+    "name": "_ZN3cpr4PartC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 120
+   },
+   {
+    "name": "_ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7YDALAPI17YPoemReciteModule19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModuleC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 192
+   },
+   {
+    "name": "_ZN7YDALAPI11YCaptModuleC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 300
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModule12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNK11YDALBASEAPI8observer6detail10Disposable5addToINS0_7DisposeEEEvRT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 244
+   },
+   {
+    "name": "_ZN7YDALAPI20YSpeechModulePrivate10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 404
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModuleC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 640
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIMN7YDALAPI20YRecordModulePrivateEFvPcmELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 74
+   },
+   {
+    "name": "_ZTVSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEESaIS4_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 56
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEELN9__gnu_cxx12_Lock_policyE2EEC1ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 12
+   },
+   {
+    "name": "_ZN7YDALAPI18YCaptModulePrivate14onWavFileSavedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZTSSt23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEESaIS5_ELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 118
+   },
+   {
+    "name": "_ZN7YDALAPI13YRecordModule11startRecordEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt6vectorIN3cpr9ParameterESaIS1_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZN7YDALAPI13YSpeechModule22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 292
+   }
+  ],
+  "imported": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "_Unwind_Resume",
+   "_ZN11YDALBASEAPI11YUbusCenter8InstanceEv",
+   "_ZN11YDALBASEAPI12YEnvironment12usingTestUrlERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN11YDALBASEAPI12YHttpManager17asyncPostMutipartERKSt8functionIFvRKN3cpr8ResponseEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS2_9MultipartENS0_12HttpPriorityEiRKNS2_7CookiesE",
+   "_ZN11YDALBASEAPI12YHttpManager8InstanceEv",
+   "_ZN11YDALBASEAPI12YHttpManager8asyncGetERKSt8functionIFvRKN3cpr8ResponseEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS2_10ParametersENS0_12HttpPriorityEiRKNS2_7CookiesE",
+   "_ZN11YDALBASEAPI13YHttpCanceler12createIdWrapEv",
+   "_ZN11YDALBASEAPI13YHttpCanceler3addERKSt10shared_ptrImE",
+   "_ZN11YDALBASEAPI13YHttpCanceler6removeERKSt10shared_ptrImE",
+   "_ZN11YDALBASEAPI13YHttpCancelerD1Ev",
+   "_ZN11YDALBASEAPI14YBase64Utility13base64_encodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi",
+   "_ZN11YDALBASEAPI14YBase64Utility8InstanceEv",
+   "_ZN11YDALBASEAPI8StrUtils10createUuidB5cxx11Ev",
+   "_ZN11YDALBASEAPI8StrUtils6sha256ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN3cpr13CurlContainerINS_9ParameterEE3AddERKSt16initializer_listIS1_E",
+   "_ZN3cpr9MultipartC1ERKSt16initializer_listINS_4PartEE",
+   "_ZN7YDALAPI13YRecordCenter10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordCenter10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_",
+   "_ZN7YDALAPI13YRecordCenter11startRecordEv",
+   "_ZN7YDALAPI13YRecordCenter11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_",
+   "_ZN7YDALAPI13YRecordCenter12badwordsSentEf",
+   "_ZN7YDALAPI13YRecordCenter13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordCenter13stopRemoteWkpEv",
+   "_ZN7YDALAPI13YRecordCenter14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_ibS6_S6_i",
+   "_ZN7YDALAPI13YRecordCenter14startRemoteWkpEv",
+   "_ZN7YDALAPI13YRecordCenter14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YRecordCenter15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YRecordCenter15stopCaptServiceEv",
+   "_ZN7YDALAPI13YRecordCenter16startCaptServiceEv",
+   "_ZN7YDALAPI13YRecordCenter17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordCenter17resetSelfWkpCountEv",
+   "_ZN7YDALAPI13YRecordCenter17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordCenter17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b",
+   "_ZN7YDALAPI13YRecordCenter17stopSpeechServiceEv",
+   "_ZN7YDALAPI13YRecordCenter18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YRecordCenter18startSpeechServiceEv",
+   "_ZN7YDALAPI13YRecordCenter19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordCenter19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_",
+   "_ZN7YDALAPI13YRecordCenter22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_",
+   "_ZN7YDALAPI13YRecordCenter25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b",
+   "_ZN7YDALAPI13YRecordCenter28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+   "_ZN7YDALAPI13YRecordCenter28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_b",
+   "_ZN7YDALAPI13YRecordCenter8InstanceEv",
+   "_ZN7YDALAPI13YRecordCenter8stopCaptENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YRecordCenter9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordCenter9startCaptERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_",
+   "_ZN7YDALAPI13YRecordCenter9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI17YBrightnessModule8InstanceEv",
+   "_ZN7YDALAPI17YSystemInfoModule10getVersionB5cxx11Ev",
+   "_ZN7YDALAPI17YSystemInfoModule13getDeviceNameB5cxx11Ev",
+   "_ZN7YDALAPI17YSystemInfoModule8InstanceEv",
+   "_ZN7YDALAPI17YSystemInfoModule9getSNInfoB5cxx11Ev",
+   "_ZN7YDALAPI21YSettingManagerModule8InstanceEv",
+   "_ZN7YDALAPI33YFalconStackManagerModuleCallback13getCurrentAppB5cxx11Ev",
+   "_ZN7YDALAPI33YFalconStackManagerModuleCallback8InstanceEv",
+   "_ZN7YLogger8InstanceEv",
+   "_ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv",
+   "_ZNK7YDALAPI21YSettingManagerModule13sysRegionInfoB5cxx11Ev",
+   "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm",
+   "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc",
+   "_ZNKSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEE3strEv",
+   "_ZNSo9_M_insertIlEERSoT_",
+   "_ZNSo9_M_insertImEERSoT_",
+   "_ZNSolsEPSt15basic_streambufIcSt11char_traitsIcEE",
+   "_ZNSolsEi",
+   "_ZNSt12bad_weak_ptrD1Ev",
+   "_ZNSt14basic_ifstreamIcSt11char_traitsIcEE5closeEv",
+   "_ZNSt14basic_ifstreamIcSt11char_traitsIcEEC1ERKNSt7__cxx1112basic_stringIcS1_SaIcEEESt13_Ios_Openmode",
+   "_ZNSt14basic_ifstreamIcSt11char_traitsIcEED1Ev",
+   "_ZNSt6chrono3_V212system_clock3nowEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmRKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEC1Ev",
+   "_ZNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt8ios_base4InitC1Ev",
+   "_ZNSt8ios_base4InitD1Ev",
+   "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base",
+   "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base",
+   "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base",
+   "_ZSt19__throw_logic_errorPKc",
+   "_ZSt20__throw_length_errorPKc",
+   "_ZSt20__throw_system_errori",
+   "_ZSt25__throw_bad_function_callv",
+   "_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_",
+   "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+   "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_",
+   "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+   "_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE",
+   "_ZTISt12bad_weak_ptr",
+   "_ZTVN10__cxxabiv117__class_type_infoE",
+   "_ZTVN10__cxxabiv120__si_class_type_infoE",
+   "_ZTVN10__cxxabiv121__vmi_class_type_infoE",
+   "_ZTVSt12bad_weak_ptr",
+   "_ZdlPv",
+   "_Znwm",
+   "__cxa_allocate_exception",
+   "__cxa_atexit",
+   "__cxa_finalize",
+   "__cxa_throw",
+   "__getauxval",
+   "__gmon_start__",
+   "__gxx_personality_v0",
+   "__libc_single_threaded",
+   "__stack_chk_fail",
+   "__stack_chk_guard",
+   "free",
+   "malloc",
+   "memcmp",
+   "memcpy",
+   "pthread_mutex_lock",
+   "pthread_mutex_unlock",
+   "realloc",
+   "strcmp",
+   "strlen"
+  ]
+ },
+ "libjsapi_record.so": {
+  "name": "libjsapi_record.so",
+  "size": 206744,
+  "sha256": "5a1b1d078f562e126207f364229bbc1c14e26f991d5efb768e8467a0ed2fd81b",
+  "e_type": 3,
+  "e_machine": 183,
+  "sec_count": 26,
+  "needed": [
+   "libbusiness_record.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "soname": "libjsapi_record.so",
+  "rpath": [
+   "<redacted-build-path>"
+  ],
+  "runpath": [],
+  "summary": {
+   "dynsym": 610,
+   "exported": 452,
+   "exported_func": 337,
+   "imported": 155,
+   "js_classes": 4,
+   "js_methods": 78
+  },
+  "jsapi": {
+   "JSCaptProxy": [
+    "OnGCCollect",
+    "badwordsSent",
+    "getModelLoadState",
+    "getServiceState",
+    "initObserver",
+    "onAsrResult",
+    "onBadwordsSent",
+    "onCaptResult",
+    "onModelLoadStateChanged",
+    "onServiceStateChanged",
+    "onWavFileSaved",
+    "onWordScore",
+    "setAccent",
+    "setThresholdScore",
+    "setUseYDOnlineCAPT",
+    "startCapt",
+    "stopCapt",
+    "wordScore"
+   ],
+   "JSPoemReciteProxy": [
+    "OnGCCollect",
+    "initObserver",
+    "onPoemReciteResult",
+    "setPoemReciteAccent",
+    "setPoemReciteAppKeyAndSecret",
+    "startPoemRecite",
+    "stopPoemRecite"
+   ],
+   "JSRecordProxy": [
+    "OnGCCollect",
+    "initObserver",
+    "onRecordFileSaved",
+    "onRecordResult",
+    "startRecord",
+    "stopRecord"
+   ],
+   "JSSpeechProxy": [
+    "OnGCCollect",
+    "breakStreamResult",
+    "getAsrTransServiceState",
+    "getLongServiceState",
+    "getServiceState",
+    "getShortAsrOneTime",
+    "getShortServiceState",
+    "initObserver",
+    "onAsrLocalResult",
+    "onAsrLongResult",
+    "onAsrResult",
+    "onAsrShortResult",
+    "onAsrTransResult",
+    "onAsrTransServiceStateChanged",
+    "onAsrXunfeiTransResult",
+    "onGenieAsrQuestion",
+    "onGenieAsrResult",
+    "onLongServiceStateChanged",
+    "onQueryResourceDetailResult",
+    "onSelfWkpCount",
+    "onSelfWkpStatus",
+    "onServiceStateChanged",
+    "onShortAsrOneTime",
+    "onShortServiceStateChanged",
+    "onSpeechFeedback",
+    "onSpeechResult",
+    "onStartGenieSpeech",
+    "onStopGenieSpeech",
+    "onWavProducted",
+    "queryResourceDetail",
+    "resetSelfWkpCount",
+    "sendSpeechTextData",
+    "setSpeechAsrTransParam",
+    "setSpeechInfo",
+    "setSpeechParam",
+    "setSpeechXunfeiAsrTransParam",
+    "setUseYDOnlineASR",
+    "speechFeedback",
+    "startRemoteWkp",
+    "startSpeech",
+    "startSpeechAsrTrans",
+    "startSpeechService",
+    "startSpeechXunfeiAsrTrans",
+    "stopRemoteWkp",
+    "stopSpeech",
+    "stopSpeechService",
+    "writeLogToFile"
+   ]
+  },
+  "nonJS_class_prefix_top": [
+   [
+    "YDALAPI",
+    51
+   ],
+   [
+    "JQuick",
+    41
+   ],
+   [
+    "YDALBASEAPI",
+    14
+   ],
+   [
+    "JQObjectTemplate",
+    8
+   ],
+   [
+    "JQFunctionTemplate",
+    8
+   ],
+   [
+    "JQBaseObject",
+    7
+   ],
+   [
+    "JQReturnValue",
+    3
+   ],
+   [
+    "YLogger",
+    2
+   ],
+   [
+    "JQString",
+    2
+   ],
+   [
+    "JQBool",
+    1
+   ],
+   [
+    "C11FuncTask",
+    1
+   ]
+  ],
+  "exported_named": [
+   {
+    "name": "_ZN13JSSpeechProxy22setSpeechAsrTransParamER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 620
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 103
+   },
+   {
+    "name": "_ZTIZN16JQObjectTemplate3SetI13JSSpeechProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTV13JSRecordProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 64
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 744
+   },
+   {
+    "name": "_ZTI13JSSpeechProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_speech_mutex",
+    "type": "OBJECT",
+    "bind": "GLOBAL",
+    "size": 8
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy28setPoemReciteAppKeyAndSecretER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 432
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEELN9__gnu_cxx12_Lock_policyE2EEC2ERKSD_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN13JSSpeechProxy17onShortAsrOneTimeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14speechFeedbackER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 264
+   },
+   {
+    "name": "_ZN6JQuick2spINS_7HandlerEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN18JQFunctionTemplate14SetProtoMethodI13JSRecordProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC2ERKSt12__weak_countILS1_2EE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88
+   },
+   {
+    "name": "_ZN16JQObjectTemplate3SetI11JSCaptProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 264
+   },
+   {
+    "name": "_ZN8JQString8_convertEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 68
+   },
+   {
+    "name": "_ZN8JQStringC1EP9JSContext7JSValue",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionC1EOS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM13JSRecordProxyFvPcmELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 57
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI11JSCaptProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 536
+   },
+   {
+    "name": "_ZN12JQBaseObject8OnGCMarkEP9JSRuntime7JSValuePFvS1_P16JSGCObjectHeaderE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN6JQuick11apply_cxx11IRKSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERKSt5tupleIJS7_EEEEDTcl12apply_helpercl7forwardIT_Efp_Ecl7forwardIT0_Efp0_EtlNS_19make_index_sequenceIXsrSt10tuple_sizeINSt5decayISH_E4typeEE5valueEEEEEEOSG_OSH_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZTIZN16JQObjectTemplate3SetI13JSSpeechProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN13JSRecordProxyD0Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 40
+   },
+   {
+    "name": "_ZN13JSSpeechProxy12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 3184
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSSpeechProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 536
+   },
+   {
+    "name": "_ZN6JQuick2wpI11JSCaptProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN11C11FuncTaskD0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIiSt4pairIKiN8JQSignalIJiEE10ConnectionEESt10_Select1stIS5_ESt4lessIiESaIS5_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE2_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 96
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJiEE7connectESt8functionIFviEESt10shared_ptrINS1_9SchedulerEE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 332
+   },
+   {
+    "name": "_ZN13JSSpeechProxy16onGenieAsrResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSPoemReciteProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelENKUlS5_E_clES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 304
+   },
+   {
+    "name": "_ZN13JSSpeechProxy16onAsrTransResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN13JSSpeechProxyD0Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 40
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 1576
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM13JSSpeechProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSZN16JQObjectTemplate3SetI11JSCaptProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 91
+   },
+   {
+    "name": "_ZN6JQuick2spINS_7HandlerEEC2ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE4emitEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 304
+   },
+   {
+    "name": "_ZTSSt5_BindIFM13JSSpeechProxyFviEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 59
+   },
+   {
+    "name": "_ZN11JSCaptProxy8stopCaptER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 460
+   },
+   {
+    "name": "_ZN11JSCaptProxy9wordScoreER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 476
+   },
+   {
+    "name": "_ZN13JQReturnValue3SetERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 68
+   },
+   {
+    "name": "_ZN6JQuick2wpI13JSSpeechProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE7connectESt8functionIFvS8_EESt10shared_ptrINS1_9SchedulerEE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 332
+   },
+   {
+    "name": "_ZTV13JSSpeechProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 64
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM13JSSpeechProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 97
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EEC1ERKSt12__weak_countILS1_2EE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI13JSRecordProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 208
+   },
+   {
+    "name": "_ZNSt12_Vector_baseI7JSValueSaIS0_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 28
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE10ConnectionC2ERKS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN6JQuick12weakref_impl17attempt_refStrongEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88
+   },
+   {
+    "name": "_ZN11JSCaptProxy12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1192
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14setSpeechParamER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1128
+   },
+   {
+    "name": "_ZN13JSSpeechProxy23getAsrTransServiceStateER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI11JSCaptProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 192
+   },
+   {
+    "name": "_ZN6JQuick2wpI11JSCaptProxyEC2ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM13JSSpeechProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN13JSSpeechProxy16onAsrLocalResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM17JSPoemReciteProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 101
+   },
+   {
+    "name": "_ZTISt5_BindIFM11JSCaptProxyFviEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_end",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN12JQBaseObject14_OnSignalMagicIJiEEEvlDpT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 288
+   },
+   {
+    "name": "_ZN13JSSpeechProxy13setSpeechInfoER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 280
+   },
+   {
+    "name": "_ZN11YDALBASEAPI9ReferenceIN7YDALAPI17YPoemReciteModuleEEptEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI11JSCaptProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "capt_module_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI13JSRecordProxyEEvPKcMT_FvS1_EiEUlS1_E_E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZN13JSSpeechProxy15getServiceStateER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZN6JQuick2spINS_7HandlerEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN18JQFunctionTemplate14SetProtoMethodI17JSPoemReciteProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE1_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN11JSCaptProxy11onWordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN11JSCaptProxy17setThresholdScoreER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 292
+   },
+   {
+    "name": "_ZNKSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZTIZN16JQObjectTemplate3SetI17JSPoemReciteProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN13JSSpeechProxy25onLongServiceStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 64
+   },
+   {
+    "name": "_ZTSZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSPoemReciteProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 155
+   },
+   {
+    "name": "_ZN11JSCaptProxy14onBadwordsSentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN13JSSpeechProxy28setSpeechXunfeiAsrTransParamER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 676
+   },
+   {
+    "name": "_ZN11JSCaptProxyC1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 316
+   },
+   {
+    "name": "_ZN6JQBool7getBoolEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 36
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviESt5_BindIFM13JSSpeechProxyFviEPS2_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE0_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN13JSRecordProxyD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 156
+   },
+   {
+    "name": "_ZZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI13JSRecordProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelENKUlS5_E_clES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 304
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14startRemoteWkpER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 44
+   },
+   {
+    "name": "_ZZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI13JSSpeechProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelENKUlS5_E_clES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 232
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 50
+   },
+   {
+    "name": "_ZN6JQuick2spI17JSPoemReciteProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSSpeechProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSG_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN11C11FuncTaskD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 20
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE4emitES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 356
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC1ERKS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 96
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy15startPoemReciteER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 292
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2EOS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTS11JSCaptProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 14
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIiSt4pairIKiN8JQSignalIJiEE10ConnectionEESt10_Select1stIS5_ESt4lessIiESaIS5_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE23_M_add_ref_lock_nothrowEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 76
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE0_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN7JQValueD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM17JSPoemReciteProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI11JSCaptProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 536
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM13JSRecordProxyFvS5_EPS8_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 168
+   },
+   {
+    "name": "_ZN6JQuick2spI13JSSpeechProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIiSt4pairIKiN8JQSignalIJiEE10ConnectionEESt10_Select1stIS5_ESt4lessIiESaIS5_EE17_M_emplace_uniqueIJS0_IiS4_EEEES0_ISt17_Rb_tree_iteratorIS5_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 340
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZTS11C11FuncTask",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 14
+   },
+   {
+    "name": "_ZN13JSSpeechProxyD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 396
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM13JSRecordProxyFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 106
+   },
+   {
+    "name": "_ZTSSt5_BindIFM13JSRecordProxyFvPcmEPS0_St12_PlaceholderILi1EES5_ILi2EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 70
+   },
+   {
+    "name": "_ZN13JSSpeechProxy17stopSpeechServiceER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 44
+   },
+   {
+    "name": "speech_module_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZN11C11FuncTaskC1ESt8functionIFvvEE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 120
+   },
+   {
+    "name": "_ZN6JQuick2wpI13JSSpeechProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN8JQString9getStringB5cxx11Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 64
+   },
+   {
+    "name": "_ZN11JSCaptProxy11OnGCCollectEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 296
+   },
+   {
+    "name": "_ZTIZN16JQObjectTemplate3SetI11JSCaptProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM13JSSpeechProxyFviELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 55
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviEZNK8JQSignalIJiEE20connect_member_magicI13JSSpeechProxyEEiPT_MS5_FvliE16JQSignalConnTypelEUliE_E10_M_managerERSt9_Any_dataRKSC_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 192
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviESt5_BindIFM11JSCaptProxyFviEPS2_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE_E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZTI17JSPoemReciteProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNK22JQFunctionCallbackInfoixEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTSZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI13JSRecordProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 151
+   },
+   {
+    "name": "_ZNSt11unique_lockISt5mutexEC2ERS0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM17JSPoemReciteProxyFvRKS5_EPS8_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM13JSRecordProxyFvPcmEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 46
+   },
+   {
+    "name": "_ZTIZN16JQObjectTemplate3SetI13JSRecordProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer7DisposeD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxyD0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "__end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN13JSSpeechProxy17resetSelfWkpCountER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 44
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM11JSCaptProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 95
+   },
+   {
+    "name": "_ZN12JQBaseObject6OnInitEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZTIZN18JQFunctionTemplate14SetProtoMethodI17JSPoemReciteProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE2_E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_edata",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE2_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14onSelfWkpCountEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 60
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14onSpeechResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 716
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI17JSPoemReciteProxyEEvPKcMT_FvS1_EiEUlS1_E_E9_M_invokeERKSt9_Any_dataS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC1ISt5_BindIFM13JSSpeechProxyFviEPS4_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN11JSCaptProxy18setUseYDOnlineCAPTER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 580
+   },
+   {
+    "name": "_ZN6JQuick8REF_BASE5UNREFEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI13JSSpeechProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZTIZNK8JQSignalIJiEE20connect_member_magicI11JSCaptProxyEEiPT_MS3_FvliE16JQSignalConnTypelEUliE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTV11C11FuncTask",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE1_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN12JQBaseObject6OnCtorER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4
+   },
+   {
+    "name": "_ZN6JQuick2spI11JSCaptProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNK6JQuick2wpI11JSCaptProxyE7promoteEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZTSZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI11JSCaptProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 149
+   },
+   {
+    "name": "_ZN11JSCaptProxyC2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 316
+   },
+   {
+    "name": "_ZTISt5_BindIFM11JSCaptProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN13JSSpeechProxy18sendSpeechTextDataER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 320
+   },
+   {
+    "name": "_ZN13JSRecordProxyD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 156
+   },
+   {
+    "name": "_ZN8JQStringC2EP9JSContext7JSValue",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviEZNK8JQSignalIJiEE20connect_member_magicI13JSSpeechProxyEEiPT_MS5_FvliE16JQSignalConnTypelEUliE_E9_M_invokeERKSt9_Any_dataOi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZN6JQuick2spI17JSPoemReciteProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE1_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt11unique_lockISt5mutexED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSZN18JQFunctionTemplate14SetProtoMethodI13JSSpeechProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 101
+   },
+   {
+    "name": "_ZN11C11FuncTaskD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 20
+   },
+   {
+    "name": "_ZN6JQuick2wpI13JSRecordProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "__bss_start__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZN7JQValueD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI11JSCaptProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN6JQuick2spI13JSSpeechProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ISt5_BindIFM11JSCaptProxyFvRKS5_EPSA_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC1ISt5_BindIFM11JSCaptProxyFviEPS4_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM11JSCaptProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN13JSSpeechProxy13stopRemoteWkpER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 44
+   },
+   {
+    "name": "_ZN13JSSpeechProxyD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 396
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE2_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTIZN18JQFunctionTemplate14SetProtoMethodI13JSRecordProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN11JSCaptProxy15getServiceStateER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE0_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN6JQuick2wpI13JSSpeechProxyEC1ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSSt5_BindIFM13JSRecordProxyFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 110
+   },
+   {
+    "name": "_ZN11JSCaptProxy23onModelLoadStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 64
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISI_ESt4lessIjESaISI_EE17_M_emplace_uniqueIJRjSH_EEES0_ISt17_Rb_tree_iteratorISI_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 328
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI17JSPoemReciteProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 620
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy14stopPoemReciteER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 340
+   },
+   {
+    "name": "_ZN6JQuick4Task10tryCleanupEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 28
+   },
+   {
+    "name": "_ZN11JSCaptProxy12onCaptResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEELN9__gnu_cxx12_Lock_policyE2EEC1ERKSD_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI13JSRecordProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM13JSRecordProxyFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN13JSRecordProxy14onRecordResultEPcm",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 200
+   },
+   {
+    "name": "_ZN8JQSignalIJiEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZNSt14_Function_baseD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTSZN16JQObjectTemplate3SetI17JSPoemReciteProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 148
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer7DisposeD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIiSt4pairIKiN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionEESt10_Select1stISB_ESt4lessIiESaISB_EE17_M_emplace_uniqueIJS0_IiSA_EEEES0_ISt17_Rb_tree_iteratorISB_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 340
+   },
+   {
+    "name": "_ZN16JQObjectTemplate3SetI11JSCaptProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 264
+   },
+   {
+    "name": "_ZN16JQObjectTemplate3SetI13JSSpeechProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 264
+   },
+   {
+    "name": "_ZN6JQuick2spI9JQBaseRefED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxyD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 156
+   },
+   {
+    "name": "_ZN16JQObjectTemplate3SetI17JSPoemReciteProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 388
+   },
+   {
+    "name": "_ZNSt6vectorI7JSValueSaIS0_EE17_M_realloc_insertIJS0_EEEvN9__gnu_cxx17__normal_iteratorIPS0_S2_EEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 260
+   },
+   {
+    "name": "_ZN13JQReturnValue14ThrowTypeErrorEPKcz",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 208
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEELN9__gnu_cxx12_Lock_policyE2EEC2ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 368
+   },
+   {
+    "name": "_ZTV11JSCaptProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 64
+   },
+   {
+    "name": "_ZTSN6JQuick4TaskE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 15
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1EOS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM11JSCaptProxyFviELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTISt5_BindIFM13JSSpeechProxyFviEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM11JSCaptProxyFviEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE2_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN12JQBaseObject14_OnSignalMagicIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvlDpT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 368
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSSpeechProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN13JSSpeechProxy18onStartGenieSpeechEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 60
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviESt5_BindIFM13JSSpeechProxyFviEPS2_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZTIZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI11JSCaptProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN13JSSpeechProxy18startSpeechServiceER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 44
+   },
+   {
+    "name": "_ZTSZNK8JQSignalIJiEE20connect_member_magicI11JSCaptProxyEEiPT_MS3_FvliE16JQSignalConnTypelEUliE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 94
+   },
+   {
+    "name": "_ZZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI11JSCaptProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelENKUlS5_E_clES5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 232
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM13JSSpeechProxyFviEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionC2ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviEZNK8JQSignalIJiEE20connect_member_magicI11JSCaptProxyEEiPT_MS5_FvliE16JQSignalConnTypelEUliE_E10_M_managerERSt9_Any_dataRKSC_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 192
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE1_E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZTIZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI13JSSpeechProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN6JQuick2spI11JSCaptProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE1_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSRecordProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN6JQuick2spINS_6LooperEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISD_ESt4lessIjESaISD_EE17_M_emplace_uniqueIJRjSC_EEES0_ISt17_Rb_tree_iteratorISD_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 352
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE2_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN6JQuick2spI13JSRecordProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZN13JSRecordProxy10stopRecordER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 316
+   },
+   {
+    "name": "_ZTISt5_BindIFM17JSPoemReciteProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI11JSCaptProxyEEvPKcMT_FvS1_EiEUlS1_E_E9_M_invokeERKSt9_Any_dataS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZTSZN18JQFunctionTemplate14SetProtoMethodI17JSPoemReciteProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 105
+   },
+   {
+    "name": "_ZN13JSSpeechProxy22onAsrXunfeiTransResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZNSt11unique_lockISt5mutexED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTV17JSPoemReciteProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 64
+   },
+   {
+    "name": "_ZN6JQuick2wpI13JSRecordProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN6JQuick2spINS_7HandlerEEC1ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt11unique_lockISt5mutexEC1ERS0_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZN13JSSpeechProxy19queryResourceDetailER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 488
+   },
+   {
+    "name": "_ZN13JSSpeechProxy16onSpeechFeedbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE10ConnectionC1ERKS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZN6JQuick2wpI9JQBaseRefEC2ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI17JSPoemReciteProxyEEvPKcMT_FvS1_EiEUlS1_E_E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZN13JSRecordProxy12initObserverEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 896
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE0_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 51
+   },
+   {
+    "name": "_ZN6JQuick2wpI11JSCaptProxyEC1ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM17JSPoemReciteProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSZN16JQObjectTemplate3SetI13JSSpeechProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 144
+   },
+   {
+    "name": "_ZN13JSSpeechProxy10stopSpeechER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 816
+   },
+   {
+    "name": "_ZTSZN16JQObjectTemplate3SetI11JSCaptProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 142
+   },
+   {
+    "name": "_ZTISt5_BindIFM13JSSpeechProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI17JSPoemReciteProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 132
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE10ConnectionC2EOS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZN11JSCaptProxy17getModelLoadStateER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 124
+   },
+   {
+    "name": "_ZTIN6JQuick4TaskE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSZN16JQObjectTemplate3SetI13JSSpeechProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 93
+   },
+   {
+    "name": "_ZN13JSRecordProxyC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 108
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM13JSRecordProxyFvPcmELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN8JQSignalIJiEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZTIZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt14_Function_baseD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN11JSCaptProxy12badwordsSentER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 284
+   },
+   {
+    "name": "_ZN13JSSpeechProxy27onQueryResourceDetailResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxyD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 156
+   },
+   {
+    "name": "_ZN6JQuick2spI9JQBaseRefED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvPcmESt5_BindIFM13JSRecordProxyFvS0_mEPS3_St12_PlaceholderILi1EES7_ILi2EEEEE10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZN11YDALBASEAPI8observer7Dispose7disposeEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 292
+   },
+   {
+    "name": "_ZN13JSSpeechProxy25startSpeechXunfeiAsrTransER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 496
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjSt6vectorIS0_Ii7JSValueESaIS4_EEESt10_Select1stIS7_ESt4lessIjESaIS7_EE4findERS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE1_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI11JSCaptProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSG_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN13JSSpeechProxyC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 984
+   },
+   {
+    "name": "_ZN13JSSpeechProxy26onShortServiceStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 64
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM11JSCaptProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 106
+   },
+   {
+    "name": "_ZN13JSSpeechProxy17setUseYDOnlineASRER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 572
+   },
+   {
+    "name": "_ZN13JQReturnValue3SetEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN6JQuick2spINS_6LooperEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN6JQuick2spI13JSRecordProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM11JSCaptProxyFviELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 53
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ISt5_BindIFM13JSSpeechProxyFvRKS5_EPSA_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJiEE5_callERKNS2_10ConnectionEiEUlvE0_E10_M_managerERSt9_Any_dataRKS8_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZN13JSSpeechProxy11onAsrResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 460
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC2ISt5_BindIFM11JSCaptProxyFviEPS4_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE5_callERKNS0_10ConnectionEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 1168
+   },
+   {
+    "name": "_ZTISt5_BindIFM13JSRecordProxyFvPcmEPS0_St12_PlaceholderILi1EES5_ILi2EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTSSt5_BindIFM11JSCaptProxyFviEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 57
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE0_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZTSZN16JQObjectTemplate3SetI13JSRecordProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 144
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSRecordProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 620
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14writeLogToFileER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 864
+   },
+   {
+    "name": "_ZNSt10lock_guardISt5mutexED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZN6JQuick12weakref_impl10deref_weakEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE1_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 51
+   },
+   {
+    "name": "_ZN11JSCaptProxy9setAccentER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 292
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC2EOS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "poemRecite_module_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI13JSRecordProxyEEvPKcMT_FvS1_EiEUlS1_E_E9_M_invokeERKSt9_Any_dataS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM11JSCaptProxyFvRKS5_EPS8_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN13JSSpeechProxy14onWavProductedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvvEZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS8_10ConnectionES7_EUlvE0_E9_M_invokeERKSt9_Any_data",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_RKS8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 164
+   },
+   {
+    "name": "_ZN13JSRecordProxy11OnGCCollectEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 296
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE0_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "__bss_start",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM13JSRecordProxyFvPcmEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN13JSSpeechProxy18getShortAsrOneTimeER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 756
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC2ISt5_BindIFM13JSSpeechProxyFviEPS4_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM13JSRecordProxyFvS5_EPS8_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSH_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZN13JSSpeechProxy19getLongServiceStateER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 96
+   },
+   {
+    "name": "_ZN6JQuick5MutexD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN11JSCaptProxy11onAsrResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM17JSPoemReciteProxyFvRKS5_EPS8_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSJ_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM13JSSpeechProxyFviEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN13JSSpeechProxy16onAsrShortResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN11JSCaptProxyD0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI17JSPoemReciteProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN11JQObjectRefI16JQObjectTemplateED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 124
+   },
+   {
+    "name": "_ZN13JSRecordProxyC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 108
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviEZNK8JQSignalIJiEE20connect_member_magicI11JSCaptProxyEEiPT_MS5_FvliE16JQSignalConnTypelEUliE_E9_M_invokeERKSt9_Any_dataOi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 184
+   },
+   {
+    "name": "_ZN16JQObjectTemplate3SetI13JSRecordProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 388
+   },
+   {
+    "name": "_ZN13JSSpeechProxy17onStopGenieSpeechEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 60
+   },
+   {
+    "name": "_ZN13JSSpeechProxy11startSpeechER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1092
+   },
+   {
+    "name": "_ZTS13JSRecordProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM13JSSpeechProxyFvRKS5_EPS8_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ISt5_BindIFM13JSSpeechProxyFvRKS5_EPSA_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN13JSSpeechProxy21onServiceStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 64
+   },
+   {
+    "name": "_ZN11C11FuncTaskC2ESt8functionIFvvEE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 120
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM17JSPoemReciteProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN13JSSpeechProxyC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 984
+   },
+   {
+    "name": "_ZN13JSSpeechProxy15onAsrLongResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy19setPoemReciteAccentER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 292
+   },
+   {
+    "name": "_ZN13JSSpeechProxy19startSpeechAsrTransER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 440
+   },
+   {
+    "name": "_ZN13JSSpeechProxy29onAsrTransServiceStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 64
+   },
+   {
+    "name": "_ZTIZN18JQFunctionTemplate14SetProtoMethodI13JSSpeechProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTI13JSRecordProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "custom_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 40
+   },
+   {
+    "name": "_ZN11YDALBASEAPI9ReferenceIN7YDALAPI13YRecordModuleEEptEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZN16JQObjectTemplate3SetI13JSSpeechProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 264
+   },
+   {
+    "name": "_ZTIZN18JQFunctionTemplate14SetProtoMethodI11JSCaptProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTI11C11FuncTask",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTIZNK8JQSignalIJiEE20connect_member_magicI13JSSpeechProxyEEiPT_MS3_FvliE16JQSignalConnTypelEUliE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE10ConnectionC1EOS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZN8JQSignalIJiEEC1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 360
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM11JSCaptProxyFviEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 42
+   },
+   {
+    "name": "_ZTIZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI13JSRecordProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZNSt10lock_guardISt5mutexED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZTSSt5_BindIFM11JSCaptProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 110
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJiEE5_callERKNS0_10ConnectionEiEUlvE2_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 51
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM11JSCaptProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN8JQStringD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIiSt4pairIKiN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionEESt10_Select1stISB_ESt4lessIiESaISB_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE1_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZN11C11FuncTask3runEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 28
+   },
+   {
+    "name": "_ZN6JQuick2wpI17JSPoemReciteProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZTS17JSPoemReciteProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 20
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC2ERKS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 96
+   },
+   {
+    "name": "_ZN13JSSpeechProxy15onSelfWkpStatusEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 60
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE10ConnectionD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZTISt24_Weak_result_type_memfunIM13JSSpeechProxyFviELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZTS13JSSpeechProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionC2EOS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZN6JQuick5MutexD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM11JSCaptProxyFvRKS5_EPS8_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSJ_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZTSSt17_Weak_result_typeIM13JSRecordProxyFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 95
+   },
+   {
+    "name": "_ZN13JSSpeechProxy11OnGCCollectEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 308
+   },
+   {
+    "name": "_ZTSSt5_BindIFM17JSPoemReciteProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 116
+   },
+   {
+    "name": "_ZN11JSCaptProxyD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZN11JQObjectRefI16JQObjectTemplateED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZN11JSCaptProxy21onServiceStateChangedEi",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 64
+   },
+   {
+    "name": "_ZN13JSSpeechProxy20getShortServiceStateER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 360
+   },
+   {
+    "name": "_ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ISt5_BindIFM11JSCaptProxyFvRKS5_EPSA_St12_PlaceholderILi1EEEEvEEOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI17JSPoemReciteProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 208
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI13JSSpeechProxyEEvPKcMT_FvS1_EiEUlS1_E_E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZN6JQuick2wpI13JSSpeechProxyEC2ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNK6JQuick2wpI13JSSpeechProxyE7promoteEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZTSSt24_Weak_result_type_memfunIM13JSSpeechProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 108
+   },
+   {
+    "name": "_ZN11YDALBASEAPI9ReferenceIN7YDALAPI11YCaptModuleEEptEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionC1ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI13JSSpeechProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 192
+   },
+   {
+    "name": "_ZNK6JQuick2wpI9JQBaseRefE7promoteEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZN6JQuick8REF_BASE3REFEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZN18JQFunctionTemplate14SetProtoMethodI11JSCaptProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZNSt8functionIFviEEC1EOS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40
+   },
+   {
+    "name": "_ZN13JSRecordProxy11startRecordER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_add_ref_copyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60
+   },
+   {
+    "name": "_ZTI11JSCaptProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZN11YDALBASEAPI9ReferenceIN7YDALAPI13YSpeechModuleEEptEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100
+   },
+   {
+    "name": "record_module_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM13JSSpeechProxyFvRKS5_EPS8_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSJ_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy11OnGCCollectEv",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 296
+   },
+   {
+    "name": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 200
+   },
+   {
+    "name": "__bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_ZTISt17_Weak_result_typeIM13JSRecordProxyFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvPcmESt5_BindIFM13JSRecordProxyFvS0_mEPS3_St12_PlaceholderILi1EES7_ILi2EEEEE9_M_invokeERKSt9_Any_dataOS0_Om",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFviESt5_BindIFM11JSCaptProxyFviEPS2_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZTSSt5_BindIFM13JSSpeechProxyFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFviEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISC_ESt4lessIjESaISC_EE17_M_emplace_uniqueIJRjSB_EEES0_ISt17_Rb_tree_iteratorISC_EbEDpOT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 328
+   },
+   {
+    "name": "_ZTIZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSPoemReciteProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN8JQSignalIJiEEC2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 360
+   },
+   {
+    "name": "_ZN13JSSpeechProxy17breakStreamResultER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 260
+   },
+   {
+    "name": "_ZNSt5mutex4lockEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 28
+   },
+   {
+    "name": "_ZN13JSRecordProxy17onRecordFileSavedENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN6JQuick2wpI9JQBaseRefEC1ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180
+   },
+   {
+    "name": "_ZTSZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE5_callERKNS6_10ConnectionES5_EUlvE2_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 104
+   },
+   {
+    "name": "_ZNKSt8functionIFviEEclEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZN18JQFunctionTemplate14SetProtoMethodI13JSSpeechProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 216
+   },
+   {
+    "name": "_ZN11JSCaptProxy14onWavFileSavedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZN6JQuick2wpI11JSCaptProxyED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112
+   },
+   {
+    "name": "_ZN8JQStringD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 48
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI13JSSpeechProxyEEvPKcMT_FvS1_EiEUlS1_E_E9_M_invokeERKSt9_Any_dataS1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72
+   },
+   {
+    "name": "_ZNSt8_Rb_treeIiSt4pairIKiN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE10ConnectionEESt10_Select1stISB_ESt4lessIiESaISB_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 8
+   },
+   {
+    "name": "_ZN11JSCaptProxy9startCaptER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 652
+   },
+   {
+    "name": "_ZTISt5_BindIFM13JSRecordProxyFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS0_St12_PlaceholderILi1EEEE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24
+   },
+   {
+    "name": "_ZTSZNK8JQSignalIJiEE20connect_member_magicI13JSSpeechProxyEEiPT_MS3_FvliE16JQSignalConnTypelEUliE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 96
+   },
+   {
+    "name": "_ZN6JQuick2wpI17JSPoemReciteProxyED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSSpeechProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 536
+   },
+   {
+    "name": "_ZN13JSSpeechProxy18onGenieAsrQuestionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   },
+   {
+    "name": "_ZNK11YDALBASEAPI8observer6detail10Disposable5addToINS0_7DisposeEEEvRT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 244
+   },
+   {
+    "name": "_ZN8JQSignalIJiEE10ConnectionD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 44
+   },
+   {
+    "name": "_ZNSt12__shared_ptrIN11YDALBASEAPI8observer6detail12ObserverImplIJiEEELN9__gnu_cxx12_Lock_policyE2EEC1ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 32
+   },
+   {
+    "name": "_ZTSZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI13JSSpeechProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 151
+   },
+   {
+    "name": "_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI11JSCaptProxyEEvPKcMT_FvS1_EiEUlS1_E_E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 52
+   },
+   {
+    "name": "_ZTSZN18JQFunctionTemplate14SetProtoMethodI11JSCaptProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 99
+   },
+   {
+    "name": "_ZNSt12_Vector_baseI7JSValueSaIS0_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 28
+   },
+   {
+    "name": "_ZN11JSCaptProxyD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176
+   },
+   {
+    "name": "_ZTSZN18JQFunctionTemplate14SetProtoMethodI13JSRecordProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 101
+   },
+   {
+    "name": "_ZN8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 360
+   },
+   {
+    "name": "_ZTIZN16JQObjectTemplate3SetI11JSCaptProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16
+   },
+   {
+    "name": "_ZN17JSPoemReciteProxy18onPoemReciteResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 168
+   }
+  ],
+  "imported": [
+   "JS_AddModuleExport",
+   "JS_FreeAtom",
+   "JS_FreeCString",
+   "JS_NewAtom",
+   "JS_NewCModule",
+   "JS_NewObject",
+   "JS_NewStringLen",
+   "JS_SetModuleExport",
+   "JS_SetPropertyStr",
+   "JS_ThrowTypeError",
+   "JS_ToBool",
+   "JS_ToCStringLen2",
+   "JS_ToInt32",
+   "YLog_print",
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "_Unwind_Resume",
+   "_ZN11YDALBASEAPI12YTimeTracker14writeLogToFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN11YDALBASEAPI12YTimeTracker20creatObjectForModuleENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN11YDALBASEAPI12YTimeTracker21deleteObjectForModuleENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN11YDALBASEAPI12YTimeTracker8InstanceEv",
+   "_ZN11YDALBASEAPI12YTimeTracker9printTimeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN12JQBaseObject12FromJSObjectE7JSValue",
+   "_ZN12JQBaseObject16_SignalDoPublishEPS_jP9JSContextRSt6vectorI7JSValueSaIS4_EE",
+   "_ZN12JQBaseObjectC2EP9JSContext7JSValue",
+   "_ZN12JQBaseObjectD2Ev",
+   "_ZN16JQObjectPropertyC1Ev",
+   "_ZN16JQObjectPropertyD1Ev",
+   "_ZN16JQObjectTemplate12_setPropertyEjRK16JQObjectProperty",
+   "_ZN16JQObjectTemplate4_SetEPKcSt8functionIFvR22JQFunctionCallbackInfoEEi",
+   "_ZN18JQFunctionTemplate11GetFunctionEv",
+   "_ZN18JQFunctionTemplate16InstanceTemplateEv",
+   "_ZN18JQFunctionTemplate17PrototypeTemplateEv",
+   "_ZN18JQFunctionTemplate3NewEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick6Looper8myLooperEv",
+   "_ZN6JQuick7Handler3runEPNS_4TaskE",
+   "_ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE",
+   "_ZN7YDALAPI11YCaptModule12badwordsSentEf",
+   "_ZN7YDALAPI11YCaptModule12initObserverEv",
+   "_ZN7YDALAPI11YCaptModule17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI11YCaptModule8stopCaptENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI11YCaptModule9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI11YCaptModule9startCaptERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI11YCaptModule9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI11YCaptModuleC1Ev",
+   "_ZN7YDALAPI11YCaptModuleD1Ev",
+   "_ZN7YDALAPI13YRecordCenter18setUseYDOnlineCAPTENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b",
+   "_ZN7YDALAPI13YRecordCenter21fetchCaptServiceStateEv",
+   "_ZN7YDALAPI13YRecordCenter23fetchSpeechServiceStateEv",
+   "_ZN7YDALAPI13YRecordCenter27fetchSpeechLongServiceStateEv",
+   "_ZN7YDALAPI13YRecordCenter28fetchSpeechShortServiceStateEv",
+   "_ZN7YDALAPI13YRecordCenter31fetchSpeechAsrTransServiceStateEv",
+   "_ZN7YDALAPI13YRecordCenter8InstanceEv",
+   "_ZN7YDALAPI13YRecordModule10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YRecordModule11startRecordEv",
+   "_ZN7YDALAPI13YRecordModule12initObserverEv",
+   "_ZN7YDALAPI13YRecordModuleC1Ev",
+   "_ZN7YDALAPI13YRecordModuleD1Ev",
+   "_ZN7YDALAPI13YSpeechModule10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YSpeechModule11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_",
+   "_ZN7YDALAPI13YSpeechModule12initObserverEv",
+   "_ZN7YDALAPI13YSpeechModule13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YSpeechModule13stopRemoteWkpEv",
+   "_ZN7YDALAPI13YSpeechModule14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_ibS6_S6_i",
+   "_ZN7YDALAPI13YSpeechModule14speechFeedbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YSpeechModule14startRemoteWkpEv",
+   "_ZN7YDALAPI13YSpeechModule17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YSpeechModule17resetSelfWkpCountEv",
+   "_ZN7YDALAPI13YSpeechModule17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b",
+   "_ZN7YDALAPI13YSpeechModule17stopSpeechServiceEv",
+   "_ZN7YDALAPI13YSpeechModule18getShortAsrOneTimeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_S6_",
+   "_ZN7YDALAPI13YSpeechModule18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI13YSpeechModule18startSpeechServiceEv",
+   "_ZN7YDALAPI13YSpeechModule19queryResourceDetailENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YSpeechModule19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_",
+   "_ZN7YDALAPI13YSpeechModule22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_",
+   "_ZN7YDALAPI13YSpeechModule25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_b",
+   "_ZN7YDALAPI13YSpeechModule28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_b",
+   "_ZN7YDALAPI13YSpeechModuleC1Ev",
+   "_ZN7YDALAPI13YSpeechModuleD1Ev",
+   "_ZN7YDALAPI17YPoemReciteModule12initObserverEv",
+   "_ZN7YDALAPI17YPoemReciteModule14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI17YPoemReciteModule15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI17YPoemReciteModule19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI17YPoemReciteModule28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+   "_ZN7YDALAPI17YPoemReciteModuleC1Ev",
+   "_ZN7YDALAPI17YPoemReciteModuleD1Ev",
+   "_ZN7YDALAPI17YSpeechAsrManager8InstanceEv",
+   "_ZN7YLogger8InstanceEv",
+   "_ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv",
+   "_ZNK6JQuick6Looper11getThreadIdEv",
+   "_ZNK6JQuick7Handler9getLooperEv",
+   "_ZNSt12bad_weak_ptrD1Ev",
+   "_ZNSt13runtime_errorC1EPKc",
+   "_ZNSt13runtime_errorD1Ev",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt8ios_base4InitC1Ev",
+   "_ZNSt8ios_base4InitD1Ev",
+   "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base",
+   "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base",
+   "_ZSt19__throw_logic_errorPKc",
+   "_ZSt20__throw_length_errorPKc",
+   "_ZSt20__throw_system_errori",
+   "_ZSt25__throw_bad_function_callv",
+   "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+   "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+   "_ZTI12JQBaseObject",
+   "_ZTISt12bad_weak_ptr",
+   "_ZTISt13runtime_error",
+   "_ZTVN10__cxxabiv117__class_type_infoE",
+   "_ZTVN10__cxxabiv120__si_class_type_infoE",
+   "_ZTVSt12bad_weak_ptr",
+   "_ZdlPvm",
+   "_Znwm",
+   "__JS_FreeValue",
+   "__cxa_allocate_exception",
+   "__cxa_atexit",
+   "__cxa_begin_catch",
+   "__cxa_end_catch",
+   "__cxa_finalize",
+   "__cxa_free_exception",
+   "__cxa_rethrow",
+   "__cxa_throw",
+   "__getauxval",
+   "__gmon_start__",
+   "__gxx_personality_v0",
+   "__libc_single_threaded",
+   "__stack_chk_fail",
+   "__stack_chk_guard",
+   "atof",
+   "getenv",
+   "jquick_atomic_dec",
+   "jquick_atomic_inc",
+   "jquick_mutex_create",
+   "jquick_mutex_destroy",
+   "jquick_mutex_lock",
+   "jquick_mutex_unlock",
+   "jquick_thread_get_current",
+   "memcpy",
+   "memmove",
+   "memset",
+   "pthread_mutex_lock",
+   "pthread_mutex_unlock",
+   "puts",
+   "registerCModuleLoader",
+   "strcmp",
+   "strlen"
+  ]
+ }
+}

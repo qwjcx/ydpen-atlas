@@ -1,0 +1,283 @@
+{
+  "bucket": "L0-06",
+  "title": "音频",
+  "rubric": "C",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-16T01:05+08:00 (device clock; snapshot label SNAP-2026-12-15)",
+  "capture_condition": "设备运行态：Linux 5.10.160 #6 SMP aarch64，DT model Rockchip RK3562 ORANGE LP4 V10 Board，get_pcba_version=RK3562_Orange_V0；root 只读 SSH（2222）管道执行 probe_audio*.sh；未写设备、未开关流、未放音/录音、未调用 miniapp API。另有 rootfs.tar / 服务器 rootfs_x 静态基线复算。",
+  "replay_command": "Get-Content -Raw probe_audioN.sh | ssh -i <key> -p 2222 root@<pen-ip> \"sh -s\"  (cwd=evidence/L0-06, root)；静态复算见 EVIDENCE.md",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根（ydpen-atlas）。",
+  "redaction": "已行级替换 hostname→<pen-host>、全量 SN→MEB0...；不含设备/服务器 IP、密钥、本机绝对路径、厂商构建路径、MAC；日志仅保留 hal-audio/ALSA/ubus 自身行。",
+  "entries": [
+    {
+      "id": "E-569e98033338",
+      "sha256": "569e98033338558ff71eb95b02c0baccb68d18b1212483c1d5f1d1eaeb153779",
+      "bytes": 6120,
+      "path": "evidence/L0-06/EVIDENCE.md",
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、文件索引、离线复算输入准备、脱敏与局限"
+    },
+    {
+      "id": "E-7a3687795aa6",
+      "sha256": "7a3687795aa667ef9b91e1930275ec4b841c3fc40987e1cf9680255f22329981",
+      "bytes": 4270,
+      "path": "evidence/L0-06/elfutil.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "最小 ELF64 解析（dynsym/NEEDED/soname）+ 字符串工具，out9 依赖"
+    },
+    {
+      "id": "E-6a368217fe82",
+      "sha256": "6a368217fe82ad5fd97ec52fad7cd5b156ca873f1dbdaa2641ab7ce95e5d7ca9",
+      "bytes": 826,
+      "path": "evidence/L0-06/extract_dmesg.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "out10 生成器（读 fw_dump/meta/dmesg.txt）"
+    },
+    {
+      "id": "E-5f70b0f52d83",
+      "sha256": "5f70b0f52d838e6050efdc6262967713e79287ffe614b6ec55b83c72777db7be",
+      "bytes": 286,
+      "path": "evidence/L0-06/grep_text.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "二进制/文本中的子串打印"
+    },
+    {
+      "id": "E-70f35ddaebf8",
+      "sha256": "70f35ddaebf8503bcd53413868158d03004404cf29777404cba9fd2e12c0e57e",
+      "bytes": 512,
+      "path": "evidence/L0-06/hexdumps.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "三个 lim/bf 配置的十六进制打印"
+    },
+    {
+      "id": "E-e33307ee1901",
+      "sha256": "e33307ee19012563f79b423bb89d95790a5aefb86e084ff59f40167e7d13c8a9",
+      "bytes": 10810,
+      "path": "evidence/L0-06/make_static_report.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "out9 生成器（读 $TEMP/l006_extract 与 $TEMP/l006_srv，见 EVIDENCE.md）"
+    },
+    {
+      "id": "E-6ebecf2c80c3",
+      "sha256": "6ebecf2c80c377be46cbdfd8e8eff547d0d9d8e8d7e3a439052d4f0d3aa2d017",
+      "bytes": 799,
+      "path": "evidence/L0-06/out10_dmesg_audio_snapshot.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "fw_dump/meta/dmesg.txt 的音频相关 9 行摘录（带原行号）"
+    },
+    {
+      "id": "E-78fdd766d5b8",
+      "sha256": "78fdd766d5b892e00baf14a913ac99c377d253a9aa5db09741b0e666ef492484",
+      "bytes": 2024,
+      "path": "evidence/L0-06/out11_bootenv_init.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针9 输出：bootenv.sh 原文、S01systeminit:584 与 S22-app-launcher:4 启动 Sound 的行与上下文"
+    },
+    {
+      "id": "E-4342f92a58a4",
+      "sha256": "4342f92a58a451677cd0821e0956a274ef4a1233d99b73f2e0c3bbdc93975166",
+      "bytes": 11786,
+      "path": "evidence/L0-06/out1_alsa_proc_sys.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针1 输出：/proc/asound（1 卡/3 PCM）、/dev/snd、/sys/class/sound、platform 设备/驱动、dmesg 过滤、runtime asound.conf"
+    },
+    {
+      "id": "E-2f58caeace30",
+      "sha256": "2f58caeace308b0aa76ed3ebd689e25193c26290b177e0f01810dc538330d82d",
+      "bytes": 18509,
+      "path": "evidence/L0-06/out2_proc_dt_mixer.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针2 输出：aplay/arecord -l、amixer 控件枚举、ps、hw_params closed、DT 顶层音频节点与绑定"
+    },
+    {
+      "id": "E-51ba6d5c7576",
+      "sha256": "51ba6d5c75762011ffe2d25aa31b4cffed1b89adaae00f95e367d1c4f357d00f",
+      "bytes": 11441,
+      "path": "evidence/L0-06/out3_proc_fd_maps_dt.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针3 输出：SoundPlayer/SoundRecord fd 与映射库、线程、debugfs asoc、DT dai-link/rk817-codec/pdm"
+    },
+    {
+      "id": "E-e5bc56d0e06b",
+      "sha256": "e5bc56d0e06b4ca5838710455535c5904e703c80f9664223c1db3efaa1eb0a23",
+      "bytes": 15224,
+      "path": "evidence/L0-06/out4_board_mixer_pcminfo.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针4 输出：板型 RK3562_Orange_V0、md5、vqefiles 清单、pcm info、amixer 全量 49 控件、DAPM、日志摘录"
+    },
+    {
+      "id": "E-f2c05041b451",
+      "sha256": "f2c05041b451fd3a5b5461199b994f5d5d473e530bffddb33f47c41d170a5f29",
+      "bytes": 5896,
+      "path": "evidence/L0-06/out5_logs_env.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针5 输出：两进程 environ（ALSA_LIB_IS_DMIC=true、ALSA_LIB_ADD_GAIN=1）、SoundRecord Audio open 原句"
+    },
+    {
+      "id": "E-34b836ab713f",
+      "sha256": "34b836ab713f37261a24ea3b69c39704d52c80cd0c57572f173755ba4ee4a52a",
+      "bytes": 8413,
+      "path": "evidence/L0-06/out6_dt_values_sysfs.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针6 输出：DT 数值（hp-volume=16、spk-volume=3、mclk=12288000）、sysfs 清单、模块参数、gpio-125 spk-ctl"
+    },
+    {
+      "id": "E-2d3fcdeb1863",
+      "sha256": "2d3fcdeb1863f00385614a4a2e7ec3e3273757edac724155259d6737dcd9cda4",
+      "bytes": 1604,
+      "path": "evidence/L0-06/out7_dailink_params_hash.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针7 输出：dai-link phandle、pa_mode=7 等模块参数、runtime asound sha256、控件数 49"
+    },
+    {
+      "id": "E-fcbac2a4e1d4",
+      "sha256": "fcbac2a4e1d4d13b6eff4b02240239d3b513ce4ebbee400ee6c81241722e9c17",
+      "bytes": 3506,
+      "path": "evidence/L0-06/out8_maps_logs.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针8 输出：两进程映射 libasound/libydhal_devices、SoundRecord 打开 plug:mic_and_ref 与关闭、SoundPlayer ubus 调用"
+    },
+    {
+      "id": "E-1c3f7a9fa362",
+      "sha256": "1c3f7a9fa362abb34b1f9f2b65b40b430330959d34f8b6f425aec1042afe461b",
+      "bytes": 19623,
+      "path": "evidence/L0-06/out9_static_analysis.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "离线静态复算：22 个产物 sha256、asound.conf/.state 全文、runSound* 原文、hal 配置 Orange 条目、lim bin 十六进制、字符串摘录、限幅 API、JSSoundPlayerProxy 21 成员"
+    },
+    {
+      "id": "E-96e51019db9c",
+      "sha256": "96e51019db9c7c74375195663fefe40e32c829c08c32e42f290b7419b6c49681",
+      "bytes": 416,
+      "path": "evidence/L0-06/plain_strings.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "按正则过滤字符串表（去除 _Z 修饰）"
+    },
+    {
+      "id": "E-d4bc635cf1d5",
+      "sha256": "d4bc635cf1d5b2c2ffd4c2e299be520c5d7a28e9267ef0430e19c014bc009919",
+      "bytes": 2387,
+      "path": "evidence/L0-06/probe_audio.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针1：ALSA 卡/PCM/设备节点、sysfs、platform、模块、dmesg、asound.conf/.state、hal 配置头"
+    },
+    {
+      "id": "E-1b8e9346f83a",
+      "sha256": "1b8e9346f83a85f9e3308070a39c1811c3c4cb3aa29dd4828276f7a484f22f1f",
+      "bytes": 2213,
+      "path": "evidence/L0-06/probe_audio2.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针2：aplay/arecord -l、amixer、ps、hw_params、DT 音频节点、platform 绑定、debugfs asoc"
+    },
+    {
+      "id": "E-6dcd0116ced4",
+      "sha256": "6dcd0116ced45c86d2f3e34ec50dd9243b0867728d66960a5b73dfefc2bc6048",
+      "bytes": 2678,
+      "path": "evidence/L0-06/probe_audio3.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针3：SoundPlayer(343)/SoundRecord(780) fd/maps/线程、asoc 明细、DT dai-link/codec/pdm"
+    },
+    {
+      "id": "E-411244bd27e9",
+      "sha256": "411244bd27e989ba33ed0ddab997286810dc849c7917f4cce82945e369c73c2e",
+      "bytes": 2084,
+      "path": "evidence/L0-06/probe_audio4.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针4：板型、运行态文件 md5、vqefiles、pcm info、amixer 全量、DAPM、日志筛选"
+    },
+    {
+      "id": "E-3b871edd7e80",
+      "sha256": "3b871edd7e80e561194dc170e4ffca251d9a958d1944dc68d893384da0edd003",
+      "bytes": 1107,
+      "path": "evidence/L0-06/probe_audio5.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针5：两进程 environ、get_pcba_version、日志原句、守护链"
+    },
+    {
+      "id": "E-4a51bb9591e2",
+      "sha256": "4a51bb9591e226e45110331f058e2ba6549ca63481be44500a0139ed6bad9523",
+      "bytes": 2447,
+      "path": "evidence/L0-06/probe_audio6.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针6：DT 数值属性、sound/codec/sai/pdm sysfs、模块参数、gpio"
+    },
+    {
+      "id": "E-ab65d33062cc",
+      "sha256": "ab65d33062cc9e317d9c159fe033f0388d91d97192a26028ebb0e6836f2541a9",
+      "bytes": 1688,
+      "path": "evidence/L0-06/probe_audio7.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针7：dai-link phandle、模块参数值、asound sha256、amixer numid 计数、DAPM bias"
+    },
+    {
+      "id": "E-0acb40296d48",
+      "sha256": "0acb40296d4884016398f825c6b6265dc1510daa664f12670d3b885441838238",
+      "bytes": 1233,
+      "path": "evidence/L0-06/probe_audio8.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针8：进程 maps 的 ALSA/HAL 组件、日志 open/close、线程/内存"
+    },
+    {
+      "id": "E-e5ea08a51f27",
+      "sha256": "e5ea08a51f27e258f8a7e65c84f77a5ef389ce52f3a40326c20bffe22aff2f9a",
+      "bytes": 804,
+      "path": "evidence/L0-06/probe_audio9.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探针9：bootenv.sh、S01systeminit/S22-app-launcher 的 Sound 启动行"
+    }
+  ]
+}

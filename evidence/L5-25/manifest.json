@@ -1,0 +1,202 @@
+{
+ "bucket": "L5-25",
+ "title": "YoudaoOpenEar",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001736586947101",
+  "amr": "oem/secondary/etc/miniapp/resources/presetpkgs/8001736586947101.amr",
+  "amr_bytes": 18722130,
+  "amr_sha256": "88f4b76b850b15c9b16a7d2f5d0e728ae70fefd0086cadc2e827aa2e81efe099",
+  "installed_tree_device": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001736586947101/a"
+ },
+ "redaction": [
+  "无完整 SN/凭据值/内网 IP/本机绝对路径/构建路径",
+  "atom 疑似凭据字面量整体替换为 [REDACTED]（index.js.bin 1 处），原值与前缀不入公开证据",
+  ".so 的构建路径字符串只计数不落值（每库 2 条）",
+  "设备探针只读，仅文件清单/大小/哈希/进程 maps 命中数；data/ 为空目录"
+ ],
+ "entries": [
+  {
+   "alias": "L5-25#1",
+   "eid": "E-3b5e5bfb708b",
+   "file": "evidence/L5-25/amr_analysis.json",
+   "bytes": 153661,
+   "sha256": "3b5e5bfb708bd9cc704c1112fb939818c48d2b3747620ca981283b9e88094ffc",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "8001736586947101.amr 只读解剖：ZIP/manifest/cert/5 个 js.bin 的 atom 表与宽 atom/依赖图/页面/304 图片引用对账/资产/关键词/端点/脱敏计数"
+  },
+  {
+   "alias": "L5-25#2",
+   "eid": "E-43ffda260a30",
+   "file": "evidence/L5-25/summary.json",
+   "bytes": 24399,
+   "sha256": "43ffda260a30ed6c978a8562b650d63f8ab1697325c6314e3cce1340e0fa5cb4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "静态解剖汇总：manifest/cert/js/依赖图/图片/资产/ELF 摘要/设备对比/关键词计数"
+  },
+  {
+   "alias": "L5-25#3",
+   "eid": "E-748ddad8da49",
+   "file": "evidence/L5-25/audit.txt",
+   "bytes": 5463,
+   "sha256": "748ddad8da49fae5adb984a6f94091d266bb05401f6f76a0205f021478e0d348",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "关键数字对账文本：哈希、ZIP、cert、js.bin、.so、设备安装对比"
+  },
+  {
+   "alias": "L5-25#4",
+   "eid": "E-dea04991510b",
+   "file": "evidence/L5-25/depgraph.txt",
+   "bytes": 1143,
+   "sha256": "dea04991510b71c190610a47bdcdf61f92e5ee43bde319837e8d259ad8304e6e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS 依赖图：5 节点 / 2 条 require 边（index 与 useGuidePage 各指向 BackButton）、入度与根"
+  },
+  {
+   "alias": "L5-25#5",
+   "eid": "E-35b69a3a267d",
+   "file": "evidence/L5-25/kw_matrix.txt",
+   "bytes": 4293,
+   "sha256": "35b69a3a267d210f2d4c667d9b67d5e407379875ba72b0c7e3c9d8c6764fe78d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "atom 精确匹配关键词矩阵（生命周期/框架/桥/bluetooth/httpbridge/UI 字段）"
+  },
+  {
+   "alias": "L5-25#6",
+   "eid": "E-f17008f9836d",
+   "file": "evidence/L5-25/sensitive_scan.txt",
+   "bytes": 781,
+   "sha256": "f17008f9836d4b11d304121c8526ac726d88a9e2adade9220cf84f2d512c0cee",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "敏感字面量扫描计数：疑似凭据 1 条已 [REDACTED]、IPv4/email/私钥/长 hex atom 均 0"
+  },
+  {
+   "alias": "L5-25#7",
+   "eid": "E-c17a38f9b171",
+   "file": "evidence/L5-25/elf_report.json",
+   "bytes": 34503,
+   "sha256": "c17a38f9b1713a062db9f55dc684343c2ff00e354a08f9642f28b130c5e6d3f1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "包内 2 个 .so 的 ELF64 解析：dynsym/导出/导入/DT_NEEDED/JS*Proxy 类成员（RPATH 原值不输出，仅记段数）"
+  },
+  {
+   "alias": "L5-25#8",
+   "eid": "E-cbbf6c68e1d3",
+   "file": "evidence/L5-25/so_strings.json",
+   "bytes": 4878,
+   "sha256": "cbbf6c68e1d3bc10fb308eb5444837e3056deee699f862860993a04519bc8360",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "2 个 .so 过滤后的可打印字符串（构建路径串只计数不落值）"
+  },
+  {
+   "alias": "L5-25#9",
+   "eid": "E-663353ca7a72",
+   "file": "evidence/L5-25/installed_compare.json",
+   "bytes": 2183,
+   "sha256": "663353ca7a72fb146a9671cfb5f62638abd70ce32939144c627d3596b4bc0d30",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 md5 清单 vs 预设 cert：312/314 同路径一致、2 个 .so 改名换路径、关键文件 sha256 相等"
+  },
+  {
+   "alias": "L5-25#10",
+   "eid": "E-65a7f1811e6a",
+   "file": "evidence/L5-25/pen_probe.txt",
+   "bytes": 28437,
+   "sha256": "65a7f1811e6abeece16f14217f1ae98268d9fdb7f7f5ae7cf9ff15fd3d75b5ab",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "2026-12-16 设备只读探针原始输出：安装树计数/哈希/libs/jsapi_dump/进程 maps/日志位置"
+  },
+  {
+   "alias": "L5-25#11",
+   "eid": "E-277729af5f85",
+   "file": "evidence/L5-25/README.md",
+   "bytes": 6746,
+   "sha256": "277729af5f85eaa4b28e9ef0494015d04b41a9531b2a6fe54057605866a87142",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明：来源、文件索引、复现步骤、方法口径、脱敏与限制"
+  },
+  {
+   "alias": "L5-25#12",
+   "eid": "E-0cb636a96371",
+   "file": "evidence/L5-25/analyze_amr.py",
+   "bytes": 16018,
+   "sha256": "0cb636a96371f13bfab3dffc96fd24a2ae1097edabdbe609b1794619f396c85f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ZIP + JS atom 表解析、依赖图、图片/资产、关键词、端点、脱敏脚本（默认读 __file__ 上溯的私有 vault，或 L525_AMR）"
+  },
+  {
+   "alias": "L5-25#13",
+   "eid": "E-814eaf39fc15",
+   "file": "evidence/L5-25/elf_scan.py",
+   "bytes": 6386,
+   "sha256": "814eaf39fc15afbbed45a36a483e81582c45876d54055fcb4a30d846dbff448f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "纯标准库 ELF64 解析脚本（直接读 .amr zip 内 .so，不落盘）"
+  },
+  {
+   "alias": "L5-25#14",
+   "eid": "E-1b6a453a082b",
+   "file": "evidence/L5-25/so_strings.py",
+   "bytes": 2163,
+   "sha256": "1b6a453a082b65f29c5732676c3ffbdedbf58b2e929d5d6d39e716ac7d6e574e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".so 可打印字符串筛选脚本（排除符号/库名/构建路径/长串）"
+  },
+  {
+   "alias": "L5-25#15",
+   "eid": "E-1a460dc7cb3f",
+   "file": "evidence/L5-25/verify_installed.py",
+   "bytes": 2919,
+   "sha256": "1a460dc7cb3f1bcd9518509f153105c06e2c8e40df945b13eca9f3636cc562e3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "解析 pen_probe.txt 的 md5 清单并与预设 cert 对账（含关键文件 sha256 对比）"
+  },
+  {
+   "alias": "L5-25#16",
+   "eid": "E-d3f6bd32206f",
+   "file": "evidence/L5-25/summarize.py",
+   "bytes": 11217,
+   "sha256": "d3f6bd32206f464eec452e842e4ec3a6e01f8e1e177f6ee3f75d20ede73fd023",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成 summary.json/audit.txt/depgraph.txt/kw_matrix.txt/sensitive_scan.txt 的汇总脚本"
+  },
+  {
+   "alias": "L5-25#17",
+   "eid": "E-582085b01483",
+   "file": "evidence/L5-25/make_manifest.py",
+   "bytes": 4398,
+   "sha256": "582085b0148334ff202badbe6b809aa0fff9888768a09578c3ee2ae3200bcf30",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本脚本：计算产物 sha256 并生成 manifest.json"
+  },
+  {
+   "alias": "L5-25#18",
+   "eid": "E-d8cf6b76c8ef",
+   "file": "evidence/L5-25/pen_probe.sh",
+   "bytes": 2448,
+   "sha256": "d8cf6b76c8effcb03d6f07b45575ef3f864edca2fa97533a362009403caad453",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针脚本：经 ssh stdin 在笔上执行，输出安装树计数/哈希/libs/jsapi_dump/maps；不写设备"
+  }
+ ]
+}

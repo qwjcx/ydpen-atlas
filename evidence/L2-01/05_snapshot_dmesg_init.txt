@@ -1,0 +1,42 @@
+### L2-01 SNAPSHOT DMESG - init chain markers (fw_dump/meta/dmesg.txt, original line numbers kept)
+source_md5=da8a2d948e526a46f3ca8231878c7079 source_sha256=781ad8d49328d029be36c538b9a4243ac098a095f757e175f77bcc51d4c70df1
+L494    [    0.784806] Run /sbin/init as init process
+L501    [    0.900601] S01 run=================
+L504    [    0.919508] S10udev
+L505    [    0.919982] S10udev end
+L539    [    0.962182] S01systeminit start miniapp
+L568    [    1.043290] before miniapp
+L698    [    1.999528] S01systeminit start miniapp over
+L700    [    2.412209] S01systeminit start early app over
+L770    [    3.372141] system_boot_phase2.status
+L800    [    4.465624] start load modules-----------------------------------------
+L918    [    4.895653] end load modules-----------------------------------------
+
+### meta/initd_ls.txt (fw_dump snapshot copy, unchanged)
+total 136
+drwxr-xr-x  2 root root   601 Apr 22  2026 .
+drwxr-xr-x 23 root root  3629 Apr 22  2026 ..
+-rw-r--r--  1 root root    11 Apr 22  2026 .usb_config
+-rwxr-xr-x  1 root root   349 Apr 22  2026 S01DisableDebugUart
+-rwxr-xr-x  1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x  1 root root   428 Apr 22  2026 S10async_commit.sh
+-rwxr-xr-x  1 root root   626 Apr 22  2026 S20blocklink
+-rwxr-xr-x  1 root root  1684 Apr 22  2026 S20urandom
+-rwxr-xr-x  1 root root 11894 Apr 22  2026 S21mountall.sh
+-rwxr-xr-x  1 root root   284 Apr 22  2026 S22-app-launcher
+-rwxr-xr-x  1 root root  1128 Apr 22  2026 S22syslogd
+-rwxr-xr-x  1 root root  1004 Apr 22  2026 S23klogd
+-rwxr-xr-x  1 root root  2804 Apr 22  2026 S23sysctl
+-rwxr-xr-x  1 root root   413 Apr 22  2026 S40load_modules
+-rwxr-xr-x  1 root root   617 Apr 22  2026 S41dhcpcd
+-rwxr-xr-x  1 root root   763 Apr 22  2026 S49ntp
+-rwxr-xr-x  1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x  1 root root   427 Apr 22  2026 S80dnsmasq
+-rwxr-xr-x  1 root root   546 Apr 22  2026 S99-auto-reboot
+-rwxr-xr-x  1 root root   478 Apr 22  2026 S99_run_test_scripts
+-rwxr-xr-x  1 root root   905 Apr 22  2026 S99collect_panic
+-rwxr-xr-x  1 root root   579 Apr 22  2026 S99crond
+-rwxr-xr-x  1 root root  5585 Apr 22  2026 S99input-event-daemon
+-rw-r--r--  1 root root   471 Apr 22  2026 ninfod.sh
+-rwxr-xr-x  1 root root   423 Apr 22  2026 rcK
+-rwxr-xr-x  1 root root   428 Apr 22  2026 rcS

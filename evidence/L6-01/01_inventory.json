@@ -1,0 +1,62 @@
+{
+  "bucket": "L6-01",
+  "snapshot": "SNAP-2026-12-15",
+  "scope": "oem/YoudaoDictPen/output/nmt/llmModel",
+  "directory_file_count": 3,
+  "directory_bytes": 275077597,
+  "files": [
+    {
+      "path": "oem/YoudaoDictPen/output/nmt/llmModel/model.cfg",
+      "bytes": 64,
+      "sha256": "72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1",
+      "pen_sha256_match": true
+    },
+    {
+      "path": "oem/YoudaoDictPen/output/nmt/llmModel/model.npz",
+      "bytes": 273048446,
+      "sha256": "4aebd2fbbb7808afea6acfdd495f842a9d42d4b93fd11afebfeb56c2e901bafb",
+      "pen_sha256_match": true
+    },
+    {
+      "path": "oem/YoudaoDictPen/output/nmt/llmModel/tokenizer.txt",
+      "bytes": 2029087,
+      "sha256": "b709b23575b3ade39f7cd9e5b02c9d45ccd79882495ac1a3b555e2adec9598f1",
+      "pen_sha256_match": true
+    }
+  ],
+  "checks": {
+    "inventory_json_matches": "inventory.json items for all 3 paths: size and h equal the sha256 above",
+    "rootfs_find_maxdepth9": "only this llmModel directory; model.npz and tokenizer.txt each have exactly 1 hit under rootfs_x",
+    "pen_oem_path": "/oem/YoudaoDictPen/output/nmt/llmModel exists with same 3 sizes and sha256",
+    "pen_userdata_find_maxdepth7": "0 hits for llmModel / model.npz / tokenizer.txt",
+    "nmt_dir_counts": {
+      "total": 27,
+      "llmModel": 3,
+      "transformer_c2e": 21,
+      "transformer_e2c": 3,
+      "numbers_key": "l3_04_engine_data_dir_files.nmt",
+      "value_in_numbers": 27,
+      "match": true
+    }
+  },
+  "related_libraries": [
+    {
+      "path": "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+      "bytes": 153512,
+      "sha256": "9bbc147ccc7f11d99e2d0d28871d4794c4d16b6c439649f839c057f57993c9b3",
+      "note": "new hash in this card; not one of L3-04 8 engine libs"
+    },
+    {
+      "path": "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+      "bytes": 383064,
+      "sha256": "9775a5942e2e9d50dcdd5b46382f46c70487f9f9081013c430706e71c998dcce",
+      "note": "matches L3-04 and inventory.json"
+    },
+    {
+      "path": "oem/YoudaoDictPen/output/libs/libmini-llm.so",
+      "bytes": 530352,
+      "sha256": "4560701c18a0c17907f1e49283ad1d37d7e2d188ad12f7aa2ecaae5d85d73bd2",
+      "note": "matches L3-04 and inventory.json"
+    }
+  ]
+}

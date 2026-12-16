@@ -1,0 +1,167 @@
+L5-35 个人中心 — .so 字符串摘录（amr 2.8.10；构建路径已掩码 <build-src>；高熵字面量已掩码 <secret-redacted>；不含二进制）
+
+== libjsapi_user_center.so ==
+_userCenter_mutex
+_userCenter_proxys
+libYoudaoStitch.so
+libgetdevicename.so
+libyoudao_player_lim.so
+libyoudao_afe_lim.so
+userCenter
+userCenter_module_init_jsapis
+JSUserCenterProxy::isLogin %d
+JSUserCenterProxy::logout
+JSUserCenterProxy::requestLoginQr
+JSUserCenterProxy::requestBindQr
+JSUserCenterProxy::pollLoginState
+JSUserCenterProxy::stopPollLoginState
+JSUserCenterProxy::queryUserInfo
+JSUserCenterProxy::userId %s
+JSUserCenterProxy::userName %s
+JSUserCenterProxy::userAvatarPath %s
+JSUserCenterProxy::userIdentity %s
+JSUserCenterProxy::userGender %s
+JSUserCenterProxy::userTag %s
+JSUserCenterProxy::userPublisherKey %s
+JSUserCenterProxy::userGradeKey %s
+JSUserCenterProxy::userGradeName %s
+UserCenter
+requestLoginQr
+requestBindQr
+pollLoginState
+stopPollLoginState
+isLogin
+logout
+queryUserInfo
+userId
+userName
+userAvatarPath
+userTag
+userPublisherKey
+userGender
+userIdentity
+userGradeKey
+userGradeName
+unloginPageBackButtonClicked
+qrReady
+bindQrReady
+isLoginChanged
+userNameChanged
+userIdChanged
+userGenderChanged
+userIdentityChanged
+userTagChanged
+userAvatarPathChanged
+userGradeNameChanged
+userGradeKeyChanged
+JSUserCenterProxy::onStatusChanged event:%d, suc:%d
+JSUserCenterProxy::onQrReady:%s
+JSUserCenterProxy::onUserAvatarPathChanged:%s
+JSUserCenterProxy::onUserNameChanged:%s
+JSUserCenterProxy::onUserIdChanged:%s
+JSUserCenterProxy::onUserIdentityChanged:%s
+JSUserCenterProxy::onUserGenderChanged:%s
+JSUserCenterProxy::onUserTagChanged:%s
+onUserGradeKeyChanged
+JSUserCenterProxy
+JSUserCenterProxy::onUserGradeChanged strGradeKey 
+onUserGradeNameChanged
+JSUserCenterProxy::onUserGradeChanged strGradeName 
+JSUserCenterProxy::onIsLoginChanged:%d
+JSUserCenterProxy::unloginPageBackButtonClicked
+<secret-redacted>
+(69 unique lines)
+
+== libbusiness_user_center.so ==
+libYoudaoStitch.so
+libgetdevicename.so
+libyoudao_player_lim.so
+libyoudao_afe_lim.so
+https://dict.youdao.com/logintest/acc/
+https://dict.youdao.com/login/acc/
+https://hardware-app-test2.youdao.com/
+https://hardware-app.youdao.com/
+USERCENTER
+~YUserCenterManager
+"release"
+release
+clearLoginState
+hardware/report/deviceInfo
+dictpen_keyid
+hardware/mbind/getBindQRCode
+queryBindingState
+queryBindingState  mock login disable binding check
+apollo/va/allow
+not login or login failed
+newjson
+hardware/list
+onoff
+tryAutoLogin
+tryAutoLogin failed!
+tryAutoLogin success!
+/userdata/DictPenData/logincookie
+load cherry Cookies key:
+renewCookies
+renewCookies failed: userId is empty
+from=dictpen&yid=
+param
+login/inner/yid
+mockLogin not enabled
+mockLogin not needed
+from
+login/inner/virtual
+hardware
+deviceName
+loginqrcode
+pollLoginState
+m_sToken is empty
+token
+loginstat
+create YUserCenterManager
+operator()
+cookie expired
+cookie expired: 
+has parse error: 
+checkResponse
+request error
+request result parse error, text:
+uploadAppInfo success
+uploadAppInfo failed
+queryBindingState apollo/va/allow   r text
+renewCookies success
+renewCookies failed:
+mockLogin login/inner/virtual   r text
+yduserid
+p->m_sToken
+learner_preschool
+learner_pupil_one
+primary_school_1
+learner_pupil_two
+primary_school_2
+learner_pupil_three
+primary_school_3
+learner_pupil_four
+primary_school_4
+learner_pupil_five
+primary_school_5
+learner_pupil_six
+primary_school_6
+learner_junior_one_pupil_six
+middle_school_6
+learner_junior_one
+middle_school_7
+learner_junior_two
+middle_school_8
+learner_junior_three
+middle_school_9
+learner_senior_one
+high_school_1
+learner_senior_two
+high_school_2
+learner_senior_three
+high_school_3
+learner_other_stage
+/userdata/cfg/mockLogin
+YUserCenterManagerPrivate
+m_bIsMockLogin
+(91 unique lines)

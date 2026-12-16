@@ -1,0 +1,82 @@
+# L1-03 08 快照 cmdline/dmesg/mounts 与 A/B 相关行（replay）
+# 来源: fw_dump/meta/*, fw_dump/proc_partitions.txt, fw_dump/by_name.txt
+
+## meta/cmdline.txt
+  earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+  androidboot.slot_suffix token: androidboot.slot_suffix=_a
+  root token: root=/dev/mmcblk0p9
+
+## meta/dmesg.txt 中与启动槽/根挂载相关行（原样）
+  [    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+  [    0.590002]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12
+  [    0.770671] erofs: (device mmcblk0p9): mounted with root inode @ nid 36.
+  [    0.770703] VFS: Mounted root (erofs filesystem) readonly on device 179:9.
+  [    0.784806] Run /sbin/init as init process
+
+## meta/mounts.txt 根与 userdata 行
+  /dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+  /dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+  /dev/mmcblk0p9 on /etc/asound.conf type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+  /dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)
+
+## meta/version.txt
+  Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+
+## by_name.txt
+total 0
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_a -> /dev/mmcblk0p6
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_b -> /dev/mmcblk0p7
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 misc -> /dev/mmcblk0p5
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 recovery -> /dev/mmcblk0p8
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 system_a -> /dev/mmcblk0p9
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 system_b -> /dev/mmcblk0p10
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_a -> /dev/mmcblk0p3
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_b -> /dev/mmcblk0p4
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_a -> /dev/mmcblk0p1
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_b -> /dev/mmcblk0p2
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdata -> /dev/mmcblk0p11
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdisk -> /dev/mmcblk0p12
+
+## proc_partitions.txt
+major minor  #blocks  name
+
+   1        0       4096 ram0
+   1        1       4096 ram1
+   1        2       4096 ram2
+   1        3       4096 ram3
+   1        4       4096 ram4
+   1        5       4096 ram5
+   1        6       4096 ram6
+   1        7       4096 ram7
+   1        8       4096 ram8
+   1        9       4096 ram9
+   1       10       4096 ram10
+   1       11       4096 ram11
+   1       12       4096 ram12
+   1       13       4096 ram13
+   1       14       4096 ram14
+   1       15       4096 ram15
+ 179        0   30539776 mmcblk0
+ 179        1       4096 mmcblk0p1
+ 179        2       4096 mmcblk0p2
+ 179        3       4096 mmcblk0p3
+ 179        4       4096 mmcblk0p4
+ 179        5       4096 mmcblk0p5
+ 179        6      32768 mmcblk0p6
+ 179        7      32768 mmcblk0p7
+ 179        8      65536 mmcblk0p8
+ 179        9    2621440 mmcblk0p9
+ 179       10    2621440 mmcblk0p10
+ 179       11     262144 mmcblk0p11
+ 179       12   24874991 mmcblk0p12
+
+## dmesg 统计
+  lines=3574 ; first_timestamp_token=0.148659
+  count(recovery)=0
+  count(OP-TEE)=0
+  count(optee)=0
+  count(initramfs)=0
+  count(misc)=0
+  count(slot_suffix=_b)=0
+  count(slot_suffix=_r)=0
+  count(mmcblk0p8)=0

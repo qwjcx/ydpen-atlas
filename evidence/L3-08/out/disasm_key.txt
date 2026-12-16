@@ -1,0 +1,326 @@
+==== libfuzzy_search.so
+### fuzzy_search_version (ret std::string, rodata 0x1b7e8) va=0x17a48 size=48
+  0x17a48  adrp    x1, #0x1b000
+  0x17a4c  add     x1, x1, #0x7e8
+  0x17a50  mov     x3, #5
+  0x17a54  add     x2, x8, #0x10
+  0x17a58  mov     x0, x8
+  0x17a5c  stp     x2, x3, [x8]
+  0x17a60  ldr     w4, [x1]
+  0x17a64  str     w4, [x8, #0x10]
+  0x17a68  ldur    w1, [x1, #1]
+  0x17a6c  stur    w1, [x8, #0x11]
+  0x17a70  strb    wzr, [x8, #0x15]
+  0x17a74  ret     
+### FuzzySearch::search head va=0xc1f0 size=3968
+  0x0c1f0  stp     x29, x30, [sp, #-0x1f0]!
+  0x0c1f4  mov     x4, x1
+  0x0c1f8  movi    v0.4s, #0
+  0x0c1fc  mov     x29, sp
+  0x0c200  str     x19, [sp, #0x10]
+  0x0c204  mov     x19, x2
+  0x0c208  str     x21, [sp, #0x20]
+  0x0c20c  mov     x21, x0
+  0x0c210  stp     x1, x8, [x29, #0xc8]
+  0x0c214  adrp    x1, #0x2e000
+  0x0c218  str     xzr, [x8, #0x10]
+  0x0c21c  ldr     x1, [x1, #0xf30]
+  0x0c220  str     x3, [x29, #0xa0]
+  0x0c224  ldr     x2, [x1]
+  0x0c228  str     x2, [x29, #0x1e8]
+  0x0c22c  mov     x2, #0
+  0x0c230  str     q0, [x8]
+  0x0c234  ldr     x0, [x4, #8]
+  0x0c238  cbnz    x0, #0xc268
+  0x0c23c  adrp    x0, #0x2e000
+  0x0c240  ldr     x1, [x0, #0xf30]
+  0x0c244  ldr     x0, [x29, #0xd0]
+  0x0c248  ldr     x2, [x29, #0x1e8]
+  0x0c24c  ldr     x1, [x1]
+  0x0c250  eor     x1, x2, x1
+  0x0c254  cbnz    x1, #0xd13c
+  0x0c258  ldr     x19, [sp, #0x10]
+  0x0c25c  ldr     x21, [sp, #0x20]
+  0x0c260  ldp     x29, x30, [sp], #0x1f0
+  0x0c264  ret     
+  0x0c268  str     x20, [x29, #0x18]
+  0x0c26c  add     x20, x29, #0x178
+  0x0c270  mov     x0, x4
+  0x0c274  mov     x8, x20
+  0x0c278  str     x20, [x29, #0x90]
+  0x0c27c  bl      #0x6a60 ; -> 0x6a60
+  0x0c280  ldr     x0, [x29, #0x180]
+  0x0c284  str     x22, [x29, #0x28]
+  0x0c288  mov     x22, x0
+  0x0c28c  mov     x0, x20
+  0x0c290  str     x22, [x29, #0xb8]
+  0x0c294  bl      #0x68c0 ; -> 0x68c0
+  0x0c298  tst     w0, #0xff
+  0x0c29c  ccmp    x22, #1, #4, eq
+  0x0c2a0  b.eq    #0xcc70
+  0x0c2a4  ldr     x1, [x29, #0xb8]
+  0x0c2a8  cmp     x1, #4
+  0x0c2ac  b.ls    #0xc820
+  0x0c2b0  sub     w2, w1, w19
+  0x0c2b4  mov     w0, #2
+  0x0c2b8  cmp     w2, w0
+  0x0c2bc  add     w1, w19, w1
+  0x0c2c0  csel    w0, w2, w0, ge
+  0x0c2c4  stp     w0, w1, [x29, #0xe8]
+  0x0c2c8  ldp     x0, x2, [x29, #0x178]
+  0x0c2cc  add     x1, x29, #0x148
+  0x0c2d0  movi    v0.4s, #0
+  0x0c2d4  str     x1, [x29, #0xe0]
+  0x0c2d8  add     x1, x29, #0x150
+  0x0c2dc  str     xzr, [x29, #0x130]
+### rodata xrefs (.text, ADRP+ADD)
+  ro:version-string(0.0.7)     va=0x1b7e8 <- pc=0x17a4c in _Z20fuzzy_search_versionB5cxx11v
+  ro:release-success           va=0x1b818 <- pc=0x17cf8 in _Z20fuzzy_search_releaseRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  ro:release-failure           va=0x1b7f0 <- pc=0x17d40 in _Z20fuzzy_search_releaseRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  ro:init[cache]-failure       va=0x1b860 <- pc=0x17fd0 in _Z27fuzzy_search_init_use_cacheRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  ro:inited                    va=0x1b840 <- pc=0x180cc in _Z27fuzzy_search_init_use_cacheRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  ro:uninit                    va=0x1b8b0 <- pc=0x18420 in _Z17fuzzy_search_execRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  ro:create-cache-failure      va=0x1b910 <- pc=0x18848 in _Z17fuzzy_search_initRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS4_SaIS4_EEbS6_
+  ro:inited                    va=0x1b840 <- pc=0x18a00 in _Z17fuzzy_search_initRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS4_SaIS4_EEbS6_
+  ro:init-failure              va=0x1b8d0 <- pc=0x18a4c in _Z17fuzzy_search_initRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS4_SaIS4_EEbS6_
+  ro:create-verify-failure     va=0x1b970 <- pc=0x18ce8 in _Z17fuzzy_search_initRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS4_SaIS4_EEbS6_
+
+==== libyddal_base_dict.so
+### YOfflineDictParser::decodeXORDefault va=0x83d8 size=56
+  0x083d8  mov     x0, #0
+  0x083dc  mov     w6, #7
+  0x083e0  mov     w4, #0x8897
+  0x083e4  cmp     w2, w0
+  0x083e8  b.gt    #0x83f0
+  0x083ec  ret     
+  0x083f0  mul     w5, w0, w6
+  0x083f4  udiv    w3, w5, w4
+  0x083f8  msub    w3, w3, w4, w5
+  0x083fc  ldrb    w5, [x1, x0]
+  0x08400  eor     w3, w3, w5
+  0x08404  strb    w3, [x1, x0]
+  0x08408  add     x0, x0, #1
+  0x0840c  b       #0x83e4 ; -> 0x83e4
+### YOfflineDictParser::decodeXOR va=0x8410 size=148
+  0x08410  stp     x29, x30, [sp, #-0x40]!
+  0x08414  mov     x29, sp
+  0x08418  stp     x23, x24, [sp, #0x30]
+  0x0841c  mov     w24, w2
+  0x08420  ldr     x23, [x0, #0x380]
+  0x08424  stp     x19, x20, [sp, #0x10]
+  0x08428  stp     x21, x22, [sp, #0x20]
+  0x0842c  mov     x22, x1
+  0x08430  ldr     x0, [x23]
+  0x08434  bl      #0x5f30 ; -> 0x5f30
+  0x08438  and     w20, w0, #0xff
+  0x0843c  ldr     x0, [x23, #8]
+  0x08440  bl      #0x5f30 ; -> 0x5f30
+  0x08444  mov     w19, w0
+  0x08448  ldr     x0, [x23, #0x10]
+  0x0844c  bl      #0x5f30 ; -> 0x5f30
+  0x08450  mov     w21, w0
+  0x08454  ldr     x0, [x23, #0x18]
+  0x08458  bl      #0x5f30 ; -> 0x5f30
+  0x0845c  sub     w21, w21, w0
+  0x08460  and     w3, w19, #0xff
+  0x08464  mov     x4, #0
+  0x08468  cmp     w24, w4
+  0x0846c  b.gt    #0x8484
+  0x08470  ldp     x19, x20, [sp, #0x10]
+  0x08474  ldp     x21, x22, [sp, #0x20]
+  0x08478  ldp     x23, x24, [sp, #0x30]
+  0x0847c  ldp     x29, x30, [sp], #0x40
+  0x08480  ret     
+  0x08484  ldrb    w1, [x22, x4]
+  0x08488  and     w0, w3, w21
+  0x0848c  add     w3, w3, w20
+  0x08490  eor     w0, w0, w1
+  0x08494  and     w3, w3, #0xff
+  0x08498  strb    w0, [x22, x4]
+  0x0849c  add     x4, x4, #1
+  0x084a0  b       #0x8468 ; -> 0x8468
+### YFirstDictParser::decode va=0x6860 size=56
+  0x06860  mov     x0, #0
+  0x06864  mov     w6, #7
+  0x06868  mov     w4, #0x8897
+  0x0686c  cmp     w2, w0
+  0x06870  b.gt    #0x6878
+  0x06874  ret     
+  0x06878  mul     w5, w0, w6
+  0x0687c  udiv    w3, w5, w4
+  0x06880  msub    w3, w3, w4, w5
+  0x06884  ldrb    w5, [x1, x0]
+  0x06888  eor     w3, w3, w5
+  0x0688c  strb    w3, [x1, x0]
+  0x06890  add     x0, x0, #1
+  0x06894  b       #0x686c ; -> 0x686c
+### YOfflineDictParser::readHeader head va=0x8df0 size=1028
+  0x08df0  stp     x29, x30, [sp, #-0x120]!
+  0x08df4  mov     x2, #0
+  0x08df8  mov     x29, sp
+  0x08dfc  stp     x19, x20, [sp, #0x10]
+  0x08e00  mov     x19, x0
+  0x08e04  adrp    x0, #0x20000
+  0x08e08  stp     x21, x22, [sp, #0x20]
+  0x08e0c  mov     x20, x1
+  0x08e10  add     x21, sp, #0x110
+  0x08e14  ldr     x0, [x0, #0xff8]
+  0x08e18  stp     x23, x24, [sp, #0x30]
+  0x08e1c  stp     x25, x26, [sp, #0x40]
+  0x08e20  stp     x27, x28, [sp, #0x50]
+  0x08e24  ldr     x1, [x0]
+  0x08e28  str     x1, [sp, #0x118]
+  0x08e2c  mov     x1, #0
+  0x08e30  mov     x0, x20
+  0x08e34  bl      #0x5e20 ; -> 0x5e20
+  0x08e38  mov     x1, x21
+  0x08e3c  mov     x2, #8
+  0x08e40  mov     x0, x20
+  0x08e44  bl      #0x5d80 ; -> 0x5d80
+  0x08e48  ldr     x0, [sp, #0x110]
+  0x08e4c  str     x0, [x19, #0x278]
+  0x08e50  mov     x1, x21
+  0x08e54  mov     x2, #8
+  0x08e58  mov     x0, x20
+  0x08e5c  bl      #0x5d80 ; -> 0x5d80
+  0x08e60  ldr     x0, [sp, #0x110]
+  0x08e64  str     x0, [x19, #0x280]
+  0x08e68  add     x1, sp, #0x6f
+  0x08e6c  mov     x2, #1
+  0x08e70  mov     x0, x20
+  0x08e74  bl      #0x5d80 ; -> 0x5d80
+  0x08e78  ldrb    w23, [sp, #0x6f]
+  0x08e7c  add     w0, w23, #1
+  0x08e80  and     x24, x23, #0xff
+  0x08e84  sxtw    x0, w0
+  0x08e88  bl      #0x5d70 ; -> 0x5d70
+  0x08e8c  mov     x22, x0
+  0x08e90  mov     x2, x24
+  0x08e94  mov     x1, x0
+  0x08e98  mov     x0, x20
+  0x08e9c  bl      #0x5d80 ; -> 0x5d80
+  0x08ea0  mov     x1, x22
+  0x08ea4  strb    wzr, [x22, x24]
+  0x08ea8  add     x0, x19, #0x2c0
+  0x08eac  bl      #0x82dc ; -> 0x82dc
+  0x08eb0  mov     x0, x22
+  0x08eb4  bl      #0x5cc0 ; -> 0x5cc0
+  0x08eb8  mov     x1, x21
+  0x08ebc  mov     x2, #8
+  0x08ec0  mov     x0, x20
+  0x08ec4  bl      #0x5d80 ; -> 0x5d80
+  0x08ec8  ldr     x0, [sp, #0x110]
+  0x08ecc  str     x0, [x19, #0x288]
+  0x08ed0  mov     x1, x21
+  0x08ed4  mov     x2, #8
+  0x08ed8  mov     x0, x20
+  0x08edc  bl      #0x5d80 ; -> 0x5d80
+  0x08ee0  ldr     x0, [sp, #0x110]
+  0x08ee4  str     x0, [x19, #0x290]
+  0x08ee8  mov     x1, x21
+  0x08eec  mov     x2, #4
+  0x08ef0  mov     x0, x20
+  0x08ef4  bl      #0x5d80 ; -> 0x5d80
+  0x08ef8  ldr     w0, [sp, #0x110]
+  0x08efc  mov     x1, x21
+  0x08f00  str     w0, [x19, #0x298]
+  0x08f04  mov     x2, #4
+### YFirstDictParser::open window around rodata 0xd9ff compare (va=0x6d04 size=876)
+  0x06ebc  adrp    x1, #0xd000
+  0x06ec0  add     x1, x1, #0x9ff
+  0x06ec4  add     x0, x19, #0x68
+  0x06ec8  bl      #0x60a0 ; -> 0x60a0
+  0x06ecc  cbz     w0, #0x6dd0
+  0x06ed0  b       #0x6d44 ; -> 0x6d44
+### rodata xrefs (.text, ADRP+ADD)
+  ro:pinyin-syllable-table             va=0xdcbc <- pc=0x638c in <no-dynsym-func>
+  ro:pinYinPos                         va=0xe399 <- pc=0x63b4 in <no-dynsym-func>
+  ro:pinyinWithNum                     va=0xe3a3 <- pc=0x63d8 in <no-dynsym-func>
+  ro:pinyin-syllable-table             va=0xdcbc <- pc=0x64b4 in <no-dynsym-func>
+  ro:pinYinPos                         va=0xe399 <- pc=0x64dc in <no-dynsym-func>
+  ro:pinyinWithNum                     va=0xe3a3 <- pc=0x6500 in <no-dynsym-func>
+  ro:16hex-const(redacted)             va=0xd9ff <- pc=0x6ec0 in _ZN16YFirstDictParser4openERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  ro:logtag-lookup-poemFuzzy-qsResult  va=0xe6d9 <- pc=0xd09c in _ZN16YQueryDictEngine20lookUpReturnFuzzyKeyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKbS9_S9_
+  ro:logtag-realFuzzyKey               va=0xe6f5 <- pc=0xd0b0 in _ZN16YQueryDictEngine20lookUpReturnFuzzyKeyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKbS9_S9_
+
+==== libopencc.so
+### opencc_convert_utf8 head va=0x28ec0 size=240
+  0x28ec0  stp     x29, x30, [sp, #-0x60]!
+  0x28ec4  adrp    x3, #0x44000
+  0x28ec8  mov     x29, sp
+  0x28ecc  ldr     x3, [x3, #0xe50]
+  0x28ed0  stp     x19, x20, [sp, #0x10]
+  0x28ed4  str     x21, [sp, #0x20]
+  0x28ed8  add     x21, sp, #0x38
+  0x28edc  mov     x8, x21
+  0x28ee0  ldr     x4, [x3]
+  0x28ee4  str     x4, [sp, #0x58]
+  0x28ee8  mov     x4, #0
+  0x28eec  bl      #0x16090 ; -> 0x16090
+  0x28ef0  ldr     x0, [sp, #0x40]
+  0x28ef4  add     x0, x0, #1
+  0x28ef8  bl      #0x15dd0 ; -> 0x15dd0
+  0x28efc  ldp     x1, x20, [sp, #0x38]
+  0x28f00  mov     x19, x0
+  0x28f04  mov     x2, x20
+  0x28f08  bl      #0x16940 ; -> 0x16940
+  0x28f0c  strb    wzr, [x19, x20]
+  0x28f10  mov     x0, x21
+  0x28f14  bl      #0x16b80 ; -> 0x16b80
+  0x28f18  adrp    x0, #0x44000
+  0x28f1c  ldr     x0, [x0, #0xe50]
+  0x28f20  ldr     x2, [sp, #0x58]
+  0x28f24  ldr     x1, [x0]
+  0x28f28  subs    x2, x2, x1
+  0x28f2c  mov     x1, #0
+  0x28f30  b.eq    #0x28f9c
+  0x28f34  bl      #0x161c0 ; -> 0x161c0
+  0x28f38  mov     x19, x0
+  0x28f3c  mov     x20, x1
+  0x28f40  mov     x0, x21
+  0x28f44  bl      #0x16b80 ; -> 0x16b80
+  0x28f48  mov     x0, x19
+  0x28f4c  mov     x1, x20
+  0x28f50  cmp     x1, #1
+  0x28f54  b.eq    #0x28f60
+  0x28f58  bl      #0x17140 ; -> 0x17140
+  0x28f5c  b       #0x28f50 ; -> 0x28f50
+### opencc_open (C API) va=0x292b8 size=4
+  0x292b8  b       #0x17000 ; -> 0x17000
+
+==== libpcre32.so.0.0.12
+### pcre32_version va=0x22f34 size=36
+  0x22f34  mov     w0, #0
+  0x22f38  cmp     w0, #0
+  0x22f3c  b.ne    #0x22f4c
+  0x22f40  adrp    x0, #0x26000
+  0x22f44  add     x0, x0, #0x498
+  0x22f48  b       #0x22f54 ; -> 0x22f54
+  0x22f4c  adrp    x0, #0x26000
+  0x22f50  add     x0, x0, #0x4a8
+  0x22f54  ret     
+### pcre32_exec head va=0x1db50 size=6156
+  0x1db50  sub     sp, sp, #0x230
+  0x1db54  stp     x29, x30, [sp]
+  0x1db58  mov     x29, sp
+  0x1db5c  stp     x19, x20, [sp, #0x10]
+  0x1db60  str     x0, [sp, #0x48]
+  0x1db64  str     x1, [sp, #0x40]
+  0x1db68  str     x2, [sp, #0x38]
+  0x1db6c  str     w3, [sp, #0x34]
+  0x1db70  str     w4, [sp, #0x30]
+  0x1db74  str     w5, [sp, #0x2c]
+  0x1db78  str     x6, [sp, #0x20]
+  0x1db7c  str     w7, [sp, #0x28]
+  0x1db80  str     wzr, [sp, #0x220]
+  0x1db84  str     wzr, [sp, #0x21c]
+  0x1db88  str     wzr, [sp, #0x218]
+  0x1db8c  str     wzr, [sp, #0x214]
+  0x1db90  str     wzr, [sp, #0x210]
+  0x1db94  str     wzr, [sp, #0x20c]
+  0x1db98  str     wzr, [sp, #0x208]
+  0x1db9c  add     x0, sp, #0x50
+  0x1dba0  str     x0, [sp, #0x1a8]
+  0x1dba4  str     xzr, [sp, #0x1f8]
+  0x1dba8  ldrsw   x0, [sp, #0x30]
+  0x1dbac  lsl     x0, x0, #2

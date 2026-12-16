@@ -1,0 +1,470 @@
+# L1-03 04 U-Boot A/B 与 recovery 入口（uboot_a.img 静态；replay）
+# uboot_a payload: pos=4096 size=785088 sha256=a0476404ad02e9476c1d0cd5e6155403a7d6e24e80310fb097075201e483b7b9
+# 虚拟地址口径: 装载基址 0x200000 + payload 偏移；文件偏移 = 虚拟地址 - 0x200000 + 4096
+
+## 关键字符串（uboot_a.img 文件偏移）
+  bootcmd=                                                   img:0x90b23
+  reboot_mode                                                img:0x9b192
+  recovery-key                                               img:0x9b19e
+  recovery-usb                                               img:0x9b1c6
+  boot mode: recovery (key)                                  img:0x9b1ab
+  boot mode: recovery (usb)                                  img:0x9b1d3
+  boot mode: recovery (env)                                  img:0x9b1ee
+  boot mode: recovery (misc)                                 img:0x9b297
+  boot mode: recovery (cmd)                                  img:0x9b2c6
+  boot mode: normal(env)                                     img:0x9b225
+  boot-recovery                                              img:0x901b5
+  recovery\n--rk_fwupdate                                    img:0x974e9
+  recovery\n--factory_mode=whole                             img:0x97501
+  set_recovery_env                                           img:0x9f42e
+  reboot_recovery                                            img:0x8bd51
+  boot_ab_decrease_tries                                     img:0x90c04
+  reset_ab_data                                              img:0x9f467
+  dump_ab_data                                               img:0x90bf7
+  Initialize ab data to misc partition success               img:0x92157
+  slot A: priority = %d, tries_remaining = %d,               img:0x921f6
+  slot B: priority = %d, tries_remaining = %d,               img:0x92255
+  androidboot.slot_suffix=                                   img:0x925e2
+  android_slotsufix=                                         img:0x7ea10
+  get_current_slot                                           img:0x8c152
+  Could not find misc partition                              img:0x8ca98
+  Rebooting into recovery fix the system                     img:0x8f10f
+  avb_ab_mark_slot_active error!                             img:0x9200a
+
+## bootcmd（原文）
+bootcmd=start_watchdog_when_nomal_boot;boot_fit;if test $? -ne 0; then echo boot fit failed, try boot_android;boot_android ${devtype} ${devnum};if test $? -ne 0; then echo boot android failed, decrease a/b tries;dump_ab_data;boot_ab_decrease_tries;if test $? -ne 0; then echo decrease a/b tries failed, reboot to recovery, ret $?;reboot_recovery;else echo reboot device.;reset;fi;fi;fi;run distro_bootcmd;
+
+cmd_tbl: name=boot_ab_decrease_tries str_va@0x29e3da entry_payload_off@0xac650 fn=0x275400
+cmd_tbl: name=set_recovery_env str_va@0x29e42e entry_payload_off@0xacf50 fn=0x2753b0
+cmd_tbl: name=reset_ab_data str_va@0x29e467 entry_payload_off@0xace00 fn=0x275330
+cmd_tbl: name=dump_ab_data str_va@0x29e498 entry_payload_off@0xac8c0 fn=0x2752b8
+
+## 字符串解析后确认的 recovery 入口判定链（来自 0x202bfc 函数反汇编）
+  - env reboot_mode == "recovery-key" -> mode 1 ("boot mode: recovery (key)")
+  - env reboot_mode == "recovery-usb" -> mode 2 ("boot mode: recovery (usb)")
+  - env reboot_mode == "recovery" -> mode 1 ("boot mode: recovery (env)")
+  - env reboot_mode == "fastboot" -> fastboot ; "normal" -> normal
+  - 寄存器 0xff01220 == 0x5242c301 分支：0x5242c314 -> recovery (cmd) 等，打印 "boot mode: recovery (cmd)"
+  - 否则读 misc 分区（0x202aa8）：command=="boot-recovery" 或 recovery 字段=="recovery\n--rk_fwupdate" -> mode 1；"recovery\n--factory_mode=whole|small" -> mode 2；打印 "boot mode: recovery (misc)"
+  - set_recovery_env（0x2753b0）调用 env_set("reboot_mode","recovery")
+
+## bootcmd 失败路径（环境脚本，原文）
+  boot_fit -> fail -> boot_android <devtype> <devnum> -> fail -> dump_ab_data; boot_ab_decrease_tries;
+  -> boot_ab_decrease_tries 返回非 0 -> reboot_recovery ; 返回 0 -> reset -> 最后 run distro_bootcmd
+
+## boot_ab_decrease_tries 命令表入口（fn=0x275400；首指令为跳板 b）
+275400:	b	#0x2188f8
+275404:	stp	x29, x30, [sp, #-0x20]!
+275408:	mov	x29, sp
+27540c:	bl	#0x202bfc
+
+  跳板目标 = 0x2188f8
+## boot_ab_decrease_tries 实现反汇编（0x2188f8..+0xF0；成功=0，失败=-1）
+2188f8:	stp	x29, x30, [sp, #-0x80]!
+2188fc:	mov	x29, sp
+218900:	add	x0, sp, #0x38
+218904:	stp	x19, x20, [sp, #0x10]
+218908:	str	x21, [sp, #0x20]
+21890c:	strh	wzr, [sp, #0x38]
+218910:	strb	wzr, [sp, #0x3a]
+218914:	bl	#0x2188b4
+218918:	cbnz	w0, #0x21896c
+21891c:	mov	w19, w0
+218920:	adrp	x1, #0x291000
+218924:	add	x0, sp, #0x38
+218928:	add	x1, x1, #0x322
+21892c:	mov	x2, #2
+218930:	bl	#0x27b9f4
+218934:	cbz	w0, #0x218984
+218938:	add	x0, sp, #0x38
+21893c:	mov	x2, #2
+218940:	adrp	x1, #0x291000
+218944:	add	x1, x1, #0x325
+218948:	bl	#0x27b9f4
+21894c:	cmp	w0, #0
+218950:	cset	x20, eq
+218954:	bl	#0x274194
+218958:	mov	x21, x0
+21895c:	cbnz	x0, #0x21898c
+218960:	adrp	x0, #0x299000
+218964:	add	x0, x0, #0x44b
+218968:	bl	#0x27d44c
+21896c:	mov	w19, #-1
+218970:	mov	w0, w19
+218974:	ldp	x19, x20, [sp, #0x10]
+218978:	ldr	x21, [sp, #0x20]
+21897c:	ldp	x29, x30, [sp], #0x80
+218980:	ret	
+218984:	mov	x20, #0
+218988:	b	#0x218954
+21898c:	ldr	x0, [x0, #8]
+218990:	add	x2, sp, #0x40
+218994:	add	x1, sp, #0x60
+218998:	bl	#0x274d48
+21899c:	cbz	w0, #0x2189ac
+2189a0:	adrp	x0, #0x28b000
+2189a4:	add	x0, x0, #0x819
+2189a8:	b	#0x218968
+2189ac:	lsl	x1, x20, #2
+2189b0:	add	x0, sp, #0x6a
+2189b4:	ldrb	w0, [x0, x1]
+2189b8:	cbnz	w0, #0x2189d0
+2189bc:	add	x2, sp, #0x69
+2189c0:	ldrb	w0, [x2, x1]
+2189c4:	cbz	w0, #0x2189d0
+2189c8:	sub	w0, w0, #1
+2189cc:	strb	w0, [x2, x1]
+2189d0:	ldr	x0, [x21, #8]
+2189d4:	add	x2, sp, #0x40
+2189d8:	add	x1, sp, #0x60
+2189dc:	bl	#0x274a24
+2189e0:	cbz	w0, #0x218970
+2189e4:	adrp	x0, #0x28b000
+
+## set_recovery_env 反汇编（fn=0x2753b0..+0x14）
+2753b0:	adrp	x1, #0x28f000
+2753b4:	adrp	x0, #0x29a000
+2753b8:	add	x1, x1, #0x1d7
+2753bc:	add	x0, x0, #0x192
+2753c0:	b	#0x20d63c
+
+## reset_ab_data 反汇编（fn=0x275330..+0x80）
+275330:	stp	x29, x30, [sp, #-0x40]!
+275334:	mov	x29, sp
+275338:	str	x19, [sp, #0x10]
+27533c:	bl	#0x274194
+275340:	cbnz	x0, #0x275360
+275344:	adrp	x0, #0x299000
+275348:	add	x0, x0, #0x44b
+27534c:	bl	#0x27d44c
+275350:	mov	w0, #-1
+275354:	ldr	x19, [sp, #0x10]
+275358:	ldp	x29, x30, [sp], #0x40
+27535c:	ret	
+275360:	mov	x19, x0
+275364:	add	x0, sp, #0x20
+275368:	bl	#0x274bb8
+27536c:	add	x1, sp, #0x20
+275370:	ldr	x0, [x19, #8]
+275374:	ldr	x2, [x0, #0x10]
+275378:	blr	x2
+27537c:	cbz	w0, #0x27539c
+275380:	adrp	x0, #0x298000
+275384:	add	x0, x0, #0x291
+275388:	bl	#0x27d44c
+27538c:	mov	x0, x19
+275390:	bl	#0x274338
+275394:	mov	w0, #0
+275398:	b	#0x275354
+27539c:	add	x1, sp, #0x20
+2753a0:	adrp	x0, #0x28a000
+2753a4:	add	x0, x0, #0xd35
+2753a8:	bl	#0x2751fc
+2753ac:	b	#0x27538c
+
+## boot_mode 检测函数 A（env reboot_mode 分支；0x202bfc..0x202d38）
+202bfc:	stp	x29, x30, [sp, #-0x40]!
+202c00:	mov	x29, sp
+202c04:	stp	x19, x20, [sp, #0x10]
+202c08:	stp	x21, x22, [sp, #0x20]
+202c0c:	str	wzr, [sp, #0x3c]
+202c10:	bl	#0x21a930
+202c14:	mov	w22, w0
+202c18:	adrp	x0, #0x29a000
+202c1c:	add	x0, x0, #0x192
+202c20:	bl	#0x20da84
+202c24:	cbz	x0, #0x202cf0
+202c28:	adrp	x1, #0x29a000
+202c2c:	mov	x19, x0
+202c30:	add	x1, x1, #0x19e
+202c34:	bl	#0x27b9cc
+202c38:	cbnz	w0, #0x202c60
+202c3c:	adrp	x0, #0x29a000
+202c40:	add	x0, x0, #0x1ab
+202c44:	mov	w19, #1
+202c48:	bl	#0x27d44c
+202c4c:	mov	w0, w19
+202c50:	ldp	x19, x20, [sp, #0x10]
+202c54:	ldp	x21, x22, [sp, #0x20]
+202c58:	ldp	x29, x30, [sp], #0x40
+202c5c:	ret	
+202c60:	adrp	x1, #0x29a000
+202c64:	mov	x0, x19
+202c68:	add	x1, x1, #0x1c6
+202c6c:	bl	#0x27b9cc
+202c70:	cbnz	w0, #0x202c80
+202c74:	adrp	x0, #0x29a000
+202c78:	add	x0, x0, #0x1d3
+202c7c:	b	#0x202c44
+202c80:	adrp	x1, #0x28f000
+202c84:	mov	x0, x19
+202c88:	add	x1, x1, #0x1d7
+202c8c:	bl	#0x27b9cc
+202c90:	cbnz	w0, #0x202ca0
+202c94:	adrp	x0, #0x29a000
+202c98:	add	x0, x0, #0x1ee
+202c9c:	b	#0x202c44
+202ca0:	adrp	x1, #0x28f000
+202ca4:	mov	x0, x19
+202ca8:	add	x1, x1, #0x1aa
+202cac:	bl	#0x27b9cc
+202cb0:	cbnz	w0, #0x202cc8
+202cb4:	adrp	x0, #0x29a000
+202cb8:	mov	w19, #2
+202cbc:	add	x0, x0, #0x209
+202cc0:	bl	#0x27d44c
+202cc4:	b	#0x202c4c
+202cc8:	mov	x0, x19
+202ccc:	adrp	x1, #0x29a000
+202cd0:	add	x1, x1, #0x21e
+202cd4:	bl	#0x27b9cc
+202cd8:	mov	w19, w0
+202cdc:	cbnz	w0, #0x202cf0
+202ce0:	adrp	x0, #0x29a000
+202ce4:	add	x0, x0, #0x225
+202ce8:	bl	#0x27d44c
+202cec:	b	#0x202c4c
+202cf0:	adrp	x2, #0x2a3000
+202cf4:	adrp	x21, #0x2a3000
+202cf8:	add	x20, x21, #0xe44
+202cfc:	ldr	w0, [x2, #0xe40]
+202d00:	cmp	w0, w22
+202d04:	b.eq	#0x202d14
+202d08:	mov	w0, #-0x16
+202d0c:	str	w22, [x2, #0xe40]
+202d10:	str	w0, [x20, #4]
+202d14:	ldr	w19, [x21, #0xe44]
+202d18:	cmn	w19, #0x16
+202d1c:	b.ne	#0x202c4c
+202d20:	ldr	w19, [x20, #4]
+202d24:	cmn	w19, #0x16
+202d28:	b.ne	#0x202c4c
+202d2c:	ldr	w19, [x20, #8]
+202d30:	cmn	w19, #0x16
+202d34:	b.ne	#0x202c4c
+
+## boot_mode 检测函数 B（寄存器命令 + misc 分支；0x202d38..0x202e4c）
+202d38:	mov	x22, #0x220
+202d3c:	movk	x22, #0xff01, lsl #16
+202d40:	ldr	w19, [x22]
+202d44:	dmb	sy
+202d48:	mov	w0, #0xc301
+202d4c:	movk	w0, #0x5242, lsl #16
+202d50:	cmp	w19, w0
+202d54:	b.ne	#0x202de0
+202d58:	adrp	x19, #0x29a000
+202d5c:	bl	#0x22f330
+202d60:	add	x19, x19, #0x23d
+202d64:	cmp	w0, #0
+202d68:	b.le	#0x202da8
+202d6c:	mov	x0, x19
+202d70:	bl	#0x27d44c
+202d74:	mov	w0, #3
+202d78:	str	w0, [x21, #0xe44]
+202d7c:	mov	x0, x19
+202d80:	bl	#0x27d44c
+202d84:	mov	w0, #3
+202d88:	str	w0, [x21, #0xe44]
+202d8c:	dmb	sy
+202d90:	mov	x0, #0x220
+202d94:	mov	w1, #0xc300
+202d98:	movk	x0, #0xff01, lsl #16
+202d9c:	movk	w1, #0x5242, lsl #16
+202da0:	str	w1, [x0]
+202da4:	b	#0x202e4c
+202da8:	adrp	x0, #0x29a000
+202dac:	add	x0, x0, #0x250
+202db0:	bl	#0x27d44c
+202db4:	mov	w0, #0xb
+202db8:	str	w0, [x20, #8]
+202dbc:	dmb	sy
+202dc0:	mov	w0, #0xc314
+202dc4:	mov	w1, #0
+202dc8:	movk	w0, #0x5242, lsl #16
+202dcc:	str	w0, [x22]
+202dd0:	adrp	x0, #0x2a0000
+202dd4:	add	x0, x0, #0x2d5
+202dd8:	bl	#0x21f810
+202ddc:	b	#0x202d7c
+202de0:	mov	w0, #0xc30d
+202de4:	movk	w0, #0x5242, lsl #16
+202de8:	cmp	w19, w0
+202dec:	b.ne	#0x202e04
+202df0:	adrp	x0, #0x29a000
+202df4:	add	x0, x0, #0x270
+202df8:	bl	#0x27d44c
+202dfc:	mov	w0, #9
+202e00:	b	#0x202d88
+202e04:	mov	w0, #0xc309
+202e08:	movk	w0, #0x5242, lsl #16
+202e0c:	cmp	w19, w0
+202e10:	b.ne	#0x202e28
+202e14:	adrp	x0, #0x29a000
+202e18:	add	x0, x0, #0x280
+202e1c:	bl	#0x27d44c
+202e20:	mov	w0, #2
+202e24:	b	#0x202d88
+202e28:	ldr	w0, [x2, #0xe40]
+202e2c:	add	x1, sp, #0x3c
+202e30:	bl	#0x202aa8
+202e34:	cbz	w0, #0x202e6c
+202e38:	adrp	x0, #0x29a000
+202e3c:	add	x0, x0, #0x297
+202e40:	bl	#0x27d44c
+202e44:	mov	w0, #1
+202e48:	str	w0, [x20, #4]
+
+## misc 引导模式读取与字符串比较（0x202aa8..0x202bd8）
+202aa8:	stp	x29, x30, [sp, #-0xd0]!
+202aac:	mov	x29, sp
+202ab0:	stp	x19, x20, [sp, #0x10]
+202ab4:	stp	x21, x22, [sp, #0x20]
+202ab8:	mov	x22, x1
+202abc:	str	x23, [sp, #0x30]
+202ac0:	mov	w23, w0
+202ac4:	bl	#0x2031d4
+202ac8:	cbnz	x0, #0x202af4
+202acc:	adrp	x0, #0x28e000
+202ad0:	add	x0, x0, #0x187
+202ad4:	mov	w19, #0
+202ad8:	bl	#0x27d44c
+202adc:	mov	w0, w19
+202ae0:	ldp	x19, x20, [sp, #0x10]
+202ae4:	ldp	x21, x22, [sp, #0x20]
+202ae8:	ldr	x23, [sp, #0x30]
+202aec:	ldp	x29, x30, [sp], #0xd0
+202af0:	ret	
+202af4:	adrp	x1, #0x29c000
+202af8:	mov	x21, x0
+202afc:	add	x2, sp, #0x48
+202b00:	add	x1, x1, #0xa07
+202b04:	bl	#0x220ee4
+202b08:	tbz	w0, #0x1f, #0x202b18
+202b0c:	adrp	x0, #0x296000
+202b10:	add	x0, x0, #0x4d6
+202b14:	b	#0x202ad4
+202b18:	ldr	x1, [x21, #0x18]
+202b1c:	mov	x0, #0x40
+202b20:	add	x19, x1, #0x43f
+202b24:	udiv	x19, x19, x1
+202b28:	sxtw	x19, w19
+202b2c:	mul	x1, x1, x19
+202b30:	bl	#0x217488
+202b34:	mov	x20, x0
+202b38:	ldr	x1, [sp, #0x48]
+202b3c:	mov	x3, x0
+202b40:	mov	x2, x19
+202b44:	mov	x0, x21
+202b48:	add	x1, x1, w23, uxtw
+202b4c:	bl	#0x234248
+202b50:	cmp	x19, x0
+202b54:	b.ne	#0x202bd0
+202b58:	mov	x0, x20
+202b5c:	adrp	x1, #0x28f000
+202b60:	add	x1, x1, #0x1d2
+202b64:	bl	#0x27b9cc
+202b68:	cmp	w0, #0
+202b6c:	add	x21, x20, #0x40
+202b70:	adrp	x1, #0x296000
+202b74:	cset	w19, eq
+202b78:	add	x1, x1, #0x4e9
+202b7c:	mov	x0, x21
+202b80:	bl	#0x27b9cc
+202b84:	cbnz	w0, #0x202b9c
+202b88:	mov	w0, #1
+202b8c:	str	w0, [x22]
+202b90:	mov	x0, x20
+202b94:	bl	#0x2166fc
+202b98:	b	#0x202adc
+202b9c:	adrp	x1, #0x296000
+202ba0:	mov	x0, x21
+202ba4:	add	x1, x1, #0x501
+202ba8:	bl	#0x27b9cc
+202bac:	cbnz	w0, #0x202bb8
+202bb0:	mov	w0, #2
+202bb4:	b	#0x202b8c
+202bb8:	adrp	x1, #0x296000
+202bbc:	mov	x0, x21
+202bc0:	add	x1, x1, #0x51f
+202bc4:	bl	#0x27b9cc
+202bc8:	cbz	w0, #0x202bb0
+202bcc:	b	#0x202b90
+202bd0:	mov	w19, #0
+202bd4:	b	#0x202b90
+
+## boot_fit 槽位/bootargs 分支（0x208a60..0x208b7c）
+208a60:	strh	wzr, [sp, #0x48]
+208a64:	mov	x2, #0x13
+208a68:	add	x0, sp, #0x70
+208a6c:	adrp	x1, #0x27d000
+208a70:	add	x1, x1, #0xa10
+208a74:	strb	wzr, [sp, #0x4a]
+208a78:	bl	#0x27bd00
+208a7c:	adrp	x1, #0x291000
+208a80:	add	x1, x1, #0x5e2
+208a84:	mov	x2, #0x19
+208a88:	add	x0, sp, #0xa0
+208a8c:	strb	wzr, [sp, #0x83]
+208a90:	strb	wzr, [sp, #0x84]
+208a94:	bl	#0x27bd00
+208a98:	bl	#0x202bfc
+208a9c:	cmp	w0, #1
+208aa0:	b.ne	#0x208b7c
+208aa4:	add	x1, sp, #0x48
+208aa8:	add	x0, sp, #0x70
+208aac:	adrp	x22, #0x28d000
+208ab0:	bl	#0x27b964
+208ab4:	add	x22, x22, #0xf35
+208ab8:	add	x1, sp, #0x70
+208abc:	mov	x0, x22
+208ac0:	bl	#0x20e47c
+208ac4:	add	x1, sp, #0x48
+208ac8:	add	x0, sp, #0xa0
+208acc:	bl	#0x27b964
+208ad0:	add	x1, sp, #0xa0
+208ad4:	mov	x0, x22
+208ad8:	bl	#0x20e47c
+208adc:	bl	#0x218614
+208ae0:	bl	#0x202bfc
+208ae4:	cmp	w0, #1
+208ae8:	b.eq	#0x208b00
+208aec:	bl	#0x2188f8
+208af0:	cbz	w0, #0x208b8c
+208af4:	adrp	x0, #0x291000
+208af8:	add	x0, x0, #0x586
+208afc:	bl	#0x27d44c
+208b00:	adrp	x0, #0x29a000
+208b04:	add	x0, x0, #0xbf8
+208b08:	bl	#0x20da84
+208b0c:	mov	x23, x0
+208b10:	cbz	x0, #0x208b98
+208b14:	mov	x2, #0x16
+208b18:	add	x0, sp, #0x88
+208b1c:	adrp	x1, #0x291000
+208b20:	add	x1, x1, #0x5fb
+208b24:	bl	#0x27bd00
+208b28:	mov	x1, x23
+208b2c:	add	x0, sp, #0x88
+208b30:	bl	#0x27b964
+208b34:	add	x1, sp, #0x88
+208b38:	mov	x0, x22
+208b3c:	bl	#0x20e47c
+208b40:	mov	w6, #1
+208b44:	add	x3, sp, #0x50
+208b48:	mov	w2, w6
+208b4c:	adrp	x5, #0x2c0000
+208b50:	mov	w4, #0x71f
+208b54:	add	x5, x5, #0x578
+208b58:	mov	w1, #0
+208b5c:	mov	x0, #0
+208b60:	bl	#0x21156c
+208b64:	cmp	w0, #0
+208b68:	ccmp	w21, #1, #4, ne
+208b6c:	b.eq	#0x208968
+208b70:	mov	x0, x19
+208b74:	bl	#0x205260
+208b78:	b	#0x208964
+
+## boot 与 recovery 的 FIT 槽位（来自 01/02）
+  boot_a/b FIT: kernel 10,440,712 B @64000; fdt 61,755 B @2048; 无 ramdisk 节点
+  recovery FIT: kernel 9,916,424 B @64000; fdt 61,467 B @2048; ramdisk 55,272,426 B @9,980,928; resource 283,136 B @65,253,376

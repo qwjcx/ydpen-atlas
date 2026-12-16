@@ -1,0 +1,90 @@
+# L2-05 证据 06 · 开机时间线（dmesg 时间戳 + /proc/<pid>/stat starttime 合并）
+# snapshot: SNAP-2026-12-15
+# btime=1797340550 (evidence/L2-04/01_ps.txt, 采集于 uptime≈24s)
+# starttime 口径: /proc/<pid>/stat 第 22 字段 starttime_ticks ÷ 100（arm64 HZ=100 假设，已用 dmesg kmsg 交叉核对）
+# 来源: evidence/L2-04/01_ps.txt (sha256=394a18162f72e4fb2b8de5e974629a5552cf9bdeac3a4e32f94a8c5e02eec6da)
+
+## A. 内核 → init → S01systeminit (dmesg, s)
+[    0.148659] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.784806] Run /sbin/init as init process
+[    0.900601] S01 run=================
+[    0.962182] S01systeminit start miniapp
+[    1.043290] before miniapp
+[    1.337168] [test_start_up_time] show logo start
+[    1.923710] [test_start_up_time] primaryStartup->initial
+[    1.934990] [test_start_up_time] primaryStartup->startup
+[    1.937672] [test_start_up_time] startup==preload==start
+[    1.999528] S01systeminit start miniapp over
+[    2.412209] S01systeminit start early app over
+[    3.655820] [test_start_up_time] startup==preload==finish
+[    3.658934] [test_start_up_time] startup==home==start
+[    3.772368] [test_start_up_time] startup==home==finish
+[    3.776003] [test_start_up_time] bootComplete
+
+## B. 应用层启动里程碑 [test_start_up_time] (dmesg, s)
+[    1.337168] [test_start_up_time] show logo start
+[    1.923710] [test_start_up_time] primaryStartup->initial
+[    1.934990] [test_start_up_time] primaryStartup->startup
+[    1.937672] [test_start_up_time] startup==preload==start
+[    3.655820] [test_start_up_time] startup==preload==finish
+[    3.658934] [test_start_up_time] startup==home==start
+[    3.772368] [test_start_up_time] startup==home==finish
+[    3.776003] [test_start_up_time] bootComplete
+
+## C. 启动窗口内进程 starttime（t≤30 s；t = ticks/100）
+t_s	PID	PPID	cmdline
+  0.65	136	1	/usr/bin/guardian_run ubusd
+  0.67	146	136	ubusd
+  0.68	156	1	/usr/bin/guardian_run /usr/bin/runDictPen
+  0.68	159	156	/bin/sh /usr/bin/runDictPen
+  0.76	214	159	/usr/bin/miniapp
+  2.02	321	1	/usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  2.02	322	1	/usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  2.02	324	321	/bin/sh /usr/bin/runSysconfigMgr
+  2.02	325	322	/bin/sh /usr/bin/runSoundPlayer start
+  2.06	342	325	/oem/YoudaoDictPen/output/SoundPlayer
+  2.07	350	324	/usr/bin/sysconfig-manager MEB0… OVERHEAD_Y01_SKU_CHN_PRO
+  2.14	371	1	/usr/bin/guardian_run /usr/bin/runCapFrame
+  2.14	375	371	/bin/sh /usr/bin/runCapFrame
+  2.21	410	1	/bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  2.22	411	410	/usr/bin/rkaiq_3A_server
+  2.22	414	1	dbus-daemon --system
+  2.23	417	1	/usr/bin/guardian_run /usr/bin/runWpas
+  2.23	418	1	/usr/bin/guardian_run /usr/bin/runWifiMgr
+  2.24	422	417	/bin/sh /usr/bin/runWpas
+  2.24	425	418	/bin/sh /usr/bin/runWifiMgr
+  2.39	483	375	/usr/bin/CaptureFrame
+  2.51	545	422	/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  2.71	609	425	/usr/bin/wifi-manager 1
+  4.40	757	1	/usr/bin/guardian_run /usr/bin/runSoundRecord start
+  4.40	759	757	/bin/sh /usr/bin/runSoundRecord start
+  4.40	766	1	/sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+  4.41	771	1	/sbin/klogd -n
+  4.45	798	759	/oem/YoudaoDictPen/output/SoundRecord
+  4.88	1025	1	dhcpcd: [manager] [ip4]
+  4.88	1026	1025	dhcpcd: [privileged proxy]
+  4.88	1027	1025	dhcpcd: [network proxy]
+  4.88	1028	1025	dhcpcd: [control proxy]
+  4.93	1046	1	/bin/sh /usr/bin/watch_ntpd.sh
+  4.94	1049	1	/usr/bin/guardian_run /usr/bin/run_uevent_monitor
+  4.94	1052	1049	/bin/sh /usr/bin/run_uevent_monitor
+  4.96	1061	1	/usr/bin/guardian_run /usr/bin/run_input_event_monitor
+  4.96	1064	1052	/usr/bin/ueventmon
+  4.96	1065	1061	/bin/sh /usr/bin/run_input_event_monitor
+  4.97	1076	1	/usr/bin/guardian_run /usr/bin/runBluez
+  4.98	1080	1076	/bin/sh /usr/bin/runBluez
+  4.99	1087	1065	/usr/bin/input_subsytem_monitor
+  5.00	1090	1	/usr/bin/guardian_run /usr/bin/runBlueAlsa
+  5.00	1092	1090	/bin/sh /usr/bin/runBlueAlsa
+  5.02	1105	1	/usr/bin/guardian_run /usr/bin/runBtMgr
+  5.02	1108	1105	/bin/sh /usr/bin/runBtMgr
+  5.04	1126	1	/usr/bin/guardian_run /usr/bin/runOtaMgr
+  5.04	1129	1126	/bin/sh /usr/bin/runOtaMgr
+  5.08	1158	1129	/usr/bin/ota_mgr
+  5.10	1165	1092	/usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+  5.13	1172	1	/usr/sbin/dnsmasq
+  5.31	1285	1	crond
+  5.55	1403	1	input-event-daemon -v
+  7.07	1619	1	hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+  7.30	1658	1080	/usr/libexec/bluetooth/bluetoothd -C -n -d -E
+  7.54	1688	1108	/usr/bin/bt-manager 0

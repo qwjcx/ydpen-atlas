@@ -1,0 +1,83 @@
+# L6-05 词表与查表文件（recorded 摘录）
+snapshot: SNAP-2026-12-15
+
+## 1. label.skq.23377（222,541 B, sha256 e9616c61400fcaf8e87bc5d3c8e0c133f5f7e3f84f6463b24f14ff136adf815a）
+wc -l -c: 23376 222541
+awk 统计: lines=23376, empty(NF<2)=1, idx_mismatch($1!=NR)=0
+行格式: 十进制序号 + 空格 + 单个字符，UTF-8；序号 1..23376 连续。
+head -n 15:
+1 一
+2 乙
+3 二
+4 十
+5 丁
+6 厂
+7 七
+8 卜
+9 八
+10 人
+11 入
+12 儿
+13 匕
+14 几
+15 九
+第 8072..8076 行: 8072 'Ｉ'(全角 U+FF29, UTF-8 EF BC A9)；8073 '%'；8074 空格字符 ' '；8075 'A'；8076 'B'
+od -c: 8 0 7 2   357 274 233 \n 8 0 7 3   % \n 8 0 7 4     \n 8 0 7 5   A \n 8 0 7 6   B \n
+tail -n 5:
+23372 姢
+23373 窱
+23374 嵑
+23375 𧘈
+23376 䧢
+结论: 词表条目数 = 23376（不是文件名暗示的 23377）；其中 8074 号为空格符 ' '。
+rec-pro 三个模型输出类维 = 23377 → 23376 条 + 隐含索引 0（按 CTC 惯例推断为 blank）【推断】。
+rec-flow 三个模型输出类维 = 23247，与 label.skq.23377 不匹配【确证】→ 语义未知。
+
+## 2. formula_decode_table_v1.1.6.txt（74,516 B, 8293 行）
+head -n 6:
+0 <eol>
+1 \quad
+2 一
+3 乙
+4 二
+5 十
+tail -n 8:
+8286 \overrightarrow{
+8287 ^{*}
+8288 \widehat{
+8289 \textcircled{
+8290 \overline{
+8291 \longdiv{
+8292 \dot{
+8215 \prep
+观察: 行格式同为 索引+空格+token；末行为 8215 \prep，索引不单调（异常原样记录）【确证】。
+
+## 3. conver.list（1,405 B, 123 行，制表符分隔）
+head -n 8:
+ \t 
+％\t%
+／\t/
+—\t-
+\\triangleq\t≜
+\\div\t÷
+\\times\t×
+\\cdots\t···
+tail -n 4:
+()\t(    )
+（）\t（    ）
+^{○}\t°
+^{○\t°
+结论: LaTeX 命令/符号 → 显示符号的替换表，供公式后处理；libyocr.so 含 /conver.list 与 load conver_list 字符串【确证】。
+
+## 4. stroke_table.txt（572,534 B, 12,565 行）
+head 5 行:
+看 龵丿一一丿丨ㄱ一一一
+一 一一
+乙 乙㇈
+二 一一一
+十 十一丨
+tail 3 行:
+惢 心丶㇂丶丶丶㇂丶丶丶㇂丶丶
+𣐿 木一丨丿丶丶一丿𠄌丿㇏
+庁 广丶一丿一亅
+结论: 汉字→笔顺序列查表【确证格式】；libyocr.so 字符串无 stroke_table 引用，libYoudaoStitch.so 有 stroke_table 字符串引用【确证】→ 消费方更可能是 Stitch 路径【推断】。

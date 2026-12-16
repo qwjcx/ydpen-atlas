@@ -1,0 +1,651 @@
+{
+ "meta": {
+  "root": "rootfs_x (system_a erofs extract, read-only)",
+  "python": "3.12.3",
+  "elapsed_s": 109.4,
+  "files_walked": 5149,
+  "symlinks": 1114,
+  "elf_count": 1069,
+  "script_count": 268,
+  "note": "Static snapshot (SNAP-2026-12-15) read from server extracted tree; no device writes."
+ },
+ "counts": {
+  "files_walked": 5149,
+  "symlinks": 1114,
+  "regular_files": 4035,
+  "elf_magic_files": 1069,
+  "elf_with_dynsym_exec_rows": 230,
+  "elf_with_exec_family_import": 215,
+  "elf_importing_youdao_console_run": 15,
+  "scripts_total": 268,
+  "initd_entries": 24,
+  "initd_executable": 22,
+  "jsapi_libs_scanned": 3,
+  "jsapi_key_rows": 12,
+  "jq_probe_symbols": 8,
+  "script_hit_tags_all": {
+   "reboot": 32,
+   "eval": 155,
+   "insmod": 93,
+   "ubus": 8,
+   "adb": 15,
+   "update_engine": 5,
+   "sh_c": 1
+  },
+  "script_hit_tags_vendor": {
+   "reboot": 22,
+   "eval": 34,
+   "insmod": 93,
+   "ubus": 8,
+   "adb": 14,
+   "update_engine": 5,
+   "sh_c": 1
+  },
+  "config_consumer_tags": {
+   "sys_config": 44,
+   "debug_cfg": 16,
+   "bt_conf": 137,
+   "wpas": 31,
+   "ota": 17,
+   "usb_config": 12
+  }
+ },
+ "import_tally": {
+  "pclose": 36,
+  "popen": 38,
+  "youdao_console_run": 15,
+  "system": 51,
+  "dlopen": 50,
+  "dlsym": 49,
+  "fork": 127,
+  "execl": 23,
+  "execv": 31,
+  "execvp": 32,
+  "execlp": 18,
+  "execve": 21,
+  "vfork": 10,
+  "execle": 1,
+  "daemon": 16,
+  "ubus_connect": 5,
+  "ubus_free": 5,
+  "ubus_reconnect": 4,
+  "ubus_register_event_handler": 3,
+  "ubus_send_event": 3,
+  "posix_spawn": 5,
+  "ubus_invoke_fd": 1,
+  "ubus_lookup": 1,
+  "ubus_lookup_id": 1,
+  "ubus_register_subscriber": 1,
+  "ubus_strerror": 3,
+  "ubus_subscribe": 1,
+  "wordexp": 3,
+  "ubus_add_object": 2,
+  "ubus_send_reply": 2,
+  "posix_spawnp": 1,
+  "ubus_remove_object": 1,
+  "ubus_notify": 1
+ },
+ "youdao_console_run_importers": [
+  "oem/YoudaoDictPen/output/ResourceManager",
+  "oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so",
+  "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+  "oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so",
+  "usr/bin/wifi-manager",
+  "usr/bin/CaptureFrame",
+  "usr/bin/sysconfig-manager",
+  "usr/bin/ota_mgr",
+  "usr/bin/safepowerdown",
+  "usr/bin/ota_download",
+  "usr/bin/switchPartition",
+  "usr/bin/bt-manager",
+  "usr/lib/libydhal_devices.so",
+  "usr/lib/librkcam.so.1.0",
+  "usr/lib/libydubus_sender.so"
+ ],
+ "ubus_importers": [
+  "usr/bin/input_subsytem_monitor",
+  "usr/bin/ubus",
+  "usr/bin/ueventmon",
+  "usr/lib/libydubus_center.so",
+  "usr/sbin/dnsmasq"
+ ],
+ "jq_probe": [
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq9JSProcess4execERN9jqutil_v211JQAsyncInfoE",
+   "addr": "0x77e710",
+   "size": 11780,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq10JSFsModule2rmERN9jqutil_v211JQAsyncInfoE",
+   "addr": "0x76d850",
+   "size": 648,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq10JSFsModule5mkdirERN9jqutil_v211JQAsyncInfoE",
+   "addr": "0x76cf00",
+   "size": 320,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq9JSProcess18exec_prepareParamsERN9jqutil_v213JQPrepareInfoE",
+   "addr": "0x77d130",
+   "size": 1024,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq10JSDatabase4execERN9jqutil_v211JQAsyncInfoE",
+   "addr": "0x783c10",
+   "size": 652,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq6JSHttp22download_prepareParamsERN9jqutil_v213JQPrepareInfoE",
+   "addr": "0x764310",
+   "size": 2980,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq6JSHttp8downloadERN9jqutil_v211JQAsyncInfoE",
+   "addr": "0x768750",
+   "size": 568,
+   "defined": true
+  },
+  {
+   "file": "usr/lib/libfalcon.so",
+   "symbol": "_ZN2jq10JSFsModule8readFileERN9jqutil_v211JQAsyncInfoE",
+   "addr": "0x76d5c0",
+   "size": 652,
+   "defined": true
+  }
+ ],
+ "initd": [
+  {
+   "name": ".usb_config",
+   "mode": "0644",
+   "bytes": 11,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "4d5968489a2b",
+   "shebang": ""
+  },
+  {
+   "name": "S01DisableDebugUart",
+   "mode": "0755",
+   "bytes": 349,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "9326c8d50b6a",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S01systeminit",
+   "mode": "0755",
+   "bytes": 20590,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "1727ccfffeea",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S10async_commit.sh",
+   "mode": "0755",
+   "bytes": 428,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "b6ca18fbdbca",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S20blocklink",
+   "mode": "0755",
+   "bytes": 626,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "0ac6214ca339",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S20urandom",
+   "mode": "0755",
+   "bytes": 1684,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "e9c45a92f7fe",
+   "shebang": "#! /bin/sh"
+  },
+  {
+   "name": "S21mountall.sh",
+   "mode": "0755",
+   "bytes": 11894,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "8e6dc89f6565",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S22-app-launcher",
+   "mode": "0755",
+   "bytes": 284,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "4f114cdbcd01",
+   "shebang": ""
+  },
+  {
+   "name": "S22syslogd",
+   "mode": "0755",
+   "bytes": 1128,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "02ebed213a7d",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S23klogd",
+   "mode": "0755",
+   "bytes": 1004,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "e2f967bf7859",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S23sysctl",
+   "mode": "0755",
+   "bytes": 2804,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "a989161398e7",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S40load_modules",
+   "mode": "0755",
+   "bytes": 413,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "69b1451052bf",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S41dhcpcd",
+   "mode": "0755",
+   "bytes": 617,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "cd5629091708",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S49ntp",
+   "mode": "0755",
+   "bytes": 763,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "e8b5508a34c5",
+   "shebang": "#! /bin/sh"
+  },
+  {
+   "name": "S50launcher",
+   "mode": "0755",
+   "bytes": 1683,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "5af932440360",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S80dnsmasq",
+   "mode": "0755",
+   "bytes": 427,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "8a994fff289c",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S99-auto-reboot",
+   "mode": "0755",
+   "bytes": 546,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "ff627473ef7b",
+   "shebang": "#!/bin/bash"
+  },
+  {
+   "name": "S99_run_test_scripts",
+   "mode": "0755",
+   "bytes": 478,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "684bec501879",
+   "shebang": "#! /bin/sh"
+  },
+  {
+   "name": "S99collect_panic",
+   "mode": "0755",
+   "bytes": 905,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "1233546e0bbf",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S99crond",
+   "mode": "0755",
+   "bytes": 579,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "a1daf6cae717",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "S99input-event-daemon",
+   "mode": "0755",
+   "bytes": 5585,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "d85093772603",
+   "shebang": "#! /bin/sh"
+  },
+  {
+   "name": "ninfod.sh",
+   "mode": "0644",
+   "bytes": 471,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "fc84dfead3ef",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "rcK",
+   "mode": "0755",
+   "bytes": 423,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "29f26aa195e4",
+   "shebang": "#!/bin/sh"
+  },
+  {
+   "name": "rcS",
+   "mode": "0755",
+   "bytes": 428,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "75103f450cea",
+   "shebang": "#!/bin/sh"
+  }
+ ],
+ "mode_rows": [
+  {
+   "path": "usr/bin/adbd",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 133832,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "8ebfaf069bef",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/adb",
+   "exists": false
+  },
+  {
+   "path": "usr/bin/adbd_auth.sh",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 374,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "43b3ac9ced57",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/guardian_run",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 10016,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "ed0c397fe3de",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/update_engine",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 102024,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "f74a0a30c138",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/ota_mgr",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 47336,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "f66d73eb37ba",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/ota_download",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 109144,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "085f7a0cf9b8",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/switchPartition",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 10016,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "a44a0961bfb9",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/busybox",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 833992,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "5d00e944a026",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/sh",
+   "exists": true,
+   "mode": "0777",
+   "bytes": 7,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "",
+   "islink": true,
+   "link": "busybox"
+  },
+  {
+   "path": "bin/sh",
+   "exists": true,
+   "mode": "0777",
+   "bytes": 7,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "",
+   "islink": true,
+   "link": "busybox"
+  },
+  {
+   "path": "usr/bin/miniapp",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 6032,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "79127860d5c0",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/miniapp_cli",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 18320,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "ae29e40181aa",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/lib/libydhal_base.so",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 33288,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "d7c83e4c2f4a",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/lib/libfalcon.so",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 10559696,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "96f5b1f99c4c",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "etc/init.d/S98usbdevice",
+   "exists": false
+  },
+  {
+   "path": "etc/init.d/S50launcher",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 1683,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "5af932440360",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "etc/init.d/S01systeminit",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 20590,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "1727ccfffeea",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "etc/init.d/S22-app-launcher",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 284,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "4f114cdbcd01",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/runDictPen",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 1907,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "d24479f284fc",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/runOtaMgr",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 442,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "dde47fd3738f",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/runWifiMgr",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 747,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "a626e6eb89f1",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/runBtMgr",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 1020,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "9774fce722ab",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/usbconfig",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 431,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "9c06be89a79e",
+   "islink": false,
+   "link": ""
+  },
+  {
+   "path": "usr/bin/usbdevice_action.sh",
+   "exists": true,
+   "mode": "0755",
+   "bytes": 130,
+   "uid": 0,
+   "gid": 0,
+   "sha12": "27e2aa0b70fd",
+   "islink": false,
+   "link": ""
+  }
+ ]
+}

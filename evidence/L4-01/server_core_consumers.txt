@@ -1,0 +1,5 @@
+# server rootfs_x read-only scan: files=4013 elfs=1068 hits=3
+# columns: rel_path | size | sha256[:16] | e_machine | DT_NEEDED_core | byte_needles
+etc/miniapp/jsapis/libjsapi_export_core.so | 1210280 | 88ed844a911d7c0b | 183 | False | ['libjsapi_export_core', 'custom_init_jsapis', 'global_module_init_jsapis']
+oem/secondary/etc/miniapp/jsapis/libjsapi_export.so | 575416 | ad52c12f83c15a07 | 183 | True | ['libjsapi_export_core', 'custom_init_jsapis']
+usr/lib/libfalcon.so | 10559696 | 96f5b1f99c4c69ed | 183 | False | ['custom_init_jsapis']

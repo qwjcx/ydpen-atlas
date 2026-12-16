@@ -1,0 +1,54 @@
+L5-38 历史记录 — JS 侧 JSAPI / native 方法名出现矩阵（atom 精确匹配，词法下界，非运行调用）
+
+$falcon (9): ApolloIndex-6c18035c.js.bin, ApolloStudyGroupPage-462dc8df.js.bin, DictPenIndex-190fe936.js.bin, DictPenIndex.js.bin, app.js.bin, globalManager-22078003.js.bin, index.js.bin, list.js.bin, services/history.js.bin
+$service_proxy (3): DictPenIndex-190fe936.js.bin, DictPenIndex.js.bin, services/history.js.bin
+$nextTick (4): DictPenIndex-190fe936.js.bin, app.js.bin, index.js.bin, list.js.bin
+$refs (4): ApolloStudyGroupPage-462dc8df.js.bin, DictPenIndex-190fe936.js.bin, index.js.bin, list.js.bin
+sendCommand (2): DictPenIndex-190fe936.js.bin, services/history.js.bin
+sendMessage (0): 
+navTo (4): ApolloIndex-6c18035c.js.bin, DictPenIndex-190fe936.js.bin, list.js.bin, services/history.js.bin
+setRootComponent (3): DictPenIndex.js.bin, index.js.bin, list.js.bin
+loadRootPage (1): index.js.bin
+history (5): DictPenIndex-190fe936.js.bin, DictPenIndex.js.bin, app.js.bin, list.js.bin, services/history.js.bin
+History (4): Constant-40dbe3c7.js.bin, DictPenIndex-190fe936.js.bin, list.js.bin, services/history.js.bin
+startUploadHistory (1): services/history.js.bin
+addHistory (1): services/history.js.bin
+containHistory (0): 
+removeHistory (1): DictPenIndex-190fe936.js.bin
+removeAll (2): DictPenIndex-190fe936.js.bin, list.js.bin
+loadMore (4): ApolloStudyGroupPage-462dc8df.js.bin, DictPenIndex-190fe936.js.bin, VerticalScroller-2736f438.js.bin, list.js.bin
+wipeData (2): DictPenIndex-190fe936.js.bin, list.js.bin
+loadHistoryFinish (2): DictPenIndex-190fe936.js.bin, list.js.bin
+clearHistoryFinish (2): DictPenIndex-190fe936.js.bin, list.js.bin
+removeHistoryFinish (0): 
+addHistoryFinish (0): 
+checkHistoryFinish (0): 
+
+== native JSHistoryProxy 方法名在本 app JS atom 中出现的（6/14） ==
+addHistory (1): services/history.js.bin
+loadMore (4): ApolloStudyGroupPage-462dc8df.js.bin, DictPenIndex-190fe936.js.bin, VerticalScroller-2736f438.js.bin, list.js.bin
+removeAll (2): DictPenIndex-190fe936.js.bin, list.js.bin
+removeHistory (1): DictPenIndex-190fe936.js.bin
+startUploadHistory (1): services/history.js.bin
+wipeData (2): DictPenIndex-190fe936.js.bin, list.js.bin
+
+== .so 全部 14 个 JSHistoryProxy 方法（amr） ==
+OnGCCollect
+addHistory
+containHistory
+initObserver
+loadMore
+onAddHistoryFinish
+onCheckHistoryFinish
+onClearHistoryFinish
+onLoadHistoryFinish
+onRemoveHistoryFinish
+removeAll
+removeHistory
+startUploadHistory
+wipeData
+
+== 后端信号/回调名（jsapi .so 字面量与 C++ 信号成员） ==
+jsapi .so 字面量: addHistoryFinish, removeHistoryFinish, clearHistoryFinish, loadHistoryFinish, checkHistoryFinish
+C++ 成员(elf demangle): onAddHistoryFinish, onCheckHistoryFinish, onClearHistoryFinish, onLoadHistoryFinish, onRemoveHistoryFinish
+JS atom 实际出现（无 on 前缀）: loadHistoryFinish, clearHistoryFinish

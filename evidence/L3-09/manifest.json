@@ -1,0 +1,248 @@
+{
+ "bucket": "L3-09",
+ "title": "/usr/lib全清点",
+ "rubric": "B",
+ "snapshot": "SNAP-2026-12-15",
+ "captured_at": "2026-12-16",
+ "capture_condition": "静态快照 SNAP-2026-12-15：inventory.json（system_a.img erofs 解包树 rootfs_x；4035 文件/1114 链接）与服务器 rootfs_x 只读探测（2026-12-16）。未连线设备、未运行目标库、未修改设备或服务器文件。",
+ "replay_command": "见 evidence/L3-09/README.md 第 3 节（脚本经 stdin 在 rootfs_x 上只读执行；地址与根路径用占位符）。",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+ "redaction": "只含仓库相对路径、usr/lib 路径、库名/符号名/SONAME/NEEDED 名称；无主机或服务器绝对路径、无内网 IP、无完整 SN、无密钥、无 RPATH/RUNPATH 原值、无构建路径。",
+ "toolchain": {
+  "python_local": "3.14.6",
+  "python_server": "3.12.3"
+ },
+ "method": "Python 只读解析：inventory.json；rootfs_x 全量 lstat+SHA-256+ELF 头/动态段；usr/lib 外 ELF 局部读取 DT_NEEDED；本地汇总脚本产物。",
+ "entries": [
+  {
+   "id": "E-e7d25f3ddfa3",
+   "sha256": "e7d25f3ddfa34996febca268b87e64182fd9bd03a872c0b13c1478a3367f8344",
+   "path": "evidence/L3-09/README.md",
+   "kind": "doc",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "size": 5643,
+   "description": "证据包说明：目的范围、输入生成链、复算命令、口径、校验限制、脱敏"
+  },
+  {
+   "id": "E-d81614a5c97e",
+   "sha256": "d81614a5c97edd9d8072286323415551c6bf7acea9b58e2a8e393e43de1a6f9c",
+   "path": "evidence/L3-09/candidate_exports.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 177124,
+   "description": "5 个候选库（libavcodec/libMobileAPI_SHARED/libdmgr/librknnrt/liblvgl）已定义导出符号全表（2075 行）"
+  },
+  {
+   "id": "E-2578a5e7e78f",
+   "sha256": "2578a5e7e78ff46d3a074dcf15dba96f92b3e198a94346bf7908b89def022da0",
+   "path": "evidence/L3-09/candidate_strings.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 13281,
+   "description": "7 个候选库的关键词筛选字符串样本（280 行；去路径、限长 80、每库至多 40 条）"
+  },
+  {
+   "id": "E-4bb3289b29c9",
+   "sha256": "4bb3289b29c93b6f88f85e724fe9dcca595ab512d2abb51caaeb7e86f14c9b1d",
+   "path": "evidence/L3-09/cross_dir_duplicates.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 653,
+   "description": "全库范围内与 usr/lib 文件同 SHA-256 的其他路径（6 条，均为 usr/lib 内 perl locale 成对）"
+  },
+  {
+   "id": "E-c61ae6cbde2f",
+   "sha256": "c61ae6cbde2f9580d2dbc64e195059084797ebd364dc8a01173d1f9243bd28f1",
+   "path": "evidence/L3-09/crosscheck.json",
+   "kind": "data",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 1114,
+   "description": "inventory 与服务器 rootfs_x 逐条交叉校验（类型/大小/SHA-256/链接目标/模式）及额外条目 usr/lib/terminfo"
+  },
+  {
+   "id": "E-a399e782affb",
+   "sha256": "a399e782affb426c9de6b8c907c1fb69c258a9d70a15efbe88306e8ecbd374d2",
+   "path": "evidence/L3-09/duplicate_basenames.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 15732,
+   "description": "usr/lib 内同名不同路径文件组（123 组）"
+  },
+  {
+   "id": "E-8ed96f353138",
+   "sha256": "8ed96f353138768f10cd9e3d0d33312f57c169acfa2db0c69314f48357711f15",
+   "path": "evidence/L3-09/duplicates_sha.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 579,
+   "description": "usr/lib 内相同 SHA-256 的文件组（3 组，均为 perl5 Collate/Locale）"
+  },
+  {
+   "id": "E-cbfaf7f27ce1",
+   "sha256": "cbfaf7f27ce1a97ab9c99dc53b178573aead92f4b3f390c9122173d8b1dcba11",
+   "path": "evidence/L3-09/elf_all.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 125555,
+   "description": "531 个 ELF 的逐文件元数据：字节/SHA-256/SONAME/NEEDED/dynsym 计数/verneed/verdef/rpath 布尔/反向依赖计数"
+  },
+  {
+   "id": "E-0b2c8546acef",
+   "sha256": "0b2c8546acef86327b0eedf749976a0b6840b9f39610e14189682f116800753a",
+   "path": "evidence/L3-09/prefix6_groups.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 3299,
+   "description": "直系 lib*.so* 按文件名前 6 字符分组的 150 组统计"
+  },
+  {
+   "id": "E-e61cd6830ea3",
+   "sha256": "e61cd6830ea370ed605c0be48e0de66f6cf7d360f1e3e64eb1a247ba52ed7f74",
+   "path": "evidence/L3-09/raw_revdeps_probe.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 55372,
+   "description": "usr/lib 之外 492 个 ELF 的 DT_NEEDED 只读扫描原始输出"
+  },
+  {
+   "id": "E-beffa3e07a6e",
+   "sha256": "beffa3e07a6e8785aedb207c7879f008a60717aa067bcf5c42980af8eedba009",
+   "path": "evidence/L3-09/raw_usr_lib_probe.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 395039,
+   "description": "服务器 rootfs_x 的 usr/lib 只读探针原始输出（2418 行：inventory 2417 条目 + 目录软链 usr/lib/terminfo）；含 lstat/模式/SHA-256/ELF 头/SONAME/DT_NEEDED/dynsym 计数"
+  },
+  {
+   "id": "E-d4cb5fa72a96",
+   "sha256": "d4cb5fa72a96c15e5159f59cc0511fc68312043b7b1a67e3fb2de8867cb4db55",
+   "path": "evidence/L3-09/revdeps_outside.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 69248,
+   "description": "直系库被 usr/lib 之外 492 个 ELF 通过 DT_NEEDED 引用的反向依赖表（含依赖者路径）"
+  },
+  {
+   "id": "E-72187f87f91d",
+   "sha256": "72187f87f91dd9ae94f967979feeb4c550121e82caf91498c768a1cf19e8df92",
+   "path": "evidence/L3-09/scripts/analyze_usr_lib.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 21000,
+   "description": "本地汇总脚本：inventory + 探针 TSV → 全表/分组/去重/交叉校验（复算入口）"
+  },
+  {
+   "id": "E-0411d1e3c153",
+   "sha256": "0411d1e3c153bcc82bd03899ebded8596d1bb0254bca9ba9d820b9e4aeed67e2",
+   "path": "evidence/L3-09/scripts/make_manifest.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 5681,
+   "description": "本 manifest 生成脚本"
+  },
+  {
+   "id": "E-5d3f8b13514e",
+   "sha256": "5d3f8b13514ef9d14a8bcb9932e4d2d72377fd7d62d835976a9d8e6d03b38281",
+   "path": "evidence/L3-09/scripts/probe_server_candidate_exports.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 3973,
+   "description": "服务器只读探针：5 个候选库导出符号提取（用法同上）"
+  },
+  {
+   "id": "E-79739bb8ec39",
+   "sha256": "79739bb8ec39797938398d88222daf7fc4e520c8ea4f96af2367cac5890f9d97",
+   "path": "evidence/L3-09/scripts/probe_server_candidate_strings.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 1165,
+   "description": "服务器只读探针：候选库关键词字符串样本提取（去路径；用法同上）"
+  },
+  {
+   "id": "E-f2626a157c14",
+   "sha256": "f2626a157c14f9948247fc27c9ed552fb3fcaf36c0be2861c0fc8ce8a34ebfeb",
+   "path": "evidence/L3-09/scripts/probe_server_revdeps.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 3570,
+   "description": "服务器只读探针：usr/lib 外 ELF 的 DT_NEEDED 局部读取（用法同上）"
+  },
+  {
+   "id": "E-dbf7b81621dc",
+   "sha256": "dbf7b81621dc879ff34462b279b2b87d6251475d2c1af1f475a10879afe40ae4",
+   "path": "evidence/L3-09/scripts/probe_server_usrlib.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 7397,
+   "description": "服务器只读探针：usr/lib 条目 lstat/SHA-256/ELF 解析（用法：sudo -n python3 - <rootfs_x>）"
+  },
+  {
+   "id": "E-1d8fb692b20d",
+   "sha256": "1d8fb692b20d36021fb388e1a52c01425f3b253277a79c94bcd6770654872808",
+   "path": "evidence/L3-09/second_level_groups.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 538,
+   "description": "usr/lib 二级分组统计（直系 + 15 个子目录，共 16 组）"
+  },
+  {
+   "id": "E-5673136810c7",
+   "sha256": "5673136810c7e3b355d3ffebc51ea41813bc9ce45ac36d69554f2d5856b0c2d5",
+   "path": "evidence/L3-09/so_families.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 36422,
+   "description": "直系 lib*.so* 的 253 个版本族：条目/文件/链接/ELF 数/字节/版本/路径"
+  },
+  {
+   "id": "E-7b2aea140ab7",
+   "sha256": "7b2aea140ab712606e77429926feaa4110362637f922e465aeb28f626557e1ea",
+   "path": "evidence/L3-09/summary.json",
+   "kind": "data",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 10102,
+   "description": "汇总统计：文件链接数、字节、格式、权限、二级目录、版本族、前缀分组、Top30、去重、SONAME 异常、依赖 Top"
+  },
+  {
+   "id": "E-b8361a063ad2",
+   "sha256": "b8361a063ad2c6eb2399a6457d854fdeb0f0e77a0212be622856ed2b7864bc47",
+   "path": "evidence/L3-09/top30_files.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 3623,
+   "description": "usr/lib 内按字节排序 Top 30 文件（路径/字节/SHA-256/权限/格式）"
+  },
+  {
+   "id": "E-d08256cb8aa0",
+   "sha256": "d08256cb8aa0d4c09c84f92676a5c08dba4e417dd040ebe070cdd477e35bd6c1",
+   "path": "evidence/L3-09/usr_lib_entries.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 290546,
+   "description": "inventory usr/lib 2417 条目全表：路径/类型/大小/权限/SHA-256/链接目标/格式/SONAME"
+  }
+ ]
+}

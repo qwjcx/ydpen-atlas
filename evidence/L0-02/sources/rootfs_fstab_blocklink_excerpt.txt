@@ -1,0 +1,111 @@
+﻿===== ./etc/fstab =====
+# <file system>			<mount pt>		<type>		<options>		<dump>	<pass>
+/dev/root			/			ext2		rw,noauto		0	1
+proc				/proc			proc		defaults		0	0
+devpts				/dev/pts		devpts		defaults,gid=5,mode=620	0	0
+tmpfs				/dev/shm		tmpfs		mode=0777		0	0
+tmpfs				/tmp			tmpfs		mode=1777		0	0
+tmpfs				/run			tmpfs		mode=0755,nosuid,nodev	0	0
+sysfs				/sys			sysfs		defaults		0	0
+debug				/sys/kernel/debug	debugfs		defaults		0	0
+pstore				/sys/fs/pstore		pstore		defaults		0	0
+/dev/mmcblk0p11	/userdata		ext4		defaults		0	1
+===== ./etc/fstab_userdisk =====
+# <file system>			<mount pt>		<type>		<options>		<dump>	<pass>
+/dev/block/by-name/userdisk	/userdisk		ext4		defaults		0	2
+===== ./etc/init.d/S20blocklink =====
+#!/bin/sh
+bootmedium=emmc
+linkdev(){
+if [ ! -d "/dev/block/by-name" ];then
+mkdir -p /dev/block/by-name
+cd /dev/block/by-name
+ln -sf /dev/mmcblk0p1 uboot_a
+ln -sf /dev/mmcblk0p2 uboot_b
+ln -sf /dev/mmcblk0p3 trust_a
+ln -sf /dev/mmcblk0p4 trust_b
+ln -sf /dev/mmcblk0p5 misc
+ln -sf /dev/mmcblk0p6 boot_a
+ln -sf /dev/mmcblk0p7 boot_b
+ln -sf /dev/mmcblk0p8 recovery
+ln -sf /dev/mmcblk0p9 system_a
+ln -sf /dev/mmcblk0p10 system_b
+ln -sf /dev/mmcblk0p11 userdata
+ln -sf /dev/mmcblk0p12 userdisk
+fi }
+case $1 in start) linkdev;
+;; linkdev) linkdev ;
+;; stop) printf stop $0 finished\n ;; *) echo Usage: $0 {start|stop} exit 1 ;; esac
+===== ./etc/init.d/S21mountall.sh (selected: mountall / prepare_mountall / do_part excerpt) =====
+MISC_DEV=$(realpath /dev/block/by-name/misc)
+	mountpoint -q $MOUNT_POINT || return
+	[ ! "$IS_ROOTDEV" ] && format_resize
+				[ "$IS_ROOTDEV" ] && continue
+	[ "$IS_ROOTDEV" ] || umount $MOUNT_POINT &>/dev/null
+	mountpoint -q $MOUNT_POINT || return 0
+	[ "$IS_ROOTDEV" ] && remount_part ro
+do_part()
+	IS_ROOTDEV=$(echo $MOUNT_POINT | grep -w '/')
+	[ "$IS_ROOTDEV" ] && return
+	#if [ "$IS_ROOTDEV" ];then
+	DEV=$(realpath $DEV 2>/dev/null)
+		PART_NAME=$(cat $SYS_PATH/name)
+		PART_NAME=$(grep PARTNAME ${SYS_PATH}/uevent | cut -d '=' -f 2)
+	PART_NAME=${PART_NAME:-${DEV##*/}}
+	[ "$IS_ROOTDEV" ] && return
+	if mountpoint -q $MOUNT_POINT; then
+prepare_mountall()
+	AUTO_MKFS="/.auto_mkfs"
+mountall()
+	if [ -e /dev/block/by-name/userdisk ];then
+		if [ "`blkid /dev/block/by-name/userdisk | grep ext4`" == "" ];then
+			tune2fs -j /dev/block/by-name/userdisk
+			tune2fs -O extents,uninit_bg,dir_index /dev/block/by-name/userdisk
+			e2fsck -pf /dev/block/by-name/userdisk
+	echo "Will now mount all partitions in /etc/fstab"
+	while read LINE;do
+	done < /etc/fstab_userdisk
+===== ./etc/init.d/rcS =====
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+===== ./etc/init.d/S01systeminit (selected: bind mount / mount data / userdata handling) =====
+mount --bind /etc/asound.conf.VOrange-dvt /etc/asound.conf
+umount /userdata
+# mount data
+echo "mount data.." >/dev/kmsg
+if [ "$(ls -A /userdata/lost+found)" ]; then
+rm -rf /userdata/miniapp/*
+rm -rf /userdata/lost+found/*
+if ! mountpoint -q /userdata || [ -e  /sys/kernel/userdata/need_fsck ]; then
+umount /userdata
+if [ "$(ls -A /userdata/lost+found)" ]; then
+rm -rf /userdata/miniapp/*
+rm -rf /userdata/lost+found/*
+if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+cp /etc/dnsmasq.conf /userdata/bin/

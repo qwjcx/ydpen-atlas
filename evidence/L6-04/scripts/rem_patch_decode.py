@@ -1,0 +1,10 @@
+p=os.environ['ROOTFS_X'] + '/oem/YoudaoDictPen/output/tts/Fontsyd/model/frontend/patch.txt.bin'
+b=open(p,'rb').read()
+x=bytes(c^0x41 for c in b)
+print('len',len(b))
+print('head_repr', repr(x[:300]))
+print('ascii_ratio', sum(32<=c<127 or c in (0,9,10,13) for c in x)/len(x))
+txt=x.decode('utf-8','replace')
+print('--- first 60 lines ---')
+for ln in txt.splitlines()[:60]: print(ln[:160])
+print('lines', len(x.splitlines()))

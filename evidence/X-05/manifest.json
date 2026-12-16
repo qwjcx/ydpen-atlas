@@ -1,0 +1,217 @@
+{
+  "bucket": "X-05",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "X-05 manifest v1",
+  "note": "E-<sha256[:12]> 指向 evidence/X-05/ 下公开脱敏产物；未复制固件二进制本体；live 证据为 2026-12-16 只读探针。",
+  "updated_at": "2026-12-16",
+  "artifacts": [
+    {
+      "alias": "X-05#1",
+      "id": "E-8287ea60edfc",
+      "path": "evidence/X-05/01_firmware_inventory.txt",
+      "sha256": "8287ea60edfc73f87976a1a6a48e445021149c7f3166b644a546a3b36ab7f00b",
+      "bytes": 3044,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "rootfs_x firmware inventory: 10 files (path, bytes, mode, sha256, first 24 bytes, strings head), rtlbt empty dir, totals"
+    },
+    {
+      "alias": "X-05#2",
+      "id": "E-cf36c6a60694",
+      "path": "evidence/X-05/02_driver_firmware_map.txt",
+      "sha256": "cf36c6a60694f1c73d5e562f9f7890d1919752c66265925f85ac382525823fbc",
+      "bytes": 4505,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "driver firmware strings: bes2600 fw names/paths, hynitron_touch embedded cst*_fw objects (cst3240_fw 16352 B), modinfo"
+    },
+    {
+      "alias": "X-05#3",
+      "id": "E-af23bc26ae8f",
+      "path": "evidence/X-05/03_iqfiles_config.txt",
+      "sha256": "af23bc26ae8f4ca7af6fddc3d64f08e5b68f339b200b6666c535717c2e9b3382",
+      "bytes": 3525,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "/etc/iqfiles 14 JSON: bytes, sha256, top-level keys, sensor_calib entry count"
+    },
+    {
+      "alias": "X-05#4",
+      "id": "E-70a460e55844",
+      "path": "evidence/X-05/04_configs_scripts.txt",
+      "sha256": "70a460e55844fd797035dedcfe0bdf277b2d1e3f8b25f9d967f1694f4b3573ec",
+      "bytes": 5168,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "loader/config scripts: S40network, bt_load_bes2600_firmware, set_rk817_config, wifi_ap6xxx_rftest.sh, load_3A_server.sh, runWpas, librkaiq.so IQ naming, hal-press AW8680X paths"
+    },
+    {
+      "alias": "X-05#5",
+      "id": "E-4d6877bb9aef",
+      "path": "evidence/X-05/05_dmesg_snapshot_excerpt.txt",
+      "sha256": "4d6877bb9aef5d44a01d9f2a5a2cb96639dd306ae816485dada16e4a229f950d",
+      "bytes": 15981,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "SNAP dmesg <=30s peripheral/firmware lines (241 of 3574), MAC redacted to <mac>"
+    },
+    {
+      "alias": "X-05#6",
+      "id": "E-667f51e96964",
+      "path": "evidence/X-05/06_live_probe.txt",
+      "sha256": "667f51e96964442a39426bd6cc0ce67e36ff496b474181e21b982bb82839edb2",
+      "bytes": 7665,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "2026-12-16 17:22 CST read-only pen probe: sha256 cross-check, firmware_class, sysfs, /proc/modules, rkaiq fd, /data/cfg, interrupts"
+    },
+    {
+      "alias": "X-05#7",
+      "id": "E-a3e8d2777b9d",
+      "path": "evidence/X-05/07_derived_counts.txt",
+      "sha256": "a3e8d2777b9dd18bb98d95d7354e05517de958f6a542872a2ce879a57508f4c6",
+      "bytes": 1372,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "derived counts: firmware 10 files 861680 B; iqfiles 14; hynitron cst fw objects 10 (175160 B); live==snapshot firmware 10/10, modules 6/6"
+    },
+    {
+      "alias": "X-05#8",
+      "id": "E-855b469cc8a8",
+      "path": "evidence/X-05/README.md",
+      "sha256": "855b469cc8a8e01a14bf11ef25896d8e0cab1e7400c5bb3cc99cc34a080e213c",
+      "bytes": 2848,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "evidence pack README: scope, methods, redaction, reproduction, limits"
+    },
+    {
+      "alias": "X-05#9",
+      "id": "E-563f092310d5",
+      "path": "evidence/X-05/scripts/extract_dmesg.py",
+      "sha256": "563f092310d5cd41ccab0cd1f22ea518978d0abb0a7e0cca4874ab75bf79cab1",
+      "bytes": 2129,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "snapshot dmesg firmware-line extractor (MAC redaction)"
+    },
+    {
+      "alias": "X-05#10",
+      "id": "E-8c449d4afb2a",
+      "path": "evidence/X-05/scripts/derive_counts.py",
+      "sha256": "8c449d4afb2aaa4cd92eee43c8fa85f1eabcd910beae3bc0947955f265fa6d93",
+      "bytes": 4365,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "derived counts + live-vs-snapshot hash cross-check generator"
+    },
+    {
+      "alias": "X-05#11",
+      "id": "E-3da89d29196a",
+      "path": "evidence/X-05/scripts/make_manifest.py",
+      "sha256": "3da89d29196ad4eef764f3f98dd00ef3fb6345c4bcb3c84fa74e48a6196db354",
+      "bytes": 3937,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only probe/builder script (see README)"
+    },
+    {
+      "alias": "X-05#12",
+      "id": "E-8534242a2fe7",
+      "path": "evidence/X-05/scripts/server_probe_inventory.sh",
+      "sha256": "8534242a2fe73266fcc076128e126121b0e4d5df82bea83535119a2e219eebfc",
+      "bytes": 1512,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only rootfs_x firmware file inventory extractor"
+    },
+    {
+      "alias": "X-05#13",
+      "id": "E-b4884f9d473a",
+      "path": "evidence/X-05/scripts/server_probe_drivers.sh",
+      "sha256": "b4884f9d473a35f06ce827da8fb0914ae3ca756f93ab6939483b9757bd5deb86",
+      "bytes": 1688,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only rootfs_x driver strings/symbols extractor"
+    },
+    {
+      "alias": "X-05#14",
+      "id": "E-2b25ccab780f",
+      "path": "evidence/X-05/scripts/server_probe_configs.sh",
+      "sha256": "2b25ccab780f2d9bffc503384a50095f5cf8dd75f12384d4c1b2020ff7485927",
+      "bytes": 1510,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only rootfs_x script/config extractor"
+    },
+    {
+      "alias": "X-05#15",
+      "id": "E-4b0cb80d2aa9",
+      "path": "evidence/X-05/scripts/server_probe_iqfiles.sh",
+      "sha256": "4b0cb80d2aa92df09d62c6643603c9df1b6a609f433a530d3f61a586fcadd458",
+      "bytes": 686,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only rootfs_x /etc/iqfiles inventory extractor"
+    },
+    {
+      "alias": "X-05#16",
+      "id": "E-5485bdfdc87d",
+      "path": "evidence/X-05/scripts/pen_probe_live.sh",
+      "sha256": "5485bdfdc87db505e92fcefaf61a4c7cf99e5bc6dbea2c3fe99839b15be2ab56",
+      "bytes": 4869,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "read-only device probe script (ssh stdin sh -s; no writes)"
+    }
+  ]
+}

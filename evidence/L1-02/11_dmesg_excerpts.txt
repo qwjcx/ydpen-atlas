@@ -1,0 +1,193 @@
+# dmesg excerpts from fw_dump/meta/dmesg.txt (SNAP-2026-12-15)
+# sha256(meta/dmesg.txt) = 781ad8d49328d029be36c538b9a4243ac098a095f757e175f77bcc51d4c70df1
+# total lines: 3575
+# line numbers are original 1-based line numbers; "*" = gap; no lines added or reworded
+
+   1| [    0.148659] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+   2| [    0.148667] Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2
+   3| [    0.153763] Machine model: Rockchip RK3562 ORANGE LP4 V10 Board
+   4| [    0.153789] earlycon: uart8250 at MMIO32 0x00000000ff210000 (options '')
+   5| [    0.157950] printk: bootconsole [uart8250] enabled
+     | ...
+  35| [    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+     | ...
+  39| [    0.227279] Memory: 884064K/1048576K available (5374K kernel code, 1748K rwdata, 1864K rodata, 1152K init, 420K bss, 33440K reserved, 131072K cma-reserved)
+     | ...
+  67| [    0.282140] devtmpfs: initialized
+     | ...
+  76| [    0.304092] Registered FIQ tty driver
+     | ...
+  93| [    0.356633] fiq_debugger fiq_debugger.0: IRQ fiq not found
+  94| [    0.357156] fiq_debugger fiq_debugger.0: IRQ wakeup not found
+  95| [    0.357693] fiq_debugger_probe: could not install nmi irq handler
+  96| [    0.358330] printk: console [ttyFIQ0] enabled
+  97| [    0.359132] printk: bootconsole [uart8250] disabled
+  98| [    0.359746] Registered fiq debugger ttyFIQ0
+     | ...
+ 106| [    0.364199] rockchip-cpuinfo cpuinfo: Serial		: <soc-serial>
+     | ...
+ 134| [    0.417037] Serial: 8250/16550 driver, 5 ports, IRQ sharing disabled
+ 135| [    0.417413] ff670000.serial: ttyS1 at MMIO 0xff670000 (irq = 42, base_baud = 1500000) is a 16550A
+     | ...
+ 142| [    0.420557] rockchip-drm display-subsystem: bound ff400000.vop (ops 0xffffffc008699260)
+ 143| [    0.420638] dw-mipi-dsi-rockchip ffb10000.dsi: failed to find panel or bridge: -517
+     | ...
+ 259| [    0.485053] sdhci: Secure Digital Host Controller Interface driver
+ 260| [    0.485063] sdhci: Copyright(c) Pierre Ossman
+ 261| [    0.485068] Synopsys Designware Multimedia Card Interface Driver
+ 262| [    0.485467] sdhci-pltfm: SDHCI platform and OF driver helper
+ 263| [    0.486205] arm-scmi firmware:scmi: Failed. SCMI protocol 17 not active.
+ 264| [    0.486240] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+ 265| [    0.487964] dwmmc_rockchip ff890000.mmc: IDMAC supports 32-bit address mode.
+ 266| [    0.488005] dwmmc_rockchip ff890000.mmc: Using internal DMA controller.
+ 267| [    0.488016] dwmmc_rockchip ff890000.mmc: Version ID is 270a
+ 268| [    0.488048] dwmmc_rockchip ff890000.mmc: DW MMC controller at irq 46,32 bit host data width,256 deep fifo
+     | ...
+ 278| [    0.521323] mmc0: SDHCI controller on ff870000.mmc [ff870000.mmc] using ADMA
+ 279| [    0.585460] mmc0: Host Software Queue enabled
+ 280| [    0.585475] mmc0: new HS400 Enhanced strobe MMC card at address 0001
+ 281| [    0.585979] mmcblk0: mmc0:0001 SCA32G 29.1 GiB 
+ 282| [    0.586144] mmcblk0boot0: mmc0:0001 SCA32G partition 1 4.00 MiB
+ 283| [    0.586307] mmcblk0boot1: mmc0:0001 SCA32G partition 2 4.00 MiB
+ 284| [    0.586413] mmcblk0rpmb: mmc0:0001 SCA32G partition 3 4.00 MiB, chardev (248:0)
+ 285| [    0.590002]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12
+     | ...
+ 305| [    0.677648] rga2 ff440000.rga: Adding to iommu group 3
+ 306| [    0.677822] rga: rga2, irq = 39, match scheduler
+ 307| [    0.678130] rga: rga2 hardware loaded successfully, hw_version:3.6.92812.
+ 308| [    0.678155] rga: rga2 probe successfully
+ 309| [    0.678269] rga_iommu: IOMMU binding successfully, default mapping core[0x4]
+ 310| [    0.678472] rga: Module initialized. v1.2.25
+     | ...
+ 331| [    0.701046] panel_simple_probe 1454
+ 332| [    0.701494] input: adc-keys as /devices/platform/adc-keys/input/input2
+ 333| [    0.702444] rockchip-vop2 ff400000.vop: [drm:vop2_bind] vp0 assign plane mask: 0x0, primary plane phy id: -1
+ 334| [    0.702668] rockchip-drm display-subsystem: bound ff400000.vop (ops 0xffffffc008699260)
+ 335| [    0.702713] rockchip-drm display-subsystem: bound ffb10000.dsi (ops 0xffffffc0086a6698)
+ 336| [    0.703012] rockchip-drm display-subsystem: failed to parse loader memory
+ 337| [    0.703536] [drm] Initialized rockchip 3.0.0 20140818 for display-subsystem on minor 0
+ 338| [    0.704990] rk817-charger rk817-charger: DMA mask not set
+ 339| [    0.705038] rk817-charger rk817-charger: power_dc2otg missing!
+ 340| [    0.710158] rk817-codec rk817-codec: rk817_probe: chip_name:0x81, chip_ver:0x75
+ 341| [    0.713965] led_control_probe() led control wakeup-source=1 and debounce-interval=1
+ 342| [    0.714075] input: led_control as /devices/platform/led_control/input/input3
+ 343| [    0.714513] led_control_probe() can not get hall-down gpio
+ 344| [    0.715031] rk817-battery rk817-battery: DMA mask not set
+ 345| [    0.715054] rk817_battery_probe<4079> ===>
+     | ...
+ 471| [    0.763495] RKNPU ff300000.npu: Adding to iommu group 0
+ 472| [    0.763692] RKNPU ff300000.npu: RKNPU: rknpu iommu is enabled, using iommu mode
+ 473| [    0.763991] RKNPU ff300000.npu: can't request region for resource [mem 0xff300000-0xff30ffff]
+     | ...
+ 489| [    0.768913]   #0: ff800000.sai-rk817-hifi
+ 490| [    0.770671] erofs: (device mmcblk0p9): mounted with root inode @ nid 36.
+ 491| [    0.770703] VFS: Mounted root (erofs filesystem) readonly on device 179:9.
+ 492| [    0.770754] devtmpfs: mounted
+ 493| [    0.771189] Freeing unused kernel memory: 1152K
+ 494| [    0.784806] Run /sbin/init as init process
+     | ...
+ 507| [    0.923707] dw9714 2-000c: probing...
+ 508| [    0.923743] dw9714 2-000c: could not get module rockchip,vcm-dlc-enable from dts!
+ 509| [    0.923751] dw9714 2-000c: could not get module rockchip,vcm-mclk from dts!
+ 510| [    0.923758] dw9714 2-000c: could not get module rockchip,vcm-t-src from dts!
+ 511| [    0.923766] dw9714 2-000c: could not get module rockchip,vcm-adcanced-mode from dts!
+ 512| [    0.923774] dw9714 2-000c: could not get module rockchip,vcm-sac-mode from dts!
+ 513| [    0.923779] gc05a2 2-0037: driver version: 00.01.01
+ 514| [    0.923788] dw9714 2-000c: could not get module rockchip,vcm-sac-time from dts!
+ 515| [    0.923796] dw9714 2-000c: could not get module rockchip,vcm-prescl from dts!
+ 516| [    0.923803] dw9714 2-000c: could not get module rockchip,vcm-nrc-en from dts!
+ 517| [    0.923811] dw9714 2-000c: could not get module rockchip,vcm-nrc-mode from dts!
+ 518| [    0.923818] dw9714 2-000c: could not get module rockchip,vcm-nrc-preset from dts!
+ 519| [    0.923820] gc05a2 2-0037: Failed to get reset-gpios
+ 520| [    0.923831] dw9714 2-000c: could not get module rockchip,vcm-nrc-infl from dts!
+ 521| [    0.923838] dw9714 2-000c: could not get module rockchip,vcm-nrc-time from dts!
+ 522| [    0.923858] dw9714 2-000c: Failed to get xsd-gpios
+ 523| [    0.924208] dw9714 2-000c: dw9714_set_power(1060) on(1)
+ 524| [    0.924437] gc05a2 2-0037: lane_num(2)  pixel_rate(180400000)
+ 525| [    0.924473] gc05a2 2-0037: could not get default pinstate
+ 526| [    0.924481] gc05a2 2-0037: could not get sleep pinstate
+ 527| [    0.926201] [HYN]hynitron_driver_init: Enter
+     | ...
+ 547| [    0.989949] [BT_RFKILL]: Enter rfkill_rk_init
+ 548| [    0.989974] [WLAN_RFKILL]: Enter rfkill_wlan_init
+ 549| [    0.990614] [WLAN_RFKILL]: Enter rfkill_wlan_probe
+ 550| [    0.990783] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi_chip_type = bes2600
+ 551| [    0.990794] [WLAN_RFKILL]: wlan_platdata_parse_dt: enable wifi power control.
+ 552| [    0.990801] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi power controled by gpio.
+ 553| [    0.990825] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,poweren_gpio = 116 flags = 0.
+ 554| [    0.990945] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,host_wake_irq = 65, flags = 0.
+ 555| [    0.990957] [WLAN_RFKILL]: wlan_platdata_parse_dt: The ref_wifi_clk not found !
+ 556| [    0.990963] [WLAN_RFKILL]: rfkill_wlan_probe: init gpio
+ 557| [    0.990971] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: 1
+ 558| [    0.990976] [WLAN_RFKILL]: Exit rfkill_wlan_probe
+ 559| [    0.991927] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: uart_rts_gpios = 59.
+ 560| [    0.991964] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: BT,reset_gpio = 62.
+ 561| [    0.997242] [BT_RFKILL]: bt_default device registered.
+ 562| [    1.010836] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+ 563| [    1.016924] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+ 564| [    1.018065] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+ 565| [    1.018093] cfg80211: failed to load regulatory.db
+     | ...
+ 593| [    1.071372] dw-mipi-dsi-rockchip ffb10000.dsi: [drm:dw_mipi_dsi_bridge_enable] final DSI-Link bandwidth: 420 x 2 Mbps
+ 594| [    1.076990] time_duration:302600
+ 595| [    1.077095] insmod bes2600.ko with no_dpd=1
+ 596| [    1.081305] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+ 597| [    1.081305] 
+ 598| [    1.091231] ------Driver: bes2600.ko version :bes2600_0.3.4_2025.0102
+ 599| [    1.091253] reset is invalid
+ 600| [    1.091317] powerup is invalid
+ 601| [    1.091672] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+ 602| [    1.091672] 
+ 603| [    1.092701] bes2600_chrdev_init done
+ 604| [    1.092723] bes2600_sdio_on enter
+     | ...
+ 795| [    3.655820] [test_start_up_time] startup==preload==finish
+ 796| [    3.658934] [test_start_up_time] startup==home==start
+ 797| [    3.772368] [test_start_up_time] startup==home==finish
+ 798| [    3.776003] [test_start_up_time] bootComplete
+ 799| [    3.957748] watchdog drivers/watchdog/watchdog_dev.c: control_store: 603: stop
+ 800| [    4.465624] start load modules-----------------------------------------
+ 801| [    4.524530] Bluetooth: Core ver 2.22
+ 802| [    4.524774] NET: Registered protocol family 31
+ 803| [    4.524786] Bluetooth: HCI device and connection manager initialized
+ 804| [    4.524867] Bluetooth: HCI socket layer initialized
+ 805| [    4.524877] Bluetooth: L2CAP socket layer initialized
+ 806| [    4.524894] Bluetooth: SCO socket layer initialized
+ 807| [    4.533967] Bluetooth: RFCOMM TTY layer initialized
+ 808| [    4.533996] Bluetooth: RFCOMM socket layer initialized
+ 809| [    4.534021] Bluetooth: RFCOMM ver 1.11
+ 810| [    4.561814] usbcore: registered new interface driver usbfs
+ 811| [    4.561927] usbcore: registered new interface driver hub
+ 812| [    4.561986] usbcore: registered new device driver usb
+ 813| [    4.608753] tcpc_class_init (2.0.15_G)
+ 814| [    4.608882] TCPC class init OK
+ 815| [    4.617758] husb320 0-0021: husb320_read_device_id: user cfg=0x9d
+     | ...
+ 823| [    4.622321] tcpci_timer_init : init OK
+ 824| [    4.622346] tcpc_device_register ---
+     | ...
+ 847| [    4.763880] usbcore: registered new interface driver snd-usb-audio
+ 848| [    4.776357] gspca_main: v2.14.0 registered
+ 849| [    4.799016] usbcore: registered new interface driver usbhid
+ 850| [    4.799039] usbhid: USB HID core driver
+ 851| [    4.808148] usbcore: registered new interface driver uvcvideo
+ 852| [    4.808168] USB Video Class driver (1.1.1)
+ 853| [    4.821237] youdao,usb_device_notify adb_mtp_notify: usb_device_notify_probe
+ 854| [    4.825684] Bluetooth: HCI UART driver ver 2.3
+ 855| [    4.825705] Bluetooth: HCI UART protocol H4 registered
+ 856| [    4.830852] mpp_service mpp-srv: 0d40b4ed5cee author: Yandong Lin 2023-05-29 video: rockchip: mpp: fix some issue for ccu flow
+ 857| [    4.830873] mpp_service mpp-srv: probe start
+     | ...
+ 885| [    4.870695] input: gsensor_wakeup as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+ 886| [    4.870881] input: gsensor_xyz as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+ 887| [    4.871072] input: gsensor_orient as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+ 888| [    4.871186] [MIR3DA] sensor_init is called, line: 1035
+ 889| [    4.871642] [MIR3DA] Found Gsensor MIR3DA !
+ 890| [    4.871670] [MIR3DA] Probe gsensor module: NSA_NTO
+     | ...
+ 917| [    4.894770] input: fake-keys as /devices/virtual/input/input9
+ 918| [    4.895653] end load modules-----------------------------------------
+     | ...
+ 927| [    5.161423] Adding 524284k swap on /userdisk/swap//swap.file.  Priority:-2 extents:3 across:3153916k SS
+ 928| [    5.225626] bes2600_chrdev_write cmd=ifname:none cmd:BT_ON
+     | ...

@@ -1,0 +1,31 @@
+# L2-07 证据 05：运行态证据（快照 ps 摘录 + userdata.img 内 syslog 摘录 + live 日志摘要）
+
+== A. SNAP-2026-12-15 运行态 ps 摘录 ==
+# 来源：evidence/L2-04/01_ps.txt（W1 证据管理员采集，E-394a18162f72）；仅摘录相关行
+# 列格式按原文件：PID PPID USER PGID STAT ELAPSED ARGS
+  136     1 root       108 S    24:37   /usr/bin/guardian_run ubusd
+  146   136 root       108 S    24:37   ubusd
+ 1238     1 root      1238 S    24:32   sh /userdisk/mitm_watchdog.sh
+ 1256     1 root      1256 S    24:32   sshd: /usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log [listener] 0 of 10-100 startups
+ 1269  1238 root      1269 S    24:32   /userdisk/node /userdisk/mitm_server.js
+# 解释（推断）：mitm_watchdog/sshd 的 ELAPSED(24:32) 比 ubusd(24:37) 晚约 5 秒启动，与 rcS 顺序
+#   （S01systeminit 起 ubusd；S99-auto-reboot 在 rcS 后段）及 05 秒级启动时序自洽。
+
+== B. userdata.img 内 /syslog/messages、messages.0 的 WiFi 工厂标定解析行 ==
+# 抽取方法：debugfs -n -R 'dump /syslog/messages...' 到服务器 /tmp 后 grep；以下仅保留内核消息正文
+[    1.561702] reading /data/cfg/bes2600_factory.txt 
+[    1.561784] open wifi factory section success
+[    1.913422] reading /data/cfg/bes2600_factory.txt 
+[    1.913560] open wifi factory section success
+[    1.581507] reading /data/cfg/bes2600_factory.txt 
+[    1.581878] open wifi factory section success
+
+# 在同一份 syslog（messages / messages.0）中检索 'S99_run_test|skip_login|power lost test|auto-reboot'：0 条命中。
+# => 这两个 init 脚本的 echo 输出不进入 syslog（推断：输出到 console），不能以 syslog 缺失反证其未执行。
+
+== C. 快照 /userdata/applog 中无 rockchip-test 结果日志 ==
+# 依据：debugfs ls -l /applog 列表（16 个文件，均为 DictPen/SoundPlayer/Capframe/SoundRecord/YD_PEN_APP/ota 等业务日志）
+# /userdata/rockchip-test 下仅有 power_lost_test.sh；不存在 memtester.log / stressapptest.log / suspend_resume.txt 等套件结果文件。
+
+== D. live /userdisk/factory_and_clear.log 摘要 ==
+# 见 04_live_probe.txt；313 行、两次 factory_and_clear 会话（2026-08-08、2026-11-27），无 factory_reset 会话。

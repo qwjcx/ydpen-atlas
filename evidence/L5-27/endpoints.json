@@ -1,0 +1,40 @@
+{
+ "js": {
+  "url_atoms": [
+   {
+    "module": "app.js.bin",
+    "url": "'. Consider component interpolation with '<i18n>' to avoid XSS. See https://bit.ly/2ZqJzkp"
+   }
+  ],
+  "note": "唯一 URL 为 Vue 报错文案里的 bit.ly 链接，不是业务端点"
+ },
+ "so": {
+  "libjsapi_wordbook.so": [],
+  "libbusiness_wordbook.so": [
+   "http://wordbook-test.inner.youdao.com/",
+   "https://dict.youdao.com/wordbook/",
+   "https://dict.youdao.com/wordbook/dictpen/client/pdf",
+   "http://wordbook-test.youdao.com/dictpen/client/pdf"
+  ],
+  "libjsapi_wordbook_2113184942.so": [],
+  "libbusiness_wordbook_2113184942.so": [
+   "http://wordbook-test.inner.youdao.com/",
+   "https://dict.youdao.com/wordbook/",
+   "https://dict.youdao.com/wordbook/dictpen/client/pdf",
+   "http://wordbook-test.youdao.com/dictpen/client/pdf"
+  ]
+ },
+ "protocol_atoms": [
+  "dictpen/sync",
+  "dictpen/report",
+  "dictpen/report/batch",
+  "dictpen/client/pdf",
+  "/wordbooks.pdf"
+ ],
+ "summary": {
+  "prod_base": "https://dict.youdao.com/wordbook/",
+  "test_base": "http://wordbook-test.inner.youdao.com/",
+  "pdf_prod": "https://dict.youdao.com/wordbook/dictpen/client/pdf",
+  "pdf_test": "http://wordbook-test.youdao.com/dictpen/client/pdf"
+ }
+}

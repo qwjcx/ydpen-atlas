@@ -1,0 +1,121 @@
+# X-02 ota_mgr function map (eh_frame boundaries; calls via PLT; string refs via ADRP/ADD or LDR literals)
+# SKU table literals (youdao-*/YD*/32-hex/10-digit IDs) are counted but not printed; see 09_sku_table_counts.txt
+
+FN 0x002a80 size=256  
+  calls: memset, sigaction, 0x3e34, 0x6f78, ydubus_center_init, 0x70cc, ydubus_center_deinit, __stack_chk_fail
+  strs : yd_ota_mgr.control
+FN 0x002b80 size=72   
+  calls: __libc_start_main, abort
+FN 0x002c34 size=72   
+  calls: __cxa_finalize, 0x2bc8
+FN 0x002c80 size=600  
+  calls: strlen, malloc, puts, __stack_chk_fail, strcpy, open_img, printf, get_ota_ydimg_head, check_ota_ydimg_head, get_ota_ydimg_hdr, trans_version_type2str, sprintf, close_img, free, strcmp
+  strs : local_img_name malloc failed. | load_img_info failed | get_ydimg_info | [%s %d] %s  | get_ota_head failed | check_ota_img_head failed | get_ota_hdr failed | trans_version_type2str failed | %d.%d.%d%s | install
+FN 0x002ed8 size=588  
+  calls: strlen, malloc, puts, __stack_chk_fail, strcpy, open_img, printf, get_ota_rkimg_head, check_ota_rkimg_head, get_ota_rkimg_hdr, trans_version_type2str, sprintf, close_img, free, strcmp
+  strs : local_img_name malloc failed. | load_img_info failed | [%s %d] %s  | get_ota_head failed | check_ota_img_head failed | get_ota_hdr failed | trans_version_type2str failed | %d.%d.%d%s | install | get_rkimg_info
+FN 0x003188 size=484  
+  calls: sprintf, youdao_console_run, time, localtime, strftime, getenv, strcmp, __stack_chk_fail
+  strs : /tmp/install_ota | mkdir %s%c | /tmp/install.img | mount %s %s%c | %d | SLOT | %Y%m%d%H%M%S | _r | /ota_download recovery | %s%s %s > /userdata/applog/ota_download_%s.log 2>&1 %c | /ota_download ab_update
+FN 0x003370 size=84   
+  calls: strnlen, malloc, memcpy
+FN 0x0033c4 size=488  
+  calls: puts, printf, free, memset, 0x3370, strdup, sleep
+  strs : [callback: checkversion_prepare] | error no:%d | [callback: checkversion_abored] | [callback: checkversion_finished] | [callback: new version %s]
+FN 0x0035ac size=344  
+  calls: fopen, malloc, fseek, fprintf, free, fclose, fread, fwrite, usleep
+  strs : /tmp/install.img | rb+ | /userdisk/update_ota.img | unpack_install_img | %s %d:open file failed. | wb+ | %s %d:%d %d %d
+FN 0x003704 size=64   
+  calls: dmgr_free, usleep
+FN 0x003744 size=64   
+  calls: 0x7158, printf, 0x71c0
+  strs : ota_pkg_status :%d
+FN 0x003784 size=52   
+  calls: 0x7158, 0x71c0
+FN 0x0037b8 size=52   
+  calls: 0x7158, 0x71c0
+FN 0x0037ec size=64   
+  calls: 0x7158, printf, 0x71c0
+  strs : ota_dl_status:%d
+FN 0x00382c size=52   
+  calls: 0x7158, 0x71c0
+FN 0x003860 size=48   
+  calls: 0x7158, 0x71c0
+FN 0x003890 size=52   
+  calls: 0x7158, 0x71c0
+FN 0x0038c4 size=56   
+  calls: 0x7158, 0x71c0
+FN 0x0038fc size=52   
+  calls: 0x7158, 0x71c0
+FN 0x003930 size=156  
+  calls: printf, fopen, 0x38fc, fseek, ftell, fclose
+  strs : open file path %s. | get_file_size | %s %d: open file %s failed.
+FN 0x0039cc size=904  
+  calls: puts, __stack_chk_fail, sem_post, 0x3930, printf, snprintf, youdao_console_run, 0x382c
+  strs : [callback: download_prepare] | [callback: download_abored] | download verfied failed download count %d. | rm %s | segment package length error,current_segment_count:%u, cur_segment_save_file_size:%llu,start_pos:%llu,end_pos: | set download exit status to 3. | segment_num:%d,end_pos:%lld,saved_bytes:%lu, total_bytes:%lu, progress:%.02f, preprogress:%.02f, | segment_num:%d,saved_bytes:%lu, total_bytes:%lu, progress:%.02f, preprogress:%.02f, | [callback: download_finished] | [callback: download_partial_finished]
+FN 0x003d54 size=208  
+  calls: sprintf, youdao_console_run, 0x382c, 0x38fc, __stack_chk_fail
+  strs : rm %s | rm /userdisk/update_ota.img
+FN 0x003e34 size=92   
+  calls: getenv, strcmp
+  strs : SLOT | _r
+FN 0x003e90 size=80   
+  calls: gettimeofday, __stack_chk_fail
+FN 0x003ee0 size=5096 
+  calls: getenv, strcmp, printf, dmgr_alloc, __stack_chk_fail, dmgr_register_deviceinfo, dmgr_register_notifier, puts, dmgr_register_serverinfo
+  strs : SLOT | _r | WIFI | /tmp | /tmp/client.crt | policy.server_transfer_opt is 0x%x | oem | deviceType | platform | models | mid | version | productId | productSecret
+FN 0x0052e0 size=440  
+  calls: getenv, strcpy, strcmp, access, youdao_console_run
+  strs : SLOT | _r | 99.99.94 | 99.99.90 | /tmp/UpdateInfo | cat /Version| grep Version | awk '{print $2}' | _a | cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}' | cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}' | 2.0.3 | _b
+FN 0x005498 size=88   
+  calls: yd_hal_store_module_new, yd_hal_store_module_destory
+FN 0x0054f0 size=124  
+  calls: ftok, shmget, __errno_location, strerror, printf, shmctl, puts
+  strs : /dev/shm/ota_mgr0 | errno:%s | rm shm id
+FN 0x00556c size=600  
+  calls: strlen, 0x7158, strncmp, munmap, mmap, memcpy, 0x3e90, 0x71c0
+FN 0x0057c4 size=712  
+  calls: cJSON_CreateObject, sprintf, cJSON_AddStringToObject, strlen, malloc, b64_encode, free, cJSON_PrintUnformatted, printf, ydubus_sender_send_event, cJSON_free, cJSON_Delete, __stack_chk_fail
+  strs : %llu%c | md5 | file_size | version_name | release_note | msg_str:%s | %.02f%c | prog | %d%c
+FN 0x005a8c size=96   
+  calls: 0x7158, printf, 0x71c0, 0x57c4
+  strs : ota_install_status:%.02f
+FN 0x005aec size=116  
+  calls: 0x52e0, 0x57c4
+FN 0x005b60 size=68   
+  calls: 0x54f0, 0x57c4
+FN 0x005ba4 size=192  
+  calls: sem_trywait, pthread_create, pthread_detach, __stack_chk_fail
+FN 0x005c64 size=672  
+  calls: 0x52e0, puts, sem_post, 0x57c4, 0x3ee0, dmgr_check_version, printf, 0x3704, dmgr_segment_info_get, 0x556c
+  strs : get_cur_version error | is system_recovery | update success | check error:%d | has no new version | dmgr_segment_info_get error | segment.arr_len error | segment.segment_info[i]->segment_num error | startops:%lld, | md5:%s, | endops:%lld  | save_version_shm error | i : %d | num:%d,
+FN 0x005f04 size=96   
+  calls: 0x3744, 0x57c4
+FN 0x005f64 size=72   
+  calls: dmgr_async_cancel_checking, 0x57c4
+FN 0x005fac size=144  
+  calls: strcmp, 0x37b8, 0x57c4
+  strs : recovery | avb_update
+FN 0x00603c size=2488 
+  calls: 0x38c4, 0x3860, 0x3ee0, 0x3930, 0x3124, fprintf, sprintf, 0x3d54, 0x3784, youdao_console_run, strcmp, printf, 0x35ac, 0x3188, sem_destroy, sem_post, __stack_chk_fail, 0x38fc, dmgr_async_cancel_downloading, 0x3704, 0x57c4, dmgr_segment_async_download_version, sem_wait, 0x3744, puts, strcpy, fopen, fseek, malloc, fflush, fclose, free, fwrite, usleep, fread, sync, 0x382c
+  strs : %d | rb+ | /userdisk/update_ota.img | rm %s | segment_download_install_img | in func %s %d:get install img info failed. | %s_%d | md5sum %s | awk '{print $1}' | check_download_file_md5 | %s %d md5 not equal:%s %s | %s %d | %s %d file:%s i : %d num:%d | target_segment_file | target segment file failed.
+FN 0x0069f4 size=300  
+  calls: 0x57c4, __stack_chk_fail, sem_wait, 0x3784, 0x3890, sem_init, pthread_attr_init, pthread_attr_setschedpolicy, pthread_create, pthread_detach, sem_trywait, 0x382c
+FN 0x006b20 size=300  
+  calls: cJSON_CreateObject, cJSON_AddStringToObject, sprintf, cJSON_PrintUnformatted, printf, ydubus_sender_send_event, free, cJSON_Delete, __stack_chk_fail
+  strs : msg_str:%s | %d%c | process_id
+FN 0x006c4c size=220  
+  calls: 0x3744, 0x6b20, sleep, dmgr_async_cancel_downloading, 0x57c4
+FN 0x006d28 size=592  
+  calls: strncmp, cJSON_Parse, cJSON_HasObjectItem, cJSON_GetObjectItem, printf, strlen, 0x5aec, 0x5b60, 0x5f04, 0x5f64, 0x69f4, 0x3860, 0x57c4, 0x6c4c, 0x5a8c, 0x3744, 0x5fac, 0x37ec
+  strs : yd_ota_mgr.control | msg_action_str:%s | recevie msg download:%s
+FN 0x006f78 size=340  
+  calls: memset, 0x7104, open, __stack_chk_fail, lseek, write, mmap, sem_init, 0x5498, 0x52e0
+  strs : /userdata/cfg/ota_shm_data
+FN 0x0070cc size=56   
+  calls: 0x7158, munmap, close, 0x71c0
+FN 0x007104 size=84   
+  calls: open
+FN 0x007158 size=104  
+  calls: fcntl, __errno_location, strerror
+  strs : file_lock error:%s

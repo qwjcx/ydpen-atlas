@@ -1,0 +1,43 @@
+﻿items: 5149 files: 4035 links: 1114
+
+== key paths ==
+('etc/shadow', 'f', '0o600', 237, '', '475b9bb39150')
+('etc/passwd', 'f', '0o644', 505, '', 'c6e996878470')
+('etc/inittab', 'f', '0o644', 1056, '', '9b22c6927551')
+('etc/profile', 'f', '0o644', 469, '', 'a02b6ead1be1')
+('etc/group', 'f', '0o644', 392, '', '32b479907331')
+('etc/init.d/S80dnsmasq', 'f', '0o755', 427, '', '8a994fff289c')
+('etc/init.d/S99crond', 'f', '0o755', 579, '', 'a1daf6cae717')
+('etc/init.d/S01systeminit', 'f', '0o755', 20590, '', '1727ccfffeea')
+('etc/init.d/S41dhcpcd', 'f', '0o755', 617, '', 'cd5629091708')
+('etc/init.d/rcS', 'f', '0o755', 428, '', '75103f450cea')
+('etc/init.d/S50launcher', 'f', '0o755', 1683, '', '5af932440360')
+('etc/init.d/S22syslogd', 'f', '0o755', 1128, '', '02ebed213a7d')
+('etc/dbus-1/system.conf', 'f', '0o644', 833, '', 'a6f50dc70ef0')
+('usr/bin/busybox', 'f', '0o755', 833992, '', '5d00e944a026')
+('usr/bin/dbus-daemon', 'f', '0o755', 198912, '', '02178b4b3767')
+('usr/bin/passwd', 'l', None, 17, '../../bin/busybox', '')
+('usr/bin/miniapp', 'f', '0o755', 6032, '', '79127860d5c0')
+('usr/bin/guardian_run', 'f', '0o755', 10016, '', 'ed0c397fe3de')
+('usr/bin/su', 'l', None, 7, 'busybox', '')
+('usr/bin/ssh', 'f', '0o755', 739928, '', '7fb2eb84b829')
+('usr/sbin/sshd', 'f', '0o755', 777136, '', '7da660ca66fa')
+('usr/sbin/ubusd', 'f', '0o755', 34848, '', '9efd4e05534e')
+
+== busybox-path entries: 2
+NON-LINK: ('busybox.fragment', 'f', '0o644', 427, '')
+NON-LINK: ('usr/bin/busybox', 'f', '0o755', 833992, '')
+sample links: []
+
+== SUID files: 0
+
+== SGID files (not suid): 0
+
+== world-writable files: 1
+('etc/mdev.conf', '0o666', 190)
+
+== world-writable dirs: 0
+
+== socket nodes in inventory: 0
+
+== root/home entries ==

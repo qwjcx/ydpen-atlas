@@ -1,0 +1,66 @@
+=== backlight DT levels
+1024 /sys/firmware/devicetree/base/backlight/brightness-levels
+          0   16777216   33554432   50331648
+   67108864   83886080  100663296  117440512
+  134217728  150994944  167772160  184549376
+  201326592  218103808  234881024  251658240
+ 00 00 00 3c
+ 00 00 00 d5 00 00 00 00 00 00 61 a8 00 00 00 00
+=== dri summary
+Video Port0: DISABLED
+=== dri state head
+plane[54]: Esmart0-win0
+	crtc=video_port0
+	fb=127
+		allocated by = miniapp
+		refcount=2
+		format=AR24 little-endian (0x34325241)
+		modifier=0x0
+		size=480x960
+		layers:
+			size[0]=480x960
+			pitch[0]=1920
+			offset[0]=0
+			obj[0]:
+				name=0
+				refcount=3
+				start=001001c2
+				size=1843200
+				imported=no
+	crtc-pos=480x960+0+0
+	src-pos=480.000000x960.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+plane[75]: Esmart1-win0
+=== pwm debug
+platform/ff230030.pwm, 1 PWM device
+ pwm-0   (backlight           ): requested period: 25000 ns duty: 0 ns polarity: normal
+=== which screen_switch
+-rwxr-xr-x 1 root root 14480 Apr 22  2026 /usr/bin/hal-screen
+-rwxr-xr-x 1 root root 46960 Apr 22  2026 /usr/bin/input-event-daemon
+-rwxr-xr-x 1 root root  1657 Apr 22  2026 /usr/bin/screen_onoff
+lrwxrwxrwx 1 root root    21 Apr 22  2026 /usr/bin/screen_switch -> screen_switch_drmmode
+-rwxr-xr-x 1 root root  1000 Apr 22  2026 /usr/bin/screen_switch_drmmode
+=== interrupts hyn
+ 51:      10605          0          0          0     GICv2  45 Level     ffa00000.i2c
+ 95:       3038          0          0          0  rockchip_gpio_irq  13 Edge      Hynitron Touch Int
+=== event4 device link
+/sys/devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+hyn_ts
+=== active screen state
+cat: /tmp/screen_status: No such file or directory
+ls: cannot access '/tmp/brightness': No such file or directory
+-rw-r--r-- 1 root root 12 Dec 16 00:32 /tmp/.screen_state
+=== dri crtc
+crc
+edid_override
+force
+vrr_range
+=== regulator lcd
+/sys/class/regulator/regulator.11/name
+/sys/class/regulator/regulator.13/name
+/sys/class/regulator/regulator.11 vcc_lcd_tp state=disabled use=0
+/sys/class/regulator/regulator.13 vccio_lcd state=disabled use=0
+=== done

@@ -1,0 +1,161 @@
+# L7-04 evidence - SSE handshake fields, event names, payload keys
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== SSE strings (all scan hits) ==
+[app_hiecho] 0x3e0b7 | <BUILD_PATH>
+[app_hiecho] 0x3e123 | ~YHttpSSE
+[app_hiecho] 0x3e12d | YHttpSSE destoryed
+[app_hiecho] 0x3e206 | YHttpSSE created:
+[app_hiecho] 0x3e41a | text/event-stream
+[app_hiecho] 0x3f41c | dictpen_show_text
+[app_hiecho] 0x3f42e | dictpen_receive_done
+[app_hiecho] 0x3f496 | requestData === header Content-type: 
+[app_hiecho] 0x3f50e | asyncSSE
+[app_hiecho] 0x3f5b3 | requestData === sseTmpData: 
+[app_hiecho] 0x3f5d0 | sse_failure_msg
+[app_hiecho] 0x3f5e0 | requestData === isSseFailureMessage return.
+[app_hiecho] 0x3f678 | [DONE]
+[app_hiecho] 0x3f69f | tts_sentence
+[app_hiecho] 0x3f6ac | requestData === splitTransformData: 
+[app_littlep] 0xbff1f | event:message
+[app_littlep] 0xbff2d | event:end
+[app_littlep] 0xbff37 | event:error
+[app_littlep] 0xc0706 | <BUILD_PATH>
+[app_littlep] 0xc0773 | YHttpSSE created:
+[app_littlep] 0xc07a2 | ~YHttpSSE
+[app_littlep] 0xc07ac | YHttpSSE destoryed
+[app_littlep] 0xc0dcd | text/event-stream
+[app_littlep] 0xc2706 | asyncSSE
+[app_littlep] 0xc2b3c | dictpen_receive_done
+[app_littlep] 0xc2b51 | sse_failure_errorcode
+[app_littlep] 0xc2b7d | parseAppendSSEData === isSseFailureMessage: 
+[app_littlep] 0xc2bd2 | dictpen_show_text
+[app_littlep] 0xc2be4 | parseAppendSSEData === parse failed: 
+[app_littlep] 0xc2c44 | [DONE]
+[app_littlep] 0xc2ca6 | tts_sentence
+[app_littlep] 0xc2ccb | tts_file_path
+[app_littlep] 0xc2d0e | tts_base64
+[app_littlep] 0xc2d37 | reasoningText
+[app_littlep] 0xc2d45 | understandText
+[app_littlep] 0xc2de4 | parseAppendSSEData data === parse failed: 
+[app_littlep] 0xc2e3d | event:begin
+[app_littlep] 0xc2e92 | sse_failure_msg
+[app_littlep] 0xc2fd9 | requestData === header Content-type: 
+[app_littlep] 0xc3023 | requestData === video tutor status response: 
+[app_universal_scan] 0x31f17 | requestData === header Content-type: 
+
+== littlep SSE parse block ==
+[app_littlep] 0xc2b2e | newChatStatus
+[app_littlep] 0xc2b3c | dictpen_receive_done
+[app_littlep] 0xc2b51 | sse_failure_errorcode
+[app_littlep] 0xc2b67 | processFailureMessage
+[app_littlep] 0xc2b7d | parseAppendSSEData === isSseFailureMessage: 
+[app_littlep] 0xc2bd2 | dictpen_show_text
+[app_littlep] 0xc2be4 | parseAppendSSEData === parse failed: 
+[app_littlep] 0xc2c44 | [DONE]
+[app_littlep] 0xc2c4b | processFormatData
+[app_littlep] 0xc2c5d | processFormatData === error code: 
+[app_littlep] 0xc2c80 | messageScene
+[app_littlep] 0xc2c8d | content
+[app_littlep] 0xc2c95 | content_latex
+[app_littlep] 0xc2ca6 | tts_sentence
+[app_littlep] 0xc2cb3 | message_scene
+[app_littlep] 0xc2cc1 | ttsBase64
+[app_littlep] 0xc2ccb | tts_file_path
+[app_littlep] 0xc2cd9 | TTS audio saved to: 
+[app_littlep] 0xc2cee | Failed to save TTS audio file: 
+[app_littlep] 0xc2d0e | tts_base64
+[app_littlep] 0xc2d19 | not can save TTS audio file: 
+[app_littlep] 0xc2d37 | reasoningText
+[app_littlep] 0xc2d45 | understandText
+[app_littlep] 0xc2d54 | reasoningSummary
+[app_littlep] 0xc2d65 | chat
+[app_littlep] 0xc2d6a | strategy
+[app_littlep] 0xc2d73 | videoTutorProgress
+[app_littlep] 0xc2d86 | status
+[app_littlep] 0xc2d8d | PROGRESS
+[app_littlep] 0xc2d96 | wordCard
+[app_littlep] 0xc2d9f | word_type
+[app_littlep] 0xc2da9 | Received unknown data type: 
+[app_littlep] 0xc2dc6 | unknown_type
+[app_littlep] 0xc2dd4 | [94m
+[app_littlep] 0xc2dd9 | formatData
+[app_littlep] 0xc2de4 | parseAppendSSEData data === parse failed: 
+[app_littlep] 0xc2e0f | parse failed
+[app_littlep] 0xc2e1c | processEndEventFormatData
+[app_littlep] 0xc2e36 | event:
+[app_littlep] 0xc2e3d | event:begin
+[app_littlep] 0xc2e49 | processEndEventFormatData currentEvent:
+[app_littlep] 0xc2e71 | processEndEventFormatData finish
+[app_littlep] 0xc2e92 | sse_failure_msg
+[app_littlep] 0xc2ea2 | Failure writing output to destination
+[app_littlep] 0xc2ec8 | r.text
+[app_littlep] 0xc2ed0 | [93m
+[app_littlep] 0xc2ed5 | r.status_code
+[app_littlep] 0xc2ee4 | [95m
+[app_littlep] 0xc2ee9 | r.error.message
+[app_littlep] 0xc2efa | [92m
+[app_littlep] 0xc2eff | r.elapsed
+[app_littlep] 0xc2f09 | /teacherp/chat/ask/sse
+[app_littlep] 0xc2f20 | /teacherp/game/chat/ask/sse
+[app_littlep] 0xc2f3c | /teacherp/rolePlay/chat/ask/sse
+[app_littlep] 0xc2f5c | /teacherp/correct/chat/ask/sse
+[app_littlep] 0xc2f7b | /teacherp/video/tutor/chat/ask/sse
+[app_littlep] 0xc2f9e | interfaceKey
+[app_littlep] 0xc2fab | Content-type
+[app_littlep] 0xc2fb8 | application/json
+[app_littlep] 0xc2fc9 | tts_audio.mp3
+[app_littlep] 0xc2fd9 | requestData === header Content-type: 
+[app_littlep] 0xc2fff |  video tutor status request error: 
+[app_littlep] 0xc3023 | requestData === video tutor status response: 
+
+== littlep event names / dirs ==
+[app_littlep] 0xbff19 | data:
+[app_littlep] 0xbff1f | event:message
+[app_littlep] 0xbff2d | event:end
+[app_littlep] 0xbff37 | event:error
+[app_littlep] 0xbff47 | stoi
+[app_littlep] 0xbff4c | spliced_images/
+[app_littlep] 0xbff5c | ocr_images/
+[app_littlep] 0xbff68 | ttsAudios/
+[app_littlep] 0xbff73 | resetArticle
+
+== hiecho SSE block ==
+[app_hiecho] 0x3f405 | /teacherp/chat/ask/sse
+[app_hiecho] 0x3f41c | dictpen_show_text
+[app_hiecho] 0x3f42e | dictpen_receive_done
+[app_hiecho] 0x3f443 | /zhiyun/tts
+[app_hiecho] 0x3f44f |  request error: 
+[app_hiecho] 0x3f460 | Content-type
+[app_hiecho] 0x3f46d | map::at
+[app_hiecho] 0x3f475 | application/json
+[app_hiecho] 0x3f486 | tts_audio.mp3
+[app_hiecho] 0x3f496 | requestData === header Content-type: 
+[app_hiecho] 0x3f4bc | requestData
+[app_hiecho] 0x3f4c8 | uuid
+[app_hiecho] 0x3f4cd | dictpen_keyid
+[app_hiecho] 0x3f4db | <REDACTED-CRED len=13>
+[app_hiecho] 0x3f4e9 | osAppVersion
+[app_hiecho] 0x3f4f6 | messageImages
+[app_hiecho] 0x3f504 | multipart
+[app_hiecho] 0x3f50e | asyncSSE
+[app_hiecho] 0x3f517 | tasks is full: 
+[app_hiecho] 0x3f527 | tasks_.capacity()
+[app_hiecho] 0x3f539 | object key
+[app_hiecho] 0x3f544 | object separator
+[app_hiecho] 0x3f555 | number overflow parsing '
+[app_hiecho] 0x3f5a9 | [94m
+[app_hiecho] 0x3f5ae | data
+[app_hiecho] 0x3f5b3 | requestData === sseTmpData: 
+[app_hiecho] 0x3f5d0 | sse_failure_msg
+[app_hiecho] 0x3f5e0 | requestData === isSseFailureMessage return.
+[app_hiecho] 0x3f60c | Failure writing output to destination
+[app_hiecho] 0x3f678 | [DONE]
+[app_hiecho] 0x3f67f | content
+[app_hiecho] 0x3f687 | content_latex
+[app_hiecho] 0x3f695 | <br />
+[app_hiecho] 0x3f69f | tts_sentence
+[app_hiecho] 0x3f6ac | requestData === splitTransformData: 
+[app_hiecho] 0x3f6d1 | chat
+[app_hiecho] 0x3f719 | <REDACTED-CRED len=23>

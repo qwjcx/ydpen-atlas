@@ -1,0 +1,25 @@
+L6-06 vhuman · 文件清单与哈希（SNAP-2026-12-15）
+目录（相对 rootfs_x）：oem/YoudaoDictPen/output/vhuman/；常规文件 7 个，合计 72,666,903 B。
+来源：inventory.json（sha256）；服务器解包树只读 sha256sum/md5sum；笔上只读 md5sum（交叉核对）。
+
+path	bytes	mode	sha256	md5_server	md5_pad
+conf.json	2294	0644	b11df4bb854040beb38043c78598b2ba27605380fb39e12637217863007f44d6	3ca1f9b02fa8ddce9b17effe18f7fe2b	3ca1f9b02fa8ddce9b17effe18f7fe2b
+frames_weight_h256_w256.npz	14785482	0644	51a3e2ab7d16c2f648b0ac2aa16676f38897bc8da16ebdc4c0a332b6bea265fb	fea652de0fe413bed2c0cb4f4336bfab	fea652de0fe413bed2c0cb4f4336bfab
+model-weight-hash.npz	30729233	0644	66e3e6c6459a3373eb8d13e1ba3c47229a1b6160b7179b9c26dc9a92cd2f8ec4	e9302fb4f3ba7b126a3bc488926b47bf	e9302fb4f3ba7b126a3bc488926b47bf
+vhuman_96x96_fp16.rknn	24769639	0644	e8f6192485199dbf9711b16244b1eabb182ad3a8fa7f4d435c5c13d07496b9ae	a9455fd949272138e3fcfb1fa32558ed	a9455fd949272138e3fcfb1fa32558ed
+scaling_frequency.sh.tmp	9286	0644	a2fc3226d2e7db8f26f1ea3a04c42fa257c4d445ea035a35eb1a4c5c81cb3cd3	(not collected)	(not collected)
+cnnblock/model.param	401	0644	1e7b818d87ec1ebce130f03c104277c83af326598747434beccbfc803588678b	7dded648b39066a0c2d79c9bdf66deb4	7dded648b39066a0c2d79c9bdf66deb4
+cnnblock/model.model	2370568	0644	2bd6bbb1f2215fb0ca25ba21ea3346dffdd287497fbe8b7f320a3b5aa9f6c048	52a4f2f9e1ef81287024803a00beccbe	52a4f2f9e1ef81287024803a00beccbe
+
+口径与交叉核对：
+- inventory.json 的 7 个条目 sha256 与服务器解包树 sha256sum 7/7 一致。
+- 笔上 /oem/YoudaoDictPen/output/vhuman/ 7 个文件字节大小与快照 7/7 一致；已取 md5 的 6 个文件与服务器 md5 6/6 一致（scaling_frequency.sh.tmp 未取 md5）。
+- cnnblock/model.param 与 cnnblock/model.model 的 sha256/md5 均与 oem/YoudaoDictPen/output/asr/cnnblock/ 同名文件完全一致（字节级重复投放，2 文件 2,370,969 B）。
+- 目录合计复算：2294+14785482+30729233+24769639+9286+401+2370568 = 72,666,903。
+
+相关库（不属 vhuman/ 目录）：
+libvhumanoffline.so	17453864	0f50711fc20bed0f60a614204823d824ece99e7a41e1be09f0f3d809bed72b7c	oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+libjsapi_export.so	575416	ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb	oem/secondary/etc/miniapp/jsapis/libjsapi_export.so
+
+同名/近名搜索（inventory.json）：model-weight-hash.npz 1 处；frames_weight_h256_w256.npz 1 处；vhuman_96x96_fp16.rknn 1 处；vhuman 路径共 8 条（7 文件 + libvhumanoffline.so）。
+words.txt：vhuman/ 目录下不存在；output 树中仅 oem/YoudaoDictPen/output/asr/words.txt（125,831 B，sha256 6b4be0f6383e6a8718f8b2ccd4274aaca517d441edf3789886335e5fff6e2e7f）。

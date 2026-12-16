@@ -1,0 +1,104 @@
+cid	severity	theme	theme_label	type	conflicts_status	primary_bucket	buckets	recommendations	routing	disclosure_timing	label	note
+C-055	高	cred	凭据/签名材料	作用域	open	L5-14	L5-10;L5-14	V-01	vendor	立即私报(0-7d)	L5-14 appkey/appSecret 硬编码候选	凭据候选：立即私报并评估轮换
+C-057	高	cred	凭据/签名材料	作用域	open	L5-15	L5-15	V-01	vendor	立即私报(0-7d)	L5-15 keyId 形态 atom 与 11 字符口令样串	凭据候选：立即私报并评估轮换
+C-062	高	cred	凭据/签名材料	作用域	open	L5-18	L5-18	V-01	vendor	立即私报(0-7d)	L5-18 cut.js.bin 凭据三元组字面量	凭据候选：立即私报并评估轮换
+C-064	高	cred	凭据/签名材料	作用域	open	L5-19	L5-19	V-01	vendor	立即私报(0-7d)	L5-19 JS 与 native 同值 dictpen_keyid/secretKey	凭据候选：立即私报并评估轮换
+C-072	高	cred	凭据/签名材料	作用域	open	L5-20	L5-20	V-01	vendor	立即私报(0-7d)	L5-20 libjsapi/libbusiness 凭据样字面量	凭据候选：立即私报并评估轮换
+C-076	高	cred	凭据/签名材料	作用域	open	L5-23	L5-23	V-01	vendor	立即私报(0-7d)	L5-23 JS 与 business 凭据样字面量	凭据候选：立即私报并评估轮换
+C-078	高	cred	凭据/签名材料	作用域	open	L5-25	L5-25	V-01	vendor	立即私报(0-7d)	L5-25 OpenAPI 凭据样字面量	凭据候选：立即私报并评估轮换
+C-083	高	cred	凭据/签名材料	作用域	open	L5-29	L5-29	V-01	vendor	立即私报(0-7d)	L5-29 预设 .so 4 个凭据样字面量	凭据候选：立即私报并评估轮换
+C-094	高	cred	凭据/签名材料	作用域	open	L5-38	L5-38	V-01	vendor	立即私报(0-7d)	L5-38 business_history 内嵌上传签名凭据字面量	凭据候选：立即私报并评估轮换
+C-096	高	cred	凭据/签名材料	作用域	open	L6-08	L6-08	V-01	vendor	立即私报(0-7d)	L6-08 speechasr/poemrecite 配置 appKey/appSecret	凭据候选：立即私报并评估轮换
+C-004	中	integrity	安装态完整性（cert 对账）	过期/作用域	裁定	L5-24	L4-06;L5-24	V-02;V-08	vendor	协调披露(≤90d)	拍照朗读 cert 166/166 与安装树 2 个 .so 不一致（裁定）	安装态与 cert 不一致家族
+C-008	中	cred	凭据/签名材料	被否定的假说	open	L7-02	L7-02	V-01	vendor	协调披露(≤90d)	四套签名栈非穷尽，另有签名/凭据模板	凭据/签名面待验证
+C-018	中	localperm	本地权限与安全相关工具错	工具错	open	L2-06	L2-06	V-04	vendor	协调披露(≤90d)	inventory/rootfs_x 丢 SUID 位（busybox 4755）	SUID 清单失真；setuid busybox 为真
+C-021	中	ota	引导/OTA 与恢复	过期	open	L1-03	L1-03	V-03	vendor	协调披露(≤90d)	recovery 4.8.3 vs 主系统 4.8.7	旧 recovery 用户态
+C-044	中	integrity	安装态完整性（cert 对账）	过期/作用域	open	L5-01	L5-01	V-02;V-08	vendor	协调披露(≤90d)	L5-01 安装态 .so 改名不在 cert	安装态与 cert 不一致家族
+C-045	中	integrity	安装态完整性（cert 对账）	过期/作用域	open	L5-02	L5-02	V-02;V-08	vendor	协调披露(≤90d)	L5-02 2.8.10 vs 2.8.11 cert 5 条内容不同	安装态与 cert 不一致家族
+C-046	中	integrity	安装态完整性（cert 对账）	作用域	裁定	L5-03	L5-03	V-02;V-08	vendor	协调披露(≤90d)	L5-03 安装态 reciter .so 改名（节一致）	安装态与 cert 不一致家族
+C-047	中	integrity	安装态完整性（cert 对账）	作用域	裁定	L5-04	L5-04	V-02;V-08	vendor	协调披露(≤90d)	L5-04 安装态 translator .so 改名	安装态与 cert 不一致家族
+C-048	中	integrity	安装态完整性（cert 对账）	数值/状态	open	L5-06	L4-06;L5-06	V-02;V-08	vendor	协调披露(≤90d)	L5-06 安装态 .so 名称/大小/哈希不同	安装态与 cert 不一致家族
+C-049	中	integrity	安装态完整性（cert 对账）	数值/状态	open	L5-07	L4-06;L5-07	V-02;V-08	vendor	协调披露(≤90d)	L5-07 softvideo 安装态 .so 不匹配 cert	安装态与 cert 不一致家族
+C-050	中	integrity	安装态完整性（cert 对账）	数值/状态	open	L5-09	L5-09	V-02;V-08	vendor	协调披露(≤90d)	L5-09 clouddisk 安装态 .so 不匹配 cert	安装态与 cert 不一致家族
+C-051	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-10	L5-10	V-02;V-08	vendor	协调披露(≤90d)	L5-10 record 安装态 .so 改名增大	安装态与 cert 不一致家族
+C-052	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-11	L5-11	V-02;V-08	vendor	协调披露(≤90d)	L5-11 parentcontrol 安装态 .so 改名增大	安装态与 cert 不一致家族
+C-053	中	integrity	安装态完整性（cert 对账）	作用域	open	L5-12	L5-12	V-02;V-08	vendor	协调披露(≤90d)	L5-12 studygroup 安装态 .so 改名	安装态与 cert 不一致家族
+C-054	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-13	L5-13	V-02;V-08	vendor	协调披露(≤90d)	L5-13 multidisciplinary 安装态 .so 全不同	安装态与 cert 不一致家族
+C-056	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-15	L5-15	V-02;V-08	vendor	协调披露(≤90d)	L5-15 dictation 安装态 .so 改名增大	安装态与 cert 不一致家族
+C-058	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-16	L5-16	V-02;V-08	vendor	协调披露(≤90d)	L5-16 universal_scan 安装态 .so 改名	安装态与 cert 不一致家族
+C-059	中	network	测试开关/明文端点/信任锚	过期/作用域	open	L5-16	L5-16;L7-03	V-06	vendor	协调披露(≤90d)	L5-16 明文 http corp 测试端点（zj181x:15937）	测试/corp 明文端点与开关语义
+C-060	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-17	L5-17	V-02;V-08	vendor	协调披露(≤90d)	L5-17 entrance_exam_sprint 安装态 .so 改名	安装态与 cert 不一致家族
+C-061	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-18	L5-18	V-02;V-08	vendor	协调披露(≤90d)	L5-18 ai_camera 安装态 .so 改名增大	安装态与 cert 不一致家族
+C-063	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-19	L5-19	V-02;V-08	vendor	协调披露(≤90d)	L5-19 预设/安装态/设备 cert 三方不一致	安装态与 cert 不一致家族
+C-065	中	cred	凭据/签名材料	作用域	open	L5-10	L5-10	V-01;V-09	vendor	协调披露(≤90d)	L5-10 日志格式串明文打印 appkey/appSecret	日志明文泄露风险
+C-071	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-20	L5-20	V-02;V-08	vendor	协调披露(≤90d)	L5-20 hiecho 安装态 .so 改名放大	安装态与 cert 不一致家族
+C-073	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-21	L5-06;L5-21	V-02;V-08	vendor	协调披露(≤90d)	L5-21 mathbook 安装态 .so 名称/大小/哈希全不同	安装态与 cert 不一致家族
+C-074	中	integrity	安装态完整性（cert 对账）	作用域	open	L5-22	L5-19;L5-22	V-02;V-08	vendor	协调披露(≤90d)	L5-22 newtextbook 安装态 .so 改名（哈希未取）	安装态与 cert 不一致家族
+C-075	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-23	L5-23	V-02;V-08	vendor	协调披露(≤90d)	L5-23 chinese_article 安装态 .so 改名放大	安装态与 cert 不一致家族
+C-077	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-25	L5-25	V-02;V-08	vendor	协调披露(≤90d)	L5-25 youdao_openear 安装态 .so 改名放大	安装态与 cert 不一致家族
+C-079	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-27	L5-27	V-02;V-08	vendor	协调披露(≤90d)	L5-27 2.8.11 差异与安装态 .so 改名	安装态与 cert 不一致家族
+C-080	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-28	L5-28	V-02;V-08	vendor	协调披露(≤90d)	L5-28 textbook 安装态 .so 改名放大	安装态与 cert 不一致家族
+C-081	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-29	L5-29	V-02;V-08	vendor	协调披露(≤90d)	L5-29 article 安装态 .so 改名增大	安装态与 cert 不一致家族
+C-087	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-32	L5-32	V-02;V-08	vendor	协调披露(≤90d)	L5-32 listening 安装态 .so 名称/大小/md5 不同	安装态与 cert 不一致家族
+C-088	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-33	L5-33	V-02;V-08	vendor	协调披露(≤90d)	L5-33 spell 安装态 .so 改名、DT_NEEDED 改写	安装态与 cert 不一致家族
+C-089	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-34	L5-34	V-02;V-08	vendor	协调披露(≤90d)	L5-34 settings 2.8.11 安装态 .so 改名	安装态与 cert 不一致家族
+C-090	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-35	L5-35	V-02;V-08	vendor	协调披露(≤90d)	L5-35 user_center 安装态 .so 放大	安装态与 cert 不一致家族
+C-091	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-36	L5-36	V-02;V-08	vendor	协调披露(≤90d)	L5-36 verify 安装态 .so 改名放大	安装态与 cert 不一致家族
+C-092	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-37	L5-37	V-02;V-08	vendor	协调披露(≤90d)	L5-37 仅 dump；18 机型 .so 不在盘	安装态与 cert 不一致家族
+C-093	中	integrity	安装态完整性（cert 对账）	数值/作用域	open	L5-38	L5-38	V-02;V-08	vendor	协调披露(≤90d)	L5-38 history 安装态 .so 改名放大	安装态与 cert 不一致家族
+C-095	中	cred	凭据/签名材料	作用域	open	L5-35	L5-35	V-01	vendor	协调披露(≤90d)	L5-35 .so 2 条高熵字面量（用途未知）	凭据/签名面待验证
+C-097	中	cred	凭据/签名材料	作用域	open	L7-04	L7-04	V-01;V-03	vendor	协调披露(≤90d)	L7-04 两条签名函数 secret 来源与位置未知	签名 secret 来源待证
+C-103	中	network	测试开关/明文端点/信任锚	作用域	open	L7-03	L5-16;L7-03	V-06	vendor	协调披露(≤90d)	L7-03 明文 http/corp 域名与 USE_* 开关语义	测试/corp 明文端点与开关语义
+C-010	低	scope	行为/证据口径（低）	过期	open	L0-02	L0-02		doc	内部处理(不披露)	/etc/fstab 根挂载行过期	证据/文档口径
+C-019	低	scope	行为/证据口径（低）	工具错	open	L2-01	L2-01;L2-07		doc	内部处理(不披露)	rootfs.tar 缺 EOF 截断（工具错）	证据/文档口径
+C-020	低	ota	引导/OTA 与恢复	过期	open	L1-04	L1-04	V-03;V-08	vendor	协调披露(低优先,≤90d)	check_ota_version 读旧 swap 路径	OTA 空间检查旧路径
+C-023	低	localperm	本地权限与安全相关工具错	作用域	open	L1-05	L1-05	V-05	doc	内部处理(不披露)	ADB 开关方法归属 JSystemInfoProxy	ADB 方法归属勘误
+C-024	低	scope	行为/证据口径（低）	工具错	open	L1-04	L1-04		doc	内部处理(不披露)	inventory 漏计顶层目录软链	证据/文档口径
+C-026	低	scope	行为/证据口径（低）	作用域	open	L3-05	L3-05		observe	仅观察(不披露)	OpenCV 3.4.3/3.4.15 双栈并存	行为/运行观察
+C-029	低	network	测试开关/明文端点/信任锚	作用域	open	L3-07	L1-04;L3-07	V-07	vendor	协调披露(低优先,≤90d)	CA 信任库快照 148 vs 运行态 149	信任库来源差异
+C-039	低	scope	行为/证据口径（低）	过期/作用域	open	L4-07	L2-04;L4-07		observe	仅观察(不披露)	运行态 ubus.sock 缺失异常	行为/运行观察
+C-040	低	scope	行为/证据口径（低）	作用域	open	L4-03	L4-03		observe	仅观察(不披露)	falcon_events 24 与 fireEvent 调用者 47	行为/运行观察
+C-069	低	scope	行为/证据口径（低）	作用域	open	L5-18	L5-18		observe	仅观察(不披露)	L5-18 points-service 直连 appid 不一致	行为/运行观察
+C-084	低	scope	行为/证据口径（低）	作用域	open	L5-29	L5-29		observe	仅观察(不披露)	L5-29 AiCamera 与 global camera 两套入口	行为/运行观察
+C-100	低	scope	行为/证据口径（低）	作用域	open	L5-16	L5-16;L7-01		doc	内部处理(不披露)	L5-16 /ws/scanner 公开证据 0 命中	证据/文档口径
+C-102	低	network	测试开关/明文端点/信任锚	作用域	open	L7-01	L1-04;L7-01	V-07	exclude_project	不披露(项目期注入)	/etc/hosts 本地覆盖（项目期 MITM 来源未定位）	运行态 hosts 覆盖为项目期改动
+C-001	信息	info	口径/术语/勘误/过期（信息）	数值	open	L6-05	L6-05		doc	内部勘误(不披露)	OCR 行数/标签映射口径差异（23247 vs 23376）	口径/术语/勘误/过期
+C-002	信息	info	口径/术语/勘误/过期（信息）	过期/作用域	open	L6-05	L6-05		doc	内部勘误(不披露)	rk3562.cfg 引用缺失模型档	口径/术语/勘误/过期
+C-003	信息	info	口径/术语/勘误/过期（信息）	过期	open	L6-05	L6-05		doc	内部勘误(不披露)	version.info 记录 md5 与盘上不一致	口径/术语/勘误/过期
+C-005	信息	info	口径/术语/勘误/过期（信息）	术语	open	L5-24	L5-24		doc	内部勘误(不披露)	appName 拍照朗读 vs 常量名 PhotoAlbum	口径/术语/勘误/过期
+C-006	信息	info	口径/术语/勘误/过期（信息）	作用域	open	L3-01	L3-01		doc	内部勘误(不披露)	CSS 具名色 148 vs getColor 映射 145	口径/术语/勘误/过期
+C-007	信息	info	口径/术语/勘误/过期（信息）	口径	open	L3-01	L3-01		doc	内部勘误(不披露)	falcon_export_symbols 19828 统计口径	口径/术语/勘误/过期
+C-009	信息	info	口径/术语/勘误/过期（信息）	工具错	open	L1-01	L1-01		doc	内部勘误(不披露)	preflight 分区块单位 512B vs 1KiB（工具错）	口径/术语/勘误/过期
+C-011	信息	info	口径/术语/勘误/过期（信息）	数值	open	L0-01	L0-01		doc	内部勘误(不披露)	DMC OPP 表 vs 运行态频点	口径/术语/勘误/过期
+C-012	信息	info	口径/术语/勘误/过期（信息）	被否定假说	open	L0-05	L0-05		doc	内部勘误(不披露)	JSCameraProxy 8 方法口径	口径/术语/勘误/过期
+C-013	信息	info	口径/术语/勘误/过期（信息）	过期	open	L0-06	L0-06		doc	内部勘误(不披露)	asound.conf 原盘 vs 运行态	口径/术语/勘误/过期
+C-014	信息	info	口径/术语/勘误/过期（信息）	数值	open	L0-06	L0-06		doc	内部勘误(不披露)	hook_speaker_ctrl 与 pcm 名/音量控件	口径/术语/勘误/过期
+C-015	信息	info	口径/术语/勘误/过期（信息）	作用域	open	L0-10	L0-08;L0-10		doc	内部勘误(不披露)	bes2600_wlan 驱动目录链接 vs insmod	口径/术语/勘误/过期
+C-016	信息	info	口径/术语/勘误/过期（信息）	作用域	open	L0-01	L0-01		doc	内部勘误(不披露)	GPU 节点存在但 disabled	口径/术语/勘误/过期
+C-017	信息	info	口径/术语/勘误/过期（信息）	口径	open	L0-01	L0-01;L0-10		doc	内部勘误(不披露)	DT compatible 计数 169 vs 170	口径/术语/勘误/过期
+C-022	信息	info	口径/术语/勘误/过期（信息）	口径	open	L2-05	L2-05		doc	内部勘误(不披露)	dmesg 与 tick 时钟轴偏移	口径/术语/勘误/过期
+C-025	信息	info	口径/术语/勘误/过期（信息）	口径/措辞	open	L3-01	L3-01;L3-02		doc	内部勘误(不披露)	libfalcon QuickJS 依赖措辞	口径/术语/勘误/过期
+C-027	信息	info	口径/术语/勘误/过期（信息）	口径	open	L3-04	L3-04;L3-08		doc	内部勘误(不披露)	libpcre32 双构建与 SONAME 归一口径	口径/术语/勘误/过期
+C-028	信息	info	口径/术语/勘误/过期（信息）	数值/命名	open	L3-09	L3-09		doc	内部勘误(不披露)	mbed/rockchip 文件名与 SONAME 不一致	口径/术语/勘误/过期
+C-030	信息	info	口径/术语/勘误/过期（信息）	过期/作用域	open	L3-08	L3-08		doc	内部勘误(不披露)	localdict 路径拼写/旧路径	口径/术语/勘误/过期
+C-031	信息	info	口径/术语/勘误/过期（信息）	过期	open	L3-08	L3-08		doc	内部勘误(不披露)	/openccconfig 路径缺失	口径/术语/勘误/过期
+C-032	信息	info	口径/术语/勘误/过期（信息）	作用域	open	L3-08	L3-08		doc	内部勘误(不披露)	icudt56l.dat 消费方未定位	口径/术语/勘误/过期
+C-033	信息	info	口径/术语/勘误/过期（信息）	作用域	open	L3-04	L3-04;L3-08		doc	内部勘误(不披露)	fuzzy_search 符号解析依赖未列 NEEDED	口径/术语/勘误/过期
+C-034	信息	info	口径/术语/勘误/过期（信息）	口径/命名	open	L3-09	L3-09		doc	内部勘误(不披露)	inventory_usr_lib_files 口径（条目非纯文件）	口径/术语/勘误/过期
+C-035	信息	info	口径/术语/勘误/过期（信息）	被否定假说	open	L3-09	L3-09		doc	内部勘误(不披露)	libMobileAPI_SHARED 实为 AAC 库	口径/术语/勘误/过期
+C-036	信息	info	口径/术语/勘误/过期（信息）	口径	open	L4-02	L4-02		doc	内部勘误(不披露)	jsapi_secondary 10 类/122 成员口径	口径/术语/勘误/过期
+C-037	信息	info	口径/术语/勘误/过期（信息）	术语/勘误	open	L4-02	L0-10;L4-02		doc	内部勘误(不披露)	JScreenCastProxy 类名勘误	口径/术语/勘误/过期
+C-038	信息	info	口径/术语/勘误/过期（信息）	数值/口径	open	L4-04	L3-01;L4-03;L4-04		doc	内部勘误(不披露)	jq 模块 69→68/67 口径	口径/术语/勘误/过期
+C-041	信息	info	口径/术语/勘误/过期（信息）	术语/数值	open	L5-24	L5-02;L5-03;L5-07;L5-24;L5-31;L5-35		doc	内部勘误(不披露)	appid 与名称配对口径	口径/术语/勘误/过期
+C-042	信息	info	口径/术语/勘误/过期（信息）	数值/口径	open	L5-00	L3-02;L4-05;L5-00		doc	内部勘误(不披露)	quickjs framework js.bin 5 vs 6	口径/术语/勘误/过期
+C-043	信息	info	口径/术语/勘误/过期（信息）	过期/作用域	open	L5-01	L5-01		doc	内部勘误(不披露)	cloudmusic 固定路径 vs 实际 data 目录	口径/术语/勘误/过期
+C-066	信息	info	口径/术语/勘误/过期（信息）	过期/作用域	open	L5-12	L5-12		doc	内部勘误(不披露)	L5-12 固定 db 路径 vs 实际 data 目录	口径/术语/勘误/过期
+C-067	信息	info	口径/术语/勘误/过期（信息）	口径	open	L5-10	L5-00;L5-10		doc	内部勘误(不披露)	L5-10 依赖图双口径（0 vs 1 边）	口径/术语/勘误/过期
+C-068	信息	info	口径/术语/勘误/过期（信息）	口径	裁定	L5-12	L5-00;L5-12		doc	内部勘误(不披露)	L5-12 size_kb du 口径 vs 文件字节	口径/术语/勘误/过期
+C-070	信息	info	口径/术语/勘误/过期（信息）	过期/作用域	open	L5-18	L5-18		doc	内部勘误(不披露)	L5-18 picturePath 模板路径过期	口径/术语/勘误/过期
+C-082	信息	info	口径/术语/勘误/过期（信息）	术语	open	L5-29	L4-06;L5-29		doc	内部勘误(不披露)	L5-29 appName 英语写作 vs 写作指导	口径/术语/勘误/过期
+C-085	信息	info	口径/术语/勘误/过期（信息）	数值/作用域	open	L6-07	L3-08;L6-07		doc	内部勘误(不披露)	L3-08 patch .dat 37 vs 35	口径/术语/勘误/过期
+C-086	信息	info	口径/术语/勘误/过期（信息）	作用域	open	L6-07	L3-08;L6-07		doc	内部勘误(不披露)	L3-08 117 项分类补全（11 项非 .dat）	口径/术语/勘误/过期
+C-098	信息	info	口径/术语/勘误/过期（信息）	数值/作用域	open	L7-04	L4-07;L7-04		doc	内部勘误(不披露)	L7-04 ubus 接收主题 4 vs L4-07 文字 5	口径/术语/勘误/过期
+C-099	信息	info	口径/术语/勘误/过期（信息）	数值	open	L5-22	L5-22;L7-01		doc	内部勘误(不披露)	L5-22 api_paths 20 vs 19	口径/术语/勘误/过期
+C-101	信息	info	口径/术语/勘误/过期（信息）	口径	open	L7-01	L5-09;L7-01		doc	内部勘误(不披露)	L5-09 api_paths 30 含 4 条本地串	口径/术语/勘误/过期

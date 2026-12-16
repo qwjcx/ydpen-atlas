@@ -1,0 +1,80 @@
+L6-06 · conf.json 全文（2,294 B，sha256 b11df4bb854040beb38043c78598b2ba27605380fb39e12637217863007f44d6）
+来源：oem/YoudaoDictPen/output/vhuman/conf.json（服务器只读 cat；与 inventory.json 哈希一致）。
+注：以下为文件原文，未改动。
+-----BEGIN conf.json-----
+{
+  "system": {
+    "am_thread_num": "3",
+    "log_level": "info",
+    "options": [
+    ]
+  },
+
+  "models": [
+    {
+      "name": "wenet-quant-12elayers",
+      "lang": "cn",
+      "model_type": "pipeline",
+      "normalize_model_file": "model-weight-hash.npz",
+      "ctc_model_file": "model-weight-hash.npz",
+      "encoder_model_file": "model-weight-hash.npz",
+      "decoder_model_file": "model-weight-hash.npz",
+      "encoder_extra_cnn_model_rootdir": "cnnblock",
+      "words_file": "words.txt",
+      "output_interface_format": "zhushou",
+      "options":[
+        {"n":"quant","v":"true"},
+        {"n":"do_rehash_keys","v":"true"},
+        {"n":"beam","v":"4"},
+        {"n":"layers","v":"12"},
+        {"n":"right_chunk_size","v":"0"},
+        {"n":"hdim","v":"256"},
+        {"n":"sosid","v":"11638"},
+        {"n":"eosid","v":"11638"},
+        {"n":"ctc_weight","v":"0.5"},
+        {"n":"num_bins","v":"80"},
+        {"n":"sample_rate","v":"16000"},
+        {"n":"max_cache_chunk_size","v":"80"},
+        {"n":"feat_left_ctx","v":"3"},
+        {"n":"feat_chunk_size","v":"64"},
+        {"n":"encoder_use_extra_cnn_model","v":"true"},
+        {"n":"search_type","v":"ctc"},
+        {"n":"do_rescore","v":"false"},
+        {"n":"do_decoder","v":"false"},
+        {"n":"do_hotwords","v":"false"},
+        {"n":"ffn_active_fun","v":"gelu"},
+        {"n":"decoder_ffn_active_fun","v":"relu"},
+        {"n":"decoder_subsampling","v":"true"}
+      ],
+      "video_stage": [
+        {"n":"debug", "v":"false"},
+        {"n":"modeltype", "v":"rknn"},
+        {"n":"wav2lip_model_file", "v":"vhuman_96x96_fp16.rknn"},
+        {"n":"frame_weight_file", "v":"frames_weight_h256_w256.npz"},
+        {"n":"mel_input_shape", "v":"1x1x256x4"},
+        {"n":"img_input_shape", "v":"1x6x96x96"},
+        {"n":"output_shape", "v":"1x3x96x96"},
+        {"n":"max_batch", "v":"1"},
+        {"n":"infer_input_img_size", "v":"96"},
+        {"n":"start_push_min_wait_ms", "v":"500"}
+      ],
+      "rtmp_stage": [
+        {"n":"debug", "v":"false"},
+        {"n":"workers_num", "v":"2"},
+        {"n":"video_pusher_img_width", "v":"256"},
+        {"n":"video_pusher_img_height", "v":"256"},
+        {"n":"destroy_delay_millsec", "v":"500"},
+        {"n":"movie_quality_crf", "v":"15"}
+      ]
+    }
+  ]
+}
+-----END conf.json-----
+
+结构注释（本卡口径）：
+- 顶层 system（am_thread_num="3", log_level="info", options=[]）。
+- models 长度 1；name=wenet-quant-12elayers；model_type=pipeline；lang=cn；output_interface_format=zhushou。
+- 模型文件引用：normalize/ctc/encoder/decoder 四键均指 model-weight-hash.npz；encoder_extra_cnn_model_rootdir=cnnblock；words_file=words.txt（盘上 vhuman/ 下缺失）。
+- options 22 项：quant=true, do_rehash_keys=true, layers=12, hdim=256, beam=4, num_bins=80, sample_rate=16000, sosid=eosid=11638, ctc_weight=0.5, max_cache_chunk_size=80, feat_left_ctx=3, feat_chunk_size=64, encoder_use_extra_cnn_model=true, search_type=ctc, do_rescore=false, do_decoder=false, do_hotwords=false, ffn_active_fun=gelu, decoder_ffn_active_fun=relu, decoder_subsampling=true, right_chunk_size=0。
+- video_stage 10 项：modeltype=rknn, wav2lip_model_file=vhuman_96x96_fp16.rknn, frame_weight_file=frames_weight_h256_w256.npz, mel_input_shape=1x1x256x4, img_input_shape=1x6x96x96, output_shape=1x3x96x96, max_batch=1, infer_input_img_size=96, start_push_min_wait_ms=500, debug=false。
+- rtmp_stage 6 项：debug=false, workers_num=2, video_pusher_img_width=256, video_pusher_img_height=256, destroy_delay_millsec=500, movie_quality_crf=15。

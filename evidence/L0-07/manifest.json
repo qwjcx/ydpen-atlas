@@ -1,0 +1,108 @@
+{
+  "bucket": "L0-07",
+  "title": "传感器与按键",
+  "rubric": "C",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-16T00:54:45+08:00",
+  "capture_condition": "运行态只读探针：RK3562_Orange_V0（Rockchip RK3562 ORANGE LP4 V10 Board），Linux 5.10.160 aarch64，uptime 9116.23s，root 只读 SSH（2222）执行 probe_inputs.sh；未写设备、未写 sysfs、未注入事件；exit 0。快照侧原料为 fw_dump/meta/dmesg.txt 与 inventory.json（SNAP-2026-12-15）。",
+  "replay_command": "Get-Content -Raw probe_inputs.sh | ssh -i <key> -p 2222 root@<pen-ip> \"sh -s\" > out1_pen_probe.txt  (cwd=evidence/L0-07)",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+  "redaction": "无设备 SN、无完整密钥、无本机绝对路径、无内网 IP；未采集主机名；设备内路径原样保留。",
+  "notes": [
+    "rawtree 二进制副本仅用于本地哈希核对与字符串提取，未保留在证据目录。",
+    "live dmesg ring 已回绕：启动期 input/hyn/gsensor 行以 out2（快照 dmesg）为准。",
+    "设备自带 evtest --query 负向对照失败，已弃用。"
+  ],
+  "entries": [
+    {
+      "id": "E-4aee8c939df5",
+      "sha256": "4aee8c939df5a81f51c2f32b7c8f555fd4e999ba38ad08bb3381e3f8d7eb1775",
+      "path": "evidence/L0-07/EVIDENCE.md",
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "本桶证据说明：条件、文件清单、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-3d0b9529a247",
+      "sha256": "3d0b9529a24731c3c013cc50e79ee650b0c11bb2ff150421d9566c4b903b0d8c",
+      "path": "evidence/L0-07/extract_strings.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "生成 out6 的脚本（需 rawtree 副本；路径相对脚本推导）"
+    },
+    {
+      "id": "E-5848038a541c",
+      "sha256": "5848038a541ce815b1776bd3356b08b7a9e4bd9cc76fcd1b20fc52c216c60b49",
+      "path": "evidence/L0-07/gen_snapshot_outputs.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "生成 out2–out5 的脚本（需 rawtree 副本与 fw_dump；路径相对脚本推导）"
+    },
+    {
+      "id": "E-95437171ff00",
+      "sha256": "95437171ff0018f031a3b00965ddd406f4eef22f20fd086a1989f58a25ad5781",
+      "path": "evidence/L0-07/out1_pen_probe.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针输出（2026-12-16 00:54 CST，RK3562_Orange_V0，只读）：10 个 input/event、DT 数值、sysfs、power_supply、fd 占用、gsensor 运行日志"
+    },
+    {
+      "id": "E-05dafb6513bb",
+      "sha256": "05dafb6513bb7fee8cb20c2ec3125758a6fadfcb29ba1842534e722621056537",
+      "path": "evidence/L0-07/out2_snapshot_dmesg_filter.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "快照 meta/dmesg.txt 过滤摘录 237/3574 行：input 注册、led_control/hall、HYN touch、MIR3DA gsensor、rk817 充电/电池"
+    },
+    {
+      "id": "E-79c49899ec3d",
+      "sha256": "79c49899ec3ddcfa2acc23ec8e2475d6468e45469bf3cac03bc92c3df696f250",
+      "path": "evidence/L0-07/out3_inventory_relevant.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "inventory.json 中 L0-07 相关文件的类型/大小/mode/sha256 表"
+    },
+    {
+      "id": "E-0fbbf3aa8ff7",
+      "sha256": "0fbbf3aa8ff767be2edac9e4e5bc91025c72d70f12f4509af19405a8a244f437",
+      "path": "evidence/L0-07/out4_snapshot_configs_scripts.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "快照配置与脚本逐字节原文：input-event-daemon_Orange.conf、S99、input-event-handle、runGsorChger、runLcdEsd、S40/load_module.sh 等"
+    },
+    {
+      "id": "E-04e8038c370e",
+      "sha256": "04e8038c370ea5c0c3eac1aaae4b3b7ce7509238878094edf148381f78b84499",
+      "path": "evidence/L0-07/out5_hal_config_excerpts.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "HAL 配置摘录：hal_key_config/hal_led_config/input_subsytem_monitor_config 的 Orange 条目、volume/hall 板型对照与计数"
+    },
+    {
+      "id": "E-292c84039253",
+      "sha256": "292c8403925314d973b97060e5927c8e973a622d4222dc871f4e25d542afbd4f",
+      "path": "evidence/L0-07/out6_binary_strings.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "10 个二进制/内核模块的 sha256（与 inventory 一致）与过滤字符串：input-event-daemon/hal-*/input_subsytem_monitor/send_event/libydhal_devices.so/*.ko"
+    },
+    {
+      "id": "E-9e21c1884b5e",
+      "sha256": "9e21c1884b5ee3972bda3f4172ac9859df67c7add6ce86950e794d921be07e3c",
+      "path": "evidence/L0-07/probe_inputs.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读探针脚本（输入设备/DT/sysfs/电源/中断/fd/dmesg 过滤）"
+    }
+  ]
+}

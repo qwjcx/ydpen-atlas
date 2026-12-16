@@ -1,0 +1,57 @@
+=== PID 343 SoundPlayer maps (audio-related) ===
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libspeex.so.1.5.1
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydhal_ota.so
+=== PID 780 SoundRecord maps (audio-related) ===
+/oem/YoudaoDictPen/output/libs/libyasr2.so
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/usr/lib/alsa-lib/libasound_module_rate_speexrate.so
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libspeex.so.1.5.1
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydhal_ota.so
+=== /proc/343/maps total unique ===
+94
+=== /proc/780/maps total unique ===
+94
+=== SoundPlayer log: any open/play lines ===
+1:12-15 22:22:51.800492 WARN   343:548622209056 [SoundPlayer] [main] SoundPlayer startup
+33:12-15 22:22:51.831247 WARN   343:548622209056 [SoundPlayer] [main] SoundPlayer startup : 1797344571797
+35:12-15 22:22:51.840104 WARN   343:548622209056 [SoundPlayer] [main] SoundPlayer startup complete : 1797344571839
+37:12-15 22:22:51.840322 WARN   343:548622209056 [SoundPlayer] [main] SoundPlayer startup time : 42
+39:12-15 22:22:58.144073 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call headSetStatusChanged==action=nType=0strMacAddress
+41:12-15 22:45:54.298846 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+58:12-15 22:45:56.088965 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+74:12-15 22:51:50.575463 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+90:12-15 22:51:50.719745 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+106:12-15 22:52:02.642061 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+122:12-15 22:52:35.079063 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+138:12-15 22:52:35.093075 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+154:12-15 22:52:35.128720 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+170:12-15 22:52:35.174331 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+186:12-15 23:22:24.437931 WARN   343:548500126720 [YSoundPlayer] [dataPlayResultMonitor] @@@@ ubus call YSOUNDPLAYER->stop()
+=== SoundRecord log: Audio open lines (all) ===
+163:(hal-audio:youdao_hal_audio_open:1669)Audio open : plug:mic_and_ref!
+166:(hal-audio:youdao_hal_audio_set_params:1418)chunk_size:2000,buffer_size=8000
+167:(hal-audio:youdao_hal_audio_open:1977)exit done!12-15 22:51:51.041443 WARN   780:547875765376 [YSpeechShortAsr] [onConnected] =lw==call=onConnected
+812:(hal-audio:do_device_close:2008)close audio entry!
+815:(hal-audio:do_device_close:2029)close audio exit
+816:(hal-audio:do_device_close:2153)done exit!
+817:(hal-audio:youdao_hal_audio_close:2249)exit done!
+=== /proc/343/sec? no; /proc/343/status Threads ===
+/proc/343/status:VmRSS:	   13112 kB
+/proc/343/status:Threads:	10
+/proc/780/status:VmRSS:	  111608 kB
+/proc/780/status:Threads:	20
+=== dev/shm sem list ===
+sh: redir error

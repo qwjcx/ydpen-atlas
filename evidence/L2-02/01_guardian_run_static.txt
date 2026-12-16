@@ -1,0 +1,345 @@
+# guardian_run static analysis (replay)
+# reader: analyze_guardian.py; input_bytes=10016 sha256=ed0c397fe3de65bb4c81f889ec1b0d3da58a3aff47f2cdc632ac9e0cf0b5535d
+## ELF_HEADER
+class=2 (2=ELF64) data=1 (1=LE) osabi=0
+type=3 machine=183(AArch64) entry=0xc80 phnum=9 shnum=25 flags=0x0
+## SECTIONS
+  .interp          addr=0x00238 off=0x00238 size=    27 flags=0x2
+  .note.ABI-tag    addr=0x00254 off=0x00254 size=    32 flags=0x2
+  .hash            addr=0x00278 off=0x00278 size=   168 flags=0x2
+  .gnu.hash        addr=0x00320 off=0x00320 size=    28 flags=0x2
+  .dynsym          addr=0x00340 off=0x00340 size=   552 flags=0x2
+  .dynstr          addr=0x00568 off=0x00568 size=   288 flags=0x2
+  .gnu.version     addr=0x00688 off=0x00688 size=    46 flags=0x2
+  .gnu.version_r   addr=0x006b8 off=0x006b8 size=    80 flags=0x2
+  .rela.dyn        addr=0x00708 off=0x00708 size=   264 flags=0x2
+  .rela.plt        addr=0x00810 off=0x00810 size=   360 flags=0x42
+  .init            addr=0x00978 off=0x00978 size=    24 flags=0x6
+  .plt             addr=0x00990 off=0x00990 size=   272 flags=0x6
+  .text            addr=0x00ac0 off=0x00ac0 size=   704 flags=0x6
+  .fini            addr=0x00d80 off=0x00d80 size=    20 flags=0x6
+  .rodata          addr=0x00d94 off=0x00d94 size=   201 flags=0x2
+  .eh_frame_hdr    addr=0x00e60 off=0x00e60 size=    60 flags=0x2
+  .eh_frame        addr=0x00ea0 off=0x00ea0 size=   188 flags=0x2
+  .init_array      addr=0x11d08 off=0x01d08 size=     8 flags=0x3
+  .fini_array      addr=0x11d10 off=0x01d10 size=     8 flags=0x3
+  .dynamic         addr=0x11d18 off=0x01d18 size=   528 flags=0x3
+  .got             addr=0x11f28 off=0x01f28 size=   216 flags=0x3
+  .data            addr=0x12000 off=0x02000 size=    16 flags=0x3
+  .bss             addr=0x12010 off=0x02010 size=     8 flags=0x3
+  .shstrtab        addr=0x00000 off=0x02010 size=   206 flags=0x0
+## DYNSYM (imports)
+  fputs                        bind=1 type=2 shndx=0 value=0x0 size=0
+  exit                         bind=1 type=2 shndx=0 value=0x0 size=0
+  __libc_start_main            bind=1 type=2 shndx=0 value=0x0 size=0
+  _ITM_deregisterTMCloneTable  bind=2 type=0 shndx=0 value=0x0 size=0
+  __cxa_finalize               bind=2 type=2 shndx=0 value=0x0 size=0
+  stderr                       bind=1 type=1 shndx=0 value=0x0 size=0
+  fork                         bind=1 type=2 shndx=0 value=0x0 size=0
+  stdout                       bind=1 type=1 shndx=0 value=0x0 size=0
+  memset                       bind=1 type=2 shndx=0 value=0x0 size=0
+  sleep                        bind=1 type=2 shndx=0 value=0x0 size=0
+  __stack_chk_fail             bind=1 type=2 shndx=0 value=0x0 size=0
+  sigaction                    bind=1 type=2 shndx=0 value=0x0 size=0
+  __gmon_start__               bind=2 type=0 shndx=0 value=0x0 size=0
+  __stack_chk_guard            bind=1 type=1 shndx=0 value=0x0 size=0
+  abort                        bind=1 type=2 shndx=0 value=0x0 size=0
+  execvp                       bind=1 type=2 shndx=0 value=0x0 size=0
+  wait                         bind=1 type=2 shndx=0 value=0x0 size=0
+  _ITM_registerTMCloneTable    bind=2 type=0 shndx=0 value=0x0 size=0
+  __errno_location             bind=1 type=2 shndx=0 value=0x0 size=0
+  fprintf                      bind=1 type=2 shndx=0 value=0x0 size=0
+## DYNAMIC (NEEDED / FLAGS)
+  NEEDED     libc.so.6
+  NEEDED     ld-linux-aarch64.so.1
+  0xc        0x978
+  0xd        0xd80
+  0x19       0x11d08
+  0x1b       0x8
+  0x1a       0x11d10
+  0x1c       0x8
+  HASH       0x278
+  0x6ffffef5 0x320
+  STRTAB     0x568
+  SYMTAB     0x340
+  0xa        0x120
+  0xb        0x18
+  0x15       0x0
+  PLTGOT     0x11f28
+  PLTRELSZ   0x168
+  0x14       0x7
+  JMPREL     0x810
+  RELA       0x708
+  0x8        0x108
+  0x9        0x18
+  BIND_NOW   0x0
+  FLAGS_1    0x8000001
+  0x6ffffffe 0x6b8
+  0x6fffffff 0x2
+  0x6ffffff0 0x688
+  0x6ffffff9 0x4
+  NULL
+## RELOCS (GOT slot -> symbol)
+  0x11d08 RELATIVE+0xd7c
+  0x11d10 RELATIVE+0xd34
+  0x11f40 fputs
+  0x11f48 exit
+  0x11f50 __libc_start_main
+  0x11f58 __cxa_finalize
+  0x11f60 fork
+  0x11f68 memset
+  0x11f70 sleep
+  0x11f78 __stack_chk_fail
+  0x11f80 sigaction
+  0x11f88 __gmon_start__
+  0x11f90 abort
+  0x11f98 execvp
+  0x11fa0 wait
+  0x11fa8 __errno_location
+  0x11fb0 fprintf
+  0x11fc0 _ITM_deregisterTMCloneTable
+  0x11fc8 __cxa_finalize
+  0x11fd0 stderr
+  0x11fd8 stdout
+  0x11fe0 __gmon_start__
+  0x11fe8 __stack_chk_guard
+  0x11ff0 RELATIVE+0xac0
+  0x11ff8 _ITM_registerTMCloneTable
+  0x12008 RELATIVE+0x12008
+## PLT_STUBS (stub addr -> libc symbol)
+  0x0994 GOT 0x11f38
+  0x09b0 fputs
+  0x09c0 exit
+  0x09d0 __libc_start_main
+  0x09e0 __cxa_finalize
+  0x09f0 fork
+  0x0a00 memset
+  0x0a10 sleep
+  0x0a20 __stack_chk_fail
+  0x0a30 sigaction
+  0x0a40 __gmon_start__
+  0x0a50 abort
+  0x0a60 execvp
+  0x0a70 wait
+  0x0a80 __errno_location
+  0x0a90 fprintf
+## TEXT_DISASM (176 insns, 0xac0..0xd80)
+  0x0ac0: stp     x29, x30, [sp, #-0xe0]!
+  0x0ac4: mov     x2, #0x90
+  0x0ac8: mov     x29, sp
+  0x0acc: stp     x19, x20, [sp, #0x10]
+  0x0ad0: mov     w20, w0
+  0x0ad4: adrp    x0, #0x11000
+  0x0ad8: stp     x21, x22, [sp, #0x20]
+  0x0adc: mov     x19, x1
+  0x0ae0: ldr     x0, [x0, #0xfe8]
+  0x0ae4: ldr     x1, [x0]
+  0x0ae8: str     x1, [sp, #0xd8]
+  0x0aec: mov     x1, #0
+  0x0af0: add     x0, sp, #0x48
+  0x0af4: bl      #0xa00   ; call memset
+  0x0af8: mov     x0, #1
+  0x0afc: add     x1, sp, #0x40
+  0x0b00: mov     x2, #0
+  0x0b04: str     x0, [sp, #0x40]
+  0x0b08: mov     w0, #0xd
+  0x0b0c: bl      #0xa30   ; call sigaction
+  0x0b10: cmp     w20, #1
+  0x0b14: b.gt    #0xb4c   ; -> 0xb4c
+  0x0b18: adrp    x20, #0x11000
+  0x0b1c: adrp    x0, #0
+  0x0b20: add     x0, x0, #0xd98
+  0x0b24: ldr     x20, [x20, #0xfd0]
+  0x0b28: ldr     x1, [x20]
+  0x0b2c: bl      #0x9b0   ; call fputs
+  0x0b30: ldr     x2, [x19]
+  0x0b34: adrp    x1, #0
+  0x0b38: add     x1, x1, #0xdc5
+  0x0b3c: ldr     x0, [x20]
+  0x0b40: bl      #0xa90   ; call fprintf
+  0x0b44: mov     w0, #0
+  0x0b48: bl      #0x9c0   ; call exit
+  0x0b4c: bl      #0x9f0   ; call fork
+  0x0b50: cmp     w0, #0
+  0x0b54: b.ge    #0xb90   ; -> 0xb90
+  0x0b58: adrp    x0, #0x11000
+  0x0b5c: ldr     x0, [x0, #0xfd0]
+  0x0b60: ldr     x1, [x0]
+  0x0b64: adrp    x0, #0
+  0x0b68: add     x0, x0, #0xdda
+  0x0b6c: bl      #0x9b0   ; call fputs
+  0x0b70: adrp    x0, #0x11000
+  0x0b74: ldr     x0, [x0, #0xfe8]
+  0x0b78: ldr     x2, [sp, #0xd8]
+  0x0b7c: ldr     x1, [x0]
+  0x0b80: subs    x2, x2, x1
+  0x0b84: mov     x1, #0
+  0x0b88: b.eq    #0xc50   ; -> 0xc50
+  0x0b8c: bl      #0xa20   ; call __stack_chk_fail
+  0x0b90: b.ne    #0xbc4   ; -> 0xbc4
+  0x0b94: adrp    x0, #0x11000
+  0x0b98: mov     x20, x19
+  0x0b9c: adrp    x1, #0
+  0x0ba0: add     x1, x1, #0xdf2
+  0x0ba4: ldr     x0, [x0, #0xfd8]
+  0x0ba8: ldr     x2, [x20, #8]!
+  0x0bac: ldr     x0, [x0]
+  0x0bb0: bl      #0xa90   ; call fprintf
+  0x0bb4: ldr     x0, [x19, #8]
+  0x0bb8: mov     x1, x20
+  0x0bbc: bl      #0xa60   ; call execvp
+  0x0bc0: b       #0xb70   ; -> 0xb70
+  0x0bc4: adrp    x21, #0x11000
+  0x0bc8: add     x22, sp, #0x3c
+  0x0bcc: mov     x0, x22
+  0x0bd0: str     wzr, [sp, #0x3c]
+  0x0bd4: bl      #0xa70   ; call wait
+  0x0bd8: adrp    x20, #0
+  0x0bdc: add     x20, x20, #0xe04
+  0x0be0: sxtw    x2, w0
+  0x0be4: ldr     x21, [x21, #0xfd0]
+  0x0be8: cmn     x2, #1
+  0x0bec: b.eq    #0xc10   ; -> 0xc10
+  0x0bf0: ldr     w3, [sp, #0x3c]
+  0x0bf4: mov     x1, x20
+  0x0bf8: ldr     x0, [x21]
+  0x0bfc: bl      #0xa90   ; call fprintf
+  0x0c00: bl      #0xa80   ; call __errno_location
+  0x0c04: ldr     w0, [x0]
+  0x0c08: cmp     w0, #0xa
+  0x0c0c: b.ne    #0xc38   ; -> 0xc38
+  0x0c10: adrp    x0, #0x11000
+  0x0c14: adrp    x1, #0
+  0x0c18: add     x1, x1, #0xe23
+  0x0c1c: ldr     x0, [x0, #0xfd8]
+  0x0c20: ldr     x2, [x19, #8]
+  0x0c24: ldr     x0, [x0]
+  0x0c28: bl      #0xa90   ; call fprintf
+  0x0c2c: mov     x1, x19
+  0x0c30: ldr     x0, [x19]
+  0x0c34: b       #0xbbc   ; -> 0xbbc
+  0x0c38: mov     w0, #1
+  0x0c3c: bl      #0xa10   ; call sleep
+  0x0c40: mov     x0, x22
+  0x0c44: bl      #0xa70   ; call wait
+  0x0c48: sxtw    x2, w0
+  0x0c4c: b       #0xbe8   ; -> 0xbe8
+  0x0c50: mov     w0, #0
+  0x0c54: ldp     x19, x20, [sp, #0x10]
+  0x0c58: ldp     x21, x22, [sp, #0x20]
+  0x0c5c: ldp     x29, x30, [sp], #0xe0
+  0x0c60: ret     
+  0x0c64: nop     
+  0x0c68: nop     
+  0x0c6c: nop     
+  0x0c70: nop     
+  0x0c74: nop     
+  0x0c78: nop     
+  0x0c7c: nop     
+  0x0c80: nop     
+  0x0c84: mov     x29, #0
+  0x0c88: mov     x30, #0
+  0x0c8c: mov     x5, x0
+  0x0c90: ldr     x1, [sp]
+  0x0c94: add     x2, sp, #8
+  0x0c98: mov     x6, sp
+  0x0c9c: adrp    x0, #0x11000
+  0x0ca0: ldr     x0, [x0, #0xff0]
+  0x0ca4: mov     x3, #0
+  0x0ca8: mov     x4, #0
+  0x0cac: bl      #0x9d0   ; call __libc_start_main
+  0x0cb0: bl      #0xa50   ; call abort
+  0x0cb4: adrp    x0, #0x11000
+  0x0cb8: ldr     x0, [x0, #0xfe0]
+  0x0cbc: cbz     x0, #0xcc4
+  0x0cc0: b       #0xa40   ; -> 0xa40
+  0x0cc4: ret     
+  0x0cc8: adrp    x0, #0x12000
+  0x0ccc: add     x0, x0, #0x10
+  0x0cd0: adrp    x1, #0x12000
+  0x0cd4: add     x1, x1, #0x10
+  0x0cd8: cmp     x1, x0
+  0x0cdc: b.eq    #0xcf4   ; -> 0xcf4
+  0x0ce0: adrp    x1, #0x11000
+  0x0ce4: ldr     x1, [x1, #0xfc0]
+  0x0ce8: cbz     x1, #0xcf4
+  0x0cec: mov     x16, x1
+  0x0cf0: br      x16
+  0x0cf4: ret     
+  0x0cf8: adrp    x0, #0x12000
+  0x0cfc: add     x0, x0, #0x10
+  0x0d00: adrp    x1, #0x12000
+  0x0d04: add     x1, x1, #0x10
+  0x0d08: sub     x1, x1, x0
+  0x0d0c: mov     x2, #2
+  0x0d10: asr     x1, x1, #3
+  0x0d14: sdiv    x1, x1, x2
+  0x0d18: cbz     x1, #0xd30
+  0x0d1c: adrp    x2, #0x11000
+  0x0d20: ldr     x2, [x2, #0xff8]
+  0x0d24: cbz     x2, #0xd30
+  0x0d28: mov     x16, x2
+  0x0d2c: br      x16
+  0x0d30: ret     
+  0x0d34: stp     x29, x30, [sp, #-0x20]!
+  0x0d38: mov     x29, sp
+  0x0d3c: str     x19, [sp, #0x10]
+  0x0d40: adrp    x19, #0x12000
+  0x0d44: ldrb    w0, [x19, #0x10]
+  0x0d48: cbnz    w0, #0xd70
+  0x0d4c: adrp    x0, #0x11000
+  0x0d50: ldr     x0, [x0, #0xfc8]
+  0x0d54: cbz     x0, #0xd64
+  0x0d58: adrp    x0, #0x12000
+  0x0d5c: ldr     x0, [x0, #8]
+  0x0d60: bl      #0x9e0   ; call __cxa_finalize
+  0x0d64: bl      #0xcc8   ; call 0xcc8
+  0x0d68: mov     w0, #1
+  0x0d6c: strb    w0, [x19, #0x10]
+  0x0d70: ldr     x19, [sp, #0x10]
+  0x0d74: ldp     x29, x30, [sp], #0x20
+  0x0d78: ret     
+  0x0d7c: b       #0xcf8   ; -> 0xcf8
+## CALLS (bl in .text)
+  0x0af4 -> 0x0a00 memset
+  0x0b0c -> 0x0a30 sigaction
+  0x0b2c -> 0x09b0 fputs
+  0x0b40 -> 0x0a90 fprintf
+  0x0b48 -> 0x09c0 exit
+  0x0b4c -> 0x09f0 fork
+  0x0b6c -> 0x09b0 fputs
+  0x0b8c -> 0x0a20 __stack_chk_fail
+  0x0bb0 -> 0x0a90 fprintf
+  0x0bbc -> 0x0a60 execvp
+  0x0bd4 -> 0x0a70 wait
+  0x0bfc -> 0x0a90 fprintf
+  0x0c00 -> 0x0a80 __errno_location
+  0x0c28 -> 0x0a90 fprintf
+  0x0c3c -> 0x0a10 sleep
+  0x0c44 -> 0x0a70 wait
+  0x0cac -> 0x09d0 __libc_start_main
+  0x0cb0 -> 0x0a50 abort
+  0x0d60 -> 0x09e0 __cxa_finalize
+  0x0d64 -> 0x0cc8 (internal)
+## CONTROL_FLOW in main body 0xac0..0xc64
+  0x0b10: cmp      w20, #1 -> 0x1
+  0x0b14: b.gt     #0xb4c -> 0xb4c
+  0x0b50: cmp      w0, #0 -> 0x0
+  0x0b54: b.ge     #0xb90 -> 0xb90
+  0x0b88: b.eq     #0xc50 -> 0xc50
+  0x0b90: b.ne     #0xbc4 -> 0xbc4
+  0x0bc0: b        #0xb70 -> 0xb70
+  0x0be8: cmn      x2, #1 -> 0x1
+  0x0bec: b.eq     #0xc10 -> 0xc10
+  0x0c08: cmp      w0, #0xa -> 0xa
+  0x0c0c: b.ne     #0xc38 -> 0xc38
+  0x0c34: b        #0xbbc -> 0xbbc
+  0x0c4c: b        #0xbe8 -> 0xbe8
+  0x0c60: ret      
+## RODATA_STRINGS
+  0x0d98 'This is daemon for spawning, please re run:'
+  0x0dc5 '        %s cmd args'
+  0x0dda 'fork new thread error!'
+  0x0df2 '[%s] will start!'
+  0x0e04 'Child pid = %ld exit code=%d.'
+  0x0e23 'Success for waitting for child to exit, then spawn [%s]!'

@@ -1,0 +1,256 @@
+{
+ "bucket": "L4-07",
+ "title": "IPC线程模型",
+ "rubric": "B",
+ "snapshot": "SNAP-2026-12-15",
+ "generated_at": "2026-12-16",
+ "capture": {
+  "static": "server rootfs_x（SNAP-2026-12-15 system_a.img 解包）；python3.12 + pyelftools + capstone；1068 个非符号链接 ELF 解析（12 个解析失败）",
+  "runtime": "只读探针 2026-12-16 04:33–04:42 CST（设备时间；uptime 22233–22749 s）：/proc 状态/线程/maps/fd、/proc/net/unix、/dev/shm、/proc/sysvipc、ubus list",
+  "note": "运行证据为单次只读窗口；未做受控 IPC 实验、strace、抓包"
+ },
+ "redaction": "无完整 SN/密钥/本机绝对路径/设备 IP/构建路径；ELF rpath 值替为 <build-path-redacted>；sysconfig-manager cmdline 省略",
+ "address_rule": "证据 ID = E-<sha256[:12]>，sha256 为文件整文件哈希；path 相对仓库根",
+ "evidence": [
+  {
+   "id": "E-36f0daffec30",
+   "sha256": "36f0daffec30337a160b64a39865dd5ba8dbfff824bcc26bac171609beca711b",
+   "bytes": 26744,
+   "path": "evidence/L4-07/01_live_probe.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "只读探针 2026-12-16 04:33 CST：17 库哈希、23 进程 status/信号/线程/maps/fd、unix socket、SysV IPC、/dev/shm、ubus list"
+  },
+  {
+   "id": "E-00c82824a47c",
+   "sha256": "00c82824a47c34d32b68a5b54818eb4675ee9526cf31a67cefaece138a739d8b",
+   "bytes": 1739,
+   "path": "evidence/L4-07/01b_live_confirm.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "04:35 CST 复核：/run/ubus 无 ubus.sock、ubus list 失败、ubusd 146 fd 列表"
+  },
+  {
+   "id": "E-5713180f6088",
+   "sha256": "5713180f60889df9bef2e28051a9e543bf99f4106c0c036cd1fcdae5a63bdfeb",
+   "bytes": 413521,
+   "path": "evidence/L4-07/02_static_ipc_elf.json",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "23 文件 ELF 元数据/哈希/NEEDED/dynsym/字符串 + 全树 1068 ELF 反依赖"
+  },
+  {
+   "id": "E-fa212a03ba85",
+   "sha256": "fa212a03ba85dabdc68f774dfb0757b12fbe9062dea7d7669075f8f3d5e35fc2",
+   "bytes": 2940,
+   "path": "evidence/L4-07/03_live_maps_threads.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "04:41 CST 复核：164 进程/283 线程、关键进程线程数、映射 IPC 库的进程"
+  },
+  {
+   "id": "E-befad118db30",
+   "sha256": "befad118db30c693dc7067f437bf97547c3b55659043bad8c253f29826478793",
+   "bytes": 8450,
+   "path": "evidence/L4-07/03b_static_summary.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "静态结果汇总（派生）"
+  },
+  {
+   "id": "E-82700f73ee7f",
+   "sha256": "82700f73ee7fa01f451f2109c11f5e675cdeebbb57bd08b854eac408e8fa1d47",
+   "bytes": 353010,
+   "path": "evidence/L4-07/04_exports_defined.tsv",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "已定义 dynsym 表（核心 IPC 库与关键进程；libfalcon 仅 IPC 相关子集）"
+  },
+  {
+   "id": "E-1f92a30e226e",
+   "sha256": "1f92a30e226e187128b3941cb8c3322d96f137c5dc4ce0532259ae2d69e842b4",
+   "bytes": 142370,
+   "path": "evidence/L4-07/05_undefined_symbols.tsv",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "未定义 dynsym 导入符号"
+  },
+  {
+   "id": "E-ea7ad1acf5ed",
+   "sha256": "ea7ad1acf5eddc2f065c3223b8126e083b9ab507294f35086ee2e19a2dc2eed5",
+   "bytes": 12564,
+   "path": "evidence/L4-07/05b_revdeps.tsv",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "DT_NEEDED 反依赖（1068 ELF 解析）"
+  },
+  {
+   "id": "E-3f8fb78de1f5",
+   "sha256": "3f8fb78de1f53e1c38137f0259030f0205d9ede3b5c5c806d8540d426d3eef9e",
+   "bytes": 23733,
+   "path": "evidence/L4-07/06_disasm_shims.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "capstone 反汇编：ydubus_sender 全部函数、youdao_console_run、ydubus_center 初始化/退出；sender 全字符串"
+  },
+  {
+   "id": "E-aa2ed571ad59",
+   "sha256": "aa2ed571ad591c23ff51430eaebc53dbb9d7649627d47d502cf67967aac1b17a",
+   "bytes": 2302,
+   "path": "evidence/L4-07/07_disasm_sender_helper.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "ydubus_sender 本地函数 0x1344：sprintf(ubus send) -> youdao_console_run"
+  },
+  {
+   "id": "E-94521411f75c",
+   "sha256": "94521411f75c1590680d721867376a09c0b5d468a08b40b6a19804e208ac69b5",
+   "bytes": 1628,
+   "path": "evidence/L4-07/08_center_strings_sender_templates.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "ydubus_center 全字符串（5 个 uevent 接收主题）与 sender rodata 模板地址解析"
+  },
+  {
+   "id": "E-6820184a1238",
+   "sha256": "6820184a1238638634274302db51b64ee468770852fed5805f42d4e61dd8c5f5",
+   "bytes": 44527,
+   "path": "evidence/L4-07/08_strings_ipc.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "23 文件 IPC 相关字符串过滤摘录"
+  },
+  {
+   "id": "E-295d70b5a781",
+   "sha256": "295d70b5a78179dcdd1df847651feb8487d78f2d6e8b60004d34b8184eb15531",
+   "bytes": 16443,
+   "path": "evidence/L4-07/09_disasm_base_ipc.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "libyddal_base_ipc：YUbusCenterPrivate/YUbusCenter/YUbusSender 构造与 Instance"
+  },
+  {
+   "id": "E-8a9bc9bdf81b",
+   "sha256": "8a9bc9bdf81b3648ae402b37acdd4c756e461401463b67473d9305ce57d97965",
+   "bytes": 4681,
+   "path": "evidence/L4-07/10_disasm_ubuscenter_thread.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "YUbusCenterPrivate 线程 lambda @0x51aa8：setname UbusCenter -> ydubus_center_init"
+  },
+  {
+   "id": "E-95db97b756c9",
+   "sha256": "95db97b756c92aa6022141c568693992d76a6cc9b7d1967b8a22136b6f2c2c24",
+   "bytes": 2743,
+   "path": "evidence/L4-07/11_signal_decode.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "replay",
+   "description": "实时 SigIgn/SigCgt/SigBlk 信号解码"
+  },
+  {
+   "id": "E-e1f2996e2baf",
+   "sha256": "e1f2996e2baf52f3fc896bae2b5099678b31a356954582782b11271708346edd",
+   "bytes": 3872,
+   "path": "evidence/L4-07/EVIDENCE.md",
+   "tier": "Tier 1",
+   "kind": "doc",
+   "replay": "replay",
+   "description": "证据包说明：采集条件、方法、脱敏、复现与限制"
+  },
+  {
+   "id": "E-3ec8f72f237c",
+   "sha256": "3ec8f72f237c15005c88923e388d4be0bdda7b9e295729b21a1193129b7b3af2",
+   "bytes": 5428,
+   "path": "evidence/L4-07/scripts/analyze_ipc.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "ELF 元数据/dynsym/字符串/反依赖分析（pyelftools）"
+  },
+  {
+   "id": "E-53589a9e4b1e",
+   "sha256": "53589a9e4b1e2047fd74f7cf3f3d046b8641e13a02b92436e440824c9669e2b8",
+   "bytes": 4054,
+   "path": "evidence/L4-07/scripts/build_derived.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "由 02 JSON 与 01 探针生成派生表"
+  },
+  {
+   "id": "E-4ac0f0797c0d",
+   "sha256": "4ac0f0797c0d686bdceb749a0916921dcd52df7e3181874465e2a565693a4b55",
+   "bytes": 4360,
+   "path": "evidence/L4-07/scripts/build_manifest.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "生成本 manifest.json"
+  },
+  {
+   "id": "E-7901872d5ebb",
+   "sha256": "7901872d5ebb0d8f3134624c68f06bd68d5a599f4e7a11f18b2c9a8757b40f65",
+   "bytes": 3632,
+   "path": "evidence/L4-07/scripts/disasm_ipc.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "shim 与 console helper 反汇编（capstone）"
+  },
+  {
+   "id": "E-e5bce718a8de",
+   "sha256": "e5bce718a8dedf4a9f5e667eae85d3f83d4f1bf36689298cea8127c8d978b060",
+   "bytes": 1557,
+   "path": "evidence/L4-07/scripts/disasm_range.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "任意 vaddr 范围反汇编（capstone）"
+  },
+  {
+   "id": "E-d2dd02648117",
+   "sha256": "d2dd02648117997983d2e56b028b940c802d4c0f613fa0f2fde3f396044bdd35",
+   "bytes": 466,
+   "path": "evidence/L4-07/scripts/probe_confirm.sh",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "ubus.sock 路径复核探针"
+  },
+  {
+   "id": "E-7e3597265bc5",
+   "sha256": "7e3597265bc591d1d79791ba035f5563352e805fb3c6c9708fda5c2770309fcf",
+   "bytes": 1173,
+   "path": "evidence/L4-07/scripts/probe_maps.sh",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "线程/映射扫描探针"
+  },
+  {
+   "id": "E-8ff518e2ae85",
+   "sha256": "8ff518e2ae855a4fe019c6e4014ea873bca7167187e463683817dfba1aa0cfe0",
+   "bytes": 3402,
+   "path": "evidence/L4-07/scripts/probe_pen.sh",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "只读探针脚本（stdin 送入远端 sh -s）"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "js": {
+  "url_atoms": [
+   {
+    "module": "app.js.bin",
+    "url": "'. Consider component interpolation with '<i18n>' to avoid XSS. See https://bit.ly/2ZqJzkp"
+   }
+  ],
+  "note": "JS atom 无业务 URL；业务端点仅在 libbusiness_history.so"
+ },
+ "so": {
+  "libjsapi_history.so": [],
+  "libbusiness_history.so": [
+   "http://hardware-app-test2.youdao.com",
+   "https://hardware-app.youdao.com"
+  ],
+  "libjsapi_history_404547366.so": [],
+  "libbusiness_history_404547366.so": [
+   "http://hardware-app-test2.youdao.com",
+   "https://hardware-app.youdao.com"
+  ]
+ },
+ "native_literals": {
+  "prod_base": "https://hardware-app.youdao.com",
+  "test_base": "http://hardware-app-test2.youdao.com",
+  "path_fragment": "/hardware/report/searchWordlogs",
+  "product": "dictpen",
+  "keyid": "dictpen_keyid",
+  "pointParam": "keyid,mysticTime,product,sn,userid",
+  "sign_template": "keyid=%s&mysticTime=%s&product=%s&sn=%s&userid=%s&key=%s",
+  "multipart": {
+   "form_field": "data",
+   "filename_header": "contentDispositionHeader",
+   "content_type_header": "contentTypeHeader"
+  },
+  "embedded_secret": "<redacted-secret-literal-present>"
+ },
+ "protocol_atoms": [
+  "history",
+  "addHistory"
+ ],
+ "summary": {
+  "prod_upload_url": "https://hardware-app.youdao.com/hardware/report/searchWordlogs (base + path 拼接【推断】)",
+  "test_upload_url": "http://hardware-app-test2.youdao.com/hardware/report/searchWordlogs (base + path 拼接【推断】)"
+ }
+}

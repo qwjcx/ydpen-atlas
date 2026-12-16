@@ -1,0 +1,51 @@
+# L6-01 call-chain string/ELF evidence (recorded, sanitized)
+# Read-only server commands on rootfs_x: sha256sum, stat, readelf -d, strings -n
+# Build-machine absolute paths were filtered out of strings; only path fragments / format strings are quoted.
+
+== sha256 / size (oem/YoudaoDictPen/output/libs) ==
+153512   9bbc147ccc7f11d99e2d0d28871d4794c4d16b6c439649f839c057f57993c9b3  libyddal_base_nmt.so
+383064   9775a5942e2e9d50dcdd5b46382f46c70487f9f9081013c430706e71c998dcce  libqwen2translate.so
+530352   4560701c18a0c17907f1e49283ad1d37d7e2d188ad12f7aa2ecaae5d85d73bd2  libmini-llm.so
+
+== readelf -d NEEDED (selected) ==
+libyddal_base_nmt.so: libmini-nmt.so, libmini-llm.so, libqwen2translate.so, libyddal_common_resourcemanager.so, libyddal_base_core.so, libssl.so.1.1, libcpr.so, libcurl.so.4, libopencc.so, libyddal_base_controls.so, libiconv.so.2, libFLAC.so.8, libspeex.so.1, libyddal_base_ipc.so, libev.so.4, libyddal_base_log.so, libydhal_logging.so, libydubus_center.so, libydubus_sender.so, libuuid.so.1, libcrypto.so.1.1, libydhal_devices.so, libz.so.1, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6, ld-linux-aarch64.so.1
+libqwen2translate.so: libmini-llm.so, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6, ld-linux-aarch64.so.1
+libmini-llm.so: libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6, ld-linux-aarch64.so.1  (no librknnrt.so)
+
+== strings libyddal_base_nmt.so (selected; exact matches) ==
+/oem/YoudaoDictPen/output/nmt/
+/llmModel/
+e2c
+c2e
+<|im_end|>
+<|im_start|>assistant
+=aiTrans=localAiTrans=
+=aiTrans=localAiTrans=interrupt=appInputMark=before=
+=aiTrans=localAiTrans=interrupt=appInputMark=after=
+=localAiTrans=init=before=
+=localAiTrans=init=after
+=localAiTrans=qwen=run before=newScan=prompt=
+APP_ROOT_PATH
+loadNmtPatch
+=nmt=updatePatch=
+=nmt=updatePatch=after=
+libqwen2translate.so
+libmini-llm.so
+
+== strings libmini-llm.so (same sha256 as L3-04; quoted from evidence/L3-04 strings_model_mini-llm.txt) ==
+/model.cfg
+SimpleConfig has no entry `
+model-path
+model.layers.
+model.norm.weight
+invalid GQA configuration
+invalid vocab size
+stop at predict stage
+youdao::mini_llm::model_file::SimpleConfig::loadFile(std::string const&)
+youdao::mini_llm::layer::AWQFullyConnect (template constructor symbols)
+youdao::mini_llm::layer::SelfAttLayers::KVCache
+youdao::mini_llm::layer::MLPGLULayers
+
+== L3-04 symbol-level imports already recorded (cross-reference, not re-derived here) ==
+libqwen2translate.so imports 6 libmini-llm.so symbols: MiniLLM ctor/dtor, MiniLLM::run, MiniLLMSession move-ctor/dtor, MiniLLMSession::interrupt (L3-04 revdeps_imports_mini-llm.txt)
+libyddal_base_nmt.so imports Qwen2Translate ctor/dtor, Session ctor/dtor, Session::interrupt (5 symbols) (L3-04 revdeps_imports_qwen2translate.txt)

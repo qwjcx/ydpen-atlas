@@ -1,0 +1,772 @@
+{
+ "method": "lexical atom hits over 38 installed apps; unique_camel = camelCase member name occurring in exactly one Proxy class vocabulary; apps_module_literal = apps whose atom set contains the exact registered module-name atom",
+ "core": [
+  {
+   "class": "JSBlueToothProxy",
+   "module": "bluetooth",
+   "vocab_members": 37,
+   "unique_camel": 31,
+   "apps_unique_camel": 6,
+   "apps_module_literal": 7,
+   "top_unique_members": [
+    {
+     "member": "isBtOpen",
+     "apps": 5
+    },
+    {
+     "member": "btGetInfo",
+     "apps": 2
+    },
+    {
+     "member": "scanStart",
+     "apps": 2
+    },
+    {
+     "member": "scanStop",
+     "apps": 2
+    },
+    {
+     "member": "onBvraWakeUp",
+     "apps": 1
+    },
+    {
+     "member": "btGetBattery",
+     "apps": 1
+    },
+    {
+     "member": "btGetColor",
+     "apps": 1
+    },
+    {
+     "member": "checkDoing",
+     "apps": 1
+    },
+    {
+     "member": "bleClose",
+     "apps": 1
+    },
+    {
+     "member": "bleOpen",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSBrightnessProxy",
+   "module": "brightness",
+   "vocab_members": 12,
+   "unique_camel": 5,
+   "apps_unique_camel": 1,
+   "apps_module_literal": 14,
+   "top_unique_members": [
+    {
+     "member": "getTpUpdateStatus",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSButtonEventModuleProxy",
+   "module": "buttonEvent",
+   "vocab_members": 49,
+   "unique_camel": 49,
+   "apps_unique_camel": 4,
+   "apps_module_literal": 21,
+   "top_unique_members": [
+    {
+     "member": "emitBottomSwipeBackEvent",
+     "apps": 2
+    },
+    {
+     "member": "onPowerButtonLongPress",
+     "apps": 1
+    },
+    {
+     "member": "onPowerButtonPress",
+     "apps": 1
+    },
+    {
+     "member": "isHeadButtonPressed",
+     "apps": 1
+    },
+    {
+     "member": "onBackButtonClick",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSGlobalProxy",
+   "module": "global",
+   "vocab_members": 170,
+   "unique_camel": 157,
+   "apps_unique_camel": 35,
+   "apps_module_literal": 0,
+   "top_unique_members": [
+    {
+     "member": "showToast",
+     "apps": 33
+    },
+    {
+     "member": "themeName",
+     "apps": 29
+    },
+    {
+     "member": "isOnline",
+     "apps": 28
+    },
+    {
+     "member": "setCurrentAppId",
+     "apps": 19
+    },
+    {
+     "member": "startTextEdit",
+     "apps": 13
+    },
+    {
+     "member": "addUseOcrAppId",
+     "apps": 11
+    },
+    {
+     "member": "startAlmondMultiScan",
+     "apps": 10
+    },
+    {
+     "member": "showTrafficDialog",
+     "apps": 9
+    },
+    {
+     "member": "closeTextEdit",
+     "apps": 9
+    },
+    {
+     "member": "currentAppId",
+     "apps": 8
+    }
+   ]
+  },
+  {
+   "class": "JSGsensornessProxy",
+   "module": "gsensor",
+   "vocab_members": 12,
+   "unique_camel": 12,
+   "apps_unique_camel": 4,
+   "apps_module_literal": 3,
+   "top_unique_members": [
+    {
+     "member": "wakeupDisable",
+     "apps": 2
+    },
+    {
+     "member": "wakeupEnable",
+     "apps": 2
+    },
+    {
+     "member": "setCurrentPage",
+     "apps": 1
+    },
+    {
+     "member": "businessStartTest",
+     "apps": 1
+    },
+    {
+     "member": "stopTest",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSHeadCameraProxy",
+   "module": "headCamera",
+   "vocab_members": 7,
+   "unique_camel": 6,
+   "apps_unique_camel": 1,
+   "apps_module_literal": 0,
+   "top_unique_members": [
+    {
+     "member": "releaseImageDataBuffer",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSHttpBridgeProxy",
+   "module": "httpbridge",
+   "vocab_members": 1,
+   "unique_camel": 1,
+   "apps_unique_camel": 8,
+   "apps_module_literal": 7,
+   "top_unique_members": [
+    {
+     "member": "httpBridge",
+     "apps": 8
+    }
+   ]
+  },
+  {
+   "class": "JSLogManagerProxy",
+   "module": "logmanager",
+   "vocab_members": 9,
+   "unique_camel": 9,
+   "apps_unique_camel": 34,
+   "apps_module_literal": 34,
+   "top_unique_members": [
+    {
+     "member": "logSpy",
+     "apps": 34
+    },
+    {
+     "member": "writeErrorLog",
+     "apps": 1
+    },
+    {
+     "member": "writeToFile",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSLteProxy",
+   "module": "lte",
+   "vocab_members": 14,
+   "unique_camel": 11,
+   "apps_unique_camel": 2,
+   "apps_module_literal": 4,
+   "top_unique_members": [
+    {
+     "member": "getLteProvider",
+     "apps": 2
+    },
+    {
+     "member": "getStatus",
+     "apps": 2
+    },
+    {
+     "member": "getLteQual",
+     "apps": 1
+    },
+    {
+     "member": "getIccid",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSSoundPlayerProxy",
+   "module": "soundPlayer",
+   "vocab_members": 19,
+   "unique_camel": 16,
+   "apps_unique_camel": 20,
+   "apps_module_literal": 23,
+   "top_unique_members": [
+    {
+     "member": "playFile",
+     "apps": 17
+    },
+    {
+     "member": "onMediaPlayEndChange",
+     "apps": 4
+    },
+    {
+     "member": "playMediaSection",
+     "apps": 2
+    },
+    {
+     "member": "playBase64",
+     "apps": 2
+    },
+    {
+     "member": "playOnlineAudio",
+     "apps": 2
+    },
+    {
+     "member": "switchTtsAutoPronType",
+     "apps": 2
+    },
+    {
+     "member": "playOnlineAudioByMoreTransApp",
+     "apps": 1
+    },
+    {
+     "member": "quickStop",
+     "apps": 1
+    },
+    {
+     "member": "onTtsError",
+     "apps": 1
+    },
+    {
+     "member": "playStreamTts",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSStrUtilsProxy",
+   "module": "yStrUtils",
+   "vocab_members": 3,
+   "unique_camel": 3,
+   "apps_unique_camel": 3,
+   "apps_module_literal": 3,
+   "top_unique_members": [
+    {
+     "member": "trimPunctuation",
+     "apps": 3
+    }
+   ]
+  },
+  {
+   "class": "JSTelProxy",
+   "module": "tel",
+   "vocab_members": 58,
+   "unique_camel": 52,
+   "apps_unique_camel": 14,
+   "apps_module_literal": 2,
+   "top_unique_members": [
+    {
+     "member": "sendMessage",
+     "apps": 12
+    },
+    {
+     "member": "getDataFlow",
+     "apps": 2
+    },
+    {
+     "member": "getSimState",
+     "apps": 2
+    },
+    {
+     "member": "getTelProvider",
+     "apps": 2
+    },
+    {
+     "member": "onProviderChanged",
+     "apps": 2
+    },
+    {
+     "member": "onSimState",
+     "apps": 2
+    },
+    {
+     "member": "onTelSimInserted",
+     "apps": 2
+    },
+    {
+     "member": "setDataFlow",
+     "apps": 2
+    },
+    {
+     "member": "getTelQual",
+     "apps": 1
+    },
+    {
+     "member": "isInCalling",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSUserCenterCommonProxy",
+   "module": "userCenterCommon",
+   "vocab_members": 21,
+   "unique_camel": 20,
+   "apps_unique_camel": 26,
+   "apps_module_literal": 4,
+   "top_unique_members": [
+    {
+     "member": "isLogin",
+     "apps": 25
+    },
+    {
+     "member": "queryUserInfo",
+     "apps": 23
+    },
+    {
+     "member": "userGender",
+     "apps": 23
+    },
+    {
+     "member": "userId",
+     "apps": 23
+    },
+    {
+     "member": "onUserTagChanged",
+     "apps": 22
+    },
+    {
+     "member": "userAvatarPath",
+     "apps": 22
+    },
+    {
+     "member": "userGradeKey",
+     "apps": 22
+    },
+    {
+     "member": "userGradeName",
+     "apps": 22
+    },
+    {
+     "member": "userIdentity",
+     "apps": 22
+    },
+    {
+     "member": "userName",
+     "apps": 22
+    }
+   ]
+  },
+  {
+   "class": "JSVolumenessProxy",
+   "module": "volume",
+   "vocab_members": 7,
+   "unique_camel": 5,
+   "apps_unique_camel": 2,
+   "apps_module_literal": 14,
+   "top_unique_members": [
+    {
+     "member": "stopVolumeThread",
+     "apps": 2
+    },
+    {
+     "member": "getCurrentShowPage",
+     "apps": 1
+    },
+    {
+     "member": "startVolumeThread",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSWifiProxy",
+   "module": "wifi",
+   "vocab_members": 19,
+   "unique_camel": 13,
+   "apps_unique_camel": 8,
+   "apps_module_literal": 19,
+   "top_unique_members": [
+    {
+     "member": "isOpen",
+     "apps": 6
+    },
+    {
+     "member": "getWifiQual",
+     "apps": 4
+    },
+    {
+     "member": "startWifiQualTimer",
+     "apps": 4
+    },
+    {
+     "member": "stopWifiQualTimer",
+     "apps": 4
+    },
+    {
+     "member": "onWifiStatusChanged",
+     "apps": 1
+    },
+    {
+     "member": "getState",
+     "apps": 1
+    },
+    {
+     "member": "onGetWifiPassWd",
+     "apps": 1
+    },
+    {
+     "member": "wifiPageBackButtonClicked",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSystemInfoProxy",
+   "module": "systemInfo",
+   "vocab_members": 27,
+   "unique_camel": 25,
+   "apps_unique_camel": 16,
+   "apps_module_literal": 17,
+   "top_unique_members": [
+    {
+     "member": "getDeviceName",
+     "apps": 7
+    },
+    {
+     "member": "getDeviceSKUInfo",
+     "apps": 6
+    },
+    {
+     "member": "getStorageInfo",
+     "apps": 6
+    },
+    {
+     "member": "getSystemTime",
+     "apps": 4
+    },
+    {
+     "member": "getSNInfo",
+     "apps": 3
+    },
+    {
+     "member": "setAdbEnable",
+     "apps": 3
+    },
+    {
+     "member": "getVersion",
+     "apps": 2
+    },
+    {
+     "member": "getSwitchScanModeEnabled",
+     "apps": 2
+    },
+    {
+     "member": "getDeviceType",
+     "apps": 2
+    },
+    {
+     "member": "getMacInfo",
+     "apps": 2
+    }
+   ]
+  }
+ ],
+ "secondary": [
+  {
+   "class": "JSCameraProxy",
+   "module": "camera",
+   "vocab_members": 3,
+   "unique_camel": 3,
+   "apps_unique_camel": 6,
+   "apps_module_literal": 9,
+   "top_unique_members": [
+    {
+     "member": "getCameraList",
+     "apps": 5
+    },
+    {
+     "member": "getTakepictureRusult",
+     "apps": 4
+    },
+    {
+     "member": "setTakepictureRusult",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JScreenCastProxy",
+   "module": "screenCast",
+   "vocab_members": 4,
+   "unique_camel": 3,
+   "apps_unique_camel": 4,
+   "apps_module_literal": 1,
+   "top_unique_members": [
+    {
+     "member": "playMedia",
+     "apps": 3
+    },
+    {
+     "member": "startService",
+     "apps": 2
+    },
+    {
+     "member": "stopService",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSOtaProxy",
+   "module": "ota",
+   "vocab_members": 20,
+   "unique_camel": 20,
+   "apps_unique_camel": 2,
+   "apps_module_literal": 2,
+   "top_unique_members": [
+    {
+     "member": "getIsPause",
+     "apps": 2
+    },
+    {
+     "member": "getProcessType",
+     "apps": 2
+    },
+    {
+     "member": "getUpdateProgressValue",
+     "apps": 2
+    },
+    {
+     "member": "getUpdateStep",
+     "apps": 2
+    },
+    {
+     "member": "getOtaFileSize",
+     "apps": 1
+    },
+    {
+     "member": "getVersionDescribe",
+     "apps": 1
+    },
+    {
+     "member": "getVersionMsg",
+     "apps": 1
+    },
+    {
+     "member": "onCheckUpdate",
+     "apps": 1
+    },
+    {
+     "member": "onReStart",
+     "apps": 1
+    },
+    {
+     "member": "onStartDownload",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSPinnessProxy",
+   "module": "pin",
+   "vocab_members": 1,
+   "unique_camel": 1,
+   "apps_unique_camel": 2,
+   "apps_module_literal": 3,
+   "top_unique_members": [
+    {
+     "member": "getPinStatus",
+     "apps": 2
+    }
+   ]
+  },
+  {
+   "class": "JSResourceProxy",
+   "module": "resource",
+   "vocab_members": 2,
+   "unique_camel": 1,
+   "apps_unique_camel": 1,
+   "apps_module_literal": 6,
+   "top_unique_members": [
+    {
+     "member": "setListeningList",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSUploadAppLogProxy",
+   "module": "uploadapplog",
+   "vocab_members": 6,
+   "unique_camel": 6,
+   "apps_unique_camel": 1,
+   "apps_module_literal": 1,
+   "top_unique_members": [
+    {
+     "member": "clearRecoveryLogDir",
+     "apps": 1
+    },
+    {
+     "member": "detectingCrashLogs",
+     "apps": 1
+    },
+    {
+     "member": "getUploadStatus",
+     "apps": 1
+    },
+    {
+     "member": "gzipApplogDir",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSCVPlayerProxy",
+   "module": "cvplayer",
+   "vocab_members": 11,
+   "unique_camel": 5,
+   "apps_unique_camel": 2,
+   "apps_module_literal": 1,
+   "top_unique_members": [
+    {
+     "member": "getRate",
+     "apps": 2
+    },
+    {
+     "member": "setAudioDeviceType",
+     "apps": 1
+    },
+    {
+     "member": "setDataSource",
+     "apps": 1
+    },
+    {
+     "member": "videoCrop",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSVideoPlayerProxy",
+   "module": "videoPlayer",
+   "vocab_members": 11,
+   "unique_camel": 5,
+   "apps_unique_camel": 3,
+   "apps_module_literal": 2,
+   "top_unique_members": [
+    {
+     "member": "setState",
+     "apps": 3
+    }
+   ]
+  },
+  {
+   "class": "JSStreamTTSProxy",
+   "module": "streamTTS",
+   "vocab_members": 3,
+   "unique_camel": 1,
+   "apps_unique_camel": 1,
+   "apps_module_literal": 1,
+   "top_unique_members": [
+    {
+     "member": "requestTts",
+     "apps": 1
+    }
+   ]
+  },
+  {
+   "class": "JSProxyVHuman",
+   "module": "vhuman",
+   "vocab_members": 9,
+   "unique_camel": 6,
+   "apps_unique_camel": 0,
+   "apps_module_literal": 0,
+   "top_unique_members": []
+  }
+ ],
+ "shared_names": [
+  "close(3)",
+  "connect(2)",
+  "disconnect(2)",
+  "isConnected(2)",
+  "open(3)",
+  "getBrightness(2)",
+  "getScreenState(2)",
+  "keepScreenOn(2)",
+  "screenOnOff(2)",
+  "setBrightness(2)",
+  "startAlwaysScreenOn(2)",
+  "stopAlwaysScreenOn(2)",
+  "closeBootLogo(2)",
+  "feedWatchdog(2)",
+  "onLteStatusChanged(2)",
+  "setImageDataBuffer(2)",
+  "play(3)",
+  "playTts(2)",
+  "stop(6)",
+  "getVolume(2)",
+  "setVolume(2)",
+  "pause(2)",
+  "resume(2)",
+  "setRate(2)"
+ ]
+}

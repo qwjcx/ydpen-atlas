@@ -1,0 +1,173 @@
+{
+ "bucket": "L8-03",
+ "title": "凭据硬编码态",
+ "rubric": "F",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "cards": "docs/L*.md (88 cards)",
+  "ledgers": [
+   "conflicts.md",
+   "numbers.json"
+  ],
+  "rootfs": "rootfs_x preset .amr + configs (read-only)",
+  "private_vault": "vault_evidence_raw/<id>/ (Tier 0, not included)"
+ },
+ "redaction": [
+  "仅长度/字符类/偏移/标签/同值标记；无原值/前缀/后缀/指纹",
+  "无完整 SN、无私钥、无本机绝对路径、无内网 IP、无构建路径",
+  "Tier 0 原始物不入 evidence/；脚本以环境变量/__file__ 取根"
+ ],
+ "entries": [
+  {
+   "alias": "L8-03#1",
+   "eid": "E-bec4bc4dc168",
+   "file": "evidence/L8-03/cred_ledger.json",
+   "bytes": 29678,
+   "sha256": "bec4bc4dc1685adf938fd39037d9954b276847554126dfc6813dc1e5388e508c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "凭据硬编码总账：28 条，类型/位置/长度形态/共享簇/轮换/风险（值仅掩码）"
+  },
+  {
+   "alias": "L8-03#2",
+   "eid": "E-afb067440450",
+   "file": "evidence/L8-03/cred_clusters.json",
+   "bytes": 8894,
+   "sha256": "afb0674404509614ff3028cf21194ccd539eb2f207b04790f70befe0637ce4c8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "同值共享簇 K01–K06 与单例关注项（长度/形态/位置；无值无哈希）"
+  },
+  {
+   "alias": "L8-03#3",
+   "eid": "E-77f9f4f291d4",
+   "file": "evidence/L8-03/rescan_rootfs_metadata.json",
+   "bytes": 11653,
+   "sha256": "77f9f4f291d4e39519ca61e4049dd07da006dda8b20234a1028928a1f52814f1",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "rootfs_x 只读复核元数据：17 个预设 .amr 成员与配置（偏移/长度/字符类/同值标记）"
+  },
+  {
+   "alias": "L8-03#4",
+   "eid": "E-0f16c8cbb0c4",
+   "file": "evidence/L8-03/rescan_vault_metadata.json",
+   "bytes": 2935,
+   "sha256": "0f16c8cbb0c407071f3fcaaa8a2569aa0bd4d19f0e9057fff0af49d5c3b55842",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "私有 vault 只读补测元数据（L5-18/23/25/29/35/38；无原值）"
+  },
+  {
+   "alias": "L8-03#5",
+   "eid": "E-651e637cb4d7",
+   "file": "evidence/L8-03/cred_evidence_map.tsv",
+   "bytes": 2885,
+   "sha256": "651e637cb4d7a08745d9471fb8b69d3e5d1321c59201cb0ccdd54a9f49860c55",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "桶→发现→总账条目→簇→源证据 EID 对照表"
+  },
+  {
+   "alias": "L8-03#6",
+   "eid": "E-0188e5d91355",
+   "file": "evidence/L8-03/README.md",
+   "bytes": 5777,
+   "sha256": "0188e5d91355839d21e7d44d25e65a52288599a1621d92333b240c42f4611705",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明：原料/方法/文件/复现/脱敏/局限"
+  },
+  {
+   "alias": "L8-03#7",
+   "eid": "E-dce1e03d4cf8",
+   "file": "scripts/server_cred_metadata.py",
+   "bytes": 11715,
+   "sha256": "dce1e03d4cf85883ee00769af548732cc7949021a06355437ae7eb8009cfaae1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "rootfs_x 只读测量脚本（ROOTFS_X 环境变量；内存读 .amr；仅输出元数据）"
+  },
+  {
+   "alias": "L8-03#8",
+   "eid": "E-397cbc0418cd",
+   "file": "scripts/raw_cred_metadata.py",
+   "bytes": 7776,
+   "sha256": "397cbc0418cdbe97b3fc727b5aa6db5b573130789a40d1f445739b50100aea03",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "私有 vault 只读测量脚本（--vault-root/env；仅输出元数据）"
+  },
+  {
+   "alias": "L8-03#9",
+   "eid": "E-d69e69d06bac",
+   "file": "scripts/build_clusters.py",
+   "bytes": 8136,
+   "sha256": "d69e69d06bac15ef4d5ae27a7a0a7b0e53b32e1c4324aa006b07bc67bc696df1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成 cred_clusters.json（不含值）"
+  },
+  {
+   "alias": "L8-03#10",
+   "eid": "E-1371e11ee762",
+   "file": "scripts/build_ledger.py",
+   "bytes": 26657,
+   "sha256": "1371e11ee762512a737709468262edd075c6de71a8fce05f893c4fd61e34ba60",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成 cred_ledger.json（不含值）"
+  },
+  {
+   "alias": "L8-03#11",
+   "eid": "E-f4a6fa05e563",
+   "file": "scripts/build_rescan.py",
+   "bytes": 10601,
+   "sha256": "f4a6fa05e5631c2db9c4a9a5e1c5af8ffe8a855ec874ca28fec15d8dd504c15e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成 rescan_* 元数据 JSON（不含值）"
+  },
+  {
+   "alias": "L8-03#12",
+   "eid": "E-69d760c64ebb",
+   "file": "scripts/check_local_hashes.sh",
+   "bytes": 1304,
+   "sha256": "69d760c64ebbd40a1e74370489f8b5ff4fbe86bf11882ec41ad53027b5c4fcfd",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "rootfs_x 只读核对：/etc/passwd root 口令字段占位、/etc/shadow 非 root 不可读、adbd_auth.sh 32-hex 计数"
+  },
+  {
+   "alias": "L8-03#13",
+   "eid": "E-29d854e70480",
+   "file": "scripts/redact_check.py",
+   "bytes": 2416,
+   "sha256": "29d854e704801ca2ff4ac164c58a1f4f6c4d85d3c148597952130b8b429f70e3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本桶脱敏自检脚本（盘符/内网 IP/SN/私钥/高熵 token/赋值式密钥）"
+  },
+  {
+   "alias": "L8-03#14",
+   "eid": "E-c17fa9952b62",
+   "file": "evidence/L8-03/redact_check.txt",
+   "bytes": 34,
+   "sha256": "c17fa9952b62eae65c07176c355abc435f307ee4cc6e97c95552a74752ac1df2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脱敏自检输出（scanned/hits）"
+  },
+  {
+   "alias": "L8-03#15",
+   "eid": "E-9581779a646c",
+   "file": "scripts/make_manifest.py",
+   "bytes": 3238,
+   "sha256": "9581779a646ce8928b2fec803c29092f8708e13bfb2a557fbae190ca390d17cb",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest（E 编号 = sha256[:12]）"
+  }
+ ]
+}

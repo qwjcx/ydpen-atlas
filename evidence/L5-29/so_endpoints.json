@@ -1,0 +1,85 @@
+{
+ "libbusiness_article.so": {
+  "hosts": [
+   "https://write-server.youdao.com",
+   "https://writingai-dev.inner.youdao.com",
+   "https://writingai-test.inner.youdao.com"
+  ],
+  "paths": [
+   "/writeserver/writing/correct/bindHistory",
+   "/writeserver/writing/correct/ocr",
+   "/writeserver/writing/correct/submit/v2"
+  ],
+  "kv_params": [
+   "appVersion=%s",
+   "client=%s",
+   "imageBase64=%s",
+   "imei=%s",
+   "isActionCacheMode=1",
+   "isNeedCache=1",
+   "key=***",
+   "keyfrom=%s",
+   "keyid=***",
+   "needSave=1",
+   "needSynonyms=1",
+   "needTypo=1",
+   "ocrPicId=%s",
+   "ocrType=photo",
+   "originalUserId=%s",
+   "product=dictpen",
+   "stLevel=%s",
+   "text=%s",
+   "uniqueKeys=%s",
+   "userId=%s",
+   "version=1.0",
+   "writeModel=1",
+   "writeType=1"
+  ],
+  "kv_keys": [
+   "appVersion",
+   "article",
+   "client",
+   "deleteOcrImages",
+   "doStartOnlineOcr",
+   "imageBase64",
+   "imei",
+   "isActionCacheMode",
+   "isNeedCache",
+   "key",
+   "keyfrom",
+   "keyid",
+   "lang",
+   "name",
+   "needSave",
+   "needSynonyms",
+   "needTypo",
+   "ocrPicId",
+   "ocrType",
+   "originalUserId",
+   "parsingResultData",
+   "product",
+   "rate",
+   "stLevel",
+   "text",
+   "title",
+   "uniqueKeys",
+   "userId",
+   "version",
+   "writeModel",
+   "writeType",
+   "xmlns"
+  ]
+ },
+ "libjsapi_article.so": {
+  "hosts": [],
+  "paths": [],
+  "kv_params": [],
+  "kv_keys": [
+   "lang",
+   "name",
+   "rate",
+   "version",
+   "xmlns"
+  ]
+ }
+}

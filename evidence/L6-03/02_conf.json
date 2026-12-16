@@ -1,0 +1,63 @@
+{
+  "system": {
+    "am_thread_num": "3",
+    "log_level": "info",
+    "options": [
+    ]
+  },
+
+  "models": [
+    {
+      "name": "wenet-quant-12elayers",
+      "lang": "cn",
+      "model_type": "pipeline",
+      "normalize_model_file": "model-weight.npz",
+      "ctc_model_file": "model-weight.npz",
+      "encoder_model_file": "model-weight.npz",
+      "decoder_model_file": "model-weight.npz",
+      "encoder_extra_cnn_model_rootdir": "cnnblock",
+      "words_file": "words.txt",
+      "output_interface_format": "zhushou",
+      "options":[
+        {"n":"quant","v":"true"},
+        {"n":"beam","v":"4"},
+        {"n":"layers","v":"12"},
+        {"n":"right_chunk_size","v":"0"},
+        {"n":"hdim","v":"256"},
+        {"n":"sosid","v":"11638"},
+        {"n":"eosid","v":"11638"},
+        {"n":"ctc_weight","v":"0.5"},
+        {"n":"num_bins","v":"80"},
+        {"n":"sample_rate","v":"16000"},
+        {"n":"feat_left_ctx","v":"3"},
+        {"n":"feat_chunk_size","v":"64"},
+        {"n":"encoder_use_extra_cnn_model","v":"true"},
+        {"n":"search_type","v":"ctc"},
+        {"n":"tlgfst_file","v":"TLG.fst"},
+        {"n":"do_rescore","v":"true"},
+        {"n":"do_decoder","v":"true"},
+        {"n":"do_hotwords","v":"false"},
+        {"n":"query_context_file","v":"hotwords.txt"},
+        {"n":"clear_every_endpoint","v":"true"},
+        {"n":"ffn_active_fun","v":"gelu"},
+        {"n":"decoder_ffn_active_fun","v":"relu"},
+        {"n":"decoder_subsampling","v":"true"},
+        {"n":"do_lm","v":"true"},
+        {"n":"lm_type","v":"ngram"},
+        {"n":"lm_model_file","v":"cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin"},
+        {"n":"lstm_lm_layers","v":"1"},
+        {"n":"lstm_lm_hidden","v":"384"},
+        {"n":"use_lm_interval","v":"4"},
+        {"n":"lm_weight","v":"0.5"},
+        {"n":"length_bonus_weight","v":"2.0"},
+        {"n":"force_ep_utt_ms","v":"8000"},
+        {"n":"force_ep_tail_sil_ms","v":"3000"},
+        {"n":"normal_ep_tail_sil_ms","v":"3000"},
+        {"n":"do_homophone","v":"false"},
+        {"n":"pinyin2homophone_file","v":"homophone/py2homo-20220114.tsv"},
+        {"n":"char2pinyin_file","v":"homophone/char2py-20220114.tsv"},
+        {"n":"word2pinyin_file","v":"homophone/word2py-20220114.tsv"}
+      ]
+    }
+  ]
+}

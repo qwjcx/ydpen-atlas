@@ -1,0 +1,719 @@
+#!/bin/sh
+
+mode=$1
+
+sleep_time_Y07=14400
+
+WAKEUP_REASON_FILE="/sys/kernel/wakeup_reasons/last_resume_reason"
+TARGET_STRING="IRQ 100"
+WAKE_AFTER_SECONDS=10800    #Y07没激活时的关机时间
+OTA_download=""
+check_ota_status()
+{
+	state_file="/data/cfg/ota_shm_data"
+	if [ -f $state_file ]; then
+		ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+		if [ "0" == "$ota_flag" ] ;then
+			OTA_download=""
+		else
+			OTA_download="working"
+		fi
+	else
+		OTA_download=""
+	fi
+}
+
+USB_ONLINE=""
+check_usb_status()
+{
+	charging=`cat /sys/class/power_supply/battery/status`
+	if [ "Charging" == "$charging" ]; then
+		USB_ONLINE="online"
+	elif [ "Full" == "$charging" ]; then
+		USB_ONLINE="online"
+	else
+		USB_ONLINE=""
+	fi
+}
+
+DEVICE_PROVISIONED_FILE="/data/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+DEVICE_PROVISIONED=""
+check_device_provisioned()
+{
+	active=$(grep -o '"device_provisioned": *"true"' "$DEVICE_PROVISIONED_FILE" 2>/dev/null)
+
+	if [ -n "$active" ]; then
+		DEVICE_PROVISIONED="true"
+	else
+		DEVICE_PROVISIONED="false"
+	fi
+}
+
+idle_value=0
+idle_poweroff_mode=0
+get_idle_poweroff_config() {
+    if [ -f "/data/cfg/sys_config.conf" ] && [ -r "/data/cfg/sys_config.conf" ]; then
+        local val=$(grep '^idle_poweroff_time=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+        if [ -n "$val" ]; then
+            idle_value="$val"
+        fi
+        local mode=$(grep '^idle_poweroff_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+        if [ -n "$mode" ]; then
+            idle_poweroff_mode="$mode"
+        fi
+    fi
+}
+bag_mode=0
+get_bag_mode_config() {
+    if [ -f "/data/cfg/sys_config.conf" ] && [ -r "/data/cfg/sys_config.conf" ]; then
+        local val=$(grep '^bag_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+        if [ -n "$val" ]; then
+            bag_mode="$val"
+        fi
+	fi
+}
+
+PRINT_MP3_STATE=""
+check_mp3_status()
+{
+	mp3_state_file=/tmp/mp3playing
+	for i in 1 2 3;do
+		if [ -f $mp3_state_file ];then
+			if [ "" == $PRINT_MP3_STATE ];then
+				logger -t [DictPenAction] -p local1.notice "mp3 playing"
+				PRINT_MP3_STATE="allready print"
+			fi
+			MP3_PLAYING="playing"
+			break
+		else
+			logger -t [DictPenAction] -p local1.notice "mp3 not playing"
+			MP3_PLAYING=""
+		fi
+		sleep 2
+	done
+}
+
+PRINT_MINIAPP_DOWNLOADING_STATE=""
+check_miniapp_downloading_status()
+{
+	miniapp_downloading_state_file=/tmp/miniapp_downloading
+	for i in 1 2 3;do
+		if [ -f $miniapp_downloading_state_file ];then
+			if [ "" == $PRINT_MINIAPP_DOWNLOADING_STATE ];then
+				logger -t [DictPenAction] -p local1.notice "miniapp downloading"
+				PRINT_MINIAPP_DOWNLOADING_STATE="allready print"
+			fi
+			MINIAPP_DOWNLOADING="downloading"
+			break
+		else
+			logger -t [DictPenAction] -p local1.notice "miniapp not downloading"
+			MINIAPP_DOWNLOADING=""
+		fi
+		sleep 2
+	done
+}
+
+PRINT_INCALL_STATE=""
+check_call_status()
+{
+	calling_state_file=/tmp/in_call
+	for i in 1 2 3;do
+		if [ -f $calling_state_file ];then
+			if [ "" == $PRINT_INCALL_STATE ];then
+				logger -t [DictPenAction] -p local1.notice "phone in calling"
+				PRINT_INCALL_STATE="allready print"
+			fi
+			PHONE_CALLING="calling"
+			break
+		else
+			logger -t [DictPenAction] -p local1.notice "phone not in calling"
+			PHONE_CALLING=""
+		fi
+		sleep 2
+	done
+}
+
+#超级待机: 判断当前电池电压是否低电 <lower_voltage 则低电压状态
+voltage_is_lower()
+{
+	lower_voltage=3400000
+	voltage_now=`cat /sys/class/power_supply/battery/voltage_now`
+	if [ $voltage_now -lt $lower_voltage ]; then
+		sleep 1
+		voltage_now=`cat /sys/class/power_supply/battery/voltage_now`
+		if [ $voltage_now -lt $lower_voltage ]; then
+			echo 1
+		else
+			echo 0
+		fi
+	else
+		echo 0
+	fi
+}
+
+#超级待机: 从vendor中读取二级待机功耗
+get_sleep_current_fromvendor()
+{
+	for i in 1 2 3 4 5;do
+		sleep_current=`vendor_storage  -r VENDOR_CUSTOM_ID_20 -t string 2>&1 | awk '{print $2}'`
+		#未写入休眠参数的设备使用中位数511uA
+		if [ $sleep_current -ge 0 ] && [ $sleep_current -le 100000  ]; then
+			break
+		else
+			sleep_current=511
+		fi
+	done
+	echo $sleep_current
+}
+
+#超级待机: 根据soc和电池自放电预估休眠时间
+get_sleep_seconds_bysoc()
+{
+    local_current_soc=$1
+    local_sleep_current=$2
+
+    if [ $local_current_soc -gt 3 ]; then
+        sleep_seconds=$(( (($local_current_soc-3)*1250*10*3600)/(local_sleep_current+20) ))
+    else
+        sleep_seconds=$(( (($local_current_soc*1250*10*3600)/(local_sleep_current+20)) ))
+    fi
+
+    echo +$sleep_seconds
+}
+get_sleep_seconds_bysoc_with_capacity()
+{
+    local_current_soc=$1
+    local_sleep_current=$2
+	total_capacity=$3
+
+    if [ $local_current_soc -gt 3 ]; then
+		sleep_seconds=$(( (($local_current_soc-3)*($total_capacity)*10*3600)/(local_sleep_current+20) ))
+    else
+		sleep_seconds=$(( (($local_current_soc*($total_capacity)*10*3600)/(local_sleep_current+20)) ))
+    fi
+
+    echo +$sleep_seconds
+}
+
+system_sleep()
+{
+
+	echo "suspend_mem" > /tmp/system_status
+	# reset RTC clock
+	echo 0 > /sys/class/rtc/rtc0/wakealarm
+	# set rtc clock 8h(28800s)
+    if [ `get_pcba_version` == "Dictpen2.0_V0" ] || [ `get_pcba_version` == "Dictpen2.0_V4" ] ;then
+        echo +10800 > /sys/class/rtc/rtc0/wakealarm
+    elif [ `get_pcba_version` == "Apollo_V0" ] || [ `get_pcba_version` == "Apollo_Pro_V0" ] || [ `get_pcba_version` == "Hermes_V0" ] \
+        || [ `get_pcba_version` == "Hermes_V1" ] || [ `get_pcba_version` == "Y24_RV1106_V0" ] || [ `get_pcba_version` == "RK3326S_Y05_V0" ]; then
+		hal-rtc clear_alarm
+		#等待app设置休眠时间
+		hal-rtc request_sleep
+		start_time=$(date +%s)
+		seconds=0
+		# echo "wait app set alarm..."
+		while [ $seconds -lt 10 ]
+		do
+			alarm=$(cat /sys/class/rtc/rtc0/last_alarm)
+			if [ $alarm -ne 0 ]; then
+				echo "app set $alarm done."
+				break
+			fi
+
+			end_time=$(date +%s)
+			seconds=$((end_time-start_time))
+		done
+        local limit_capacity=5
+        local battery_capacity=`cat /sys/class/power_supply/battery/capacity`
+        if [ ${battery_capacity} -le ${limit_capacity} ];then
+            #echo +3600 > /sys/class/rtc/rtc0/wakealarm
+			hal-rtc set_alarm limit_alarm 3600
+			echo "set limit alarm done!"
+        else
+			if [ $alarm -eq 0 ]; then
+				#echo +10800 > /sys/class/rtc/rtc0/wakealarm
+				hal-rtc set_alarm default_alarm 108000
+				echo "set default alarm done!"
+			else
+				# do nothing
+				:
+			fi
+        fi
+		hal-rtc get_alarm
+    elif [ `get_pcba_version` == "RK3562_Melon_V0" ] || [ `get_pcba_version` == "RK3562_Olive_V0" ]; then
+   		current_soc=`cat /sys/class/power_supply/battery/capacity`
+		if [ $current_soc -lt 1 ]; then
+			# 电量=0% 直接关机
+			echo `date`: 'melon pro susper sleep: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+			/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+			sleep 10
+			sync
+			/usr/bin/safepowerdown 0
+			sleep 10
+			exit 0
+		fi
+		sleep_current=$(get_sleep_current_fromvendor)
+		#根据电量和待机功耗预估超时待机时间
+		melon_pro_sleep=$(get_sleep_seconds_bysoc $current_soc $sleep_current)
+		echo $melon_pro_sleep > /sys/class/rtc/rtc0/wakealarm
+		echo `date`: 'melon pro susper sleep time:'$melon_pro_sleep'S (soc:'$current_soc'% sleep_current:'$sleep_current'uA)' >> /userdata/syslog/sleep.log
+    elif [ `get_pcba_version` == "RK3562_Orange_V0" ] || [ `get_pcba_version` == "RK3562_Y02_V0" ] || [ `get_pcba_version` == "RK3562_Y02-1_V0" ] || [ `get_pcba_version` == "RK3562_Y03_V0" ]; then
+        try_count=5
+        while [ ${try_count} -gt 0 ]; do
+            echo +10800 > /sys/class/rtc/rtc0/wakealarm
+            rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+            if [ "" != "$rtc_stat" ]; then
+                break;
+            else
+                echo `date`": rtc_error" >> /userdata/syslog/sleep.log
+            fi
+            try_count=`expr $try_count - 1`
+        done
+		rm -rf /userdata/syslog/rtc_msg_before_sleep.log
+		cat /proc/driver/rtc > /userdata/syslog/rtc_msg_before_sleep.log
+    elif [ `get_pcba_version` == "RK3562_Y07_V0" ]; then
+		current_soc=`cat /sys/class/power_supply/battery/capacity`
+		if [ $current_soc -lt 1 ]; then
+			# 电量=0% 直接关机
+			echo `date`: 'Y07 keep sleep: soc:'$current_soc'%  poweroff now' > /dev/kmsg
+			/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+			sleep 10
+			sync
+			/usr/bin/safepowerdown 0
+			sleep 10
+			exit 0
+		fi
+		check_device_provisioned
+		if [ "$DEVICE_PROVISIONED" == "true" ]; then
+			get_idle_poweroff_config
+			get_bag_mode_config
+
+			if [ "$bag_mode" -gt 0 ]; then
+				echo disabled > /sys/devices/platform/led_control/power/wakeup
+			else
+				echo enabled > /sys/devices/platform/led_control/power/wakeup
+			fi
+			if [ "$idle_value" -gt 0 ] && [ "$idle_poweroff_mode" -gt 0 ]; then
+				idle_sleep_seconds=$((idle_value * 3600))
+				echo "+$idle_sleep_seconds" > /sys/class/rtc/rtc0/wakealarm
+				echo "mem sleep $idle_sleep_seconds seconds" > /dev/kmsg
+				echo "$(date): Y07 idle_poweroff_time: $idle_sleep_seconds" > /dev/kmsg
+			else
+				sleep_current=15000
+				total_capacity_value=2350
+				#根据电量和待机功耗预估超时待机时间
+				keep_sleep_seconds=$(get_sleep_seconds_bysoc_with_capacity "$current_soc" "$sleep_current" "$total_capacity_value")
+				keep_sleep_seconds_num=${keep_sleep_seconds#"+"}
+
+				if [ "$keep_sleep_seconds_num" -gt "$sleep_time_Y07" ]; then
+					keep_sleep_seconds="+$sleep_time_Y07"
+					echo "Y07 sleep time exceed ${sleep_time_Y07} seconds, set to ${sleep_time_Y07} seconds" > /dev/kmsg
+				fi
+				echo "$keep_sleep_seconds" > /sys/class/rtc/rtc0/wakealarm
+				echo "mem sleep $keep_sleep_seconds seconds" > /dev/kmsg
+				echo "$(date): Y07 keep sleep time: ${keep_sleep_seconds#"+"} S (soc:${current_soc}% sleep_current:${sleep_current}uA)" > /dev/kmsg
+
+			fi
+		else
+			echo "+$WAKE_AFTER_SECONDS" > /sys/class/rtc/rtc0/wakealarm
+		fi
+    else
+        try_count=5
+        while [ ${try_count} -gt 0 ]; do
+            echo +28800 > /sys/class/rtc/rtc0/wakealarm
+            rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+            if [ "" != "$rtc_stat" ]; then
+                break;
+            else
+                echo `date`": rtc_error" >> /userdata/syslog/sleep.log
+            fi
+            try_count=`expr $try_count - 1`
+        done
+    fi
+	#system suspend
+    if [ "${board}" == "RK3562_Y07_V0" ]; then
+	    echo `date`: 'echo "mem" > /sys/power/state' > /dev/kmsg
+    else
+	    echo `date`: 'echo "mem" > /sys/power/state' >> /userdata/syslog/sleep.log
+    fi
+
+	echo `date`: 'echo "mem" > /sys/power/state' > /tmp/capframe_sleep.log
+	logger -t [DictPenAction] -p local1.notice "System go to sleep"
+	echo "1" > /tmp/wait_for_sleep_flag
+	sync
+
+        if [ `get_pcba_version` == "Y08_CV1813_V0" ]; then
+                # notify CaptureFrame for switch media owner
+                killall -SIGUSR1 CaptureFrame
+                sleep 0.1
+        fi
+
+        if [ `get_pcba_version` == "RK3562_Y03_V0" ]; then
+            airplane_mode=`hal-lte lte_get_airplane_mode|tail -n 1 | awk -F \" '{print $12}'`
+            if [ "$airplane_mode" == "1" ];then
+                hal-lte entry_airplane_mode
+                touch /tmp/entry_airplane_mode
+            fi
+        fi
+
+	echo "mem" > /sys/power/state
+
+	wake_up_source=`cat /sys/power/pm_wakeup_irq`
+	echo "wake_up_source irq:$wake_up_source" > /dev/kmsg
+
+	check_usb_status
+	if [ "" != "$USB_ONLINE" ]; then
+		echo `date`: 'system wakeup by usb' >> /userdata/syslog/sleep.log
+		# 触发input deamon
+		hal-screen keep
+		exit 0
+	fi
+
+	if [ `get_pcba_version` == "RK3562_Y03_V0" ]; then
+ 		LAST_RESUME_REASON=$(cat "$WAKEUP_REASON_FILE")
+		if [[ "$LAST_RESUME_REASON" == *"$TARGET_STRING"* ]]; then
+			sleep 5
+			echo "mem" > /sys/power/state
+		fi
+	fi
+
+	if [ `get_pcba_version` == "RK3562_Y07_V0" ]; then
+		LAST_RESUME_REASON_IRQNUM=$(grep "skw-gpio-irq" /proc/interrupts | awk '{print $1}' | sed 's/://')
+		if [[ "$LAST_RESUME_REASON_IRQNUM" == "$wake_up_source" ]]; then
+			echo "enter BT and WiFi wake up" > /dev/kmsg
+			skw_sleep_retry_cnt=200
+			skw_cnt=0
+			while [ $skw_cnt -lt $skw_sleep_retry_cnt ];do
+				if [ -f /tmp/mp3playing ]; then
+					#stop sleep script
+					echo "Y07 skw resume with mp3playing cnt:$skw_cnt" > /dev/kmsg
+					hal-screen on
+					sleep 3
+					echo "Y07 wait system_post_wakeup to kill" > /dev/kmsg
+				else
+					sleep 0.1
+				fi
+				let skw_cnt=$skw_cnt+1
+			done
+			echo "Y07 skw resume without mp3playing resleep" > /dev/kmsg
+			system_sleep
+		fi
+	fi
+
+	if [ "${board}" == "RK3562_Melon_V0" ] || [ "${board}" == "RK3562_Olive_V0" ]; then
+		#处理rtc唤醒超级待机
+		rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+		if [ "no" == "$rtc_status" ]; then
+			#记录3562超级待机唤醒时的SOC
+			current_soc=`cat /sys/class/power_supply/battery/capacity`
+			echo `date`: 'melon pro susper sleep resume soc:'$current_soc'%' >> /userdata/syslog/sleep.log
+			#休眠后被RTC唤醒，判断当前是低电压，则直接关机
+			sleep 3
+			low_voltage=$(voltage_is_lower)
+			if [ $low_voltage -eq 1 ]; then
+				echo `date`: 'melon pro susper sleep resume: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+				#低电压 唤醒后直接关机
+				/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+				sleep 10
+				sync
+				/usr/bin/safepowerdown 0
+				sleep 10
+				exit 0
+			else
+				# 休眠后被RTC唤醒，判断当前不是低电压，继续休眠
+				system_sleep
+			fi
+		fi
+	elif [ "${board}" == "RK3562_Y07_V0" ]; then
+		#处理rtc唤醒超级待机
+		rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+		if [ "no" == "$rtc_status" ]; then
+			#RTC唤醒后如果设备没激活就直接关机
+			check_device_provisioned
+			get_idle_poweroff_config
+
+			if [ "$DEVICE_PROVISIONED" == "false" ]; then
+				echo "Y07 not active wait poweroff" > /dev/kmsg
+			else
+				if [ "$idle_value" -gt 0 ] && [ "$idle_poweroff_mode" -gt 0 ]; then
+					echo "Y07 set idle_poweroff_time wait poweroff" > /dev/kmsg
+				else
+					#记录3562唤醒时的SOC
+					current_soc=`cat /sys/class/power_supply/battery/capacity`
+					echo `date`: 'y07 keep sleep resume soc:'$current_soc'%' > /dev/kmsg
+					#休眠后被RTC唤醒，判断当前是低电压，则直接关机
+					sleep 20
+					low_voltage=$(voltage_is_lower)
+					if [ $low_voltage -eq 1 ]; then
+						echo `date`: 'y07 keep sleep resume: soc:'$current_soc'%  low voltage poweroff now' > /dev/kmsg
+						#低电压 唤醒后直接关机
+						/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+						sleep 10
+						sync
+						/usr/bin/safepowerdown 0
+						sleep 10
+						exit 0
+					else
+					# 休眠后被RTC唤醒，判断当前不是低电压，继续休眠
+						system_sleep
+					fi
+				fi
+			fi
+		fi
+	fi
+
+	if [ `get_pcba_version` == "Apollo_V0" ] || [ `get_pcba_version` == "Apollo_Pro_V0" ] || [ `get_pcba_version` == "Hermes_V0" ] \
+        || [ `get_pcba_version` == "Hermes_V1" ] || [ `get_pcba_version` == "Y24_RV1106_V0" ] || [ `get_pcba_version` == "RK3326S_Y05_V0" ]; then
+		# apollo/apollp_pro do not poweroff, do nothing
+		if [ `get_pcba_version` == "RK3326S_Y05_V0" ]; then
+			rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+			if [ "no" == "$rtc_status" ]; then
+				hal-rtc request_wakeup
+				exit 0
+			else
+				exit 0
+			fi
+		else
+			hal-rtc request_wakeup
+			exit 0
+		fi
+
+	fi
+
+	#wait 10s , if any key is pressed or USB cable insert, this script will be killed
+	sleep 10
+	#if awake up , check rtc
+	if [ "${board}" == "Plum_V0" ] || [ "${board}" == "CV1826_Melon_V0" ] || [ "${board}" == "PineApple_V0" ] || [ "${board}" == "Y08_CV1813_V0" ]; then
+		rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+		if [ "" == "$rtc_stat" ]; then
+			rtc_wakeup=1
+		else
+			rtc_wakeup=0
+		fi
+	else
+		rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+		if [ "no" == "$rtc_status" ]; then
+			rtc_wakeup=1
+		else
+			rtc_wakeup=0
+		fi
+
+
+	fi
+
+	if [ 0 -eq $rtc_wakeup ] ; then
+		# maybe press powerkey or insert USB cable ,script kill failed , do system suspend
+		echo `date`: 'suspend interrupt ,do suspend ,echo "mem" > /sys/power/state' >> /userdata/syslog/sleep.log
+		logger -t [DictPenAction] -p local1.notice "suspend interrupt ,do suspend"
+		system_sleep
+	else
+		#if rtc awakened, do poweroff
+		echo `date`": Poweroff" >> /userdata/syslog/sleep.log
+		logger -t [DictPenAction] -p local1.notice "automatic shutdown"
+		wifi_state=`cat /tmp/wifi_status`
+		if [ "1" == "$wifi_state" ]; then
+			sys_config wifi 1
+		else
+			sys_config wifi 0
+		fi
+		bt_state=`cat /tmp/bt_status`
+		if [ "1" == "$bt_status" ]; then
+			sys_config bt 1
+		else
+			sys_config bt 0
+		fi
+		/usr/bin/safepowerdown 0
+		sleep 10
+		exit 0
+	fi
+}
+
+bes_dev_suspend()
+{
+	# 关闭蓝牙
+	bt_state=`sys_config bt`
+	echo $bt_state > /tmp/bt_status
+	hal-bt close bt
+	# 关闭wifi
+	wifi_state=`sys_config wifi`
+	echo $wifi_state > /tmp/wifi_status
+	hal-wifi close
+	for i in {1..100}
+	do
+		wlan0_state=`ifconfig|grep wlan0`
+		if [ "" = "$wlan0_state" ];then
+			break
+		fi
+		ifconfig wlan0 down
+		sleep 0.1
+	done
+}
+
+bes_dev_suspend_on_cv1826()
+{
+	# 关闭蓝牙
+	bt_state=`sys_config bt`
+	echo $bt_state > /tmp/bt_status
+	hal-bt close bt
+	bt_init.sh stop
+	echo "ifname:none cmd:BT_OFF" > /dev/bes2600
+	# 关闭wifi
+	wifi_state=`sys_config wifi`
+	echo $wifi_state > /tmp/wifi_status
+	hal-wifi close
+	for i in {1..100}
+	do
+		wlan0_state=`ifconfig|grep wlan0`
+		if [ "" = "$wlan0_state" ];then
+			break
+		fi
+		ifconfig wlan0 down
+		sleep 0.1
+	done
+	echo "ifname:none cmd:WIFI_OFF" > /dev/bes2600
+	sleep 1
+}
+
+skw_dev_suspend()
+{
+	# 关闭蓝牙
+	bt_state=`sys_config bt`
+	echo $bt_state > /tmp/bt_status
+	hal-bt close bt
+	# 关闭wifi
+	wifi_state=`sys_config wifi`
+	echo $wifi_state > /tmp/wifi_status
+	hal-wifi close
+	for i in {1..100}
+	do
+		wlan0_state=`ifconfig|grep wlan0`
+		if [ "" = "$wlan0_state" ];then
+			break
+		fi
+		ifconfig wlan0 down
+		sleep 0.1
+	done
+	sleep 1
+}
+
+skw_sleep_keepalive_dev_suspend()
+{
+	# 关闭蓝牙
+	echo "skw mem sleep without close wifi/bt" > /dev/kmsg
+	wpa_cli -i wlan0 set yd_enable_freq_scan 1
+}
+
+rtl_dev_suspend()
+{
+	# 关闭蓝牙必须在关闭wifi之前，因为关闭wifi会将8723ds模块下电，导致关闭蓝牙无反应
+	bt_state=`sys_config bt`
+	echo $bt_state > /tmp/bt_status
+	bt_init.sh stop
+	# 关闭wifi
+	wifi_state=`sys_config wifi`
+	echo $wifi_state > /tmp/wifi_status
+	hal-wifi close
+	for i in {1..100}
+	do
+		wlan0_state=`ifconfig|grep wlan0`
+		if [ "" = "$wlan0_state" ];then
+			break
+		fi
+		ifconfig wlan0 down
+		sleep 0.1
+	done
+	sleep 5
+	rmmod 8723ds
+}
+
+dev_suspend()
+{
+	# 关闭屏幕
+	hal-screen off
+
+	board=`get_pcba_version`
+	if [ "${board}" == "Almond_V0" ]; then
+		bes_dev_suspend
+	elif [ "${board}" == "RK3562_Melon_V0" ]; then
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+	     [ "${board}" == "RK3562_Y03_V0" ]; then
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "RK3562_Popcorn_V0" ]; then
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "RK3562_Olive_V0" ]; then
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "Cherry_Cvitek_1826_V0" ]; then
+		# 在休眠前，将usb切换为host
+		echo host > /proc/cviusb/otg_role
+		rtl_dev_suspend
+	elif [ "${board}" == "Cherry_Cvitek_1826_V1_5G" ]; then
+		# 在休眠前，将usb切换为host
+		echo host > /proc/cviusb/otg_role
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "CV1826_Melon_V0" ]; then
+		# 在休眠前，将usb切换为host
+		echo host > /proc/cviusb/otg_role
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "Plum_V0" ] || [ "${board}" == "PineApple_V0" ]; then
+		# 在休眠前，将usb切换为host
+		# echo host > /proc/cviusb/otg_role
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "Apollo_Pro_V0" ]; then
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "Hermes_V0" ] || [ "${board}" == "Hermes_V1" ]; then
+		bes_dev_suspend_on_cv1826
+	elif [ "${board}" == "Y09_RV1106_V0" ] || [ "${board}" == "Y09P_RV1106_V0" ]; then
+		skw_dev_suspend
+	elif [ "${board}" == "Y08_CV1813_V0" ]; then
+		skw_dev_suspend
+	elif [ "${board}" == "RK3326S_Y05_V0" ]; then
+		skw_dev_suspend
+	elif [ "${board}" == "RK3562_Y07_V0" ]; then
+		skw_sleep_keepalive_dev_suspend
+	else
+		rtl_dev_suspend
+	fi
+}
+
+script_name=`basename $0`
+self_pid=$$
+
+ps -w > /dev/null 2>&1
+if [ $? -eq 0 ]; then
+	already_run=`ps -w | grep $script_name | grep -v grep | awk '{if($1!="'$self_pid'")print $1}'`
+	for kill_pid in $already_run ;do
+		kill -9 $kill_pid
+	done
+else
+	already_run=`ps | grep $script_name | grep -v grep | awk '{if($1!="'$self_pid'")print $1}'`
+	for kill_pid in $already_run ;do
+		kill -9 $kill_pid
+	done
+fi
+
+echo "0" > /tmp/wait_for_sleep_flag
+check_ota_status
+check_mp3_status
+check_usb_status
+check_call_status
+check_miniapp_downloading_status
+if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" -a "" == "$PHONE_CALLING" -a "" == "$MINIAPP_DOWNLOADING" ]; then
+	dev_suspend
+	system_sleep
+else
+	#start deamon mode ,check OTA status on idle
+	while true;do
+		check_ota_status
+		check_mp3_status
+		check_usb_status
+		check_call_status
+        check_miniapp_downloading_status
+        if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" -a "" == "$PHONE_CALLING" -a "" == "$MINIAPP_DOWNLOADING" ]; then
+			dev_suspend
+			system_sleep
+		else
+			sleep 60
+		fi
+	done
+fi

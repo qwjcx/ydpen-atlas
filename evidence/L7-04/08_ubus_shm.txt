@@ -1,0 +1,174 @@
+# L7-04 evidence - ubus topics/messages and shared-memory/semaphore protocol strings
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== libydubus_sender yd_* topics ==
+count=31
+[ydubus_sender] 0x1e68 | yd_bt_mgr.bt_device.list
+[ydubus_sender] 0x1e88 | yd_bt_mgr.bt_device.event
+[ydubus_sender] 0x1ea8 | yd_bt_mgr.bt_device.status
+[ydubus_sender] 0x1ec8 | yd_bt_mgr.bt_device.control
+[ydubus_sender] 0x1ee8 | yd_net_mgr.network.control
+[ydubus_sender] 0x1f08 | yd_net_mgr.network.status
+[ydubus_sender] 0x1f28 | yd_net_mgr.network.list
+[ydubus_sender] 0x1f40 | yd_sender_event.test
+[ydubus_sender] 0x1f58 | yd_ota_mgr.control
+[ydubus_sender] 0x1f70 | yd_ota_mgr.status
+[ydubus_sender] 0x1f88 | yd_ota_dl.control
+[ydubus_sender] 0x1fa0 | yd_dal_common.soundrecord.control
+[ydubus_sender] 0x1fc8 | yd_dal_common.soundrecord.status
+[ydubus_sender] 0x1ff0 | yd_dal_common.soundplayer.control
+[ydubus_sender] 0x2018 | yd_dal_common.soundplayer.status
+[ydubus_sender] 0x2040 | yd_screen_mgr.screen.status
+[ydubus_sender] 0x2060 | yd_gsensor_mgr.gsensor_device.status
+[ydubus_sender] 0x2088 | yd_capture_frame.status
+[ydubus_sender] 0x20a0 | yd_lps_mgr.control
+[ydubus_sender] 0x20b8 | yd_lps_mgr.notify
+[ydubus_sender] 0x20d0 | yd_lps_mgr.status
+[ydubus_sender] 0x20e8 | yd_alarm.rtc.status
+[ydubus_sender] 0x2100 | yd_dal_common.control
+[ydubus_sender] 0x2118 | yd_dal_common.status
+[ydubus_sender] 0x2130 | yd_lte_mgr.control
+[ydubus_sender] 0x2148 | yd_lte_mgr.status
+[ydubus_sender] 0x2160 | yd_quectel_mgr.control
+[ydubus_sender] 0x2178 | yd_quectel_mgr.status
+[ydubus_sender] 0x2190 | yd_quectel_mgr.notify
+[ydubus_sender] 0x21a8 | yd_camera_3a.control
+[ydubus_sender] 0x21c0 | yd_camera_3a.status
+
+== libydubus_center receive topics ==
+count=4
+[ydubus_center] 0x14e0 | uevent.digital_audio_device.status
+[ydubus_center] 0x1578 | uevent.input_subsystem.status
+[ydubus_center] 0x15f8 | uevent.power_supply.status
+[ydubus_center] 0x16f0 | uevent.mtp.status
+
+== ydubus_sender command templates ==
+[ydubus_sender] 0x21f0 | ubus send %s %s%c
+[ydubus_sender] 0x2208 | cmd len over %d, ubus_cmd:%s
+[ydubus_sender] 0x2228 | cmd len over %d, ubus_cmd_len:%d
+
+== libyddal_base_ipc YShm / YShmSync / YShmAsync / YUbusCenter ==
+[ddal_base_ipc] 0x57790 | ~YShmAsyncPrivate
+[ddal_base_ipc] 0x577a2 | <BUILD_PATH>
+[ddal_base_ipc] 0x57809 | DALShmSync
+[ddal_base_ipc] 0x57814 | YShmAsyncPrivate::~YShmAsyncPrivate()
+[ddal_base_ipc] 0x5783a | ~YShmAsync
+[ddal_base_ipc] 0x57845 | YShmAsync::~YShmAsync()
+[ddal_base_ipc] 0x57861 | "YShmAsyncPrivate create begin"
+[ddal_base_ipc] 0x57881 | YShmAsyncPrivate::YShmAsyncPrivate shmid : 
+[ddal_base_ipc] 0x578ad | shmget
+[ddal_base_ipc] 0x578b4 | YShmAsyncPrivate::YShmAsyncPrivate create len : 
+[ddal_base_ipc] 0x578f2 | semaphoreV
+[ddal_base_ipc] 0x57963 | YShmSyncPrivate::semaphoreV sem value : 
+[ddal_base_ipc] 0x5798c | %sSemWrite
+[ddal_base_ipc] 0x57997 | %sSemRead
+[ddal_base_ipc] 0x579a1 | ~YShmSyncPrivate
+[ddal_base_ipc] 0x579b2 | YShmSyncPrivate::~YShmSyncPrivate()
+[ddal_base_ipc] 0x579d6 | ~YShmSync
+[ddal_base_ipc] 0x579e0 | YShmSync::~YShmSync()
+[ddal_base_ipc] 0x579f6 | ftok 2 failed
+[ddal_base_ipc] 0x57a06 | SHARED_MEMORY_PRINT_DEBUG_LOG
+[ddal_base_ipc] 0x57a24 | ftok failed
+[ddal_base_ipc] 0x57a30 | YShmSyncPrivate::YShmSyncPrivate shmid : 
+[ddal_base_ipc] 0x57a5a | YShmSyncPrivate::YShmSyncPrivate create len : 
+[ddal_base_ipc] 0x57a89 | m_shm->semWrite == SEM_FAILED
+[ddal_base_ipc] 0x57aa7 | YShmSyncPrivate::YShmSyncPrivate semWrite value : 
+[ddal_base_ipc] 0x57ada | m_shm->semRead == SEM_FAILED
+[ddal_base_ipc] 0x57af7 | YShmSyncPrivate::YShmSyncPrivate semRead value : 
+[ddal_base_ipc] 0x57b29 | read
+[ddal_base_ipc] 0x57b2e | YShmSyncPrivate::read lock begin
+[ddal_base_ipc] 0x57b4f | YShmSyncPrivate::read : 
+[ddal_base_ipc] 0x57b68 | write
+[ddal_base_ipc] 0x57b6e | YShmSyncPrivate::write lock begin
+[ddal_base_ipc] 0x57b90 | YShmSyncPrivate::write : 
+[ddal_base_ipc] 0x57baa | semget error
+[ddal_base_ipc] 0x57bc4 | ~YUbusCenterPrivate
+[ddal_base_ipc] 0x57c39 | YUbusCenter
+[ddal_base_ipc] 0x57c45 | destory YUbusCenterPrivate
+[ddal_base_ipc] 0x57c60 | operator()
+[ddal_base_ipc] 0x57c6b | init ydubus_center_init
+[ddal_base_ipc] 0x57c83 | init ydubus_center_init ret:
+[ddal_base_ipc] 0x57ca0 | bInited::
+[ddal_base_ipc] 0x57caa |  new YUbusCenterPrivate 
+[ddal_base_ipc] 0x57cc3 | yd_net_mgr.network.list
+[ddal_base_ipc] 0x57cdb | yd_net_mgr.network.status
+[ddal_base_ipc] 0x57cf5 | yd_bt_mgr.bt_device.status
+[ddal_base_ipc] 0x57d10 | yd_bt_mgr.bt_device.list
+[ddal_base_ipc] 0x57d29 | yd_dal_common.soundrecord.control
+[ddal_base_ipc] 0x57d4b | yd_dal_common.soundrecord.status
+[ddal_base_ipc] 0x57d6c | ydubus_center_handler
+[ddal_base_ipc] 0x57d82 | ydubus_center_handler object_name=
+[ddal_base_ipc] 0x57da5 |  , len=
+[ddal_base_ipc] 0x57dad |  , data=
+[ddal_base_ipc] 0x57db6 | yd_dal_common.soundplayer.control
+[ddal_base_ipc] 0x57dd8 | yd_dal_common.soundplayer.status
+[ddal_base_ipc] 0x57df9 | yd_dal_common.control
+[ddal_base_ipc] 0x57e0f | yd_dal_common.status
+[ddal_base_ipc] 0x57e24 | yd_ota_mgr.control
+[ddal_base_ipc] 0x57e37 | YOtaAdapterPrivate->onOtaMgrControlChanged
+[ddal_base_ipc] 0x57e62 | yd_ota_mgr.status
+[ddal_base_ipc] 0x57e74 | YOtaAdapterPrivate->onOtaMgrStatusChanged
+[ddal_base_ipc] 0x57e9e | yd_ota_dl.control
+[ddal_base_ipc] 0x57eb0 | YOtaAdapterPrivate->onOtaDlControlChanged(msg->data)
+[ddal_base_ipc] 0x57ee5 | uevent.power_supply.status
+
+== consumer mapping lines (ddal_base_ipc observers) ==
+[ddal_base_ipc] 0x57cc3 | yd_net_mgr.network.list
+[ddal_base_ipc] 0x57cdb | yd_net_mgr.network.status
+[ddal_base_ipc] 0x57cf5 | yd_bt_mgr.bt_device.status
+[ddal_base_ipc] 0x57d10 | yd_bt_mgr.bt_device.list
+[ddal_base_ipc] 0x57d29 | yd_dal_common.soundrecord.control
+[ddal_base_ipc] 0x57d4b | yd_dal_common.soundrecord.status
+[ddal_base_ipc] 0x57d6c | ydubus_center_handler
+[ddal_base_ipc] 0x57d82 | ydubus_center_handler object_name=
+[ddal_base_ipc] 0x57da5 |  , len=
+[ddal_base_ipc] 0x57dad |  , data=
+[ddal_base_ipc] 0x57db6 | yd_dal_common.soundplayer.control
+[ddal_base_ipc] 0x57dd8 | yd_dal_common.soundplayer.status
+[ddal_base_ipc] 0x57df9 | yd_dal_common.control
+[ddal_base_ipc] 0x57e0f | yd_dal_common.status
+[ddal_base_ipc] 0x57e24 | yd_ota_mgr.control
+[ddal_base_ipc] 0x57e37 | YOtaAdapterPrivate->onOtaMgrControlChanged
+[ddal_base_ipc] 0x57e62 | yd_ota_mgr.status
+[ddal_base_ipc] 0x57e74 | YOtaAdapterPrivate->onOtaMgrStatusChanged
+[ddal_base_ipc] 0x57e9e | yd_ota_dl.control
+[ddal_base_ipc] 0x57eb0 | YOtaAdapterPrivate->onOtaDlControlChanged(msg->data)
+[ddal_base_ipc] 0x57ee5 | uevent.power_supply.status
+
+== SoundRecord/SoundPlayer shared-memory names and MsgType ==
+[ddal_common_soundrecord] 0x146f2 | writeShm
+[ddal_common_soundrecord] 0x1478b | @@@ YSoundRecordInterfacePrivate::writeShm len 
+[ddal_common_soundrecord] 0x147bb | YSoundRecordInterfacePrivate::writeShm  start
+[ddal_common_soundrecord] 0x147e9 | YSoundRecordInterfacePrivate::writeShm  failed
+[ddal_common_soundrecord] 0x14818 | YSoundRecordInterfacePrivate::writeShm  end
+[ddal_common_soundrecord] 0x1519e | /userdata/shm/<REDACTED-CRED len=19>
+[ddal_common_soundrecord] 0x151c0 | /userdata/shm/<REDACTED-CRED len=19>
+[ddal_common_soundplayer] 0xf048 | WriteShmTask
+[ddal_common_soundplayer] 0xf0e5 | @@@ === WriteShmTask, invalid len:
+[ddal_common_soundplayer] 0xf108 | @@@ === WriteShmTask, invalid paramLen:
+[ddal_common_soundplayer] 0xf1e8 | WriteShmTask::run() MsgType_Tts : 
+[ddal_common_soundrecord] 0x1519e | /userdata/shm/<REDACTED-CRED len=19>
+[ddal_common_soundrecord] 0x151c0 | /userdata/shm/<REDACTED-CRED len=19>
+[ddal_common_soundrecord] 0x151e2 | - ! & , . ? _ + * 1 2 3 4 5 a ai an ang ao ba bai ban bang bao bei ben beng bi bian biao bie b
+[ddal_common_soundplayer] 0xf1e8 | WriteShmTask::run() MsgType_Tts : 
+[ddal_common_soundplayer] 0xf20b | action
+[ddal_common_soundplayer] 0xf212 | setPlaySpeed
+[ddal_common_soundplayer] 0xf21f | fileName
+[ddal_common_soundplayer] 0xf228 | playSpeed
+[ddal_common_soundplayer] 0xf235 | playFile
+[ddal_common_soundplayer] 0xf23e | YSoundPlayerInterface::playFile==filename
+
+== ota_mgr shared memory paths ==
+[ota_mgr] 0x13dd | sem_destroy
+[ota_mgr] 0x13ee | sem_init
+[ota_mgr] 0x148d | sem_trywait
+[ota_mgr] 0x14c6 | sem_wait
+[ota_mgr] 0x14ff | shmget
+[ota_mgr] 0x151b | sem_post
+[ota_mgr] 0x1557 | shmctl
+[ota_mgr] 0x8b76 | /dev/shm/ota_mgr0
+[ota_mgr] 0x8b92 | rm shm id
+[ota_mgr] 0x8d00 | save_version_shm error
+[ota_mgr] 0x8f1e | yd_ota_mgr.control
+[ota_mgr] 0x8f70 | /userdata/cfg/ota_shm_data

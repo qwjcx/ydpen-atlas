@@ -1,0 +1,294 @@
+﻿=== date/uname ===
+2026-12-15T16:37:30Z
+2026-12-16T00:37:30+0800
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+8080.72 29079.93
+=== power_supply tree ===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 16 00:37 ac -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger/power_supply/ac
+lrwxrwxrwx 1 root root 0 Dec 16 00:37 battery -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-battery/power_supply/battery
+lrwxrwxrwx 1 root root 0 Dec 16 00:37 usb -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger/power_supply/usb
+--- /sys/class/power_supply/ac
+  total 0
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 current_max
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 device -> ../../../rk817-charger
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 online
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 status
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../../../class/power_supply
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 type
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 voltage_max
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 wakeup8
+/sys/devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger
+--- /sys/class/power_supply/battery
+  total 0
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 capacity
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 charge_counter
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 charge_full
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 current_now
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 device -> ../../../rk817-battery
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 health
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 status
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../../../class/power_supply
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 temp
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 type
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 voltage_now
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 wakeup10
+/sys/devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-battery
+--- /sys/class/power_supply/usb
+  total 0
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 current_max
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 device -> ../../../rk817-charger
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 online
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 status
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../../../class/power_supply
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 type
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 voltage_max
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 wakeup7
+/sys/devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger
+=== uevent /sys/class/power_supply/ac ===
+POWER_SUPPLY_NAME=ac
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_VOLTAGE_MAX=4400000
+POWER_SUPPLY_CURRENT_MAX=1500000
+=== uevent /sys/class/power_supply/battery ===
+POWER_SUPPLY_NAME=battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CURRENT_NOW=1065000
+POWER_SUPPLY_VOLTAGE_NOW=4375000
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_CAPACITY=75
+POWER_SUPPLY_TEMP=320
+POWER_SUPPLY_CHARGE_COUNTER=1
+POWER_SUPPLY_CHARGE_FULL=1289000
+=== uevent /sys/class/power_supply/usb ===
+POWER_SUPPLY_NAME=usb
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=0
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_VOLTAGE_MAX=4400
+POWER_SUPPLY_CURRENT_MAX=1500
+=== attrs /sys/class/power_supply/ac ===
+current_max=1500000
+online=1
+status=Charging
+type=Mains
+voltage_max=4400000
+=== attrs /sys/class/power_supply/battery ===
+capacity=75
+charge_counter=1
+charge_full=1289000
+current_now=1065000
+health=Good
+status=Charging
+temp=320
+type=Battery
+voltage_now=4375000
+=== attrs /sys/class/power_supply/usb ===
+current_max=1500
+online=0
+status=Charging
+type=USB
+voltage_max=4400
+=== power_supply types ===
+ac type=Mains
+battery type=Battery
+usb type=USB
+=== i2c 0-0020 (rk817) ===
+  total 0
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:i2c:1-001a -> ../../../../virtual/devlink/i2c:0-0020--i2c:1-001a
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:i2c:2-0037 -> ../../../../virtual/devlink/i2c:0-0020--i2c:2-0037
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:i2c:5-0030 -> ../../../../virtual/devlink/i2c:0-0020--i2c:5-0030
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:platform:dmc -> ../../../../virtual/devlink/i2c:0-0020--platform:dmc
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:platform:ff300000.npu -> ../../../../virtual/devlink/i2c:0-0020--platform:ff300000.npu
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:platform:ff730000.saradc -> ../../../../virtual/devlink/i2c:0-0020--platform:ff730000.saradc
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 consumer:platform:wireless-bluetooth -> ../../../../virtual/devlink/i2c:0-0020--platform:wireless-bluetooth
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 driver -> ../../../../../bus/i2c/drivers/rk808
+  -r--r--r--  1 root root 4096 Dec 16 00:37 modalias
+  -r--r--r--  1 root root 4096 Dec 16 00:37 name
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 of_node -> ../../../../../firmware/devicetree/base/i2c@ff200000/pmic@20
+  drwxr-xr-x  2 root root    0 Dec 16 00:37 power
+  drwxr-xr-x 17 root root    0 Dec 16 00:37 regulator
+  drwxr-xr-x  5 root root    0 Dec 16 00:37 rk805-pinctrl
+  drwxr-xr-x  5 root root    0 Dec 16 00:37 rk805-pwrkey
+  drwxr-xr-x  3 root root    0 Dec 16 00:37 rk808-clkout
+  drwxr-xr-x  3 root root    0 Dec 16 00:37 rk808-regulator
+  drwxr-xr-x  5 root root    0 Dec 16 00:37 rk808-rtc
+  drwxr-xr-x  4 root root    0 Dec 16 00:37 rk817-battery
+  drwxr-xr-x  4 root root    0 Dec 16 00:37 rk817-charger
+  drwxr-xr-x  3 root root    0 Dec 16 00:37 rk817-codec
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 subsystem -> ../../../../../bus/i2c
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 supplier:platform:ff260000.gpio -> ../../../../virtual/devlink/platform:ff260000.gpio--i2c:0-0020
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 supplier:platform:pinctrl -> ../../../../virtual/devlink/platform:pinctrl--i2c:0-0020
+  lrwxrwxrwx  1 root root    0 Dec 16 00:37 supplier:platform:vcc-sys -> ../../../../virtual/devlink/platform:vcc-sys--i2c:0-0020
+  -rw-r--r--  1 root root 4096 Dec 16 00:37 uevent
+  drwxr-xr-x  3 root root    0 Dec 16 00:37 wakeup
+  /sys/bus/i2c/devices/0-0020/rk817-battery:
+  total 0
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 driver -> ../../../../../../bus/platform/drivers/rk817-battery
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 driver_override
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 modalias
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 of_node -> ../../../../../../firmware/devicetree/base/i2c@ff200000/pmic@20/battery
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+  drwxr-xr-x 3 root root    0 Dec 16 00:37 power_supply
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../bus/platform
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+  
+  /sys/bus/i2c/devices/0-0020/rk817-charger:
+  total 0
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 driver -> ../../../../../../bus/platform/drivers/rk817-charger
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 driver_override
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 modalias
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 of_node -> ../../../../../../firmware/devicetree/base/i2c@ff200000/pmic@20/charger
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+  drwxr-xr-x 4 root root    0 Dec 16 00:37 power_supply
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../bus/platform
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 supplier:platform:ff740000.usb2-phy -> ../../../../../virtual/devlink/platform:ff740000.usb2-phy--platform:rk817-charger
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+  
+  /sys/bus/i2c/devices/0-0020/rk817-codec:
+  total 0
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 driver -> ../../../../../../bus/platform/drivers/rk817-codec
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 driver_override
+  -r--r--r-- 1 root root 4096 Dec 16 00:37 modalias
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 of_node -> ../../../../../../firmware/devicetree/base/i2c@ff200000/pmic@20/codec
+  drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../bus/platform
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 supplier:platform:ff040070.mclkout-sai0 -> ../../../../../virtual/devlink/platform:ff040070.mclkout-sai0--platform:rk817-codec
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 supplier:platform:ffac0000.gpio -> ../../../../../virtual/devlink/platform:ffac0000.gpio--platform:rk817-codec
+  lrwxrwxrwx 1 root root    0 Dec 16 00:37 supplier:platform:pinctrl -> ../../../../../virtual/devlink/platform:pinctrl--platform:rk817-codec
+  -rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+=== platform rk817 nodes ===
+/sys/devices/platform/charge-animation
+/sys/devices/platform/rk817-sound
+charge-animation
+ff258000.power-management
+ffa70000.tsadc
+power
+regulatory.0
+vcc-sys
+vcc_af_2v8
+=== thermal ===
+cooling_device0 thermal_zone0 thermal_zone1 
+--- /sys/class/thermal/thermal_zone0 type=soc-thermal temp=33750 mode=enabled
+  trip_point_0_hyst=2000
+  trip_point_0_temp=75000
+  trip_point_0_type=passive
+  trip_point_1_hyst=2000
+  trip_point_1_temp=85000
+  trip_point_1_type=passive
+  trip_point_2_hyst=2000
+  trip_point_2_temp=115000
+  trip_point_2_type=critical
+--- /sys/class/thermal/thermal_zone1 type=battery temp=32000 mode=enabled
+--- /sys/class/thermal/cooling_device0 type=thermal-cpufreq-0 cur=0 max=5
+=== thermal dt ===
+name
+soc-thermal
+=== rtc ===
+/sys/class/rtc/:
+total 0
+lrwxrwxrwx 1 root root 0 Dec 16 00:37 rtc0 -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk808-rtc/rtc/rtc0
+
+/sys/class/rtc/rtc0/:
+total 0
+drwxr-xr-x 4 root root    0 Dec 16 00:37 alarmtimer.0.auto
+-r--r--r-- 1 root root 4096 Dec 16 00:37 date
+-r--r--r-- 1 root root 4096 Dec 16 00:37 dev
+lrwxrwxrwx 1 root root    0 Dec 16 00:37 device -> ../../../rk808-rtc
+-r--r--r-- 1 root root 4096 Dec 16 00:37 hctosys
+-rw-r--r-- 1 root root 4096 Dec 16 00:37 max_user_freq
+-r--r--r-- 1 root root 4096 Dec 16 00:37 name
+drwxr-xr-x 2 root root    0 Dec 16 00:37 power
+-r--r--r-- 1 root root 4096 Dec 16 00:37 since_epoch
+lrwxrwxrwx 1 root root    0 Dec 16 00:37 subsystem -> ../../../../../../../../class/rtc
+-r--r--r-- 1 root root 4096 Dec 16 00:37 time
+-rw-r--r-- 1 root root 4096 Dec 16 00:37 uevent
+-rw-r--r-- 1 root root 4096 Dec 16 00:37 wakealarm
+rtc0/name=rk808-rtc rk808-rtc
+rtc0/date=2026-12-15
+rtc0/time=16:37:32
+rtc0/since_epoch=1797352652
+rtc0/wakealarm=
+rtc0/max_user_wakeup=
+rtc0/hctosys=1
+rtc_time	: 16:37:32
+rtc_date	: 2026-12-15
+alrm_time	: 17:03:43
+alrm_date	: 2026-12-15
+alarm_IRQ	: no
+alrm_pending	: no
+update IRQ enabled	: no
+periodic IRQ enabled	: no
+periodic IRQ frequency	: 1
+max user IRQ frequency	: 64
+24hr		: yes
+=== wakeup sources ===
+wakeup0
+wakeup1
+wakeup10
+wakeup11
+wakeup12
+wakeup13
+wakeup14
+wakeup15
+wakeup16
+wakeup17
+wakeup2
+wakeup3
+wakeup4
+wakeup5
+wakeup6
+wakeup7
+wakeup8
+wakeup9
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+fe500000.usb	0		0		0		0		0		0		0		0		0
+ff340100.rkvdec	0		0		0		0		0		0		0		0		0
+ff450000.jpegd	0		0		0		0		0		0		0		0		0
+tcpc_wakeup_wake_lock	0		0		0		0		0		0		0		0		0
+tcpc_detach_wake_lock	0		0		0		0		0		0		0		0		0
+tcpc_attach_wake_lock	0		0		0		0		0		0		0		0		0
+mmc1:0001:1 	0		0		0		0		0		0		0		0		0
+rfkill_rk_irq_wl	0		0		0		0		0		0		0		0		0
+rfkill_wlan_wake	0		0		0		0		0		0		0		0		0
+rk817_bat_lock	0		0		0		0		0		0		0		0		0
+battery     	1425		1425		0		0		0		884		10		8069615		0
+led_control 	1		1		0		0		0		4		4		1399739		0
+ac          	5		5		0		0		0		0		0		7161496		0
+usb         	5		5		0		0		0		0		0		7161496		0
+rockchip_otg	1		1		0		0		922047		922047		922047		7160559		0
+ff440000.rga	2580		3096		0		0		0		712		1		3807180		0
+mmc1        	1		1		0		1		0		5203		5203		6236		0
+mmc0        	0		0		0		0		0		0		0		0		0
+alarmtimer.0.auto	0		0		0		0		0		0		0		0		0
+rk808-rtc   	135		135		0		0		0		157		2		8051324		0
+rk805-pwrkey	0		0		0		0		0		0		0		0		0
+0-0020      	0		0		0		0		0		0		0		0		0
+serial-debug	1		1		0		0		0		526		526		613		0
+deleted     	0		0		0		0		0		0		0		0		0
+=== suspend stats ===
+success: 0
+fail: 0
+failed_freeze: 0
+failed_prepare: 0
+failed_suspend: 0
+failed_suspend_late: 0
+failed_suspend_noirq: 0
+failed_resume: 0
+failed_resume_early: 0
+failed_resume_noirq: 0
+failures:
+  last_failed_dev:	
+			
+  last_failed_errno:	0
+			0
+  last_failed_step:

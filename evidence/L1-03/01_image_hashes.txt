@@ -1,0 +1,43 @@
+# L1-03 01 镜像哈希与 A/B 槽位一致性（replay）
+# 工具: Python 3.14 hashlib.sha256 流式全量重算; 快照: SNAP-2026-12-15
+#
+## 12 个快照镜像全量重算 sha256 与 SHA256SUMS 核对
+5a4dacbdf8aaab0b048e3eb0d75445c97d7740e07b5c6cfcff0f538a07fb8eef       4194304  match_SHA256SUMS=True  uboot_a.img
+1f53e1dc2895daa317077420715e561815654dc71913e34716222d153d316aca       4194304  match_SHA256SUMS=True  uboot_b.img
+a0dedc6d2a410bb40696637546e75d4e4892a7798d20110643c30c2c9ed73f4d       4194304  match_SHA256SUMS=True  trust_a.img
+bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8       4194304  match_SHA256SUMS=True  trust_b.img
+ad51f3074aea8edc790de7bd697a4de4e4b8ce0e01311609efb1b6e30a50d3e1       4194304  match_SHA256SUMS=True  misc.img
+6c77adc0f911054ec796c0e1f830f6a803db2d46d215a6f9c9ac4b609c85f8db      33554432  match_SHA256SUMS=True  boot_a.img
+6c77adc0f911054ec796c0e1f830f6a803db2d46d215a6f9c9ac4b609c85f8db      33554432  match_SHA256SUMS=True  boot_b.img
+846b0a123ee46499a1c52da79c489f3911c180ba80a2e1ee90085161070b1a21      67108864  match_SHA256SUMS=True  recovery.img
+e8823beb7f1a0c5f165ace08db80aef972a6c6c9bc6e2d118644462d8aa808e5    2684354560  match_SHA256SUMS=True  system_a.img
+e8823beb7f1a0c5f165ace08db80aef972a6c6c9bc6e2d118644462d8aa808e5    2684354560  match_SHA256SUMS=True  system_b.img
+574a84d8145e5260aabdc2664adea21fb4ce5b926f8bd23b6a09e211d5f60d8c     268435456  match_SHA256SUMS=True  userdata.img
+fd261f4fe46e37fe54a8e0aafa2cdd80402602e6d14affee91fc53c48c304243    2101015559  match_SHA256SUMS=True  rootfs.tar
+
+## A/B 槽位对比较（全量重算，不依赖 SHA256SUMS 记录值）
+  uboot_a == uboot_b : False  (a=5a4dacbdf8aaab0b b=1f53e1dc2895daa3)
+  trust_a == trust_b : False  (a=a0dedc6d2a410bb4 b=bb9f8df61474d25e)
+  boot_a == boot_b : True  (a=6c77adc0f911054e b=6c77adc0f911054e)
+  system_a == system_b : True  (a=e8823beb7f1a0c5f b=e8823beb7f1a0c5f)
+
+结论: boot_a==boot_b (逐字节同一哈希), system_a==system_b (逐字节同一哈希), uboot_a!=uboot_b, trust_a!=trust_b
+
+## uboot_a / uboot_b FIT 内 uboot 载荷与全分区差异
+  uboot_a.img FIT uboot payload: pos=4096 size=785088 sha256=a0476404ad02e9476c1d0cd5e6155403a7d6e24e80310fb097075201e483b7b9
+  uboot_b.img FIT uboot payload: pos=4096 size=784976 sha256=dbc2dcecfeb20e35558a713f89d2de26a885e79fba9f05f3b1600e8284302dd5
+  全分区 differing_bytes=1210976 clusters(gap>64)=418
+  前 6 个差异簇: 0x2b-0x2e, 0x7c-0x7f, 0xeb-0xeb, 0x18c-0x1ab, 0x1010-0x1020, 0x1a88-0x1a88
+
+## boot / recovery 内嵌 kernel、dtb 比较
+  boot_a kernel  @64000 size=10440712 sha256=0969636dd85c696f6577e6655f204b1683dada273a214230cb5639f25bb18d7c
+  recovery kernel@64000 size=9916424  sha256=8b7c91adef739f05acc6419a5d77962925b9c087573eef0740861e7f40080ebf
+  boot_a dtb     @2048  size=61755    sha256=8888999bdde6351f3df5cb0f6a1c294e23743c68a41aac0783fb502fe9d0e7ba
+  recovery dtb   @2048  size=61467    sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42
+  boot_kernel == recovery_kernel : False ; boot_dtb == recovery_dtb : False
+  boot kernel banner : Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+  recovery kernel banner : Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #1 SMP Tue Jul 30 18:32:27 CST 2024
+
+## recovery resource 内嵌 FDT 与 FIT dtb 一致性
+  resource+0x1800 fdt sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42 equal_fit_dtb=True
+  resource+0x10a00 fdt sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42 equal_fit_dtb=True

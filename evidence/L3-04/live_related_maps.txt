@@ -1,0 +1,33 @@
+== related maps: libYoudaoStitch/librknnrt/libopencc in engine-using processes
+== PROCESS pid=222 comm=miniapp exe=/usr/bin/miniapp
+---p /oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+---p /oem/YoudaoDictPen/output/libs/libopencc.so
+---p /oem/YoudaoDictPen/output/libs/librknnrt.so
+r--p /oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+r--p /oem/YoudaoDictPen/output/libs/libopencc.so
+r--p /oem/YoudaoDictPen/output/libs/librknnrt.so
+r-xp /oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+r-xp /oem/YoudaoDictPen/output/libs/libopencc.so
+r-xp /oem/YoudaoDictPen/output/libs/librknnrt.so
+rw-p /oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+rw-p /oem/YoudaoDictPen/output/libs/libopencc.so
+rw-p /oem/YoudaoDictPen/output/libs/librknnrt.so
+== PROCESS pid=343 comm=main exe=/oem/YoudaoDictPen/output/SoundPlayer
+---p /oem/YoudaoDictPen/output/libs/libopencc.so
+---p /oem/YoudaoDictPen/output/libs/librknnrt.so
+r--p /oem/YoudaoDictPen/output/libs/libopencc.so
+r--p /oem/YoudaoDictPen/output/libs/librknnrt.so
+r-xp /oem/YoudaoDictPen/output/libs/libopencc.so
+r-xp /oem/YoudaoDictPen/output/libs/librknnrt.so
+rw-p /oem/YoudaoDictPen/output/libs/libopencc.so
+rw-p /oem/YoudaoDictPen/output/libs/librknnrt.so
+== PROCESS pid=483 comm=CaptureFrame exe=/usr/bin/CaptureFrame
+---p /usr/lib/librknnrt.so
+r--p /usr/lib/librknnrt.so
+r-xp /usr/lib/librknnrt.so
+rw-p /usr/lib/librknnrt.so
+== PROCESS pid=780 comm=main exe=/oem/YoudaoDictPen/output/SoundRecord
+---p /oem/YoudaoDictPen/output/libs/libopencc.so
+r--p /oem/YoudaoDictPen/output/libs/libopencc.so
+r-xp /oem/YoudaoDictPen/output/libs/libopencc.so
+rw-p /oem/YoudaoDictPen/output/libs/libopencc.so

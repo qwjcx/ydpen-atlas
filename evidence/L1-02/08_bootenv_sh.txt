@@ -1,0 +1,11 @@
+#!/bin/sh
+STR=$(cat /proc/cmdline)
+
+export SN=$(expr "$STR" : ".*serialno=\(\S*\)")
+export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")
+
+board=`get_pcba_version`
+export ALSA_LIB_ADD_GAIN=1
+if [ "${board}" == "RK3562_Orange_V0" ];then
+    export ALSA_LIB_IS_DMIC=1
+fi

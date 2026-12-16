@@ -1,0 +1,49 @@
+# L1-03 03 misc.img 结构与 A/B 元数据（replay）
+# 快照: SNAP-2026-12-15; 来源: fw_dump/misc.img（4194304 B, sha256=ad51f3074aea8edc790de7bd697a4de4e4b8ce0e01311609efb1b6e30a50d3e1）
+
+## 非零字节与区段
+  nonzero_bytes=320 / 4194304
+  region 0x000801-0x0009ff (511 B): 414230010000000f0300000e0300000000000000000000000000001ae58d3e00
+  region 0x004344-0x004348 (5 B): 66616c7365
+  region 0x100000-0x10002b (44 B): 494e460076657273696f6e5f613d342e382e372076657273696f6e5f623d342e
+  region 0x1001fc-0x1001ff (4 B): c4c2cd89
+
+## misc 0x800 起 64 B（AvbABData 位于 0x800..0x81f）
+00000800  00 41 42 30 01 00 00 00 0f 03 00 00 0e 03 00 00  .AB0............
+00000810  00 00 00 00 00 00 00 00 00 00 00 00 1a e5 8d 3e  ...............>
+00000820  00 fa f5 03 00 00 00 00 00 fa f5 03 00 00 00 00  ................
+00000830  c0 f9 f5 03 00 00 00 00 c8 ff ff ff 80 ff ff ff  ................
+
+## AvbABData（32 B）字段解析（小端存储整数；CRC 按网络字节序存储）
+  struct size = 32 (update_engine --misc=display 亦打印 sizeof(struct AvbABData) = 32)
+  offset 0x00 magic[4]          = 00414230  (repr=b'\x00AB0'; AVB_AB_MAGIC "\0AB0")
+  offset 0x04 version_major     = 1
+  offset 0x05 version_minor     = 0
+  offset 0x06 reserved1[2]      = 0000
+  offset 0x08 slot[0] A         = priority=15 tries_remaining=3 successful_boot=0 reserved=0x00
+  offset 0x0c slot[1] B         = priority=14 tries_remaining=3 successful_boot=0 reserved=0x00
+  offset 0x10 reserved2[12]     = 000000000000000000000000
+  offset 0x1c crc32 (BE)        = 0x1ae58d3e ; crc32(first 28 bytes, zlib)=0x1ae58d3e ; match=True
+  (update_engine 按其小端读取打印为 3e8de51a，与本次 zlib 结果 1ae58d3e 字节序相反、数值等价)
+
+## misc 0x4000 区块（update_engine 的 bootloader/recovery 信息块，0x440 B）
+  nonzero_bytes=5 ; 非零区间: 0x4344..0x4348
+00004330  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00004340  00 00 00 00 66 61 6c 73 65 00 00 00 00 00 00 00  ....false.......
+  update_engine --misc=display 对应字段: bootloader.command="", bootloader.recovery="", bootloader.status="", bootloader.needupdate=0, bootloader.systemFlag="false"（"false" 在 0x4344）
+  字段偏移（由 update_engine 显示函数 0x6f00-0x7090 反推）: command@+0x00, status@+0x20, recovery@+0x40, needupdate@+0x340, systemFlag@+0x344
+
+## misc 0x100000 区块（update_engine 的 update info 块，0x200 B）
+00100000  49 4e 46 00 76 65 72 73 69 6f 6e 5f 61 3d 34 2e  INF.version_a=4.
+00100010  38 2e 37 20 76 65 72 73 69 6f 6e 5f 62 3d 34 2e  8.7 version_b=4.
+00100020  38 2e 37 20 73 74 61 74 75 73 3d 30 00 00 00 00  8.7 status=0....
+  header magic = b'INF\x00' ; text = 'version_a=4.8.7 version_b=4.8.7 status=0'
+  crc32@0x1fc (BE)=0xc4c2cd89 ; crc32(first 0x1fc bytes)=0xc4c2cd89 ; match=True
+
+## misc 全零区核对
+  0x000..0x7ff nonzero=0（BCB 命令区全零 -> 快照无待执行 recovery 命令）
+  0xa00..0x4343 nonzero=0 ; 0x4349..0xfffff nonzero=0 ; 0x100200..end nonzero=0
+
+## 0x800 块内 0x820..0x9ff 非零尾随数据
+  0x820..0x9ff 共 480 B 区间，其中非零 256 字节（含字符串 misc、_b、U-Boot 位于 0x990/0x995/0x9b0）；
+  未作为结构字段解释（同一 512B 块内尾随数据，来源未知）。

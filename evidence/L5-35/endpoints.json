@@ -1,0 +1,52 @@
+{
+ "js_atoms": [
+  {
+   "atom": "https://smart.youdao.com/m/",
+   "module": "Qrcode-b9149a72.js.bin",
+   "note": "Qrcode 组件内与 FlQRCode/isUrl 共现；用于二维码内容 URL 判定/前缀（推断）",
+   "confidence": "确证(字面量)/推断(用途)"
+  }
+ ],
+ "js_non_app": [
+  "https://bit.ly/2ZqJzkp (vue-i18n 库警告文本内的文档短链，非本 app 端点)"
+ ],
+ "so_hosts": [
+  "https://dict.youdao.com/logintest/acc/",
+  "https://dict.youdao.com/login/acc/",
+  "https://hardware-app-test2.youdao.com/",
+  "https://hardware-app.youdao.com/"
+ ],
+ "so_paths": [
+  "hardware/report/deviceInfo",
+  "hardware/mbind/getBindQRCode",
+  "apollo/va/allow",
+  "hardware/list",
+  "login/inner/yid",
+  "login/inner/virtual",
+  "loginqrcode",
+  "loginstat"
+ ],
+ "so_params": [
+  "dictpen_keyid",
+  "from=dictpen&yid=",
+  "from",
+  "deviceName",
+  "token"
+ ],
+ "device_paths": [
+  "/userdata/DictPenData/logincookie",
+  "/userdata/cfg/mockLogin"
+ ],
+ "redacted": [
+  "libbusiness .so 中 2 条高熵字面量（分别邻近 dictpen_keyid 与 from=dictpen&yid=）已整体掩码，不收录原值；用途未证实"
+ ],
+ "signing": {
+  "symbols_observed": [
+   "YDALAPI::YHttpCommonParams::signParams",
+   "YHttpCommonParams::getCommonParams",
+   "YAESEncryption::Crypt",
+   "YHttpCommonParams"
+  ],
+  "note": "签名/加密具体步骤与密钥来源未反编译，标未知"
+ }
+}

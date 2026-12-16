@@ -1,0 +1,190 @@
+=== DT rk817-sound nodes full tree ===
+/proc/device-tree/rk817-sound
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/format
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/cpu
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/cpu/sound-dai
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/cpu/name
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/codec
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/codec/sound-dai
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/codec/name
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/name
+/proc/device-tree/rk817-sound/rockchip,card-name
+/proc/device-tree/rk817-sound/compatible
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/format
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/cpu
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/cpu/sound-dai
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/cpu/name
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/codec
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/codec/sound-dai
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/codec/name
+/proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/name
+/proc/device-tree/rk817-sound/name
+/proc/device-tree/rk817-sound/rockchip,mclk-fs
+=== dai-link@0 codec/cpu phandles ===
+codec@0: 
+codec@1: 
+cpu@0: 
+cpu@1: 
+=== rk817-codec DT numeric ===
+hp-volume: 00000010
+spk-volume: 00000003
+spk-mute-delay-ms: 00000005
+spk-fs-mode-delay-us: 0000000a
+assigned-clock-rates: 00bb8000
+#sound-dai-cells: 00000000
+=== rk817-codec DT strings ===
+compatible: rockchip,rk817-codec
+status: okay
+pinctrl-names: default
+clock-names: mclk
+name: codec
+=== sai/pdm DT numeric ===
+pdm reg: 00000000ff8300000000000000001000
+pdm #sound-dai-cells: 00000000
+pdm rockchip,path-map: 00000001000000000000000200000003
+sai reg: 00000000ff8000000000000000001000
+sai #sound-dai-cells: 00000000
+=== sysfs sound dirs ===
+total 0
+drwxr-xr-x   6 root root    0 Dec 16 00:56 .
+drwxr-xr-x 125 root root    0 Dec 16 00:50 ..
+lrwxrwxrwx   1 root root    0 Dec 16 00:56 driver -> ../../../bus/platform/drivers/asoc-simple-card
+-rw-r--r--   1 root root 4096 Dec 16 01:07 driver_override
+drwxr-xr-x   3 root root    0 Dec 16 01:07 ff800000.sai-rk817-hifi
+drwxr-xr-x   3 root root    0 Dec 16 01:07 ff830000.pdm-rk817-hifi
+-r--r--r--   1 root root 4096 Dec 16 00:56 modalias
+lrwxrwxrwx   1 root root    0 Dec 16 00:56 of_node -> ../../../firmware/devicetree/base/rk817-sound
+drwxr-xr-x   2 root root    0 Dec 16 01:07 power
+drwxr-xr-x   3 root root    0 Dec 16 01:07 sound
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 subsystem -> ../../../bus/platform
+-rw-r--r--   1 root root 4096 Dec 16 01:07 uevent
+--- sound/card0
+total 0
+drwxr-xr-x 7 root root    0 Dec 16 01:07 .
+drwxr-xr-x 3 root root    0 Dec 16 01:07 ..
+drwxr-xr-x 3 root root    0 Dec 16 01:07 controlC0
+lrwxrwxrwx 1 root root    0 Dec 16 01:07 device -> ../../../rk817-sound
+-rw-r--r-- 1 root root 4096 Dec 16 01:07 id
+-r--r--r-- 1 root root 4096 Dec 16 01:07 number
+drwxr-xr-x 3 root root    0 Dec 16 01:07 pcmC0D0c
+drwxr-xr-x 3 root root    0 Dec 16 01:07 pcmC0D0p
+drwxr-xr-x 3 root root    0 Dec 16 01:07 pcmC0D1c
+drwxr-xr-x 2 root root    0 Dec 16 01:07 power
+lrwxrwxrwx 1 root root    0 Dec 16 01:07 subsystem -> ../../../../../class/sound
+-rw-r--r-- 1 root root 4096 Dec 16 01:07 uevent
+=== sysfs rk817-codec ===
+total 0
+drwxr-xr-x  3 root root    0 Dec 16 00:56 .
+drwxr-xr-x 13 root root    0 Dec 16 00:50 ..
+lrwxrwxrwx  1 root root    0 Dec 16 00:56 driver -> ../../../../../../bus/platform/drivers/rk817-codec
+-rw-r--r--  1 root root 4096 Dec 16 01:07 driver_override
+-r--r--r--  1 root root 4096 Dec 16 00:56 modalias
+lrwxrwxrwx  1 root root    0 Dec 16 00:56 of_node -> ../../../../../../firmware/devicetree/base/i2c@ff200000/pmic@20/codec
+drwxr-xr-x  2 root root    0 Dec 16 01:07 power
+lrwxrwxrwx  1 root root    0 Dec 16 01:07 subsystem -> ../../../../../../bus/platform
+lrwxrwxrwx  1 root root    0 Dec 16 01:07 supplier:platform:ff040070.mclkout-sai0 -> ../../../../../virtual/devlink/platform:ff040070.mclkout-sai0--platform:rk817-codec
+lrwxrwxrwx  1 root root    0 Dec 16 01:07 supplier:platform:ffac0000.gpio -> ../../../../../virtual/devlink/platform:ffac0000.gpio--platform:rk817-codec
+lrwxrwxrwx  1 root root    0 Dec 16 01:07 supplier:platform:pinctrl -> ../../../../../virtual/devlink/platform:pinctrl--platform:rk817-codec
+-rw-r--r--  1 root root 4096 Dec 16 01:07 uevent
+--- driver dir
+total 0
+drwxr-xr-x  2 root root    0 Dec 16 00:56 .
+drwxr-xr-x 97 root root    0 Dec 16 00:54 ..
+--w-------  1 root root 4096 Dec 16 00:56 bind
+lrwxrwxrwx  1 root root    0 Dec 16 00:56 rk817-codec -> ../../../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-codec
+--w-------  1 root root 4096 Dec 16 00:56 uevent
+--w-------  1 root root 4096 Dec 16 00:56 unbind
+=== sysfs ff800000.sai ===
+total 0
+drwxr-xr-x   3 root root    0 Dec 16 00:56 .
+drwxr-xr-x 125 root root    0 Dec 16 00:50 ..
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 dma:rx -> ../ff990000.dma-controller/dma/dma0chan18
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 dma:tx -> ../ff990000.dma-controller/dma/dma0chan19
+lrwxrwxrwx   1 root root    0 Dec 16 00:56 driver -> ../../../bus/platform/drivers/rockchip-sai
+-rw-r--r--   1 root root 4096 Dec 16 01:07 driver_override
+-r--r--r--   1 root root 4096 Dec 16 00:56 modalias
+lrwxrwxrwx   1 root root    0 Dec 16 00:56 of_node -> ../../../firmware/devicetree/base/sai@ff800000
+drwxr-xr-x   2 root root    0 Dec 16 01:07 power
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 subsystem -> ../../../bus/platform
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 supplier:amba:ff990000.dma-controller -> ../../virtual/devlink/amba:ff990000.dma-controller--platform:ff800000.sai
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 supplier:platform:pinctrl -> ../../virtual/devlink/platform:pinctrl--platform:ff800000.sai
+-rw-r--r--   1 root root 4096 Dec 16 01:07 uevent
+--- ff830000.pdm
+total 0
+drwxr-xr-x   3 root root    0 Dec 16 00:56 .
+drwxr-xr-x 125 root root    0 Dec 16 00:50 ..
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 dma:rx -> ../ff990000.dma-controller/dma/dma0chan31
+lrwxrwxrwx   1 root root    0 Dec 16 00:56 driver -> ../../../bus/platform/drivers/rockchip-pdm
+-rw-r--r--   1 root root 4096 Dec 16 01:07 driver_override
+-r--r--r--   1 root root 4096 Dec 16 00:56 modalias
+lrwxrwxrwx   1 root root    0 Dec 16 00:56 of_node -> ../../../firmware/devicetree/base/pdm@ff830000
+drwxr-xr-x   2 root root    0 Dec 16 01:07 power
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 subsystem -> ../../../bus/platform
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 supplier:amba:ff990000.dma-controller -> ../../virtual/devlink/amba:ff990000.dma-controller--platform:ff830000.pdm
+lrwxrwxrwx   1 root root    0 Dec 16 01:07 supplier:platform:pinctrl -> ../../virtual/devlink/platform:pinctrl--platform:ff830000.pdm
+-rw-r--r--   1 root root 4096 Dec 16 01:07 uevent
+=== module params ===
+--- /sys/module/snd_soc_rk817
+parameters
+uevent
+pa_mode
+--- /sys/module/snd_soc_core
+parameters
+uevent
+prealloc_buffer_size_kbytes
+--- /sys/module/snd_pcm
+parameters
+uevent
+max_alloc_per_card
+maximum_substreams
+preallocate_dma
+--- /sys/module/snd_soc_simple_card
+ls: cannot access '/sys/module/snd_soc_simple_card': No such file or directory
+=== /sys/module snd* ... simple ===
+/sys/module/dwc3_of_simple
+/sys/module/panel_simple
+/sys/module/snd
+/sys/module/snd_hwdep
+/sys/module/snd_pcm
+/sys/module/snd_rawmidi
+/sys/module/snd_seq
+/sys/module/snd_seq_midi
+/sys/module/snd_seq_midi_event
+/sys/module/snd_soc_core
+/sys/module/snd_soc_rk817
+/sys/module/snd_timer
+/sys/module/snd_usb_audio
+/sys/module/snd_usbmidi_lib
+=== i2c 0-0020 rk817 mfd dir ===
+consumer:i2c:1-001a
+consumer:i2c:2-0037
+consumer:i2c:5-0030
+consumer:platform:dmc
+consumer:platform:ff300000.npu
+consumer:platform:ff730000.saradc
+consumer:platform:wireless-bluetooth
+driver
+modalias
+name
+of_node
+power
+regulator
+rk805-pinctrl
+rk805-pwrkey
+rk808-clkout
+rk808-regulator
+rk808-rtc
+rk817-battery
+rk817-charger
+rk817-codec
+subsystem
+supplier:platform:ff260000.gpio
+supplier:platform:pinctrl
+supplier:platform:vcc-sys
+uevent
+wakeup
+=== /sys/kernel/debug/gpio (audio pins) ===
+head: invalid trailing option -- 
+Try 'head --help' for more information.

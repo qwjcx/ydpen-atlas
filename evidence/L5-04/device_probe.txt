@@ -1,0 +1,52 @@
+L5-04 设备只读探针记录（recorded）
+探针日期：2026-12-16（设备时钟）；方式：本地 sh 脚本经 ssh stdin 执行（只读），ip 以 <pen-ip> 指代
+快照基线：SNAP-2026-12-15
+
+== 1. 已安装树 ==
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001657101235091/
+  ├─ a/     （147 个文件：顶层 19 = 17 js.bin + app_icon.png + manifest.json；images/ 122；libs/ 2；assets/ 4）
+  └─ data/translator_history.json（333 B）
+a/manifest.json：19,023 B，sha256 d4b33e9e1c0b106ede9ce585580a4beb5643159b652f964d725b376e2cbf1f99（= 包内 manifest）
+整个 appid 目录共 148 个普通文件（147 + translator_history.json）。
+注：该预装 app 的安装变体目录为 a/（不是 b/）。
+
+== 2. 已安装 .so（a/libs/）==
+libbusiness_translator_1100381711.so  736096 B  md5 5632bda9b27758132c986d63a1857c63
+  sha256 7fd210e75b6cdfb1abc76c4216fe98680a757e1c1a165e5cc2c4e959c66cc7cb
+libjsapi_translator_1100381711.so     387552 B  md5 3f9096c97352272848522b4bc8206945
+  sha256 cbdec9853b5d20965225e63730df35d7a0057d8af44387edd81f83fbc2807aab
+前 24 字节 od：两者均为 7f 45 4c 46 02 01 01 ... 03 00 b7 00（ELF64 LSB，e_type=3 ET_DYN，e_machine=183 AArch64）。
+与包内 libs/arm64-orange/*.so 对比（本地 elf_dump + compare_inst.js）：
+  - 包内：libbusiness 568216 B sha a995ba107729...；libjsapi 198552 B sha 2eb6978e6e01...
+  - 已安装：文件更大（+167880 / +188970），但 .dynsym 数（1289 / 587）、导出符号名集合、导入符号名集合完全一致；
+    各节大小除 .dynstr 外相同（.dynstr +37 / +71，含 SONAME 后缀）；已安装库 RPATH 为空、SONAME 带 _1100381711；
+    .hash/.dynstr 等节被移动到文件末并出现对齐空隙。
+  - 【推断】安装期重排/改名（与 conflicts C-004 所述 libfalcon processArchLibs 行为一致），非另一套源码。
+
+== 3. jsapi_dump ==
+/userdisk/jsapi_dump/ 共 36 个文件；其中 8001657101235091__libjsapi_translator_1100381711.so 387552 B，
+sha256 cbdec985... 与 a/libs/libjsapi_translator_1100381711.so 相同。
+
+== 4. 应用数据（仅结构，不记录内容）==
+/userdisk/.../8001657101235091/data/translator_history.json：333 B，JSON 数组，6 个对象（4 个 4 键 + 2 个 2 键）。
+/userdisk/database/translator.db：36864 B（mtime 12-10 18:31），存在。
+
+== 5. 模型 / 离线词典资源（/userdisk 与 /oem）==
+/oem/YoudaoDictPen/output/libs：libmini-nmt.so 2981024、libmini-llm.so 530352、libqwen2translate.so 383064、libyddal_base_nmt.so 153512。
+/oem/YoudaoDictPen/output/nmt/：llmModel/、transformer_c2e/、transformer_e2c/ 均存在（c2e 含 model-140000-qsh64.bin、cnen.codec.bin、en.vocab.bin）。
+/userdisk/uresource/localdict（117 个文件）中：dictpen-jc-dictV2.dat 113990051、dictpen-cj-dictV2.dat 13294211、
+  dictpen-longchaockV2.dat 11261606、dictpen-longchaokcV2.dat 9333703、dictpen-jc-mapV2.dat 4134988、patchV2.bin 2001653。
+
+== 6. 运行态（探针时点）==
+/usr/bin/miniapp 进程在跑（pid 222，另见日志中的 miniapp[226]/[209] 历史实例）；/proc/222/maps 中 grep translator 命中 0 → 本 app 当时未装载。
+/userdata/applog/YD_PEN_APP.log.2/.8/.1：
+  2026-12-15 10:16:05 [APP_UPD] getUpdateInfo called with appid [8001657101235091]；Do checking ... oldversion(2.8.10)；
+  2026-12-15 10:16:06 [APP_UPD] appid 8001657101235091 no updates, rbCode: 407；markUpToDate；
+  2026-12-15 10:16:28 Navigator closeApp(8001657101235091) from 8080222437664451；
+  [JSGlobalProxy] [getUseOcrAppIds] appids 映射含 "8001657101235091":true。
+/userdata/applog/DictPen_20261216_020725.log：
+  12-16 02:07:33 WARN [YAsyncLocalTranslatorPrivate] [loadNmtPatch] =nmt=updatePatch=/oem/YoudaoDictPen/output/localdict/patchV2.bin（以及 after=）。
+
+== 7. 未取得/限制 ==
+未打开本 app 做交互操作；未抓包；未读取 translator_history.json 内容；未在设备侧运行 .so。
+以上输出为设备侧只读命令的摘录整理（recorded）；对应探针脚本见 probe_pen*.sh。

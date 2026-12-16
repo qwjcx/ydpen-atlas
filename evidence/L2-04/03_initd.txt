@@ -1,0 +1,1383 @@
+### INITD_LIST
+total 124
+-rwxr-xr-x 1 root root   349 Apr 22  2026 S01DisableDebugUart
+-rwxr-xr-x 1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x 1 root root   428 Apr 22  2026 S10async_commit.sh
+-rwxr-xr-x 1 root root   626 Apr 22  2026 S20blocklink
+-rwxr-xr-x 1 root root  1684 Apr 22  2026 S20urandom
+-rwxr-xr-x 1 root root 11894 Apr 22  2026 S21mountall.sh
+-rwxr-xr-x 1 root root   284 Apr 22  2026 S22-app-launcher
+-rwxr-xr-x 1 root root  1128 Apr 22  2026 S22syslogd
+-rwxr-xr-x 1 root root  1004 Apr 22  2026 S23klogd
+-rwxr-xr-x 1 root root  2804 Apr 22  2026 S23sysctl
+-rwxr-xr-x 1 root root   413 Apr 22  2026 S40load_modules
+-rwxr-xr-x 1 root root   617 Apr 22  2026 S41dhcpcd
+-rwxr-xr-x 1 root root   763 Apr 22  2026 S49ntp
+-rwxr-xr-x 1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x 1 root root   427 Apr 22  2026 S80dnsmasq
+-rwxr-xr-x 1 root root   546 Apr 22  2026 S99-auto-reboot
+-rwxr-xr-x 1 root root   478 Apr 22  2026 S99_run_test_scripts
+-rwxr-xr-x 1 root root   905 Apr 22  2026 S99collect_panic
+-rwxr-xr-x 1 root root   579 Apr 22  2026 S99crond
+-rwxr-xr-x 1 root root  5585 Apr 22  2026 S99input-event-daemon
+-rw-r--r-- 1 root root   471 Apr 22  2026 ninfod.sh
+-rwxr-xr-x 1 root root   423 Apr 22  2026 rcK
+-rwxr-xr-x 1 root root   428 Apr 22  2026 rcS
+### RC_LINKS
+ls: cannot access '/etc/rc*.d': No such file or directory
+### INITTAB
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+===== /etc/init.d/rcS
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+
+===== /etc/init.d/rcK
+#!/bin/sh
+
+
+# Stop all init scripts in /etc/init.d
+# executing them in reversed numerical order.
+#
+for i in $(ls -r /etc/init.d/S??*) ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set stop
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i stop
+	    ;;
+    esac
+done
+
+
+===== /etc/init.d/S01systeminit
+#!/bin/sh
+
+BUSYBOX_MOUNT_OPTS="loop (a|)sync (no|)atime (no|)diratime (no|)relatime (no|)dev (no|)exec (no|)suid (r|)shared (r|)slave (r|)private (un|)bindable (r|)bind move remount ro"
+NTFS_3G_MOUNT_OPTS="ro uid=[0-9]* gid=[0-9]* umask=[0-9]* fmask=[0-9]* dmask=[0-9]*"
+
+# Create needed directories.
+[ -d /var/run/dbus ] || mkdir -p /var/run/dbus
+
+check_tool()
+{
+        TOOL=$1
+        CONFIG=$2
+
+        type $TOOL >/dev/null && return 0
+
+        [ -n "$CONFIG" ] && echo "You may need to enable $CONFIG"
+        return 1
+}
+
+prepare_ubifs()
+{
+        # Only support ubifs for mtd device
+        [ -f /proc/mtd ] || { echo "Not a mtd device!" && return 1; }
+
+        # Use /dev/ubi$PART_NO for ubifs device
+        [ -n "$PART_NO" ] || { echo "No valid part number!" && return 1; }
+
+        # Prepare ubifs device
+        ubiattach /dev/ubi_ctrl -p $DEV -d $PART_NO
+        grep -w $PART_NAME /sys/class/ubi/ubi${PART_NO}_0/name &>/dev/null && \
+                return 0
+
+        echo "No valid ubifs volume, formatting..."
+
+        format_ubifs
+}
+
+mount_ubifs()
+{
+        echo "Mounting ubifs /dev/ubi${PART_NO}_0 on $2 ${3:+with$3}"
+
+        # Mount /dev/ubi${PART_NO}_0 instead of $DEV
+        mount -t ubifs /dev/ubi${PART_NO}_0 $2 $3
+}
+
+format_ubifs()
+{
+        # Detach first
+        ubidetach -p $DEV
+
+        # Format device
+        check_tool ubiformat BR2_PACKAGE_MTD_UBIFORMAT || return 1
+        ubiformat -yq $DEV || return 1
+
+        # Attach ubifs device
+        check_tool ubiattach BR2_PACKAGE_MTD_UBIATTACH || return 1
+        ubiattach /dev/ubi_ctrl -p $DEV -d $PART_NO || return 1
+
+        # Create ubifs volume
+        check_tool ubimkvol BR2_PACKAGE_MTD_UBIMKVOL || return 1
+        ubimkvol /dev/ubi$PART_NO -N $PART_NAME -m
+}
+
+remount_part()
+{
+        mountpoint -q $MOUNT_POINT || return
+
+        if touch $MOUNT_POINT &>/dev/null; then
+                [ "$1" = ro ] && mount -o remount,ro $MOUNT_POINT
+        else
+                [ "$1" = rw ] && mount -o remount,rw $MOUNT_POINT
+        fi
+}
+
+format_part()
+{
+        echo "Formatting $DEV($FSTYPE)"
+
+        case $FSGROUP in
+                ext2)
+                        # Set max-mount-counts to 0, and disable the time-dependent checking.
+                        check_tool mke2fs BR2_PACKAGE_E2FSPROGS && \
+                        mke2fs -F -L $PART_NAME $DEV && \
+                        tune2fs -c 0 -i 0 $DEV
+                        ;;
+                vfat)
+                        # Use fat32 by default
+                        check_tool mkfs.vfat BR2_PACKAGE_DOSFSTOOLS_MKFS_FAT && \
+                        mkfs.vfat -I -F 32 -n $PART_NAME $DEV
+                        ;;
+                ntfs)
+                        # Enable compression
+                        check_tool mkntfs BR2_PACKAGE_NTFS_3G_NTFSPROGS && \
+                        mkntfs -FCQ -L $PART_NAME $DEV
+                        ;;
+                ubifs)
+                        format_ubifs
+                        ;;
+                squashfs)
+                        # check_tool mksquashfs BR2_PACKAGE_SQUASHFS && \
+                        # mksquashfs $DEV
+                        echo "It's pointness to format a squashfs partition..."
+                        ;;
+                auto)
+                        echo "Unable to format a auto partition..."
+                        ;;
+                *)
+                        echo Unsupported file system $FSTYPE for $DEV
+                        false
+                        ;;
+        esac
+}
+
+format_resize()
+{
+        TEMP=$(mktemp -d)
+        $MOUNT $DEV $TEMP || return 1
+
+        USED_SIZE=$(df $TEMP|tail -1|awk '{ print $3 }')
+        TEMP_SIZE=$(df /tmp/|tail -1|awk '{ print $4 }')
+        if [ $USED_SIZE -gt $(($TEMP_SIZE - 4096)) ]; then
+                umount $TEMP
+                return 1
+        fi
+
+        echo "Format-resizing $DEV($FSTYPE)"
+
+        TARBALL=/tmp/${PART_NAME}.tar
+
+        # Backup original data
+        tar cf $TARBALL $TEMP
+        umount $TEMP
+
+        format_part || { rm $TARBALL; return 1; }
+
+        # Restore backup data
+        $MOUNT $DEV $TEMP
+        tar xf $TARBALL -C /
+        rm $TARBALL
+
+        umount $TEMP
+}
+
+resize_ext2()
+{
+        check_tool resize2fs BR2_PACKAGE_E2FSPROGS_RESIZE2FS || return 1
+
+        # Force using online resize, see:
+        # https://bugs.launchpad.net/ubuntu/+source/e2fsprogs/+bug/1796788.
+        TEMP=$(mktemp -d)
+        $MOUNT $DEV $TEMP || return 1
+
+        resize2fs $DEV && tune2fs $DEV -L $PART_NAME
+        RET=$?
+
+        umount $TEMP
+        return $RET
+}
+
+resize_vfat()
+{
+        check_tool fatresize BR2_PACKAGE_FATRESIZE || return 1
+
+        SIZE=$(fatresize -i $DEV | grep "Size:" | grep -o "[0-9]*$")
+
+        # Somehow fatresize only works for 256M+ fat
+        [ $SIZE -gt $((256 * 1024 * 1024)) ] && return 1
+
+        MAX_SIZE=$(( $(cat ${SYS_PATH}/size) * 512))
+        MIN_SIZE=$(($MAX_SIZE - 16 * 1024 * 1024))
+        [ $MIN_SIZE -lt $SIZE ] && return 0 # Large enough!
+        while [ $MAX_SIZE -gt $MIN_SIZE ];do
+                # Somehow fatresize cannot resize to max size
+                MAX_SIZE=$(($MAX_SIZE - 512 * 1024))
+
+                # Try to resize with fatresize, not always work
+                if fatresize -s ${MAX_SIZE} $DEV; then
+                        fatlabel $DEV $PART_NAME
+                        return 0
+                fi
+        done
+        return 1
+}
+
+resize_ntfs()
+{
+        check_tool ntfsresize BR2_PACKAGE_NTFS_3G_NTFSPROGS || return 1
+        echo y | ntfsresize -f $DEV && ntfslabel $DEV $PART_NAME
+}
+
+resize_part()
+{
+        # Already resized
+        # Use volume label to mark resized
+        [ "$FS_LABEL" = "$PART_NAME" ] && return
+
+        echo "Resizing $DEV($FSTYPE)"
+
+        # Resize needs read-write
+        remount_part rw
+        eval resize_$FSGROUP && return
+
+        # Fallback to format resize
+        [ ! "$IS_ROOTDEV" ] && format_resize
+}
+
+erase_oem_command()
+{
+        CMD=$1
+        FILE=$2
+
+        echo "OEM: Erasing $CMD in $FILE"
+
+        COUNT=$(echo $CMD|wc -c)
+        OFFSETS=$(strings -t d $FILE | grep -w "$CMD" | awk '{ print $1 }')
+
+        for offset in $OFFSETS; do
+                dd if=/dev/zero of=$FILE bs=1 count=$COUNT seek=$offset conv=notrunc 2>/dev/null
+        done
+}
+
+done_oem_command()
+{
+        CMD=$1
+
+        echo "OEM: Done with $CMD"
+
+        if [ -b "$MISC_DEV" ]; then
+                erase_oem_command $CMD $MISC_DEV
+        else
+                echo "OEM: Erase $CMD from mtd device"
+
+                check_tool nanddump BR2_PACKAGE_MTD_NANDDUMP || return
+                check_tool nandwrite BR2_PACKAGE_MTD_NANDWRITE || return
+                check_tool flash_erase BR2_PACKAGE_MTD_FLASH_ERASE || return
+
+                TEMP=$(mktemp)
+                nanddump $MISC_DEV -f $TEMP
+                erase_oem_command $CMD $TEMP
+                flash_erase $MISC_DEV 0 0
+                nandwrite $MISC_DEV $TEMP
+        fi
+}
+
+handle_oem_command()
+{
+        [ "$OEM_CMD" ] || return
+
+        for cmd in $OEM_CMD; do
+                case $cmd in
+                        cmd_wipe_$PART_NAME)
+                                [ "$IS_ROOTDEV" ] && continue
+
+                                echo "OEM: $cmd - Wiping $DEV"
+                                format_part && done_oem_command $cmd
+                                ;;
+                esac
+        done
+}
+
+convert_mount_opts()
+{
+        for opt in $@; do
+                echo $OPTS|grep -woE $opt
+        done | tr "\n" ","
+}
+
+prepare_part()
+{
+        case $FSGROUP in
+                ext2)
+                        MOUNT="busybox mount"
+                        MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+                        check_tool dumpe2fs BR2_PACKAGE_E2FSPROGS || return 1
+                        LABEL=$(dumpe2fs -h $DEV 2>/dev/null| grep "name:")
+                        ;;
+                vfat)
+                        MOUNT="busybox mount"
+                        MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+                        check_tool fatlabel BR2_PACKAGE_DOSFSTOOLS_FATLABE || return 1
+                        LABEL=$(fatlabel $DEV)
+                        ;;
+                ntfs)
+                        MOUNT=ntfs-3g
+                        check_tool ntfs-3g BR2_PACKAGE_NTFS_3G || return 1
+                        MOUNT_OPTS=$(convert_mount_opts "$NTFS_3G_MOUNT_OPTS")
+
+                        check_tool ntfslabel BR2_PACKAGE_NTFS_3G_NTFSPROGS || return 1
+                        LABEL=$(ntfslabel $DEV)
+                        ;;
+                ubifs)
+                        MOUNT="mount_ubifs"
+                        MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+                        # TODO: Support resize?
+                        prepare_ubifs &&
+                                LABEL=$PART_NAME
+                        ;;
+                squashfs|auto)
+                        MOUNT="busybox mount"
+                        MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+                        LABEL=$PART_NAME
+                        ;;
+                *)
+                        echo Unsupported file system $FSTYPE for $DEV
+                        return 1
+                        ;;
+        esac
+
+        if [ $? -ne 0 ]; then
+                echo "Wrong fs type($FSTYPE) for $DEV"
+                if [ "$AUTO_MKFS" ]; then
+                        echo "Auto formatting $DEV to $FSTYPE"
+                        format_part && prepare_part && return
+                fi
+                return 1
+        fi
+
+        FS_LABEL="$(echo $LABEL|xargs -n 1|tail -1)"
+
+        MOUNT_OPTS=${MOUNT_OPTS:+" -o ${MOUNT_OPTS%,}"}
+
+        # Try to umount the mounted partitions
+        [ "$IS_ROOTDEV" ] || umount $MOUNT_POINT &>/dev/null
+        mountpoint -q $MOUNT_POINT || return 0
+
+        MOUNTED_RO_RW=$(touch $MOUNT_POINT &>/dev/null && echo rw || echo ro)
+}
+
+check_part()
+{
+        [ "$SKIP_FSCK" -o "$PASS" -eq 0 -o -z "$FSCK_CONFIG" ] && return
+        echo "Checking $DEV($FSTYPE)"
+
+        check_tool fsck.$FSGROUP $FSCK_CONFIG || return
+
+        # Fsck rootfs needs read-only
+        [ "$IS_ROOTDEV" ] && remount_part ro
+
+        fsck.$FSGROUP -y $DEV
+}
+
+do_part()
+{
+        # Not enough args
+        [ $# -lt 6 ] && return
+
+        # Ignore comments
+        echo $1 |grep -q "^#" && return
+
+        DEV=$1
+        MOUNT_POINT=$2
+        FSTYPE=$3
+        OPTS=$4
+        PASS=$6 # Skip fsck when pass is 0
+
+    if [ $FSTYPE == "swap" ];then
+        mkswap $DEV
+        swapon $DEV
+        return
+    fi
+
+        IS_ROOTDEV=$(echo $MOUNT_POINT | grep -w '/')
+
+        if [ ! -d "$MOUNT_POINT" ];then
+                mkdir -p $MOUNT_POINT
+        fi
+
+        [ "$IS_ROOTDEV" ] && return
+
+    if [ $PASS == "0" ];then
+        return
+    fi
+
+        # Find real dev for root dev
+        #if [ "$IS_ROOTDEV" ];then
+        #       DEV=$(mountpoint -n /|cut -d ' ' -f 1)
+
+        #       # Fallback to the by-name link
+        #       [ "$DEV" ] || DEV=/dev/block/by-name/rootfs
+        #fi
+
+        DEV=$(realpath $DEV 2>/dev/null)
+        PART_NO=$(echo $DEV|grep -oE "[0-9]*$")
+
+        # Unknown device
+        [ -b "$DEV" -o -c "$DEV" ] || return
+
+        SYS_PATH=$(echo /sys/class/*/${DEV##*/})
+        if [ -f "$SYS_PATH/name" ]; then
+                PART_NAME=$(cat $SYS_PATH/name)
+        else
+                PART_NAME=$(grep PARTNAME ${SYS_PATH}/uevent | cut -d '=' -f 2)
+        fi
+        PART_NAME=${PART_NAME:-${DEV##*/}}
+
+        echo "Handling $PART_NAME: $DEV $MOUNT_POINT $FSTYPE $OPTS $PASS"
+
+        case $FSTYPE in
+                ext[234])
+                        FSGROUP=ext2
+                        FSCK_CONFIG=BR2_PACKAGE_E2FSPROGS_FSCK
+                        ;;
+                msdos|fat|vfat)
+                        FSGROUP=vfat
+                        FSCK_CONFIG=BR2_PACKAGE_DOSFSTOOLS_FSCK_FAT
+                        ;;
+                ntfs)
+                        FSGROUP=ntfs
+                        FSCK_CONFIG=BR2_PACKAGE_NTFS_3G_NTFSPROGS
+                        ;;
+                ubifs)
+                        FSGROUP=ubifs
+                        # No fsck for ubifs
+                        unset FSCK_CONFIG
+                        ;;
+                squashfs)
+                        FSGROUP=squashfs
+                        # No fsck for squashfs
+                        unset FSCK_CONFIG
+                        ;;
+                auto)
+                        FSGROUP=auto
+                        # Running fsck on a random fs is dangerous
+                        unset FSCK_CONFIG
+                        ;;
+                *)
+                        echo "Unsupported file system $FSTYPE for $DEV"
+                        return
+        esac
+
+        # Handle OEM commands for current partition
+        #handle_oem_command
+
+        # Setup check/mount tools and do some prepare
+        prepare_part || return
+
+        # Check and repair
+        check_part
+
+        # Resize partition if needed
+	resize_part
+
+        # Restore ro/rw
+        remount_part $MOUNTED_RO_RW
+
+        # Done with rootdev
+	[ "$IS_ROOTDEV" ] && return
+
+        # Done with mounted partitions
+	if mountpoint -q $MOUNT_POINT; then
+		echo "Already mounted $DEV($MOUNT_POINT)"
+		return
+	fi
+
+        echo "Mounting $DEV($FSTYPE) on $MOUNT_POINT ${MOUNT_OPTS:+with$MOUNT_OPTS}"
+        $MOUNT $DEV $MOUNT_POINT $MOUNT_OPTS && return
+        [ "$AUTO_MKFS" ] || return
+
+        echo "Failed to mount $DEV, try to format it"
+        format_part && \
+                $MOUNT $DEV $MOUNT_POINT $MOUNT_OPTS
+}
+
+prepare_mountall()
+{
+        OEM_CMD=$(strings "$MISC_DEV" | grep "^cmd_" | xargs)
+        [ "$OEM_CMD" ] && echo "Note: Found OEM commands - $OEM_CMD"
+
+        AUTO_MKFS=1
+        #if [ -f $AUTO_MKFS ];then
+        #        echo "Note: Will auto format partitons, remove $AUTO_MKFS to disable"
+        #else
+        #        unset AUTO_MKFS
+        #fi
+
+        SKIP_FSCK="/.skip_fsck"
+        if [ -f $SKIP_FSCK ];then
+                echo "Note: Will skip fsck, remove $SKIP_FSCK to enable"
+        else
+                echo "Note: Create $SKIP_FSCK to skip fsck"
+                echo " - The check might take a while if didn't shutdown properly!"
+                unset SKIP_FSCK
+        fi
+}
+
+mountall()
+{
+        # Recovery's rootfs is ramfs
+        #if mountpoint -d /|grep -wq 0:1; then
+        #       echo "Only mount basic file systems for recovery"
+        #       return
+        #fi
+
+        #check userdisk file system type，if not ext4，If it's not ext4, convert to ext4
+        #if [ -e /dev/block/by-name/userdisk ];then
+        #       if [ "`blkid /dev/block/by-name/userdisk | grep ext4`" == "" ];then
+        #               tune2fs -j /dev/block/by-name/userdisk
+        #               tune2fs -O extents,uninit_bg,dir_index /dev/block/by-name/userdisk
+        #               e2fsck -pf /dev/block/by-name/userdisk
+        #       fi
+        #fi
+        echo "Will now mount all partitions in /etc/fstab"
+
+        # Set environments for mountall
+        prepare_mountall
+
+        while read LINE;do
+                do_part $LINE
+        done < /etc/fstab
+}
+
+MINIAPP_WAIT_DELAY=9000000
+# Load default env variables from profiles(e.g. /etc/profile.d/weston.sh)
+
+kill_services()
+{
+    service_name=$1
+    service_state=`ps | grep $service_name | grep -v grep`
+    if [ "" != "$service_state" ] ;then
+        killall -9 $service_name
+    fi
+}
+
+function wait_miniapp_finish()
+{
+    flag="Start"
+    pcba_version=`/usr/bin/get_pcba_version`
+
+    if [ "${MINIAPP_WAIT_DELAY}" -a ! -e "/tmp/MiniappCreateFinishFlag" ]; then
+        printf "Waiting for /tmp/MiniappCreateFinishFlag to appear"
+        while [ ${MINIAPP_WAIT_DELAY} -gt 0 ]; do
+            if [ -e "/tmp/MiniappCreateFinishFlag" ]; then
+                flag=$(cat /tmp/MiniappCreateFinishFlag)
+                if [ -n "$flag" ] && [ "$flag" == "Finish" ];then
+                    printf "Waiting miniapp start finished \n"
+                    break
+                fi
+            fi
+            usleep 200000
+            printf "."
+            : $((MINIAPP_WAIT_DELAY -= 100000))
+        done
+        if [ "$flag" != "Finish" ];then
+            printf "Waiting miniapp start timeout!\n"
+        fi
+    fi
+}
+
+function audio_params_init_on_orange()
+{
+	spk_id=0
+
+        {
+                while true
+                do
+                        if [ "`pidof sysconfig-manager`" == "" ]; then
+                                sleep 1
+                                continue
+                        fi
+                        spk_volume=`sys_config spk_volume`
+                        if [ `amixer -c 0 contents | grep -c numid` -ge 48 ]; then
+                                break
+                        fi
+                        sleep 0.2
+                done
+                alsactl restore -f /etc/asound.state.orange
+                mount --bind /etc/asound.conf.VOrange-dvt /etc/asound.conf
+                hal-audio -D ${spk_id} -s ${spk_volume}
+        }&
+}
+
+function application_init_with_fb()
+{
+    /usr/bin/guardian_run /usr/bin/runDictPen &
+    wait_miniapp_finish
+    echo "S01systeminit start miniapp over" >/dev/kmsg
+    sleep 0.3
+    /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+    #sleep 0.1
+    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+    sleep 0.1
+}
+
+echo_console() {
+	echo "$1" | tee /dev/console
+}
+
+capture_frame_start() {
+	echo_console "Starting front camera capture frame service: " | tee /dev/console
+	touch /tmp/.3A_not_init
+	/usr/bin/guardian_run /usr/bin/runCapFrame &
+	/usr/bin/load_3A_server.sh &
+	echo_console "done" | tee /dev/console
+}
+
+capture_frame_stop() {
+    echo_console "Stopping front camera capture frame service: " | tee /dev/console
+    echo >/tmp/guard_list
+    kill_services runCapFrame
+    umount /userdata
+    echo_console "done" | tee /dev/console
+}
+
+case "$1" in
+    start)
+        # insmod early driver
+        cd /system/lib/modules
+		insmod hynitron_touch.ko &
+		insmod dw9714.ko &
+		insmod gc05a2.ko &
+        cd -
+        # close watchdog
+        echo "stop" > /sys/class/misc/watchdog/control
+        /sbin/ifup -a &
+        # start udev
+        echo "S10udev" >/dev/kmsg
+		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+		/sbin/mdev -s &
+        echo "S10udev end" >/dev/kmsg
+        # mount data
+        echo "mount data.." >/dev/kmsg
+        if [ "$(ls -A /userdata/lost+found)" ]; then
+            rm -rf /userdata/miniapp/*
+            rm -rf /userdata/lost+found/*
+        fi
+
+        if ! mountpoint -q /userdata || [ -e  /sys/kernel/userdata/need_fsck ]; then
+            umount /userdata
+            LOGFILE=/tmp/mountall_userdata_$(date +%Y%m%d_%H%M%S).log
+            mountall 2>&1 | tee $LOGFILE
+            if [ "$(ls -A /userdata/lost+found)" ]; then
+                rm -rf /userdata/miniapp/*
+                rm -rf /userdata/lost+found/*
+            fi
+        fi
+        # run ubusd
+        /usr/bin/guardian_run ubusd &
+        export LC_ALL='zh_CN.utf8'
+        mkdir -p /data/cfg
+        mkdir -p /data/applog
+        # insmod wifi
+        /usr/bin/S40network start &
+        if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+                cp /etc/dnsmasq.conf /userdata/bin/
+        fi
+        # copy debug cfg
+        if [ ! -f /data/cfg/debug.cfg ];then
+                cp /etc/debug.cfg /data/cfg/debug.cfg
+        fi
+        # configure system audio cards
+        audio_params_init_on_orange
+        # start miniapp
+        echo "S01systeminit start miniapp" >/dev/kmsg
+        application_init_with_fb
+        echo "S01systeminit start early app over" >/dev/kmsg
+        capture_frame_start
+        reg=`i2cget -f -y 0 0x20 0xec`
+        if [ $((reg & 8)) -ne 0 ]; then
+            i2cset  -f -y 0 0x20 0xec 0x02
+        fi
+        # io -4 0xff080000 0x00f00000
+        # io -4 0xff010108 0xffff0003
+        # io -4 0xff01010c 0xffff0000
+        # io -4 0xff010110 0xffff0000
+        /usr/bin/runDbus start
+        /usr/bin/guardian_run /usr/bin/runWpas &
+        /usr/bin/guardian_run /usr/bin/runWifiMgr &
+        ;;
+    stop)
+		/usr/bin/S40network stop
+        if [ -e /proc/sys/kernel/hotplug ];then
+                printf "mdev stop"
+        else
+                # Stop execution of events
+                udevadm control --stop-exec-queue
+                killall udevd
+        fi
+        killall runSoundRecord
+        killall runDictPen
+        killall -9 miniapp
+        killall -9 SoundRecord
+        capture_frame_stop
+        killall rkaiq_3A_server
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+
+exit 0
+
+===== /etc/init.d/S22-app-launcher
+case "$1" in
+  start)
+	freq_adj high
+    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+    ;;
+  stop)
+    killall guardian_run
+    killall SoundPlayer
+    killall SoundRecord
+    killall CaptureFrame
+    ;;
+  *)
+    echo "Usage: $0 {start|stop}"
+    exit 1
+    ;;
+esac
+exit 0
+
+===== /etc/init.d/S50launcher
+#!/bin/sh
+#
+# Start hal services launcher...
+#
+
+guardian_run_service()
+{
+	service_name=$1
+	if [ -f "$service_name" ] ; then
+		/usr/bin/guardian_run $service_name &
+		sleep 0.01
+	fi
+}
+
+start() {
+	printf "Starting launcher: "
+	# delete ota log file
+	rm -rf /data/applog/ota.log
+	guardian_run_service /usr/bin/run_uevent_monitor
+	guardian_run_service /usr/bin/run_input_event_monitor
+	#guardian_run_service /usr/bin/runWpas
+	guardian_run_service /usr/bin/runBluez
+	guardian_run_service /usr/bin/runBlueAlsa
+	#guardian_run_service /usr/bin/runWifiMgr
+	guardian_run_service /usr/bin/runBtMgr
+	guardian_run_service /usr/bin/runOtaMgr
+    /usr/bin/en_swap.sh
+	echo "done"
+}
+
+kill_services()
+{
+	service_name=$1
+	service_state=`ps | grep $service_name | grep -v grep`
+	if [ "" != "$service_state" ] ;then
+		killall -9 $service_name
+	fi
+}
+
+stop() {
+	printf "Stoping launcher: "
+	printf "Disconnect network .... "
+	wpa_cli -i wlan0 disconnect
+	echo > /tmp/guard_list
+	kill_services guardian_run
+	killall sysconfig-manager
+	sleep 0.1
+	killall CaptureFrame
+	killall wifi-manager
+	killall bt-manager
+	killall wpa_supplicant
+	killall bluetoothd
+	killall bluealsa
+	killall ota_mgr
+	killall ueventmon
+	killall input_subsytem_monitor
+	sleep 0.1
+	kill_services input_subsytem_monitor
+	kill_services ueventmon
+	kill_services ota_mgr
+	kill_services bt-manager
+	kill_services wifi-manager
+	kill_services bluealsa
+	kill_services bluetoothd
+	kill_services wpa_supplicant
+	kill_services CaptureFrame
+	bt_init.sh stop
+	sync
+
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+case "$1" in
+  start)
+		start
+	;;
+  stop)
+		stop
+        ;;
+  *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+exit 0
+
+===== /etc/init.d/S22syslogd
+#!/bin/sh
+
+DAEMON="syslogd"
+PIDFILE="/var/run/$DAEMON.pid"
+
+SYSLOGD_ARGS=" -s 1200 -b 10 -l 7 -O /userdata/syslog/messages"
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
+
+# BusyBox' syslogd does not create a pidfile, so pass "-n" in the command line
+# and use "-m" to instruct start-stop-daemon to create one.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	# shellcheck disable=SC2086 # we need the word splitting
+	if [ ! -d /userdata/syslog ]; then
+		mkdir -p /userdata/syslog
+	fi
+	start-stop-daemon -b -m -S -q -p "$PIDFILE" -x "/sbin/$DAEMON" \
+		-- -n $SYSLOGD_ARGS
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -q -p "$PIDFILE"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		rm -f "$PIDFILE"
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+restart() {
+	stop
+	sleep 1
+	start
+}
+
+case "$1" in
+	start|stop|restart)
+		"$1";;
+	reload)
+		# Restart, since there is no true "reload" feature.
+		restart;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+===== /etc/init.d/S23klogd
+#!/bin/sh
+
+DAEMON="klogd"
+PIDFILE="/var/run/$DAEMON.pid"
+
+KLOGD_ARGS=""
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
+
+# BusyBox' klogd does not create a pidfile, so pass "-n" in the command line
+# and use "-m" to instruct start-stop-daemon to create one.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	# shellcheck disable=SC2086 # we need the word splitting
+	start-stop-daemon -b -m -S -q -p "$PIDFILE" -x "/sbin/$DAEMON" \
+		-- -n $KLOGD_ARGS
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -q -p "$PIDFILE"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		rm -f "$PIDFILE"
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+restart() {
+	stop
+	sleep 1
+	start
+}
+
+case "$1" in
+	start|stop|restart)
+		"$1";;
+	reload)
+		# Restart, since there is no true "reload" feature.
+		restart;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+===== /etc/init.d/S41dhcpcd
+#!/bin/sh
+#
+# Start/stop dhcpcd
+#
+
+DAEMON=/sbin/dhcpcd
+CONFIG=/etc/dhcpcd.conf
+PIDFILE=/var/run/dhcpcd.pid
+
+[ -f $CONFIG ] || exit 0
+
+case "$1" in
+  start)
+	echo "Starting dhcpcd..."
+	start-stop-daemon -S -x "$DAEMON" -p "$PIDFILE" -- -f "$CONFIG"
+	;;
+  stop)
+	echo "Stopping dhcpcd..."
+	start-stop-daemon -K -x "$DAEMON" -p "$PIDFILE" -o
+	;;
+  reload|force-reload)
+	echo "Reloading dhcpcd configuration..."
+	"$DAEMON" -s reload
+	;;
+  restart)
+	"$0" stop
+	sleep 1 # Prevent race condition: ensure dhcpcd stops before start.
+	"$0" start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart|reload|force-reload}"
+	exit 1
+esac
+
+===== /etc/init.d/S49ntp
+#! /bin/sh
+
+NTPD_NAME=ntpd
+NAME=watch_ntpd.sh
+DAEMON=/usr/bin/$NAME
+
+# Gracefully exit if the package has been removed.
+test -x $DAEMON || exit 0
+
+# Read config file if it is present.
+if [ -r /etc/default/$NAME ]
+then
+  . /etc/default/$NAME
+fi
+
+case "$1" in
+  start)
+    printf "Starting $NAME: "
+    start-stop-daemon -S -q -x $DAEMON &
+    [ $? = 0 ] && echo "OK" || echo "FAIL"
+    ;;
+  stop)
+    printf "Stopping $NTPD_NAME and $NAME: "
+    start-stop-daemon -K -q -n $NTPD_NAME
+    sleep 1
+    start-stop-daemon -K -q -n $NAME
+    [ $? = 0 ] && echo "OK" || echo "FAIL"
+    ;;
+  restart|reload)
+    echo "Restarting $NAME: "
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart|reload}" >&2
+    exit 1
+    ;;
+esac
+
+exit 0
+
+===== /etc/init.d/S80dnsmasq
+#!/bin/sh
+
+[ -f /etc/dnsmasq.conf ] || exit 0
+
+case "$1" in
+	start)
+		printf "Starting dnsmasq: "
+		start-stop-daemon -S -x /usr/sbin/dnsmasq
+		[ $? = 0 ] && echo "OK" || echo "FAIL"
+		;;
+	stop)
+		printf "Stopping dnsmasq: "
+		start-stop-daemon -K -q -x /usr/sbin/dnsmasq
+		[ $? = 0 ] && echo "OK" || echo "FAIL"
+		;;
+	restart|reload)
+		$0 stop
+		$0 start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac
+
+exit 0
+
+===== /etc/init.d/S99crond
+#!/bin/sh
+
+case "$1" in
+    start)
+        printf "Starting crond: "
+        mkdir -p /var/spool/cron/crontabs
+        echo "*/2 * * * *  /usr/bin/check_user_space.sh > /dev/null 2>&1" >> /tmp/crontab_file
+        echo "*/1 * * * *  /sbin/hwclock -w > /dev/null 2>&1" >> /tmp/crontab_file
+        crontab /tmp/crontab_file
+        crond &
+    ;;
+  stop)
+        printf "Stopping crond: "
+        killall -9 crond
+        rm -rf /tmp/crontab_file
+        rm -rf /var/spool/cron/crontabs
+    echo "OK"
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit $?
+
+===== /etc/init.d/S99input-event-daemon
+#! /bin/sh
+
+[ -f /usr/bin/input-event-daemon ] || exit 0
+
+pcba=`get_pcba_version`
+
+start() {
+	if [ "$pcba" == "Dictpen2.0_V4" ] ;then
+		cp /etc/input-event-daemon_V4.conf /data/cfg/input-event-daemon.conf
+	elif [ "" != "`echo $pcba | grep Cherry_V0`" ] ;then
+		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+	elif [ "" != "`echo $pcba | grep Cherry-3566`" ] || [ `get_pcba_version` == "Kiwi-3566_V0" ] ;then
+		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Almond_V0" ];then
+		echo 25 > /sys/devices/platform/fdd40000.i2c/i2c-0/0-005c/ndt_mod_sleep_cycle
+        cp /etc/input-event-daemon_Almond.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Melon_V0" ];then
+        cp /etc/input-event-daemon_Melon_pro.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Olive_V0" ];then
+        cp /etc/input-event-daemon_Olive.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Orange_V0" ];then
+        cp /etc/input-event-daemon_Orange.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Y02_V0" ];then
+		hw_id=$(cat /sys/devices/platform/ff730000.saradc/iio:device0/in_voltage2_raw)
+		if [ $hw_id -ge 300 ] && [ $hw_id -le 400 ]; then
+			#for Y02 dvt2
+			cp /etc/input-event-daemon_Y02_dvt2.conf /data/cfg/input-event-daemon.conf
+		else
+			cp /etc/input-event-daemon_Y02.conf /data/cfg/input-event-daemon.conf
+		fi
+    elif [ "$pcba" == "RK3562_Y02-1_V0" ];then
+		hw_id=$(cat /sys/devices/platform/ff730000.saradc/iio:device0/in_voltage2_raw)
+		if [ $hw_id -ge 300 ] && [ $hw_id -le 400 ]; then
+			#for Y02 dvt2
+			cp /etc/input-event-daemon_Y02-1_dvt2.conf /data/cfg/input-event-daemon.conf
+		else
+			cp /etc/input-event-daemon_Y02-1.conf /data/cfg/input-event-daemon.conf
+		fi
+    elif [ "$pcba" == "RK3562_Y03_V0" ];then
+        cp /etc/input-event-daemon_Y03.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3326S_Y05_V0" ];then
+        cp /etc/input-event-daemon_Y05.conf /data/cfg/input-event-daemon.conf
+	elif [ "$pcba" == "RK3562_Y07_V0" ];then
+        cp /etc/input-event-daemon_Y07.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Popcorn_V0" ];then
+        cp /etc/input-event-daemon_Popcorn.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Cherry-3566_V0" ];then
+		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Cherry_V0" ];then
+		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Apollo_V0" ] || [ "$pcba" == "Apollo_Pro_V0" ]; then
+		cp /etc/input-event-daemon_Apollo.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Cherry_Cvitek_1826_V0" ] || [ "${pcba}" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba}" == "CV1826_Melon_V0" ]; then
+		cp /etc/input-event-daemon_Coco.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Plum_V0" ]; then
+		cp /etc/input-event-daemon_Plum.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Exam_V0" ]; then
+		cp /etc/input-event-daemon_Exam.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "PineApple_V0" ]; then
+		cp /etc/input-event-daemon_Pineapple.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Y08_CV1813_V0" ]; then
+		cp /etc/input-event-daemon_Y08.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Hermes_V0" ] || [ "${pcba}" == "Hermes_V1" ]; then
+		cp /etc/input-event-daemon_Hermes.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y24_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y24.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Peach_RV1106_V0" ] || [ "${pcba}" == "Peach_Demo_RV1106_V0" ] ; then
+		cp /etc/input-event-daemon_Peach.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Pear_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Pear.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y09_RV1106_V0" ] || [ "${pcba}" == "Y09P_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y09.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y11_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y11.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y06_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y06.conf /data/cfg/input-event-daemon.conf
+	else
+		cp /etc/input-event-daemon_V0.conf /data/cfg/input-event-daemon.conf
+	fi
+	printf "Starting input-event-daemon: "
+
+	#gsensor
+	num=`cat /proc/bus/input/devices | grep -A9 gsensor_wakeup | grep Handlers | cut -f 2 -d ' ' | cut -f 2 -d =`
+	gsensor=/dev/input/$num
+	ln -s $gsensor /dev/input/by-path/platform-gsensor_wakeup-event
+
+	mount --bind /data/cfg/input-event-daemon.conf /etc/input-event-daemon.conf
+	/usr/bin/input-event-handle init
+
+	#如果充电，开机后亮屏调整充电电流
+    if [ "$pcba" == "Almond_V0" ] || [ "$pcba" == "RK3562_Melon_V0" ] || [ "$pcba" == "RK3562_Olive_V0" ] || [ "$pcba" == "RK3562_Orange_V0" ] || \
+		[ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ];then
+        /usr/bin/runGsorChger
+    else
+	    touch /tmp/.screen_state
+    fi
+
+	input-event-daemon -v
+	echo "done"
+}
+
+
+stop() {
+	umount /etc/input-event-daemon.conf
+	printf "Stopping input-event-daemon: "
+	killall input-event-daemon
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+
+### GREP_WHO_STARTS
+/etc/init.d/S01systeminit:528:function wait_miniapp_finish()
+/etc/init.d/S01systeminit:539:                    printf "Waiting miniapp start finished \n"
+/etc/init.d/S01systeminit:548:            printf "Waiting miniapp start timeout!\n"
+/etc/init.d/S01systeminit:578:    /usr/bin/guardian_run /usr/bin/runDictPen &
+/etc/init.d/S01systeminit:579:    wait_miniapp_finish
+/etc/init.d/S01systeminit:580:    echo "S01systeminit start miniapp over" >/dev/kmsg
+/etc/init.d/S01systeminit:582:    /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+/etc/init.d/S01systeminit:584:    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+/etc/init.d/S01systeminit:595:	/usr/bin/guardian_run /usr/bin/runCapFrame &
+/etc/init.d/S01systeminit:627:            rm -rf /userdata/miniapp/*
+/etc/init.d/S01systeminit:636:                rm -rf /userdata/miniapp/*
+/etc/init.d/S01systeminit:640:        # run ubusd
+/etc/init.d/S01systeminit:641:        /usr/bin/guardian_run ubusd &
+/etc/init.d/S01systeminit:656:        # start miniapp
+/etc/init.d/S01systeminit:657:        echo "S01systeminit start miniapp" >/dev/kmsg
+/etc/init.d/S01systeminit:669:        /usr/bin/runDbus start
+/etc/init.d/S01systeminit:670:        /usr/bin/guardian_run /usr/bin/runWpas &
+/etc/init.d/S01systeminit:671:        /usr/bin/guardian_run /usr/bin/runWifiMgr &
+/etc/init.d/S01systeminit:684:        killall -9 miniapp
+/etc/init.d/S01systeminit:687:        killall rkaiq_3A_server
+/etc/init.d/S22-app-launcher:4:    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+/etc/init.d/S22-app-launcher:7:    killall guardian_run
+/etc/init.d/S50launcher:6:guardian_run_service()
+/etc/init.d/S50launcher:10:		/usr/bin/guardian_run $service_name &
+/etc/init.d/S50launcher:19:	guardian_run_service /usr/bin/run_uevent_monitor
+/etc/init.d/S50launcher:20:	guardian_run_service /usr/bin/run_input_event_monitor
+/etc/init.d/S50launcher:21:	#guardian_run_service /usr/bin/runWpas
+/etc/init.d/S50launcher:22:	guardian_run_service /usr/bin/runBluez
+/etc/init.d/S50launcher:23:	guardian_run_service /usr/bin/runBlueAlsa
+/etc/init.d/S50launcher:24:	#guardian_run_service /usr/bin/runWifiMgr
+/etc/init.d/S50launcher:25:	guardian_run_service /usr/bin/runBtMgr
+/etc/init.d/S50launcher:26:	guardian_run_service /usr/bin/runOtaMgr
+/etc/init.d/S50launcher:45:	kill_services guardian_run
+/etc/init.d/S50launcher:49:	killall wifi-manager
+/etc/init.d/S50launcher:51:	killall wpa_supplicant
+/etc/init.d/S50launcher:62:	kill_services wifi-manager
+/etc/init.d/S50launcher:65:	kill_services wpa_supplicant
+/usr/bin/runDbus:14:[ -x /usr/bin/dbus-daemon ] || exit 0
+/usr/bin/runDbus:27:    dbus-daemon --system
+/usr/bin/runDbus:30:    [ $RETVAL -eq 0 ] && touch /var/lock/subsys/dbus-daemon
+/usr/bin/runDbus:39:    killall dbus-daemon
+/usr/bin/runDbus:43:        rm -f /var/lock/subsys/dbus-daemon
+/usr/bin/runDictPen:4:export LD_LIBRARY_PATH=$APP_PATH/libs:$LD_LIBRARY_PATH:/etc/miniapp/jsapis:/etc/miniapp/messageknife
+/usr/bin/runDictPen:45:echo "before miniapp" >/dev/kmsg
+/usr/bin/runDictPen:46:/usr/bin/miniapp > $LOG_FILE 2>&1
+/usr/bin/runUbusd:4:/usr/bin/killall -9 ubusd
+/usr/bin/runUbusd:6:ubusd
+/usr/bin/runWifiMgr:3:service_name="wifi-manager"
+/usr/bin/runWifiMgr:6:wpa_state=`ps | grep wpa_supplicant | grep -v grep`
+/usr/bin/runWifiMgr:13:	wpa_state=`ps | grep wpa_supplicant | grep -v grep`
+/usr/bin/runWpas:7:echo "wpa_supplicant start ..." > /data/applog/wpa.log
+/usr/bin/runWpas:8:if [ -f "/userdata/cfg/wpa_supplicant.conf" ]; then
+/usr/bin/runWpas:10:	if [ `grep -c "ctrl_interface=/var/run/wpa_supplicant" /userdata/cfg/wpa_supplicant.conf` -eq 1 ] \
+/usr/bin/runWpas:11:		&& [ `grep -c "update_config=1" /userdata/cfg/wpa_supplicant.conf` -eq 1 ]; then
+/usr/bin/runWpas:12:		echo "check wpa_supplicant.conf successfully!" >> /data/applog/wpa.log
+/usr/bin/runWpas:13:	elif [ `grep -c "ctrl_interface=/var/run/wpa_supplicant" /userdata/cfg/wpa_supplicant.conf.bak` -eq 1 ] \
+/usr/bin/runWpas:14:		&& [ `grep -c "update_config=1" /userdata/cfg/wpa_supplicant.conf.bak` -eq 1 ]; then
+/usr/bin/runWpas:15:		cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf
+/usr/bin/runWpas:16:		echo "cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+/usr/bin/runWpas:18:		cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf
+/usr/bin/runWpas:19:		echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+/usr/bin/runWpas:22:	cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf
+/usr/bin/runWpas:23:	echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+/usr/bin/runWpas:25:cp /userdata/cfg/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf.bak
+/usr/bin/runWpas:29:/usr/bin/killall -9 wpa_supplicant
+/usr/bin/runWpas:32:if [ -f /var/run/wpa_supplicant/wlan0 ] ;then
+/usr/bin/runWpas:33:	/bin/rm /var/run/wpa_supplicant/wlan0
+/usr/bin/runWpas:34:	echo "/bin/rm /var/run/wpa_supplicant/wlan0" >> /data/applog/wpa.log
+/usr/bin/runWpas:66:/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+/usr/bin/run_screen_test.sh:4:killall -9 guardian_run
+### END

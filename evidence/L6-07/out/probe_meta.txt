@@ -1,0 +1,10 @@
+scope: /userdisk/uresource/localdict (device /userdisk, not part of SNAP-2026-12-15 system_a erofs image)
+device_probe_time: 2026-12-16T08:42:48+0800 (device clock, from probe_ls_sha.sh)
+device_kernel: Linux 5.10.160 #6 SMP aarch64 GNU/Linux (hostname redacted)
+link_observed: /oem/YoudaoDictPen/output/localdict -> /userdisk/uresource/localdict
+mode: read-only (no writes, no process start, no target library executed)
+commands_run_on_device: ls -lan; sha256sum *; od -An -v -tx1 -N256 <file>; od -An -v -tx1 <sample file>; stat -c %s; which base64 od sha256sum date
+device_tools: /usr/bin/sha256sum /usr/bin/od /usr/bin/md5sum /usr/bin/dd /usr/bin/gzip /usr/bin/zcat
+collection_notes: sha256sum over 117 files (1,928,240,634 B) completed in 7.15 s (real); all outputs captured via stdin script piped to ssh 'sh -s'
+redaction: device hostname, server host, key path and IP placeholders omitted from public evidence
+tier0_handling: full contents of small .dat samples are kept only in private raw vault, not in evidence/

@@ -1,0 +1,188 @@
+﻿=== uname ===
+Linux <hostname> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+=== /proc/cmdline ===
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+=== /sys/block/mmcblk0/size (512B sectors) ===
+61079552
+=== /sys/block/mmcblk0 entries ===
+alignment_offset bdi capability dev device discard_alignment events events_async events_poll_msecs ext_range force_ro hidden holders inflight mmcblk0boot0 mmcblk0boot1 mmcblk0p1 mmcblk0p10 mmcblk0p11 mmcblk0p12 mmcblk0p2 mmcblk0p3 mmcblk0p4 mmcblk0p5 mmcblk0p6 mmcblk0p7 mmcblk0p8 mmcblk0p9 mq power queue range removable ro size slaves stat subsystem uevent 
+boot0 size: boot0 force_ro: boot0 ro: boot1 size: boot1 force_ro: boot1 ro: rpmb size: rpmb force_ro: rpmb ro: === mmc device attrs (no serial/cid) ===
+type: MMC
+
+name: SCA32G
+
+manfid: 0x0000df
+
+oemid: 0x0118
+
+fwrev: 0x1000000000000000
+
+hwrev: 0x0
+
+date: 04/2024
+
+=== queue limits ===
+logical_block_size: 512
+
+physical_block_size: 512
+
+max_hw_sectors_kb: 512
+
+max_sectors_kb: 512
+
+read_ahead_kb: 128
+
+scheduler: [mq-deadline] kyber none
+
+nr_requests: 128
+
+=== /proc/partitions ===
+major minor  #blocks  name
+
+   1        0       4096 ram0
+   1        1       4096 ram1
+   1        2       4096 ram2
+   1        3       4096 ram3
+   1        4       4096 ram4
+   1        5       4096 ram5
+   1        6       4096 ram6
+   1        7       4096 ram7
+   1        8       4096 ram8
+   1        9       4096 ram9
+   1       10       4096 ram10
+   1       11       4096 ram11
+   1       12       4096 ram12
+   1       13       4096 ram13
+   1       14       4096 ram14
+   1       15       4096 ram15
+ 179        0   30539776 mmcblk0
+ 179        1       4096 mmcblk0p1
+ 179        2       4096 mmcblk0p2
+ 179        3       4096 mmcblk0p3
+ 179        4       4096 mmcblk0p4
+ 179        5       4096 mmcblk0p5
+ 179        6      32768 mmcblk0p6
+ 179        7      32768 mmcblk0p7
+ 179        8      65536 mmcblk0p8
+ 179        9    2621440 mmcblk0p9
+ 179       10    2621440 mmcblk0p10
+ 179       11     262144 mmcblk0p11
+ 179       12   24874991 mmcblk0p12
+=== /dev/block/by-name ===
+total 0
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_a -> /dev/mmcblk0p6
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_b -> /dev/mmcblk0p7
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 misc -> /dev/mmcblk0p5
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 recovery -> /dev/mmcblk0p8
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 system_a -> /dev/mmcblk0p9
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 system_b -> /dev/mmcblk0p10
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_a -> /dev/mmcblk0p3
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_b -> /dev/mmcblk0p4
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_a -> /dev/mmcblk0p1
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_b -> /dev/mmcblk0p2
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdata -> /dev/mmcblk0p11
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdisk -> /dev/mmcblk0p12
+=== /proc/mounts (mmc only) ===
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/ssl/certs/ca-certificates.crt ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/ssl/certs/ca-certificates.crt ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/hosts ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/hosts ext4 rw,relatime 0 0
+/dev/mmcblk0p11 /etc/input-event-daemon.conf ext4 rw,relatime 0 0
+=== df ===
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        2.2G  2.2G     0 100% /
+devtmpfs         432M     0  432M   0% /dev
+tmpfs            497M   56K  497M   1% /dev/shm
+tmpfs            497M  1.4M  495M   1% /tmp
+tmpfs            497M   28K  497M   1% /run
+/dev/mmcblk0p11  247M  161M   77M  68% /userdata
+/dev/mmcblk0p12   24G   14G  9.1G  60% /userdisk
+=== tools ===
+/usr/sbin/fdisk
+/usr/sbin/blkid
+/usr/sbin/dumpe2fs
+/usr/sbin/tune2fs
+/usr/sbin/fsck.ext4
+/usr/sbin/resize2fs
+/usr/bin/mountpoint
+=== blkid ===
+/dev/mmcblk0p1: PARTLABEL="uboot_a"
+/dev/mmcblk0p2: PARTLABEL="uboot_b"
+/dev/mmcblk0p3: PARTLABEL="trust_a"
+/dev/mmcblk0p4: PARTLABEL="trust_b"
+/dev/mmcblk0p5: PARTLABEL="misc"
+/dev/mmcblk0p6: PARTLABEL="boot_a"
+/dev/mmcblk0p7: PARTLABEL="boot_b"
+/dev/mmcblk0p8: PARTLABEL="recovery"
+/dev/mmcblk0p9: UUID="<redacted>" TYPE="erofs" PARTLABEL="system_a"
+/dev/mmcblk0p10: UUID="<redacted>" TYPE="erofs" PARTLABEL="system_b"
+/dev/mmcblk0p11: LABEL="userdata" UUID="<redacted>" TYPE="ext4" PARTLABEL="userdata"
+/dev/mmcblk0p12: LABEL="userdisk" UUID="<redacted>" TYPE="ext4" PARTLABEL="userdisk"
+=== dumpe2fs p11 ===
+Filesystem volume name:   userdata
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Default mount options:    user_xattr acl
+Filesystem state:         clean
+Filesystem OS type:       Linux
+Inode count:              34816
+Block count:              262144
+Reserved block count:     5296
+Free blocks:              88871
+Free inodes:              32196
+Block size:               1024
+Fragment size:            1024
+Filesystem created:       Tue Jul 30 21:20:19 2024
+Last mount time:          Tue Dec 15 22:22:49 2026
+Last write time:          Tue Dec 15 22:22:49 2026
+Mount count:              753
+Maximum mount count:      -1
+Last checked:             Tue Jul 30 21:20:19 2024
+Check interval:           0 (<none>)
+Journal inode:            8
+=== dumpe2fs p12 ===
+Filesystem volume name:   userdisk
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery extent flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Default mount options:    user_xattr acl
+Filesystem state:         clean
+Filesystem OS type:       Linux
+Inode count:              1547360
+Block count:              6218747
+Reserved block count:     258242
+Free blocks:              4556870
+Free inodes:              1525995
+Block size:               4096
+Fragment size:            4096
+Filesystem created:       Tue Jul 30 20:22:23 2024
+Last mount time:          Tue Dec 15 22:22:52 2026
+Last write time:          Tue Dec 15 22:22:52 2026
+Mount count:              753
+Maximum mount count:      -1
+Last checked:             Tue Jul 30 20:22:23 2024
+Check interval:           0 (<none>)
+Journal inode:            8
+=== partition table (read-only) ===
+Found valid GPT with protective MBR; using GPT
+
+Disk /dev/mmcblk0: 61079552 sectors, 1152M
+Logical sector size: 512
+Disk identifier (GUID): e60d0000-0000-430b-8000-1666000038f0
+Partition table holds up to 128 entries
+First usable sector is 34, last usable sector is 61079518
+
+Number  Start (sector)    End (sector)  Size Name
+     1           16384           24575 4096K uboot_a
+     2           24576           32767 4096K uboot_b
+     3           32768           40959 4096K trust_a
+     4           40960           49151 4096K trust_b
+     5           49152           57343 4096K misc
+     6           57344          122879 32.0M boot_a
+     7          122880          188415 32.0M boot_b
+     8          188416          319487 64.0M recovery
+     9          319488         5562367 2560M system_a
+    10         5562368        10805247 2560M system_b
+    11        10805248        11329535  256M userdata
+    12        11329536        61079518 23.7G userdisk
+=== /sys/block/mmcblk0p* ===
+=== done ===

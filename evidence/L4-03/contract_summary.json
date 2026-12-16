@@ -1,0 +1,161 @@
+{
+ "binary": {
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "size": 10559696
+ },
+ "elements": {
+  "count": 12,
+  "tags": [
+   "div",
+   "text",
+   "img",
+   "image",
+   "image-frame",
+   "input",
+   "textarea",
+   "scroller",
+   "slider",
+   "lottie",
+   "surface",
+   "video"
+  ],
+  "element_specific_methods": 48,
+  "base_methods": 5,
+  "total_methods": 53,
+  "dynsym_crosscheck_matched": [
+   "DivElmApi",
+   "TextElmApi",
+   "ImgElmApi",
+   "ImgFrameElmApi",
+   "InputElmApi",
+   "TextareaElmApi",
+   "ScrollerElmApi",
+   "SliderElmApi",
+   "LottieElmApi",
+   "SurfaceElmApi",
+   "JQuick::gst::VideoElmApi"
+  ],
+  "dynsym_no_out_of_line": [
+   "ImageElmApi"
+  ],
+  "dynsym_mismatch": [],
+  "onAddEvent_overrides": [
+   "_ZN6JQuick10WXRichText10onAddEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick16WXExternalSlider10onAddEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick6WXText10onAddEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick7WXInput10onAddEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick8WXSlider10onAddEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick9Component10onAddEventERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+  ]
+ },
+ "events": {
+  "count": 24,
+  "names": [
+   "click",
+   "longpress",
+   "touchstart",
+   "touchmove",
+   "touchend",
+   "touchcancel",
+   "keydown",
+   "keyup",
+   "input",
+   "confirm",
+   "focus",
+   "blur",
+   "changing",
+   "change",
+   "itemclick",
+   "animationEnd",
+   "scroll",
+   "scrollstart",
+   "scrollend",
+   "scrolltoupper",
+   "scrolltolower",
+   "viewappear",
+   "viewdisappear",
+   "load"
+  ],
+  "load_inline_decoded": true,
+  "functions_with_refs": 15,
+  "unmapped_events": []
+ },
+ "style_keys": {
+  "total": 73,
+  "rodata": 65,
+  "inline": 8,
+  "inline_keys": [
+   "flex",
+   "flexGrow",
+   "flexWrap",
+   "left",
+   "maxWidth",
+   "minWidth",
+   "overflow",
+   "position"
+  ],
+  "parse_methods": 73,
+  "unmapped": [],
+  "categories": {
+   "layout": 27,
+   "visual": 11,
+   "border": 25,
+   "margin": 5,
+   "padding": 5
+  },
+  "rodata_65_plus_inline_8": 73
+ },
+ "colors": {
+  "css_standard": 148,
+  "present_nul_bounded": 148,
+  "mapped": 145,
+  "via_refs": 128,
+  "via_inline": 17,
+  "unmapped": [
+   "blue",
+   "darkgrey",
+   "green"
+  ],
+  "transparent_mapped": true
+ },
+ "jsapi": {
+  "groups": 93,
+  "elements": 53,
+  "base": 5,
+  "element_specific": 48,
+  "canvas": 46,
+  "jq": 69,
+  "total": 261
+ },
+ "numbers_check": {
+  "falcon_elements": {
+   "numbers_json": 12,
+   "recomputed": 12,
+   "equal": true
+  },
+  "falcon_events": {
+   "numbers_json": 24,
+   "recomputed": 24,
+   "equal": true
+  },
+  "falcon_jsapi": {
+   "numbers_json": 261,
+   "recomputed": 261,
+   "equal": true
+  },
+  "falcon_style_keys": {
+   "numbers_json": 73,
+   "recomputed": 73,
+   "equal": true
+  },
+  "falcon_named_colors": {
+   "numbers_json": 148,
+   "recomputed": 148,
+   "equal": true
+  }
+ },
+ "tools": {
+  "python": "3.14.6",
+  "capstone": "5.0.7"
+ }
+}

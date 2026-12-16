@@ -1,0 +1,104 @@
+# X-05 firmware files in rootfs_x (paths relative to rootfs_x)
+# fields: path | mode owner | bytes | sha256 | first 24 bytes hex | strings head
+--- etc/firmware/aw8680x_flash_app.bin
+mode=755 owner=root:root bytes=18876
+6f0f322024e524717d64158c9e18041cfffcdfa35a168826c02f4612dfcd2500
+ 3f 1f 19 00 00 00 00 01 21 00 00 00 01 00 00 00 80 49 00 00 00 04 01 00
+AW8680X
+ ` hEI
+C `DH(`
+.`oa.`  
+ ` h;I
+--- usr/lib/firmware/aw8680x_flash_boot.bin
+mode=644 owner=root:root bytes=3640
+6521ad171d41587381958dbfd0e98aa55e9334619948f3a720c652d14cce8873
+ e3 e8 04 00 00 00 00 01 21 00 00 00 01 00 00 00 fc 0d 00 00 00 00 03 01
+AW8680X
+pGpGpGpG
+ F)F:F
+ F)F2F
+0'(F9F/
+--- usr/lib/firmware/aw8680x_sram.bin
+mode=755 owner=root:root bytes=3032
+42c120b1b89a37ef13564b208ca01fc019beaeaca4b1215933862f993cbe381c
+ d2 41 04 00 00 00 00 01 21 00 00 00 01 00 00 00 9c 0b 00 00 00 01 01 01
+AW8680X
+pGpGpGpG
+80aw`y 
+ paa hC
+ Haa hC
+--- usr/lib/firmware/aw883xx_acf.bin
+mode=644 owner=root:root bytes=56147
+24fe3338eeeea29b4c39563bb3268181d43873671eae44d64ae5a76f93ec1d5d
+ 08 f9 15 0a 41 31 39 30 31 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Awinic
+aw883xx
+aw883xx
+aw883xx
+AW88394
+--- usr/lib/firmware/bes2600_dpd.bin
+mode=755 owner=root:root bytes=16384
+d184a2aa99e296d28f7a2e6e5631c2b10c0d9196f917216ad31eb8b62831f8b5
+ 63 9c 3a 4d 93 04 c0 00 00 00 00 00 9b 04 b8 00 00 00 00 00 a4 04 b0 00
++},F-".
+9Q;-=2
++},\-Q.\/~0
+7f9';"=O
+,X-7.(/,0C1o2
+--- usr/lib/firmware/bes2600_factory.txt
+mode=644 owner=root:root bytes=549
+955e479bb5baf41c06e10ec046b2bc39bed6766b7c963ad6d793bee98cd840e0
+ 23 23 68 65 61 64 0a 6d 61 67 69 63 3a 30 78 62 61 38 30 0a 76 65 72 73
+##head
+magic:0xba80
+version:0x2
+crc:0x0
+##iq&xtal
+--- usr/lib/firmware/best2002_fw_boot_sdio.bin
+mode=644 owner=root:root bytes=162312
+0e8ba8000cb302fbb7103fe1677522a7ab588343cfcfcc51bed24d1242dc26e1
+ d5 15 20 00 00 00 00 00 00 00 00 00 68 01 00 20 2d e9 f0 43 96 4b 85 b0
+#0a2isa3isi
+x%hh`)pj
+!(F3`#p
+AOLOMPO
+ abort error:%x,%x
+--- usr/lib/firmware/best2002_fw_sdio.bin
+mode=644 owner=root:root bytes=250076
+4b56e7ad1483328ccfa5e637ee341bbdabfe8fa157fccea9657b51c9181b80d5
+ 69 07 20 00 00 00 00 00 00 00 00 00 68 01 00 20 10 b5 05 4c 23 78 33 b9
+F3F]`i`
+V"pc` Fp
+"x IB 
+LJMIC 
+AJBIC 
+--- usr/lib/firmware/best2002_fw_sdio_btrf.bin
+mode=644 owner=root:root bytes=132704
+7e94c6b761c7e611124497be2d21969469baea91f19b02ad69b2d3606ca72d1e
+ 29 06 20 00 00 00 00 00 00 00 00 00 68 01 00 20 10 b5 05 4c 23 78 33 b9
+F3F]`i`
+I+FC "F
+F,J,IB 
+aYaYi!
+1YbZvYjA
+--- usr/lib/firmware/best2002_fw_sdio_nosignal.bin
+mode=644 owner=root:root bytes=217960
+1b2cdd73af48902cf2fd0f75dcb2157e5e2236e569e9ecb5ed06ec464a4712b4
+ 29 06 20 00 00 00 00 00 00 00 00 00 68 01 00 20 10 b5 05 4c 23 78 33 b9
+F3F]`i`
+I+FC "F
+F(J(IB 
+%3FwIC 
+0=K>IB 
+--- usr/lib/firmware/rtlbt (directory listing)
+total 8
+drwxr-xr-x 2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 3 root root 4096 Apr 22  2026 ..
+--- totals
+file_count=10
+total_bytes=861680
+usr_lib_firmware_bytes=842804
+--- symlinks (as resolved inside rootfs_x)
+lib -> usr/lib
+vendor -> system
+END

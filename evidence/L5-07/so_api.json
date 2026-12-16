@@ -1,0 +1,760 @@
+{
+ "elf_report.json": {
+  "file": "libjsapi_softvideo.so",
+  "dynsym_count": 571,
+  "exported_named": 400,
+  "exported_func": 311,
+  "imported": 170,
+  "js_class": "JSSoftVideoPlayerProxy",
+  "js_methods": [
+   "OnGCCollect",
+   "audio_thread",
+   "closeAudioDevice",
+   "flushQueue",
+   "init",
+   "openAudioDevice",
+   "pause",
+   "play",
+   "resume",
+   "seek",
+   "setImageDataBuffer",
+   "setVideoInfo",
+   "start",
+   "stop",
+   "streamComponentOpen",
+   "streamDecoder",
+   "tryOpenAudioDevice",
+   "uninit",
+   "video_thread"
+  ],
+  "js_callback_methods": [
+   {
+    "name": "pause",
+    "bytes": 616,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5pauseER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "play",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4playER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "resume",
+    "bytes": 608,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6resumeER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "seek",
+    "bytes": 1092,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4seekER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setImageDataBuffer",
+    "bytes": 464,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18setImageDataBufferER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setVideoInfo",
+    "bytes": 604,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12setVideoInfoER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "start",
+    "bytes": 728,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5startER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "stop",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   }
+  ],
+  "cpp_methods": [
+   {
+    "name": "OnGCCollect",
+    "bytes": 380,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy11OnGCCollectEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "audio_thread",
+    "bytes": 804,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12audio_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "closeAudioDevice",
+    "bytes": 168,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy16closeAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "flushQueue",
+    "bytes": 292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy10flushQueueEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "init",
+    "bytes": 2292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4initEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "openAudioDevice",
+    "bytes": 388,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy15openAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "stop",
+    "bytes": 452,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamComponentOpen",
+    "bytes": 736,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy19streamComponentOpenEPP14AVCodecContexti",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamDecoder",
+    "bytes": 2340,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy13streamDecoderEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "tryOpenAudioDevice",
+    "bytes": 60,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18tryOpenAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "uninit",
+    "bytes": 484,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6uninitEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "video_thread",
+    "bytes": 968,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12video_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   }
+  ],
+  "methods_from_dynsym": [
+   {
+    "name": "OnGCCollect",
+    "bytes": 380,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy11OnGCCollectEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "audio_thread",
+    "bytes": 804,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12audio_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "closeAudioDevice",
+    "bytes": 168,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy16closeAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "flushQueue",
+    "bytes": 292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy10flushQueueEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "init",
+    "bytes": 2292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4initEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "openAudioDevice",
+    "bytes": 388,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy15openAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "pause",
+    "bytes": 616,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5pauseER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "play",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4playER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "resume",
+    "bytes": 608,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6resumeER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "seek",
+    "bytes": 1092,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4seekER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setImageDataBuffer",
+    "bytes": 464,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18setImageDataBufferER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setVideoInfo",
+    "bytes": 604,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12setVideoInfoER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "start",
+    "bytes": 728,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5startER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "stop",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "stop",
+    "bytes": 452,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamComponentOpen",
+    "bytes": 736,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy19streamComponentOpenEPP14AVCodecContexti",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamDecoder",
+    "bytes": 2340,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy13streamDecoderEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "tryOpenAudioDevice",
+    "bytes": 60,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18tryOpenAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "uninit",
+    "bytes": 484,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6uninitEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "video_thread",
+    "bytes": 968,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12video_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   }
+  ],
+  "module_init_export": [
+   {
+    "name": "custom_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 216
+   }
+  ],
+  "imported_quickjs": [
+   "JS_AddModuleExport",
+   "JS_FreeAtom",
+   "JS_FreeCString",
+   "JS_GetArrayBuffer",
+   "JS_NewAtom",
+   "JS_NewCModule",
+   "JS_NewObject",
+   "JS_NewStringLen",
+   "JS_SetModuleExport",
+   "JS_SetPropertyStr",
+   "JS_ThrowTypeError",
+   "JS_ToCStringLen2",
+   "JS_ToInt32"
+  ],
+  "imported_ydal": [
+   "_ZN7YDALAPI12YAudioModule10quickCloseEv",
+   "_ZN7YDALAPI12YAudioModule11setChannelsEi",
+   "_ZN7YDALAPI12YAudioModule4initEv",
+   "_ZN7YDALAPI12YAudioModule4openEv",
+   "_ZN7YDALAPI12YAudioModule6uninitEv",
+   "_ZN7YDALAPI12YAudioModule7is_openEv",
+   "_ZN7YDALAPI12YAudioModule7setRateEi",
+   "_ZN7YDALAPI12YAudioModule8writePcmEPKhm",
+   "_ZN7YDALAPI12YAudioModuleC1Ev",
+   "_ZN7YDALAPI12YAudioModuleD1Ev",
+   "_ZN7YDALAPI13YGlobalModule8InstanceEv"
+  ],
+  "needed": [
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ]
+ },
+ "elf_report_installed.json": {
+  "file": "installed_softvideo.so",
+  "dynsym_count": 571,
+  "exported_named": 400,
+  "exported_func": 311,
+  "imported": 170,
+  "js_class": "JSSoftVideoPlayerProxy",
+  "js_methods": [
+   "OnGCCollect",
+   "audio_thread",
+   "closeAudioDevice",
+   "flushQueue",
+   "init",
+   "openAudioDevice",
+   "pause",
+   "play",
+   "resume",
+   "seek",
+   "setImageDataBuffer",
+   "setVideoInfo",
+   "start",
+   "stop",
+   "streamComponentOpen",
+   "streamDecoder",
+   "tryOpenAudioDevice",
+   "uninit",
+   "video_thread"
+  ],
+  "js_callback_methods": [
+   {
+    "name": "pause",
+    "bytes": 616,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5pauseER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "play",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4playER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "resume",
+    "bytes": 608,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6resumeER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "seek",
+    "bytes": 1092,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4seekER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setImageDataBuffer",
+    "bytes": 464,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18setImageDataBufferER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setVideoInfo",
+    "bytes": 604,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12setVideoInfoER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "start",
+    "bytes": 728,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5startER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "stop",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   }
+  ],
+  "cpp_methods": [
+   {
+    "name": "OnGCCollect",
+    "bytes": 380,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy11OnGCCollectEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "audio_thread",
+    "bytes": 804,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12audio_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "closeAudioDevice",
+    "bytes": 168,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy16closeAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "flushQueue",
+    "bytes": 292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy10flushQueueEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "init",
+    "bytes": 2292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4initEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "openAudioDevice",
+    "bytes": 388,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy15openAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "stop",
+    "bytes": 452,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamComponentOpen",
+    "bytes": 736,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy19streamComponentOpenEPP14AVCodecContexti",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamDecoder",
+    "bytes": 2340,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy13streamDecoderEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "tryOpenAudioDevice",
+    "bytes": 60,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18tryOpenAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "uninit",
+    "bytes": 484,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6uninitEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "video_thread",
+    "bytes": 968,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12video_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   }
+  ],
+  "methods_from_dynsym": [
+   {
+    "name": "OnGCCollect",
+    "bytes": 380,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy11OnGCCollectEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "audio_thread",
+    "bytes": 804,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12audio_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "closeAudioDevice",
+    "bytes": 168,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy16closeAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "flushQueue",
+    "bytes": 292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy10flushQueueEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "init",
+    "bytes": 2292,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4initEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "openAudioDevice",
+    "bytes": 388,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy15openAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "pause",
+    "bytes": 616,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5pauseER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "play",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4playER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "resume",
+    "bytes": 608,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6resumeER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "seek",
+    "bytes": 1092,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4seekER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setImageDataBuffer",
+    "bytes": 464,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18setImageDataBufferER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "setVideoInfo",
+    "bytes": 604,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12setVideoInfoER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "start",
+    "bytes": 728,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy5startER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "stop",
+    "bytes": 4,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopER22JQFunctionCallbackInfo",
+    "takes_JQFunctionCallbackInfo": true
+   },
+   {
+    "name": "stop",
+    "bytes": 452,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy4stopEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamComponentOpen",
+    "bytes": 736,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy19streamComponentOpenEPP14AVCodecContexti",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "streamDecoder",
+    "bytes": 2340,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy13streamDecoderEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "tryOpenAudioDevice",
+    "bytes": 60,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy18tryOpenAudioDeviceEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "uninit",
+    "bytes": 484,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy6uninitEv",
+    "takes_JQFunctionCallbackInfo": false
+   },
+   {
+    "name": "video_thread",
+    "bytes": 968,
+    "mangled": "_ZN22JSSoftVideoPlayerProxy12video_threadEv",
+    "takes_JQFunctionCallbackInfo": false
+   }
+  ],
+  "module_init_export": [
+   {
+    "name": "custom_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 216
+   }
+  ],
+  "imported_quickjs": [
+   "JS_AddModuleExport",
+   "JS_FreeAtom",
+   "JS_FreeCString",
+   "JS_GetArrayBuffer",
+   "JS_NewAtom",
+   "JS_NewCModule",
+   "JS_NewObject",
+   "JS_NewStringLen",
+   "JS_SetModuleExport",
+   "JS_SetPropertyStr",
+   "JS_ThrowTypeError",
+   "JS_ToCStringLen2",
+   "JS_ToInt32"
+  ],
+  "imported_ydal": [
+   "_ZN7YDALAPI12YAudioModule10quickCloseEv",
+   "_ZN7YDALAPI12YAudioModule11setChannelsEi",
+   "_ZN7YDALAPI12YAudioModule4initEv",
+   "_ZN7YDALAPI12YAudioModule4openEv",
+   "_ZN7YDALAPI12YAudioModule6uninitEv",
+   "_ZN7YDALAPI12YAudioModule7is_openEv",
+   "_ZN7YDALAPI12YAudioModule7setRateEi",
+   "_ZN7YDALAPI12YAudioModule8writePcmEPKhm",
+   "_ZN7YDALAPI12YAudioModuleC1Ev",
+   "_ZN7YDALAPI12YAudioModuleD1Ev",
+   "_ZN7YDALAPI13YGlobalModule8InstanceEv"
+  ],
+  "needed": [
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ]
+ }
+}

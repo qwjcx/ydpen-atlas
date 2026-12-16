@@ -1,0 +1,61 @@
+# L6-05 版本信息与调用链（recorded）
+snapshot: SNAP-2026-12-15
+
+## 1. version.info（4,225 B, 43 行；sha256 04f76804007b283bcc9b77d9708ed34a685b0c8e71be93a19c650ee55aef6ea7）
+说明: 原文件 md5 条目含构建容器绝对前缀（已脱敏截为 pack/rknn_aarch64_orange/ 相对路径），md5 值原样保留。
+version:
+20251107-v9.0.4.14
+commit:
+eba6080e5e37b7448f89d68a684025cdc6bf24a1 dictpen-3rdparty
+b5a3f915fb12c2d95c05c3dc99f92879e1e46a23 dictpen-cross-compiler
+c693e72712d5787a2e0bf4e253ab4161b6196b50 dictpen-utils
+d979eb5f301536c5bd85c4c79e27114879a7ab4e angouka_lite
+82db99c7819300cc05c64c90424b5c6272533720 OCR_DictPen3
+7811a095df45c9c86fb21649e00f6dad1598a506 seg_line
+f10244b195934c087625ff2eacb670bcd08ebcbb dictpen-dictation-check
+35d98ac8667cafd82845c9ba164f7845200a2113 cmake_utils
+a856c216ae39e0ca7c7919021507ff850a5bbde4 yocr_ncnn
+e4db39faa0674a661f19e34bcf7f2e7024f9d46c transformer-inference
+md5 条目 29 行（全部明细见 01_inventory.txt 比对节）:
+- pack/rknn_aarch64_orange/lib/libYoudaoStitch.so 清单 c91e869aa177b07fb7052f853269c495
+- pack/rknn_aarch64_orange/lib/libyocr.so 清单 bad98325328ff1ba813d8d556c888867
+- pack/rknn_aarch64_orange/include/YoudaoStitch.h 9c550606999d7b4e5569aeea22877675（未在检索路径见到实文件）
+- pack/rknn_aarch64_orange/bin/ocr_tools_multi_pintu 3d5893a8c05905593f8a79649f8edda7
+- pack/rknn_aarch64_orange/bin/ocr_tools_plus 961ba679c429b4cc4de69821eeff2271
+- pack/rknn_aarch64_orange/bin/ocr_tools_multiline 5f1983d567beaffa6070ae5c972b1025
+- pack/rknn_aarch64_orange/bin/ocr_tools_pintu 2f1f2954c363eddf3d8c6b7a19ee8638
+- pack/rknn_aarch64_orange/bin/demo_pintu 15fc13109c2df87f639c6017d77539bc
+- pack/rknn_aarch64_orange/model/*（21 个文件，与在盘完全一致）
+
+## 2. 在盘库文件 md5 对比
+| 文件 | size | version.info md5 | 在盘 md5 | 结果 |
+|---|---|---|---|---|
+| ../libs/libYoudaoStitch.so | 1,062,416 | c91e869aa177b07fb7052f853269c495 | 1a671101960996f210fea369bc75dfea | **不一致** |
+| ../libs/libyocr.so | 9,865,008 | bad98325328ff1ba813d8d556c888867 | bceafbc5944fbdfcc6c26a5794ed2d6f | **不一致** |
+| ../libs/librknnrt.so | 4,892,776 | （不在 version.info） | ac230a0540acec64553a9871d59a4326 | — |
+
+结论: ocr 目录 21/21 与 version.info 一致，但两张 OCR 库 md5 与 version.info 不一致【确证】；原因（库被重建/替换而 version.info 未更新）未知【未知】。
+
+## 3. libyocr.so 静态证据（字符串/符号名，无密钥）
+配置文件与模型路径串:
+/rk3562.cfg, /conver.list, /formula_cnn_v1.1.6.bin, /formula_cnn_v1.1.6.param, /formula_decode_table_v1.1.6.txt, /formula_v1.1.6.npz, ocr_patch.bin
+cfg 键与模式串: ocr_model_pro, ocr_model_standard, ocr_model_std_lite, ocr_model_formula, ocr_model_formula_transformer, ocr_model_handwritten, ocr_model_es, ocr_model_test, ocr_patch, rk3562, formula mode, handwritten mode, lite mode, normal mode
+RKNN API 符号串: rknn_init, rknn_query, rknn_inputs_set, rknn_run, rknn_outputs_get, rknn_destroy；日志 'rknn_api/rknnrt version: %s, driver version: %s', 'rknn_init fail! ret=%d', 'rknn_run fail! ret=%d'
+ncnn 相关符号: ncnn::DetectionOutput, ncnn::YoloDetectionOutput, YOCR::FC_forward, YOCR::LSTM_forward, YOCR::load_CaffePara_FCE, YOCR::load_CaffePara_LSTM, YOCR::decode_greed_skq, YOCR::decode_lite, YOCR::decode_formula, YOCR::formula_postprocess, YOCR::get_formula_conv_list
+导出/入口符号: YOCR::init(std::string,std::string,bool,void*), YOCR::init_dictpen_model, yocr_init_dictpen_model, yocr_recognize, yocr_recognize_flow, yocr_enable_formula, yocr_enable_lang_model, yocr_enable_handwritten, yocr_set_question_type, yocr_init_candidate_model, yocr_set_running_interrupt
+加密符号（仅符号名）: load_encrypt_file, angouka_lite::KeyEncryptor::encrypt_key, angouka_lite::TripleDES::d_encrypt_op → 推断 .rknn.encrypt 经该路径装载【推断】
+
+## 4. 运行态快照（recorded，采集时 /proc 只读）
+/proc/214 maps 含: /oem/YoudaoDictPen/output/libs/libYoudaoStitch.so, libyocr.so, librknnrt.so
+/proc/214 cmdline: /usr/bin/miniapp
+说明: 仅证明这些库在采集时被 /usr/bin/miniapp 进程映射；不证明 OCR 调用发生、不证明模型加载成功（无运行日志/无推理样例）。
+
+## 5. 调用链（静态重建）
+miniapp (/usr/bin/miniapp) → libYoudaoStitch.so（stitchImages / ydstitch_load_ocr_big；引用 cascade_0507.xml、stroke_table.txt、rk3562）→ libyocr.so → librknnrt.so（rknn_init/query/inputs_set/run/outputs_get）
+libyocr.so → 读取 rk3562.cfg 路由 → 各 .rknn.encrypt（detect/parag/formula_det/rec-pro/rec-flow/torn_line）
+libyocr.so → formula_cnn_v1.1.6.param/bin（ncnn 23 层 ConvNet）、formula_v1.1.6.npz（105 数组 transformer）、formula_decode_table_v1.1.6.txt、conver.list（公式路径）
+libyocr.so → ocr_patch.bin（Word Start/Middle Patches）
+标注: 节点与字符串引用为确证；箭头代表调用/加载关系，其中 miniapp→libYoudaoStitch/libyocr 由 /proc maps 佐证【确证：仅映射事实】；实际函数调用次序与线程模型未验证【未知】。
+
+## 6. 未在检索路径找到的 version.info 条目
+ocr_tools_multi_pintu, ocr_tools_plus, ocr_tools_multiline, ocr_tools_pintu, demo_pintu, YoudaoStitch.h：在 /oem、/usr/bin、/usr/local（maxdepth 5）未找到；仅说明未见于该检索范围。

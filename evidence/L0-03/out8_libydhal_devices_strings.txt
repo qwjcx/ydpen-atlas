@@ -1,0 +1,93 @@
+yd_hal_screen_reset
+yd_hal_screen_module_new
+yd_hal_screen_module_destory
+/sys/class/power_supply/battery/capacity
+/sys/class/power_supply/battery/voltage_now
+/sys/class/power_supply/battery/status
+/sys/class/power_supply/ac/online
+/sys/class/extcon/extcon0/state
+/sys/class/extcon/extcon1/state
+/sys/class/extcon/extcon2/state
+/dev/input/by-path/%s
+/sys/bus/platform/drivers/led_control/led_control/hall_down
+yd_screen_mgr.screen.status
+/tmp/.weston_drm.conf
+/sys/class/graphics/fb0/blank
+/sys/class/backlight/backlight/bl_power
+/sys/devices/platform/ffb10000.dsi/ffb10000.dsi.0/backlight/dcs-backlight/bl_power
+/sys/devices/platform/backlight/backlight/backlight/brightness
+/sys/devices/platform/ffb10000.dsi/ffb10000.dsi.0/backlight/dcs-backlight/brightness
+/sys/kernel/debug/touchscreen/suspend
+/sys/kernel/touchscreen/tp_suspend
+/sys/devices/platform/ff220000.spi/spi_master/spi0/spi0.0/sitronix_ts_spi.0/ts_suspend
+Failed to map2brightness
+brightness
+hal-screen: open file failed:sys_config.conf.
+brightness=
+brightness=%d
+hal-screen: Brightness value: %d
+hal-screen: Brightness value not found
+screen_brightness
+screen_state:%d sys_br:%d bl_br:%d map2brightness:%d
+screen_state
+echo 0 > /sys/devices/platform/backlight/backlight/backlight/brightness
+TPYD_sec_touchscreen
+sec_touchscreen
+/dev/input
+/dev/input/event%d
+/dev/input/by-path/fake-keys
+screen on time should be > 30
+malloc screen_module failed.
+yd_hal_get_screen_state
+yd_hal_screen_on
+yd_hal_screen_off
+yd_hal_screen_reset
+yd_screen_mgr.screen.status
+yd_screen_mgr.screen.status
+/sys/class/gpio/export
+/sys/class/gpio/unexport
+/sys/class/gpio/gpio120/direction
+/sys/class/gpio/gpio120/value
+yd_screen_mgr.screen.status
+yd_screen_mgr.screen.status
+/sys/class/gpio
+cat /sys/block/%s/size
+/dev/block/by-name
+cat /sys/class/net/wlan0/address | tr 'a-z' 'A-Z'
+/sys/class/block/%s/device/cid
+%s get_screen_info failed
+gsnap /tmp/screen.png /dev/fb0
+fbshow /tmp/screen.png /dev/fb0
+rm /tmp/screen.png
+echo stop > /sys/class/misc/watchdog/control
+get_screen_info
+freeze_screen
+/dev/v4l/by-id/
+/dev/
+ls /dev/v4l/by-id/*index0* -la
+/dev/video%d
+yd_screen_mgr.screen.status
+yd_screen_mgr.screen.status
+/sys/kernel/gsensor/wake_enable
+cat /sys/kernel/gsensor/axis_data
+echo 1 > /sys/kernel/gsensor/wake_enable
+echo 0 > /sys/kernel/gsensor/wake_enable
+/sys/kernel/gsensor/report_active
+echo 1 > /sys/kernel/gsensor/report_active
+echo 0 > /sys/kernel/gsensor/report_active
+/dev/input/
+cat /sys/kernel/gsensor/x_threshold
+cat /sys/kernel/gsensor/y_threshold
+cat /sys/kernel/gsensor/z_threshold
+/sys/kernel/gsensor/x_threshold
+/sys/kernel/gsensor/y_threshold
+/sys/kernel/gsensor/z_threshold
+@/sys/devices/platform/gpio-keys/charge_base_key
+/dev/input/by-path/%s
+yd_screen_mgr.screen.status
+cat /sys/class/rtc/rtc0/last_alarm
+cat /sys/class/rtc/rtc0/wakealarm
+echo 0 > /sys/class/rtc/rtc0/wakealarm
+/sys/class/rtc/rtc0/wakealarm
+cat /sys/class/power_supply/battery/capacity
+cat /sys/class/rtc/rtc0/wakealarm >> /userdata/applog/rtc_wake.log

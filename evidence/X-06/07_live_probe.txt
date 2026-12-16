@@ -1,0 +1,74 @@
+# X-06 07 — live 只读探针（recorded）
+# 条件：2026-12-16 17:27:13 CST，RK3562_Orange_V0，up 9:18；经本机 ssh stdin 执行 scripts/probe_live_x06.sh；只读，无写入、无服务变更。
+# 脱敏：不含 SN/MAC/主机名/IP。
+
+### META
+2026-12-16 17:27:13 CST
+17:27:13  up   9:18,  0 users,  load average: 1.26, 1.28, 1.28
+### PCBA
+RK3562_Orange_V0
+### MDEV
+-rw-rw-rw- 1 root root 190 Apr 22  2026 /etc/mdev.conf
+adb_mtp[0-9]       0:0 666     */usr/bin/usbdevice_action.sh $ACTION
+input/event[0-9]   0:0 666     @/usr/bin/input_rule.sh
+bes2600            0:0 666     */usr/bin/recovery_wifi_bt $ACTION
+### DEV_PERMS
+crw-rw-rw- 1 root root 13, 64 Jan  1  1970 /dev/input/event0
+crw-rw-rw- 1 root root 13, 65 Dec 16 08:08 /dev/input/event1
+crw-rw-rw- 1 root root 13, 66 Dec 16 08:08 /dev/input/event2
+crw-rw-rw- 1 root root 13, 67 Dec 16 08:08 /dev/input/event3
+crw-rw-rw- 1 root root 13, 68 Dec 16 08:08 /dev/input/event4
+crw-rw-rw- 1 root root 13, 69 Dec 16 08:08 /dev/input/event5
+crw-rw-rw- 1 root root 13, 70 Dec 16 08:08 /dev/input/event6
+crw-rw-rw- 1 root root 13, 71 Dec 16 08:08 /dev/input/event7
+crw-rw-rw- 1 root root 13, 72 Dec 16 08:08 /dev/input/event8
+crw-rw-rw- 1 root root 13, 73 Dec 16 08:08 /dev/input/event9
+crw-rw-rw- 1 root root 247, 0 Dec 16 08:08 /dev/bes2600
+drwxr-xr-x 8 root root 2940 Dec 16 12:14 /dev
+drwxrwxrwt 5 root root  820 Dec 16 10:53 /tmp
+drwxr-xr-x 3 root root   60 Dec 16 08:08 /var/spool/cron
+drwxr-xr-x 2 root root   60 Dec 16 08:08 /var/spool/cron/crontabs
+### HOTPLUG
+/sbin/mdev
+### PROCESSES
+ 1055 root      0:00 {watch_ntpd.sh} /bin/sh /usr/bin/watch_ntpd.sh
+ 1285 root      0:00 crond
+ 1414 root      0:01 input-event-daemon -v
+### CRONTAB
+*/2 * * * *  /usr/bin/check_user_space.sh > /dev/null 2>&1
+*/1 * * * *  /sbin/hwclock -w > /dev/null 2>&1
+### WATCHDOG
+inactive
+20
+0
+### WATCHDOG_SYSFS_MISC
+total 0
+--w------- 1 root root 4096 Dec 16 08:08 control
+-r--r--r-- 1 root root 4096 Dec 16 17:27 dev
+lrwxrwxrwx 1 root root    0 Dec 16 17:27 device -> ../../../ffa60000.watchdog
+drwxr-xr-x 2 root root    0 Dec 16 17:27 power
+lrwxrwxrwx 1 root root    0 Dec 16 17:27 subsystem -> ../../../../../class/misc
+-rw-r--r-- 1 root root 4096 Dec 16 17:27 uevent
+### OTA_SHM
+-rw-r--r-- 1 root root 8192 Dec 16 08:08 /data/cfg/ota_shm_data
+### PROFILES
+adbd_shell.sh
+adbd_tcp_port.sh
+bootenv.sh
+gst.sh
+lang.sh
+umask.sh
+xdg.sh
+### S99_LIST
+/etc/init.d/S99-auto-reboot
+/etc/init.d/S99_run_test_scripts
+/etc/init.d/S99collect_panic
+/etc/init.d/S99crond
+/etc/init.d/S99input-event-daemon
+### TMP_FLAGS
+ls: cannot access '/tmp/.usb_config': No such file or directory
+ls: cannot access '/tmp/stop_input_event_daemon': No such file or directory
+-rw-r--r-- 1 root root  51 Dec 16 08:08 /tmp/UpdateInfo
+-rw-r--r-- 1 root root 106 Dec 16 08:08 /tmp/crontab_file
+-rw-r--r-- 1 root root   0 Dec 16 08:08 /tmp/mp3playing
+### DONE

@@ -1,0 +1,83 @@
+{
+ "nodes": [
+  "BaseToolIcon-860a1db6.js.bin",
+  "Constant-385afca1.js.bin",
+  "PlayerGuide-ad55bb51.js.bin",
+  "app.js.bin",
+  "buttonEventManager-33f650fb.js.bin",
+  "cleanUp.js.bin",
+  "globalManager-3d6cf71e.js.bin",
+  "guide.js.bin",
+  "headSetManager-4e76944e.js.bin",
+  "index.js.bin",
+  "lookupServiceManager-112dc69e.js.bin",
+  "mediaPlayerHelper-4e4e1e5a.js.bin",
+  "mediaPlayerManager-37158e14.js.bin",
+  "mock.js.bin",
+  "sentenceExplain.js.bin",
+  "services/mediaPlayerService.js.bin",
+  "soundPlayerManager-80713fba.js.bin",
+  "wordBookManager-8e368119.js.bin"
+ ],
+ "edges": {
+  "BaseToolIcon-860a1db6.js.bin": [],
+  "Constant-385afca1.js.bin": [],
+  "PlayerGuide-ad55bb51.js.bin": [
+   "soundPlayerManager-80713fba.js.bin"
+  ],
+  "app.js.bin": [],
+  "buttonEventManager-33f650fb.js.bin": [],
+  "cleanUp.js.bin": [
+   "BaseToolIcon-860a1db6.js.bin",
+   "mediaPlayerManager-37158e14.js.bin"
+  ],
+  "globalManager-3d6cf71e.js.bin": [],
+  "guide.js.bin": [
+   "PlayerGuide-ad55bb51.js.bin",
+   "soundPlayerManager-80713fba.js.bin"
+  ],
+  "headSetManager-4e76944e.js.bin": [],
+  "index.js.bin": [
+   "BaseToolIcon-860a1db6.js.bin",
+   "Constant-385afca1.js.bin",
+   "PlayerGuide-ad55bb51.js.bin",
+   "buttonEventManager-33f650fb.js.bin",
+   "globalManager-3d6cf71e.js.bin",
+   "headSetManager-4e76944e.js.bin",
+   "lookupServiceManager-112dc69e.js.bin",
+   "mediaPlayerHelper-4e4e1e5a.js.bin",
+   "soundPlayerManager-80713fba.js.bin",
+   "wordBookManager-8e368119.js.bin"
+  ],
+  "lookupServiceManager-112dc69e.js.bin": [],
+  "mediaPlayerHelper-4e4e1e5a.js.bin": [],
+  "mediaPlayerManager-37158e14.js.bin": [],
+  "mock.js.bin": [
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  "sentenceExplain.js.bin": [
+   "Constant-385afca1.js.bin",
+   "globalManager-3d6cf71e.js.bin",
+   "mediaPlayerHelper-4e4e1e5a.js.bin",
+   "soundPlayerManager-80713fba.js.bin"
+  ],
+  "services/mediaPlayerService.js.bin": [
+   "Constant-385afca1.js.bin",
+   "buttonEventManager-33f650fb.js.bin",
+   "mediaPlayerManager-37158e14.js.bin"
+  ],
+  "soundPlayerManager-80713fba.js.bin": [],
+  "wordBookManager-8e368119.js.bin": []
+ },
+ "edge_count": 23,
+ "roots": [
+  "app.js.bin",
+  "cleanUp.js.bin",
+  "guide.js.bin",
+  "index.js.bin",
+  "mock.js.bin",
+  "sentenceExplain.js.bin",
+  "services/mediaPlayerService.js.bin"
+ ],
+ "dangling": []
+}

@@ -1,0 +1,96 @@
+path	kind	size	sha256_or_target	soname	needed	exports	imports	note
+oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4	link	23	libopencv_core.so.3.4.3					
+oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3	file	3224520	18223b35f27e5134333dbafc95d3b3c508274d0159f1c9d9d78156da6963530c	libopencv_core.so.3.4	libdl.so.2;libpthread.so.0;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	1929	237	ELF64
+oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.so	link	21	libopencv_core.so.3.4					
+oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4	link	28	libopencv_imgcodecs.so.3.4.3					
+oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.3	file	2754952	a91a8c9e970e6fc7b90f31478d376cf8c0c5b4b6d6cac1dd2e2c30f5fd07f976	libopencv_imgcodecs.so.3.4	libopencv_imgproc.so.3.4;libpthread.so.0;libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	110	236	ELF64
+oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.so	link	26	libopencv_imgcodecs.so.3.4					
+oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4	link	26	libopencv_imgproc.so.3.4.3					
+oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3	file	3340160	4ce7050a29306313fa45f80da76f83bb7e64d98bb94e290052d0253b5d681dee	libopencv_imgproc.so.3.4	libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	431	362	ELF64
+oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.so	link	24	libopencv_imgproc.so.3.4					
+oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4	link	28	libopencv_objdetect.so.3.4.3					
+oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.3	file	370720	b97ba5f279a6e9b768309b22c0883e8492ebf9526c02a01e89ed7e2177c6e72c	libopencv_objdetect.so.3.4	libopencv_imgproc.so.3.4;libpthread.so.0;libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	156	219	ELF64
+oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.so	link	28	libopencv_objdetect.so.3.4.3					
+rockchip-test/npu2/model/cat_224x224.jpg	file	58701	0ce3ef6da3424c0744385935a210e4ec8ab3a6ddda205113ab07b77f9c0e812a					non-ELF
+rockchip-test/npu2/model/dog_224x224.jpg	file	18889	c350299c6283d5f62fecf1f845b6b3be9aafec8dff528ca09a129990f0a584b0					non-ELF
+usr/bin/jpeg2yuv	file	18208	da582f8b5c1bced0cb5cab4c110d46b2638d67d24ffc8b1f9d5199a97da7c63c		libmjpegutils-2.2.so.0;liblavjpeg-2.2.so.0;libjpeg.so.8;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	60	ELF64
+usr/bin/lav2yuv	file	18216	10608efba457ec9e67fd0ce1e9d25ddf4fcb45b21f71024f9501be6997d6dbd4		libmjpegutils-2.2.so.0;liblavfile-2.2.so.0;liblavjpeg-2.2.so.0;libjpeg.so.8;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	54	ELF64
+usr/bin/mjpeg_simd_helper	file	5920	8aa11b6c0e524c949480a6c53df1403c3899caf8a70069b1f7275ea7c2b9f1db		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6	0	9	ELF64
+usr/bin/png2yuv	file	22304	b47c9efd34f38a814dab40f46e739fde382d21fa52d121bb025c9d6409dcb5cb		libmjpegutils-2.2.so.0;libpng16.so.16;libz.so.1;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	63	ELF64
+usr/bin/setup_vars_opencv3.sh	file	671	44b0dc26bc988e957131cf9d3d3b949486a7b9ce8558da532902166bed625c07					non-ELF
+usr/bin/y4mtoyuv	file	10016	e4832dba86432897f2278a3da9077f6bf7f0d2b51fd1c26d09813c50d4845ea9		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	28	ELF64
+usr/bin/yuv2lav	file	18232	9983d6c8027fb6b811a118be1efefb11c2604c6dde973cc446423ed9d2ebdbf1		libmjpegutils-2.2.so.0;liblavfile-2.2.so.0;liblavjpeg-2.2.so.0;libjpeg.so.8;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	54	ELF64
+usr/bin/yuv4mpeg	file	14112	daf47fdd3be8078273a28922b05a98bf6ca6ac58d314382180b8e411cacdfacb		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	46	ELF64
+usr/bin/yuvcorrect	file	30504	d9ad69bba3fca81e26fbc42efdcadfd4ff258875f5aacc10d2f9fc8bbccc837b		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	50	ELF64
+usr/bin/yuvcorrect_tune	file	38696	ad944dbb5f5209edc80d169b69aa187e106834af5c9b4164138582f120c29eea		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	50	ELF64
+usr/bin/yuvdeinterlace	file	10104	3c968416f9e60359017acc68ac84b950ced1b39689af4a3d3b233c308fdabf0c		libmjpegutils-2.2.so.0;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	0	15	ELF64
+usr/bin/yuvdenoise	file	26408	f2ab5008374188115c10e406ec40822bd04237ca65b4a4a792fadd6ad1a6e6aa		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	45	ELF64
+usr/bin/yuvfps	file	14112	8dd12722877ee2cd949534a44e69a9aa6c3c5209edb5304d80b575e39cd66306		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	43	ELF64
+usr/bin/yuvinactive	file	18216	d20a8d9255743a49a48b59cf6cb55c4da87cc0dc4de8da0367f3b459f9cbf615		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	38	ELF64
+usr/bin/yuvkineco	file	26480	2e8bc61620c634e42cb0ab5c25ab9f79005a76c30c3d3c3d7f15858b0b97e7b4		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	59	ELF64
+usr/bin/yuvmedianfilter	file	18256	c9b2d25faa79f9625c29bbfb77356e31c96423a8d108b1cd5d737424bdf8f72b		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	41	ELF64
+usr/bin/yuvscaler	file	42816	191df3796e743b2bed8d09816c9e2afff11749e51e3b8934f4c8c136c8d52f4e		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	54	ELF64
+usr/bin/yuvycsnoise	file	18288	7d607a5117a80e8959b108da1fea54860c015312d00814b6bb4b7db6aeaf46a8		libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	0	41	ELF64
+usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-gif.so	file	22256	9206c2ce8f428d362fe16d34d030a0f08dc27678d84d390000fab00cc2c140fe		libgdk_pixbuf-2.0.so.0;libglib-2.0.so.0;libgobject-2.0.so.0;libc.so.6;ld-linux-aarch64.so.1	2	59	ELF64
+usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-jpeg.so	file	22272	88e3fe2d7256e972ab6b831cfc5d8d895d36149b84377c03b624d2da61efd61b		libgdk_pixbuf-2.0.so.0;libjpeg.so.8;libglib-2.0.so.0;libgobject-2.0.so.0;libc.so.6;ld-linux-aarch64.so.1	2	63	ELF64
+usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-png.so	file	22256	e22da075b2f3c71466b42f37b521c5c5d4567464beb1a716e2bf4e6c76cf1d35		libgdk_pixbuf-2.0.so.0;libpng16.so.16;libglib-2.0.so.0;libgobject-2.0.so.0;libc.so.6;ld-linux-aarch64.so.1	2	85	ELF64
+usr/lib/gstreamer-1.0/libgstjpeg.so	file	47184	22d561153d480b63419d383745a7e1d1534a91da36b1deca5aeda132a02ab671	libgstjpeg.so	libgstreamer-1.0.so.0;libgobject-2.0.so.0;libglib-2.0.so.0;libgstbase-1.0.so.0;libgstvideo-1.0.so.0;libjpeg.so.8;libc.so.6;ld-linux-aarch64.so.1	2	117	ELF64
+usr/lib/gstreamer-1.0/libgstjpegformat.so	file	34792	143cb066bfb0e6a4cd0ed425ba546e2362d31b980402de318a0c8936f0f45482	libgstjpegformat.so	libgstcodecparsers-1.0.so.0;libgstbase-1.0.so.0;libgstreamer-1.0.so.0;libgobject-2.0.so.0;libglib-2.0.so.0;libgsttag-1.0.so.0;libc.so.6;ld-linux-aarch64.so.1	2	99	ELF64
+usr/lib/gstreamer-1.0/libgstpng.so	file	30672	15f1ce9ee7c049ccce2f3b2d0480fd5d61ca3ffa756e549acd4b9d12eb0246e0	libgstpng.so	libgstbase-1.0.so.0;libgstreamer-1.0.so.0;libgobject-2.0.so.0;libglib-2.0.so.0;libgstvideo-1.0.so.0;libpng16.so.16;libc.so.6;ld-linux-aarch64.so.1	2	107	ELF64
+usr/lib/libfreetype.so	link	21	libfreetype.so.6.17.4					
+usr/lib/libfreetype.so.6	link	21	libfreetype.so.6.17.4					
+usr/lib/libfreetype.so.6.17.4	file	607952	8b772a64e6f4997f21154b0af139ab7f8f0f6b3b28e1fe5591bbb42742d2cad1	libfreetype.so.6	libpng16.so.16;libm.so.6;libz.so.1;libc.so.6;ld-linux-aarch64.so.1	207	64	ELF64
+usr/lib/libgstbadaudio-1.0.so	link	23	libgstbadaudio-1.0.so.0					
+usr/lib/libgstbadaudio-1.0.so.0	link	30	libgstbadaudio-1.0.so.0.2200.0					
+usr/lib/libgstbadaudio-1.0.so.0.2200.0	file	55160	e18f63cbbaf7a4a87521d2b3601bd3907217468076e5b2a4f13da18e426ad8ef	libgstbadaudio-1.0.so.0	libgstaudio-1.0.so.0;libgstbase-1.0.so.0;libgstreamer-1.0.so.0;libgobject-2.0.so.0;libglib-2.0.so.0;libc.so.6;ld-linux-aarch64.so.1	22	146	ELF64
+usr/lib/libgstbase-1.0.so	link	19	libgstbase-1.0.so.0					
+usr/lib/libgstbase-1.0.so.0	link	26	libgstbase-1.0.so.0.2200.0					
+usr/lib/libgstbase-1.0.so.0.2200.0	file	411344	a1ae600da472a325dd50ce904910e1513bf6764b15bd89e26cef1f7268eb9159	libgstbase-1.0.so.0	libgstreamer-1.0.so.0;libglib-2.0.so.0;libgobject-2.0.so.0;libc.so.6;ld-linux-aarch64.so.1	380	422	ELF64
+usr/lib/libgstbasecamerabinsrc-1.0.so	link	31	libgstbasecamerabinsrc-1.0.so.0					
+usr/lib/libgstbasecamerabinsrc-1.0.so.0	link	38	libgstbasecamerabinsrc-1.0.so.0.2200.0					
+usr/lib/libgstbasecamerabinsrc-1.0.so.0.2200.0	file	26320	d6a6b6961b62bf9eacf98188d7f48da112f3120c426a2221b8c85f87313b05fe	libgstbasecamerabinsrc-1.0.so.0	libgstapp-1.0.so.0;libgstreamer-1.0.so.0;libgobject-2.0.so.0;libglib-2.0.so.0;libc.so.6;ld-linux-aarch64.so.1	12	86	ELF64
+usr/lib/libjpeg.so	link	12	libjpeg.so.8					
+usr/lib/libjpeg.so.8	link	16	libjpeg.so.8.2.2					
+usr/lib/libjpeg.so.8.2.2	file	280360	1d1b398bc68231ee13318325a51d7db821852f5db0621f5e02daaad32a2be45a	libjpeg.so.8	libc.so.6;ld-linux-aarch64.so.1	129	32	ELF64
+usr/lib/liblavjpeg-2.2.so.0	link	23	liblavjpeg-2.2.so.0.0.0					
+usr/lib/liblavjpeg-2.2.so.0.0.0	file	18312	b6d4f6ab248f0abffd0ed2757acf03afd9d323bba08e175b05acbe1d5d973e26	liblavjpeg-2.2.so.0	libjpeg.so.8;libmjpegutils-2.2.so.0;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	3	34	ELF64
+usr/lib/liblavjpeg.so	link	23	liblavjpeg-2.2.so.0.0.0					
+usr/lib/libmjpegutils-2.2.so.0	link	26	libmjpegutils-2.2.so.0.0.0					
+usr/lib/libmjpegutils-2.2.so.0.0.0	file	51344	4ac38cee39ecc9dda49dd45aaef45931ac924a8f2cfcbc8b931f87becb80b5d3	libmjpegutils-2.2.so.0	libm.so.6;libc.so.6;ld-linux-aarch64.so.1	158	36	ELF64
+usr/lib/libmjpegutils.so	link	26	libmjpegutils-2.2.so.0.0.0					
+usr/lib/libopencv_calib3d.so	link	24	libopencv_calib3d.so.3.4					
+usr/lib/libopencv_calib3d.so.3.4	link	27	libopencv_calib3d.so.3.4.15					
+usr/lib/libopencv_calib3d.so.3.4.15	file	735040	d498ee3a83c2d9ddad69bd71306e3b083847d753ddf43dea7149a8a94f0028b6	libopencv_calib3d.so.3.4	libatomic.so.1;libopencv_flann.so.3.4;libopencv_imgproc.so.3.4;libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	190	293	ELF64
+usr/lib/libopencv_core.so	link	21	libopencv_core.so.3.4					
+usr/lib/libopencv_core.so.3.4	link	24	libopencv_core.so.3.4.15					
+usr/lib/libopencv_core.so.3.4.15	file	1689624	84da04f1d987045f9c1ece45d21e57d28df14a0117fa9680859c76aff9dff2fa	libopencv_core.so.3.4	libatomic.so.1;libz.so.1;libstdc++.so.6;libm.so.6;libgomp.so.1;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	1955	222	ELF64
+usr/lib/libopencv_features2d.so	link	27	libopencv_features2d.so.3.4					
+usr/lib/libopencv_features2d.so.3.4	link	30	libopencv_features2d.so.3.4.15					
+usr/lib/libopencv_features2d.so.3.4.15	file	444200	0bc6bacb83f7949ebe860e1a09b3a78cca19ed1f4a8d4c8055b205aa2d6546f8	libopencv_features2d.so.3.4	libatomic.so.1;libopencv_flann.so.3.4;libopencv_imgproc.so.3.4;libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	289	208	ELF64
+usr/lib/libopencv_flann.so	link	22	libopencv_flann.so.3.4					
+usr/lib/libopencv_flann.so.3.4	link	25	libopencv_flann.so.3.4.15					
+usr/lib/libopencv_flann.so.3.4.15	file	259968	a86b2a3c5a62479a288a023895768377dc1d1181acd7e7f1c4070e7b98af1c50	libopencv_flann.so.3.4	libatomic.so.1;libopencv_core.so.3.4;libstdc++.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	74	109	ELF64
+usr/lib/libopencv_imgproc.so	link	24	libopencv_imgproc.so.3.4					
+usr/lib/libopencv_imgproc.so.3.4	link	27	libopencv_imgproc.so.3.4.15					
+usr/lib/libopencv_imgproc.so.3.4.15	file	2022992	dc92d9e258cdfdc6b975e01f48be92586da1ef129ae19c7475197dd146a74098	libopencv_imgproc.so.3.4	libatomic.so.1;libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	400	332	ELF64
+usr/lib/libopencv_ml.so	link	19	libopencv_ml.so.3.4					
+usr/lib/libopencv_ml.so.3.4	link	22	libopencv_ml.so.3.4.15					
+usr/lib/libopencv_ml.so.3.4.15	file	378664	2a32b60d90f3a29b4b932a5d6b9b0b9f1f49ebdfab71eb05b2681973590ed17e	libopencv_ml.so.3.4	libatomic.so.1;libopencv_core.so.3.4;libstdc++.so.6;libm.so.6;libgcc_s.so.1;libc.so.6;ld-linux-aarch64.so.1	150	216	ELF64
+usr/lib/libpng.so	link	11	libpng16.so					
+usr/lib/libpng16.so	link	19	libpng16.so.16.37.0					
+usr/lib/libpng16.so.16	link	19	libpng16.so.16.37.0					
+usr/lib/libpng16.so.16.37.0	file	186064	03366d21709a4f146b381e9aad452d7a9819316ca3f7cdcaddc00fc8dcf13451	libpng16.so.16	libz.so.1;libm.so.6;libc.so.6;ld-linux-aarch64.so.1	247	45	ELF64
+usr/lib/libqrencode.so	link	20	libqrencode.so.4.1.1					
+usr/lib/libqrencode.so.4	link	20	libqrencode.so.4.1.1					
+usr/lib/libqrencode.so.4.1.1	file	42704	98d021fb6cd81d61ec9fa0c63858471c5b2253fac835c29111999e84c8143eca	libqrencode.so.4	libc.so.6;ld-linux-aarch64.so.1	76	18	ELF64
+usr/lib/libturbojpeg.so	link	17	libturbojpeg.so.0					
+usr/lib/libturbojpeg.so.0	link	21	libturbojpeg.so.0.2.0					
+usr/lib/libturbojpeg.so.0.2.0	file	338008	146df50235d641bbb0fc9b4ca42aafd0a04438b1f3fe1db019373b62f08c0c24	libturbojpeg.so.0	libc.so.6;ld-linux-aarch64.so.1	44	45	ELF64
+usr/share/backgrounds/background_linux.jpg	file	37003	8c0f57778ed7567ea5bd0092665140cb9f4e4749742a369285bbb1625fa23ebb					non-ELF
+usr/share/icons/icon_camera.png	file	1028	5861427ea6c98789cc63cff4213da8b4b8a0a47462f202ef21d2536048dfc9a0					non-ELF
+usr/share/icons/icon_glmark2.png	file	1305	0c25762bf49c7aa50b46b7feb791df095b903d2209179a607a7e06de164e5b2e					non-ELF
+usr/share/icons/icon_player.png	file	1042	7cd865855d8d825da7d8811586cd00081b9cf8811dfa0d3b27a36cce162ea95b					non-ELF
+usr/share/icons/icon_rockchip.png	file	1642	e1604305dbaa1e1635e14b06abe69fe5ed3b6b4e4b34c90c7d8ae51d59bc92d8					non-ELF
+usr/share/icons/icon_simple-egl.png	file	754	32ab4db1186fb6c2e6397ad7257087e6ab88c204cc34eac61641744657f990cf					non-ELF
+usr/share/model/cat_224x224.jpg	file	58701	0ce3ef6da3424c0744385935a210e4ec8ab3a6ddda205113ab07b77f9c0e812a					non-ELF
+usr/share/model/dog_224x224.jpg	file	18889	c350299c6283d5f62fecf1f845b6b3be9aafec8dff528ca09a129990f0a584b0					non-ELF

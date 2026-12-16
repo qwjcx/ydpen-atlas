@@ -1,0 +1,558 @@
+# L7-04 evidence - error fields and error-branch strings (protocol-relevant subset)
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== ddal_business_core (72) ==
+[ddal_business_core] 0x3ff68 | strerror
+[ddal_business_core] 0x71eea | strerror_r
+[ddal_business_core] 0x15350a |  fail  
+[ddal_business_core] 0x153522 |  fail 
+[ddal_business_core] 0x15555f | Invalid special open parenthesis.
+[ddal_business_core] 0x155720 | Invalid character class.
+[ddal_business_core] 0x155868 | Invalid equivalence class.
+[ddal_business_core] 0x1558cd | Invalid range in brace expression.
+[ddal_business_core] 0x1558f0 | Invalid range in bracket expression.
+[ddal_business_core] 0x155915 | Invalid collate element.
+[ddal_business_core] 0x156110 | Response data error
+[ddal_business_core] 0x156188 | upload failed,
+[ddal_business_core] 0x156197 |  post request failed
+[ddal_business_core] 0x1577dd |  open file failed:
+[ddal_business_core] 0x15782a | not login or login failed
+[ddal_business_core] 0x157a90 | load cookie file failed:
+[ddal_business_core] 0x157ac1 | Avatar download failed:
+[ddal_business_core] 0x157b3f | open cookie file failed:
+[ddal_business_core] 0x1584fe | writeErrorLog
+[ddal_business_core] 0x158585 | YLogManagerModulePrivate::writeErrorLog===HaasUI===log: 
+[ddal_business_core] 0x1585e7 | uploadNotUploadedData failed=
+[ddal_business_core] 0x158be4 | logSpy error:
+[ddal_business_core] 0x159c58 | errorCode
+[ddal_business_core] 0x15a48f | YSoundPlayerModule::playLocalSoundFromDatFile==qsLang==error
+[ddal_business_core] 0x15a8ff | audioOutputErrorType
+[ddal_business_core] 0x15a914 | mediaPlayerError
+[ddal_business_core] 0x15a953 | playStreamTtsError
+[ddal_business_core] 0x15a966 | playStreamTtsError=: 
+[ddal_business_core] 0x15c581 | YStartupModulePrivate::initSecondaryStartupSignal license verify failed,setMiniappCreateFinishFlag
+[ddal_business_core] 0x15cb54 | yd_capture_frame.status parse error
+[ddal_business_core] 0x15d5da | onBtError
+[ddal_business_core] 0x15d5e4 | ::onBtError profile=
+[ddal_business_core] 0x161c80 | A non-recoverable error occurred during database lookup
+[ddal_business_core] 0x161cb8 | asio.netdb error
+[ddal_business_core] 0x161cfc | asio.addrinfo error
+[ddal_business_core] 0x161d75 | asio.misc error
+[ddal_business_core] 0x162022 | setMiniappCreateFinishFlag, Failed to create file!
+[ddal_business_core] 0x1624aa | type_error
+[ddal_business_core] 0x16250a | invalid UTF-8 byte at index 
+[ddal_business_core] 0x164181 | onWifiScanError
+[ddal_business_core] 0x164191 | ::onWifiScanError()
+[ddal_business_core] 0x164f85 | sem_open failed
+[ddal_business_core] 0x164f96 | GetShareMem failed
+[ddal_business_core] 0x1651b0 | share_resource_init failed
+[ddal_business_core] 0x165410 | open file %s failed
+[ddal_business_core] 0x165453 | /userdata/DictPenData/CapData/FailedOcr/RealPic
+[ddal_business_core] 0x1654b1 |  failed,curLocalFrameNum=
+[ddal_business_core] 0x1654e2 | saveOIDFailedImage
+[ddal_business_core] 0x16556e | savePreFailedCodes
+[ddal_business_core] 0x165581 | @@@ savePreFailedCodes: 
+[ddal_business_core] 0x1655a6 | %s/prefailed_%s.oid
+[ddal_business_core] 0x1655ba | addPreFailedCode
+[ddal_business_core] 0x1655cb | @@@ addPreFailedCode 
+[ddal_business_core] 0x1656ed | camera_module_p module sharedmem_uninit failed!
+[ddal_business_core] 0x165919 | ==almond-multi==parseMultiScanOcrResult==ocrResult parse error, text:
+[ddal_business_core] 0x165cd1 | =failedNum=
+[ddal_business_core] 0x165cdd | =========camera_get_frame failed, ret:
+[ddal_business_core] 0x165e31 | ydstitch_start failed, height:
+[ddal_business_core] 0x165fb4 | %s =>Pintu failed
+[ddal_business_core] 0x165fc7 | paragraphsOCR =>Pintu failed
+
+== ddal_business (126) ==
+[ddal_business] 0x3fa1c | strerror_r
+[ddal_business] 0x4eab7 | ERR_print_errors_fp
+[ddal_business] 0x166b48 | failed to open file: 
+[ddal_business] 0x166b5e | type_error
+[ddal_business] 0x166b69 | invalid_iterator
+[ddal_business] 0x166b92 | json::parse error or no file found: 
+[ddal_business] 0x166c1f | parse_error
+[ddal_business] 0x166ce8 | <parse error>
+[ddal_business] 0x166d36 | !$'syntax error 
+[ddal_business] 0x166dbe | invalid UTF-8 byte at index 
+[ddal_business] 0x166f2f | invalid literal
+[ddal_business] 0x166f3f | invalid string: ill-formed UTF-8 byte
+[ddal_business] 0x166f65 | invalid string: missing closing quote
+[ddal_business] 0x166f8b | invalid string: '\u' must be followed by 4 hex digits
+[ddal_business] 0x166fc1 | invalid string: surrogate <REDACTED-CRED len=14> must be followed by <REDACTED-CRED len=14>
+[ddal_business] 0x16700d | invalid string: surrogate <REDACTED-CRED len=14> must follow <REDACTED-CRED len=14>
+[ddal_business] 0x167051 | invalid string: forbidden character after backslash
+[ddal_business] 0x167085 | invalid string: control character U+0000 (NUL) must be escaped to \u0000
+[ddal_business] 0x1670ce | invalid string: control character U+0001 (SOH) must be escaped to \u0001
+[ddal_business] 0x167117 | invalid string: control character U+0002 (STX) must be escaped to \u0002
+[ddal_business] 0x167160 | invalid string: control character U+0003 (ETX) must be escaped to \u0003
+[ddal_business] 0x1671a9 | invalid string: control character U+0004 (EOT) must be escaped to \u0004
+[ddal_business] 0x1671f2 | invalid string: control character U+0005 (ENQ) must be escaped to \u0005
+[ddal_business] 0x16723b | invalid string: control character U+0006 (ACK) must be escaped to \u0006
+[ddal_business] 0x167284 | invalid string: control character U+0007 (BEL) must be escaped to \u0007
+[ddal_business] 0x1672cd | invalid string: control character U+0008 (BS) must be escaped to \u0008 or \b
+[ddal_business] 0x16731b | invalid string: control character U+0009 (HT) must be escaped to \u0009 or \t
+[ddal_business] 0x167369 | invalid string: control character U+000A (LF) must be escaped to \u000A or \n
+[ddal_business] 0x1673b7 | invalid string: control character U+000B (VT) must be escaped to \u000B
+[ddal_business] 0x1673ff | invalid string: control character U+000C (FF) must be escaped to \u000C or \f
+[ddal_business] 0x16744d | invalid string: control character U+000D (CR) must be escaped to \u000D or \r
+[ddal_business] 0x16749b | invalid string: control character U+000E (SO) must be escaped to \u000E
+[ddal_business] 0x1674e3 | invalid string: control character U+000F (SI) must be escaped to \u000F
+[ddal_business] 0x16752b | invalid string: control character U+0010 (DLE) must be escaped to \u0010
+[ddal_business] 0x167574 | invalid string: control character U+0011 (DC1) must be escaped to \u0011
+[ddal_business] 0x1675bd | invalid string: control character U+0012 (DC2) must be escaped to \u0012
+[ddal_business] 0x167606 | invalid string: control character U+0013 (DC3) must be escaped to \u0013
+[ddal_business] 0x16764f | invalid string: control character U+0014 (DC4) must be escaped to \u0014
+[ddal_business] 0x167698 | invalid string: control character U+0015 (NAK) must be escaped to \u0015
+[ddal_business] 0x1676e1 | invalid string: control character U+0016 (SYN) must be escaped to \u0016
+[ddal_business] 0x16772a | invalid string: control character U+0017 (ETB) must be escaped to \u0017
+[ddal_business] 0x167773 | invalid string: control character U+0018 (CAN) must be escaped to \u0018
+[ddal_business] 0x1677bc | invalid string: control character U+0019 (EM) must be escaped to \u0019
+[ddal_business] 0x167804 | invalid string: control character U+001A (SUB) must be escaped to \u001A
+[ddal_business] 0x16784d | invalid string: control character U+001B (ESC) must be escaped to \u001B
+[ddal_business] 0x167896 | invalid string: control character U+001C (FS) must be escaped to \u001C
+[ddal_business] 0x1678de | invalid string: control character U+001D (GS) must be escaped to \u001D
+[ddal_business] 0x167926 | invalid string: control character U+001E (RS) must be escaped to \u001E
+[ddal_business] 0x16796e | invalid string: control character U+001F (US) must be escaped to \u001F
+[ddal_business] 0x167aa4 | invalid number; expected digit after '-'
+[ddal_business] 0x167acd | invalid number; expected digit after '.'
+[ddal_business] 0x167af6 | invalid number; expected '+', '-', or digit after exponent
+[ddal_business] 0x167b31 | invalid number; expected digit after exponent sign
+[ddal_business] 0x167b64 | invalid BOM; must be 0xEF 0xBB 0xBF if given
+[ddal_business] 0x167b91 | invalid comment; missing closing '*/'
+[ddal_business] 0x167bb7 | invalid comment; expecting '/' or '*' after '/'
+[ddal_business] 0x168c16 |  open failed
+[ddal_business] 0x183389 | open error: 1:
+[ddal_business] 0x183398 | open error: 2:
+[ddal_business] 0x1833b4 | quick_close error:
+
+== ddal_base (149) ==
+[ddal_base] 0x28b3b | ERR_reason_error_string
+[ddal_base] 0x28b53 | ERR_lib_error_string
+[ddal_base] 0x28b68 | ERR_func_error_string
+[ddal_base] 0x28db3 | strerror_r
+[ddal_base] 0x2b9eb | ERR_clear_error
+[ddal_base] 0x2b9fb | SSL_get_error
+[ddal_base] 0x2ba09 | ERR_get_error
+[ddal_base] 0x6b7ad | ferror
+[ddal_base] 0xc70fb | block sigpipe error
+[ddal_base] 0xc7ab8 | @@@@ srcFile=error== 
+[ddal_base] 0xc7ad1 | @@@@ tarFile=error== 
+[ddal_base] 0xc7b38 | @@@@ decodeFile=srcFile=error== 
+[ddal_base] 0xc7b59 | @@@@ decodeFile==tarFile=error== 
+[ddal_base] 0xc7b7b | @@@@ decodeFile==error=size < 4= 
+[ddal_base] 0xc7bbf | @@@@ decodeFile==error=testHeaderSize = 
+[ddal_base] 0xc7be8 | @@@@ decodeFile==error=readSize = 
+[ddal_base] 0xc7c58 | @@@@ decodeFile==document.Parse=key=<REDACTED>=error = 
+[ddal_base] 0xc7cb8 | @@@@ decodeFile==document.Parse=HasParseError = 
+[ddal_base] 0xc7d45 | @@@@ decodeFile==file=len=Error = 
+[ddal_base] 0xc8a97 | condition_wait_with_timeout
+[ddal_base] 0xc8bd1 | OPEN FILE FAIL
+[ddal_base] 0xc8be9 | fsPcm open failed
+[ddal_base] 0xc8bfb | fsWav open failed
+[ddal_base] 0xc8ce7 | r.status_code
+[ddal_base] 0xc8cfb | r.error.message
+[ddal_base] 0xc9918 | socket error ip : 
+[ddal_base] 0xc992b | setsockopt error ip : 
+[ddal_base] 0xc9942 | sendto error ip : 
+[ddal_base] 0xc9955 | Time out error ip : 
+[ddal_base] 0xc9c8f | ws expired: set_close_handler
+[ddal_base] 0xc9d17 | ws expired: set_open_handler
+[ddal_base] 0xc9e02 | asio.ssl error
+[ddal_base] 0xc9e9d | A non-recoverable error occurred during database lookup
+[ddal_base] 0xc9ed5 | asio.netdb error
+[ddal_base] 0xc9f18 | asio.addrinfo error
+[ddal_base] 0xc9f91 | asio.misc error
+[ddal_base] 0xc9fa8 | Generic transport policy error
+[ddal_base] 0xc9fc7 | Underlying Transport Error
+[ddal_base] 0xca08c | Timer Expired
+[ddal_base] 0xca0ca | Generic TLS related error
+[ddal_base] 0xca0ee |  Generic asio transport policy error
+[ddal_base] 0xca113 | Proxy connection failed
+[ddal_base] 0xca12b | Invalid proxy URI
+[ddal_base] 0xca13d | Invalid host or service
+[ddal_base] 0xca15e | Security policy error
+[ddal_base] 0xca174 | Socket component error
+[ddal_base] 0xca18b | Invalid state
+[ddal_base] 0xca199 | Invalid or empty TLS context supplied
+[ddal_base] 0xca21e | TLS handshake failed
+[ddal_base] 0xca233 | Failed to set TLS SNI hostname
+[ddal_base] 0xca26e | unspecified system error
+[ddal_base] 0xca299 | asio.ssl.stream error
+[ddal_base] 0xca2c2 | Generic error
+[ddal_base] 0xca31d | invalid uri
+[ddal_base] 0xca37e | Extracted close code is in an invalid range
+[ddal_base] 0xca3d6 | Invalid UTF-8
+[ddal_base] 0xca3e4 | Invalid subprotocol
+[ddal_base] 0xca407 | Test Error
+[ddal_base] 0xca412 | Connection creation attempt failed
+[ddal_base] 0xca514 | Invalid URI port
+
+== export_core (18) ==
+[export_core] 0x21302 | JS_ThrowTypeError
+[export_core] 0xe9a34 | JSGlobalProxy::enbaleService  param error
+[export_core] 0xea1f6 | scanErrorChanged
+[export_core] 0xeab0e | onScanFinish==onScanErrorChanged, result:%s scanType:%d
+[export_core] 0xeb2b0 | {'error':'time_out'}
+[export_core] 0xeb481 | httpGetOvermindConfig parse json error:
+[export_core] 0xef99a | r.status_code
+[export_core] 0xef9a8 | r.error.message
+[export_core] 0xef9d5 | timeout
+[export_core] 0xefdc9 | writeErrorLog
+[export_core] 0xf0250 | mediaPlayerEndWithErrorChanged
+[export_core] 0xf026f | mediaPlayerEndWithErrorChangedEx
+[export_core] 0xf029f | onTtsError
+[export_core] 0xf1ace | btError
+[export_core] 0xf211e | onBtErrorSend
+[export_core] 0xf212c | JSBlueToothProxy::onBtErrorSend == profile:
+[export_core] 0xf835e | wifiScanError
+[export_core] 0xf83f1 | JSWifiProxy onWifiScanError:%s
+
+== export_secondary (13) ==
+[export_secondary] 0x1cd14 | JS_ThrowTypeError
+[export_secondary] 0x2953f | strerror_r
+[export_secondary] 0x73079 | errorOccured
+[export_secondary] 0x73cd2 | asio.addrinfo error
+[export_secondary] 0x73d4b | asio.misc error
+[export_secondary] 0x73dff | A non-recoverable error occurred during database lookup
+[export_secondary] 0x73e37 | asio.netdb error
+[export_secondary] 0x73e93 | Invalid service owner.
+[export_secondary] 0x73ed7 | failed to open file: 
+[export_secondary] 0x74066 | ffmpeg ret: error: 
+[export_secondary] 0x740c3 | ErrorCallback: 
+[export_secondary] 0x752ac | onError
+[export_secondary] 0x7585e | Reference lifecycle error
+
+== app_hiecho (60) ==
+[app_hiecho] 0x3d757 | invalid_iterator
+[app_hiecho] 0x3e2b2 | type_error
+[app_hiecho] 0x3e2c6 | parse_error
+[app_hiecho] 0x3e2d2 | parse error
+[app_hiecho] 0x3e359 | <parse error>
+[app_hiecho] 0x3e3aa | !$'syntax error 
+[app_hiecho] 0x3e412 | timeout
+[app_hiecho] 0x3e4d1 | invalid UTF-8 byte at index 
+[app_hiecho] 0x3e6c0 | invalid literal
+[app_hiecho] 0x3e6d0 | invalid string: ill-formed UTF-8 byte
+[app_hiecho] 0x3e6f6 | invalid string: missing closing quote
+[app_hiecho] 0x3e71c | invalid string: '\u' must be followed by 4 hex digits
+[app_hiecho] 0x3e752 | invalid string: surrogate <REDACTED-CRED len=14> must be followed by <REDACTED-CRED len=14>
+[app_hiecho] 0x3e79e | invalid string: surrogate <REDACTED-CRED len=14> must follow <REDACTED-CRED len=14>
+[app_hiecho] 0x3e7e2 | invalid string: forbidden character after backslash
+[app_hiecho] 0x3e816 | invalid string: control character U+0000 (NUL) must be escaped to \u0000
+[app_hiecho] 0x3e85f | invalid string: control character U+0001 (SOH) must be escaped to \u0001
+[app_hiecho] 0x3e8a8 | invalid string: control character U+0002 (STX) must be escaped to \u0002
+[app_hiecho] 0x3e8f1 | invalid string: control character U+0003 (ETX) must be escaped to \u0003
+[app_hiecho] 0x3e93a | invalid string: control character U+0004 (EOT) must be escaped to \u0004
+[app_hiecho] 0x3e983 | invalid string: control character U+0005 (ENQ) must be escaped to \u0005
+[app_hiecho] 0x3e9cc | invalid string: control character U+0006 (ACK) must be escaped to \u0006
+[app_hiecho] 0x3ea15 | invalid string: control character U+0007 (BEL) must be escaped to \u0007
+[app_hiecho] 0x3ea5e | invalid string: control character U+0008 (BS) must be escaped to \u0008 or \b
+[app_hiecho] 0x3eaac | invalid string: control character U+0009 (HT) must be escaped to \u0009 or \t
+[app_hiecho] 0x3eafa | invalid string: control character U+000A (LF) must be escaped to \u000A or \n
+[app_hiecho] 0x3eb48 | invalid string: control character U+000B (VT) must be escaped to \u000B
+[app_hiecho] 0x3eb90 | invalid string: control character U+000C (FF) must be escaped to \u000C or \f
+[app_hiecho] 0x3ebde | invalid string: control character U+000D (CR) must be escaped to \u000D or \r
+[app_hiecho] 0x3ec2c | invalid string: control character U+000E (SO) must be escaped to \u000E
+[app_hiecho] 0x3ec74 | invalid string: control character U+000F (SI) must be escaped to \u000F
+[app_hiecho] 0x3ecbc | invalid string: control character U+0010 (DLE) must be escaped to \u0010
+[app_hiecho] 0x3ed05 | invalid string: control character U+0011 (DC1) must be escaped to \u0011
+[app_hiecho] 0x3ed4e | invalid string: control character U+0012 (DC2) must be escaped to \u0012
+[app_hiecho] 0x3ed97 | invalid string: control character U+0013 (DC3) must be escaped to \u0013
+[app_hiecho] 0x3ede0 | invalid string: control character U+0014 (DC4) must be escaped to \u0014
+[app_hiecho] 0x3ee29 | invalid string: control character U+0015 (NAK) must be escaped to \u0015
+[app_hiecho] 0x3ee72 | invalid string: control character U+0016 (SYN) must be escaped to \u0016
+[app_hiecho] 0x3eebb | invalid string: control character U+0017 (ETB) must be escaped to \u0017
+[app_hiecho] 0x3ef04 | invalid string: control character U+0018 (CAN) must be escaped to \u0018
+[app_hiecho] 0x3ef4d | invalid string: control character U+0019 (EM) must be escaped to \u0019
+[app_hiecho] 0x3ef95 | invalid string: control character U+001A (SUB) must be escaped to \u001A
+[app_hiecho] 0x3efde | invalid string: control character U+001B (ESC) must be escaped to \u001B
+[app_hiecho] 0x3f027 | invalid string: control character U+001C (FS) must be escaped to \u001C
+[app_hiecho] 0x3f06f | invalid string: control character U+001D (GS) must be escaped to \u001D
+[app_hiecho] 0x3f0b7 | invalid string: control character U+001E (RS) must be escaped to \u001E
+[app_hiecho] 0x3f0ff | invalid string: control character U+001F (US) must be escaped to \u001F
+[app_hiecho] 0x3f234 | invalid number; expected digit after '-'
+[app_hiecho] 0x3f25d | invalid number; expected digit after '.'
+[app_hiecho] 0x3f286 | invalid number; expected '+', '-', or digit after exponent
+[app_hiecho] 0x3f2c1 | invalid number; expected digit after exponent sign
+[app_hiecho] 0x3f2f4 | invalid BOM; must be 0xEF 0xBB 0xBF if given
+[app_hiecho] 0x3f321 | invalid comment; missing closing '*/'
+[app_hiecho] 0x3f347 | invalid comment; expecting '/' or '*' after '/'
+[app_hiecho] 0x3f3d1 | r.status_code
+[app_hiecho] 0x3f3e5 | r.error.message
+[app_hiecho] 0x3f44f |  request error: 
+[app_hiecho] 0x3f5d0 | sse_failure_msg
+[app_hiecho] 0x3f5e0 | requestData === isSseFailureMessage return.
+[app_hiecho] 0x3f60c | Failure writing output to destination
+
+== app_littlep (111) ==
+[app_littlep] 0x15877 | jpeg_std_error
+[app_littlep] 0xbedba | Failed to create output directory
+[app_littlep] 0xbedf1 | Failed to read image: 
+[app_littlep] 0xbee1b | Failed to allocate memory for output image
+[app_littlep] 0xbee51 | Failed to save stitched image
+[app_littlep] 0xbff37 | event:error
+[app_littlep] 0xc0013 |  ydstitch_reset_article Failed
+[app_littlep] 0xc0032 | invalid_iterator
+[app_littlep] 0xc020b |  ydstitch_enable_choiceqa Failed
+[app_littlep] 0xc026b |  ydstitch_enable_little_p Failed
+[app_littlep] 0xc02df |  ydstitch_disable_choiceqa Failed
+[app_littlep] 0xc0323 |  ydstitch_disable_little_p Failed
+[app_littlep] 0xc086b | Invalid YLittlePManager pointer for uuid: 
+[app_littlep] 0xc0896 | Invalid m_OnRequestDataResult for uuid: 
+[app_littlep] 0xc0916 | Failed to start video tutor download task for uuid: 
+[app_littlep] 0xc094b | Failed to start download task
+[app_littlep] 0xc09a6 | type_error
+[app_littlep] 0xc0a52 | parse_error
+[app_littlep] 0xc0a5e | parse error
+[app_littlep] 0xc0a96 | RM_Failed
+[app_littlep] 0xc0d1f | <parse error>
+[app_littlep] 0xc0d6e | !$'syntax error 
+[app_littlep] 0xc0dc5 | timeout
+[app_littlep] 0xc0e5c | invalid literal
+[app_littlep] 0xc0e6c | invalid number; expected digit after '-'
+[app_littlep] 0xc0e95 | invalid number; expected digit after '.'
+[app_littlep] 0xc0ebe | invalid number; expected '+', '-', or digit after exponent
+[app_littlep] 0xc0ef9 | invalid number; expected digit after exponent sign
+[app_littlep] 0xc0f2c | invalid string: ill-formed UTF-8 byte
+[app_littlep] 0xc0f52 | invalid string: missing closing quote
+[app_littlep] 0xc0f78 | invalid string: '\u' must be followed by 4 hex digits
+[app_littlep] 0xc0fae | invalid string: surrogate <REDACTED-CRED len=14> must be followed by <REDACTED-CRED len=14>
+[app_littlep] 0xc0ffa | invalid string: surrogate <REDACTED-CRED len=14> must follow <REDACTED-CRED len=14>
+[app_littlep] 0xc103e | invalid string: forbidden character after backslash
+[app_littlep] 0xc1072 | invalid string: control character U+0000 (NUL) must be escaped to \u0000
+[app_littlep] 0xc10bb | invalid string: control character U+0001 (SOH) must be escaped to \u0001
+[app_littlep] 0xc1104 | invalid string: control character U+0002 (STX) must be escaped to \u0002
+[app_littlep] 0xc114d | invalid string: control character U+0003 (ETX) must be escaped to \u0003
+[app_littlep] 0xc1196 | invalid string: control character U+0004 (EOT) must be escaped to \u0004
+[app_littlep] 0xc11df | invalid string: control character U+0005 (ENQ) must be escaped to \u0005
+[app_littlep] 0xc1228 | invalid string: control character U+0006 (ACK) must be escaped to \u0006
+[app_littlep] 0xc1271 | invalid string: control character U+0007 (BEL) must be escaped to \u0007
+[app_littlep] 0xc12ba | invalid string: control character U+0008 (BS) must be escaped to \u0008 or \b
+[app_littlep] 0xc1308 | invalid string: control character U+0009 (HT) must be escaped to \u0009 or \t
+[app_littlep] 0xc1356 | invalid string: control character U+000A (LF) must be escaped to \u000A or \n
+[app_littlep] 0xc13a4 | invalid string: control character U+000B (VT) must be escaped to \u000B
+[app_littlep] 0xc13ec | invalid string: control character U+000C (FF) must be escaped to \u000C or \f
+[app_littlep] 0xc143a | invalid string: control character U+000D (CR) must be escaped to \u000D or \r
+[app_littlep] 0xc1488 | invalid string: control character U+000E (SO) must be escaped to \u000E
+[app_littlep] 0xc14d0 | invalid string: control character U+000F (SI) must be escaped to \u000F
+[app_littlep] 0xc1518 | invalid string: control character U+0010 (DLE) must be escaped to \u0010
+[app_littlep] 0xc1561 | invalid string: control character U+0011 (DC1) must be escaped to \u0011
+[app_littlep] 0xc15aa | invalid string: control character U+0012 (DC2) must be escaped to \u0012
+[app_littlep] 0xc15f3 | invalid string: control character U+0013 (DC3) must be escaped to \u0013
+[app_littlep] 0xc163c | invalid string: control character U+0014 (DC4) must be escaped to \u0014
+[app_littlep] 0xc1685 | invalid string: control character U+0015 (NAK) must be escaped to \u0015
+[app_littlep] 0xc16ce | invalid string: control character U+0016 (SYN) must be escaped to \u0016
+[app_littlep] 0xc1717 | invalid string: control character U+0017 (ETB) must be escaped to \u0017
+[app_littlep] 0xc1760 | invalid string: control character U+0018 (CAN) must be escaped to \u0018
+[app_littlep] 0xc17a9 | invalid string: control character U+0019 (EM) must be escaped to \u0019
+
+== app_parentcontrol (10) ==
+[app_parentcontrol] 0x3f8fd | onError
+[app_parentcontrol] 0x3f905 | YParentControlPrivate onError:
+[app_parentcontrol] 0x3fdd0 | YParentControlPrivate expired.
+[app_parentcontrol] 0x40632 | document.Parse error
+[app_parentcontrol] 0x40665 | errcode
+[app_parentcontrol] 0x40794 | errmsg
+[app_parentcontrol] 0x4079b | YParentControlPrivate::onTextMessageReceived errmsg:
+[app_parentcontrol] 0x40a19 |  post request failed
+[app_parentcontrol] 0x40aaf | Failed
+[app_parentcontrol] 0x40adc | readControlDbData crashdate=====:error>>>>
+
+== app_universal_scan (9) ==
+[app_universal_scan] 0x31d83 |  fail 
+[app_universal_scan] 0x31e14 | request error
+[app_universal_scan] 0x31e22 | request result parse error, text:
+[app_universal_scan] 0x35125 | onError
+[app_universal_scan] 0x3512d | =universalscan=websocket=onError=err=
+[app_universal_scan] 0x35250 | ws error code: 
+[app_universal_scan] 0x35295 | ws parse error
+[app_universal_scan] 0x352fc | speechasr.json read failed
+[app_universal_scan] 0x35340 | speechasr.jsonParse failed
+
+== app_photograph_reading (22) ==
+[app_photograph_reading] 0x2d865 | onRequestTTSDataError
+[app_photograph_reading] 0x2d87b | request_tts_error
+[app_photograph_reading] 0x2e5b9 | startTimeoutMonitorTimer
+[app_photograph_reading] 0x2e5d2 | Starting TTS timeout monitor
+[app_photograph_reading] 0x2e5ef | stopTimeoutMonitorTimer
+[app_photograph_reading] 0x2e607 | Stopping TTS timeout monitor
+[app_photograph_reading] 0x2e703 | onError
+[app_photograph_reading] 0x2e70f | error_code
+[app_photograph_reading] 0x2e71a | error_message
+[app_photograph_reading] 0x2e728 | Error JSON: 
+[app_photograph_reading] 0x2e735 | TTS request timeout after 30 seconds
+[app_photograph_reading] 0x2e75a | WebSocket connection timeout
+[app_photograph_reading] 0x2e787 | parse json params error
+[app_photograph_reading] 0x2e7b5 | Received invalid data
+[app_photograph_reading] 0x2e7f9 | Failed to parse JSON message
+[app_photograph_reading] 0x2e81d | Invalid JSON: missing or invalid 'action' field
+[app_photograph_reading] 0x2e866 | Invalid ttsAudioFrame JSON structure
+[app_photograph_reading] 0x2e8a8 | Invalid ttsAudioFrame structure
+[app_photograph_reading] 0x2e8cf | Invalid payloadAudio structure
+[app_photograph_reading] 0x2e8ee | Invalid error JSON structure
+[app_photograph_reading] 0x2e90f | Invalid error structure
+[app_photograph_reading] 0x2e927 | YYouDaoStreamTTS::onTextMessageReceived error: code=
+
+== app_record (5) ==
+[app_record] 0x26d04 | r.status_code
+[app_record] 0x26d19 | (int)r.error.code
+[app_record] 0x26d2b | r.error.message
+[app_record] 0x27011 | get feedbackContent parse error, text:
+[app_record] 0x2715f | YSpeechModulePrivate::isTheLastQueryResourceResult Parse failed! 
+
+== app_appstore (3) ==
+[app_appstore] 0x2e752 | document.Parse error
+[app_appstore] 0x305b9 | failed httpPost url==:
+[app_appstore] 0x305d0 | failed
+
+== ota_mgr (24) ==
+[ota_mgr] 0x14f6 | strerror
+[ota_mgr] 0x71f4 | local_img_name malloc failed.
+[ota_mgr] 0x7212 | load_img_info failed
+[ota_mgr] 0x7234 | get_ota_head failed
+[ota_mgr] 0x7248 | check_ota_img_head failed
+[ota_mgr] 0x7262 | get_ota_hdr failed
+[ota_mgr] 0x7275 | trans_version_type2str failed
+[ota_mgr] 0x737d | error no:%d
+[ota_mgr] 0x73ec | %s %d:open file failed.
+[ota_mgr] 0x7453 | %s %d: open file %s failed.
+[ota_mgr] 0x74a9 | download verfied failed download count %d.
+[ota_mgr] 0x74db | segment package length error,current_segment_count:%u, cur_segment_save_file_size:%llu,start_pos:%llu,end_pos:%llu.
+[ota_mgr] 0x8c10 | get_cur_version error
+[ota_mgr] 0x8c48 | check error:%d
+[ota_mgr] 0x8c6b | dmgr_segment_info_get error
+[ota_mgr] 0x8c87 | segment.arr_len error
+[ota_mgr] 0x8c9d | segment.segment_info[i]->segment_num error
+[ota_mgr] 0x8d00 | save_version_shm error
+[ota_mgr] 0x8d22 | in func %s %d:get install img info failed.
+[ota_mgr] 0x8d8e | %s %d:open file:%s failed
+[ota_mgr] 0x8db7 | malloc data failed.
+[ota_mgr] 0x8dce | Open segment file:%s failed.
+[ota_mgr] 0x8e93 | target segment file failed.
+[ota_mgr] 0x90d0 | file_lock error:%s
+
+== ota_download (62) ==
+[ota_download] 0x1a16 | strerror
+[ota_download] 0x13758 | %s %d: open file %s failed.
+[ota_download] 0x14e10 | invalid Dictpen version
+[ota_download] 0x14e60 | error no:%d
+[ota_download] 0x14f18 | download verfied failed download count %d.
+[ota_download] 0x14f50 | segment package length error,current_segment_count:%u, cur_segment_save_file_size:%llu,start_pos:%llu,end_pos:%llu.
+[ota_download] 0x15350 | check error:%d
+[ota_download] 0x15428 | malloc data failed.
+[ota_download] 0x15448 | Open segment file:%s failed.
+[ota_download] 0x15538 | %s %d:open file:%s failed
+[ota_download] 0x155d0 | error pkg version.
+[ota_download] 0x157e0 | error:can't get slot num!
+[ota_download] 0x15800 | error:slot_str %s is not _a or _b!
+[ota_download] 0x15828 | open foo.lock failed
+[ota_download] 0x15878 | target segment file failed.
+[ota_download] 0x15a28 | lock failed
+[ota_download] 0x15f90 | load_ydimg_info failed
+[ota_download] 0x15fb8 | get_ota_head failed
+[ota_download] 0x15fd0 | check_ota_img_head failed
+[ota_download] 0x15ff0 | get_ota_hdr failed
+[ota_download] 0x16010 | open %s failed
+[ota_download] 0x16048 | ERROR:---------------------------write len %u not equal 16*1024!
+[ota_download] 0x16090 | ERROR:---------------------------write len %u not equal read_len %u!
+[ota_download] 0x160d8 | ERROR:----------------write len not equal len!
+[ota_download] 0x16138 | update_all_part failed
+[ota_download] 0x16210 | open %s file failed.
+[ota_download] 0x16388 | open /userdisk/resource/localdict/ota_resource/ota_update.json.bk file failed.
+[ota_download] 0x16518 | create delete file list json failed.
+[ota_download] 0x16560 | create add file list json failed.
+[ota_download] 0x165a8 | create update file list json failed.
+[ota_download] 0x165e8 | write ota_update_json str len error %d %d.
+[ota_download] 0x166f8 | error
+[ota_download] 0x16700 | ERROR
+[ota_download] 0x16708 | %s failed.
+[ota_download] 0x16740 | update_diff_part_block failed
+[ota_download] 0x16760 | update_diff_part failed
+[ota_download] 0x167d8 | check_update_md5sum failed
+[ota_download] 0x167f8 | install ota pkt failed
+[ota_download] 0x16830 | load_rkimg_info failed
+[ota_download] 0x168a8 | umount /tmp/src_disk failed [%s]
+[ota_download] 0x16908 | %s failed
+[ota_download] 0x169f8 | rm /userdisk/src.img failed [%s]
+[ota_download] 0x16a30 | update uboot failed
+[ota_download] 0x16a90 | ERROR:can't get file %s size!
+[ota_download] 0x16af0 | Error in %s
+[ota_download] 0x16b58 | load_img_info failed
+[ota_download] 0x16fc0 | failed to open /etc/fstab (%d)
+[ota_download] 0x17100 | Error: openat %s error %s.
+[ota_download] 0x17120 | Error:no found type!
+[ota_download] 0x17190 | failed to stat %s
+[ota_download] 0x17358 | E:Failed reading %s
+[ota_download] 0x17378 | E:Failed closing %s
+[ota_download] 0x173a0 | E:Failed writing %s
+[ota_download] 0x177e8 | Failed to mount %s on %s: %s
+[ota_download] 0x17888 | mtd: ECCGETSTATS error (%s)
+[ota_download] 0x178a8 | mtd: read error at 0x%08llx (%s)
+[ota_download] 0x178d0 | mtd: ECC errors (%d soft, %d hard) at 0x%08llx
+[ota_download] 0x17978 | mtd: erase failure at 0x%08lx (%s)
+[ota_download] 0x179a0 | mtd: write error at 0x%08lx (%s)
+[ota_download] 0x179c8 | mtd: re-read error at 0x%08lx (%s)
+
+== update_engine (72) ==
+[update_engine] 0xf10 | strerror
+[update_engine] 0x1155b | mtd: ECCGETSTATS error (%s)
+[update_engine] 0x11578 | mtd: read error at 0x%08llx (%s)
+[update_engine] 0x1159a | mtd: ECC errors (%d soft, %d hard) at 0x%08llx
+[update_engine] 0x1166e | mtd: erase failure at 0x%08lx (%s)
+[update_engine] 0x11692 | mtd: write error at 0x%08lx (%s)
+[update_engine] 0x116b4 | mtd: re-read error at 0x%08lx (%s)
+[update_engine] 0x116d8 | mtd: verification error at 0x%08lx (%s)
+[update_engine] 0x117a7 | Failed to mount %s on %s: %s
+[update_engine] 0x118e5 | mtd: erase failure at 0x%08lx
+[update_engine] 0x11938 | failed to fork and start '%s'
+[update_engine] 0x11957 | wait for child error
+[update_engine] 0x119ff | format '%s' to ext4 error!
+[update_engine] 0x11a1b | e2fsck check '%s' fail!
+[update_engine] 0x11a34 | mount '%s' to %s fail!
+[update_engine] 0x11a5c | e2fsck check '%s' failed!
+[update_engine] 0x11a77 | resizefs '%s' failed!
+[update_engine] 0x11aa4 | fsck_f2fs check '%s' failed!
+[update_engine] 0x11ac2 | resize.f2fs '%s' failed!
+[update_engine] 0x11b01 | format '%s' to ext3 fail!
+[update_engine] 0x11b46 | format '%s' to ext2 fail!
+[update_engine] 0x11be8 | failed to stat %s
+[update_engine] 0x11cd0 | Failed writing %s
+[update_engine] 0x11ce8 | Failed closing %s
+[update_engine] 0x11d08 | Failed reading %s
+[update_engine] 0x11f00 | getVersion slot a is error
+[update_engine] 0x11f28 | getOtherSlotVersion slot b is error
+[update_engine] 0x11f50 | getVersion slot b is error
+[update_engine] 0x11f70 | getOtherSlotVersion slot a is error
+[update_engine] 0x12108 | write failed
+[update_engine] 0x123f0 | error opening %s.
+[update_engine] 0x12420 | lseek64 failed (%s:%d).
+[update_engine] 0x12560 | (%s:%d) lseek64 failed(%s).
+[update_engine] 0x12580 | Read failed(%s):(%s:%d)
+[update_engine] 0x125a0 | (%s:%d) write failed(%s).
+[update_engine] 0x126c8 | lseek64 failed (%s:%d), %s.
+[update_engine] 0x126e8 | getFlashSize error.
+[update_engine] 0x12718 | write error %s: (%s:%d).
+[update_engine] 0x12750 | %s-%d: get mtd info error
+[update_engine] 0x12770 | (%s:%d) lseek64 failed: %s.
+[update_engine] 0x12790 | read error(%s:%d) : %s.
+[update_engine] 0x127b0 | download_loader error.
+[update_engine] 0x127c8 | LOG_ERROR : %s
+[update_engine] 0x128d0 | ota file is error.
+[update_engine] 0x13418 | Invalid command argument
+[update_engine] 0x134a0 | open foo.lock failed
+[update_engine] 0x134b8 | lock failed
+[update_engine] 0x135f8 | open file failed %s
+[update_engine] 0x13610 | (%s:%d) read error: %s.
+[update_engine] 0x13688 | fread error.
+[update_engine] 0x13698 | MD5Check is error of %s
+[update_engine] 0x138f8 | lseek failed.
+[update_engine] 0x13918 | Invalid image
+[update_engine] 0x13970 | getLocalVersion is error, version == null.
+[update_engine] 0x139b8 | open %s failed, error is %s.
+[update_engine] 0x13c90 | getFlashInfo lseek64 failed.
+[update_engine] 0x13ce0 | %s-%d: get flash total size error. NOT support now.
+[update_engine] 0x13d40 | malloc error.
+[update_engine] 0x13de0 | WriteIDBlock open %s failed. %s
+[update_engine] 0x13e18 | [%s:%d] error (%s).
+

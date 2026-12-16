@@ -1,0 +1,93 @@
+{
+ "jq_defined_symbols": 270,
+ "modules": 13,
+ "jsapi_l3_01": {
+  "jq_component": 69,
+  "other_components": "93+53+46=192",
+  "total": 261,
+  "numbers_json_falcon_jsapi": 261,
+  "consistent": true
+ },
+ "recount": {
+  "recovered_members_excl_ctors_consts": 68,
+  "l3_01_listed": 69,
+  "delta": -1,
+  "classes_ctors": 5,
+  "constants": 4,
+  "per_module": {
+   "fs": {
+    "recovered_members": 15,
+    "l3_01_count": 14,
+    "delta": 1
+   },
+   "path": {
+    "recovered_members": 1,
+    "l3_01_count": 1,
+    "delta": 0
+   },
+   "zip": {
+    "recovered_members": 1,
+    "l3_01_count": 1,
+    "delta": 0
+   },
+   "sqlite3": {
+    "recovered_members": 14,
+    "l3_01_count": 14,
+    "delta": 0
+   },
+   "util": {
+    "recovered_members": 1,
+    "l3_01_count": 1,
+    "delta": 0
+   },
+   "http": {
+    "recovered_members": 3,
+    "l3_01_count": 3,
+    "delta": 0
+   },
+   "storage": {
+    "recovered_members": 5,
+    "l3_01_count": 5,
+    "delta": 0
+   },
+   "crypto": {
+    "recovered_members": 7,
+    "l3_01_count": 9,
+    "delta": -2
+   },
+   "miniapp": {
+    "recovered_members": 4,
+    "l3_01_count": 4,
+    "delta": 0
+   },
+   "wpa": {
+    "recovered_members": 3,
+    "l3_01_count": 3,
+    "delta": 0
+   },
+   "network": {
+    "recovered_members": 1,
+    "l3_01_count": 1,
+    "delta": 0
+   },
+   "net": {
+    "recovered_members": 7,
+    "l3_01_count": 7,
+    "delta": 0
+   },
+   "process": {
+    "recovered_members": 6,
+    "l3_01_count": 6,
+    "delta": 0
+   }
+  }
+ },
+ "discrepancies": [
+  "crypto: L3-01 lists md5/sha256 as members; 0x7a70b0 crypto_init only registers Hash(class), base64Encode, base64Decode; 'md5'/'sha256' are strings compared in JSHash::OnCtor (constructor argument) / hashFile method selection -> -2",
+  "miniapp: L3-01 lists getAppDir/getAppid/getDataDir/getTopApp (C++ getter symbol names); JS names are accessor properties dataDir/appid/appDir/topApp (SetAccessor in 0x775bc0) -> count unchanged (4), JS names corrected",
+  "sqlite3: L3-01 puts path under Statement; path is SetAccessor on Database (JSDatabase::pathGetter 0x788ad0) -> count unchanged (14), attribution corrected",
+  "fs: Dirent.name accessor (JSDirent::nameGetter 0x7732e0, atom 'name' at 0x86a448) is not in L3-01's 14 -> +1 if accessors are counted",
+  "class constructors/constants not in the 69: zip.ZipFile + 4 ZIP_* constants, sqlite3.Database (sqlite3.Statement env-registered), crypto.Hash, wpa.WpaMonitor, net.Socket, process ChildProcess (env-registered)"
+ ],
+ "proposal": "numbers.json falcon_jsapi=261 的 jq 分量 69 若按同一「JS 可见成员(含 accessor，不含类构造器/常量)」口径应为 68（69 - crypto.md5 - crypto.sha256 + Dirent.name）；不补 Dirent.name 为 67。总 API 相应 260 或 259。建议整合编辑复核并登记 conflict。"
+}

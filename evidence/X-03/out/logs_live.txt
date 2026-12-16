@@ -1,0 +1,70 @@
+== ResourceManager.log ==
+2756 /data/applog/ResourceManager.log
+12-16 08:08:45.408490 WARN   1959:548457800832 [ResourceManager] [operator()] ResourceManager startup
+
+12-16 08:08:45.408528 WARN   1959:548436098304 [YThreadPool] [operator()] ThreadPool: add thread: ResourceManager_1
+12-16 08:08:45.408663 WARN   1959:548457800832 [YResourceManager] [YResourceManager] YResourceManager created
+
+12-16 08:08:45.408710 WARN   1959:548457800832 [YDownloadManager] [YDownloadManagerPrivate] YDownloadManagerPrivate created
+
+12-16 08:08:45.497036 WARN   1959:548457800832 [YDownloadManager] [updateSkuInfo] updateSkuInfo:region=CHN. hwCfg=PRO. serial=YDPX7-1. 
+
+12-16 08:08:45.497154 WARN   1959:548457800832 [YDownloadManager] [YDownloadManager] YDownloadManager created
+
+12-16 08:08:45.497199 WARN   1959:548457800832 [YResourceFileManager] [YResourceFileManagerPrivate] YResourceFileManagerPrivate created
+
+12-16 08:08:45.497239 WARN   1959:548457800832 [YResourceFileManager] [YResourceFileManager] YResourceFileManager created
+
+12-16 08:08:45.497277 WARN   1959:548457800832 [YResourceManager] [YResourceManagerPrivate] YResourceManagerPrivate created
+
+12-16 08:08:45.503114 WARN   1959:548457800832 [YResourceManager] [entry] current state: Idle
+
+12-16 08:08:45.503135 WARN   1959:548427644160 [YUbusCenter] [operator()] init ydubus_center_init
+12-16 08:08:46.503774 WARN   1959:548457800832 [YResourceManager] [entry] current state: CheckUpdate
+
+12-16 08:08:47.507103 WARN   1959:548457800832 [YDownloadManager] [getOnlineResourceInfoList] getOnlineResourceInfoList
+
+12-16 08:08:54.555707 WARN   1959:548457800832 [YResourceManager] [react] e.m_code=0. e.m_message=No update requirement. e.m_isExternal=0. 
+
+12-16 08:08:55.566357 WARN   1959:548457800832 [YResourceManager] [operator()] Check completed:1
+
+12-16 08:08:55.566489 WARN   1959:548457800832 [YResourceManager] [entry] current state: Idle
+
+12-16 08:08:56.569967 WARN   1959:548457800832 [ResourceManager] [operator()] ResourceManager startup complete
+
+12-16 08:08:56.570062 WARN   1959:548457800832 [Measure] [~measure]  Measure_Time: 10829 milliseconds
+
+12-16 08:08:56.570216 WARN   1959:548457800832 [ResourceManager] [main] See ya
+
+####(get_sku)(680) sku (serial=28,region=0,hw_cfg=1,ip_type=0).
+####(get_sku)(569)vs_sku read from _g_sku(version=28,region=0,hw_cfg=1,ip_type=0)
+####(get_sku)(569)vs_sku read from _g_sku(version=28,region=0,hw_cfg=1,ip_type=0)
+####(get_sku)(569)vs_sku read from _g_sku(version=28,region=0,hw_cfg=1,ip_type=0)
+####(get_sku)(569)vs_sku read from _g_sku(version=28,region=0,hw_cfg=1,ip_type=0)
+####(get_sku)(569)vs_sku read from _g_sku(version=28,region=0,hw_cfg=1,ip_type=0)
+##############
+Get systeminfo
+ Ver:4.8.7
+ Name:YDPX7-1
+ MemSize:1024
+ FlashSize:32768
+##############
+== SoundPlayer.log head ==
+12-16 08:08:35.014120 WARN   366:548636880928 [SoundPlayer] [main] SoundPlayer startup
+(youdao_hal_config_init:109)hal config init finished
+(youdao_hal_config_get:155)config "digital_headset_verify_path" val is "/sys/class/sound/card1", val_len 128, len 22
+(youdao_hal_config_get:155)config "digital_headset_name_cmd" val is "aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'", val_len 128, len 73
+(youdao_hal_config_get:155)config "analog_type_c_headset_verify_cmd" val is "cat /proc/hp/status | awk '{if ($1==1) print "lo"; else print "hi"}'", val_len 128, len 68
+(youdao_hal_config_get:155)config "analog_3_5_mm_headset_verify_cmd" val is "cat /sys/class/switch/h2w/state | awk '{if ($1>0) print "lo"; else print "hi"}'", val_len 128, len 79
+(youdao_hal_config_get:155)conf
+== SoundRecord.log head ==
+12-16 08:08:37.071001 WARN   798:548262896800 [SoundRecord] [main] SoundRecord startup
+12-16 08:08:37.071324 WARN   798:548262896800 [YFollowWebsocket] [YFollowWebsocket] ::YFollowWebsocket(YFollowAdapter *ptr)
+12-16 08:08:37.072135 WARN   798:548262896800 [YFfmpegPrivate] [YFfmpegPrivate] @@@ YFfmpegPrivate::YFfmpegPrivate(YFfmpeg* ptr):
+
+12-16 08:08:37.072609 WARN   798:548153703552 [YThreadPool] [operator()] ThreadPool: add thread: RecordAdapter_1
+(youdao_hal_config_init:109)hal config init finished
+(youdao_hal_config_get:155)config "digital_headset_verify_path" val is "/sys/class/sound/card1", val_len 128, len 22
+(youdao_hal_config_get:155)config "digital_headset_name_cmd" val is "aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'", val_len 128, len 73
+(youdao_ha
+== end ==

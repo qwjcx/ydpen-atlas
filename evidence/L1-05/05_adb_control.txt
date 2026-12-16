@@ -1,0 +1,142 @@
+# L1-05 / 05 ADB 开关：S98usbdevice + /tmp/.usb_config + adbd 辅助（recorded，SNAP-2026-12-15）
+
+[1] etc/init.d/.usb_config（sha256 4d5968489a2b…，11 B）= 默认仅 usb_mtp_en
+
+usb_mtp_en
+
+[2] usr/bin/S98usbdevice 关键行（grep -n）
+
+3:# setup configfs for adbd, usb mass storage and MTP....
+11:ADB_EN=off
+29:USB_FUNCTIONS_DIR=${USB_CONFIGFS_DIR}/functions
+30:USB_CONFIGS_DIR=${USB_CONFIGFS_DIR}/configs/${USB_SKELETON}
+60:	mkdir ${USB_FUNCTIONS_DIR}/ffs.adb
+92:	mkdir ${USB_CONFIGS_DIR}  -m 0770
+93:	mkdir ${USB_CONFIGS_DIR}/strings/${USB_ATTRIBUTE}  -m 0770
+97:	echo 500 > ${USB_CONFIGS_DIR}/MaxPower
+98:	ln -s ${USB_CONFIGS_DIR} ${USB_CONFIGFS_DIR}/os_desc/b.1
+153:			usb_adb_en)
+154:				ADB_EN=on
+155:				make_config_string adb
+196:	done < $USB_CONFIG_FILE
+205:		adb)
+208:		mtp_adb | adb_mtp)
+211:		ums_adb | adb_ums)
+232:	if [ $ADB_EN = on ];then
+233:		mkdir /dev/usb-ffs/adb -m 0770
+234:		mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+235:		start-stop-daemon --start --quiet --background --exec /usr/bin/adbd
+294:	ln -s ${USB_FUNCTIONS_DIR}/$1 ${USB_CONFIGS_DIR}/f${USB_FUNCTIONS_CNT}
+345:	test $ADB_EN = on && syslink_function ffs.adb
+373:	echo ${CONFIG_STRING} > ${USB_CONFIGS_DIR}/strings/${USB_ATTRIBUTE}/configuration
+383:program_kill()
+392:	program_kill adbd
+393:	program_kill mtp-server
+394:	ls ${USB_CONFIGS_DIR} | grep f[0-9] | xargs -I {} rm ${USB_CONFIGS_DIR}/{}
+406:		USB_CONFIG_FILE=/tmp/.usb_config
+408:		USB_CONFIG_FILE=/tmp/.usb_config
+
+[3] pre_run_binary()
+
+pre_run_binary()
+{
+	if [ $ADB_EN = on ];then
+		mkdir /dev/usb-ffs/adb -m 0770
+		mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+		start-stop-daemon --start --quiet --background --exec /usr/bin/adbd
+	fi
+
+	if [ $NTB_EN = on ];then
+		mkdir /dev/usb-ffs/ntb -m 0770
+		mount -o uid=2000,gid=2000 -t functionfs ntb /dev/usb-ffs/ntb
+		# Not start app here
+	fi
+
+	# Add uvc app here with start-stop-daemon
+}
+usb_device_stop()
+{
+	echo "none" > ${USB_CONFIGFS_DIR}/UDC
+	program_kill adbd
+	program_kill mtp-server
+	ls ${USB_CONFIGS_DIR} | grep f[0-9] | xargs -I {} rm ${USB_CONFIGS_DIR}/{}
+}
+
+[4] parameter_init 144–158 行（usb_adb_en → ADB_EN=on）
+
+parameter_init()
+{
+	while read line
+	do
+		case "$line" in
+			usb_mtp_en)
+				MTP_EN=on
+				make_config_string mtp
+				;;
+			usb_adb_en)
+				ADB_EN=on
+				make_config_string adb
+				;;
+			usb_ums_en)
+				UMS_EN=on
+
+[5] profile.d
+
+[ -x /bin/sh ] && export ADBD_SHELL=/bin/sh
+
+export ADB_TCP_PORT=5555
+
+[6] /usr/bin/adbd_auth.sh（口令哈希已脱敏：<md5-redacted>；rootfs 文本内未检出调用者）
+
+#!/bin/sh
+VERIFIED=/tmp/.adb_auth_verified
+
+if [ -f "$VERIFIED" ]; then
+    echo "success."
+    exit
+fi
+
+for i in $(seq 1 3); do
+    read -p "$(hostname -s)'s password: " PASSWD
+    if [ "$(echo $PASSWD | md5sum)" = "<md5-redacted>  -" ]; then
+        echo "success."
+        touch $VERIFIED
+        exit
+    fi
+
+    echo "password incorrect!"
+done
+
+false
+
+[7] /usr/bin/adbd 字符串（usr/bin/adbd, sha256 8ebfaf069bef…）
+17c18 ADB_TCP_PORT
+  193c0 ../core/adbd/adb_auth_client.c
+  19550 /adb_keys
+  19560 /data/misc/adb/adb_keys
+  19588 adb_auth_listener
+  195a0 adb_auth_reload_keys
+  195b8 adb_auth_confirm_key
+  195d0 adb_auth_init
+  1a118 ADBD_SHELL
+
+[8] libydhal_base.so 中的 ADB 开关命令模板（strings -t x）
+   4902 sed -i '/usb_adb_en/d' /tmp/.usb_config; /usr/bin/S98usbdevice restart
+   4949 grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /usr/bin/S98usbdevice restart
+   49b0 /usr/bin/usbdevice stop; sed -i '/usb_adb_en/d' /tmp/.usb_config; /usr/bin/usbdevice start
+   4a0b /usr/bin/usbdevice stop; grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /usr/bin/usbdevice start
+   4a86 sed -i '/usb_adb_en/d' /tmp/.usb_config; /etc/init.d/S98usbdevice restart
+   4ad0 grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /etc/init.d/S98usbdevice restart
+   4b3a find /usr/bin/ -name sshd_service && /usr/bin/sshd_service restart
+   4b7d grep usb_mtp_readonly_en /tmp/.usb_config || echo usb_mtp_readonly_en >> /tmp/.usb_config; /etc/init.d/S98usbdevice restart &
+   4bfb sed -i '/usb_mtp_readonly_en/d' /tmp/.usb_config; /etc/init.d/S98usbdevice restart &
+
+[9] 调用者链（rootfs 引用）
+  libyddal_business_core.so: UND YADAPTERAPI::YSystemInfoAdapter::setAdbStatus(adb_status&)
+  libyddal_adapter_core.so: YSystemInfoAdapter::setAdbStatus → YSystemInfoAdapterPrivate::setAdbStatus → youdao_set_adb
+  libydhal_base.so: 导出 youdao_set_adb (0x2d84, size 500)；依赖有 youdao_console_run / system
+  S98usbdevice 由 /usr/bin/usbconfig、usr/bin/usbdevice_action.sh 调用；youdao_set_adb 以 shell 命令直接调 /usr/bin/S98usbdevice restart
+
+[10] 运行态（SNAP 时刻）
+  ps 快照中 adbd 出现次数 = 0（L2-04/01_ps.txt）；/etc/init.d/.usb_config 只有 usb_mtp_en。
+  结论：默认未开 ADB；开 ADB 需由设置侧调用 setAdbEnable(1)（写 /tmp/.usb_config 加 usb_adb_en 并重启 S98usbdevice）。

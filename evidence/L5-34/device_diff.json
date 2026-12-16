@@ -1,0 +1,74 @@
+{
+ "preset_version": "2.8.10",
+ "installed_probe_version": "2.8.11",
+ "installed_probe_appName": "设置",
+ "installed_probe_manifest_md5": "5d98013a217912943861907b6924c324",
+ "probe_slot_counts": {
+  "files": 490,
+  "jsbin": 162,
+  "so": 2,
+  "img_paths_images": 324
+ },
+ "preset_files": 490,
+ "installed_md5_lines": 490,
+ "same_path_same_md5": 486,
+ "same_path_diff_md5": 2,
+ "diff_files": [
+  {
+   "path": "app.js.bin",
+   "preset_md5": "b802b3719bbf6ae06fa63b450872dafd",
+   "installed_md5": "d2af32da11fe0175ba5a2f9f775536e9",
+   "preset_bytes": 93005
+  },
+  {
+   "path": "manifest.json",
+   "preset_md5": "2022cb37134958bda24937a8a69bdba4",
+   "installed_md5": "5d98013a217912943861907b6924c324",
+   "preset_bytes": 60560
+  }
+ ],
+ "only_preset": [
+  "libs/arm64-orange/libbusiness_settings.so",
+  "libs/arm64-orange/libjsapi_settings.so"
+ ],
+ "only_installed": [
+  "libs/libbusiness_settings_1699251389.so",
+  "libs/libjsapi_settings_1699251389.so"
+ ],
+ "renamed_so_pairs": [
+  {
+   "preset": "libs/arm64-orange/libbusiness_settings.so",
+   "installed": "libs/libbusiness_settings_1699251389.so",
+   "preset_md5": "d097ccdeaaaed9a8d823a586a2656d18",
+   "installed_md5": "880bb1bb26cc3ba21c20fb5432f5b2fc",
+   "preset_bytes": 227224,
+   "installed_bytes": 321712,
+   "probe_so_sizes": {
+    "libbusiness_settings_1699251389.so": 321712,
+    "libjsapi_settings_1699251389.so": 703752
+   }
+  },
+  {
+   "preset": "libs/arm64-orange/libjsapi_settings.so",
+   "installed": "libs/libjsapi_settings_1699251389.so",
+   "preset_md5": "e0b791e0f2778fd2fa993ac7d1021994",
+   "installed_md5": "d09fd18db921dcebfda0937976ae5113",
+   "preset_bytes": 415640,
+   "installed_bytes": 703752,
+   "probe_so_sizes": {
+    "libbusiness_settings_1699251389.so": 321712,
+    "libjsapi_settings_1699251389.so": 703752
+   }
+  }
+ ],
+ "renamed_so_md5_equal": [
+  false,
+  false
+ ],
+ "unpaired_only_preset": [],
+ "unpaired_only_installed": [],
+ "diff_ext_counts": {
+  ".bin": 1,
+  ".json": 1
+ }
+}

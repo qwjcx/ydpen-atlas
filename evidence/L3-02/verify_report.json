@@ -1,0 +1,46 @@
+{
+ "sha256": "17629d248379edc992dcc6e3a06071186f20b0e244c282ca1fbe9452856d2d01",
+ "size": 952192,
+ "dynsym_total": 482,
+ "named": 479,
+ "defined": 401,
+ "undefined": 78,
+ "defined_by_bind": {
+  "STB_GLOBAL": 401
+ },
+ "defined_by_type": {
+  "STT_FUNC": 398,
+  "STT_OBJECT": 3
+ },
+ "undefined_by_type": {
+  "STT_FUNC": 43,
+  "STT_NOTYPE": 32,
+  "STT_OBJECT": 3
+ },
+ "qjs_prefix_defined": 41,
+ "qjs_prefix_incl_qjsmvvm": 43,
+ "js_prefix_defined": 161,
+ "needed_count": 5,
+ "group_counts": {
+  "Adp* (alloc wrapper, custom)": 2,
+  "custom string helpers": 4,
+  "JS_* (public/internal engine API)": 163,
+  "McHash* (custom hash/string)": 18,
+  "QJSMVVM* (custom MVVM debug)": 2,
+  "QJS_* (custom API)": 41,
+  "heap-snapshot/profiler helpers (custom)": 13,
+  "bf_* (libbf)": 61,
+  "bfdec_* (decimal)": 19,
+  "lre_*/cr_* (libregexp)": 22,
+  "cutils": 15,
+  "js_* (engine internals)": 16,
+  "mp_* (libbf limb)": 19,
+  "unicode_* (libunicode)": 6
+ },
+ "quickjs_memory_version_string": [
+  "QuickJS memory usage -- 2020-07-05 version, %d-bit, malloc limit: %ld"
+ ],
+ "rodata_strings": 1788,
+ "plt_symbols_resolved": 326,
+ "keyfunc_callgraph_entries": 29
+}

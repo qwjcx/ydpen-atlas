@@ -1,0 +1,47 @@
+# X-02 ota_mgr control protocol (yd_ota_mgr.control)
+
+## 1) action lookup table in .data @VA 0x1b0c0 (16 slots x 16B; slot[15] is zero terminator)
+slot | id | name | jump-table handler | handler calls (first window)
+ 0 |  0 | init             | 0x006df4 | bl 0x5aec
+ 1 |  1 | uninit           | 0x006dfc | bl 0x5b60
+ 2 |  2 | chk_ver          | 0x006e04 | bl 0x5f04
+ 3 |  3 | can_chk          | 0x006e0c | bl 0x5f64
+ 4 |  4 | start_dl         | 0x006e14 | bl 0x69f4
+ 5 |  5 | can_dl           | 0x006e40 | bl 0x6c4c
+ 6 |  6 | pause_dl         | 0x006e40 | bl 0x6c4c
+ 7 |  7 | get_dl_prog      | 0x006e1c | bl 0x3860; bl 0x57c4
+ 8 |  8 | start_inst       | 0x006dd8 | returns immediately
+ 9 |  9 | get_inst_prog    | 0x006e48 | bl 0x5a8c
+10 | 10 | get_ver_info     | 0x006e04 | bl 0x5f04
+11 | 11 | get_pkg_status   | 0x006e50 | bl 0x3744
+12 | 12 | set_dl_status    | 0x006e74 | bl cJSON_HasObjectItem; bl cJSON_GetObjectItem; bl 0x5fac
+13 | 13 | get_dl_status    | 0x006ec0 | bl 0x37ec
+14 | 15 | down_resp_can_dl | 0x006ee4 | bl cJSON_HasObjectItem; bl cJSON_GetObjectItem
+15 |  0 | (terminator) | - | -
+
+Notes: 15 named actions (ids 0-13 and 15; id 14 absent). Dispatch jump table @0x8f60 (signed byte x4, base 0x6f78).
+Response builder 0x57c4 searches the same table (16 slots) by id and emits cJSON.
+Data literals: action@0x1b1c4, status@0x1b1cb; rodata keys: md5, file_size, version_name, release_note, prog.
+Response field branch table @0x8be4 (int16 x4, base 0x5a6c):
+  action id  2 -> 0x5850 detail fields: md5/file_size/version_name/release_note (real values when status in 1..3, else empty)
+  action id  3 -> 0x591c action/status only
+  action id  4 -> 0x591c action/status only
+  action id  5 -> 0x591c action/status only
+  action id  6 -> 0x591c action/status only
+  action id  7 -> 0x59cc action/status + prog (%.02f) field
+  action id  8 -> 0x591c action/status only
+  action id  9 -> 0x59cc action/status + prog (%.02f) field
+  action id 10 -> 0x5850 detail fields: md5/file_size/version_name/release_note (real values when status in 1..3, else empty)
+
+## 2) listener registration and reply events
+yd_ota_mgr.control literal @VA 0x8f1e; xref functions: 0x2a80, 0x6d28
+dispatch function 0x6d28 call sequence: strncmp, cJSON_Parse, cJSON_HasObjectItem, cJSON_GetObjectItem, printf, strlen, strncmp, 0x5aec, 0x5b60, 0x5f04, 0x5f64, 0x69f4, 0x3860, 0x57c4, 0x6c4c, 0x5a8c, 0x3744, cJSON_HasObjectItem, cJSON_GetObjectItem, 0x5fac, 0x37ec, cJSON_HasObjectItem, cJSON_GetObjectItem, printf
+0x57c4 response send: mov w0,#0x3d (61) before ydubus_sender_send_event: verified @0x593c
+0x6b20 status notify: mov w0,#0x3e (62): verified @0x6bfc
+
+## 3) observed control messages (recorded; from sanitized ota.log, see 11_live_ota_log_sanitized.txt)
+  msg_action_str:set_dl_status -> {"action":"set_dl_status","status":"-1"}
+  msg_action_str:init         -> {"action":"init","status":"0"}
+  msg_action_str:chk_ver      -> ota_pkg_status :0 -> (ADUPS check) -> "has no new version"
+  response: {"action":"chk_ver","status":"0","md5":"","file_size":"","version_name":"4.8.7","release_note":""}
+

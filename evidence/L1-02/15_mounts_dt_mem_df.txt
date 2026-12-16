@@ -1,0 +1,194 @@
+# 快照元数据摘录（SNAP-2026-12-15）
+# sha256(meta/mounts.txt) = 0331053cc12e7ce48d7edfc2203c01138a3b9e53b1ba6c2e2546f1fc76ad21d4
+# sha256(meta/device_tree_ls.txt) = 5a630c974b9c7d55f2aa70526a086a2db8e73814d504b6fb1cf5941fb2664ef2
+# sha256(meta/meminfo.txt) = 27a3eacbb38fd868a34bd56419710156ad5b568ad5fd654f82af0d9d70e1ac7e
+# sha256(meta/df.txt) = 1359d88deca24fc1cecec94a29abbc7b8d087452908cc8cbac2855fa6bda7554
+
+## meta/mounts.txt (verbatim)
+/dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=442032k,nr_inodes=110508,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /dev/shm type tmpfs (rw,relatime,mode=777)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p9 on /etc/asound.conf type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)
+
+## meta/device_tree_ls.txt (verbatim)
+#address-cells
+#size-cells
+adb_mtp_notify
+adc-keys
+aliases
+arm-pmu
+backlight
+bus-soc
+charge-animation
+chosen
+clock-controller@ff100000
+clocks
+compatible
+cpu0-opp-table
+cpuinfo
+cpus
+csi2-dphy0
+csi2-dphy0-hw@ff3c0000
+csi2-dphy1-hw@ff3d0000
+csi2-dphy3
+debug@fed90000
+dfi@ff4c0000
+display-subsystem
+dma-controller@ff990000
+dma-controller@ff9a0000
+dmc
+dmc-opp-table
+dsi@ffb10000
+fiq-debugger
+firmware
+gpu-opp-table
+gpu@ff320000
+i2c@ff200000
+i2c@ffa00000
+i2c@ffa10000
+i2c@ffa20000
+i2c@ffa30000
+i2c@ffa40000
+interrupt-controller@fe901000
+interrupt-parent
+iommu@ff30a000
+iommu@ff340800
+iommu@ff36f000
+iommu@ff3e0800
+iommu@ff3f7f00
+iommu@ff407e00
+iommu@ff440f00
+iommu@ff450480
+isp@ff3f0000
+jpegd@ff450000
+led_control
+memory
+mipi0-csi2
+mipi0-csi2-hw@ff380000
+mipi1-csi2-hw@ff390000
+mipi2-csi2
+mipi2-csi2-hw@ff3a0000
+mipi3-csi2-hw@ff3b0000
+mmc@ff870000
+mmc@ff890000
+model
+mpp-srv
+name
+npu-opp-table
+npu@ff300000
+otp@ff930000
+pdm@ff830000
+phy@ffb20000
+pinctrl
+power-management@ff258000
+psci
+pwm@ff230030
+qos@fee03800
+qos@fee10000
+qos@fee10100
+qos@fee10200
+qos@fee10300
+qos@fee10400
+qos@fee20000
+qos@fee20100
+qos@fee30000
+qos@fee40000
+qos@fee50000
+qos@fee60000
+qos@fee70000
+qos@fee70100
+qos@fee80000
+qos@fee90000
+qos@fee90100
+qos@fee90200
+qos@feea0000
+qos@feea0100
+qos@feeb0000
+qos@feeb0100
+qos@feeb0200
+qos@feeb0300
+qos@feeb0400
+qos@feeb0500
+qos@feeb0600
+qos@feeb0700
+qos@feeb0800
+reserved-memory
+rga@ff440000
+rk817-sound
+rkcif-mipi-lvds
+rkcif-mipi-lvds-sditf
+rkcif-mipi-lvds2
+rkcif-mipi-lvds2-sditf
+rkcif@ff3e0000
+rkisp-vir0
+rkisp-vir1
+rkvdec@ff340100
+rng@ff8e0000
+rockchip-suspend
+rockchip-system-monitor
+sai@ff800000
+saradc@ff730000
+scmi-shmem@10f000
+serial@ff210000
+serial@ff670000
+spi@ff220000
+syscon@ff010000
+syscon@ff030000
+syscon@ff040000
+syscon@ff060000
+syscon@ff090000
+syscon@ff098000
+thermal-zones
+timer
+timer@ffa50000
+tsadc@ffa70000
+usb2-phy@ff740000
+usbdrd
+vcc-sys
+vcc_af_2v8
+vop@ff400000
+watchdog@ffa60000
+wireless-bluetooth
+wireless-wlan
+
+## meta/meminfo.txt (first 16 lines)
+MemTotal:        1016288 kB
+MemFree:           11016 kB
+MemAvailable:     475496 kB
+Buffers:            3552 kB
+Cached:           639568 kB
+SwapCached:           16 kB
+Active:           148940 kB
+Inactive:         551632 kB
+Active(anon):       3300 kB
+Inactive(anon):   266236 kB
+Active(file):     145640 kB
+Inactive(file):   285396 kB
+Unevictable:      200160 kB
+Mlocked:               0 kB
+SwapTotal:        524284 kB
+SwapFree:         523516 kB
+
+## meta/df.txt (verbatim)
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        2.2G  2.2G     0 100% /
+devtmpfs         432M     0  432M   0% /dev
+tmpfs            497M   56K  497M   1% /dev/shm
+tmpfs            497M  1.4M  495M   1% /tmp
+tmpfs            497M   28K  497M   1% /run
+/dev/mmcblk0p11  247M  160M   78M  68% /userdata
+/dev/mmcblk0p12   24G   14G  9.1G  60% /userdisk

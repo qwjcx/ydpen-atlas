@@ -1,0 +1,372 @@
+{
+ "bucket": "X-03",
+ "title": "资源与本地化",
+ "rubric": "D",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "scope": "资源面与本地化：/userdisk/uresource（localdict+localsound）、/oem 资源域（模型/字体/小程序预设包/音频服务二进制）、系统时区与 locale、ResourceManager 更新链",
+  "static": "inventory.json（rootfs_x，SNAP-2026-12-15）+ 服务器 rootfs_x 只读 strings/readelf/grep",
+  "probe": "设备只读 SSH 2026-12-16T09:08:34Z..09:11:36Z（/userdisk 与 /oem live）+ 服务器只读探针",
+  "snapshot_note": "/userdisk 与 /userdata 不在 system_a 快照内；资源清单为 live 记录，格式/静态树为快照基线",
+  "raw_vault": "none（本桶公开只读探针，无私有原始件）"
+ },
+ "redaction": [
+  "不收录 ResourceManager.log 原文（含设备 SN/MAC）；日志仅在设备端过滤读取，卡片只写状态机与结论行",
+  "test.json 只给字节/条数/键统计，不发布原文、译文与词级时间戳；test*.mp3 不播放、不转写",
+  "不写本机绝对路径/构建路径/内网 IP/完整 SN/密钥；构建路径行在 server_detail.txt 中已剔除",
+  "脚本以 __file__/__dirname 定位，设备/服务器探针均只读"
+ ],
+ "entries": [
+  {
+   "alias": "X-03#1",
+   "eid": "E-affc7d10fb76",
+   "file": "out/uresource_manifest.tsv",
+   "bytes": 41611,
+   "sha256": "affc7d10fb76316a672dc278156169de9a74345083837d355eb2600d311cae42",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "/userdisk/uresource 288 文件全量清单（路径/字节/mtime/权限/属主/sha256）"
+  },
+  {
+   "alias": "X-03#2",
+   "eid": "E-63b30ef1fbc4",
+   "file": "out/uresource_summary.json",
+   "bytes": 13735,
+   "sha256": "63b30ef1fbc4a8d0240c05520c1ae0c0dc4b0abf28b58f2f9d276edf8be8f028",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "uresource 分类/字节/扩展名/时间分布/去重哈希/明细拆分"
+  },
+  {
+   "alias": "X-03#3",
+   "eid": "E-714fe1a1856f",
+   "file": "out/static_resource_index.json",
+   "bytes": 68473,
+   "sha256": "714fe1a1856f53e0eecae28ad70291ad9228967139e24beccb654f85ca1d65f0",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "rootfs_x 资源域 316 项（305 文件+11 软链）清单与哈希、fonts/local_packages 对账、live 哈希核对"
+  },
+  {
+   "alias": "X-03#4",
+   "eid": "E-76824b4d9559",
+   "file": "out/voice_dat_headers.json",
+   "bytes": 5968,
+   "sha256": "76824b4d9559e162f24caef852850d5e90205c0e69fcaa8baf02ce555b008a2a",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "19 个语音 .dat 头 160 B 解析（magic/id/名称/flag/D/cfg）"
+  },
+  {
+   "alias": "X-03#5",
+   "eid": "E-e34ddfee80f4",
+   "file": "out/voice_dat_samples.json",
+   "bytes": 986,
+   "sha256": "e34ddfee80f4e5cebc79e7267eb041a045c575a177e2fb81c2a261492b7084dd",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "语音 dat 解码样例（patch 空记录；soundeffect base64 RIFF/WAVE 头与长度前缀）"
+  },
+  {
+   "alias": "X-03#6",
+   "eid": "E-1eb2e849aa75",
+   "file": "out/headers_live.txt",
+   "bytes": 11501,
+   "sha256": "1eb2e849aa750be9a3c73df6d1c4d0289d1d4bd6bd289262da7c7b4a06b54792",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针输出：头/df/MP3/PCM/统计/进程/zoneinfo"
+  },
+  {
+   "alias": "X-03#7",
+   "eid": "E-7bcdcd0ad9e5",
+   "file": "out/server_detail.txt",
+   "bytes": 22714,
+   "sha256": "7bcdcd0ad9e5a71c50cb3eb1b4fc8d4034db381723861cafdfbc1129433c62c1",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "rootfs_x 只读：ResourceManager 串、加载者串、run* 包装器、目录计数、locale/tz（已剔除构建路径）"
+  },
+  {
+   "alias": "X-03#8",
+   "eid": "E-60b1f29c2ac2",
+   "file": "out/server_fonts.txt",
+   "bytes": 7849,
+   "sha256": "60b1f29c2ac2da44006fabc73132e148b8ddd01609a375be317ce3d1d36a024d",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "fonts.xml 全文、LICENSE/OFL 头、local_packages 统计"
+  },
+  {
+   "alias": "X-03#9",
+   "eid": "E-ee4d51e54f11",
+   "file": "out/fonts.xml",
+   "bytes": 6459,
+   "sha256": "ee4d51e54f1153b993e9cd4c7188be96ee73e856061bfac82ff4583ec7ae9f7b",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "字体索引原字节（6,459 B）"
+  },
+  {
+   "alias": "X-03#10",
+   "eid": "E-df95109dd22d",
+   "file": "out/local_packages.json",
+   "bytes": 8594,
+   "sha256": "df95109dd22dde5a9562c7d25d82c4e9805159302801256f777b992ede7987c0",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "预设包索引原字节（8,594 B，33 条）"
+  },
+  {
+   "alias": "X-03#11",
+   "eid": "E-0e607c7b6f50",
+   "file": "out/voice_small_hex.txt",
+   "bytes": 1189,
+   "sha256": "0e607c7b6f50c1f04246833bad3079c00afaa130ba61ebc060f95077a33bf626",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "collins/multiPhone 两个小 voice patch 全量十六进制（260/254 B）"
+  },
+  {
+   "alias": "X-03#12",
+   "eid": "E-d6909aaf60ca",
+   "file": "evidence/X-03/probe_00_survey.sh",
+   "bytes": 601,
+   "sha256": "d6909aaf60ca5eacb64e59c1f3d119405f2d5d6b7712c21bff0a2168372f245c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：mounts/uresource 顶层/计数/扩展名"
+  },
+  {
+   "alias": "X-03#13",
+   "eid": "E-e5c90a496d8f",
+   "file": "evidence/X-03/probe_01_layout.sh",
+   "bytes": 1570,
+   "sha256": "e5c90a496d8f3792f58d2c50ef6130425591dd56a838547d932c80a73c177eaf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：uresource 子目录统计、localsound 列表、/oem 布局、时区"
+  },
+  {
+   "alias": "X-03#14",
+   "eid": "E-427ad0acedff",
+   "file": "evidence/X-03/probe_02_manifest.sh",
+   "bytes": 352,
+   "sha256": "427ad0acedff9f22ec9351edfd76cd6bf5cded2942f0f7bbbc3a89cd5f511d55",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：/userdisk/uresource 全量 sha256 清单"
+  },
+  {
+   "alias": "X-03#15",
+   "eid": "E-d4141ec320fc",
+   "file": "evidence/X-03/probe_03_headers.sh",
+   "bytes": 2118,
+   "sha256": "d4141ec320fc8878bf3e11de65f85750bbeeb2267827ba8431b1fad66abcecce",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：voice dat 头/MP3/PCM/localdict 头/test.json 统计/进程/zoneinfo"
+  },
+  {
+   "alias": "X-03#16",
+   "eid": "E-cad93426a8d2",
+   "file": "evidence/X-03/probe_04_logs.sh",
+   "bytes": 496,
+   "sha256": "cad93426a8d2791d3a6ce771df8fa84281f6478e619f73dc96e9a6f75bb86a48",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：ResourceManager/SoundPlayer/SoundRecord 日志（SN/MAC 掩码）"
+  },
+  {
+   "alias": "X-03#17",
+   "eid": "E-887e7186a6d9",
+   "file": "evidence/X-03/probe_05_small_voice.sh",
+   "bytes": 231,
+   "sha256": "887e7186a6d91f87a4e72cf596399edca68c2eed7dfee9e36e8907493970d762",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：两个小 voice patch 全量十六进制"
+  },
+  {
+   "alias": "X-03#18",
+   "eid": "E-3a7425255375",
+   "file": "evidence/X-03/probe_06_soundeffect_hex.sh",
+   "bytes": 129,
+   "sha256": "3a74252553754e04b236e24f5e05f8c148095ad7205c79b747dc8dadfeb62fe0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：soundeffect 语音 dat 全量十六进制（输出不落盘）"
+  },
+  {
+   "alias": "X-03#19",
+   "eid": "E-c1be4d35e55b",
+   "file": "evidence/X-03/probe_07_paths.sh",
+   "bytes": 228,
+   "sha256": "c1be4d35e55b08d74c597a367b9478dd657f332a2734a6cc9d029df3a49793d6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：/uresource 存在性、mount、miniapp 进程"
+  },
+  {
+   "alias": "X-03#20",
+   "eid": "E-4916e94fdad7",
+   "file": "evidence/X-03/probe_08_uresource_root.sh",
+   "bytes": 188,
+   "sha256": "4916e94fdad7664984dfc16842d3002f0baf8605d75dfd0513baa58ea133caf0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读：/uresource 空目录与 JSAPI 库存在性"
+  },
+  {
+   "alias": "X-03#21",
+   "eid": "E-75d613510b05",
+   "file": "evidence/X-03/probe_server_00_refs.sh",
+   "bytes": 1477,
+   "sha256": "75d613510b05a756473ba5f8ab6065b0225964d5a6efe7c8fe83a419a27b6958",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：资源串/ResourceManager 串/字体计数/local_packages 头"
+  },
+  {
+   "alias": "X-03#22",
+   "eid": "E-39313f9ded01",
+   "file": "evidence/X-03/probe_server_01_detail.sh",
+   "bytes": 2809,
+   "sha256": "39313f9ded0196ed2b9394efb4c0562f447fa477936b8c7131a6163498b8b08a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：ResourceManager/加载者串/run* 包装器/init/目录计数/locale-tz"
+  },
+  {
+   "alias": "X-03#23",
+   "eid": "E-66d16e7c6ca4",
+   "file": "evidence/X-03/probe_server_02_elf.sh",
+   "bytes": 807,
+   "sha256": "66d16e7c6ca4b8660db5697c0d089ee7e98d29b9cb8bac5e1e27d71d6bda2be6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：readelf NEEDED/动态符号计数、字体列表"
+  },
+  {
+   "alias": "X-03#24",
+   "eid": "E-54e8a70adda9",
+   "file": "evidence/X-03/probe_server_03_fonts.sh",
+   "bytes": 1109,
+   "sha256": "54e8a70adda93a162eb6879bb3cb594ca0da66b7fa962059ff419fc8ffea0f7e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：fonts.xml、license、local_packages 统计、font_cache"
+  },
+  {
+   "alias": "X-03#25",
+   "eid": "E-138bf1da91bc",
+   "file": "evidence/X-03/probe_server_04_loaders.sh",
+   "bytes": 732,
+   "sha256": "138bf1da91bc944931286c133462dc1383a1a961c2eefeabad25e6a8ad7e2476",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：libfalcon 对 local_packages/fonts 的加载串"
+  },
+  {
+   "alias": "X-03#26",
+   "eid": "E-f499fb0d1239",
+   "file": "evidence/X-03/probe_server_05_libfalcon.sh",
+   "bytes": 419,
+   "sha256": "f499fb0d12394d21c496e796739f2219caabef934526eeda331fbaf8b5fb3e5d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：libfalcon 字体/启动串提取"
+  },
+  {
+   "alias": "X-03#27",
+   "eid": "E-91add68d87d5",
+   "file": "evidence/X-03/probe_server_06_jsapi.sh",
+   "bytes": 400,
+   "sha256": "91add68d87d50eb3e075d66eafa54a9cb2f53ecb0b284f33f2213b4bf8ea988a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：JSAPI 导出库 Resource/Sound 相关串"
+  },
+  {
+   "alias": "X-03#28",
+   "eid": "E-10a4377067b0",
+   "file": "evidence/X-03/build_evidence.py",
+   "bytes": 13360,
+   "sha256": "10a4377067b0ad1ee0def421ea6d91dc7e032410a1c6b3008d4da70b583ac003",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "inventory + 探针输出 → #2–#5（__file__ 相对路径）"
+  },
+  {
+   "alias": "X-03#29",
+   "eid": "E-bc98d874275d",
+   "file": "evidence/X-03/make_manifest.py",
+   "bytes": 6388,
+   "sha256": "bc98d874275d6e00efa9e27837642858b83400bb15f500267fa6486668ee1ac0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest（E 编号 = sha256[:12]）"
+  },
+  {
+   "alias": "X-03#30",
+   "eid": "E-7117dc522d49",
+   "file": "evidence/X-03/README.md",
+   "bytes": 5391,
+   "sha256": "7117dc522d49a3046699ae4f118c29310f6e76f50e213774d902e4c018c9d534",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明：口径、复现、脱敏、限制"
+  },
+  {
+   "alias": "X-03#31",
+   "eid": "E-a51195f666ca",
+   "file": "out/live_extra.txt",
+   "bytes": 819,
+   "sha256": "a51195f666ca10ac61046b7aa9b10dc51ec7d44affcbfdab224be52bcf27145d",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读补充：/userdisk/.cache 缺失、/uresource 空目录非挂载点、/userdisk/resource 缺失、localtime/timezone/zoneinfo"
+  },
+  {
+   "alias": "X-03#32",
+   "eid": "E-e012cb340c04",
+   "file": "evidence/X-03/probe_09_extra.sh",
+   "bytes": 579,
+   "sha256": "e012cb340c04ef1e01299ba8b56a71aac7eb15e5ff6eaa120c33904c554cc796",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读补充探针：cache/uresource 挂载/localtime-zoneinfo"
+  },
+  {
+   "alias": "X-03#33",
+   "eid": "E-94fbeab61237",
+   "file": "out/logs_live.txt",
+   "bytes": 4438,
+   "sha256": "94fbeab612375d88bfb82614bc74ca84a4421953bb024523a17da6977aa0b8c5",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读日志摘录（已整行剔除 SN/MAC 行）：ResourceManager 启动/状态/退出、SoundPlayer/SoundRecord 头"
+  },
+  {
+   "alias": "X-03#34",
+   "eid": "E-75bced3a9c0c",
+   "file": "out/server_loaders.txt",
+   "bytes": 1985,
+   "sha256": "75bced3a9c0cb3b56b7667adef1cd78166d4fc95bcf266961d6f46ef986e39e5",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "libfalcon 字体与 local_packages 加载串"
+  },
+  {
+   "alias": "X-03#35",
+   "eid": "E-420ee6dd5493",
+   "file": "out/server_jsapi.txt",
+   "bytes": 3985,
+   "sha256": "420ee6dd54931ba75733f352a9a7da9349de25666b05dc9a3bdd63263f381cf6",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "JSAPI Resource/Sound 代理与 NEEDED 串"
+  }
+ ]
+}

@@ -1,0 +1,501 @@
+# L0-08 binaries / firmware evidence (strings extracted with PC Python; build paths filtered)
+
+## inventory hashes
+# path | bytes | sha256 (inventory.json, SNAP-2026-12-15)
+usr/lib/firmware/best2002_fw_boot_sdio.bin | 162312 | 0e8ba8000cb302fbb7103fe1677522a7ab588343cfcfcc51bed24d1242dc26e1
+usr/lib/firmware/best2002_fw_sdio.bin | 250076 | 4b56e7ad1483328ccfa5e637ee341bbdabfe8fa157fccea9657b51c9181b80d5
+usr/lib/firmware/best2002_fw_sdio_nosignal.bin | 217960 | 1b2cdd73af48902cf2fd0f75dcb2157e5e2236e569e9ecb5ed06ec464a4712b4
+usr/lib/firmware/best2002_fw_sdio_btrf.bin | 132704 | 7e94c6b761c7e611124497be2d21969469baea91f19b02ad69b2d3606ca72d1e
+usr/lib/firmware/bes2600_dpd.bin | 16384 | d184a2aa99e296d28f7a2e6e5631c2b10c0d9196f917216ad31eb8b62831f8b5
+usr/lib/firmware/bes2600_factory.txt | 549 | 955e479bb5baf41c06e10ec046b2bc39bed6766b7c963ad6d793bee98cd840e0
+system/lib/modules/bes2600.ko | 416440 | 4e276e2bec09045df3c68ed7cdeed6422f2c2be780ddf947591c0dcbed4a4629
+system/lib/modules/hci_uart.ko | 19440 | ff15185196b8b79a2eb9cf99576af791a0786fad116971e8588acec0b5190a9b
+system/lib/modules/bluetooth.ko | 500968 | 8d779e12b100d2a95a045bdd9ad1f8002dda57ca1a5532375e6b9d6312963501
+system/lib/modules/rfcomm.ko | 61072 | b56924dd2bc1255d443b515c865ab6fc1aa95cb605f288cf275889292a33a4bf
+system/lib/modules/cfg80211.ko | 363560 | b8a74e40412e698f33e7b9b5be83947229f07be310aadc74a9cec997787a60bb
+system/lib/modules/mac80211.ko | 498376 | e26132a7a016f82252c2a39d6201085cbaca167f5cecf37d3d058e1a832ff641
+system/lib/modules/rfkill.ko | 26304 | 883cb56550666b5c6ea3dbcc0d26b658c997bda9c9ea76c9a7e766d15d3cdf9b
+system/lib/modules/rfkill-rk.ko | 47992 | 46f0709a0b68beb31a6c447ba8615446cb4e953221fc6cce9348c5c99ed72aef
+usr/bin/hal-wifi | 14408 | 3b444dab0aca9f231ec933a76183e037b6f30ec21254742dbccdb4a6346c6df5
+usr/bin/hal-bt | 14408 | a25b7c6acdfc57bb9e036ce4fef3a82e1fb8717dbe1473c422161be57fdb92e8
+usr/bin/hal-lte | 14528 | 391383acebce268e8e44d191b4d0506dbb4a99f190cc7811a67656823699d3e3
+usr/bin/hal-quectel | 18840 | 3a383ba03fa969b0d4c13cabfe285d9d367058fbf78648c9cca386e5aea5b7d9
+usr/bin/wifi-manager | 55720 | 7a0c7e7214e73999f2d84687e20ea7ea5b56609292b7612949775df4ddc9b861
+usr/bin/bt-manager | 252160 | c2144802280a68ba73cd8ec100126daf2db245166278fdd5ffa4401d66de024e
+usr/bin/hciattach | 177912 | 165200c3fcbc4d0ebc14c6da6acdccde68a80d6626d0bff085bcff91679ba89e
+usr/bin/hciconfig | 172040 | e8cc541f4b9132cd8d1988a9b59a8c8677f5e4e539ff8d6d7d98275d4492c791
+usr/bin/btmgmt | 356096 | ddcc64dbab652288fc9477de59f04e68c62dda95595f167d5858ad0ee73e3c7a
+usr/bin/besphy | 629096 | 0fb67ed5fe37b9eee09201023c0574043a8ac93651ccc9473517149b2aab4eca
+usr/bin/bluemoon | 87920 | e767f5c7ac45c3805111649eb6732dedfba8701e475ef988da3c494fd41f2aa0
+usr/bin/wpa_conf_check | 22384 | 041cff5a2f4b3599bf27ec5f975c6b737cc3f7ffbb2dc9fc31488abfa8be55b8
+usr/bin/rk_wifibt_init | 29864 | 294466f221276b7a65198f35017993d5f817d4e07a50c32f2909fa301842af51
+usr/bin/bt_init.sh | 7329 | 361e516879f98c2bdf9d5abd5c7eca6139ac27ab52b51de5053bc1ae567b7e35
+usr/bin/runWpas | 2368 | 8c6f3b807e6af7cb7f33088a4784d70cbce63dd87b2534e83fc28d7bb496d7a2
+usr/bin/runWifiMgr | 747 | a626e6eb89f1e90092ea6dfe30e8e23595454bc45824bb9402943a073f5d2f92
+usr/bin/runBluez | 2685 | 58eac84ad29075fe1592a950792106d92381f58799212025fd37ce6ddcc523b2
+usr/bin/runBtMgr | 1020 | 9774fce722abf169884dba36c8bee15af8680c94ff4d9e74b0ace9198926c44b
+usr/bin/runBlueAlsa | 1865 | dc7aed72eafe8afa326d53c091691dd8d361715474908c362e10afb9005b5704
+usr/bin/bt_load_bes2600_firmware | 249 | 0a0042a978e80a1cad095ec740f2856d26ab1c8b923e6389cea2e847b121b2e9
+usr/bin/bes_recovery | 398 | a5c7f7de29df40e9f7063376f484c22d054594bccec81164702d148fc8e2baf7
+usr/bin/recovery_wifi_bt | 934 | 37cfd217aa8213884c006588758b21423460e8a2709d902da1bf6b3c1cee3aae
+usr/bin/get_network_status | 2188 | fb9f37b6b27b1d5ad2b982ca81e91a7742cbd0834daa39b3c1af455a3458e9cb
+usr/bin/revert_dhcpcd | 346 | c5eadb98708b4a2b0490660a5b5c801480fe04d284b06d89ce0f9ed7b18c4d2d
+usr/bin/wifi_start.sh | 293 | a738c47b5460e2ca73c9e92694ed2cf93e58107b5bd3aa7036bc8f473c4d53d1
+usr/bin/bluealsa | 122048 | b611e8b745802ba1aec02656b3a05b27a963ac58c15cd6f7b3901742d0c71526
+usr/libexec/bluetooth/bluetoothd | 1195488 | 97ff8856c93a9400cf648abf92e38b2d387e08fb7e94d83f778072f64a5ca99f
+usr/sbin/wpa_supplicant | 1560128 | ba980c912f090a936770462dca0887d68b041507f4a75d17bd319727438ff020
+usr/sbin/wpa_cli | 122592 | 0f0a80d0ce07508b5f8a346463ad15d2e13c2339bbd4341ac99a5c4bc64062bb
+usr/sbin/dnsmasq | 319744 | 2cf185afa158a12bd34501e5898d83d538f869b6af5b3a4ff6385ca4244d83c4
+usr/sbin/dhcpcd | 302264 | 218eb8fda966f218d7f6cb2a4b7d4ecff454db3e2e36dcefbebc6ec690ada7b8
+usr/sbin/hostapd | 737464 | 41c9fbc405c7ff210f46f93efb67da6e68d9c21af4f5429203b1ded3b97c6702
+usr/lib/libwpa_client.so | 38536 | f68f47c9e4fe36f634e9080fe43b998a6ba5dbc7384d8395c9dc8ebb55c2caa5
+usr/lib/libbluetooth.so.3.19.5 | 189440 | 3f2ee78acb1e952b3dee765f772b9850148bf19a76285e2c1449619b0794c7b1
+etc/wpa_supplicant.conf | 141 | fed933e94f7a16ca8f26b9df33db2d003b2bc3f8283bcac2656b7625843a63ae
+etc/dnsmasq.conf | 101 | c1e3ab1eaa8dee0b7671c99474db4ad4054cc892f98fc7521f85e14b93fd32ce
+etc/dhcpcd.conf | 1267 | 1616d3ecf0a7c065404188f604cbe957f65916a190e651c20b450181243b8781
+etc/hostapd.conf | 113611 | ad783ce62185a566bb1a9bec9ae1019eed04c4b1dc3c2f5fc9e0db0cbbb92e10
+etc/network/interfaces | 77 | bf24145cc4a9986989955f512359a6ded0dffb789a93dc94ad5b41e7a378b1b2
+etc/init.d/S40load_modules | 413 | 69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e
+etc/init.d/S41dhcpcd | 617 | cd5629091708cd8b1fe7908abf2c46797de313081eb8efec1365c4578e5cc68e
+etc/init.d/S80dnsmasq | 427 | 8a994fff289c762dd62dbe4219785ce294aa731c38be7544cb61b52c5a217dad
+usr/bin/S40network | 2316 | f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc
+usr/bin/load_module.sh | 1414 | 64d338ed4d4bfa6974f204f81bded0425b555bf348a714a0eed93dd27d9f8935
+etc/miniapp/jsapis/libjsapi_export_core.so | 1210280 | 88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535
+usr/lib/udev/rules.d/61-bes.rules | 78 | 78e18714337f8ed9da11213bb075efd5ab6307ce79f313d62392bc2b274ffd7f
+usr/configs/zlog_wifi_manager.conf | 429 | 1bfb416977da62bb2acfbbe35693243ec2dcc96aa11b21d5f90a19b780fadbee
+usr/configs/zlog_bt_manager.conf | 424 | 5711f538c67db8f29e3ca5ed4c0e8170e319c27474c1078379d174fdd42b32cb
+usr/configs/defconfig.conf | 124 | 0530e908c2dfcb922591b29361d07d65cd80e71b6fed8a9a234b73eb8599f622
+usr/bin/system_post_wakeup | 14349 | 032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8
+usr/bin/system_sleep_wakeup | 21518 | 80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059
+rockchip-test/wifibt/wifi_onoff.sh | 649 | 79236bfce8da65fbfd5c6b2561230cc20b5ca84e9c0f0d4646044230b66cb0f3
+rockchip-test/wifibt/bt_onoff.sh | 469 | 61f201c95e7a2dac598d676f68b2a13dad5cf02930d295c15654067105904674
+
+## hal-wifi usage strings
+yd_get_passphrase_by_ssid
+yd_hal_wifi_handler_new
+libydhal_devices.so
+libydubus_center.so
+libydubus_sender.so
+libydhal_base.so
+yd_net_mgr.network.control
+yd_net_mgr.network.status
+yd_net_mgr.network.list
+list
+ssid
+qual
+conn
+privacy
+history_connected
+save:%d passphrase:%s
+open
+close
+scan
+connect
+connect [ssid] [psk]
+connect_hidden
+connect_hidden [hidden_ssid] [psk]
+remove
+remove [ssid]
+state
+
+## hal-bt usage strings
+yd_hal_bt_handler_new
+libubus.so
+yd_bt_mgr.bt_device.list
+yd_bt_mgr.bt_device.event
+yd_bt_mgr.bt_device.status
+yd_bt_mgr.bt_device.control
+color
+battery
+info
+bt name:%s
+bt addr:%s
+bt is_custom:%d
+text
+text:%s
+open
+open <bt|ble>: open bt/ble
+close
+close <bt|ble>: close bt/ble
+scan
+scan <on|off>: open/close bt scan
+connect
+connect [name address]: connect a2dp sink dev
+disconn
+disconn [name address]: disconnect a2dp sink dev
+remove
+remove [name address]: remove a2dp sink dev
+state
+state <bt|ble|color|battery>: get bt/ble state/color/battery/info
+write
+write <battery|text> data: ble send data
+
+## hal-lte usage strings
+yd_lte_handler_new
+yd_lte_mgr.control
+yd_lte_mgr.status
+yd_quectel_mgr.control
+yd_quectel_mgr.status
+yd_quectel_mgr.notify
+list
+get_imei_info
+get_iccid_info
+get_revision_info
+get_csq_info
+get_sleep_mode
+set_sleep_mode
+entry_airplane_mode
+exit_airplane_mode
+get_online_mode
+lte_set_lte_open
+lte_set_lte_close
+lte_get_plmn_info
+lte_get_airplane_mode
+
+## hal-quectel method strings (subset)
+call
+hangup
+answer
+get_simstate
+get_opername
+get_signalstrength
+get_networktype
+get_deviceid
+get_cnumid
+enter_simpin
+enter_simpuk
+set_volume
+get_volume
+set_airplane
+get_airplane
+set_dataflow
+get_dataflow
+get_netuse
+send_msg
+power_off
+set_calling_open
+answer_first_call
+answer_second_call
+hangup_first_call
+hangup_second_call
+call_forwarding
+sim_state
+signal_strength
+network_type
+calling_state
+calling_wait_state
+
+## wifi-manager key strings
+wpa_ctrl_request
+wpa_ctrl_recv
+wpa_ctrl_attach
+wpa_ctrl_pending
+wpa_ctrl_detach
+wpa_ctrl_open
+wpa_ctrl_close
+libwpa_client.so
+/var/run/wpa_supplicant/wlan0
+LIST_NETWORKS
+SCAN_RESULTS
+%s[%d] %s() SCAN_RESULTS reply_len=%d
+RECONFIGURE
+SAVE_CONFIG
+ADD_NETWORK
+REMOVE_NETWORK all
+REMOVE_NETWORK %d
+SET_NETWORK %d %s "%s"
+SET_NETWORK %d %s %s
+ENABLE_NETWORK all
+SELECT_NETWORK %d
+ENABLE_NETWORK %d
+DISABLE_NETWORK all
+DISABLE_NETWORK %d
+SIGNAL_POLL
+SCAN_INTERVAL %d
+_wpa_ctrl_command
+_wpa_ctrl_monitor_task
+_wpa_ctrl_monitor
+yd_net_mgr.network.control
+yd_screen_mgr.screen.status
+yd_lps_mgr.control
+yd_wifi_mgr_control_lte_handler
+yd_wifi_mgr_control_get_handler
+yd_wifi_mgr_control_remove_handler
+yd_wifi_mgr_control_connect_handler
+yd_wifi_mgr_control_close_handler
+yd_wifi_mgr_control_open_handler
+yd_wifi_mgr_control_notify_lte_wifi_status
+yd_wifi_mgr_control_open_status
+yd_wifi_mgr_control_scan_status
+yd_wifi_mgr_control_close_status
+yd_wifi_mgr_control_connect_status
+yd_wifi_mgr_control_disconnect_status
+yd_wifi_mgr_control_remove_status
+yd_wifi_mgr_control_get_status
+wifi_opened:1
+echo ifname:none cmd:WIFI_OFF > /dev/bes2600
+echo ifname:none cmd:WIFI_ON > /dev/bes2600
+sys_config wifi 1
+%s[%d] %s() cmd[sys_config wifi 0] console run failed.
+%s[%d] %s() cmd[sys_config wifi 1] console run failed.
+sys_config wifi 0
+udhcpc -i wlan0 -T 1 -t 1 -n -q -x hostname:%s
+%s[%d] %s() cmd[ udhcpc -i wlan0 -T 1 -t 1 -n -q] console run failed.
+%s[%d] %s() lte connect & wifi connect, wlan0 udhcpc
+hostname
+YoudaoDictionaryPen-000
+%s[%d] %s() cmd[hostname] console run failed. hostname:%s
+%s[%d] %s() hostname:%s
+%s[%d] %s() Create wpa_ctrl_thread error!
+%s[%d] %s() wpa_ctrl_thread_run failed. 
+handle_wifi_cmd_event_scan_failed
+handle_wifi_cmd_event_screen_status
+handle_wifi_cmd_ctrl_get_wpa_status
+handle_wifi_cmd_ctrl_remove_wifi
+handle_wifi_cmd_ctrl_connect_wifi
+handle_wifi_cmd_ctrl_start_scan
+handle_wifi_cmd_ctrl_open_wifi
+handle_wifi_cmd_ctrl_close_wifi
+handle_wifi_cmd_event_scan_results
+handle_wifi_cmd_event_connect_failed
+handle_wifi_cmd_ctrl_lte_connect
+handle_wifi_cmd_event_connected
+handle_wifi_cmd_event_disconnect
+hostname_init
+wpa_ctrl_thread_start
+iptables -L|grep REJECT
+hal-wps
+iptables -F
+
+## bt-manager key strings
+socketpair
+vsnprintf
+org.bluez.LEAdvertisement1
+/org/bluez/advertising
+RegisterAdvertisement
+UnregisterAdvertisement
+Discoverable
+DiscoverableTimeout
+LocalName
+org.bluez.Agent1
+/org/bluez/agent
+org.bluez.Error.Canceled
+RegisterAgent
+RequestDefaultAgent
+Failed to call RequestDefaultAgent method
+attach_run
+%s:%d  %s() hciattach_run:%d
+yd_bt_mgr.bt_device.control
+yd_bt_mgr_control_open_handler
+yd_bt_mgr_control_close_handler
+yd_bt_mgr_control_get_handler
+yd_bt_mgr_control_attach_handler
+yd_bt_mgr_control_write_handler
+yd_bt_mgr_control_remove_handler
+yd_bt_mgr_control_disconnect_handler
+yd_bt_mgr_control_connect_handler
+yd_bt_mgr_control_handler
+scan_list
+%s:%d  %s() scan_list_str:%s
+paired_list
+%s:%d  %s() paired_list_str:%s
+a2dp_key
+a2dp_volume
+yd_bt_mgr_control_open_status
+yd_bt_mgr_control_close_status
+yd_bt_mgr_control_connect_status
+yd_bt_mgr_control_disconnect_status
+yd_bt_mgr_control_remove_status
+yd_bt_mgr_control_write_status
+yd_bt_mgr_control_get_status
+yd_bt_mgr_report_scan_list
+yd_bt_mgr_report_paired_list
+yd_bt_mgr_report_key_control
+yd_bt_mgr_report_volume
+yd_bt_mgr_report_color
+yd_bt_mgr_report_battery
+yd_bt_mgr_report_ready
+cat /dev/bes2600
+%s:%d  %s() cmd[cat /dev/bes2600] bt err
+bt_opened:1
+%s:%d  %s() cmd[cat /dev/bes2600] bt opend
+%s:%d  %s() cmd[cat /dev/bes2600] bt closed
+hcitool con | grep -v Connections | grep ACL | grep %s
+/org/bluez
+org.bluez
+org.bluez.Device1
+org.bluez.Adapter1
+org.bluez.AgentManager1
+org.bluez.GattService1
+org.bluez.GattCharacteristic1
+org.bluez.GattDescriptor1
+org.bluez.GattManager1
+org.bluez.LEAdvertisingManager1
+%s:%d  %s() hciattach_run [%d]
+Youdao OpenEar
+Paired
+BREDRConnected
+%s:%d  %s() alias:%s address:%s paired:%d rssi:%d conn:%d
+echo ifname:none cmd:BT_OFF > /dev/bes2600
+echo ifname:none cmd:BT_ON > /dev/bes2600
+Powered
+LEConnected
+Pairable
+%s:%d  %s() g_dbus_proxy_set_property_basic set Pairable failed.
+org.bluez.MediaTransport1
+echo ifname:none cmd:BT_WAKEUP > /dev/bes2600
+echo ifname:none cmd:BT_SLEEP > /dev/bes2600
+connect_handler
+message_handler
+disconnect_handler
+adapter_set_pairable
+org.bluez.GattProfile1
+/org/bluez/app
+org.bluez.Error.InvalidArguments
+org.bluez.Error.Failed
+org.bluez.Error.NotPermitted
+org.bluez.Error.InvalidOffset
+org.bluez.Error.InvalidValueLength
+org.bluez.InvalidArguments
+Disney Worldwide Services, Inc.
+
+## bes2600.ko key strings
+bes2600_chrdev_read_and_check_dpd_data
+bes2600_chrdev_write
+bes2600_chrdev_get_dpd_data
+bes2600_op_change_fw_type
+bes2600_chrdev_init
+bes2600_chrdev_free
+no_dpd
+fw_type
+bes2600_sdio_on
+bes2600_sdio_off
+bes_firmware_download_write_mem
+bes_firmware_download
+bes2600_load_firmware_sdio
+coex_epta_freeze_update
+coex_epta_recover_update
+coex_set_wifi_conn
+coex_set_wifi_state_to_fw
+coex_is_wifi_inactive
+coex_set_fdd_mode
+coex_is_fdd_mode
+coex_is_bt_a2dp
+coex_is_bt_inactive
+coex_start
+coex_stop
+coex_calc_bt_time
+coex_wifi_state_notify
+coex_bt_oper_scan
+coex_bt_oper_audio
+coex_bt_oper_inq
+coex_bt_oper_le_scan
+coex_bt_oper_le_adv
+coex_bt_oper_le_status
+coex_bt_oper_status
+coex_wifi_idle
+coex_wifi_scanning
+coex_wifi_scan_comp
+coex_wifi_connecting
+coex_wifi_connecting_5g
+coex_wifi_connected
+coex_wifi_connected_5g
+coex_wifi_got_ip
+coex_wifi_got_ip_5g
+coex_wifi_disconnecting
+coex_wifi_disconnected
+coex_wifi_bt_ts_request
+6get fixed mac address from flash=[%02x:%02x:%02x:%02x:%02x:%02x]
+4The MAC address is not suitable for unicast, change to random MAC
+   %s firmware [%s], ver: %d, build: %d, api: %d, cap: 0x%.4X
+6 Inactivity Deauth Frame sent for MAC SA %pM 
+3bes2600 dpd data file size check failed, read_size: %lld file_size: %d
+
+## hciattach key strings (extracted with min length 3)
+/dev/vendor_storage
+vendor_storage open fail
+vendor_storage bt addr chechk failed
+Failed to read bd_addr command
+VENDOR_SN_ID
+VENDOR_WIFI_MAC_ID
+VENDOR_BT_MAC_ID
+VENDOR_IMEI_ID
+protocol table contains token 'bes' (3 chars; string at index 500): yes
+
+## besphy usage strings (build paths omitted)
+usage: besphy nc [-u (-t)] <IPADDR> <port>
+besphy [wlanname/phyname] start
+besphy [wlanname/phyname] bandwidth <value(20/40)>
+besphy [wlanname/phyname] rate <value>
+besphy [wlanname/phyname] get_rate
+besphy [wlanname/phyname] tx
+besphy [wlanname/phyname] tx_stop
+besphy [wlanname/phyname] rx
+besphy [wlanname/phyname] rx_ackSet
+besphy [wlanname/phyname] rx_ackRead
+besphy [wlanname/phyname] rx_stop
+besphy [wlanname/phyname] channel <value>
+besphy [wlanname/phyname] get_channel
+besphy [wlanname/phyname] powerlevel <value(hex)>
+besphy [wlanname/phyname] get_powerlevel
+besphy [wlanname/phyname] save
+besphy [wlanname/phyname] get_save
+besphy [wlanname/phyname] freqOffset <value(hex)>
+besphy [wlanname/phyname] get_freqOffset
+besphy [wlanname/phyname] save_freqoffset
+besphy [wlanname/phyname] get_save_freqoffset
+besphy [wlanname/phyname] wifi_stop
+besphy
+besphy -h
+factory file not exist
+factory.txt create fail
+
+## rk_wifibt_init key strings
+killall brcm_patchram_plus1
+brcm_patchram_plus1 --enable_hci --no2bytes --use_baudrate_for_download  --tosleep  200000 --baudrate 1500000 --patchram  %s %s &
+killall brcm_patchram_plus1
+brcm_patchram_plus1 --enable_hci --no2bytes --use_baudrate_for_download  --tosleep  200000 --baudrate 1500000 --patchram  %s %s &
+insmod /usr/lib/modules/hci_uart.ko
+rtk_hciattach -n -s 115200 %s rtk_h5 &
+insmod /usr/lib/modules/hci_uart.ko
+rtk_hciattach -n -s 115200 %s rtk_h5 &
+Rockchip Linux WifiBt init (ver 2.0)
+BT TTY: %s 
+/data/wifi_chip
+
+## bluemoon note
+Usage:
+Setting address is not supported
+This device is not supported
+iBT 1.0 - iBT 2.5
+iBT Bootloader
+iBT 3.x Bluetooth FW
+iBT 1.1 (XG223)
+iBT 2.0 (WP)
+iBT 2.5 (StP)
+iBT 1.5 (AG610)
+iBT 2.1 (AG620)
+iBT 3.0 (LnP)
+# note: bluemoon/iBT is generic Intel Bluetooth tooling present in rootfs; not referenced by runBluez/bt_init.sh for RK3562_Orange_V0.
+
+## wpa_supplicant / hostapd strings (versions)
+wpa_supplicant v2.6
+wpa_supplicant v2.6
+hostapd v2.9
+
+## firmware factory header (usr/lib/firmware/bes2600_factory.txt, first 15 lines)
+##head
+magic:0xba80
+version:0x2
+crc:0x0
+##iq&xtal
+iQ_offset:0x0
+freq_cal:0xac
+freq_cal_flags:0x1
+##2.4g_power_11n
+ch1:0x1400
+ch7:0x1400
+ch13:0x1400
+tx_power_type:0xff
+temperature:0x0
+##5g_power_11n

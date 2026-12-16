@@ -1,0 +1,216 @@
+{
+ "bucket": "L5-13",
+ "title": "全科知识点",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001677746544702",
+  "app_name": "全科知识点",
+  "version": "2.8.10",
+  "preset_amr": null,
+  "source_note": "不在 rootfs_x 39 个预设 .amr 中（L4-06 dump_vs_amr.json 列为 dump_only）；分析基于设备安装树只读副本，原始包未入公开仓库",
+  "installed_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001677746544702/a",
+  "installed_data_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001677746544702/data",
+  "manifest_sha256": "9c413552822b15addf7e6137778905b22e6d48e3a33ae744d7ea793913c2bc5f",
+  "files_installed": 145
+ },
+ "redaction": [
+  "JS atom 脱敏钩子：24+ hex / 20+ 混合字母数字，命中 8 条已掩码",
+  "构建源路径 atom（../ 前缀/源码仓名）命中 19 条，已掩码为 <build-src>/<文件名>",
+  ".so 构建机路径替换为 <redacted-build-path>/<文件名>；RPATH 值不导出",
+  "设备主机名掩码为 <pen-host>；无 SN、无私钥、无凭据值、无本机绝对路径、无内网 IP"
+ ],
+ "entries": [
+  {
+   "alias": "L5-13#1",
+   "eid": "E-31d17e0f4839",
+   "file": "evidence/L5-13/atom_tables.json",
+   "bytes": 94567,
+   "sha256": "31d17e0f4839048151b19995f76b9087c4e708837043d2343b1e2ffb2f9be713",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "23 个 js.bin 的 QuickJS atom 表（5,986 atom；宽字符 120 条/去重 70 条；脱敏钩子命中 8 条掩码、构建源路径 19 条掩码）"
+  },
+  {
+   "alias": "L5-13#2",
+   "eid": "E-d817add52311",
+   "file": "evidence/L5-13/depgraph.json",
+   "bytes": 7108,
+   "sha256": "d817add52311c63a6ad2ab60f9a0edc147e93349bfdc264207da86b41523db2d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图：23 节点 / 60 条 ./X.js 边，入度/出度/根 9"
+  },
+  {
+   "alias": "L5-13#3",
+   "eid": "E-9360f69c45c9",
+   "file": "evidence/L5-13/pages.json",
+   "bytes": 2672,
+   "sha256": "9360f69c45c958558d0d3e2d03cf74d1f181937ac9a37371b2c6b055d1a0acfa",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "app.js.bin pages 表 12 项与入口映射"
+  },
+  {
+   "alias": "L5-13#4",
+   "eid": "E-6f5662b2a157",
+   "file": "evidence/L5-13/app_audit.txt",
+   "bytes": 9330,
+   "sha256": "6f5662b2a1578de2beef850fd837a022cf290155d7affb3b53503ae6a3d3733f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/145 文件对账、cert .so 与盘上 .so 比较、逐文件清单"
+  },
+  {
+   "alias": "L5-13#5",
+   "eid": "E-c7f378b17096",
+   "file": "evidence/L5-13/elf_report.json",
+   "bytes": 292121,
+   "sha256": "c7f378b17096aa00854aa5ea4db7ec51feaa7c7e780b4feb74af6bfeb4c351d9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF 头/section/NEEDED/dynsym 全量（含 demangled）"
+  },
+  {
+   "alias": "L5-13#6",
+   "eid": "E-444a83506e20",
+   "file": "evidence/L5-13/jsapi_methods.json",
+   "bytes": 5102,
+   "sha256": "444a83506e2018373a443652e3bb125614f33c436666d7ebf39378b217ce2899",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSMultidisciplinaryStudyProxy 26 JS 方法/28 其它符号、模块初始化导出"
+  },
+  {
+   "alias": "L5-13#7",
+   "eid": "E-3403e0d1bbfd",
+   "file": "evidence/L5-13/ui_strings.json",
+   "bytes": 4527,
+   "sha256": "3403e0d1bbfd0fe5de7af9723fa59e31f58a7cab664fe6b9144d12cf569bf741",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "120 条 UTF-16LE 宽 atom（去重 70）按模块"
+  },
+  {
+   "alias": "L5-13#8",
+   "eid": "E-390634baee0c",
+   "file": "evidence/L5-13/img_audit.json",
+   "bytes": 7113,
+   "sha256": "390634baee0cfe8db74e63a045d59ff6481120784477bd60b9b3c935e3a4a276",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "115 images + 3 assets 与 atom 引用对账（77 引用/38 未引用）"
+  },
+  {
+   "alias": "L5-13#9",
+   "eid": "E-ac56acd36b56",
+   "file": "evidence/L5-13/kw_matrix.txt",
+   "bytes": 12120,
+   "sha256": "ac56acd36b56e3a31d46aabe74dff740de6030f3f77ec5c40a5e75cbe61938a1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "关键词→模块矩阵（含 lifecycle/bridge/theme 词）"
+  },
+  {
+   "alias": "L5-13#10",
+   "eid": "E-a38a2d6118b8",
+   "file": "evidence/L5-13/stats.json",
+   "bytes": 14879,
+   "sha256": "a38a2d6118b82aecf6f8933bf5f805fdba74e91dc13fbc04d584f6326049ec4b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数、hook 计数与模块表、哈希"
+  },
+  {
+   "alias": "L5-13#11",
+   "eid": "E-60fece3679a1",
+   "file": "evidence/L5-13/so_strings_filtered.txt",
+   "bytes": 2270,
+   "sha256": "60fece3679a14bab93ab8f27ae5fbf14f0750af6905fff09bb0e27f6661c4e75",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 URL/SQL/路径(构建路径已掩码)/中文串摘录"
+  },
+  {
+   "alias": "L5-13#12",
+   "eid": "E-3eea35e3eed4",
+   "file": "evidence/L5-13/endpoints_js.json",
+   "bytes": 32,
+   "sha256": "3eea35e3eed49f809bfa67fd0d5d05775ccbafc991632a12cbda02182f96c751",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS atom 中 http(s) 字面量（0 条）"
+  },
+  {
+   "alias": "L5-13#13",
+   "eid": "E-74b798c529b4",
+   "file": "evidence/L5-13/endpoints_so.json",
+   "bytes": 400,
+   "sha256": "74b798c529b4d5007c233e71ae0f13b16b455c6786af25d433458f2844f74e9f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 URL 字符串表（各 4/2 条，含 W3C 命名空间）"
+  },
+  {
+   "alias": "L5-13#14",
+   "eid": "E-3d0357708da2",
+   "file": "evidence/L5-13/device_probe.txt",
+   "bytes": 7392,
+   "sha256": "3d0357708da2b6296438527a5c3081221ef47051a09305e45ca2056365738f04",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针输出（安装树/哈希/数据目录/db schema/进程 maps；主机名已掩码）"
+  },
+  {
+   "alias": "L5-13#15",
+   "eid": "E-d995056fb744",
+   "file": "evidence/L5-13/device_probe.sh",
+   "bytes": 2043,
+   "sha256": "d995056fb7446619ec561d40b9b1f76bf9757c23958820acb19e43932abf08fe",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针脚本（ssh sh -s stdin）"
+  },
+  {
+   "alias": "L5-13#16",
+   "eid": "E-d5c418a32c7e",
+   "file": "evidence/L5-13/analyze_app.py",
+   "bytes": 13830,
+   "sha256": "d5c418a32c7ee7880c6a8ae4cc43dcabf66dccf7a0b9d93562c4904284f4b0c4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "静态解剖脚本（可复算 #1-#4,#7-#10）"
+  },
+  {
+   "alias": "L5-13#17",
+   "eid": "E-0f208a036b66",
+   "file": "evidence/L5-13/analyze_elf.py",
+   "bytes": 7511,
+   "sha256": "0f208a036b665a395906d0b53f5d8342ecc6d339c35318788023076d41a38366",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ELF/dynsym/JS API/字符串脚本（可复算 #5,#6,#11,#13）"
+  },
+  {
+   "alias": "L5-13#18",
+   "eid": "E-14c9f2e1291b",
+   "file": "evidence/L5-13/README.md",
+   "bytes": 8063,
+   "sha256": "14c9f2e1291b92bba313c6ceb7f32d9c5661d65e26d7d2f7960bb6487abecfd1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-13#19",
+   "eid": "E-592df34fed42",
+   "file": "evidence/L5-13/make_manifest.js",
+   "bytes": 3609,
+   "sha256": "592df34fed42522e7e8ae4a2992342715e5131c583699096dc51b6c6ea892a49",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest（E 编号 = sha256[:12]；目录用 __dirname）"
+  }
+ ]
+}

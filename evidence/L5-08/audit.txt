@@ -1,0 +1,18 @@
+=== L5-08 audit (derived; replay from analyze_amr.py) ===
+amr: oem/secondary/etc/miniapp/resources/presetpkgs/8001666679481944.amr
+bytes=668185 sha256=2874f4b15a4427e29c0d5ec0ab50ac60dccd7e0f055beda114b86be552051b34
+zip: members=314 member_bytes=1131331 compressed_bytes=613987 compress_types={"8":314} create_systems={"3":314}
+zip_safety: duplicates=0 unsafe=0 testzip_bad=null zip64=false
+manifest: appName=有道输入法 version=2.8.10 appid=8001666679481944 quickjs={"version":"20200705","bigNum":false} meta={"otaVersion":"4.8.6"}
+props: {"supportUnInstall":false,"addDesktop":{"coco_platform":false,"almond_platform":false,"x3s_platform":false,"apollo_platform":false,"plum_platform":false,"melon_platform":false,"exam_platform":false,"olive_platform":false,"hermes_platform":false,"hermes_plus_platform":false,"y03_platform":false,"y06_platform":false,"y05_platform":false},"page_rotation":{"index":"inherit"}}
+cert: entries=313 size_sum=1091468 matched=313 bad=[] keys_ok=true md5_format_ok=true
+cert_ext: {"bin":55,"png":258} not_in_cert=[]
+manifest.json: bytes=39863 sha256=6cd636d8ccd18fda79eed548a3e5d3e9f27e6cc00dc9bd8dab415a983de36189
+js: {"files":55,"bytes":625180,"atoms":7748,"wide_atoms":129,"files_with_wide":10,"masked_atoms":0}
+depgraph: nodes=55 edges=107 roots=["app.js.bin"] dangling=[["app-f6c5992e.js.bin","./"]]
+images: present=258 bytes=466288 referenced_unique=258 ref_tokens=258 missing=0 unreferenced=0
+ui_wide: modules=10 count=129 masked_atoms=0
+vue_sources_unique=86 scope_ids=84 themes=27
+platform_jsapi classes: {"JSGlobalProxy":{"methods":174,"symbols":175},"JSBrightnessProxy":{"methods":16,"symbols":16},"JSButtonEventModuleProxy":{"methods":53,"symbols":53},"JSSoundPlayerProxy":{"methods":23,"symbols":23},"JSVolumenessProxy":{"methods":10,"symbols":10},"JSLogManagerProxy":{"methods":11,"symbols":11}}
+installed_verify: {"cert_entries":313,"installed_md5_lines":314,"matched":313,"mismatched":[],"missing":[],"extra_not_in_cert":[],"manifest_md5_in_pen":"421d688db79a1c0825628f7572809396","manifest_sha256_in_pen":"6cd636d8ccd18fda79eed548a3e5d3e9f27e6cc00dc9bd8dab415a983de36189","app_js_sha256_in_pen":"ab58ee4eb2c24eef7b06dc79fa869e480330b6203c14465524b69f53a59e4fb4"}
+getters: {"getGlobalManager":["InputPage-7470766b","InputPage-edcb4340","RecordingStatus-773e3275","app-f6c5992e","globalManager-ca9f5bf5"],"getLookUpManager":["InputPage-7470766b","InputPage-edcb4340","app-f6c5992e","lookupServiceManager-112dc69e"],"getBrightnessManager":["RecordingStatus-773e3275","app-f6c5992e","brightnessManager-b52588bb"],"getSoundPlayerManager":["RecordingStatus-773e3275"],"getRecordManager":["RecordingStatus-773e3275","recordManager-d6bdad2b"],"getVolumeManager":["VolumeAdjustToast-7cf77445"],"getLogManager":["app-f6c5992e","logManager-54f7d441"],"getButtonEventManager":["app-f6c5992e","buttonEventManager-acde0c27"]}

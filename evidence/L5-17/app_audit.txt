@@ -1,0 +1,94 @@
+﻿# L5-17 app_audit (replay)
+top_keys ['appName', 'version', 'appid', 'icon', 'quickjs', 'meta', 'props', 'cert']
+appName = "53中高考"
+version = "2.8.0"
+appid = "8001689142645268"
+icon = "app_icon.png"
+quickjs = {"version": "20200705", "bigNum": false}
+meta = {"otaVersion": "4.8.0"}
+props_keys ['supportUnInstall', 'addDesktop', 'supportCleanUp']
+supportUnInstall = False
+supportCleanUp = True
+addDesktop = {"coco_platform": true, "almond_platform": true, "x3s_platform": true, "apollo_platform": false, "hermes_platform": false}
+cert_entries = 57
+cert_size_sum = 900442
+cert_ext = {'.bin': 11, '.png': 44, '.so': 2}
+files_total = 59
+groups = {'root': 13, 'images': 44, 'libs': 2}
+group_bytes = {'root': 181990, 'images': 372448, 'libs': 606064}
+total_bytes = 1160502
+js_bin = 11 js_bin_bytes = 171826
+png = 45 images_dir_png = 44
+so = 2 so_bytes = 606064
+cert_not_on_disk = 2 ['libs/arm64-orange/libbusiness_entrance_exam_sprint.so', 'libs/arm64-orange/libjsapi_entrance_exam_sprint.so']
+disk_not_in_cert = 4 ['app_icon.png', 'libs/libbusiness_entrance_exam_sprint_1041982827.so', 'libs/libjsapi_entrance_exam_sprint_1041982827.so', 'manifest.json']
+cert_common = 55 cert_match = 55 cert_mismatch = 0 []
+cert_so_declared:
+  declared libs/arm64-orange/libbusiness_entrance_exam_sprint.so size=223144 md5=42b9d782ed41b93bf62e2572ffdedd56
+  declared libs/arm64-orange/libjsapi_entrance_exam_sprint.so size=133024 md5=6be6cf39c76c2b923c5d5032a8f521f4
+installed_so:
+  installed libs/libbusiness_entrance_exam_sprint_1041982827.so size=306960 md5=3e6e6eb6d5df31684b4b8b824cc66519 sha256=b5debfd99d4044cff21a7b7994e20a983bd84df845077cfb96c0817a00017ce4
+  installed libs/libjsapi_entrance_exam_sprint_1041982827.so size=299104 md5=29eb5948068c3d293c74d691fdb72b9e sha256=f1ddda04917a6e80806a975afe3c684b7c5052bf985c381c8e6bcc1f2e2148e2
+
+sha256 (non-image files):
+  CloseToolButton-d170a059.js.bin                          4715 d9869426a51d21be068a7e7ac1a79cc4caad92e29439bcaa0357dd0bf92a8861
+  VerticalScroller-cbd4c1fc.js.bin                         9291 f8297578c6af4de8dab9bd5d00bae15b90d2e2881459bf45df0f6f62d8165227
+  app.js.bin                                               6549 8721b2b6dda37601f140d8e2f236a416ab22e5c84f7e3944962c0948dff87133
+  app_icon.png                                             2639 f6c19afa34ec628f609763d6c36ef806966fce56433736b2d95ecf56a9ec74cf
+  cleanUp.js.bin                                          15959 f0b5d5f42b3d03f0b2a8b8142a6a97f12d5d8f1d5f5f9181ac340b29a612e20a
+  content.js.bin                                           6641 14e6a1d80dbca78154270210c0478beb8cd42d89514e543ddcdb3e9a3ab1b88c
+  detail.js.bin                                           41911 9442ae4285b434409a1560f9ddb0bc70d936ee8ace967d448f8c8768b568e7c0
+  entranceExamSprintModule-d41f4f11.js.bin                  206 da76d2a9c20e0386919eb7cac254610e8ce9ed2283205df426f685bba7cf3978
+  img.js.bin                                               2408 08b3bec0d1b2536aeedb65e46b36068465abe919768d7003149a9434b865e869
+  index-3244a59e.js.bin                                    3377 536d3a181a48a8dd5945fd11a1e63a6997d8053cda3a0821614d6194825d77df
+  index.js.bin                                            50874 5ea3ac31a681c09daad3509ad67327c6ddb94d9425964f2e03f69d0da4c1e0f1
+  libs/libbusiness_entrance_exam_sprint_1041982827.so    306960 b5debfd99d4044cff21a7b7994e20a983bd84df845077cfb96c0817a00017ce4
+  libs/libjsapi_entrance_exam_sprint_1041982827.so       299104 f1ddda04917a6e80806a975afe3c684b7c5052bf985c381c8e6bcc1f2e2148e2
+  manifest.json                                            7525 c7a69f83116f525026ccb761105408ea073d56ef0225954e1fd7397e2ab72929
+  wifiManager-fd6582f3.js.bin                             29895 d239b1181a5730adc3ca28e884415c268e9ffa47e729dad3e8c2c439339fb626
+
+image files (name,size):
+  images/05e3ded92a7a1cf0024ebf4ea6dc13fd.png 1292
+  images/099bee232a4909fcc18529af2d21152e.png 749
+  images/0a82d461a8ac2e1ca51d1a62da101023.png 767
+  images/18cd8e3064e7446cd0ae3e123ba6680c.png 684
+  images/1ac4db58c153b16f2eef7bcbd157c0ba.png 949
+  images/1c0a3b68a5c4e9e1aa4b9d9d01fc5976.png 684
+  images/29ded4eb09143ce71eeeddf71c6524d4.png 96718
+  images/2b3c73c01430261b6d26d0e8faed9b88.png 684
+  images/33d265e25fbe26d470427eff9dbb9f5e.png 702
+  images/49714743b85500708ac0bfde6c6d8e0c.png 114626
+  images/4a77c2567077a467d29338cef7b0530c.png 628
+  images/56418e282dece5ff090cffe1f72c9103.png 739
+  images/5914b43bb3585e04c7a50e6b1487eb87.png 133059
+  images/75c143b473dd1af2a8e581cb648438f9.png 356
+  images/77901e508da4b273f1c07e162d92b2c6.png 726
+  images/78d231679517eb95bf9197579d45d45c.png 968
+  images/7c2b8f2034185fd73ac53760448cb53f.png 317
+  images/7d6533681391be3b1b7bac1c4d28fcd8.png 258
+  images/8003468d6a48c8d8d189aa5f7e307b3c.png 722
+  images/82563ae489fa3e4002ce9bcae012c5dc.png 745
+  images/833a9685d65b4aaff61ba6ca9d988988.png 740
+  images/853222bd5b9f1f48319b9abd92b15610.png 702
+  images/8f4a6c25d907f52c4883145e4c85b687.png 677
+  images/913f80c11ec19d56c9a9b2f51ec2f4d7.png 695
+  images/93138e58f6660fa2036ea9ae825f24fb.png 684
+  images/99a5f67ce87529a4b177b9370b22e4d1.png 684
+  images/9a8aed96dbed1f3337b7ccfab98a0cd8.png 601
+  images/9be1ec26da5ee6ece58e949c07d91b57.png 684
+  images/9dbd3ded67a568590e6f8129762e1b39.png 739
+  images/9f4379667c157ad22347c8e4d0452c52.png 354
+  images/a374d15929663c081ca85bdef294a44d.png 684
+  images/ab367a1540258c9eb152f725564b9e52.png 388
+  images/ad1fa0341f52336a8c6ef2a426d43756.png 685
+  images/b1a1ffa361af6a265d91b9ea68e5a9aa.png 535
+  images/b456bd01ef287e90856045629d91ffa6.png 765
+  images/b79f6f4a063db23b39d81a0ae46fe7bd.png 684
+  images/b821ad73f4875bcaf82e83c324835709.png 704
+  images/ba5074e36ea4641c81e33f1679b091a4.png 567
+  images/ba72a2e1cd02da7d39c1c9a0101cdd6f.png 699
+  images/c1b991cf880b84537b8a12b8d19a4e28.png 755
+  images/cb2252bfd97daa52a1754bbf0debe51e.png 684
+  images/dbfb410789c7bd88450add7de2e2d101.png 917
+  images/e2d0cb06720c9859ae9e4baae99d7d79.png 764
+  images/e89179987949f4defe891ac1e52199d6.png 684

@@ -1,0 +1,111 @@
+﻿=== probe time ===
+Wed Dec 16 07:24:46 CST 2026
+=== installed tree ===
+files: 397
+dirs: 28
+top:
+total 16
+drwxr-xr-x  4 root root 4096 Jul 24 16:12 .
+drwxr-xr-x 40 root root 4096 Dec 15 10:44 ..
+drwxr-xr-x  5 root root 4096 Jul 24 16:12 b
+drwxr-xr-x  3 root root 4096 Dec  5 10:03 data
+b entries count: 84
+b entries sample:
+ActCorrectItem-90ff7a09.js.bin
+ActCorrectItem-c97a5af3.js.bin
+ApolloBookList-5866441b.js.bin
+ApolloButton-30040fe1.js.bin
+ApolloPage-d5d3a562.js.bin
+BackButton-d5fb68c1.js.bin
+BasePage-581a28a8.js.bin
+Button-a4d868d6.js.bin
+CameraManager-f94f63b7.js.bin
+CloseToolButton-293d0258.js.bin
+CommonUtils-f56f443c.js.bin
+ConfirmToolButton-22f669fa.js.bin
+=== hashes ===
+d9e333d8705dc6d656cb0f3d51239b23  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/manifest.json
+580f618b3652b936cb2da54434523f37  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/app.js.bin
+8f11c5e803fe2fe91c563bc172802da4bee51e136bb7a58202d4641ab3647e7c  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/manifest.json
+3a2a3542747c23f9e8a58912b17e01c91febad31c6d3eec4ead7e6e3eac09e10  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/app.js.bin
+=== libs ===
+-rw-r--r-- 1 root root 635168 Jul 24 16:12 /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/libs/libjsapi_dictation_350458406.so
+-rw-r--r-- 1 root root 728088 Jul 24 16:12 /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/libs/libbusiness_dictation_350458406.so
+68f9a3f934a74205bbbbcfcfe3b38e0d  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/libs/libjsapi_dictation_350458406.so
+f6448593e8f71c02bbf1185564b703b7  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/libs/libbusiness_dictation_350458406.so
+e8ff8dff1c7e54f53d175b3d3afabf6ad22028ecec045c978276f6939c82b5ba  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/libs/libjsapi_dictation_350458406.so
+cce37eaa978e0e5bae2561c9aab10ee3329fa2752dc1cd7e254b834b0aa497a7  /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b/libs/libbusiness_dictation_350458406.so
+=== manifest fields ===
+{
+  "appName": "听写",
+  "version": "2.8.10",
+  "appid": "8001679380845889",
+  "icon": "app_icon.png",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "meta": {
+    "otaVersion": "4.8.6"
+  },
+  "props": {
+    "supportUnInstall": true,
+  
+=== non-b files under appid ===
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/b
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data/Dictation
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data/Dictation/database
+=== data dirs / db ===
+total 12
+drwxr-xr-x 3 root root 4096 Dec  5 10:03 .
+drwxr-xr-x 4 root root 4096 Jul 24 16:12 ..
+drwxr-xr-x 3 root root 4096 Dec  3 21:30 Dictation
+-rw-r--r-- 1 root root 356352 Dec  5 10:03 /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data/Dictation/database/dictation.db
+=== process ===
+pidof miniapp: 222
+pid=222 quickjs_maps=4 falcon_maps=4 dictation_maps=0
+=== jsapi_dump ===
+-rw-r--r-- 1 root root  635168 Dec 15 18:11 8001679380845889__libjsapi_dictation_350458406.so
+=== logs ===
+MiniappCreateFinishFlag
+SecondaryStartupFlag
+SecondaryStartupReady
+UNIX.domain0
+UNIX.domain1
+UpdateInfo
+aiq0.lock
+aiq1.lock
+cron
+crontab_file
+dbus
+dnsmasq.leases
+falcon_entry_start
+foo.lock
+gc.yuv
+headSetStatus
+mdb
+mountall.log
+mp3playing
+mtp.log
+=== dictation resources ===
+ls: cannot access '/userdisk/resource/Dictation': No such file or directory
+ls: cannot access '/userdisk/miniapp/config/dictationTag.json': No such file or directory
+=== done ===
+=== extra probe ===
+b files: 396
+b js.bin: 79
+b png: 309
+b jpg: 5
+b so: 2
+data files:
+-rw-r--r-- 1 root root 356352 Dec  5 10:03 /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data/Dictation/database/dictation.db
+jsapi_dump hash:
+e8ff8dff1c7e54f53d175b3d3afabf6ad22028ecec045c978276f6939c82b5ba  /userdisk/jsapi_dump/8001679380845889__libjsapi_dictation_350458406.so
+installed libs listing:
+total 1336
+-rw-r--r-- 1 root root 728088 Jul 24 16:12 libbusiness_dictation_350458406.so
+-rw-r--r-- 1 root root 635168 Jul 24 16:12 libjsapi_dictation_350458406.so
+logs mentioning dictation:
+=== extra done ===

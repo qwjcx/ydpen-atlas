@@ -1,0 +1,248 @@
+{
+ "bucket": "X-01",
+ "title": "用户数据与持久化",
+ "rubric": "D",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "scope": "全系统持久化面：/userdata、/userdisk 布局，SQLite 库 schema/行量级，记录/配置/缓存/日志/共享内存，写入与上传/同步线索",
+  "probe": "设备只读 live 2026-12-16（结构/schema/布局 only）+ 服务器 rootfs_x 只读字符串扫描",
+  "snapshot_note": "/userdata 与 /userdisk 不在 system_a 快照内；本包为只读 live 记录，L2-07 userdata.img 作旁证",
+  "mounts": {
+   "/userdata": "/dev/mmcblk0p11 ext4 rw",
+   "/userdisk": "/dev/mmcblk0p12 ext4 rw",
+   "/data": "-> userdata"
+  },
+  "sqlite_dbs": 19,
+  "raw_vault": "vault_evidence_raw/X-01/"
+ },
+ "redaction": [
+  "不采用户内容：不读词条/历史/成绩/音频负载/身份值/头像；不读 Cookie/license/Wi-Fi 凭据原文",
+  "Cookie 仅登记 140 B/2 行/行长 27+111/无 = 无 ;；值以 [REDACTED-CRED] 表示，不列哈希",
+  "用户派生表后缀 _urs… → _<user-tag>；下载目录 u<digits> → <user-id>；头像名时间戳 → <epoch_ms>",
+  "凭据或设备标识文件（license、system_info.bin、sys_config.conf、wpa_supplicant*、*.bin 校准）只列路径/大小/模式",
+  "原始探针输出留在私有 vault_evidence_raw/X-01/；公开 evidence 不含 .amr/.so/音频/截图及本机绝对路径/内网 IP/SN/构建路径"
+ ],
+ "entries": [
+  {
+   "alias": "X-01#1",
+   "eid": "E-b0a40c63220b",
+   "file": "evidence/X-01/db_inventory.json",
+   "bytes": 138139,
+   "sha256": "b0a40c63220bf32ba3c55374f005c2d4c12f6d511d1fb04969a2c462a40f1083",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "19 个 SQLite 库的路径/字节/md5/sha256/头/PRAGMA/对象计数/表行量级/DDL（脱敏）"
+  },
+  {
+   "alias": "X-01#2",
+   "eid": "E-d28025de0a59",
+   "file": "evidence/X-01/db_schema.txt",
+   "bytes": 118336,
+   "sha256": "d28025de0a59d282096c26f0f8ed9dcec944e6464b1d2efad7301bcb68bf5642",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "19 库的可读 DDL 与行量级全表"
+  },
+  {
+   "alias": "X-01#3",
+   "eid": "E-5ed6aa95961b",
+   "file": "evidence/X-01/layout_inventory.json",
+   "bytes": 36635,
+   "sha256": "5ed6aa95961b6ccf1ccf71d9e32ecc4c276b5f3acee7a29411b1d509828571bd",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "挂载、/userdata 与 /userdisk 目录统计、cfg、DictPenData、日志、缓存、shm、资源、app data 目录"
+  },
+  {
+   "alias": "X-01#4",
+   "eid": "E-735ba34f8acd",
+   "file": "evidence/X-01/layout_inventory.txt",
+   "bytes": 13816,
+   "sha256": "735ba34f8acde3fdbfbe3cd2022c999b7960d83c59905d16f31965ee8de253f7",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "布局与文件清单可读摘要（顶层文件、cfg 哈希、WAV、日志、shm、资源）"
+  },
+  {
+   "alias": "X-01#5",
+   "eid": "E-5a3cc7c898b4",
+   "file": "evidence/X-01/wav_records.json",
+   "bytes": 1606,
+   "sha256": "5a3cc7c898b4fb1ad3d46ce0c0654d87cd3668b805de27e934325ec61057d018",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "/userdisk/record 两个 WAV 的 RIFF/fmt/data 头字段与大小不一致标注"
+  },
+  {
+   "alias": "X-01#6",
+   "eid": "E-5652340f5e76",
+   "file": "evidence/X-01/writer_matrix.json",
+   "bytes": 23155,
+   "sha256": "5652340f5e76df2637890b280699528172a79688187914e2f46b4b0c7591122b",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "19 库属主 appid/app/写库 .so、变更/同步线索；非库持久化写入方；生命周期事件"
+  },
+  {
+   "alias": "X-01#7",
+   "eid": "E-677e9a5927ea",
+   "file": "evidence/X-01/core_path_map.txt",
+   "bytes": 1911,
+   "sha256": "677e9a5927eae6db0cd79498a1dc4a3c1a7a87c73a0e94252defb17dc52a31dc",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "rootfs_x 核心库/系统二进制的持久化路径静态串（已剔除构建路径）"
+  },
+  {
+   "alias": "X-01#8",
+   "eid": "E-249fd6da0273",
+   "file": "evidence/X-01/probe_00_layout.sh",
+   "bytes": 435,
+   "sha256": "249fd6da0273e25803bf7f2a6c55934d31cb051ced4c901291d8c93f25cfec5d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 00：挂载、顶层布局、df/du"
+  },
+  {
+   "alias": "X-01#9",
+   "eid": "E-152c5aacdba1",
+   "file": "evidence/X-01/probe_01_inventory.sh",
+   "bytes": 1737,
+   "sha256": "152c5aacdba1bcff020ea408ce8d0987c21272d9e6928bbd5c9378df6f0da6be",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 01：/userdata 子树统计、DB/shm/cookie 名搜索"
+  },
+  {
+   "alias": "X-01#10",
+   "eid": "E-7563e47c711c",
+   "file": "evidence/X-01/probe_02_db.sh",
+   "bytes": 2119,
+   "sha256": "7563e47c711cb2095f3fcc41dbdabd0e6ea1b9368b2d299022b3c88405618a23",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 02：19 库哈希/头/PRAGMA/schema/行量级"
+  },
+  {
+   "alias": "X-01#11",
+   "eid": "E-c3bb93b17de8",
+   "file": "evidence/X-01/probe_03_layout.sh",
+   "bytes": 2831,
+   "sha256": "c3bb93b17de860f35698ddb5d8c6bb03c6176821b8da5be3eb7424f75a2a9c38",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 03：cfg、DictPenData、日志、缓存、record、uresource、shm/SysV"
+  },
+  {
+   "alias": "X-01#12",
+   "eid": "E-84f5f6bbfadc",
+   "file": "evidence/X-01/probe_04_meta.sh",
+   "bytes": 5168,
+   "sha256": "84f5f6bbfadc1362c8e7fe242988e36905b39e801ca0f195043d948efefa9c09",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 04：journal_mode、cookie 结构、CapData、WAV 头、prefs、资源扩展名"
+  },
+  {
+   "alias": "X-01#13",
+   "eid": "E-6bb379eb62d1",
+   "file": "evidence/X-01/probe_06_so_map.sh",
+   "bytes": 1668,
+   "sha256": "6bb379eb62d15255f4530f0ebdee45f23470b4fe02846af22916c6afb0b159b5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 06：已安装 app .so 的 DB/用户数据路径串匹配"
+  },
+  {
+   "alias": "X-01#14",
+   "eid": "E-b8f3893d3674",
+   "file": "evidence/X-01/probe_07_ident.sh",
+   "bytes": 2622,
+   "sha256": "b8f3893d3674586b1e8f063001e8da8a69315d7cb93a985ee21ef0caef292dd3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 07：/userdata 两个小程序 manifest、非敏感配置哈希、data 文件形状"
+  },
+  {
+   "alias": "X-01#15",
+   "eid": "E-47a2b4cdb101",
+   "file": "evidence/X-01/probe_08_ctx.sh",
+   "bytes": 1154,
+   "sha256": "47a2b4cdb10191404827005c71d14940130443dbf371c2fcba229bb2e12c948b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针 08：cookie/用户数据路径字符串上下文"
+  },
+  {
+   "alias": "X-01#16",
+   "eid": "E-eb108aa1a929",
+   "file": "evidence/X-01/server_probe_00.sh",
+   "bytes": 405,
+   "sha256": "eb108aa1a9293a7ccfbdb5d4927ffec656a1c6dfc0c31765e4f50592da5ce546",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：rootfs_x 库/二进制目录清单"
+  },
+  {
+   "alias": "X-01#17",
+   "eid": "E-48c21ee4e0e7",
+   "file": "evidence/X-01/server_probe_01.sh",
+   "bytes": 778,
+   "sha256": "48c21ee4e0e7eea11ef6824f0dc57e4d10969ed021437f888390a23ed5455eeb",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：rootfs_x 二进制持久化路径串匹配"
+  },
+  {
+   "alias": "X-01#18",
+   "eid": "E-011c6b04c654",
+   "file": "evidence/X-01/server_probe_02.sh",
+   "bytes": 1333,
+   "sha256": "011c6b04c6541bf4de2ba520c2f436fc06cfaf58ffbbba27cc94f0b861cb993d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器只读：核心库路径串上下文"
+  },
+  {
+   "alias": "X-01#19",
+   "eid": "E-eeaefe2a6031",
+   "file": "evidence/X-01/build_db.py",
+   "bytes": 4788,
+   "sha256": "eeaefe2a60312188db4c98cead6d59c8efa3b1207ae682d6d5697f7c04019868",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "raw_db.txt → db_inventory.json / db_schema.txt（__file__ 解析，无本机绝对路径）"
+  },
+  {
+   "alias": "X-01#20",
+   "eid": "E-35c217b67e4a",
+   "file": "evidence/X-01/build_evidence.py",
+   "bytes": 38302,
+   "sha256": "35c217b67e4af02c113fd06f256d5f07d73579719a1ef29eab5c879264f4852f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "vault 原始探针输出 → 布局/WAV/writer 矩阵/摘要"
+  },
+  {
+   "alias": "X-01#21",
+   "eid": "E-419a304e43a3",
+   "file": "evidence/X-01/make_manifest.py",
+   "bytes": 5409,
+   "sha256": "419a304e43a36fc6c1c72e363bad7000a098ba5de0709b856cc6b3f7b5f94cdb",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest；EID = sha256[:12]"
+  },
+  {
+   "alias": "X-01#22",
+   "eid": "E-d7e362b1d33f",
+   "file": "evidence/X-01/README.md",
+   "bytes": 6673,
+   "sha256": "d7e362b1d33ffce734168c63cb60fdfe3180a9d09b74b465f4a8989dc56788e9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明：口径、方法、复现、脱敏、限制"
+  }
+ ]
+}

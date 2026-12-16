@@ -1,0 +1,353 @@
+﻿===DT_SC2356_PROPS===
+avdd-supply
+clock-names
+clocks
+compatible
+dovdd-supply
+dvdd-supply
+name
+pinctrl-0
+pinctrl-names
+port
+pwdn-gpios
+reg
+rockchip,camera-module-facing
+rockchip,camera-module-index
+rockchip,camera-module-lens-name
+rockchip,camera-module-name
+status
+---compatible
+smartsens,sc2356 
+---name
+sc2356 
+---reg
+ 00 00 00 30
+===DT_DPHY0===
+compatible
+name
+ports
+rockchip,hw
+status
+#address-cells
+#size-cells
+endpoint@1
+name
+reg
+---dphy0 compatible
+rockchip,rk3562-csi2-dphy 
+===DT_RKCIF_LVDS===
+===DT_RKISP===
+===SYS_MODULE===
+/sys/module/rockchip_performance
+/sys/module/rockchipdrm
+/sys/module/video_rkcif
+/sys/module/video_rkisp
+/sys/module/videobuf2_common
+/sys/module/videobuf2_v4l2
+===V4L2_LIST===
+rkisp-statistics (platform: rkisp):
+	/dev/video27
+	/dev/video28
+	/dev/video34
+	/dev/video35
+
+rkcif-mipi-lvds (platform:rkcif):
+	/dev/media0
+	/dev/media1
+
+rkcif (platform:rkcif-mipi-lvds):
+	/dev/video0
+	/dev/video1
+	/dev/video2
+	/dev/video3
+	/dev/video4
+	/dev/video5
+	/dev/video6
+	/dev/video7
+	/dev/video8
+	/dev/video9
+	/dev/video10
+
+rkcif (platform:rkcif-mipi-lvds2):
+	/dev/video11
+	/dev/video12
+	/dev/video13
+	/dev/video14
+	/dev/video15
+	/dev/video16
+	/dev/video17
+	/dev/video18
+	/dev/video19
+	/dev/video20
+	/dev/video21
+
+rkisp_mainpath (platform:rkisp-vir0):
+	/dev/video22
+	/dev/video23
+	/dev/video24
+	/dev/video25
+	/dev/video26
+	/dev/media2
+
+rkisp_mainpath (platform:rkisp-vir1):
+	/dev/video29
+	/dev/video30
+	/dev/video31
+	/dev/video32
+	/dev/video33
+	/dev/media3
+
+===MEDIA_TOPOLOGY===
+### /dev/media0
+driver          rkcif
+model           rkcif-mipi-lvds
+driver version  5.10.160
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 [ENABLED]
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 [ENABLED]
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 [ENABLED]
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 [ENABLED]
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 [ENABLED]
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 [ENABLED]
+### /dev/media1
+driver          rkcif
+model           rkcif-mipi-lvds2
+driver version  5.10.160
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 [ENABLED]
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 [ENABLED]
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 [ENABLED]
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 [ENABLED]
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 [ENABLED]
+		<- "rockchip-mipi-csi2":6 []
+		<- "rockchip-mipi-csi2":7 []
+		<- "rockchip-mipi-csi2":8 []
+		<- "rockchip-mipi-csi2":9 []
+		<- "rockchip-mipi-csi2":10 []
+		<- "rockchip-mipi-csi2":11 []
+	pad0: Sink
+		<- "rockchip-mipi-csi2":1 []
+		<- "rockchip-mipi-csi2":2 []
+		<- "rockchip-mipi-csi2":3 []
+		<- "rockchip-mipi-csi2":4 []
+		<- "rockchip-mipi-csi2":5 []
+		<- "rockchip-mipi-csi2":6 [ENABLED]
+### /dev/media2
+driver          rkisp-vir0
+model           rkisp0
+driver version  5.10.160
+	pad0: Sink
+		<- "rkisp_rawrd0_m":0 []
+		<- "rkisp_rawrd2_s":0 [ENABLED]
+		<- "rkcif-mipi-lvds":0 [ENABLED]
+	pad1: Sink
+		<- "rkisp-input-params":0 [ENABLED]
+	pad2: Source
+	pad3: Source
+	pad0: Sink
+		<- "rkisp-isp-subdev":2 [ENABLED]
+	pad0: Sink
+		<- "rkisp-isp-subdev":2 [ENABLED]
+	pad0: Sink
+		<- "rkisp-isp-subdev":2 [ENABLED]
+	pad0: Source
+	pad0: Source
+	pad0: Sink
+		<- "rkisp-isp-subdev":3 [ENABLED]
+	pad0: Source
+	pad0: Source
+### /dev/media3
+driver          rkisp-vir1
+model           rkisp1
+driver version  5.10.160
+	pad0: Sink
+		<- "rkisp_rawrd0_m":0 []
+		<- "rkisp_rawrd2_s":0 [ENABLED]
+		<- "rkcif-mipi-lvds2":0 [ENABLED]
+	pad1: Sink
+		<- "rkisp-input-params":0 [ENABLED]
+	pad2: Source
+	pad3: Source
+	pad0: Sink
+		<- "rkisp-isp-subdev":2 [ENABLED]
+	pad0: Sink
+		<- "rkisp-isp-subdev":2 [ENABLED]
+	pad0: Sink
+		<- "rkisp-isp-subdev":2 [ENABLED]
+	pad0: Source
+	pad0: Source
+	pad0: Sink
+		<- "rkisp-isp-subdev":3 [ENABLED]
+	pad0: Source
+	pad0: Source
+===FD_CAPTURE===
+lrwx------ 1 root root 64 Dec 15 21:40 4 -> /dev/video22
+lrwx------ 1 root root 64 Dec 15 21:40 5 -> /dev/video23
+===FD_RKAIQ===
+lrwx------ 1 root root 64 Dec 15 21:40 11 -> /dev/video0
+lrwx------ 1 root root 64 Dec 15 21:40 12 -> /dev/video1
+lrwx------ 1 root root 64 Dec 15 21:40 13 -> /dev/video26
+lrwx------ 1 root root 64 Dec 15 21:40 14 -> /dev/video25
+lrwx------ 1 root root 64 Dec 15 21:40 3 -> /dev/video28
+lrwx------ 1 root root 64 Dec 15 21:40 33 -> /dev/video34
+lrwx------ 1 root root 64 Dec 15 21:40 34 -> /dev/video35
+lrwx------ 1 root root 64 Dec 15 21:40 4 -> /dev/video35
+lrwx------ 1 root root 64 Dec 15 21:40 45 -> /dev/video11
+lrwx------ 1 root root 64 Dec 15 21:40 46 -> /dev/video12
+lrwx------ 1 root root 64 Dec 15 21:40 47 -> /dev/video33
+lrwx------ 1 root root 64 Dec 15 21:40 48 -> /dev/video32
+lrwx------ 1 root root 64 Dec 15 21:40 8 -> /dev/video27
+lrwx------ 1 root root 64 Dec 15 21:40 9 -> /dev/video28
+===DMESG_TAIL===
+[    2.557444] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    2.557479] sc2356 5-0030: --- __sc2356_power_off 1174
+[    2.566765] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.566810] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.742523] rkisp rkisp-vir0: first params buf queue
+[    2.910304] sc2356 5-0030: IOCTL window command 0xc01456e9 received, ret=20
+[    2.910338] sc2356 5-0030: window map virt_rect: [496x360@184,192]
+[    2.910347] sc2356 5-0030: window map phys_rect: [496x360@186,384]
+[    2.910357] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    2.910364] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    2.910373] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    2.911602] sc2356 5-0030: window 496x360@184,192
+[    2.938152] sc2356 5-0030: sc2356_ioctl: RKMODULE_SET_QUICK_STREAM_ONLY 1
+[    2.939383] rkcif-mipi-lvds: stream[0] start streaming
+[    2.939421] rkcif-mipi-lvds: set csi idx 0 fail
+[    2.941490] rkcif-mipi-lvds: Allocate dummy buffer, size: 0x0099d000
+[    2.941715] sc2356 5-0030: --- sc2356_s_stream 1024
+[    2.953259] sc2356 5-0030: Streaming mode [496x360]
+[    2.953291] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    2.953299] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    2.953307] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    2.954553] sc2356 5-0030: Set vblank: val=35, cur_mode->height=360
+[    2.954589] sc2356 5-0030: Set vblank: modify exposure range[1,389]
+[    2.954600] sc2356 5-0030: Set vblank val={35, 0x23}
+[    2.954725] sc2356 5-0030: Set VTS_H: 0x1
+[    2.954856] sc2356 5-0030: Set VTS_L: 0x8b
+[    2.954863] sc2356 5-0030: cur_vts=0x18b
+[    2.956549] sc2356 5-0030: QUICK_STREAM_ONLY mode , wait QUICK_STREAM cmd to stream on
+[ 1562.971927] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[ 1562.972033] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+===DMESG_WARN===
+[    0.473596] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473612] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473627] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473643] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474614] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474631] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474646] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474662] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.636791] sc2356 5-0030: window overflow!
+[    0.636818] sc2356 5-0030: Failed to get reset-gpios
+[    2.939421] rkcif-mipi-lvds: set csi idx 0 fail
+===DONE===
+

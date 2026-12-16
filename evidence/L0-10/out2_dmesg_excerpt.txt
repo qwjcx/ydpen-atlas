@@ -1,0 +1,509 @@
+[    0.148667] Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+[    0.160129] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@00000000': base 0x0000000000000000, size 0 MiB
+[    0.161943] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-cubic-lut@00000000': base 0x0000000000000000, size 0 MiB
+[    0.163154] Reserved memory: created CMA memory pool at 0x0000000009000000, size 112 MiB
+[    0.163900] OF: reserved mem: initialized node isp@9000000, compatible id shared-dma-pool
+[    0.190870] Initmem setup node 0 [mem 0x0000000000000000-0x000000003fffffff]
+[    0.199862] psci: PSCIv1.1 detected in firmware.
+[    0.203474] Detected VIPT I-cache on CPU0
+[    0.203879] CPU features: detected: ARM erratum 845719
+[    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+[    0.275218] Detected VIPT I-cache on CPU1
+[    0.275648] Detected VIPT I-cache on CPU2
+[    0.276043] Detected VIPT I-cache on CPU3
+[    0.279875] CPU features: detected: 32-bit EL0 Support
+[    0.280349] CPU features: detected: CRC32 instructions
+[    0.282140] devtmpfs: initialized
+[    0.290603] Registered cp15_barrier emulation handler
+[    0.291081] Registered setend emulation handler
+[    0.297738] pinctrl core: initialized pinctrl subsystem
+[    0.299025] NET: Registered protocol family 16
+[    0.304092] Registered FIQ tty driver
+[    0.304677] thermal_sys: Registered thermal governor 'step_wise'
+[    0.305927] ASID allocator initialised with 65536 entries
+[    0.315218] pstore: Registered ramoops as persistent store backend
+[    0.342659] rockchip-gpio ff260000.gpio: probed /pinctrl/gpio@ff260000
+[    0.343588] rockchip-gpio ff620000.gpio: probed /pinctrl/gpio@ff620000
+[    0.344490] rockchip-gpio ff630000.gpio: probed /pinctrl/gpio@ff630000
+[    0.345606] rockchip-gpio ffac0000.gpio: probed /pinctrl/gpio@ffac0000
+[    0.346526] rockchip-gpio ffad0000.gpio: probed /pinctrl/gpio@ffad0000
+[    0.347175] rockchip-pinctrl pinctrl: probed pinctrl
+[    0.356633] fiq_debugger fiq_debugger.0: IRQ fiq not found
+[    0.357156] fiq_debugger fiq_debugger.0: IRQ wakeup not found
+[    0.357693] fiq_debugger_probe: could not install nmi irq handler
+[    0.359746] Registered fiq debugger ttyFIQ0
+[    0.360707] iommu: Default domain type: Translated 
+[    0.362839] arm-scmi firmware:scmi: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    0.363601] Advanced Linux Sound Architecture Driver Initialized.
+[    0.366307] NET: Registered protocol family 2
+[    0.367561] NET: Registered protocol family 1
+[    0.368777] rockchip-thermal ffa70000.tsadc: tsadc is probed successfully!
+[    0.406428] Key type asymmetric registered
+[    0.406439] Asymmetric key parser 'x509' registered
+[    0.406456] io scheduler mq-deadline registered
+[    0.406464] io scheduler kyber registered
+[    0.406859] rockchip-csi2-dphy-hw ff3c0000.csi2-dphy0-hw: csi2 dphy hw probe successfully!
+[    0.406952] rockchip-csi2-dphy-hw ff3d0000.csi2-dphy1-hw: csi2 dphy hw probe successfully!
+[    0.407331] rockchip-csi2-dphy csi2-dphy0: csi2 dphy0 probe successfully!
+[    0.407442] rockchip-csi2-dphy csi2-dphy3: csi2 dphy3 probe successfully!
+[    0.408613] rockchip-usb2phy ff740000.usb2-phy: IRQ index 0 not found
+[    0.410104] pwm-backlight backlight: supply power not found, using dummy regulator
+[    0.416638] rockchip-system-monitor rockchip-system-monitor: system monitor probe
+[    0.416899] arm-scmi firmware:scmi: Failed. SCMI protocol 22 not active.
+[    0.418327] rockchip-vop2 ff400000.vop: Adding to iommu group 2
+[    0.419704] panel-simple-dsi ffb10000.dsi.0: cannot get panel-exit-reset value
+[    0.419761] panel-simple-dsi ffb10000.dsi.0: failed to get power regulator: -517
+[    0.420557] rockchip-drm display-subsystem: bound ff400000.vop (ops 0xffffffc008699260)
+[    0.420638] dw-mipi-dsi-rockchip ffb10000.dsi: failed to find panel or bridge: -517
+[    0.426246] i2c /dev entries driver
+[    0.427885] rk808 0-0020: chip id: 0x8170
+[    0.428238] rk808 0-0020: source: on=0x40, off=0x80
+[    0.428368] rk808 0-0020: support dcdc3 fb mode:-22, 33554432
+[    0.428496] rk808 0-0020: support pmic reset mode:0,0
+[    0.432687] rk808-regulator rk808-regulator: there is no dvs0 gpio
+[    0.432708] rk808-regulator rk808-regulator: there is no dvs1 gpio
+[    0.435361] vdd_cpu_npu_gpu: supplied by vcc_sys
+[    0.467109] input: rk805 pwrkey as /devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+[    0.470341] rk808-rtc rk808-rtc: registered as rtc0
+[    0.471042] rk808-rtc rk808-rtc: setting system clock to 2026-12-15T14:22:49 UTC (1797344569)
+[    0.474726] rkcifhw ff3e0000.rkcif: iommu is disabled, using non-iommu buffers
+[    0.474752] rkcifhw ff3e0000.rkcif: assigned reserved memory node isp@9000000
+[    0.474826] rkcif rkcif-mipi-lvds: rkcif driver version: v00.02.00
+[    0.474886] rkcif rkcif-mipi-lvds: attach to cif hw node
+[    0.474893] rkcif rkcif-mipi-lvds: rkcif wait line 0
+[    0.475798] rkcif rkcif-mipi-lvds: No memory-region-thunderboot specified
+[    0.475863] rkcif rkcif-mipi-lvds2: rkcif driver version: v00.02.00
+[    0.475926] rkcif rkcif-mipi-lvds2: attach to cif hw node
+[    0.475933] rkcif rkcif-mipi-lvds2: rkcif wait line 0
+[    0.476746] rkcif rkcif-mipi-lvds2: No memory-region-thunderboot specified
+[    0.477578] rockchip-mipi-csi2-hw ff380000.mipi0-csi2-hw: enter mipi csi2 hw probe!
+[    0.477680] rockchip-mipi-csi2-hw ff380000.mipi0-csi2-hw: probe success, v4l2_dev:mipi0-csi2-hw!
+[    0.477724] rockchip-mipi-csi2-hw ff390000.mipi1-csi2-hw: enter mipi csi2 hw probe!
+[    0.477788] rockchip-mipi-csi2-hw ff390000.mipi1-csi2-hw: probe success, v4l2_dev:mipi1-csi2-hw!
+[    0.477831] rockchip-mipi-csi2-hw ff3a0000.mipi2-csi2-hw: enter mipi csi2 hw probe!
+[    0.477895] rockchip-mipi-csi2-hw ff3a0000.mipi2-csi2-hw: probe success, v4l2_dev:mipi2-csi2-hw!
+[    0.477957] rockchip-mipi-csi2-hw ff3b0000.mipi3-csi2-hw: enter mipi csi2 hw probe!
+[    0.478028] rockchip-mipi-csi2-hw ff3b0000.mipi3-csi2-hw: probe success, v4l2_dev:mipi3-csi2-hw!
+[    0.478380] rockchip-mipi-csi2 mipi0-csi2: attach to csi2 hw node
+[    0.478409] rkcif rkcif-mipi-lvds: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[    0.478418] rockchip-mipi-csi2: Async registered subdev
+[    0.478432] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds!
+[    0.478524] rockchip-mipi-csi2 mipi2-csi2: attach to csi2 hw node
+[    0.478544] rkcif rkcif-mipi-lvds2: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[    0.478552] rockchip-mipi-csi2: Async registered subdev
+[    0.478559] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds2!
+[    0.479026] rkisp_hw ff3f0000.isp: is_thunderboot: 0
+[    0.479033] rkisp_hw ff3f0000.isp: Missing rockchip,grf property
+[    0.479050] rkisp_hw ff3f0000.isp: max input:0x0@0fps
+[    0.479136] rkisp_hw ff3f0000.isp: no find phandle sram
+[    0.479144] rkisp_hw ff3f0000.isp: iommu is disabled, using non-iommu buffers
+[    0.479154] rkisp_hw ff3f0000.isp: assigned reserved memory node isp@9000000
+[    0.479307] rkisp rkisp-vir0: rkisp driver version: v02.05.00
+[    0.479402] rkisp rkisp-vir0: No memory-region-thunderboot specified
+[    0.479510] rkisp rkisp-vir0: Entity type for entity rkisp-isp-subdev was not initialized!
+[    0.480043] rkisp rkisp-vir1: rkisp driver version: v02.05.00
+[    0.480127] rkisp rkisp-vir1: No memory-region-thunderboot specified
+[    0.480188] rkisp rkisp-vir1: Entity type for entity rkisp-isp-subdev was not initialized!
+[    0.482555] cpu cpu0: EM: created perf domain
+[    0.485053] sdhci: Secure Digital Host Controller Interface driver
+[    0.485068] Synopsys Designware Multimedia Card Interface Driver
+[    0.485467] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.486205] arm-scmi firmware:scmi: Failed. SCMI protocol 17 not active.
+[    0.488005] dwmmc_rockchip ff890000.mmc: Using internal DMA controller.
+[    0.488016] dwmmc_rockchip ff890000.mmc: Version ID is 270a
+[    0.488048] dwmmc_rockchip ff890000.mmc: DW MMC controller at irq 46,32 bit host data width,256 deep fifo
+[    0.492959] rk817-codec rk817-codec: DMA mask not set
+[    0.495112] NET: Registered protocol family 17
+[    0.495504] sc2356 5-0030: driver version: 00.01.01
+[    0.495519] sc2356 5-0030: Find sc2356 9 modes
+[    0.495531] sc2356 5-0030: No HDR, use default mode 496x360
+[    0.501477] mmc_host mmc1: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[    0.514654] mmc_add_host: get sdio host!
+[    0.521323] mmc0: SDHCI controller on ff870000.mmc [ff870000.mmc] using ADMA
+[    0.585460] mmc0: Host Software Queue enabled
+[    0.585475] mmc0: new HS400 Enhanced strobe MMC card at address 0001
+[    0.585979] mmcblk0: mmc0:0001 SCA32G 29.1 GiB 
+[    0.586144] mmcblk0boot0: mmc0:0001 SCA32G partition 1 4.00 MiB
+[    0.586307] mmcblk0boot1: mmc0:0001 SCA32G partition 2 4.00 MiB
+[    0.586413] mmcblk0rpmb: mmc0:0001 SCA32G partition 3 4.00 MiB, chardev (248:0)
+[    0.590002]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12
+[    0.592480] Not Matched SKU, pcb_version Rockchip RK3562 ORANGE LP4 V10 Board
+[    0.644712] sc2356 5-0030: window map virt_rect: [360x496@48,120]
+[    0.644721] sc2356 5-0030: window map phys_rect: [360x496@50,240]
+[    0.644728] sc2356 5-0030: window overflow!
+[    0.644758] sc2356 5-0030: Failed to get reset-gpios
+[    0.644812] sc2356 5-0030: could not get default pinstate
+[    0.644818] sc2356 5-0030: could not get sleep pinstate
+[    0.645033] sc2356 5-0030: --- __sc2356_power_on 1110
+[    0.675052] sc2356 5-0030: Detected SC2356 sensor id=0XEB15
+[    0.675073] sc2356 5-0030: Set link freq=648000000
+[    0.675080] sc2356 5-0030: Set pclk 81000000/121500000
+[    0.675132] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_f_sc2356 5-0030:bus type 5
+[    0.675795] rkcif-mipi-lvds: Async subdev notifier completed
+[    0.675813] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    0.675820] sc2356 5-0030: --- __sc2356_power_off 1174
+[    0.676139] rkisp-vir0: Async subdev notifier completed
+[    0.677648] rga2 ff440000.rga: Adding to iommu group 3
+[    0.677822] rga: rga2, irq = 39, match scheduler
+[    0.678130] rga: rga2 hardware loaded successfully, hw_version:3.6.92812.
+[    0.678155] rga: rga2 probe successfully
+[    0.678269] rga_iommu: IOMMU binding successfully, default mapping core[0x4]
+[    0.678472] rga: Module initialized. v1.2.25
+[    0.695630] rockchip-dmc dmc: current ATF version 0x101
+[    0.696086] rockchip-dmc dmc: fixed_rate(isp|cif0|cif1|dualview) = 1272000000
+[    0.696104] rockchip-dmc dmc: failed to get vop bandwidth to dmc rate
+[    0.696110] rockchip-dmc dmc: failed to get vop pn to msch rl
+[    0.697996] rockchip-usb2phy ff740000.usb2-phy: IRQ index 0 not found
+[    0.700501] panel-simple-dsi ffb10000.dsi.0: cannot get panel-exit-reset value
+[    0.700755] panel-simple-dsi ffb10000.dsi.0: panel->disable_esd = 0,esd-type = 0
+[    0.700877] input: lcd_gamma as /devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+[    0.701046] panel_simple_probe 1454
+[    0.701494] input: adc-keys as /devices/platform/adc-keys/input/input2
+[    0.702668] rockchip-drm display-subsystem: bound ff400000.vop (ops 0xffffffc008699260)
+[    0.702713] rockchip-drm display-subsystem: bound ffb10000.dsi (ops 0xffffffc0086a6698)
+[    0.703012] rockchip-drm display-subsystem: failed to parse loader memory
+[    0.703536] [drm] Initialized rockchip 3.0.0 20140818 for display-subsystem on minor 0
+[    0.704990] rk817-charger rk817-charger: DMA mask not set
+[    0.705038] rk817-charger rk817-charger: power_dc2otg missing!
+[    0.710158] rk817-codec rk817-codec: rk817_probe: chip_name:0x81, chip_ver:0x75
+[    0.713965] led_control_probe() led control wakeup-source=1 and debounce-interval=1
+[    0.714075] input: led_control as /devices/platform/led_control/input/input3
+[    0.714513] led_control_probe() can not get hall-down gpio
+[    0.715031] rk817-battery rk817-battery: DMA mask not set
+[    0.718085] rk817-battery rk817-battery: choose bat type 0, reason: adc value 582, res value 585, diff 3(30)
+[    0.718196] rk817-battery rk817-battery: fb_temperature missing!
+[    0.718202] rk817-battery rk817-battery: energy_mode missing!
+[    0.718211] rk817-battery rk817-battery: zero_reserve_dsoc missing!
+[    0.718219] rk817-battery rk817-battery: sleep_max_current missing use default value:8!
+[    0.718226] rk817-battery rk817-battery: sleep_min_current missing use default value:4!
+[    0.718234] rk817-battery rk817-battery: max_chrg_voltage_sel missing!
+[    0.718241] rk817-battery rk817-battery: temperature_high missing!
+[    0.718248] rk817-battery rk817-battery: rockchip, use-low-voltage-battery missing!
+[    0.718254] rk817-battery rk817-battery: temperature_stop missing!
+[    0.718261] rk817-battery rk817-battery: high_temp_use_1500ma missing!
+[    0.762261] rk817 driver version 2024.07.17
+[    0.763495] RKNPU ff300000.npu: Adding to iommu group 0
+[    0.763692] RKNPU ff300000.npu: RKNPU: rknpu iommu is enabled, using iommu mode
+[    0.763991] RKNPU ff300000.npu: can't request region for resource [mem 0xff300000-0xff30ffff]
+[    0.764238] [drm] Initialized rknpu 0.9.1 20230712 for ff300000.npu on minor 1
+[    0.764522] RKNPU ff300000.npu: leakage=4
+[    0.764561] RKNPU ff300000.npu: pvtm = 853, get from otp
+[    0.764574] RKNPU ff300000.npu: pvtm-volt-sel=3
+[    0.765038] RKNPU ff300000.npu: avs=0
+[    0.765171] RKNPU ff300000.npu: l=10000 h=2147483647 hyst=5000 l_limit=0 h_limit=0 h_table=0
+[    0.766073] RKNPU ff300000.npu: RKNPU: failed to initialize power model
+[    0.766081] RKNPU ff300000.npu: RKNPU: failed to get dynamic-coefficient
+[    0.766308] RKNPU ff300000.npu: RKNPU: nbuf region: [0x00000000fe400000, 0x00000000fe440000), nbuf size: 0x40000
+[    0.768601] rockchip-pm rockchip-suspend: not set pwm-regulator-config
+[    0.768913]   #0: ff800000.sai-rk817-hifi
+[    0.770671] erofs: (device mmcblk0p9): mounted with root inode @ nid 36.
+[    0.862871] EXT4-fs (mmcblk0p11): mounted filesystem with ordered data mode. Opts: (null)
+[    0.919178] watchdog drivers/watchdog/watchdog_dev.c: control_store: 603: stop
+[    0.923707] dw9714 2-000c: probing...
+[    0.923743] dw9714 2-000c: could not get module rockchip,vcm-dlc-enable from dts!
+[    0.923751] dw9714 2-000c: could not get module rockchip,vcm-mclk from dts!
+[    0.923758] dw9714 2-000c: could not get module rockchip,vcm-t-src from dts!
+[    0.923766] dw9714 2-000c: could not get module rockchip,vcm-adcanced-mode from dts!
+[    0.923774] dw9714 2-000c: could not get module rockchip,vcm-sac-mode from dts!
+[    0.923779] gc05a2 2-0037: driver version: 00.01.01
+[    0.923788] dw9714 2-000c: could not get module rockchip,vcm-sac-time from dts!
+[    0.923796] dw9714 2-000c: could not get module rockchip,vcm-prescl from dts!
+[    0.923803] dw9714 2-000c: could not get module rockchip,vcm-nrc-en from dts!
+[    0.923811] dw9714 2-000c: could not get module rockchip,vcm-nrc-mode from dts!
+[    0.923818] dw9714 2-000c: could not get module rockchip,vcm-nrc-preset from dts!
+[    0.923820] gc05a2 2-0037: Failed to get reset-gpios
+[    0.923831] dw9714 2-000c: could not get module rockchip,vcm-nrc-infl from dts!
+[    0.923838] dw9714 2-000c: could not get module rockchip,vcm-nrc-time from dts!
+[    0.923858] dw9714 2-000c: Failed to get xsd-gpios
+[    0.924208] dw9714 2-000c: dw9714_set_power(1060) on(1)
+[    0.924437] gc05a2 2-0037: lane_num(2)  pixel_rate(180400000)
+[    0.924473] gc05a2 2-0037: could not get default pinstate
+[    0.924481] gc05a2 2-0037: could not get sleep pinstate
+[    0.926201] [HYN]hynitron_driver_init: Enter
+[    0.926226] [HYN][Info]Driver version: Hynitron TouchScreen Rockchip Driver V2.1 20201222
+[    0.926318] [HYN]hyn_probe: Enter
+[    0.926325] [HYN]hyn_platform_data_init: Enter
+[    0.926331] [HYN]hyn_parse_dt: Enter
+[    0.926339] [HYN][Info]display x(480 ) y(960 )
+[    0.926352] [HYN][Error]DTS Unable to get pwr_gpio
+[    0.931583] [HYN]DTS max touch number:2, irq gpio:13, reset gpio:14
+[    0.931607] [HYN]hyn_parse_dt: Exit(1580)
+[    0.931612] [HYN]hyn_gpio_configure: Enter
+[    0.941336] dw9714 2-000c: check dw9714 connection OK!
+[    0.941397] dw9714 2-000c: probing successful
+[    0.972682] [HYN]hyn_gpio_configure: Exit(1423)
+[    0.972723] [HYN]hyn_ts_data_init: Enter
+[    0.972731] [HYN]config [hyn] scan_id = 20,config_chip_type:0x3240.
+[    0.972739] [HYN]config_chip_type:0x3240,main_addr:0x1a,x_overturn=0,y_overturn=1,xy_exchange=0,.
+[    0.972744] [HYN]hyn_ts_data_init: Exit(1622)
+[    0.989949] [BT_RFKILL]: Enter rfkill_rk_init
+[    0.989974] [WLAN_RFKILL]: Enter rfkill_wlan_init
+[    0.990614] [WLAN_RFKILL]: Enter rfkill_wlan_probe
+[    0.990783] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi_chip_type = bes2600
+[    0.990794] [WLAN_RFKILL]: wlan_platdata_parse_dt: enable wifi power control.
+[    0.990801] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi power controled by gpio.
+[    0.990825] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,poweren_gpio = 116 flags = 0.
+[    0.990945] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,host_wake_irq = 65, flags = 0.
+[    0.990957] [WLAN_RFKILL]: wlan_platdata_parse_dt: The ref_wifi_clk not found !
+[    0.990963] [WLAN_RFKILL]: rfkill_wlan_probe: init gpio
+[    0.990971] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: 1
+[    0.990976] [WLAN_RFKILL]: Exit rfkill_wlan_probe
+[    0.991927] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: uart_rts_gpios = 59.
+[    0.991964] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: BT,reset_gpio = 62.
+[    0.997242] [BT_RFKILL]: bt_default device registered.
+[    1.010836] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    1.018065] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    1.018093] cfg80211: failed to load regulatory.db
+[    1.032878] [HYN]hyn_firmware_info: Enter
+[    1.032903] [HYN]cst3xx_firmware_info: Enter
+[    1.044881] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+[    1.051351] panel_simple: is_cmd5_first_delay use 80mS delay
+[    1.055692] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+[    1.058153] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+[    1.058654] [HYN][Info]chip_ic_module_id:0xa5.
+[    1.063812] [HYN]cst3xx_firmware_info: Exit(3370)
+[    1.063833] [HYN]hyn_firmware_info: Exit(3472)
+[    1.063839] [HYN][Info]hyn_firmware_info success.
+[    1.063845] [HYN]hyn_input_dev_int: Enter
+[    1.064149] input: hyn_ts as /devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+[    1.064530] [HYN]hyn_input_dev_int: Exit(1315)
+[    1.064691] [HYN][Info]irq in ts_data:95 irq in client:0
+[    1.064701] [HYN]hyn_irq_registration: Enter
+[    1.064929] [HYN][Info]IRQs are inconsistent, please check <interrupts> & <hynitron,irq-gpio> in DTS
+[    1.070469] [HYN][Info]IRQ request succussfully, irq=95 ,trigger_rising:1 .
+[    1.070490] [HYN]hyn_irq_registration: Exit(612)
+[    1.070503] [HYN]hyn_update_firmware_init: Enter
+[    1.070509] [HYN]hyn_firmware_info: Enter
+[    1.070515] [HYN]cst3xx_firmware_info: Enter
+[    1.071372] dw-mipi-dsi-rockchip ffb10000.dsi: [drm:dw_mipi_dsi_bridge_enable] final DSI-Link bandwidth: 420 x 2 Mbps
+[    1.077095] insmod bes2600.ko with no_dpd=1
+[    1.081305] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+[    1.091231] ------Driver: bes2600.ko version :bes2600_0.3.4_2025.0102
+[    1.091672] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+[    1.092701] bes2600_chrdev_init done
+[    1.092723] bes2600_sdio_on enter
+[    1.092729] [WLAN_RFKILL]: rockchip_wifi_power: 0
+[    1.092736] [WLAN_RFKILL]: rockchip_wifi_power: toggle = false
+[    1.094138] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+[    1.094385] [HYN][Info]chip_ic_module_id:0xa5.
+[    1.098410] gc05a2 2-0037: detected gc05a2 sensor
+[    1.099564] [HYN]cst3xx_firmware_info: Exit(3370)
+[    1.099588] [HYN]hyn_firmware_info: Exit(3472)
+[    1.099595] [HYN]config [hyn] hyn_ts_data->config_chip_type = 12864
+[    1.099600] [HYN]config [hyn] scan_id = 20
+[    1.099605] [HYN]hyn_boot_update_fw: Enter
+[    1.099611] [HYN]hyn_find_fw_idx: Enter
+[    1.099617] [HYN][Info]hyn_find_fw_idx check_project_id:1,chip_ic_type :0x3240,chip_ic_project_id:0x530c,config_chip_type :0x3240.
+[    1.099623] [HYN][Info]hyn_find_fw_idx: proj_id:4.
+[    1.099628] [HYN][Info]find matched TP firmware(capacitive_hynitron_cst3240_update)!
+[    1.099633] [HYN]hyn_esd_suspend: Enter
+[    1.099638] [HYN]hyn_esd_suspend: Exit(154)
+[    1.099643] [HYN]cst3240_boot_update_fw: Enter
+[    1.099660] [HYN][Info]the updating firmware:project_id:0x530c,ic type:0x3240,fw_version:0x1000007,checksum:0xdb326876
+[    1.099667] [HYN][Error]fw checksum(0xdb326876), ic checksum(0xdb326876).
+[    1.099671] [HYN][Error] update_judge fail,no need to update firmware.
+[    1.099682] [HYN]hyn_esd_resume: Enter
+[    1.099687] [HYN]hyn_esd_resume: Exit(162)
+[    1.099692] [HYN]hyn_boot_update_fw: Exit(3609)
+[    1.099697] [HYN]hyn_update_firmware_init: Exit(1223)
+[    1.099702] [HYN]hyn_esd_init: Enter
+[    1.099707] [HYN]hyn_esd_get_status: Enter
+[    1.100099] [HYN]hyn_esd_get_status: Exit(293)
+[    1.100227] [HYN]hyn_init_esd_protect: Enter
+[    1.100235] [HYN] Clock ticks for an esd cycle: 1000
+[    1.100240] [HYN]hyn_init_esd_protect: Exit(323)
+[    1.100246] [HYN]hyn_esd_switch: Enter
+[    1.100251] [HYN] Esd protector started!
+[    1.100258] [HYN]hyn_esd_switch: Exit(191)
+[    1.100264] [HYN]hyn_create_esd_sysfs: Enter
+[    1.100269] [HYN]hyn_esd_init: Exit(313)
+[    1.106899] name=bes2600 action=add do not match bes2600 change return
+[    1.111167] gc05a2 2-0037: vendor flag :40
+[    1.112047] gc05a2 2-0037: show opt flag info: 1, addr 0x2000
+[    1.112863] gc05a2 2-0037: show block id 0, addr 0x2048
+[    1.140158] gc05a2 2-0037: fasic info: supplier_id(0x1) lens(0x1) time(24_11_2) module id 0
+[    1.140944] gc05a2 2-0037: show block id 1, addr 0x2188
+[    1.160317] [HYN]Touch Panel Device Probe PASS!
+[    1.160334] [HYN]hyn_probe: Exit(1952)
+[    1.161033] [HYN]hynitron_driver_init: Exit(2106)
+[    1.173455] gc05a2 2-0037: awb version:0x109
+[    1.173475] gc05a2 2-0037: awb cur:(r 0x231, b 0x272, g 0x3fc)
+[    1.173482] gc05a2 2-0037: awb gol:(r 0x233, b 0x266, g 0x400),
+[    1.174290] gc05a2 2-0037: show block id 2, addr 0x2308
+[    1.198094] [WLAN_RFKILL]: wifi shut off power [GPIO116-0]
+[    1.198115] [WLAN_RFKILL]: rockchip_wifi_power: 1
+[    1.198121] [WLAN_RFKILL]: rockchip_wifi_power: toggle = false
+[    1.304684] [WLAN_RFKILL]: wifi turn on power [GPIO116-1]
+[    1.304714] mmc1:mmc host rescan start!
+[    1.311238] name=bes2600 action=add do not match bes2600 change return
+[    1.440438] mmc_host mmc1: Bus speed (slot 0) = 50000000Hz (slot req 50000000Hz, actual 50000000HZ div = 0)
+[    1.600768] gc05a2 2-0037: lsc info:(version 0x10b, checksum 0xc6)
+[    1.601604] gc05a2 2-0037: show block id 3, addr 0x6c88
+[    1.622911] gc05a2 2-0037: af info:(version 0x109, checksum 0xa)
+[    1.622929] gc05a2 2-0037: rkotp read successful!
+[    1.623300] rockchip-csi2-dphy csi2-dphy3: dphy3 matches m01_b_gc05a2 2-0037:bus type 5
+[    1.624140] rkcif-mipi-lvds2: Async subdev notifier completed
+[    1.624486] rkisp-vir1: Async subdev notifier completed
+[    1.819742] dwmmc_rockchip ff890000.mmc: Successfully tuned phase to 20
+[    1.821359] mmc1: new ultra high speed SDR50 SDIO card at address 0001
+[    1.821683] Probe called:000000007adfcecc,1
+[    1.928079] reading /data/cfg/bes2600_factory.txt 
+[    1.958396] bes2600_load_firmware_sdio fw_type:0.
+[    1.959999] read dpd data from /data/cfg/bes2600_dpd_golden.bin
+[    1.960007] bes2600 download firmware with dpd.
+[    1.990106] ------Firmware: best2002_fw_sdio.bin version :Dec 30 2024 17:09:41 e333c3675:best2002_fw
+[    2.436923] RKNPU ff300000.npu: RKNPU: set rknpu freq: 800000000, volt: 900000
+[    2.523148] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    2.523259] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    2.524773] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.524798] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.554825] stream_cif_mipi_id0: s_power 1, entity use_count 1
+[    2.556479] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.556664] stream_cif_mipi_id0: s_power 0, entity use_count 0
+[    2.558422] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    2.558451] sc2356 5-0030: --- __sc2356_power_off 1174
+[    2.578059] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.578156] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.598071] stream_cif_mipi_id0: s_power 1, entity use_count 1
+[    2.706764] stream_cif_mipi_id0: open video, entity use_countt 2
+[    2.707566] stream_cif_mipi_id1: open video, entity use_countt 1
+[    2.738187] stream_cif_mipi_id0: s_power 1, entity use_count 1
+[    2.740695] is registered as 'phy0'
+[    2.740727] wakup proc on wq of probe_done.
+[    2.741258] Probe called:00000000426ce147,2
+[    2.770191] rkisp rkisp-vir0: first params buf queue
+[    2.835889] dw9714 2-000c: dw9714_set_power(1060) on(1)
+[    2.899099] bes2600_start
+[    2.954511] sc2356 5-0030: IOCTL window command 0xc01456e9 received, ret=20
+[    2.954567] sc2356 5-0030: window map virt_rect: [496x360@184,192]
+[    2.954576] sc2356 5-0030: window map phys_rect: [496x360@186,384]
+[    2.954586] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    2.954623] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    2.954631] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    2.956089] sc2356 5-0030: window 496x360@184,192
+[    3.005156] stream_cif_mipi_id0: open video, entity use_countt 2
+[    3.005324] stream_cif_mipi_id1: open video, entity use_countt 1
+[    3.201247] rkisp rkisp-vir1: first params buf queue
+[    3.213499] sc2356 5-0030: sc2356_ioctl: RKMODULE_SET_QUICK_STREAM_ONLY 1
+[    3.213769] rkisp_hw ff3f0000.isp: set isp clk = 297000000Hz
+[    3.214528] rkcif-mipi-lvds: stream[0] start streaming
+[    3.214564] rkcif-mipi-lvds: set csi idx 0 fail
+[    3.214583] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    3.214633] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    3.238224] rkcif-mipi-lvds: Allocate dummy buffer, size: 0x0099d000
+[    3.238362] rockchip-mipi-csi2 mipi0-csi2: stream on, src_sd: 0000000007a4dd9f, sd_name:rockchip-csi2-dphy0
+[    3.238370] rockchip-mipi-csi2 mipi0-csi2: stream ON
+[    3.238453] sc2356 5-0030: --- sc2356_s_stream 1024
+[    3.250060] sc2356 5-0030: Streaming mode [496x360]
+[    3.250091] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    3.250101] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    3.250109] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    3.251361] sc2356 5-0030: Set vblank: val=35, cur_mode->height=360
+[    3.251389] sc2356 5-0030: Set vblank: modify exposure range[1,389]
+[    3.251402] sc2356 5-0030: Set vblank val={35, 0x23}
+[    3.251544] sc2356 5-0030: Set VTS_H: 0x1
+[    3.251677] sc2356 5-0030: Set VTS_L: 0x8b
+[    3.251688] sc2356 5-0030: cur_vts=0x18b
+[    3.253372] sc2356 5-0030: QUICK_STREAM_ONLY mode , wait QUICK_STREAM cmd to stream on
+[    3.363835] EXT4-fs (mmcblk0p12): mounted filesystem with ordered data mode. Opts: (null)
+[    3.424566] RKNPU: allocate iova start: 0x00000000f50a0000, size: 245760
+[    3.424796] RKNPU: allocate size: 122880 with cache size: 122880
+[    3.484754] bes2600_vif_setup: enabling priv
+[    3.608436] bes2600_pwr_set_busy_event lock device by event:1
+[    3.635900] bes2600_hw_scan 261 if_id:0,num_channel:14.
+[    3.957748] watchdog drivers/watchdog/watchdog_dev.c: control_store: 603: stop
+[    4.524774] NET: Registered protocol family 31
+[    4.524786] Bluetooth: HCI device and connection manager initialized
+[    4.524867] Bluetooth: HCI socket layer initialized
+[    4.524877] Bluetooth: L2CAP socket layer initialized
+[    4.524894] Bluetooth: SCO socket layer initialized
+[    4.533967] Bluetooth: RFCOMM TTY layer initialized
+[    4.533996] Bluetooth: RFCOMM socket layer initialized
+[    4.561814] usbcore: registered new interface driver usbfs
+[    4.561927] usbcore: registered new interface driver hub
+[    4.561986] usbcore: registered new device driver usb
+[    4.617758] husb320 0-0021: husb320_read_device_id: user cfg=0x9d
+[    4.617912] husb320 0-0021: husb320_read_device_id: device id=0x10
+[    4.617966] husb320 0-0021: husb320_parse_dt: init_mode:28 dfp_power:2 tdrp_time:1 dttime:0
+[    4.617975] husb320 0-0021: husb320_parse_dt: autosnk_thres:1 ccdebtime:3
+[    4.618194] input: Typec_Headphone as /devices/platform/ff200000.i2c/i2c-0/0-0021/input/input5
+[    4.618494] husb320 0-0021: husb320_probe: type_c_port0, role=4
+[    4.622321] tcpci_timer_init : init OK
+[    4.622383] husb320 0-0021: husb320_init_gpio: int_gpio: 96
+[    4.622492] husb320 0-0021: husb320_init_gpio: name=type_c_port0, gpio=96, IRQ number=98
+[    4.728001] husb320 0-0021: husb320_reset_device: mode=0x00, host_cur=0x00
+[    4.728026] husb320 0-0021: husb320_reset_device: tdrptime=0x00, dttime=0x00
+[    4.728035] husb320 0-0021: husb320_reset_device: autosnk_thres=0x00, ccdebtime=0x00
+[    4.728721] husb320 0-0021: husb320_init_force_dfp_power: host current=2
+[    4.728732] husb320 0-0021: husb320_set_drp_cycle_time: drp cycle time=1, value is not updated 
+[    4.728740] husb320 0-0021: husb320_set_toggle_time: toggle dutycycle time=0, value is not updated 
+[    4.728748] husb320 0-0021: husb320_set_autosink_threshold: auto sink threshold=1, value is not updated 
+[    4.728755] husb320 0-0021: husb320_set_tccdebounce_time: CC debounce time=3, value is not updated 
+[    4.728900] husb320 0-0021: husb320_set_mode: chip->mode=28
+[    4.728909] husb320 0-0021: husb320_enable: state=1
+[    4.729151] husb320 0-0021: husb320_init_reg: end
+[    4.729377] husb320 0-0021: husb320_dangling_cbl_en: dangling cable enabled=0
+[    4.729603] husb320 0-0021: husb320_remedy_en: remedy func enabled=0
+[    4.729831] husb320 0-0021: husb320_auto_snk_en: auto snk func enabled=0
+[    4.730060] husb320 0-0021: husb320_set_int_mask_state: mask=0x28
+[    4.730283] husb320 0-0021: husb320_set_int1_mask_state: mask1=0xff
+[    4.730516] husb320 0-0021: husb320_reset_device: mode=0x1c, host_cur=0x02
+[    4.730524] husb320 0-0021: husb320_reset_device: tdrptime=0x01, dttime=0x00
+[    4.730531] husb320 0-0021: husb320_reset_device: autosnk_thres=0x01, ccdebtime=0x03
+[    4.730540] husb320 0-0021: husb320_probe: device probe successfully
+[    4.763880] usbcore: registered new interface driver snd-usb-audio
+[    4.776357] gspca_main: v2.14.0 registered
+[    4.799016] usbcore: registered new interface driver usbhid
+[    4.799039] usbhid: USB HID core driver
+[    4.808148] usbcore: registered new interface driver uvcvideo
+[    4.808168] USB Video Class driver (1.1.1)
+[    4.821237] youdao,usb_device_notify adb_mtp_notify: usb_device_notify_probe
+[    4.825684] Bluetooth: HCI UART driver ver 2.3
+[    4.825705] Bluetooth: HCI UART protocol H4 registered
+[    4.830873] mpp_service mpp-srv: probe start
+[    4.832144] mpp_jpgdec ff450000.jpegd: Adding to iommu group 4
+[    4.832338] mpp_jpgdec ff450000.jpegd: probe device
+[    4.835864] mpp_jpgdec ff450000.jpegd: probing finish
+[    4.836548] mpp_rkvdec2 ff340100.rkvdec: Adding to iommu group 1
+[    4.836762] mpp_rkvdec2 ff340100.rkvdec: rkvdec, probing start
+[    4.837095] rkvdec2_init:996: failed on clk_get clk_core
+[    4.837114] rkvdec2_init:999: failed on clk_get clk_cabac
+[    4.837156] mpp_rkvdec2 ff340100.rkvdec: shared_niu_a is not found!
+[    4.837162] rkvdec2_init:1022: No niu aclk reset resource define
+[    4.837170] mpp_rkvdec2 ff340100.rkvdec: shared_niu_h is not found!
+[    4.837176] rkvdec2_init:1025: No niu hclk reset resource define
+[    4.837184] mpp_rkvdec2 ff340100.rkvdec: shared_video_core is not found!
+[    4.837191] rkvdec2_init:1028: No core reset resource define
+[    4.837200] mpp_rkvdec2 ff340100.rkvdec: shared_video_cabac is not found!
+[    4.837205] rkvdec2_init:1031: No cabac reset resource define
+[    4.837298] mpp_rkvdec2 ff340100.rkvdec: could not find property rcb-iova
+[    4.837359] mpp_rkvdec2 ff340100.rkvdec: link mode probe finish
+[    4.837431] mpp_rkvdec2 ff340100.rkvdec: probing finish
+[    4.837738] mpp_service mpp-srv: probe success
+[    4.870451] [MIR3DA] thzy start mir3da_probe
+[    4.870695] input: gsensor_wakeup as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+[    4.870881] input: gsensor_xyz as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+[    4.871072] input: gsensor_orient as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+[    4.871642] [MIR3DA] Found Gsensor MIR3DA !
+[    4.871670] [MIR3DA] Probe gsensor module: NSA_NTO
+[    4.890466] [MIR3DA] thzy end mir3da_probe
+[    4.894770] input: fake-keys as /devices/virtual/input/input9
+[    5.123612] ieee80211 phy0: bes2600_scan_complete_cb status: 0
+[    5.127952] bes2600_scan_work 564 0.
+[    5.129317] bes2600_hw_scan 261 if_id:0,num_channel:13.
+[    5.225626] bes2600_chrdev_write cmd=ifname:none cmd:BT_ON
+[    5.225666] bes2600 activate bt.
+[    6.505833] ieee80211 phy0: bes2600_scan_complete_cb status: 0
+[    6.505945] bes2600_scan_work 564 0.
+[    6.577015] bes2600_sta_add mode:2, MFP:0
+[    6.613217] bes2600_update_pwr_table pwr_tbl_idx=1
+[    6.782593] bes2600_set_key, cmd:0 cipher:0x000fac04 idx:0
+[    6.783226] bes2600_set_key, cmd:0 cipher:0x000fac04 idx:1
+[    7.085375] of_dma_request_slave_channel: dma-names property of node '/serial@ff670000' missing or empty
+[    7.090861] bes2600_chrdev_write cmd=ifname:none cmd:BT_SLEEP
+[    7.090896] bes2600 allow bt sleep.
+[    7.788154] husb320 0-0021: resume 0x11 reg value:0x40
+[    7.788305] husb320 0-0021: husb320_first_check_typec_work: interrupt=0x00
+[    7.788438] husb320 0-0021: husb320_first_check_typec_work: interrupt_1=0x00
+[    7.788634] husb320 0-0021: platform_get_device_irq_state enter
+[    7.788650] husb320 0-0021: platform_get_device_irq_state finish, state=0

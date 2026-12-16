@@ -1,0 +1,1 @@
+for f in /userdisk/uresource/localsound/dictpen-collins-primary-voiceV2-patchV2.dat /userdisk/uresource/localsound/dictpen-multiPhone-voiceV2-patchV2.dat; do echo "== $f $(wc -c < $f)"; od -An -tx1 -v "$f" | tr -d ' \n'; echo; done

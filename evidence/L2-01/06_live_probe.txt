@@ -1,0 +1,173 @@
+### META
+2026-12-16 02:25:12 CST
+02:25:12  up   4:02,  0 users,  load average: 1.89, 1.95, 1.90
+### PID1
+init       
+/usr/bin/busybox
+Name:	init
+State:	S (sleeping)
+PPid:	0
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapEff:	000001ffffffffff
+### INITD_SHA256
+4d5968489a2b3d19048c752793be65787ed87e59d07ee02e08a4375f54ebc9ed  .usb_config
+fc84dfead3ef528960db6d0a2738ebf7811140588c07b8f59183432b342fb80f  ninfod.sh
+29f26aa195e47ceaf9b505961f47227675127ce9837ff1b0139a5b49ba43e266  rcK
+75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff  rcS
+9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6  S01DisableDebugUart
+1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778  S01systeminit
+b6ca18fbdbca90fb476369a77b9048bc76c7c9b5b8e5f964810617387b3a806e  S10async_commit.sh
+0ac6214ca339065fc0311424d9c0598a147b6130f7c903d1cb6f930eaff9b4d1  S20blocklink
+e9c45a92f7fe94f42fbf730ad9fe2990cd7fdaedbb419260c7f1badd04a060d6  S20urandom
+8e6dc89f65651b07fb2ee8aac68d70cdb534b0b8c1d8b2d3ab05d3500a77dd8d  S21mountall.sh
+4f114cdbcd010d0de9ed7d5d3dbe3168298639ad762aebf1285e49c4b3f7b967  S22-app-launcher
+02ebed213a7df243598fb88679661de4ced097c4707ecd2fee45db41e30ee57e  S22syslogd
+e2f967bf785912d605e5dd8055e1c2c668e8523a88df1c39109df00eb9564285  S23klogd
+a989161398e750ba7416e3345e1bc3011b84ecb51a89273ab4737b5be434311e  S23sysctl
+69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e  S40load_modules
+cd5629091708cd8b1fe7908abf2c46797de313081eb8efec1365c4578e5cc68e  S41dhcpcd
+e8b5508a34c5c9c207050a886ae1d0abe2887ab85fb257bbb45f50d3c6b6163a  S49ntp
+5af93244036060e0bfc1b8d66d3e736085d3b86a19b69feb1a166793b483b3f0  S50launcher
+8a994fff289c762dd62dbe4219785ce294aa731c38be7544cb61b52c5a217dad  S80dnsmasq
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  S99crond
+d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e  S99input-event-daemon
+### INITD_COUNT
+total=24 S=20
+### DAEMONS
+  751     1 root     /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+  760     1 root     /sbin/klogd -n
+ 1012     1 dhcpcd   dhcpcd: [manager] [ip4]
+ 1013  1012 root     dhcpcd: [privileged proxy]
+ 1014  1012 dhcpcd   dhcpcd: [network proxy]
+ 1016  1012 dhcpcd   dhcpcd: [control proxy]
+ 1033     1 root     {watch_ntpd.sh} /bin/sh /usr/bin/watch_ntpd.sh
+ 1158     1 root     /usr/sbin/dnsmasq
+ 1273     1 root     crond
+ 1391     1 root     input-event-daemon -v
+ 3238     1 root     -/bin/login
+### FILES
+MISSING /var/lib/random-seed
+-rw-r--r-- 1 root root 0 Dec 15 22:22 /tmp/SecondaryStartupFlag
+-rw-r--r-- 1 root root 500 Dec 15 22:22 /tmp/mountall.log
+-rw-r--r-- 1 root root 6 Dec 16 02:07 /tmp/MiniappCreateFinishFlag
+drwxr-xr-x 3 root root 4096 Dec 15 22:22 /userdisk/corefile
+drwxr-xr-x 2 root root 1024 Dec 15 10:13 /userdata/rockchip-test
+drwxr-xr-x 2 root root 4096 Dec 15 10:13 /userdisk/skip_re
+-rw-r--r-- 1 root root 11 Apr 22  2026 /etc/init.d/.usb_config
+-rw-r--r-- 1 root root 122 Apr 22  2026 /etc/fstab_userdisk
+MISSING /etc/sysctl.conf
+-rw------- 1 root root 106 Dec 15 22:22 /var/spool/cron/crontabs/root
+### BYNAME
+total 0
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_a -> /dev/mmcblk0p6
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_b -> /dev/mmcblk0p7
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 misc -> /dev/mmcblk0p5
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 recovery -> /dev/mmcblk0p8
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 system_a -> /dev/mmcblk0p9
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 system_b -> /dev/mmcblk0p10
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_a -> /dev/mmcblk0p3
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_b -> /dev/mmcblk0p4
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_a -> /dev/mmcblk0p1
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_b -> /dev/mmcblk0p2
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdata -> /dev/mmcblk0p11
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdisk -> /dev/mmcblk0p12
+### CRON
+*/2 * * * *  /usr/bin/check_user_space.sh > /dev/null 2>&1
+*/1 * * * *  /sbin/hwclock -w > /dev/null 2>&1
+total 4
+drwxr-xr-x 2 root root  60 Dec 15 22:22 .
+drwxr-xr-x 3 root root  60 Dec 15 22:22 ..
+-rw------- 1 root root 106 Dec 15 22:22 root
+### CRONTAB_FILE
+*/2 * * * *  /usr/bin/check_user_space.sh > /dev/null 2>&1
+*/1 * * * *  /sbin/hwclock -w > /dev/null 2>&1
+### SYSCTL_DIRS
+MISSING /etc/sysctl.d
+MISSING /usr/local/lib/sysctl.d
+MISSING /usr/lib/sysctl.d
+MISSING /lib/sysctl.d
+MISSING /etc/sysctl.conf
+### INPUT_EVENT
+RK3562_Orange_V0
+-rw-r--r-- 1 root root 764 Dec 15 22:22 /data/cfg/input-event-daemon.conf
+-rw-r--r-- 1 root root 764 Dec 15 22:22 /etc/input-event-daemon.conf
+-rw-r--r-- 1 root root 761 Apr 22  2026 /etc/input-event-daemon_Orange.conf
+/dev/mmcblk0p11 /etc/input-event-daemon.conf ext4 rw,relatime 0 0
+### TOOLS
+FOUND bash -> /usr/bin/bash
+FOUND modetest -> /usr/bin/modetest
+FOUND single_drm -> /usr/bin/single_drm
+FOUND hwclock -> /usr/sbin/hwclock
+FOUND devmem -> /usr/sbin/devmem
+FOUND i2cget -> /usr/sbin/i2cget
+FOUND usleep -> /usr/bin/usleep
+FOUND sys_config -> /usr/bin/sys_config
+FOUND amixer -> /usr/bin/amixer
+FOUND alsactl -> /usr/sbin/alsactl
+FOUND hal-audio -> /usr/bin/hal-audio
+FOUND get_pcba_version -> /usr/bin/get_pcba_version
+FOUND update_engine -> /usr/bin/update_engine
+FOUND blkid -> /usr/sbin/blkid
+FOUND freq_adj -> /usr/bin/freq_adj
+FOUND input-event-daemon -> /usr/bin/input-event-daemon
+FOUND input-event-handle -> /usr/bin/input-event-handle
+### ROCKCHIP_TEST
+total 3
+drwxr-xr-x  2 root root 1024 Dec 15 10:13 .
+drwxr-xr-x 12 root root 1024 Dec 15 10:13 ..
+-rwxr-xr-x  1 root root  748 Dec 15 22:22 power_lost_test.sh
+### SKIP_RE
+total 12
+drwxr-xr-x  2 root root 4096 Dec 15 10:13 .
+drwxr-xr-x 20 root root 4096 Dec 15 22:46 ..
+-rwxr-xr-x  1 root root  433 Dec 15 22:22 skip_login.sh
+### COREFILE
+total 220
+drwxr-xr-x  3 root root   4096 Dec 15 22:22 .
+drwxr-xr-x 20 root root   4096 Dec 15 22:46 ..
+drwxr-xr-x  2 root root   4096 Nov 27 19:33 4.8.7
+-rw-r--r--  1 root root   5730 Dec 12 22:30 Capframe_20261212_223044.log
+-rw-r--r--  1 root root   6686 Dec 13 02:49 Capframe_20261212_223112.log
+-rw-r--r--  1 root root 158813 Dec 14 22:23 Capframe_20261213_153137.log
+-rw-r--r--  1 root root  24205 Dec 15 10:15 Capframe_20261214_222354.log
+-rw-r--r--  1 root root   4222 Dec 15 22:22 Capframe_20261215_211553.log
+-rw-r--r--  1 root root    500 Dec 15 22:22 mountall.log
+### MOUNTALL_LOG
+Will now mount all partitions in /etc/fstab
+Note: Create /.skip_fsck to skip fsck
+ - The check might take a while if didn't shutdown properly!
+Handling userdisk: /dev/mmcblk0p12 /userdisk ext4 defaults 2
+Checking /dev/mmcblk0p12(ext4)
+e2fsck 1.46.5 (30-Dec-2021)
+userdisk: recovering journal
+Setting free inodes count to 1525995 (was 1526019)
+Setting free blocks count to 4556870 (was 4560225)
+userdisk: clean, 21365/1547360 files, 1661877/6218747 blocks
+Mounting /dev/mmcblk0p12(ext4) on /userdisk 
+### NTP
+ 1033     1 root     {watch_ntpd.sh} /bin/sh /usr/bin/watch_ntpd.sh
+-rwxr-xr-x 1 root root 799 Apr 22  2026 /usr/bin/watch_ntpd.sh
+### USB_CONFIG
+usb_mtp_en
+### BRIDGE_FILES
+-rwxr-xr-x 1 root root 828360 Apr 22  2026 /bin/bash
+-rwsr-xr-x 1 root root 833992 Apr 22  2026 /bin/busybox
+lrwxrwxrwx 1 root root     14 Apr 22  2026 /sbin/init -> ../bin/busybox
+-rwsr-xr-x 1 root root 833992 Apr 22  2026 /usr/bin/busybox
+### LINKS
+ls: cannot access '/var/lib/random-seed': No such file or directory
+lrwxrwxrwx 1 root root    8 Apr 22  2026 /data -> userdata
+drwxr-xr-x 2 root root 1024 Dec 16 02:07 /data/applog
+drwxr-xr-x 2 root root 1024 Dec 16 02:07 /data/cfg
+lrwxrwxrwx 1 root root    8 Apr 22  2026 /sbin -> usr/sbin
+lrwxrwxrwx 1 root root   14 Apr 22  2026 /sbin/init -> ../bin/busybox
+drwxr-xr-x 6 root root  183 Apr 22  2026 /var
+drwxr-xr-x 3 root root   75 Apr 22  2026 /var/lib
+/userdata
+tmpfs /tmp tmpfs rw,relatime 0 0
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+### END

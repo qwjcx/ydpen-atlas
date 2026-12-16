@@ -1,0 +1,207 @@
+{
+  "lib_checks": [
+    {
+      "file": "libfuzzy_search.so",
+      "inventory_path": "oem/YoudaoDictPen/output/libs/libfuzzy_search.so",
+      "bytes": 130032,
+      "sha256": "2bf7806f3720fbd4f7411d5e36bf913499fbd2ecb07ea44343e49418f37f991d",
+      "inventory_sha256": "2bf7806f3720fbd4f7411d5e36bf913499fbd2ecb07ea44343e49418f37f991d",
+      "inventory_bytes": 130032,
+      "match": true
+    },
+    {
+      "file": "libyddal_base_dict.so",
+      "inventory_path": "oem/YoudaoDictPen/output/libs/libyddal_base_dict.so",
+      "bytes": 71576,
+      "sha256": "bd9f4c8d8e5fb79db3b39f27c093e0c674e25282a1e3fc21c92ec08c07fe595a",
+      "inventory_sha256": "bd9f4c8d8e5fb79db3b39f27c093e0c674e25282a1e3fc21c92ec08c07fe595a",
+      "inventory_bytes": 71576,
+      "match": true
+    },
+    {
+      "file": "libopencc.so",
+      "inventory_path": "oem/YoudaoDictPen/output/libs/libopencc.so",
+      "bytes": 219056,
+      "sha256": "b0c2958294ed65f23438e5700177acb896ace3e4f4f90592a11de15efa1848dd",
+      "inventory_sha256": "b0c2958294ed65f23438e5700177acb896ace3e4f4f90592a11de15efa1848dd",
+      "inventory_bytes": 219056,
+      "match": true
+    },
+    {
+      "file": "libpcre32.so.0.0.12",
+      "inventory_path": "oem/YoudaoDictPen/output/libs/libpcre32.so.0.0.12",
+      "bytes": 165816,
+      "sha256": "cdf2b6ce2a93adf5dbfa4292ed55c1a170b6fe67798782e4c0578eec04fe1921",
+      "inventory_sha256": "cdf2b6ce2a93adf5dbfa4292ed55c1a170b6fe67798782e4c0578eec04fe1921",
+      "inventory_bytes": 165816,
+      "match": true
+    },
+    {
+      "file": "libpcre32.so",
+      "inventory_path": "oem/YoudaoDictPen/output/libs/libpcre32.so",
+      "bytes": 104360,
+      "sha256": "266a4d600d8d2b715157e915e06e6bd974df5ddbcb6008b575613ca68308de3b",
+      "inventory_sha256": "266a4d600d8d2b715157e915e06e6bd974df5ddbcb6008b575613ca68308de3b",
+      "inventory_bytes": 104360,
+      "match": true
+    }
+  ],
+  "inventory": {
+    "files": 4035,
+    "links": 1114,
+    "bytes": 2308723547,
+    "items": 5149
+  },
+  "metas": {
+    "libfuzzy_search.so": {
+      "sha256": "2bf7806f3720fbd4f7411d5e36bf913499fbd2ecb07ea44343e49418f37f991d",
+      "bytes": 130032,
+      "soname": "libfuzzy_search.so",
+      "needed": 4,
+      "dynsym": {
+        "total": 217,
+        "named": 214,
+        "defined": 120,
+        "undefined": 94,
+        "defined_func": 90,
+        "defined_object": 23,
+        "defined_func_unique_addr": 79
+      },
+      "bind_now": false,
+      "flags_1": "0x0"
+    },
+    "libopencc.so": {
+      "sha256": "b0c2958294ed65f23438e5700177acb896ace3e4f4f90592a11de15efa1848dd",
+      "bytes": 219056,
+      "soname": "libopencc.so",
+      "needed": 5,
+      "dynsym": {
+        "total": 673,
+        "named": 670,
+        "defined": 562,
+        "undefined": 108,
+        "defined_func": 447,
+        "defined_object": 115,
+        "defined_func_unique_addr": 380
+      },
+      "bind_now": true,
+      "flags_1": "0x1"
+    },
+    "libpcre32.so.0.0.12": {
+      "sha256": "cdf2b6ce2a93adf5dbfa4292ed55c1a170b6fe67798782e4c0578eec04fe1921",
+      "bytes": 165816,
+      "soname": "libpcre32.so.0",
+      "needed": 1,
+      "dynsym": {
+        "total": 56,
+        "named": 53,
+        "defined": 39,
+        "undefined": 14,
+        "defined_func": 26,
+        "defined_object": 6,
+        "defined_func_unique_addr": 26
+      },
+      "bind_now": false,
+      "flags_1": "0x0"
+    },
+    "libpcre32.so": {
+      "sha256": "266a4d600d8d2b715157e915e06e6bd974df5ddbcb6008b575613ca68308de3b",
+      "bytes": 104360,
+      "soname": "libpcre32.so.0",
+      "needed": 1,
+      "dynsym": {
+        "total": 58,
+        "named": 55,
+        "defined": 41,
+        "undefined": 14,
+        "defined_func": 28,
+        "defined_object": 6,
+        "defined_func_unique_addr": 28
+      },
+      "bind_now": false,
+      "flags_1": "0x0"
+    },
+    "libyddal_base_dict.so": {
+      "sha256": "bd9f4c8d8e5fb79db3b39f27c093e0c674e25282a1e3fc21c92ec08c07fe595a",
+      "bytes": 71576,
+      "soname": "libyddal_base_dict.so",
+      "needed": 25,
+      "dynsym": {
+        "total": 195,
+        "named": 192,
+        "defined": 102,
+        "undefined": 90,
+        "defined_func": 89,
+        "defined_object": 6,
+        "defined_func_unique_addr": 73
+      },
+      "bind_now": true,
+      "flags_1": "0x1"
+    }
+  },
+  "consumers": {
+    "libfuzzy_search.so": {
+      "count": 8,
+      "files": [
+        "etc/miniapp/jsapis/libjsapi_export_core.so",
+        "oem/YoudaoDictPen/output/SoundPlayer",
+        "oem/YoudaoDictPen/output/SoundRecord",
+        "oem/YoudaoDictPen/output/libs/libyddal_adapter.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_base_dict.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+        "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+      ]
+    },
+    "libopencc.so": {
+      "count": 18,
+      "files": [
+        "etc/miniapp/jsapis/libjsapi_export_core.so",
+        "oem/YoudaoDictPen/output/ResourceManager",
+        "oem/YoudaoDictPen/output/SoundPlayer",
+        "oem/YoudaoDictPen/output/SoundRecord",
+        "oem/YoudaoDictPen/output/libs/libyddal_adapter.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_base.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_base_core.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_base_dict.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_common_videoplayer.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_db.so",
+        "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+      ]
+    },
+    "libpcre32.so.0": {
+      "count": 2,
+      "files": [
+        "oem/YoudaoDictPen/output/SoundPlayer",
+        "oem/YoudaoDictPen/output/libs/libytts.so"
+      ]
+    },
+    "libyddal_base_dict.so": {
+      "count": 4,
+      "files": [
+        "etc/miniapp/jsapis/libjsapi_export_core.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+        "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+        "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+      ]
+    }
+  },
+  "consumer_total": 19,
+  "numbers_crosscheck": {
+    "inventory_files": 4035,
+    "inventory_symlinks": 1114,
+    "inventory_bytes": 2308723547,
+    "inventory_libs_files": 41,
+    "engine_libs_file_entries": 47,
+    "engine_libs_unique_names": 37,
+    "inventory_json_files": 4035,
+    "inventory_json_links": 1114
+  }
+}

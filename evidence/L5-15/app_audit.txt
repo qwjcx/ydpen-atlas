@@ -1,0 +1,12 @@
+appName=听写 version=2.8.10 appid=8001679380845889 icon=app_icon.png
+manifest keys=['appName', 'version', 'appid', 'icon', 'quickjs', 'meta', 'props', 'cert'] bytes=50537 sha256=8f11c5e803fe2fe91c563bc172802da4bee51e136bb7a58202d4641ab3647e7c
+quickjs={"version": "20200705", "bigNum": false} meta={"otaVersion": "4.8.6"}
+props.supportUnInstall=True props.supportCleanUp=True
+props.addDesktop={"coco_platform": false, "almond_platform": false, "x3s_platform": false, "apollo_platform": true, "hermes_platform": true, "hermes_plus_platform": true, "y03_platform": true, "y05_platform": true, "y06_platform": true, "y02_1_platform": true}
+props.Icons=["theme-hermes", "theme-hermes-plus", "theme-popcorn", "theme-olive", "theme-y09p", "theme-y03", "theme-y07", "theme-y05", "theme-y08", "theme-y06", "theme-y02-1"]
+cert entries=394 size_sum=10862231 ext={'.js.bin': 79, '.so': 2, '.png': 308, '.jpg': 5} fields=[('md5', 'size')]
+cert matched=394 mismatch=0 missing=[] not_in_cert=['app_icon.png']
+files=396 bytes=10930105 ext={'.js.bin': 79, '.png': 309, '.jpg': 5, '.so': 2, '.json': 1}
+js.bin=79 (2027957 B) png=309 (7912701 B) jpg=5 (17502 B) so=2 (921408 B)
+SO libs/arm64-orange/libbusiness_dictation.so bytes=546728 sha256=0c12718925dd9acd5a2383dfa3c26c2ed53e967cd0224d0c75afbcaa35f4c67f md5=9c756c0d1df28d3e583aaf485a35b310
+SO libs/arm64-orange/libjsapi_dictation.so bytes=374680 sha256=bd47ccd965cdd49d7c6b249375e416ec5afa651ad6b082abba01f6fb666a61ca md5=62132891cb648a4106c99fc60adfde62

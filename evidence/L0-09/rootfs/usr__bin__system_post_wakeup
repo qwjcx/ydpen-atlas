@@ -1,0 +1,486 @@
+#!/bin/sh
+
+rtl_wifi_bt_resume()
+{
+	# 加载wifi固件
+	if [ -f /vendor/lib/modules/8723ds.ko ];then
+		rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+		if [ "0" == "$rtl8723ds_status" ] ;then
+			insmod /vendor/lib/modules/8723ds.ko
+		fi
+	fi
+	if [ -f /system/lib/modules/8723ds.ko ];then
+		rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+		if [ "0" == "$rtl8723ds_status" ] ;then
+			insmod /system/lib/modules/8723ds.ko
+		fi
+	fi
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		bt_init.sh start
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+rtl_wifi_bt_resume_on_coco()
+{
+	# 加载wifi固件
+	if [ -f /lib/modules/8723ds.ko ];then
+		rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+		if [ "0" == "$rtl8723ds_status" ] ;then
+			insmod /lib/modules/8723ds.ko
+		fi
+	fi
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		bt_init.sh start
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+rtl_wifi_bt_resume_on_apollo()
+{
+	# 加载wifi固件
+	if [ -f /system/lib/modules/8723ds.ko ];then
+		rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+		if [ "0" == "$rtl8723ds_status" ] ;then
+			insmod /system/lib/modules/8723ds.ko
+		fi
+	fi
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		bt_init.sh start
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+rtl_wifi_bt_resume_on_cherry()
+{
+	# 加载wifi固件
+	if [ -f /system/lib/modules/8723ds.ko ];then
+		rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+		if [ "0" == "$rtl8723ds_status" ] ;then
+			insmod /system/lib/modules/8723ds.ko
+		fi
+	fi
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		bt_init.sh start
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+bes_wifi_bt_resume()
+{
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+bes_wifi_bt_resume_on_cv1826()
+{
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		echo "ifname:none cmd:WIFI_ON" > /dev/bes2600
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		echo "ifname:none cmd:BT_ON" > /dev/bes2600
+		sleep 0.1
+		bt_init.sh start
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+skw_wifi_bt_resume()
+{
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				wpa_cli -i wlan0 set yd_enable_freq_scan 1
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		sleep 0.1
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+bes_wifi_bt_resume_on_rk3562_fast()
+{
+	# 初始化wifi状态
+	if [ -f /tmp/wifi_status ];then
+		echo "ifname:none cmd:WIFI_ON" > /dev/bes2600
+		tmp_wifi_state=`cat /tmp/wifi_status`
+		sys_wifi_state=`sys_config wifi`
+		if [ "$tmp_wifi_state" != "sys_wifi_state" ]; then
+			if [ "$tmp_wifi_state" == "1" ] ;then
+				wpa_cli -i wlan0 set yd_enable_freq_scan 1
+				wpa_cli -i wlan0 get yd_enable_freq_scan  > /data/syslog/wifi_scan_state
+				hal-wifi open
+				wpa_cli enable_network all
+			else
+				hal-wifi close
+			fi
+		fi
+		rm  -f /tmp/wifi_status
+	fi
+	# 初始化bt状态
+	if [ -f /tmp/bt_status ];then
+		echo "ifname:none cmd:BT_ON" > /dev/bes2600
+		sleep 0.1
+		bt_init.sh start
+		tmp_bt_state=`cat /tmp/bt_status`
+		sys_bt_state=`sys_config bt`
+		if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+			if [ "$tmp_bt_state" == "1" ] ;then
+				hal-bt open bt
+			fi
+		fi
+		rm  -f /tmp/bt_status
+	fi
+}
+
+sys_post_wakeup_run=0
+if [ -e /tmp/sys_post_wakeup ];then
+	sys_post_wakeup_run=`cat /tmp/sys_post_wakeup`
+fi
+
+if [ "1" == "${sys_post_wakeup_run}" ]; then
+	echo "sys_post_wakeup already run"
+	exit 0
+fi
+
+echo "1" > /tmp/sys_post_wakeup
+
+wait_for_sleep_flag=0
+if [ -e /tmp/wait_for_sleep_flag ];then
+	wait_for_sleep_flag=`cat /tmp/wait_for_sleep_flag`
+fi
+
+board=`get_pcba_version`
+if [ "${board}" == "Plum_V0" ] || [ "${board}" == "CV1826_Melon_V0" ]; then
+	rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+	if [ "" != "$rtc_stat" ]; then
+		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+		/usr/bin/killall -9 system_sleep_wakeup
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo 0 > /sys/class/rtc/rtc0/wakealarm
+	else
+		# 此时有三种可能性:
+		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+		# 2. 正常使用(wait_for_sleep_flag=0)且system_sleep_wakeup不在运行
+		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+		if [ "0" == "${wait_for_sleep_flag}" ]; then
+			/usr/bin/killall -9 system_sleep_wakeup
+			bes_wifi_bt_resume_on_cv1826
+		fi
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo "0" > /tmp/sys_post_wakeup
+		exit 0
+	fi
+elif [ "${board}" == "Y08_CV1813_V0" ]; then
+	rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+	if [ "" != "$rtc_stat" ]; then
+		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+		/usr/bin/killall -9 system_sleep_wakeup
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo 0 > /sys/class/rtc/rtc0/wakealarm
+	else
+		# 此时有三种可能性:
+		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+		# 2. 正常使用(wait_for_sleep_flag=0)且system_sleep_wakeup不在运行
+		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+		if [ "0" == "${wait_for_sleep_flag}" ]; then
+			/usr/bin/killall -9 system_sleep_wakeup
+			skw_wifi_bt_resume
+		fi
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo "0" > /tmp/sys_post_wakeup
+		exit 0
+	fi
+elif [ "${board}" == "RK3562_Melon_V0" ] || [ "${board}" == "RK3562_Olive_V0" ]; then
+	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+	if [ "yes" == "$rtc_status" ]; then
+		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+		/usr/bin/killall -9 system_sleep_wakeup
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo 0 > /sys/class/rtc/rtc0/wakealarm
+	else
+		# 此时有三种可能性:
+		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+		# 2. 正常使用(wait_for_sleep_flag=0)且system_sleep_wakeup不在运行
+		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+		if [ "0" == "${wait_for_sleep_flag}" ]; then
+			/usr/bin/killall -9 system_sleep_wakeup
+			bes_wifi_bt_resume_on_cv1826
+		fi
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo "0" > /tmp/sys_post_wakeup
+		exit 0
+	fi
+elif [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+	[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ]; then
+	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+	if [ "yes" == "$rtc_status" ]; then
+		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+		/usr/bin/killall -9 system_sleep_wakeup
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo 0 > /sys/class/rtc/rtc0/wakealarm
+        if [ "${board}" == "RK3562_Y03_V0" ]; then
+            if [ -e /tmp/entry_airplane_mode ];then
+                hal-lte exit_airplane_mode
+                rm /tmp/entry_airplane_mode
+            fi
+        fi
+	else
+		# 此时有三种可能性:
+		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+		# 2. 正常使用(wait_for_sleep_flag=0)且system_sleep_wakeup不在运行
+		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+		if [ "0" == "${wait_for_sleep_flag}" ]; then
+			/usr/bin/killall -9 system_sleep_wakeup
+			if [ "${board}" == "RK3562_Y07_V0" ]; then
+				skw_wifi_bt_resume
+			else
+				bes_wifi_bt_resume_on_rk3562_fast
+			fi
+		fi
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo "0" > /tmp/sys_post_wakeup
+        if [ "${board}" == "RK3562_Y03_V0" ]; then
+            if [ -e /tmp/entry_airplane_mode ];then
+                hal-lte exit_airplane_mode
+                rm /tmp/entry_airplane_mode
+            fi
+        fi
+		exit 0
+	fi
+elif [ "${board}" == "Apollo_V0" ] || [ "${board}" == "Apollo_Pro_V0" ] || [ "${board}" == "Hermes_V0" ] \
+    || [ "${board}" == "Hermes_V1" ] || [ "${board}" == "Y24_RV1106_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+	# apollo/apollo_pro do not clear rtc
+	# 杀死system_sleep_wakeup进程
+	# usr/bin/killall -9 system_sleep_wakeup
+
+	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+	if [ "yes" == "$rtc_status" ]; then
+		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+		/usr/bin/killall -9 system_sleep_wakeup
+		# 如果是休眠唤醒，上报int
+		if [ "1" == "$wait_for_sleep_flag" ]; then
+			hal-rtc request_wakeup	# interrupt
+		fi
+		echo "0" > /tmp/wait_for_sleep_flag
+	else
+		# 此时有三种可能性:
+		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+		# 2. 正常使用(wait_for_sleep_flag=0)且system_sleep_wakeup不在运行
+		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+		if [ "0" == "${wait_for_sleep_flag}" ]; then
+			/usr/bin/killall -9 system_sleep_wakeup
+			if [ "${board}" == "RK3326S_Y05_V0" ]; then
+				skw_wifi_bt_resume
+			else
+				bes_wifi_bt_resume_on_cv1826
+			fi
+		fi
+		hal-rtc request_wakeup	# interrupt
+		echo "0" > /tmp/wait_for_sleep_flag
+		echo "0" > /tmp/sys_post_wakeup
+		exit 0
+	fi
+else
+	# 杀死system_sleep_wakeup进程
+	/usr/bin/killall -9 system_sleep_wakeup
+	# 清空rtc闹钟
+	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+	if [ "yes" == "$rtc_status" ]; then
+		echo 0 > /sys/class/rtc/rtc0/wakealarm
+	fi
+fi
+
+if [ "${board}" == "Almond_V0" ]; then
+	bes_wifi_bt_resume
+elif [ "${board}" == "Cherry_Cvitek_1826_V0" ]; then
+	rtl_wifi_bt_resume_on_coco
+elif [ "${board}" == "Cherry_Cvitek_1826_V1_5G" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "CV1826_Melon_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "RK3562_Melon_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+	[ "${board}" == "RK3562_Y03_V0" ]; then
+	bes_wifi_bt_resume_on_rk3562_fast
+elif [ "${board}" == "RK3562_Popcorn_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "RK3562_Olive_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "Plum_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "Apollo_V0" ]; then
+	rtl_wifi_bt_resume_on_apollo
+elif [ "${board}" == "Apollo_Pro_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "Hermes_V0" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "Hermes_V1" ]; then
+	bes_wifi_bt_resume_on_cv1826
+elif [ "${board}" == "Y09_RV1106_V0" ]; then
+	skw_wifi_bt_resume
+elif [ "${board}" == "Y09P_RV1106_V0" ]; then
+	skw_wifi_bt_resume
+elif [ "${board}" == "Y08_CV1813_V0" ]; then
+	skw_wifi_bt_resume
+elif [ "${board}" == "RK3326S_Y05_V0" ]; then
+	skw_wifi_bt_resume
+elif [ "${board}" == "RK3562_Y07_V0" ]; then
+	skw_wifi_bt_resume
+elif [ "${board}" == "Cherry_V0" ]; then
+	rtl_wifi_bt_resume_on_cherry
+else
+	rtl_wifi_bt_resume
+fi
+
+echo "0" > /tmp/sys_post_wakeup

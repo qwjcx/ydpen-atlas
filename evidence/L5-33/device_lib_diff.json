@@ -1,0 +1,99 @@
+{
+ "method": "match preset lib basename stem to the device file that starts with the same stem; compare hashes, symbol-name sets, needed lists",
+ "libs": {
+  "libs/arm64-orange/libbusiness_spell.so": {
+   "preset": {
+    "path": "libs/arm64-orange/libbusiness_spell.so",
+    "size": 280472,
+    "sha256": "311881f7e1c2bb317fb3fa78d52e19eefca202f6181a2d263b5731f2c092675a",
+    "md5": "ecab37ef44280b35a295441e00f88ee2"
+   },
+   "device": {
+    "path": "libbusiness_spell_43411663.so",
+    "size": 408016,
+    "sha256": "2891cbd81acc0da35db979642bbf1df0d387d8fe214a4d5dba2fa0c33bfe98e5",
+    "md5": "987002f7352a516209e2c77d2c13695f"
+   },
+   "same_sha256": false,
+   "summary_preset": {
+    "dynsym": 732,
+    "exported": 617,
+    "exported_func": 490,
+    "imported": 114,
+    "mangled_classes": 5,
+    "mangled_methods": 23
+   },
+   "summary_device": {
+    "dynsym": 732,
+    "exported": 617,
+    "exported_func": 490,
+    "imported": 114,
+    "mangled_classes": 5,
+    "mangled_methods": 23
+   },
+   "summary_equal": true,
+   "exported_names_equal": true,
+   "exported_only_preset": 0,
+   "exported_only_device": 0,
+   "imported_equal": true,
+   "needed_equal": true,
+   "needed_only_preset": [],
+   "needed_only_device": [],
+   "sections_equal_count": true,
+   "symtab_count": [
+    0,
+    0
+   ],
+   "classes_equal": true
+  },
+  "libs/arm64-orange/libjsapi_spell.so": {
+   "preset": {
+    "path": "libs/arm64-orange/libjsapi_spell.so",
+    "size": 87960,
+    "sha256": "b8f905a0ba971447ce00ef03df8a07ba2cccd0da848b43d9df18b2526390c833",
+    "md5": "dcd4ec92693d7f71ce29f55d52edb053"
+   },
+   "device": {
+    "path": "libjsapi_spell_43411663.so",
+    "size": 217944,
+    "sha256": "83970ee598f737c49606ea9fed8b9e4ddc97c6d41a4b508788edd824ca89421c",
+    "md5": "2f9e532e5fe37802421b928712e14cb3"
+   },
+   "same_sha256": false,
+   "summary_preset": {
+    "dynsym": 308,
+    "exported": 212,
+    "exported_func": 157,
+    "imported": 95,
+    "mangled_classes": 8,
+    "mangled_methods": 24
+   },
+   "summary_device": {
+    "dynsym": 308,
+    "exported": 212,
+    "exported_func": 157,
+    "imported": 95,
+    "mangled_classes": 8,
+    "mangled_methods": 24
+   },
+   "summary_equal": true,
+   "exported_names_equal": true,
+   "exported_only_preset": 0,
+   "exported_only_device": 0,
+   "imported_equal": true,
+   "needed_equal": false,
+   "needed_only_preset": [
+    "libbusiness_spell.so"
+   ],
+   "needed_only_device": [
+    "libbusiness_spell_43411663.so"
+   ],
+   "sections_equal_count": true,
+   "symtab_count": [
+    0,
+    0
+   ],
+   "classes_equal": true
+  }
+ }
+}

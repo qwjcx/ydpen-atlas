@@ -1,0 +1,335 @@
+{
+ "service_url": "falcon://8001671616562847/parentcontrol-service",
+ "manager_getter": "getParentControlManager",
+ "apps": [
+  {
+   "bucket": "L5-01",
+   "title": "网易云音乐",
+   "appid": "8001649731775833",
+   "uses_manager": true,
+   "module_count": 4,
+   "service_literal_modules": [
+    "parentrcontrolManager-b1588299.js.bin"
+   ],
+   "modules": [
+    {
+     "module": "apolloIndex-9752cb87.js.bin",
+     "service_literal": false,
+     "commands": [],
+     "events": [
+      "onOperationChangedByAppId",
+      "onControlNotify"
+     ]
+    },
+    {
+     "module": "cloudmusicHome-9d2a65d9.js.bin",
+     "service_literal": false,
+     "commands": [],
+     "events": [
+      "onControlNotify"
+     ]
+    },
+    {
+     "module": "parentrcontrolManager-b1588299.js.bin",
+     "service_literal": true,
+     "commands": [
+      "connectServer",
+      "pullSceneList",
+      "uploadFeatureInfo",
+      "getUserCenterControl",
+      "reportStudyTimeByInternetConnect",
+      "getModleControl",
+      "parentControlFinished",
+      "getControlMap",
+      "notifyParentControl",
+      "readyInstallApp",
+      "sendLoginMsg",
+      "sendLogoutMsg"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId",
+      "onControlNotify",
+      "onHasNewAppsPush",
+      "onHasPersonTutorNews",
+      "onAppStateChanged",
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    },
+    {
+     "module": "providers/mediaPlayerListProvider.js.bin",
+     "service_literal": false,
+     "commands": [],
+     "events": [
+      "onControlNotify"
+     ]
+    }
+   ]
+  },
+  {
+   "bucket": "L5-02",
+   "title": "播放器",
+   "appid": "8001650599023931",
+   "uses_manager": true,
+   "module_count": 1,
+   "service_literal_modules": [
+    "services/mediaPlayerService.js.bin"
+   ],
+   "modules": [
+    {
+     "module": "services/mediaPlayerService.js.bin",
+     "service_literal": true,
+     "commands": [
+      "connectServer",
+      "pullSceneList",
+      "uploadFeatureInfo",
+      "getUserCenterControl",
+      "reportStudyTimeByInternetConnect",
+      "getModleControl",
+      "parentControlFinished",
+      "getControlMap",
+      "notifyParentControl",
+      "readyInstallApp",
+      "sendLoginMsg",
+      "sendLogoutMsg"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId",
+      "onControlNotify",
+      "onHasNewAppsPush",
+      "onHasPersonTutorNews",
+      "onAppStateChanged",
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    }
+   ]
+  },
+  {
+   "bucket": "L5-05",
+   "title": "应用商店",
+   "appid": "8001657592345846",
+   "uses_manager": true,
+   "module_count": 11,
+   "service_literal_modules": [
+    "moduleManager-7ade7fb9.js.bin"
+   ],
+   "modules": [
+    {
+     "module": "Card-adf8bc74.js.bin",
+     "service_literal": false,
+     "commands": [
+      "getControlMap",
+      "readyInstallApp"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId"
+     ]
+    },
+    {
+     "module": "DownloadNetworkErrorTip-5b943389.js.bin",
+     "service_literal": false,
+     "commands": [
+      "getControlMap",
+      "readyInstallApp"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId"
+     ]
+    },
+    {
+     "module": "apolloAppDetailPage.js.bin",
+     "service_literal": false,
+     "commands": [
+      "getControlMap",
+      "readyInstallApp"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId"
+     ]
+    },
+    {
+     "module": "apolloAppManage.js.bin",
+     "service_literal": false,
+     "commands": [
+      "notifyParentControl"
+     ],
+     "events": []
+    },
+    {
+     "module": "apolloIndex.js.bin",
+     "service_literal": false,
+     "commands": [],
+     "events": [
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    },
+    {
+     "module": "appDetailPage.js.bin",
+     "service_literal": false,
+     "commands": [
+      "getControlMap",
+      "readyInstallApp"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId"
+     ]
+    },
+    {
+     "module": "appManager.js.bin",
+     "service_literal": false,
+     "commands": [
+      "getControlMap"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId"
+     ]
+    },
+    {
+     "module": "appUninstall.js.bin",
+     "service_literal": false,
+     "commands": [
+      "getControlMap",
+      "notifyParentControl"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId"
+     ]
+    },
+    {
+     "module": "mixins-e4681d65.js.bin",
+     "service_literal": false,
+     "commands": [],
+     "events": [
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    },
+    {
+     "module": "moduleManager-7ade7fb9.js.bin",
+     "service_literal": true,
+     "commands": [
+      "connectServer",
+      "pullSceneList",
+      "uploadFeatureInfo",
+      "getUserCenterControl",
+      "reportStudyTimeByInternetConnect",
+      "getModleControl",
+      "parentControlFinished",
+      "getControlMap",
+      "notifyParentControl",
+      "readyInstallApp",
+      "sendLoginMsg",
+      "sendLogoutMsg"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId",
+      "onControlNotify",
+      "onHasNewAppsPush",
+      "onHasPersonTutorNews",
+      "onAppStateChanged",
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    },
+    {
+     "module": "parentrcontrolManager-ea84c46d.js.bin",
+     "service_literal": false,
+     "commands": [],
+     "events": []
+    }
+   ]
+  },
+  {
+   "bucket": "L5-06",
+   "title": "语文同步学",
+   "appid": "8001660789649766",
+   "uses_manager": true,
+   "module_count": 1,
+   "service_literal_modules": [
+    "indexMixin-7c5d92d3.js.bin"
+   ],
+   "modules": [
+    {
+     "module": "indexMixin-7c5d92d3.js.bin",
+     "service_literal": true,
+     "commands": [
+      "connectServer",
+      "pullSceneList",
+      "uploadFeatureInfo",
+      "getUserCenterControl",
+      "reportStudyTimeByInternetConnect",
+      "getModleControl",
+      "parentControlFinished",
+      "getControlMap",
+      "notifyParentControl",
+      "readyInstallApp",
+      "sendLoginMsg",
+      "sendLogoutMsg"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId",
+      "onControlNotify",
+      "onHasNewAppsPush",
+      "onHasPersonTutorNews",
+      "onAppStateChanged",
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    }
+   ]
+  },
+  {
+   "bucket": "L5-12",
+   "title": "学习营",
+   "appid": "8001673244388308",
+   "uses_manager": true,
+   "module_count": 1,
+   "service_literal_modules": [
+    "ApolloHome-42fbf09e.js.bin"
+   ],
+   "modules": [
+    {
+     "module": "ApolloHome-42fbf09e.js.bin",
+     "service_literal": true,
+     "commands": [
+      "connectServer",
+      "pullSceneList",
+      "uploadFeatureInfo",
+      "getUserCenterControl",
+      "reportStudyTimeByInternetConnect",
+      "getModleControl",
+      "parentControlFinished",
+      "getControlMap",
+      "notifyParentControl",
+      "readyInstallApp",
+      "sendLoginMsg",
+      "sendLogoutMsg"
+     ],
+     "events": [
+      "onOperationChanged",
+      "onOperationChangedByAppId",
+      "onControlNotify",
+      "onHasNewAppsPush",
+      "onHasPersonTutorNews",
+      "onAppStateChanged",
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_note": "derived from sibling bucket atom_tables.json that already have a docs card (read-only); atom lexical hits, not runtime calls"
+}

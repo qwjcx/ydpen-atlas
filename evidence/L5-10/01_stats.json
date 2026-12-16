@@ -1,0 +1,191 @@
+{
+ "amr": {
+  "bytes": 127150,
+  "sha256": "7079c0630a18416299509a6467d6898844d1ae9b8c45c8ac18f18c01c1d14675"
+ },
+ "files": [
+  {
+   "path": "app.js.bin",
+   "bytes": 1444,
+   "sha256": "5f68dabde2416d5921a5308525542993c2f37f351b7214e2e2eb966441e59ba1"
+  },
+  {
+   "path": "index.js.bin",
+   "bytes": 1632,
+   "sha256": "0aca455071e4556adb4006093188dfddf6f7c3b7cf09f53872ddf17fc205fbb9"
+  },
+  {
+   "path": "libs/arm64-orange/libbusiness_record.so",
+   "bytes": 190360,
+   "sha256": "2d2a25e2badd9cf56f4e80473c710c125d133e6f1d39dfe772b71d96f707488c"
+  },
+  {
+   "path": "libs/arm64-orange/libjsapi_record.so",
+   "bytes": 206744,
+   "sha256": "5a1b1d078f562e126207f364229bbc1c14e26f991d5efb768e8467a0ed2fd81b"
+  },
+  {
+   "path": "manifest.json",
+   "bytes": 1280,
+   "sha256": "48cfcf8016a84e0a3551f00f55d4b3bb28a9c46be9079e4e653e7053dcd59431"
+  },
+  {
+   "path": "page.js.bin",
+   "bytes": 1333,
+   "sha256": "68af022630f218636bbf6017404a404f5de5155da0fb3eb28c183ce66c6150e8"
+  },
+  {
+   "path": "services/record-service.js.bin",
+   "bytes": 8291,
+   "sha256": "30aa91f3bb68b158e5607a69e0d7dac377e5b9701a3c34eea41fff5f928f201f"
+  }
+ ],
+ "ext": {
+  ".bin": [
+   4,
+   12700
+  ],
+  ".json": [
+   1,
+   1280
+  ],
+  ".so": [
+   2,
+   397104
+  ]
+ },
+ "top": {
+  "(root)": [
+   4,
+   5689
+  ],
+  "libs": [
+   2,
+   397104
+  ],
+  "services": [
+   1,
+   8291
+  ]
+ },
+ "zip": {
+  "members": 7,
+  "crc_errors": null,
+  "has_zip64": false,
+  "dup_names": 0,
+  "member_list": [
+   {
+    "name": "app.js.bin",
+    "size": 1444,
+    "compress_size": 831
+   },
+   {
+    "name": "index.js.bin",
+    "size": 1632,
+    "compress_size": 1004
+   },
+   {
+    "name": "manifest.json",
+    "size": 1280,
+    "compress_size": 513
+   },
+   {
+    "name": "page.js.bin",
+    "size": 1333,
+    "compress_size": 815
+   },
+   {
+    "name": "services/record-service.js.bin",
+    "size": 8291,
+    "compress_size": 3071
+   },
+   {
+    "name": "libs/arm64-orange/libbusiness_record.so",
+    "size": 190360,
+    "compress_size": 59851
+   },
+   {
+    "name": "libs/arm64-orange/libjsapi_record.so",
+    "size": 206744,
+    "compress_size": 60097
+   }
+  ]
+ },
+ "total_bytes": 411084,
+ "manifest_keys": [
+  "appName",
+  "version",
+  "appid",
+  "quickjs",
+  "meta",
+  "props",
+  "cert"
+ ],
+ "manifest": {
+  "appName": "录音服务",
+  "version": "2.8.10",
+  "appid": "8001670668055425",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "meta": {
+   "otaVersion": "4.8.6"
+  }
+ },
+ "props": {
+  "supportUnInstall": false,
+  "addDesktop": {
+   "coco_platform": false,
+   "almond_platform": false,
+   "x3s_platform": false,
+   "apollo_platform": false,
+   "plum_platform": false,
+   "melon_platform": false,
+   "exam_platform": false,
+   "olive_platform": false,
+   "hermes_platform": false,
+   "hermes_plus_platform": false,
+   "y06_platform": false
+  }
+ },
+ "cert": {
+  "count": 6,
+  "ok": 6,
+  "bad": [],
+  "missing": [],
+  "not_in_cert": [
+   "manifest.json"
+  ],
+  "cert_ext": {
+   ".bin": 4,
+   ".so": 2
+  },
+  "entries": {
+   "app.js.bin": {
+    "size": 1444,
+    "md5": "9778c6d9168df00bf249046a00109474"
+   },
+   "index.js.bin": {
+    "size": 1632,
+    "md5": "673d8cc5dabf4625fd74fa780a7b5827"
+   },
+   "page.js.bin": {
+    "size": 1333,
+    "md5": "d03832ec5a0976999495f2309909eb45"
+   },
+   "services/record-service.js.bin": {
+    "size": 8291,
+    "md5": "f784214cbc0c12381f8f0a557494dd39"
+   },
+   "libs/arm64-orange/libbusiness_record.so": {
+    "size": 190360,
+    "md5": "5e7f0a6133b01868f3266c5f63166f09"
+   },
+   "libs/arm64-orange/libjsapi_record.so": {
+    "size": 206744,
+    "md5": "6660ff6e9e75339f86b56e7a544f6a99"
+   }
+  }
+ }
+}

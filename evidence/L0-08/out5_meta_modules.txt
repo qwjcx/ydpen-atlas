@@ -1,0 +1,71 @@
+# L0-08 snapshot meta excerpt (source: fw_dump/meta/*, SNAP-2026-12-15)
+
+## modules.txt (wireless/BT subset)
+hci_uart 20480 1 - Live 0xffffffc000902000
+rfcomm 40960 2 - Live 0xffffffc0006f7000
+bluetooth 327680 27 hci_uart,rfcomm, Live 0xffffffc0007b5000
+bes2600 229376 0 - Live 0xffffffc000767000
+mac80211 348160 1 bes2600, Live 0xffffffc000711000
+libarc4 16384 1 mac80211, Live 0xffffffc00070c000
+cfg80211 258048 2 bes2600,mac80211, Live 0xffffffc0006b7000
+rfkill_rk 28672 1 bes2600, Live 0xffffffc0006aa000
+rfkill 20480 5 bluetooth,cfg80211,rfkill_rk, Live 0xffffffc00069f000
+
+## uname.txt (hostname redacted)
+Linux <host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+
+## cmdline.txt
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+## devices.txt
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 81 video4linux
+ 89 i2c
+116 alsa
+128 ptm
+136 pts
+180 usb
+189 usb_device
+216 rfcomm
+226 drm
+245 mpp_service
+246 usbmon
+247 bes2600_chrdev
+248 rpmb
+249 watchdog
+250 iio
+251 media
+252 rtc
+253 ttyFIQ
+254 gpiochip
+
+Block devices:
+  1 ramdisk
+  7 loop
+179 mmc
+259 blkext
+
+## device_tree_ls.txt (wireless nodes + relevant controllers)
+mmc@ff890000
+serial@ff670000
+wireless-bluetooth
+wireless-wlan
+
+## initd_ls.txt (relevant)
+total 136
+-rwxr-xr-x  1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x  1 root root   413 Apr 22  2026 S40load_modules
+-rwxr-xr-x  1 root root   617 Apr 22  2026 S41dhcpcd
+-rwxr-xr-x  1 root root   763 Apr 22  2026 S49ntp
+-rwxr-xr-x  1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x  1 root root   427 Apr 22  2026 S80dnsmasq

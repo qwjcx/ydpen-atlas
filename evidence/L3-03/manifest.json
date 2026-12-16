@@ -1,0 +1,318 @@
+{
+ "bucket": "L3-03",
+ "title": "libyddal 平台层（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "kind": "firmware binaries (not in repo)",
+  "rootfs_paths": [
+   "oem/YoudaoDictPen/output/libs/libyddal_*.so (16)",
+   "usr/lib/libydhal_*.so (5)"
+  ],
+  "bytes_total": 8102088,
+  "in_repo": false,
+  "note": "第三方固件库，公开证据包不收录二进制本体；sha256 21/21 与 inventory.json 一致（见 elf_meta.json）"
+ },
+ "toolchain": {
+  "local_python": "3.14.6 (Windows, stdlib only)",
+  "server_python": "3.12.3 (rootfs scan)"
+ },
+ "entries": [
+  {
+   "id": "E-decd43672648",
+   "sha256": "decd436726489ca69ebdf1a0437ad12e8ea67d5a7784b388debaa0df0402a958",
+   "path": "evidence/L3-03/README.md",
+   "bytes": 3024,
+   "description": "证据包说明（复现步骤、工具链、口径与限制）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2cc98d99374d",
+   "sha256": "2cc98d99374d158f947e370b33e53ee0e63428b65213410994377e3c563609d1",
+   "path": "evidence/L3-03/api_classes.tsv",
+   "bytes": 15847,
+   "description": "YDALAPI/YADAPTERAPI/YDALCOMMONAPI/YDALBASEAPI 类级导出统计",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0613e721f38e",
+   "sha256": "0613e721f38ef804eb5f2634d79f6dfb9e5bea134fa959c11f7e8518dc6b3457",
+   "path": "evidence/L3-03/api_inventory.py",
+   "bytes": 3456,
+   "description": "YDAL/YADAPTER/YDALCOMMON/YDALBASE 类清单与 HAL C 导出分组",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3800052f0c45",
+   "sha256": "3800052f0c45505c0921ca2785a8f3e63d051843dadd061f322cada0109bdd09",
+   "path": "evidence/L3-03/api_inventory.txt",
+   "bytes": 10677,
+   "description": "API 类清单、HAL C 导出分组、带 Instance 的类统计",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0da7e245ce6b",
+   "sha256": "0da7e245ce6b6ac659134d92ec2d755eae1d256388d1a7fa1bb7147bbbdc6db9",
+   "path": "evidence/L3-03/build_manifest.py",
+   "bytes": 4449,
+   "description": "生成本 manifest.json",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-16dbc43925b1",
+   "sha256": "16dbc43925b1b5150cc4b40ac1cb4a3e2971ff1a0609460ee7a7b3f2e29c5560",
+   "path": "evidence/L3-03/build_markers.py",
+   "bytes": 729,
+   "description": "扫描 .comment 中的 GCC 构建标记",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0be0ff962f3b",
+   "sha256": "0be0ff962f3b4dfc7b8e7b544988b4b11ce3bc7cd4c2d8f96ac9ea4b8af55a4e",
+   "path": "evidence/L3-03/build_markers.txt",
+   "bytes": 1240,
+   "description": "21 库 .comment GCC 构建标记（16 个 yddal 为 GCC 11.3.0，base_core 另含 9.3.0；5 个 ydhal 无）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-de181a154355",
+   "sha256": "de181a1543556eb8434b0e37f79743350e010580056edfc5edda2bb1183fb040",
+   "path": "evidence/L3-03/chain_excerpt.txt",
+   "bytes": 5894,
+   "description": "跨层符号调用链摘录：YDALAPI→YADAPTERAPI→yd_hal_*、YDALCOMMONAPI、YUbus*",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-88ff1b1542c9",
+   "sha256": "88ff1b1542c970cb503155f0b08e76d39fdd59771cf777aecd1b127cb9357555",
+   "path": "evidence/L3-03/chain_stats.py",
+   "bytes": 2638,
+   "description": "跨层符号调用链摘录与统计",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-66452dea88bc",
+   "sha256": "66452dea88bc79044aef95eb37371f74c8c089cba324d57b8d9e47f6c957a961",
+   "path": "evidence/L3-03/dep_graph.json",
+   "bytes": 15995,
+   "description": "21 库内部 128 条 DT_NEEDED 边、直接入边、外部消费者清单、扫描口径行",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d703e3079872",
+   "sha256": "d703e30798728863aa6056ac2892accdcbe348e80e35dcce1d057e1e7ca4568a",
+   "path": "evidence/L3-03/elf_audit.py",
+   "bytes": 7861,
+   "description": "ELF 解析与审计：PT_DYNAMIC/DT_NEEDED/SONAME/.dynsym，导出/导入全表与跨库符号边",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fabfcf50227e",
+   "sha256": "fabfcf50227e47b1ea6980d21ba963552f707c7aee5f21d2edb0cfec3f80dbbd",
+   "path": "evidence/L3-03/elf_meta.json",
+   "bytes": 63097,
+   "description": "21 库 ELF 元数据：sha256/大小/sections/SONAME/NEEDED/符号计数（无 RPATH/RUNPATH）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-debce3d0ef07",
+   "sha256": "debce3d0ef070a8085a56f49b93bd5951e32034c29f633bc2bd319c6963dcb52",
+   "path": "evidence/L3-03/exports_all.tsv",
+   "bytes": 3964833,
+   "description": "导出符号全表 17,685 行（lib/group/symbol/demangled/type/bind/size/value）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9a094956dd70",
+   "sha256": "9a094956dd705b673588e59c62c4d8a6570bceda2cb45b0af0c407c58781461d",
+   "path": "evidence/L3-03/extract_strings.py",
+   "bytes": 1908,
+   "description": "可打印字符串提取与主题筛选（ubus/sound/adapter/ydal/ipc）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-32fa81a0e588",
+   "sha256": "32fa81a0e5887cc22e022fc14ff906e4d0b9ffb840bf28c825031ccdda76dbb6",
+   "path": "evidence/L3-03/hal_exports.tsv",
+   "bytes": 11504,
+   "description": "5 个 libydhal 库的 C 导出全表（23/28/3/19/165）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-887cea881fcf",
+   "sha256": "887cea881fcf1c2a8a4d56e935e248929dd6b7aa9babfce8e3ec44949c13422b",
+   "path": "evidence/L3-03/imports_all.tsv",
+   "bytes": 322634,
+   "description": "未定义导入符号全表 3,589 行",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6a9e02816174",
+   "sha256": "6a9e02816174f1f05fe0d038389d6523668daf08ca39b32621509cdac182148a",
+   "path": "evidence/L3-03/lib_table.tsv",
+   "bytes": 3085,
+   "description": "21 库总表：字节/sha256/SONAME/NEEDED/导出/导入/内部被依赖/外部消费者数",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-93ebe9601651",
+   "sha256": "93ebe9601651a8ec762b7efc6ac490bda5d1cf8b77ae8f03d0495fb552ef96b5",
+   "path": "evidence/L3-03/namespaces.tsv",
+   "bytes": 573820,
+   "description": "每库导出命名空间前缀直方图",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b07d616ef83d",
+   "sha256": "b07d616ef83d2110617d4d9c6e6963a1059d1420bad438f2f5fcc175af3b2e15",
+   "path": "evidence/L3-03/probe_ydubus.py",
+   "bytes": 2102,
+   "description": "三个 ubus 垫片库（libydubus_sender/center、libubus）的导出与依赖探针",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c7fa50b92d44",
+   "sha256": "c7fa50b92d44f6afc48dfad01ff792bbe1a50301c0791fcf756a3a2c851ec2c7",
+   "path": "evidence/L3-03/revdeps_rootfs.tsv",
+   "bytes": 7869,
+   "description": "全 rootfs 反向依赖扫描结果：4035 普通文件 / 1063 ELF64 / 61 条命中（44 外部消费者）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a25d3db9e0ea",
+   "sha256": "a25d3db9e0eaa47ff69b2ce9813e2aebcfe5363911ea8fd5d6b09abbc4a05efa",
+   "path": "evidence/L3-03/server_revdep_scan.py",
+   "bytes": 1868,
+   "description": "服务器端全 rootfs DT_NEEDED 反向依赖扫描脚本（Python 3.12）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3bd2ebdddc75",
+   "sha256": "3bd2ebdddc7575640b3e319e634a1ca7cb7bc1f49cb382f5cf9decf6356928b1",
+   "path": "evidence/L3-03/strings_adapter.txt",
+   "bytes": 28863,
+   "description": "YADAPTERAPI/hal-* 字符串摘录（含脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-22d6243154bf",
+   "sha256": "22d6243154bf7c9e668f6d3578d98bdcf7806a69cf3ebbefc6da07fd5a10a216",
+   "path": "evidence/L3-03/strings_counts.tsv",
+   "bytes": 599,
+   "description": "每库可打印字符串数量",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-44a3392e1781",
+   "sha256": "44a3392e178164725432bd29f9ce6a5274331676ba3dae5d97ecf882170db38c",
+   "path": "evidence/L3-03/strings_ipc.txt",
+   "bytes": 3864,
+   "description": "共享内存/sem/ubus IPC 字符串摘录（含脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-93367d60df9a",
+   "sha256": "93367d60df9a8125fb5fb62bc86eb6af0c0975e5f81ecb6a071e1ca832462c5e",
+   "path": "evidence/L3-03/strings_sound.txt",
+   "bytes": 32907,
+   "description": "声音/录音/播放接口相关字符串摘录（含脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8f2aa424335a",
+   "sha256": "8f2aa424335ac3645026d808f8eb75dadb81a2f5e99056f12272d159f71237c2",
+   "path": "evidence/L3-03/strings_topics.json",
+   "bytes": 254234,
+   "description": "主题字符串命中（ubus/sound/adapter/ydal/ipc），每库最多 120 条",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8092422b0e8f",
+   "sha256": "8092422b0e8fa4c60d18087a11eb04117f0f875eccb176679d36a9388f6981fd",
+   "path": "evidence/L3-03/strings_ubus.txt",
+   "bytes": 3896,
+   "description": "ubus 主题字符串摘录（含脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-41e3af53a36d",
+   "sha256": "41e3af53a36dfa34b5095d8de5994fcacd8e6ea0bf0ae3f6ef5b05ac0be5dbd9",
+   "path": "evidence/L3-03/strings_yadapter_ns.txt",
+   "bytes": 28612,
+   "description": "YADAPTERAPI 命名空间字符串摘录（含脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-aef4084f3df0",
+   "sha256": "aef4084f3df0944f014efd17dd35fddb5b99d0a6cbac3c1be6fd5139e5022e22",
+   "path": "evidence/L3-03/strings_ydal.txt",
+   "bytes": 138610,
+   "description": "YDALAPI/YDALCOMMONAPI/YDALBASEAPI 字符串摘录（含脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dd3845eed126",
+   "sha256": "dd3845eed1268c05d8f7f8565516cd19150ce8c0224f89624ff1568b9e9e61c1",
+   "path": "evidence/L3-03/summarize.py",
+   "bytes": 3218,
+   "description": "依赖图、每库汇总表、命名空间直方图",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e46a531ebbd7",
+   "sha256": "e46a531ebbd7b65bc6ae75c89ed975f9109324fbc3bf297e34efc49ba9e0341d",
+   "path": "evidence/L3-03/sym_edges.json",
+   "bytes": 57299,
+   "description": "跨库符号解析边：68 对库、677 个符号引用（含符号清单）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c3bca8d1e738",
+   "sha256": "c3bca8d1e73816967711decfde3ccf4a9ac7e3aa0e6e9f0b9c27640daf8b425e",
+   "path": "evidence/L3-03/sym_edges.tsv",
+   "bytes": 47285,
+   "description": "跨库符号解析边的 TSV 摘要",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-52da2aff3eb1",
+   "sha256": "52da2aff3eb1031a3ee141e4ebd839026e4099895c764110d8eb5415d6f09f25",
+   "path": "evidence/L3-03/ydubus_shim.txt",
+   "bytes": 1586,
+   "description": "libydubus_sender/center 与 libubus 的 SONAME/NEEDED/导出探针记录（记录型，二进制未入库）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+# L2-03 运行态启动时序（本次采集开机，btime=1797344569，HZ=100 假设：t=starttime_ticks/100）
+# 来源：02_proc_shell.txt + 03_business_children.txt 的 /proc/<pid>/stat 第22字段（按 pid 去重）
+
+t(s)	ticks	pid	cmdline
+0.66	66	137	/usr/bin/guardian_run ubusd
+0.69	69	159	/usr/bin/guardian_run /usr/bin/runDictPen
+0.69	69	162	/bin/sh /usr/bin/runDictPen
+0.77	77	222	/usr/bin/miniapp
+2.03	203	322	/usr/bin/guardian_run /usr/bin/runSysconfigMgr
+2.03	203	323	/usr/bin/guardian_run /usr/bin/runSoundPlayer start
+2.03	203	325	/bin/sh /usr/bin/runSysconfigMgr
+2.03	203	326	/bin/sh /usr/bin/runSoundPlayer start
+2.07	207	343	/oem/YoudaoDictPen/output/SoundPlayer
+2.08	208	351	/usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO
+2.15	215	373	/usr/bin/guardian_run /usr/bin/runCapFrame
+2.15	215	379	/bin/sh /usr/bin/runCapFrame
+2.25	225	423	/usr/bin/guardian_run /usr/bin/runWpas
+2.25	225	424	/usr/bin/guardian_run /usr/bin/runWifiMgr
+2.25	225	427	/bin/sh /usr/bin/runWifiMgr
+2.25	225	428	/bin/sh /usr/bin/runWpas
+2.38	238	483	/usr/bin/CaptureFrame
+2.52	252	545	/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+2.73	273	618	/usr/bin/wifi-manager 1
+4.14	414	746	/usr/bin/guardian_run /usr/bin/runSoundRecord start
+4.14	414	748	/bin/sh /usr/bin/runSoundRecord start
+4.21	421	780	/oem/YoudaoDictPen/output/SoundRecord
+4.70	470	1036	/usr/bin/guardian_run /usr/bin/run_uevent_monitor
+4.70	470	1041	/bin/sh /usr/bin/run_uevent_monitor
+4.71	471	1050	/usr/bin/guardian_run /usr/bin/run_input_event_monitor
+4.71	471	1052	/bin/sh /usr/bin/run_input_event_monitor
+4.73	473	1057	/usr/bin/ueventmon
+4.73	473	1059	/usr/bin/guardian_run /usr/bin/runBluez
+4.73	473	1061	/bin/sh /usr/bin/runBluez
+4.74	474	1070	/usr/bin/input_subsytem_monitor
+4.75	475	1072	/usr/bin/guardian_run /usr/bin/runBlueAlsa
+4.75	475	1075	/bin/sh /usr/bin/runBlueAlsa
+4.77	477	1085	/usr/bin/guardian_run /usr/bin/runBtMgr
+4.77	477	1088	/bin/sh /usr/bin/runBtMgr
+4.79	479	1100	/usr/bin/guardian_run /usr/bin/runOtaMgr
+4.79	479	1106	/bin/sh /usr/bin/runOtaMgr
+4.86	486	1144	/usr/bin/ota_mgr
+4.87	487	1147	/usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+6.81	681	1591	hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+7.05	705	1623	/usr/libexec/bluetooth/bluetoothd -C -n -d -E
+7.21	721	1641	/usr/bin/bt-manager 0

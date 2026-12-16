@@ -1,0 +1,441 @@
+### FalconStack::startApp @0x2e1b40 size=8
+  [strs] 
+### FalconStack::startAppInternal @0x2e0a20 size=4368
+  [strs] '../../../framework/jquick_falcon/app/FalconStack.cpp' | 'appAnimation' | 'basic_string::append'
+  -> _ZN13BootTimeTrack8InstanceEv
+  -> _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6JQuick21exchangeAppidIfNeededERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon11FalconStack8instanceEv
+  -> _ZN6falcon11FalconStack10safeGetAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon11FalconStack13safeGetTopAppEv
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZN6falcon9FalconApp16setPreviousAppIdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZNK6falcon9FalconApp9isShowingEv
+  -> _ZN6falcon9FalconApp10launchPageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEESH_bl
+  -> _ZNK6falcon9FalconApp19isAttachedToNWindowEv
+  -> _ZNK6falcon9FalconApp7hasPageEv
+  -> _ZN6falcon9FalconApp12bringToFrontEv
+  -> jquick_get_current_time
+  -> _ZN6JQuick4JsonC1Ev
+  -> _ZN6JQuick14PackageManager8instanceEv
+  -> _ZN6falcon15FalconAppExtendC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb
+  -> _ZN6falcon9FalconApp10setDataDirERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon9FalconApp10setAppPathERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon9FalconApp12setSystemAppEb
+  -> _ZN6falcon9FalconApp10setVersionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon9FalconApp11setCategoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon9FalconApp11setNickNameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon9FalconApp8setPropsERKN6JQuick4JsonE
+  -> _ZN6falcon9FalconApp5startERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEE
+  -> _ZN6falcon9FalconApp16appAnimationTypeEv
+  -> _ZSt28__throw_bad_array_new_lengthv
+  -> _ZN7greenui6Window7addFlagEj
+  -> _ZN7greenui6Window10isFloatingEv
+  -> _ZSt17__throw_bad_allocv
+  -> _ZSt20__throw_length_errorPKc
+  -> _ZN6JQuick11PackageInfoD1Ev
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconStack::appCreated @0x2e0040 size=1624
+  [strs] 'AppLifecycle->appCreated:' | '*app' | '. ' | 'basic_string::append'
+  -> _ZN13BootTimeTrack8InstanceEv
+  -> _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l
+  -> _ZN6falconlsERSoRKNS_9FalconAppE
+  -> _ZNSo3putEc
+  -> _ZNSo5flushEv
+  -> jquick_mutex_lock
+  -> jquick_mutex_unlock
+  -> _ZN6JQuick18notifyAppLifecycleENS_14LifecycleStateERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZNKSt5ctypeIcE13_M_widen_initEv
+  -> _ZSt16__throw_bad_castv
+  -> _ZSt20__throw_length_errorPKc
+### FalconStack::closeApp @0x2dfdb0 size=480
+  [strs] 
+  -> _ZN6JQuick21exchangeAppidIfNeededERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon11FalconStack10safeGetAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon9FalconApp16appAnimationTypeEv
+  -> _ZN6falcon12ServiceStack8instanceEv
+  -> _ZN6falcon12ServiceStack14stopServiceAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZNK6falcon9FalconApp9getWindowEv
+  -> __dynamic_cast
+  -> _ZN6falcon13FalconVWindow16doCloseAnimationEv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconApp::start @0x326550 size=4556
+  [strs] '/app.js' | 'basic_string::append' | 'basic_string::_M_construct null not valid'
+  -> _ZN13BootTimeTrack8InstanceEv
+  -> _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZNK6falcon9FalconApp10getAppPathB5cxx11Ev
+  -> _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_
+  -> _ZN6falcon14FalconJSBridgeC1EPNS_9FalconAppE
+  -> _ZN6falcon14FalconJSBridge9createAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE
+  -> _ZSt20__throw_length_errorPKc
+  -> _ZSt19__throw_logic_errorPKc
+  -> __cxa_begin_catch
+  -> __cxa_rethrow
+  -> __cxa_end_catch
+### FalconApp::launchPage @0x327720 size=5528
+  [strs] 'index' | 'launchMode' | 'multi-instance' | '8001661999525016' | '8080222501178405' | '../../../framework/core/jquick_falcon/falcon/app/FalconApp.cpp' | 'appAnimation' | 'basic_string::_M_construct null not valid' | 'fade' | 'basic_string::append'
+  -> _ZN13BootTimeTrack8InstanceEv
+  -> _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc
+  -> _ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE4findERS7_
+  -> _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  -> _ZN6JQuick10WXInstance13newInstanceIdB5cxx11Ev
+  -> _ZN6falcon10FalconPageC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_PNS_9FalconAppEl
+  -> _ZNK6JQuick10WXInstance13getInstanceIdB5cxx11Ev
+  -> jquick_get_current_time
+  -> _ZN6JQuick10WXInstance16registerJSBridgeEPNS_8JSBridgeE
+  -> _ZN7greenui7NWindow12getDecorViewEv
+  -> _ZNK6JQuick10WXInstance18getRenderContainerEv
+  -> _ZNK6falcon9FalconApp10getAppPathB5cxx11Ev
+  -> _ZN6JQuick10WXInstance12setBundleUrlERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon14FalconJSBridge10createPageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE
+  -> _ZN6falcon18FalconPageAnimator19parseAnimationParamEPNS_10FalconPageERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  -> _ZN6falcon10FalconPage17getAnimationParamEv
+  -> _ZN6falcon18FalconPageAnimator10launchPageEPNS_10FalconPageES2_RK14AnimationParamb
+  -> _ZN6falcon9FalconApp5startERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEE
+  -> _ZNK6falcon10FalconPage7autoPopEv
+  -> _ZN7greenui4View16removeFromParentEv
+  -> _ZN6falcon10FalconPage9onDestroyEv
+  -> _ZN6JQuick10WXInstance7destroyEv
+  -> _ZN6falcon10FalconPage18saveAnimationParamERK14AnimationParam
+  -> _ZN6falcon10FalconPage12onNewOptionsERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEE
+  -> _ZSt19__throw_logic_errorPKc
+  -> _ZSt20__throw_length_errorPKc
+### FalconApp::closePage @0x324680 size=592
+  [strs] 
+  -> _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  -> _ZNK6JQuick10WXInstance13getInstanceIdB5cxx11Ev
+  -> _ZN6falcon9FalconApp13closePageByIdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE
+### FalconApp::closePageById @0x324260 size=1044
+  [strs] 
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZNK6JQuick10WXInstance13getInstanceIdB5cxx11Ev
+  -> _ZNK6JQuick10WXInstance18getRenderContainerEv
+  -> _ZN7greenui4View16removeFromParentEv
+  -> _ZN6falcon10FalconPage9onDestroyEv
+  -> _ZN6JQuick10WXInstance7destroyEv
+  -> _ZN7greenui7NWindow12getDecorViewEv
+  -> _ZN6falcon10FalconPage17getAnimationParamEv
+  -> _ZN6falcon18FalconPageAnimator7popPageEPNS_10FalconPageES2_RK14AnimationParam
+### FalconApp::popPage @0x323fe0 size=632
+  [strs] 
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZN7greenui7NWindow12getDecorViewEv
+  -> _ZNK6JQuick10WXInstance18getRenderContainerEv
+  -> _ZN6falcon10FalconPage17getAnimationParamEv
+  -> _ZN6falcon18FalconPageAnimator7popPageEPNS_10FalconPageES2_RK14AnimationParam
+### FalconApp::handleBackPress @0x324930 size=348
+  [strs] 'index'
+  -> _ZNK6falcon10FalconPage11supportBackEv
+  -> _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  -> _ZN6falcon10FalconPage13onBackPressedEv
+  -> _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc
+  -> _ZN6falcon9FalconApp7popPageEv
+### FalconApp::finish @0x320e50 size=16
+  [strs] 
+### FalconApp::onStart @0x325120 size=532
+  [strs] 'showApp'
+  -> _ZN6falcon14FalconJSBridge12execFalconJSERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN6JQuick4JsonESaISB_EE
+### FalconApp::onStop @0x325340 size=496
+  [strs] 'hideApp'
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZN6falcon14FalconJSBridge12execFalconJSERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN6JQuick4JsonESaISB_EE
+### FalconApp::onDestroy @0x320e60 size=608
+  [strs] 
+  -> _ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZN6falcon10FalconPage9onDestroyEv
+  -> _ZN6JQuick10WXInstance7destroyEv
+### FalconApp::onPageCreateFinish @0x320c60 size=4
+  [strs] 
+### FalconApp::bringToFront @0x323cd0 size=72
+  [strs] 
+### FalconApp::moveToBack @0x3248d0 size=80
+  [strs] 
+  -> _ZNK7greenui7NWindow9isShowingEv
+### FalconJSBridge::createApp @0x32c280 size=588
+  [strs] 
+  -> _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS8_S8_St4lessIS8_ESaISt4pairIS9_S8_EEEENS_2spIS2_EES8_SH_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESQ_RKT0_RKT1_RKT2_
+  -> _ZN6JQuick7Handler3runEPNS_4TaskE
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconJSBridge::onCreateApp @0x32d410 size=7180
+  [strs] '../../../framework/core/jquick_falcon/falcon/app/FalconJSBridge.cpp' | 'viewPort' | '$workspace' | '$dataDir' | '$appid' | '$_appInfo' | 'appId' | 'appPath' | '$_Falcon' | 'initAppContext' | '$falcon' | '$getTopApp' | 'app.js' | 'launchApp' | '__KEYFRAMES' | 'basic_string::_M_construct null not valid' | 'basic_string::append'
+  -> _ZN13BootTimeTrack8InstanceEv
+  -> _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> jquick_get_current_time
+  -> _ZNK6falcon9FalconApp10getAppPathB5cxx11Ev
+  -> _ZN6JQuick4JsonC1ERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES0_St4lessIS7_ESaISt4pairIKS7_S0_EEE
+  -> _ZNK6JQuick4Json4dumpERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> JS_ParseJSON
+  -> JS_Call
+  -> JS_GetPropertyStr
+  -> JS_ToFloat64
+  -> JS_SetContextOpaque
+  -> _ZN6falcon13JSTimerExtendC1Ev
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZN6falcon13JSTimerExtend4initEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon5JSApiC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon5JSApi4initEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon11JSNavigatorC1EPNS_9FalconAppE
+  -> _ZN6falcon11JSNavigator4initEP9JSContext
+  -> _ZN6falcon14JSModuleLoaderC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon14JSModuleLoader4initEP9JSContext
+  -> _ZN6falcon8JSCanvasC1Ev
+  -> _ZN6falcon8JSCanvas4initEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> JS_GetGlobalObject
+  -> JS_NewString
+  -> JS_SetPropertyStr
+  -> _ZNK6falcon9FalconApp10getDataDirB5cxx11Ev
+  -> JS_NewObject
+  -> JS_NewStringLen
+  -> _ZN6JQuick10WXJSBridge13globalContextEv
+  -> JS_NewCFunction2
+  -> _ZN6falcon12evalJSModuleEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_b
+  -> _ZN6JQuick4JsonC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base
+  -> _ZN6falcon18installJSBroadcastEP9JSContext7JSValue
+  -> _ZN6falcon17installServiceAPIEP9JSContext7JSValue
+  -> _ZN6falcon12JSValue2JSONEP9JSContext7JSValue
+  -> _ZNK6JQuick4Json11array_itemsEv
+  -> _ZNK6JQuick4Json12object_itemsB5cxx11Ev
+  -> _ZNK6JQuick4Json4typeEv
+  -> _ZN6falcon9FalconApp16registerKeyframeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_N6JQuick4JsonESt4lessIS6_ESaISt4pairIS7_SB_EEE
+  -> _ZN6falcon9FalconApp11setViewPortEf
+  -> __JS_FreeValue
+  -> _ZN6falcon18qjs_std_dump_errorEP9JSContext
+  -> _ZSt19__throw_logic_errorPKc
+  -> _ZSt20__throw_length_errorPKc
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconJSBridge::createPage @0x32c4d0 size=596
+  [strs] 
+  -> _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_RKSt3mapIS8_S8_St4lessIS8_ESaISt4pairIS9_S8_EEEENS_2spIS2_EES8_S8_SH_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESQ_RKT0_RKT1_RKT2_RKT3_
+  -> _ZN6JQuick7Handler3runEPNS_4TaskE
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconJSBridge::onCreatePage @0x32f020 size=2108
+  [strs] '../../../framework/core/jquick_falcon/falcon/app/FalconJSBridge.cpp' | '$falcon' | 'loadPage'
+  -> jquick_get_current_time
+  -> JS_GetGlobalObject
+  -> JS_GetPropertyStr
+  -> JS_NewStringLen
+  -> _ZN6JQuick4JsonC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base
+  -> _ZN6JQuick4JsonC1ERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES0_St4lessIS7_ESaISt4pairIKS7_S0_EEE
+  -> _ZNK6JQuick4Json4dumpERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> JS_ParseJSON
+  -> JS_NewObject
+  -> _ZN6falcon17init_page_modulesERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEP9JSContext7JSValue
+  -> JS_Call
+  -> __JS_FreeValue
+  -> _ZN6falcon18qjs_std_dump_errorEP9JSContext
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconJSBridge::unloadPage @0x32cce0 size=1140
+  [strs] 'unloadPage'
+  -> _ZN6JQuick4JsonC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorINS_4JsonESaISC_EEENS_2spIS2_EES8_SE_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESN_RKT0_RKT1_RKT2_
+  -> _ZN6JQuick7Handler3runEPNS_4TaskE
+  -> _ZN6JQuick10WXJSBridge9requestGCEv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconJSBridge::onDestroy @0x32c980 size=864
+  [strs] 'destroyApp'
+  -> _ZN6falcon14FalconJSBridge12execFalconJSERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN6JQuick4JsonESaISB_EE
+  -> _ZN6falcon13JSTimerExtend7releaseEv
+  -> _ZN6falcon5JSApi7releaseEv
+  -> _ZN6falcon11JSNavigator7releaseEv
+  -> _ZN6falcon14JSModuleLoader7releaseEv
+  -> _ZN6falcon8JSCanvas7releaseEv
+  -> _ZN6JQuick18getJQuickJSContextEP9JSContext
+  -> JS_SetContextOpaque
+  -> _ZN6JQuick10WXJSBridge9onDestroyEv
+### JSNavigator::init @0x33af20 size=580
+  [strs] 'navToApp' | '__NAVIGATOR' | 'closeApp' | 'navToPage' | 'closePageById' | 'closePageByName'
+  -> _ZN6falcon18JSNavigatorHandlerC1EPNS_11JSNavigatorE
+  -> JS_GetGlobalObject
+  -> JS_NewObject
+  -> JS_SetOpaque
+  -> JS_SetPropertyStr
+  -> JS_NewCFunction2
+### JSNavigatorHandler::wrap_navToApp @0x33b2f0 size=1412
+  [strs] '../../../framework/core/jquick_falcon/falcon/app/navigator/JSNavigator.cpp'
+  -> JS_ToCStringLen2
+  -> JS_FreeCString
+  -> jquick_get_current_time
+  -> _ZN6JQuick6Looper13getMainLooperEv
+  -> _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  -> _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEEES6_S6_SF_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESM_RKT0_RKT1_RKT2_
+  -> _ZN6JQuick7Handler3runEPNS_4TaskE
+  -> _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### JSNavigatorHandler::wrap_navToPage @0x33b880 size=1772
+  [strs] '../../../framework/core/jquick_falcon/falcon/app/navigator/JSNavigator.cpp'
+  -> _ZN6falcon14getJSNavigatorEP9JSContext
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> jquick_get_current_time
+  -> _ZN6JQuick6Looper13getMainLooperEv
+  -> _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  -> _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapISA_SA_St4lessISA_ESaISt4pairISB_SA_EEESL_lES4_SA_SJ_SJ_xEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESQ_RKT0_RKT1_RKT2_RKT3_RKT4_
+  -> _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  -> JS_ToCStringLen2
+  -> JS_FreeCString
+  -> _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### JSNavigatorHandler::wrap_closePageById @0x33bf70 size=1352
+  [strs] 
+  -> _ZN6falcon14getJSNavigatorEP9JSContext
+  -> JS_ToCStringLen2
+  -> JS_FreeCString
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZN6falcon9FalconApp16appAnimationTypeEv
+  -> _ZN6JQuick6Looper13getMainLooperEv
+  -> _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  -> _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES4_SA_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESH_RKT0_RKT1_RKT2_
+  -> _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### JSNavigatorHandler::wrap_closePageByName @0x33c4c0 size=1316
+  [strs] 
+  -> _ZN6falcon14getJSNavigatorEP9JSContext
+  -> JS_ToCStringLen2
+  -> JS_FreeCString
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZN6JQuick6Looper13getMainLooperEv
+  -> _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  -> _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES4_SA_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESH_RKT0_RKT1_RKT2_
+  -> _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### falcon::navToApp @0x33a5b0 size=4
+  [strs] 
+### falcon::navToPage @0x33a5c0 size=24
+  [strs] 
+### falcon::closePage @0x33ad00 size=240
+  [strs] 
+  -> _ZN6falcon9FalconApp9closePageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE
+  -> _ZN6falcon9FalconApp13closePageByIdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE
+### FalconPage::onNewOptions @0x334a50 size=2068
+  [strs] 'PageLifecycle->onNewOptions:' | '_app->getNickName()' | '. ' | '_pageName' | 'newPageOptions' | 'basic_string::_M_construct null not valid'
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l
+  -> _ZNK6falcon9FalconApp11getNickNameB5cxx11Ev
+  -> _ZNSo3putEc
+  -> _ZNSo5flushEv
+  -> _ZN6JQuick4JsonC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_
+  -> _ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base
+  -> _ZNKSt5ctypeIcE13_M_widen_initEv
+  -> _ZN6JQuick4JsonC1ERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES0_St4lessIS7_ESaISt4pairIKS7_S0_EEE
+  -> _ZN6falcon14FalconJSBridge12execFalconJSERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN6JQuick4JsonESaISB_EE
+  -> _ZSt19__throw_logic_errorPKc
+  -> _ZSt16__throw_bad_castv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+  -> __cxa_begin_catch
+  -> __cxa_rethrow
+  -> __cxa_end_catch
+### FalconPage::onCreateFinish @0x335c30 size=644
+  [strs] 'basic_string::_M_construct null not valid'
+  -> _ZN6JQuick10WXInstance14onCreateFinishEv
+  -> jquick_get_current_time
+  -> _ZN6falcon11Performance8instanceEv
+  -> _ZNK6falcon11Performance7isDebugEv
+  -> _ZNK6JQuick9Component11getChildrenEv
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZN6falcon11Performance21reportPagePerformanceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_li
+  -> _ZSt19__throw_logic_errorPKc
+### FalconPage::onStart @0x335270 size=1128
+  [strs] 'PageLifecycle->onStart:' | '_app->getNickName()' | '. ' | '_pageName'
+  -> _ZN6falcon10FalconPage13checkRotationEv
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l
+  -> _ZNK6falcon9FalconApp11getNickNameB5cxx11Ev
+  -> _ZNSo3putEc
+  -> _ZNSo5flushEv
+  -> _ZN6JQuick4JsonC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon14FalconJSBridge12execFalconJSERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN6JQuick4JsonESaISB_EE
+  -> _ZNKSt5ctypeIcE13_M_widen_initEv
+  -> _ZSt16__throw_bad_castv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconPage::onStop @0x3356f0 size=1128
+  [strs] 'PageLifecycle->onStop:' | '_app->getNickName()' | '. ' | '_pageName'
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l
+  -> _ZNK6falcon9FalconApp11getNickNameB5cxx11Ev
+  -> _ZNSo3putEc
+  -> _ZNSo5flushEv
+  -> _ZN6JQuick4JsonC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZN6falcon14FalconJSBridge12execFalconJSERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIN6JQuick4JsonESaISB_EE
+  -> _ZNKSt5ctypeIcE13_M_widen_initEv
+  -> _ZSt16__throw_bad_castv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconPage::onDestroy @0x3327a0 size=600
+  [strs] 'PageLifecycle->onDestroy:' | '_app->getNickName()' | '. ' | '_pageName'
+  -> _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  -> _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l
+  -> _ZNK6falcon9FalconApp11getNickNameB5cxx11Ev
+  -> _ZNSo3putEc
+  -> _ZNSo5flushEv
+  -> _ZN6JQuick10WXInstance10setContextEPv
+  -> _ZNKSt5ctypeIcE13_M_widen_initEv
+  -> _ZSt16__throw_bad_castv
+### FalconPage::onBackPressed @0x332a60 size=28
+  [strs] 
+### FalconPage::push @0x331980 size=8
+  [strs] 
+### FalconPage::pop @0x332fb0 size=260
+  [strs] 
+  -> _ZN6falcon9FalconApp13closePageByIdERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE
+### FalconPageAnimator::launchPage @0x336e60 size=612
+  [strs] 
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZN6falcon18FalconPageAnimator15loadInAnimationEPNS_10FalconPageEi
+  -> _ZNK6JQuick10WXInstance18getRenderContainerEv
+  -> _ZN7greenui4View16removeFromParentEv
+  -> _ZN7greenui4View8animatorEv
+  -> _ZN7greenui20ViewPropertyAnimator11setDurationEl
+  -> _ZN6falcon18FalconPageAnimator16loadOutAnimationEPNS_10FalconPageEi
+  -> _ZN7greenui20ViewPropertyAnimator5startEv
+  -> _ZN6JQuick4bindIMN6falcon18FalconPageAnimatorEFvbEPS2_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_RKT1_
+  -> _ZN7greenui20ViewPropertyAnimator11setCallbackEN6JQuick8FunctionIFvvEEE
+  -> _ZN6falcon10FalconPage9onDestroyEv
+  -> _ZN6JQuick10WXInstance7destroyEv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### FalconPageAnimator::popPage @0x3370d0 size=636
+  [strs] 
+  -> _ZN6falcon18FalconPageAnimator3endEv
+  -> _ZN6falcon18FalconPageAnimator16loadOutAnimationEPNS_10FalconPageEi
+  -> _ZNK6JQuick10WXInstance18getRenderContainerEv
+  -> _ZN7greenui4View8animatorEv
+  -> _ZN7greenui20ViewPropertyAnimator11setDurationEl
+  -> _ZN6falcon18FalconPageAnimator15loadInAnimationEPNS_10FalconPageEi
+  -> _ZN6JQuick4bindIMN6falcon18FalconPageAnimatorEFvbEPS2_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_RKT1_
+  -> _ZN7greenui20ViewPropertyAnimator11setCallbackEN6JQuick8FunctionIFvvEEE
+  -> _ZN7greenui4View16removeFromParentEv
+  -> _ZN6falcon10FalconPage9onDestroyEv
+  -> _ZN7greenui20ViewPropertyAnimator5startEv
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### JSPageInstance::onBackPressed @0x339e20 size=384
+  [strs] 
+  -> _ZN6JQuick4bindIMN6falcon14JSPageInstanceEFvvEPS2_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  -> _ZN6JQuick7Handler3runEPNS_4TaskE
+  -> _ZN6JQuick8REF_BASE5UNREFEv
+### JSPageInstance::onBackPressed2 @0x338cc0 size=400
+  [strs] 
+  -> JS_IsFunction
+  -> JS_Call
+  -> __JS_FreeValue
+  -> _ZSt28__throw_bad_array_new_lengthv
+  -> _ZSt17__throw_bad_allocv
+### JSAms::handleBackPressForJs @0x2e9240 size=20
+  [strs] 
+  -> _ZN7greenui13WindowManager8instanceEv
+### falcon::ParseFalconSchema @0x5f9a90 size=4768
+  [strs] 'falcon://' | '?' | 'basic_string::substr' | '%s: __pos (which is %zu) > this->size() (which is %zu)' | 'basic_string::_M_construct null not valid' | 'basic_string::basic_string'
+  -> _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEPKcmm
+  -> _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEcm
+  -> _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcmm
+  -> _ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_
+  -> _ZN6JQuick21exchangeAppidIfNeededERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  -> _ZSt24__throw_out_of_range_fmtPKcz
+  -> _ZSt19__throw_logic_errorPKc
+  -> __cxa_begin_catch
+  -> __cxa_rethrow
+  -> __cxa_end_catch

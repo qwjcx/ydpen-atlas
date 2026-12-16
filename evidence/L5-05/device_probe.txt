@@ -1,0 +1,40 @@
+# L5-05 设备只读探针记录（recorded）
+# 通道: ssh -i <key> -p 2222 root@<pen-ip> 'sh -s' < 本地脚本（只读命令；未写设备、未启停进程、未打开小程序）
+
+[1] 定位已安装树（find /userdisk /userdata -maxdepth 7 -type d -name 8001657592345846）
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846
+
+[2] 目录结构（ls -la <pkg>）
+drwxr-xr-x 4 root root 4096 Nov 16 20:39 .
+drwxr-xr-x 6 root root 4096 Nov 16 20:39 b
+drwxr-xr-x 2 root root 4096 Nov 27 19:33 data
+
+[3] b/ 文件统计（find <pkg>/b -type f | wc -l）
+139 files
+ext counts: 95 png, 41 bin, 2 so, 1 json
+subdirs: b, b/services, b/libs, b/assets, b/assets/images, b/images
+
+[4] b/libs（ls -la）
+-rw-r--r-- 1 root root 323320 Nov 16 20:39 libbusiness_appstore_1231442050.so
+-rw-r--r-- 1 root root 298728 Nov 16 20:39 libjsapi_appstoreIndependent_1231442050.so
+
+[5] data/（find <pkg>/data -type f | wc -l）
+0 files
+
+[6] b/manifest.json（wc -c + grep -o 关键字段）
+18915 bytes
+\"version\": \"2.23.1\"
+\"version\": \"20200705\"
+\"appName\": \"应用商店\"
+\"appid\": \"8001657592345846\"
+（本地解码后复核：cert 条目 143，顶层键 appName/version/appid/icon/quickjs/meta/props/cert；props.supportUnInstall=false、addDesktop 18 键、Icons 6 条，与预设包同构）
+
+[7] 其他命中（find /userdisk /userdata -iname '*8001657592345846*'）
+/userdisk/jsapi_dump/8001657592345846__libjsapi_appstoreIndependent_1231442050.so
+-rw-r--r-- 1 root root 298728 Dec 15 18:11
+md5 0002f5c8fd7df9e7d2cac0a1dc96e5fd
+
+[8] 已安装 b/services/appStore.js.bin 与 b/app.js.bin 经 base64 只读取回本地解析（未改笔上文件）：
+services/appStore.js.bin 1,923 B / 55 atoms（与预设包同构）；app.js.bin 62,870 B / 622 atoms（较预设 620 多 pages/marketing/detail.js 与 marketingDetail，版本 atom 2.23.1）
+
+[9] 说明：探针未找到运行中进程映射或应用日志；未启动应用，故运行态/时序未验证。

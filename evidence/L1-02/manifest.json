@@ -1,0 +1,247 @@
+{
+  "bucket": "L1-02",
+  "title": "cmdline与内核模块",
+  "rubric": "F",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-16",
+  "capture": {
+    "source": "fw_dump/meta (SNAP-2026-12-15 snapshot of device /proc and dmesg) + server extracted system_a rootfs (inventory-consistent)",
+    "device": "Linux 5.10.160 #6 SMP aarch64; Rockchip RK3562 ORANGE LP4 V10 Board",
+    "method": "本地离线解析 + 服务器解包树只读 cat/sed/grep/python3(ko_modinfo.py); 未写设备、未重跑热插拔实验",
+    "verification": "meta 文件与 fw_dump/SHA256SUMS 对勾一致；42 个 .ko sha256 在 inventory.json 与服务器文件一致"
+  },
+  "redaction": "主机名后缀→<suffix>；SoC serial→<soc-serial>；<pen-ip> 占位；不入库本机/服务器绝对路径与凭据；scripts/redact_check.py 扫描 0 命中。",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为文件整文件哈希；path 相对仓库根。",
+  "evidence": [
+    {
+      "id": "E-b57cd6e8b329",
+      "sha256": "b57cd6e8b329ba97fcee6934a6912a661c89242e3e8d5867ffe77c1c2f64a010",
+      "bytes": 3734,
+      "path": "evidence/L1-02/EVIDENCE.md",
+      "tier": "Tier 1",
+      "kind": "doc",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、文件清单、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-940e0188401d",
+      "sha256": "940e0188401d68c02da2eaca526c6edadb39492db39862b94f47c5ce44afc5b0",
+      "bytes": 2520,
+      "path": "evidence/L1-02/01_cmdline.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "cmdline.txt 原文 + 8 token 拆分 + dmesg L35 等值核对 + 分区/by-name + bootenv.sh 消费点"
+    },
+    {
+      "id": "E-7f4b6c20ff20",
+      "sha256": "7f4b6c20ff200afbf3a9c94cc78bdae4bce4b5ea25cbe2f5c9e34ee641c21291",
+      "bytes": 2628,
+      "path": "evidence/L1-02/02_proc_modules.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "/proc/modules 原文（42 行，编号）"
+    },
+    {
+      "id": "E-c00f5befd079",
+      "sha256": "c00f5befd0794f71be4fc985eb472678505f46d1a4ce6bcd8501f57fd227849e",
+      "bytes": 603,
+      "path": "evidence/L1-02/03_proc_devices.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "/proc/devices 原文（29 字符主设备 + 4 块主号）"
+    },
+    {
+      "id": "E-7c51622f692d",
+      "sha256": "7c51622f692d39706041883732b26e6a2ee4d3e1dbb2a7a2f0c5cc1c255d7aab",
+      "bytes": 1060,
+      "path": "evidence/L1-02/04_uname_version.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "uname -a、/proc/version、dmesg L2/L3；主机名后缀遮为 <suffix>"
+    },
+    {
+      "id": "E-64d338ed4d4b",
+      "sha256": "64d338ed4d4bfa6974f204f81bded0425b555bf348a714a0eed93dd27d9f8935",
+      "bytes": 1414,
+      "path": "evidence/L1-02/05_load_module.sh.txt",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "recorded",
+      "description": "/usr/bin/load_module.sh 原文（S40load_modules 调用）"
+    },
+    {
+      "id": "E-f7d392bda643",
+      "sha256": "f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc",
+      "bytes": 2316,
+      "path": "evidence/L1-02/06_s40network.txt",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "recorded",
+      "description": "/usr/bin/S40network 原文（wifi 模块加载与 no_dpd 分支）"
+    },
+    {
+      "id": "E-aa1216e69d57",
+      "sha256": "aa1216e69d57d973ac9f5b041c6d73758967ef88d59381427b5e7285254cc7a9",
+      "bytes": 1387,
+      "path": "evidence/L1-02/07_s01systeminit_excerpt.txt",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "recorded",
+      "description": "/etc/init.d/S01systeminit 606-650 行（early insmod hynitron_touch/dw9714/gc05a2）"
+    },
+    {
+      "id": "E-d5ee821d4e46",
+      "sha256": "d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba",
+      "bytes": 268,
+      "path": "evidence/L1-02/08_bootenv_sh.txt",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "recorded",
+      "description": "/etc/profile.d/bootenv.sh 原文（从 /proc/cmdline 取 slot_suffix）"
+    },
+    {
+      "id": "E-617241723fd0",
+      "sha256": "617241723fd048784b9941d5bd53932febe078c745709682aad519d1268ee207",
+      "bytes": 21498,
+      "path": "evidence/L1-02/09_ko_modinfo.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "42 个 .ko 的 size/sha256/.modinfo 全量（ko_modinfo.py 在服务器解包树只读解析）"
+    },
+    {
+      "id": "E-bf1a7bb438c9",
+      "sha256": "bf1a7bb438c976eee568f162c4fc4f1619cd8a3f25f4a0c79e3c4b2f81a18ed3",
+      "bytes": 4593,
+      "path": "evidence/L1-02/10_modules_table.tsv",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "/proc/modules × .ko × inventory 全表（42 行）"
+    },
+    {
+      "id": "E-df18be675707",
+      "sha256": "df18be675707ec9f0aba3006d4e11949fb6c1ed3bfdf13eabc61c65700b10691",
+      "bytes": 12801,
+      "path": "evidence/L1-02/11_dmesg_excerpts.txt",
+      "tier": "Tier 1",
+      "kind": "excerpt",
+      "replay": "recorded",
+      "description": "dmesg 原文摘录（保留原行号；SoC serial 遮为 <soc-serial>）"
+    },
+    {
+      "id": "E-cc2e1a92ea1c",
+      "sha256": "cc2e1a92ea1c28cfe082eec0314853ce78ba435f99e50d18aa913eda45bc3d44",
+      "bytes": 6193,
+      "path": "evidence/L1-02/12_analysis_summary.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "derived",
+      "description": "派生统计：模块集合对勾、load_module.sh 缺失 .ko、参数计数、dmesg 时间线、内置驱动探针行"
+    },
+    {
+      "id": "E-e0d666e9f395",
+      "sha256": "e0d666e9f395139d25a94cd72f4e423fbfb8ad27b2064a9f7c720d5a7c5623b9",
+      "bytes": 1642,
+      "path": "evidence/L1-02/13_rootfs_paths.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "rootfs 路径：lib->usr/lib、vendor->system、usr/lib/modules 空；get_pcba_version 脚本片段"
+    },
+    {
+      "id": "E-2d8a36711d6e",
+      "sha256": "2d8a36711d6ef1a4f99a5d5e9686fbe58edf663a9c6615613c735a62a645be7d",
+      "bytes": 3996,
+      "path": "evidence/L1-02/14_insmod_grep.txt",
+      "tier": "Tier 1",
+      "kind": "excerpt",
+      "replay": "recorded",
+      "description": "rootfs 脚本 insmod/rmmod/modprobe 引用摘录（根相对路径）"
+    },
+    {
+      "id": "E-95fdd0fd5138",
+      "sha256": "95fdd0fd5138b297eb6bfe8449df6875c4ee5ba0974e79a871c1017eaf31939e",
+      "bytes": 4435,
+      "path": "evidence/L1-02/15_mounts_dt_mem_df.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "recorded",
+      "description": "mounts/设备树顶层/meminfo/df 快照摘录（支撑 ro、serial@ff210000、内存与根文件系统占用）"
+    },
+    {
+      "id": "E-02b157cdec95",
+      "sha256": "02b157cdec95516c16343af143aab30b5faa334e7c2ce5e38e67b669c8b3e3f7",
+      "bytes": 758,
+      "path": "evidence/L1-02/16_bootimg_scan.txt",
+      "tier": "Tier 1",
+      "kind": "output",
+      "replay": "replayable",
+      "description": "boot_a.img 扫描输出：sha256、Linux version 5.10 偏移 5569346、IKCFG_ST 无命中"
+    },
+    {
+      "id": "E-7b95e06d7855",
+      "sha256": "7b95e06d785551d4e5c8fbaf816ebed867c712a27b3c4bae601ebfbbcc589584",
+      "bytes": 1045,
+      "path": "evidence/L1-02/scripts/probe_boot.py",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replayable",
+      "description": "boot_a.img 只读扫描脚本"
+    },
+    {
+      "id": "E-1ef4cd2e44a1",
+      "sha256": "1ef4cd2e44a1fb50d5a941d9ef22a2e81fa9bdc92e732da9cfc714dc531df5a0",
+      "bytes": 2025,
+      "path": "evidence/L1-02/scripts/ko_modinfo.py",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replayable",
+      "description": "远端只读解析 .ko .modinfo 的 Python 脚本"
+    },
+    {
+      "id": "E-cbc6b77c9323",
+      "sha256": "cbc6b77c9323c13741ce671d3ec2dc8bf81783afdaa29fdaa9f1054611c28e96",
+      "bytes": 17289,
+      "path": "evidence/L1-02/scripts/build_local_evidence.py",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replayable",
+      "description": "本地离线生成 01-04、09-12 的脚本"
+    },
+    {
+      "id": "E-1456429ee85e",
+      "sha256": "1456429ee85e530387cbef3fe5414172fcf994a3f302b267572cc940f65bd910",
+      "bytes": 1316,
+      "path": "evidence/L1-02/scripts/collect_remote.sh",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replayable",
+      "description": "远端采集命令（占位符化）"
+    },
+    {
+      "id": "E-1c47134b3ced",
+      "sha256": "1c47134b3ced727b9c0442d3f3acf005bb39135074fd0584164e7d398dcc4011",
+      "bytes": 4603,
+      "path": "evidence/L1-02/scripts/build_manifest.py",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replayable",
+      "description": "生成 manifest.json 的脚本"
+    },
+    {
+      "id": "E-faf74cf26874",
+      "sha256": "faf74cf2687439331d45ea8680ae4339900591539e6418870180a51dbf8f609e",
+      "bytes": 1073,
+      "path": "evidence/L1-02/scripts/redact_check.py",
+      "tier": "Tier 1",
+      "kind": "script",
+      "replay": "replayable",
+      "description": "L1-02 输出脱敏扫描脚本"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+file=appstore.amr bytes=1548882 sha256=dbf2356f3c6181bda997305b56bc31797a07f8fda1e5ef2ad2a67389df28ec8e
+members=135
+exts={"bin": 37, "json": 1, "png": 95, "so": 2}
+topdirs={"(root)": 38, "assets": 5, "images": 89, "libs": 2, "services": 1}
+dup_names=0 abs_or_dotdot=0 backslash=0 zip64=False testzip_bad=None
+manifest bytes=17683 sha256=23850121832451ac87c46aed48d4784c34a067727c48b78232b0e08acb1d5628
+manifest keys=appName,version,appid,icon,quickjs,meta,props,cert
+appName=应用商店 version=2.8.10 appid=8001657592345846 icon=app_icon.png
+quickjs={"version": "20200705", "bigNum": false} meta={"otaVersion": "4.8.6"}
+props keys=supportUnInstall,addDesktop,Icons
+props.supportUnInstall=False addDesktop keys=18 true=exam_platform,pear_platform,hermes_platform,hermes_plus_platform
+props.Icons entries=6
+cert entries=133 sum_size=2533844
+cert exts={"bin": 37, "png": 94, "so": 2}
+cert arm64_paths=libs/arm64-orange/libbusiness_appstore.so,libs/arm64-orange/libjsapi_appstoreIndependent.so
+cert_missing_in_zip=0 cert_size_md5_mismatch=0 cert_ok=133/133
+zip_members_not_in_cert=2: app_icon.png,manifest.json
+js_bin=37
+js_bin_bytes=874399
+png=95 png_bytes=1226214
+so=2 so_bytes=442160

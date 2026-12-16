@@ -1,0 +1,191 @@
+==date==
+Wed Dec 16 01:09:52 CST 2026
+==uname==
+Linux <host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+==pcba==
+RK3562_Orange_V0
+==ps==
+  545 root      0:00 /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  618 root      0:40 /usr/bin/wifi-manager 1
+ 1012 dhcpcd    0:00 dhcpcd: [manager] [ip4]
+ 1013 root      0:00 dhcpcd: [privileged proxy]
+ 1014 dhcpcd    0:00 dhcpcd: [network proxy]
+ 1016 dhcpcd    0:00 dhcpcd: [control proxy]
+ 1147 root      0:00 /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+ 1158 root      0:00 /usr/sbin/dnsmasq
+ 1591 root      0:00 hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+ 1623 root      0:00 /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+ 1641 root      0:00 /usr/bin/bt-manager 0
+==lsmod==
+hci_uart               20480  1 
+rfcomm                 40960  2 
+bluetooth             327680 27 hci_uart,rfcomm
+bes2600               229376  0 
+mac80211              348160  1 bes2600
+libarc4                16384  1 mac80211
+cfg80211              258048  2 bes2600,mac80211
+rfkill_rk              28672  1 bes2600
+rfkill                 20480  5 bluetooth,cfg80211,rfkill_rk
+==net==
+lo
+wlan0
+==dev==
+ls: cannot access '/dev/ttyUSB*': No such file or directory
+ls: cannot access '/dev/cdc*': No such file or directory
+crw-rw-rw- 1 root root 247,   0 Dec 15 22:22 /dev/bes2600
+crw-rw---- 1 root root  10, 242 Dec 15 22:22 /dev/rfkill
+crw-rw---- 1 root root   4,  65 Dec 15 22:22 /dev/ttyS1
+==rfkill==
+/sys/class/rfkill/rfkill0 name=bt_default type=bluetooth state=0
+/sys/class/rfkill/rfkill1 name=phy0 type=wlan state=1
+/sys/class/rfkill/rfkill2 name=hci0 type=bluetooth state=1
+==sdio==
+/sys/bus/sdio/devices/mmc1:0001:1 vendor=0xbe57 device=0x2002 class=0x00 driver=bes2600_wlan
+/sys/bus/sdio/devices/mmc1:0001:2 vendor=0xbe57 device=0x2002 class=0x00 driver=bes2600_wlan
+==bes_params==
+fw_type
+no_dpd
+/sys/module/bes2600/parameters/fw_type=0
+/sys/module/bes2600/parameters/no_dpd=1
+==chadev==
+216 rfcomm
+247 bes2600_chrdev
+==wlan_addr==
+60:7d:09:98:b4:1b
+up
+0x1003
+1000
+==iwconfig==
+wlan0     IEEE 802.11  ESSID:"<redacted>"
+          Mode:Managed  Frequency:5.22 GHz  Access Point: <ap-bssid>   
+          Bit Rate=135 Mb/s   Tx-Power=20 dBm   
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:on
+          Link Quality=60/70  Signal level=-50 dBm  
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:2  Invalid misc:0   Missed beacon:0
+
+==iw_info==
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 60:7d:09:98:b4:1b
+	ssid <redacted>
+	type managed
+	wiphy 0
+	channel 44 (5220 MHz), width: 40 MHz, center1: 5230 MHz
+	txpower 20.00 dBm
+==iw_link==
+Connected to <ap-bssid> (on wlan0)
+	SSID: <redacted>
+	freq: 5220
+	RX: 162726003 bytes (1543577 packets)
+	TX: 4084791500 bytes (5478129 packets)
+	signal: -50 dBm
+	rx bitrate: 65.0 MBit/s MCS 7
+	tx bitrate: 135.0 MBit/s MCS 6 40MHz short GI
+
+	bss flags:	short-slot-time
+	dtim period:	1
+	beacon int:	100
+==phy_bands==
+	Band 1:
+		Capabilities: 0x87e
+			HT20/HT40
+	Band 2:
+		Capabilities: 0x87e
+			HT20/HT40
+==ip_wlan0==
+2: wlan0    inet <redacted>/24 brd <redacted> scope global dynamic wlan0\       valid_lft 4384sec preferred_lft 3484sec
+==hci==
+hci0
+hci0:	Type: Primary  Bus: UART
+	BD Address: 44:33:C1:D2:FA:F1  ACL MTU: 1021:7  SCO MTU: 255:4
+	DOWN 
+	RX bytes:718 acl:0 sco:0 events:41 errors:0
+	TX bytes:446 acl:0 sco:0 commands:41 errors:0
+	Features: 0xbf 0xee 0xcd 0xfa 0xd8 0x3d 0x7b 0x87
+	Packet type: DM1 DM3 DM5 DH1 DH3 DH5 HV1 HV3 
+	Link policy: RSWITCH SNIFF 
+	Link mode: SLAVE ACCEPT 
+
+==btmgmt==
+Index list with 1 item
+hci0:	Primary controller
+	addr 44:33:C1:D2:FA:F1 version 11 manufacturer 688 class 0x000000
+	supported settings: powered connectable fast-connectable discoverable bondable link-security ssp br/edr hs le advertising secure-conn debug-keys privacy static-addr phy-configuration 
+	current settings: bondable ssp br/edr le secure-conn 
+	name YDPen:MEB0...
+	short name 
+==bt_proc==
+sleep
+btwrite
+lpm
+==lte_dev==
+ls: cannot access '/dev/ttyUSB*': No such file or directory
+ls: cannot access '/dev/ttyACM*': No such file or directory
+ls: cannot access '/dev/cdc-wdm*': No such file or directory
+ls: cannot access '/dev/wwan*': No such file or directory
+lo
+wlan0
+==lte_dmesg==
+==usb==
+==hal_bins==
+-rwxr-xr-x 1 root root 252160 Apr 22  2026 /usr/bin/bt-manager
+-rwxr-xr-x 1 root root   7329 Apr 22  2026 /usr/bin/bt_init.sh
+-rwxr-xr-x 1 root root  14408 Apr 22  2026 /usr/bin/hal-bt
+-rwxr-xr-x 1 root root  14528 Apr 22  2026 /usr/bin/hal-lte
+-rwxr-xr-x 1 root root  18840 Apr 22  2026 /usr/bin/hal-quectel
+-rwxr-xr-x 1 root root  14408 Apr 22  2026 /usr/bin/hal-wifi
+-rwxr-xr-x 1 root root  13656 Apr 22  2026 /usr/bin/ssid_change
+-rwxr-xr-x 1 root root  55720 Apr 22  2026 /usr/bin/wifi-manager
+3b444dab0aca9f231ec933a76183e037b6f30ec21254742dbccdb4a6346c6df5  /usr/bin/hal-wifi
+a25b7c6acdfc57bb9e036ce4fef3a82e1fb8717dbe1473c422161be57fdb92e8  /usr/bin/hal-bt
+391383acebce268e8e44d191b4d0506dbb4a99f190cc7811a67656823699d3e3  /usr/bin/hal-lte
+3a383ba03fa969b0d4c13cabfe285d9d367058fbf78648c9cca386e5aea5b7d9  /usr/bin/hal-quectel
+751e843b6cbedc3ed7ddaf5211f59b888d1c4228a22c903971844424a442aa8f  /usr/bin/hal-rtc
+==dnsmasq_fd==
+total 0
+lrwx------ 1 root root 64 Dec 16 00:51 0 -> /dev/null
+lrwx------ 1 root root 64 Dec 16 00:51 1 -> /dev/null
+l-wx------ 1 root root 64 Dec 16 00:51 10 -> pipe:[10340]
+lrwx------ 1 root root 64 Dec 16 00:51 11 -> socket:[10342]
+lrwx------ 1 root root 64 Dec 16 00:51 2 -> /dev/null
+lrwx------ 1 root root 64 Dec 16 00:51 3 -> /tmp/dnsmasq.leases
+lrwx------ 1 root root 64 Dec 16 00:51 4 -> socket:[2796]
+lrwx------ 1 root root 64 Dec 16 00:51 5 -> socket:[2797]
+lrwx------ 1 root root 64 Dec 16 00:51 6 -> socket:[2799]
+lrwx------ 1 root root 64 Dec 16 00:51 7 -> socket:[2800]
+lr-x------ 1 root root 64 Dec 16 00:51 8 -> anon_inode:inotify
+lr-x------ 1 root root 64 Dec 16 00:51 9 -> pipe:[10340]
+==wpa_cfg==
+-rw-r--r-- 1 root root 141 Apr 22  2026 /etc/wpa_supplicant.conf
+-rw-r--r-- 1 root root 429 Dec 15 22:22 /userdata/cfg/wpa_supplicant.conf
+-rw-r--r-- 1 root root 429 Dec 15 22:22 /userdata/cfg/wpa_supplicant.conf.bak
+6
+==data_cfg==
+-r-------- 1 root root 16384 Dec 12 10:19 bes2600_dpd.bin
+-r-------- 1 root root 16384 Dec 12 10:19 bes2600_dpd_golden.bin
+-rw-r--r-- 1 root root    11 Dec 12 10:19 bes2600_dpd_time
+-rw-r--r-- 1 root root   600 Dec 15 22:22 bes2600_factory.txt
+==firmware==
+-r-------- 1 root root  16384 Dec 12 10:19 /data/cfg/bes2600_dpd.bin
+-r-------- 1 root root  16384 Dec 12 10:19 /data/cfg/bes2600_dpd_golden.bin
+-rw-r--r-- 1 root root     11 Dec 12 10:19 /data/cfg/bes2600_dpd_time
+-rw-r--r-- 1 root root    600 Dec 15 22:22 /data/cfg/bes2600_factory.txt
+-rwxr-xr-x 1 root root  16384 Apr 22  2026 /usr/lib/firmware/bes2600_dpd.bin
+-rw-r--r-- 1 root root    549 Apr 22  2026 /usr/lib/firmware/bes2600_factory.txt
+-rw-r--r-- 1 root root 162312 Apr 22  2026 /usr/lib/firmware/best2002_fw_boot_sdio.bin
+-rw-r--r-- 1 root root 162312 Apr 22  2026 /usr/lib/firmware/best2002_fw_boot_sdio.bin
+-rw-r--r-- 1 root root 250076 Apr 22  2026 /usr/lib/firmware/best2002_fw_sdio.bin
+-rw-r--r-- 1 root root 250076 Apr 22  2026 /usr/lib/firmware/best2002_fw_sdio.bin
+-rw-r--r-- 1 root root 132704 Apr 22  2026 /usr/lib/firmware/best2002_fw_sdio_btrf.bin
+-rw-r--r-- 1 root root 132704 Apr 22  2026 /usr/lib/firmware/best2002_fw_sdio_btrf.bin
+-rw-r--r-- 1 root root 217960 Apr 22  2026 /usr/lib/firmware/best2002_fw_sdio_nosignal.bin
+-rw-r--r-- 1 root root 217960 Apr 22  2026 /usr/lib/firmware/best2002_fw_sdio_nosignal.bin
+==service_files==
+-rwxr-xr-x 1 root root 413 Apr 22  2026 /etc/init.d/S40load_modules
+-rwxr-xr-x 1 root root 617 Apr 22  2026 /etc/init.d/S41dhcpcd
+-rwxr-xr-x 1 root root 427 Apr 22  2026 /etc/init.d/S80dnsmasq
+==end==

@@ -1,0 +1,12 @@
+L5-25 依赖图（require 边：atom 以 ./ 开头且以 .js 结尾 → <name>.js.bin）
+nodes=5 edges=2 roots=['app.js.bin', 'index.js.bin', 'page.js.bin', 'useGuidePage.js.bin'] indegree={'BackButton-e1e6dce0.js.bin': 2} dangling=[]
+裸 ./ atom（不构成边）: [['app.js.bin', './']]
+BackButton-e1e6dce0.js.bin  bytes=15660 atoms=190 sha256=14cf3ed43baa62ea6ad6c47aaccf466652a161b905182578c42e5732645addaa  requires=[]
+app.js.bin  bytes=8650 atoms=87 sha256=ecc3ab05705e3beec3a47a9403d931dac99b15510b478c7a085be104835385f5  requires=[]
+index.js.bin  bytes=313991 atoms=1739 sha256=02f803ff95dcb3556a9eecbdc372cef1e1f264d8b742141ab7f47577f0aef7fe  requires=['BackButton-e1e6dce0.js.bin']
+page.js.bin  bytes=5084 atoms=86 sha256=4ff4cf86d97d8c09c2bf86150f7d2052f91f0c6a6d33490b2d67780295b42972  requires=[]
+useGuidePage.js.bin  bytes=19349 atoms=247 sha256=dc38cae4454150b24221f006a431218ce2e8f9558fa11a7adb046f1370b0d4d9  requires=['BackButton-e1e6dce0.js.bin']
+
+require atom 明细:
+  index.js.bin  --./BackButton-e1e6dce0.js-->  BackButton-e1e6dce0.js.bin
+  useGuidePage.js.bin  --./BackButton-e1e6dce0.js-->  BackButton-e1e6dce0.js.bin

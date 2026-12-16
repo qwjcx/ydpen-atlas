@@ -1,0 +1,119 @@
+{
+ "ca_bundles": [
+  {
+   "path": "etc/ssl/certs/ca-certificates.crt",
+   "bytes": 233394,
+   "sha256": "21ee2f40f0f19bb2cb7eb339a6c459a3621c5395741f657f44d68c99e7118aa4",
+   "cert_begin_count": 148
+  },
+  {
+   "path": "oem/YoudaoDictPen/output/libs/cacert.pem",
+   "bytes": 222477,
+   "sha256": "6ed95025fba2aef0ce7b647607225745624497f876d74ef6ec22b26e73e9de77",
+   "cert_begin_count": 140
+  }
+ ],
+ "path_string_refs_in_elf": {
+  "oem/YoudaoDictPen/output/libs/cacert.pem": [
+   "oem/YoudaoDictPen/output/libs/libytts.so"
+  ],
+  "etc/ssl/certs/ca-certificates.crt": [
+   "usr/lib/libgnutls.so.30.30.0"
+  ],
+  "etc/pubkey.pem": [
+   "usr/lib/libydhal_devices.so"
+  ]
+ },
+ "public_key": {
+  "path": "etc/pubkey.pem",
+  "bytes": 272,
+  "sha256": "e2efbfdea82e535a52f62565b561c0baeadc4c52d3ce80eb8dd39b31835fb9c7",
+  "pem_label": "BEGIN PUBLIC KEY",
+  "der_bytes": 162,
+  "der_head_hex": "30819f300d06092a864886f70d010101",
+  "referenced_by_elf": [
+   "usr/lib/libydhal_devices.so"
+  ],
+  "openssl_key_type": "RSA",
+  "openssl_bits": 1024
+ },
+ "ssh_host_keys": {
+  "count_private": 4,
+  "count_public": 4,
+  "items": [
+   {
+    "name": "ssh_host_dsa_key",
+    "bytes": 668,
+    "is_private": true
+   },
+   {
+    "name": "ssh_host_dsa_key.pub",
+    "bytes": 604,
+    "is_private": false
+   },
+   {
+    "name": "ssh_host_ecdsa_key",
+    "bytes": 227,
+    "is_private": true
+   },
+   {
+    "name": "ssh_host_ecdsa_key.pub",
+    "bytes": 176,
+    "is_private": false
+   },
+   {
+    "name": "ssh_host_ed25519_key",
+    "bytes": 411,
+    "is_private": true
+   },
+   {
+    "name": "ssh_host_ed25519_key.pub",
+    "bytes": 96,
+    "is_private": false
+   },
+   {
+    "name": "ssh_host_rsa_key",
+    "bytes": 1675,
+    "is_private": true
+   },
+   {
+    "name": "ssh_host_rsa_key.pub",
+    "bytes": 396,
+    "is_private": false
+   }
+  ],
+  "contents_exported": false
+ },
+ "etc_ssl_private_entries": 0,
+ "apk_files": 0,
+ "amr_presets": {
+  "manifests": 39,
+  "top_level_keys": {
+   "appName": 39,
+   "version": 39,
+   "appid": 39,
+   "icon": 29,
+   "quickjs": 39,
+   "meta": 39,
+   "props": 39,
+   "cert": 39
+  },
+  "manifests_with_signature_like_key": 0,
+  "cert_value_key_sets": {
+   "md5,size": 17170
+  },
+  "cert_entry_sample": {
+   "entry_key": "264-ce55fb32.js.bin",
+   "value_keys": [
+    "md5",
+    "size"
+   ]
+  }
+ },
+ "notes": [
+  "FIT signature subnodes and AVB footer probe: see 04_fit_images.json",
+  "SSH host key contents intentionally not read/exported"
+ ],
+ "elf_scanned": 1069,
+ "unreadable": []
+}

@@ -1,0 +1,514 @@
+{
+ "routes": [
+  {
+   "route": "pages/index/index.js",
+   "module": "index"
+  },
+  {
+   "route": "pages/page/cloudDiskDownloadTaskPage.js",
+   "module": "downloadTaskPage"
+  },
+  {
+   "route": "pages/page/myCloudDiskOnlineAndLocalPage.js",
+   "module": "myCloudDiskOnlineAndLocalPage"
+  },
+  {
+   "route": "pages/page/apollo/cloudDiskShareCodePage.vue",
+   "module": "cloudDiskShareCodePage"
+  },
+  {
+   "route": "pages/page/apollo/ApolloFullInputPage.vue",
+   "module": "ApolloFullInputPage"
+  },
+  {
+   "route": "pages/page/cloudDiskSharePreviewPage.js",
+   "module": "cloudDiskSharePreviewPage"
+  },
+  {
+   "route": "pages/page/cloudDiskCommunityListPage.js",
+   "module": "cloudDiskCommunityListPage"
+  },
+  {
+   "route": "pages/page/subscribedResourcesPage.js",
+   "module": "subscribedResourcesPage"
+  },
+  {
+   "route": "pages/page/cloudDiskSelectGradePage.js",
+   "module": "cloudDiskSelectGradePage"
+  },
+  {
+   "route": "pages/page/cloudDiskSearchPage.js",
+   "module": "cloudDiskSearchPage"
+  },
+  {
+   "route": "pages/page/cloudDiskCollectText.js",
+   "module": "cloudDiskCollectText"
+  },
+  {
+   "route": "pages/page/apollo/cloudDiskDescriptionPage.vue",
+   "module": "cloudDiskDescriptionPage"
+  },
+  {
+   "route": "pages/page/apollo/downloadTaskPage.vue",
+   "module": "apolloDownloadTaskPage"
+  },
+  {
+   "route": "pages/page/CleanUp.js",
+   "module": "cleanUp"
+  }
+ ],
+ "modules": {
+  "index": {
+   "atoms": 45,
+   "wide": 0,
+   "refs": [
+    "dictpenIndex-3e0ddff2",
+    "index-69bbc4ee",
+    "vIndex-9e41a3db",
+    "y05Index-072846c5"
+   ],
+   "themes": [
+    "theme-almond",
+    "theme-coco",
+    "theme-exam",
+    "theme-melon",
+    "theme-olive",
+    "theme-pear",
+    "theme-pineapple",
+    "theme-plum",
+    "theme-popcorn",
+    "theme-x3s",
+    "theme-y02-1",
+    "theme-y05",
+    "theme-y06"
+   ],
+   "hooks": [
+    "Page",
+    "created",
+    "onHide",
+    "onLoad",
+    "onNewOptions",
+    "onShow",
+    "onUnload"
+   ],
+   "jsapi_atoms": []
+  },
+  "downloadTaskPage": {
+   "atoms": 36,
+   "wide": 0,
+   "refs": [
+    "apolloDownloadTaskPage",
+    "downloadTaskPage-ccd2b3ed",
+    "vScreenDownloadTaskPage-69df98c1",
+    "vScreenDownloadTaskPage-c4fd58d9"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "created"
+   ],
+   "jsapi_atoms": []
+  },
+  "myCloudDiskOnlineAndLocalPage": {
+   "atoms": 45,
+   "wide": 0,
+   "refs": [
+    "myCloudDiskOnlineAndLocalPage-7bb864c2",
+    "myCloudDiskOnlineAndLocalPage-a9e81b0c",
+    "vScreenOnlineAndLocalPage-3c5f4b72",
+    "vScreenOnlineAndLocalPage-a2b616e3"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "Page",
+    "created",
+    "onHide",
+    "onLoad",
+    "onNewOptions",
+    "onShow",
+    "onUnload"
+   ],
+   "jsapi_atoms": []
+  },
+  "cloudDiskShareCodePage": {
+   "atoms": 389,
+   "wide": 2,
+   "refs": [
+    "PageBackground-d187712a",
+    "cloudDiskShareManager-35afca5c",
+    "learningCenterManager-02213945",
+    "logManager-ae4935c9"
+   ],
+   "themes": [
+    "theme-almond",
+    "theme-apollo",
+    "theme-coco",
+    "theme-exam",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-melon",
+    "theme-olive",
+    "theme-pear",
+    "theme-pineapple",
+    "theme-plum",
+    "theme-popcorn",
+    "theme-y02-1",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07",
+    "theme-y08",
+    "theme-y09",
+    "theme-y09p",
+    "theme-y11"
+   ],
+   "hooks": [
+    "created",
+    "mounted"
+   ],
+   "jsapi_atoms": [
+    "addHasSharedMap",
+    "getCloudDiskCreateShareCode"
+   ]
+  },
+  "ApolloFullInputPage": {
+   "atoms": 380,
+   "wide": 11,
+   "refs": [
+    "Constant-489d8b4b",
+    "DataLoading-831924a1",
+    "NewToolButton-24217f28",
+    "PageBackground-d187712a",
+    "cloudDiskShareManager-35afca5c",
+    "globalManager-842ef7f6"
+   ],
+   "themes": [
+    "theme-almond",
+    "theme-apollo",
+    "theme-coco",
+    "theme-exam",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-melon",
+    "theme-olive",
+    "theme-pear",
+    "theme-pineapple",
+    "theme-plum",
+    "theme-popcorn",
+    "theme-y02-1",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07",
+    "theme-y08",
+    "theme-y09",
+    "theme-y09p",
+    "theme-y11"
+   ],
+   "hooks": [
+    "mounted"
+   ],
+   "jsapi_atoms": [
+    "getCloudDiskFromSharePreviewColumnList"
+   ]
+  },
+  "cloudDiskSharePreviewPage": {
+   "atoms": 35,
+   "wide": 0,
+   "refs": [
+    "cloudDiskSharePreviewPage-020da35c",
+    "cloudDiskSharePreviewPage-fc693112",
+    "vScreenSharePreviewPage-fb576781"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "created"
+   ],
+   "jsapi_atoms": []
+  },
+  "cloudDiskCommunityListPage": {
+   "atoms": 48,
+   "wide": 0,
+   "refs": [
+    "cloudDiskCommunityListPage-40e4c4fc",
+    "cloudDiskCommunityListPage-4cd0b5d5",
+    "vScreenCommunityListPage-8430c878",
+    "vScreenCommunityListPage-e5e06a94"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "Page",
+    "created",
+    "onHide",
+    "onLoad",
+    "onNewOptions",
+    "onShow",
+    "onUnload"
+   ],
+   "jsapi_atoms": []
+  },
+  "subscribedResourcesPage": {
+   "atoms": 45,
+   "wide": 0,
+   "refs": [
+    "subscribedResourcesPage-3f431d4e",
+    "subscribedResourcesPage-e03ce662",
+    "vScreenSubscribedPage-0ef0347e",
+    "vScreenSubscribedPage-e650e875"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "Page",
+    "created",
+    "onHide",
+    "onLoad",
+    "onNewOptions",
+    "onShow",
+    "onUnload"
+   ],
+   "jsapi_atoms": []
+  },
+  "cloudDiskSelectGradePage": {
+   "atoms": 35,
+   "wide": 0,
+   "refs": [
+    "cloudDiskSelectGradePage-097e61a6",
+    "cloudDiskSelectGradePage-74a583de",
+    "vScreenSelectGradePage-798c5910"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "created"
+   ],
+   "jsapi_atoms": []
+  },
+  "cloudDiskSearchPage": {
+   "atoms": 35,
+   "wide": 0,
+   "refs": [
+    "CloudDiskSearchPage-88721868",
+    "cloudDiskSearchPage-66498bd8",
+    "vScreenSearchPage-5e8b04ea"
+   ],
+   "themes": [
+    "theme-apollo",
+    "theme-coco",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07"
+   ],
+   "hooks": [
+    "created"
+   ],
+   "jsapi_atoms": []
+  },
+  "cloudDiskCollectText": {
+   "atoms": 29,
+   "wide": 0,
+   "refs": [
+    "cloudDiskCollectText-e29979cc"
+   ],
+   "themes": [
+    "theme-coco",
+    "theme-y03",
+    "theme-y05",
+    "theme-y07"
+   ],
+   "hooks": [
+    "created"
+   ],
+   "jsapi_atoms": []
+  },
+  "cloudDiskDescriptionPage": {
+   "atoms": 152,
+   "wide": 3,
+   "refs": [
+    "CloudDiskNewTitleBar-0857cd09",
+    "NewToolButton-24217f28",
+    "PageBackground-d187712a",
+    "VerticalScroller-2736f438",
+    "cloudDiskContent-ac5eac5c"
+   ],
+   "themes": [
+    "theme-almond",
+    "theme-apollo",
+    "theme-coco",
+    "theme-exam",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-melon",
+    "theme-olive",
+    "theme-pear",
+    "theme-pineapple",
+    "theme-plum",
+    "theme-popcorn",
+    "theme-y02-1",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07",
+    "theme-y08",
+    "theme-y09",
+    "theme-y09p",
+    "theme-y11"
+   ],
+   "hooks": [
+    "mounted"
+   ],
+   "jsapi_atoms": []
+  },
+  "apolloDownloadTaskPage": {
+   "atoms": 246,
+   "wide": 2,
+   "refs": [
+    "BottomApolloTip-12a3eca0",
+    "CancelPopDialog-bb0530dc",
+    "CloudDiskNewTitleBar-0857cd09",
+    "Constant-489d8b4b",
+    "DataLoading-831924a1",
+    "NewToolButton-24217f28",
+    "PageBackground-d187712a",
+    "VerticalScroller-2736f438",
+    "cloudDiskCommonUtils-1eb70079",
+    "cloudDiskContent-ac5eac5c",
+    "cloudDiskDownloadTaskPage-6dc9691f",
+    "cloudDiskManager-4a661aa1",
+    "globalManager-842ef7f6",
+    "index-3244a59e",
+    "logManager-ae4935c9",
+    "mask-img-56fcd1b9",
+    "userCenterManager-35f48c24",
+    "wifiManager-bb9a0645"
+   ],
+   "themes": [
+    "theme-almond",
+    "theme-apollo",
+    "theme-coco",
+    "theme-exam",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-melon",
+    "theme-olive",
+    "theme-pear",
+    "theme-pineapple",
+    "theme-plum",
+    "theme-popcorn",
+    "theme-y02-1",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07",
+    "theme-y08",
+    "theme-y09",
+    "theme-y09p",
+    "theme-y11"
+   ],
+   "hooks": [],
+   "jsapi_atoms": []
+  },
+  "cleanUp": {
+   "atoms": 288,
+   "wide": 6,
+   "refs": [
+    "BackToolButton-372d3be2",
+    "BaseToolIcon-400b764e",
+    "PageBackground-d187712a",
+    "ToolButton-40f6e8c3",
+    "TwoButtonsDialog-b9705135",
+    "back_y03-5435453e",
+    "cloudDiskManager-4a661aa1"
+   ],
+   "themes": [
+    "theme-almond",
+    "theme-apollo",
+    "theme-coco",
+    "theme-exam",
+    "theme-hermes",
+    "theme-hermes-plus",
+    "theme-melon",
+    "theme-olive",
+    "theme-pear",
+    "theme-pineapple",
+    "theme-plum",
+    "theme-popcorn",
+    "theme-y02-1",
+    "theme-y03",
+    "theme-y05",
+    "theme-y06",
+    "theme-y07",
+    "theme-y08",
+    "theme-y09",
+    "theme-y09p",
+    "theme-y11"
+   ],
+   "hooks": [
+    "Page",
+    "mounted",
+    "onHide",
+    "onLoad",
+    "onNewOptions",
+    "onShow",
+    "onUnload"
+   ],
+   "jsapi_atoms": [
+    "cleanUp"
+   ]
+  }
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "bucket": "L3-01",
+ "title": "libfalcon（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "libfalcon.so",
+  "device_path": "/usr/lib/libfalcon.so",
+  "local_ref": "libs/libfalcon.so",
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "bytes": 10559696,
+  "in_repo": false,
+  "note": "第三方固件库，公开仓库不收录二进制本体"
+ },
+ "toolchain": {
+  "python": "3.14.6",
+  "capstone": "5.0.7 (vendored, optional for inline decode)"
+ },
+ "entries": [
+  {
+   "id": "E-79c443642f1e",
+   "sha256": "79c443642f1e9c7564b8c98f2e0b001212d6b53389e2f91f032ea7aa07165f86",
+   "path": "evidence/L3-01/README.md",
+   "bytes": 12029,
+   "description": "证据包说明（复现命令、摘录、限制、脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b4bba20d1edd",
+   "sha256": "b4bba20d1eddd4bfeadcb5eb278d9665691ec4243a037b4cef3e610f7dc7af11",
+   "path": "evidence/L3-01/analyze_libfalcon.py",
+   "bytes": 14498,
+   "description": "主脚本：ELF 解析 + dynsym 分组 + 字符串定点扫描",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d39b5e79e992",
+   "sha256": "d39b5e79e992305047ed1cbf980cd507444b31b29f5ded14f955a553c85474f9",
+   "path": "evidence/L3-01/build_jsapi_table.py",
+   "bytes": 957,
+   "description": "由历史 inventory 生成 jsapi_table.json",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6f621fd57f07",
+   "sha256": "6f621fd57f07c4dc6af3857dd7c5ab777588698a1cbbb492ba7a8d7391c76a4d",
+   "path": "evidence/L3-01/build_manifest.py",
+   "bytes": 4243,
+   "description": "生成本 manifest.json",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-24822012acd4",
+   "sha256": "24822012acd40dbb17115ad2e391046037405157693c818027b4956c1ec5b9b2",
+   "path": "evidence/L3-01/callgraph_excerpt.py",
+   "bytes": 3458,
+   "description": "BL 调用目标解析脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b305e443ddfd",
+   "sha256": "b305e443ddfd2b20d60d3de064d50205ae5b7b35caba5461ad2cada8a9a4a565",
+   "path": "evidence/L3-01/cs_refs.py",
+   "bytes": 4164,
+   "description": "Capstone 单函数字符串引用解码器",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3571a523a7c1",
+   "sha256": "3571a523a7c10d62052a5e757fb1f3ec911a5f9f89a6dc53287c4e5c03dc5176",
+   "path": "evidence/L3-01/dynsym_named.tsv",
+   "bytes": 1556825,
+   "description": "libfalcon.so .dynsym 全量有名符号表（19828 行）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ae039abc78b4",
+   "sha256": "ae039abc78b444f0d4b66a6de7eb211ddcb0c3746a20e7c2d10e01aca445e7b3",
+   "path": "evidence/L3-01/elf_meta.json",
+   "bytes": 7966,
+   "description": "ELF 头/程序头/节表/.dynamic(NEEDED/SONAME)/.gnu.version_r/dynsym 计数（RPATH 已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e747755804ff",
+   "sha256": "e747755804fff6a567ec0434b238c9896ac2f5211b01d8700cd350c403751146",
+   "path": "evidence/L3-01/exports_grouped.tsv",
+   "bytes": 33400,
+   "description": "18820 个定义符号的分组计数 + 组内 Top 类",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-38144a5a899f",
+   "sha256": "38144a5a899fe1e9b1c81f6e48a52ae7450156c4e1d7a82c8f5c330d966e12ef",
+   "path": "evidence/L3-01/extract_key_strings.py",
+   "bytes": 746,
+   "description": "关键字精确字符串提取脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-479de266ff8d",
+   "sha256": "479de266ff8d64cddac049b87780132b41628a136566b87820e949d2c39a32fc",
+   "path": "evidence/L3-01/funcs_of_interest.json",
+   "bytes": 42013,
+   "description": "关键函数符号（地址/大小/修饰名）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c9ea5225c792",
+   "sha256": "c9ea5225c7927c4fc272ddb45744c7e41ee5422c30a2b5aca128f98de7d970da",
+   "path": "evidence/L3-01/inline_strings.json",
+   "bytes": 12485,
+   "description": "纯 stdlib MOVZ/MOVK 内联短字符串候选（关键函数）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b4223c5bf1b7",
+   "sha256": "b4223c5bf1b7f826bcb72ee2db54df69b5594dc5b59361c3e6983c9ec4b0f2c4",
+   "path": "evidence/L3-01/inspect_refs.py",
+   "bytes": 1019,
+   "description": "查看 string_refs.json 的辅助脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ddab15299eaa",
+   "sha256": "ddab15299eaa1e003591accd3bb2fdfaec8625033d65a2794a683d3230c3e3bc",
+   "path": "evidence/L3-01/jsapi_table.json",
+   "bytes": 7471,
+   "description": "261 项 JS API 的明细表（分组/元素/Canvas/jq）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-98367f90284b",
+   "sha256": "98367f90284bccd07ad8c71d3ba2d2d81035ce5b82b02bd67b48ce634a87fa8d",
+   "path": "evidence/L3-01/key_strings.json",
+   "bytes": 5381,
+   "description": "关键字精确 NUL 字符串 + 文件偏移",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-cbfb5086c1b4",
+   "sha256": "cbfb5086c1b44df04c055192636d6f76aef36491bfec54396c40bd15612f0a90",
+   "path": "evidence/L3-01/parse_needed_sample.py",
+   "bytes": 1135,
+   "description": "ELF64 DT_NEEDED 解析脚本（用于 libyddal_business_core.so 样本）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2c5a68413f95",
+   "sha256": "2c5a68413f95393d65dde86522f4535248f9e3ae6cc44ab1cd54ddc98e5143f2",
+   "path": "evidence/L3-01/refs_callgraph.txt",
+   "bytes": 17630,
+   "description": "关键函数的 BL 调用目标（解析到 .dynsym/PLT 符号）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0eae34df8ce0",
+   "sha256": "0eae34df8ce0a267b1e5d6ccdd8cd357ee07b70d460adafc04bc6ccb9f56bd01",
+   "path": "evidence/L3-01/refs_canvas.txt",
+   "bytes": 1888,
+   "description": "JSCanvasContext::createCanvasContext 字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6936657a881d",
+   "sha256": "6936657a881de711018b8736e50a5adb537bfc976cce77dcc3f47b015a4ab1dd",
+   "path": "evidence/L3-01/refs_css_ctor.txt",
+   "bytes": 5313,
+   "description": "CSSStyleParser 构造器字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-93829a3c7903",
+   "sha256": "93829a3c79031d4666b50a20f73ee7d181379761ea3c3de82399d686474fc6b2",
+   "path": "evidence/L3-01/refs_events.txt",
+   "bytes": 2763,
+   "description": "事件触发/白名单函数字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a3eba48348ca",
+   "sha256": "a3eba48348ca27757a955308bbbbaef8b43cc54ef51d24e74d5f4c609d9f7020",
+   "path": "evidence/L3-01/refs_getcolor.txt",
+   "bytes": 5463,
+   "description": "JQuick::getColor 具名颜色字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c4b8291b9850",
+   "sha256": "c4b8291b985046521db260e55f1aa246140578c41e077658b439abeb940b8aff",
+   "path": "evidence/L3-01/refs_jq_modules.txt",
+   "bytes": 4218,
+   "description": "register_jq_jsapi 与各 jq::*_init 字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-54db5cb4f175",
+   "sha256": "54db5cb4f1759df978943d8deea0245bd2c32073ff0bbd0d3a2b00277d5e9be0",
+   "path": "evidence/L3-01/refs_jsapi_globals.txt",
+   "bytes": 5443,
+   "description": "全局对象/模块注册函数字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b492f2cd6e86",
+   "sha256": "b492f2cd6e86bf1b9f1215c5ede0ca29eb7e2b22d7c95f19e0f1e3b9ec2fbdcf",
+   "path": "evidence/L3-01/refs_nvue_elements.txt",
+   "bytes": 3236,
+   "description": "Vue::_initElmApiCls + VideoElmApiRegister 字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-02abb4d9fb7d",
+   "sha256": "02abb4d9fb7d861b028b0b1203ce87953a64600118c68fb108efea47f259ad06",
+   "path": "evidence/L3-01/refs_routing.txt",
+   "bytes": 3032,
+   "description": "路由/页面栈相关函数字符串引用（Capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fa59626b9303",
+   "sha256": "fa59626b9303bdfc4a155e0f57e74e265dd646e9e9c55511ebc13b852904a90a",
+   "path": "evidence/L3-01/revdeps_device.txt",
+   "bytes": 3180,
+   "description": "设备只读探测记录（哈希、/proc 映射、定向 grep）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-ae34b1bf2a41",
+   "sha256": "ae34b1bf2a4151eb7e720cd73e79a74a1655318551c643426f22372c44a713a1",
+   "path": "evidence/L3-01/selfcheck.py",
+   "bytes": 1876,
+   "description": "派生证据",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2926454ee93d",
+   "sha256": "2926454ee93d8f1f1e4a7c64f26320cf0e078e8ab336831fc026b5558dadf9b9",
+   "path": "evidence/L3-01/show_inline.py",
+   "bytes": 370,
+   "description": "查看 inline_strings.json 的辅助脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9685bcb2f607",
+   "sha256": "9685bcb2f607597a11b0d3eeee6515ec89a157b3fe07283dac634b15b52f5322",
+   "path": "evidence/L3-01/show_manifest.py",
+   "bytes": 653,
+   "description": "派生证据",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-64300bad9770",
+   "sha256": "64300bad9770785fd2dad732e1fa067ef34f765658ca671cb01f7f09c3cf0ec7",
+   "path": "evidence/L3-01/show_meta.py",
+   "bytes": 1026,
+   "description": "打印 elf_meta 摘要的辅助脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0d4171bab9a7",
+   "sha256": "0d4171bab9a77da2995bb5923e303c911478979e833f9c4d69845f21b8f84ca7",
+   "path": "evidence/L3-01/string_refs.json",
+   "bytes": 99839,
+   "description": "纯 stdlib AArch64 定点扫描：关键函数的字符串引用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-342adaca7823",
+   "sha256": "342adaca7823a40911cb79f0f7f4bb6f4ebae49121f02c4c4c623d214b6f93bb",
+   "path": "evidence/L3-01/verify_counts.py",
+   "bytes": 10838,
+   "description": "数字复算脚本（12 元素/24 事件/73 样式/148 颜色/261 API 等）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8c496637d05a",
+   "sha256": "8c496637d05a836638438b92504e8c40df8cce85522ffd6e6dc5126c91c0ff9d",
+   "path": "evidence/L3-01/verify_report.json",
+   "bytes": 3715,
+   "description": "verify_counts.py 复算结果（所有计数）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

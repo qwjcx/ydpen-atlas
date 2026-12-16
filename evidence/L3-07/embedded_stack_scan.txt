@@ -1,0 +1,42 @@
+== scan: static banners CLIENT libcurl / OpenSSL 1.0.2l (whole tree) ==
+lib/libcurl.so.4.7.0
+lib/libdmgr.so.1
+usr/lib/libcurl.so.4.7.0
+usr/lib/libdmgr.so.1
+== libdmgr.so.1 banner strings ==
+AES part of OpenSSL 1.0.2l  25 May 2017
+ASN.1 part of OpenSSL 1.0.2l  25 May 2017
+Big Number part of OpenSSL 1.0.2l  25 May 2017
+Blowfish part of OpenSSL 1.0.2l  25 May 2017
+CAMELLIA part of OpenSSL 1.0.2l  25 May 2017
+CAST part of OpenSSL 1.0.2l  25 May 2017
+== libdmgr.so.1 NEEDED ==
+libdl.so.2 librt.so.1 libstdc++.so.6 libm.so.6 libgcc_s.so.1 libpthread.so.0 libc.so.6 
+== libdmgr.so.1 defined FUNC dynsym count ==
+28
+== libdmgr.so.1 dmgr_*download exports ==
+dmgr_async_cancel_downloading
+dmgr_async_download_version
+dmgr_download_version
+dmgr_report_downloaded_version
+dmgr_segment_async_download_version
+dmgr_segment_download_version
+== libdmgr.so.1 exported curl/ssl symbols ==
+0
+== sha256 ==
+14fc4d50f7446aa6b4e5eb20378db769b95728e4a01aac8d7394dc0a1fff7a7c  usr/lib/libdmgr.so.1
+da164e83805dcc819ab25792bafd8154ed87fff6f071cbfcd029dcf83f6fbc51  usr/lib/libcurl.so.4.7.0
+6d82b81b9edd47b167ba1dc90debd6510f14a3e4dc9ecd8e5eacdcc70a62318b  usr/lib/libssl.so.1.1
+09c047743ed259ce8a9f502d3ef1cf271635772537a07c555cb556ee6e56295d  usr/lib/libcrypto.so.1.1
+== ota binaries NEEDED summary ==
+usr/bin/ota_mgr: libdmgr.so.1 libcurl.so.4 libssl.so.1.1 libcrypto.so.1.1 
+usr/bin/ota_download: libdmgr.so.1 libcurl.so.4 libssl.so.1.1 libcrypto.so.1.1 
+usr/bin/update_engine: libssl.so.1.1 libcrypto.so.1.1 
+== ota binaries undefined curl/ssl symbols counts ==
+sh: 23: echo
+: not found
+usr/bin/ota_mgr: 0
+usr/bin/ota_download: 0
+usr/bin/update_engine: 0
+== update_engine UND MD5 ==
+MD5_Final@OPENSSL_1_1_0 MD5_Init@OPENSSL_1_1_0 MD5_Update@OPENSSL_1_1_0 

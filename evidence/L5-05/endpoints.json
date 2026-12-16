@@ -1,0 +1,204 @@
+{
+ "source": "libs/arm64-orange/libbusiness_appstore.so (preset 2.8.10)",
+ "method": "capstone 5.0.7 AArch64 linear disasm, ADRP+ADD -> .rodata string, nearest .dynsym FUNC",
+ "endpoints": [
+  {
+   "string": "http://hardware-app-test2.youdao.com/",
+   "refs": [
+    {
+     "insn": "0x19780",
+     "nearest_export": "YAppStoreControl::onPullAppDownloadAuthority+0xb4"
+    },
+    {
+     "insn": "0x19ad4",
+     "nearest_export": "YAppStoreControl::getAppDownloadApply+0xbc"
+    },
+    {
+     "insn": "0x1a83c",
+     "nearest_export": "YAppStoreControl::onControlCallbackRequest+0x50c"
+    },
+    {
+     "insn": "0x1b20c",
+     "nearest_export": "YAppStoreControl::onRequestDownloadApply+0xc4"
+    }
+   ]
+  },
+  {
+   "string": "https://hardware-app.youdao.com/",
+   "refs": [
+    {
+     "insn": "0x1978c",
+     "nearest_export": "YAppStoreControl::onPullAppDownloadAuthority+0xc0"
+    },
+    {
+     "insn": "0x19ae0",
+     "nearest_export": "YAppStoreControl::getAppDownloadApply+0xc8"
+    },
+    {
+     "insn": "0x1a844",
+     "nearest_export": "YAppStoreControl::onControlCallbackRequest+0x514"
+    },
+    {
+     "insn": "0x1b214",
+     "nearest_export": "YAppStoreControl::onRequestDownloadApply+0xcc"
+    }
+   ]
+  },
+  {
+   "string": "https://dictpen-appstore.youdao.com/front/control_page_s",
+   "refs": [
+    {
+     "insn": "0x203c4",
+     "nearest_export": "YAppStoreModule::getRequestCloudAppList+0x34c"
+    },
+    {
+     "insn": "0x20dac",
+     "nearest_export": "YAppStoreModule::getApolloAppManageList+0x288"
+    }
+   ]
+  },
+  {
+   "string": "APPSTORE",
+   "refs": [
+    {
+     "insn": "0x203d4",
+     "nearest_export": "YAppStoreModule::getRequestCloudAppList+0x35c"
+    },
+    {
+     "insn": "0x20878",
+     "nearest_export": "YAppStoreModule::onGetAppStoreCategoryList+0x208"
+    },
+    {
+     "insn": "0x20dbc",
+     "nearest_export": "YAppStoreModule::getApolloAppManageList+0x298"
+    },
+    {
+     "insn": "0x21364",
+     "nearest_export": "YAppStoreModule::onReportAppList+0x320"
+    },
+    {
+     "insn": "0x218d8",
+     "nearest_export": "YAppStoreModule::onReportAppInstallFinished+0x110"
+    },
+    {
+     "insn": "0x25234",
+     "nearest_export": "YAppStoreModule::getAppStoreCategoryAppList+0x8b8"
+    }
+   ]
+  },
+  {
+   "string": "https://dictpen-appstore.inner.youdao.com/front/control_page_s",
+   "refs": [
+    {
+     "insn": "0x2040c",
+     "nearest_export": "YAppStoreModule::getRequestCloudAppList+0x394"
+    },
+    {
+     "insn": "0x20df4",
+     "nearest_export": "YAppStoreModule::getApolloAppManageList+0x2d0"
+    }
+   ]
+  },
+  {
+   "string": "https://dictpen-appstore.youdao.com/",
+   "refs": [
+    {
+     "insn": "0x2085c",
+     "nearest_export": "YAppStoreModule::onGetAppStoreCategoryList+0x1ec"
+    },
+    {
+     "insn": "0x21330",
+     "nearest_export": "YAppStoreModule::onReportAppList+0x2ec"
+    },
+    {
+     "insn": "0x25218",
+     "nearest_export": "YAppStoreModule::getAppStoreCategoryAppList+0x89c"
+    }
+   ]
+  },
+  {
+   "string": "https://dictpen-appstore.inner.youdao.com/",
+   "refs": [
+    {
+     "insn": "0x208ac",
+     "nearest_export": "YAppStoreModule::onGetAppStoreCategoryList+0x23c"
+    },
+    {
+     "insn": "0x2138c",
+     "nearest_export": "YAppStoreModule::onReportAppList+0x348"
+    },
+    {
+     "insn": "0x25270",
+     "nearest_export": "YAppStoreModule::getAppStoreCategoryAppList+0x8f4"
+    }
+   ]
+  },
+  {
+   "string": "/front/install/add_install_s",
+   "refs": [
+    {
+     "insn": "0x21340",
+     "nearest_export": "YAppStoreModule::onReportAppList+0x2fc"
+    },
+    {
+     "insn": "0x21398",
+     "nearest_export": "YAppStoreModule::onReportAppList+0x354"
+    }
+   ]
+  },
+  {
+   "string": "https://hardware-app.youdao.com",
+   "refs": [
+    {
+     "insn": "0x218a4",
+     "nearest_export": "YAppStoreModule::onReportAppInstallFinished+0xdc"
+    }
+   ]
+  },
+  {
+   "string": "http://hardware-app-test2.youdao.com",
+   "refs": [
+    {
+     "insn": "0x21900",
+     "nearest_export": "YAppStoreModule::onReportAppInstallFinished+0x138"
+    }
+   ]
+  },
+  {
+   "string": "/hardware/report/appInstall/callback",
+   "refs": [
+    {
+     "insn": "0x22e88",
+     "nearest_export": "YDALAPI::YAppStoreModule+0x140"
+    }
+   ]
+  },
+  {
+   "string": "/oem/secondary/etc/miniapp/resources/local_packages.json",
+   "refs": [
+    {
+     "insn": "0x265e0",
+     "nearest_export": "YAppStoreModule::getAppPresetPath+0x104"
+    }
+   ]
+  },
+  {
+   "string": "local_packages.json doesn't exist, please config.",
+   "refs": [
+    {
+     "insn": "0x2665c",
+     "nearest_export": "YAppStoreModule::getAppPresetPath+0x180"
+    }
+   ]
+  },
+  {
+   "string": "/oem/secondary/etc/miniapp/",
+   "refs": [
+    {
+     "insn": "0x269bc",
+     "nearest_export": "YAppStoreModule::onResetApp+0x14c"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "getters_all": [
+  "getBatteryInfoManager",
+  "getBluetoothManager",
+  "getBrightnessManager",
+  "getButtonEventManager",
+  "getGlobalManager",
+  "getHeadSetManager",
+  "getLogManager",
+  "getLteManager",
+  "getMediaPlayerManager",
+  "getOtaManager",
+  "getParentControlManager",
+  "getResourceManager",
+  "getSystemInfoManager",
+  "getTelManager",
+  "getVolumeManager",
+  "getWifiManager"
+ ],
+ "core_jsapi_getters": [
+  [
+   "Brightness",
+   "getBrightnessManager",
+   true
+  ],
+  [
+   "Volume",
+   "getVolumeManager",
+   true
+  ],
+  [
+   "ButtonEvent",
+   "getButtonEventManager",
+   true
+  ],
+  [
+   "SystemInfo",
+   "getSystemInfoManager",
+   true
+  ],
+  [
+   "Resource",
+   "getResourceManager",
+   true
+  ],
+  [
+   "BatteryInfo",
+   "getBatteryInfoManager",
+   true
+  ],
+  [
+   "Wifi",
+   "getWifiManager",
+   true
+  ],
+  [
+   "Ota",
+   "getOtaManager",
+   true
+  ],
+  [
+   "HeadSetInfo",
+   "getHeadSetManager",
+   true
+  ],
+  [
+   "BlueTooth",
+   "getBluetoothManager",
+   true
+  ],
+  [
+   "LogManager",
+   "getLogManager",
+   true
+  ],
+  [
+   "Lte",
+   "getLteManager",
+   true
+  ],
+  [
+   "Tel",
+   "getTelManager",
+   true
+  ]
+ ],
+ "core_jsapi_classes": [
+  "Brightness",
+  "Volume",
+  "ButtonEvent",
+  "SystemInfo",
+  "Resource",
+  "BatteryInfo",
+  "Wifi",
+  "Ota",
+  "HeadSetInfo",
+  "BlueTooth",
+  "LogManager",
+  "Lte",
+  "Tel"
+ ],
+ "app_getters": [
+  "getGlobalManager",
+  "getMediaPlayerManager",
+  "getParentControlManager"
+ ],
+ "service_proxy_present_in": {
+  "app.js.bin": false,
+  "globalManager-3d6cf71e.js.bin": false,
+  "hScreenIndex-11a01f16.js.bin": true,
+  "hvScreenBasePage-4740ddd3.js.bin": false,
+  "index-73d86c87.js.bin": true,
+  "index.js.bin": false,
+  "indexPage-f54f401f.js.bin": true,
+  "mediaPlayerManager-b9135783.js.bin": true,
+  "nav.js.bin": false,
+  "vScreenIndex-1a6b098a.js.bin": true
+ },
+ "service_proxy_init_services": {
+  "brightness": true,
+  "volume": true,
+  "buttonEvent": true,
+  "systemInfo": true,
+  "resource": true,
+  "batteryInfo": true,
+  "wifi": true,
+  "ota": true,
+  "headSetInfo": true,
+  "bluetooth": true,
+  "logmanager": true,
+  "lte": true,
+  "tel": true,
+  "pm": true
+ },
+ "global_manager_atom": "getGlobalManager",
+ "log_manager_getter": "getLogManager",
+ "media_player_service": {
+  "uri": "falcon://8001650599023931/mediaPlayerService",
+  "proxy_atoms": [
+   "init",
+   "connect",
+   "disconnect",
+   "loadRecentPlayList",
+   "onRecentPlayListLoaded",
+   "playAlbum",
+   "showMediaPlayer",
+   "showPlayerGuide",
+   "getCurrentMedia",
+   "getCurrentAlbum",
+   "getPlayState",
+   "pause",
+   "play",
+   "playNext",
+   "playPrev",
+   "playNextLrc",
+   "playPrevLrc",
+   "getIsPlaying",
+   "getIsAiSoundOpened",
+   "resetPlayer",
+   "getCurrentDuration",
+   "getCurrentPos",
+   "getCurrentProgress",
+   "addCurrentToFavorite",
+   "removeCurrentFromFavorite",
+   "changePlayCycleMode",
+   "getIsMp4File",
+   "getSubtitleContent",
+   "getCustomPlayOptions",
+   "notifyCurrentSubtitleIndex",
+   "notifySubtitleStatus",
+   "notifySubtitleLoadStatus",
+   "notifySubtitleContent",
+   "notifyCustomPlayOptions",
+   "notifyPlayState",
+   "notifyCurrentAlbum",
+   "notifyCurrentMedia",
+   "notifyCurrentDuration",
+   "notifyCurrentPos",
+   "notifyCurrentProgress",
+   "getProxy",
+   "onPlayStateChanged",
+   "onMediaLoadError",
+   "onMediaPlayError",
+   "onNavToAppPage",
+   "onCurrentMediaChanged",
+   "onProgressChanged",
+   "onCurrentAlbumChanged",
+   "onAlreadyFirstMedia",
+   "onAlreadyLastMedia",
+   "onSubtitleLoadStateChanged",
+   "onSubtitleLoaded",
+   "onSubtitleLoadError",
+   "onSubtitleCurrentIndex",
+   "onSubtitleStateChanged",
+   "onCustomPlayOptions",
+   "off"
+  ],
+  "proxy_atoms_absent": []
+ },
+ "parentcontrol_service": {
+  "uri": "falcon://8001671616562847/parentcontrol-service",
+  "proxy_atoms": [
+   "connectServer",
+   "pullSceneList",
+   "uploadFeatureInfo",
+   "getUserCenterControl",
+   "reportStudyTimeByInternetConnect",
+   "getModleControl",
+   "parentControlFinished",
+   "getControlMap",
+   "notifyParentControl",
+   "readyInstallApp",
+   "sendLoginMsg",
+   "sendLogoutMsg",
+   "onOperationChanged",
+   "onOperationChangedByAppId",
+   "onControlNotify",
+   "onHasNewAppsPush",
+   "onHasPersonTutorNews",
+   "onAppStateChanged",
+   "onAppApplyMsg",
+   "appDownloadAuthorityChanged",
+   "getParentControlManager",
+   "freeze"
+  ],
+  "proxy_atoms_absent": []
+ },
+ "falcon_routes": [
+  "falcon://",
+  "falcon://8001650599023931/mediaPlayerService",
+  "falcon://8001671616562847/parentcontrol-service"
+ ],
+ "file_scheme_present": true,
+ "http_literals": [],
+ "native_callback_names": {
+  "present": [
+   "brightnessChanged",
+   "callBackVolumeValue",
+   "resourceErrorOccured",
+   "errorOccured",
+   "batteryInfoChange",
+   "ocrStartChanged",
+   "statusChange",
+   "statusChanged",
+   "internetConnectChange",
+   "internetConnectChanged",
+   "qualChanged",
+   "bluetoothSwitchChanged",
+   "connectDevice",
+   "disconnectDevice",
+   "onHeadsetStateChanged",
+   "headsetStateChanged",
+   "powerButtonLongPress",
+   "powerButtonPress",
+   "headButtonPress",
+   "lteStatusChange",
+   "onRequestLteCardDetails",
+   "onRequestLteRealNameStatus",
+   "lteQualChanged",
+   "onHideAppEvent",
+   "hideAppEvent",
+   "simChange",
+   "onSimState",
+   "onTelSimInserted",
+   "telQualChanged",
+   "onQualChanged",
+   "onProviderChanged",
+   "onTelInHangup"
+  ],
+  "absent": []
+ },
+ "appid_name_pair_count": 86
+}

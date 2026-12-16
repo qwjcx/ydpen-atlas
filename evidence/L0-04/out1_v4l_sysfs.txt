@@ -1,0 +1,228 @@
+﻿===V4L===
+video0|stream_cif_mipi_id0|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:0
+video1|stream_cif_mipi_id1|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:1
+video10|rkcif_tools_id2|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:10
+video11|stream_cif_mipi_id0|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:11
+video12|stream_cif_mipi_id1|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:12
+video13|stream_cif_mipi_id2|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:13
+video14|stream_cif_mipi_id3|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:14
+video15|rkcif_scale_ch0|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:15
+video16|rkcif_scale_ch1|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:16
+video17|rkcif_scale_ch2|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:17
+video18|rkcif_scale_ch3|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:18
+video19|rkcif_tools_id0|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:19
+video2|stream_cif_mipi_id2|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:2
+video20|rkcif_tools_id1|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:20
+video21|rkcif_tools_id2|/sys/devices/platform/rkcif-mipi-lvds2|/sys/bus/platform/drivers/rkcif|81:21
+video22|rkisp_mainpath|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:22
+video23|rkisp_selfpath|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:23
+video24|rkisp_iqtool|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:24
+video25|rkisp_rawrd0_m|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:25
+video26|rkisp_rawrd2_s|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:26
+video27|rkisp-statistics|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:27
+video28|rkisp-input-params|/sys/devices/platform/rkisp-vir0|/sys/bus/platform/drivers/rkisp|81:28
+video29|rkisp_mainpath|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:29
+video3|stream_cif_mipi_id3|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:3
+video30|rkisp_selfpath|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:30
+video31|rkisp_iqtool|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:31
+video32|rkisp_rawrd0_m|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:32
+video33|rkisp_rawrd2_s|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:33
+video34|rkisp-statistics|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:34
+video35|rkisp-input-params|/sys/devices/platform/rkisp-vir1|/sys/bus/platform/drivers/rkisp|81:35
+video4|rkcif_scale_ch0|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:4
+video5|rkcif_scale_ch1|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:5
+video6|rkcif_scale_ch2|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:6
+video7|rkcif_scale_ch3|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:7
+video8|rkcif_tools_id0|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:8
+video9|rkcif_tools_id1|/sys/devices/platform/rkcif-mipi-lvds|/sys/bus/platform/drivers/rkcif|81:9
+===V4L_COUNT===
+36
+===DEVVIDEO_COUNT===
+36
+===VIDEO0_ATTRS===
+dev
+dev_debug
+device
+index
+name
+power
+subsystem
+uevent
+===I2C_5_0030===
+total 0
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 driver -> ../../../../../bus/i2c/drivers/sc2356
+-r--r--r-- 1 root root 4096 Dec 15 21:40 modalias
+-r--r--r-- 1 root root 4096 Dec 15 21:40 name
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 of_node -> ../../../../../firmware/devicetree/base/i2c@ffa40000/sc2356@30
+drwxr-xr-x 2 root root    0 Dec 15 21:40 power
+-rw-r--r-- 1 root root 4096 Dec 15 21:40 sc2356_window_stat
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 subsystem -> ../../../../../bus/i2c
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 supplier:i2c:0-0020 -> ../../../../virtual/devlink/i2c:0-0020--i2c:5-0030
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 supplier:platform:ffac0000.gpio -> ../../../../virtual/devlink/platform:ffac0000.gpio--i2c:5-0030
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 supplier:platform:pinctrl -> ../../../../virtual/devlink/platform:pinctrl--i2c:5-0030
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 supplier:regulator:regulator.14 -> ../../../../virtual/devlink/regulator:regulator.14--i2c:5-0030
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 supplier:regulator:regulator.15 -> ../../../../virtual/devlink/regulator:regulator.15--i2c:5-0030
+lrwxrwxrwx 1 root root    0 Dec 15 21:40 supplier:regulator:regulator.8 -> ../../../../virtual/devlink/regulator:regulator.8--i2c:5-0030
+-rw-r--r-- 1 root root 4096 Dec 15 21:40 uevent
+drwxr-xr-x 3 root root    0 Dec 15 21:15 video4linux
+===I2C_5_0030_LINKS===
+driver=/sys/bus/i2c/drivers/sc2356
+of_node=/sys/firmware/devicetree/base/i2c@ffa40000/sc2356@30
+name=sc2356
+modalias=of:Nsc2356T(null)Csmartsens,sc2356
+===I2C5===
+i2c5_of=/sys/firmware/devicetree/base/i2c@ffa40000
+i2c5_name=rk3x-i2c
+===I2C_LIST===
+0-0020|rk817|/sys/bus/i2c/drivers/rk808
+0-0021|husb320|/sys/bus/i2c/drivers/husb320
+0-0026|gs_mir3da|/sys/bus/i2c/drivers/mir3da
+1-001a|hyn_ts|/sys/bus/i2c/drivers/hyn_ts
+2-000c|dw9714|/sys/bus/i2c/drivers/dw9714
+2-0037|gc05a2|/sys/bus/i2c/drivers/gc05a2
+5-0030|sc2356|/sys/bus/i2c/drivers/sc2356
+i2c-0|rk3x-i2c|/sys/devices/platform/ff200000.i2c/i2c-0/driver
+i2c-1|rk3x-i2c|/sys/devices/platform/ffa00000.i2c/i2c-1/driver
+i2c-2|rk3x-i2c|/sys/devices/platform/ffa10000.i2c/i2c-2/driver
+i2c-5|rk3x-i2c|/sys/devices/platform/ffa40000.i2c/i2c-5/driver
+===MEDIA===
+crw-rw---- 1 root root 251, 0 Dec 15 21:15 /dev/media0
+crw-rw---- 1 root root 251, 1 Dec 15 21:15 /dev/media1
+crw-rw---- 1 root root 251, 2 Dec 15 21:15 /dev/media2
+crw-rw---- 1 root root 251, 3 Dec 15 21:15 /dev/media3
+===TOOLS===
+/usr/bin/v4l2-ctl
+/usr/bin/media-ctl
+which_exit=0
+===MODULES===
+uvcvideo 86016 0 - Live 0xffffffc000911000
+usbcore 176128 8 xhci_plat_hcd,xhci_hcd,uvcvideo,usbmon,usbhid,gspca_main,snd_usb_audio,snd_usbmidi_lib, Live 0xffffffc000806000
+===DMESG===
+[    0.407974] rockchip-csi2-dphy-hw ff3c0000.csi2-dphy0-hw: csi2 dphy hw probe successfully!
+[    0.408067] rockchip-csi2-dphy-hw ff3d0000.csi2-dphy1-hw: csi2 dphy hw probe successfully!
+[    0.408440] rockchip-csi2-dphy csi2-dphy0: csi2 dphy0 probe successfully!
+[    0.408553] rockchip-csi2-dphy csi2-dphy3: csi2 dphy3 probe successfully!
+[    0.473390] rkcifhw ff3e0000.rkcif: iommu is disabled, using non-iommu buffers
+[    0.473417] rkcifhw ff3e0000.rkcif: assigned reserved memory node isp@9000000
+[    0.473491] rkcif rkcif-mipi-lvds: rkcif driver version: v00.02.00
+[    0.473550] rkcif rkcif-mipi-lvds: attach to cif hw node
+[    0.473557] rkcif rkcif-mipi-lvds: rkcif wait line 0
+[    0.473596] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473602] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.473612] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473618] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.473627] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473633] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.473643] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473648] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.474446] rkcif rkcif-mipi-lvds: No memory-region-thunderboot specified
+[    0.474508] rkcif rkcif-mipi-lvds2: rkcif driver version: v00.02.00
+[    0.474571] rkcif rkcif-mipi-lvds2: attach to cif hw node
+[    0.474577] rkcif rkcif-mipi-lvds2: rkcif wait line 0
+[    0.474614] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474621] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.474631] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474636] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.474646] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474652] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.474662] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474668] : rkcif_scale_set_fmt: req(80, 60) src out(0, 0)
+[    0.475393] rkcif rkcif-mipi-lvds2: No memory-region-thunderboot specified
+[    0.477063] rkcif rkcif-mipi-lvds: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[    0.477086] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds!
+[    0.477199] rkcif rkcif-mipi-lvds2: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[    0.477214] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds2!
+[    0.477680] rkisp_hw ff3f0000.isp: is_thunderboot: 0
+[    0.477688] rkisp_hw ff3f0000.isp: Missing rockchip,grf property
+[    0.477706] rkisp_hw ff3f0000.isp: max input:0x0@0fps
+[    0.477792] rkisp_hw ff3f0000.isp: no find phandle sram
+[    0.477800] rkisp_hw ff3f0000.isp: iommu is disabled, using non-iommu buffers
+[    0.477810] rkisp_hw ff3f0000.isp: assigned reserved memory node isp@9000000
+[    0.477967] rkisp rkisp-vir0: rkisp driver version: v02.05.00
+[    0.478062] rkisp rkisp-vir0: No memory-region-thunderboot specified
+[    0.478161] rkisp rkisp-vir0: Entity type for entity rkisp-isp-subdev was not initialized!
+[    0.478685] rkisp rkisp-vir1: rkisp driver version: v02.05.00
+[    0.478770] rkisp rkisp-vir1: No memory-region-thunderboot specified
+[    0.478830] rkisp rkisp-vir1: Entity type for entity rkisp-isp-subdev was not initialized!
+[    0.490854] sc2356 5-0030: driver version: 00.01.01
+[    0.490869] sc2356 5-0030: Find sc2356 9 modes
+[    0.490881] sc2356 5-0030: No HDR, use default mode 496x360
+[    0.636774] sc2356 5-0030: window map virt_rect: [360x496@48,120]
+[    0.636784] sc2356 5-0030: window map phys_rect: [360x496@50,240]
+[    0.636791] sc2356 5-0030: window overflow!
+[    0.636818] sc2356 5-0030: Failed to get reset-gpios
+[    0.636873] sc2356 5-0030: could not get default pinstate
+[    0.636880] sc2356 5-0030: could not get sleep pinstate
+[    0.637123] sc2356 5-0030: --- __sc2356_power_on 1110
+[    0.667208] sc2356 5-0030: Detected SC2356 sensor id=0XEB15
+[    0.667230] sc2356 5-0030: Set link freq=648000000
+[    0.667238] sc2356 5-0030: Set pclk 81000000/121500000
+[    0.667287] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_f_sc2356 5-0030:bus type 5
+[    0.667958] rkcif-mipi-lvds: Async subdev notifier completed
+[    0.667974] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    0.667981] sc2356 5-0030: --- __sc2356_power_off 1174
+[    0.668428] rkisp-vir0: Async subdev notifier completed
+[    1.621550] rockchip-csi2-dphy csi2-dphy3: dphy3 matches m01_b_gc05a2 2-0037:bus type 5
+[    1.622330] rkcif-mipi-lvds2: Async subdev notifier completed
+[    1.622696] rkisp-vir1: Async subdev notifier completed
+[    2.522402] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.522442] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.555094] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.557444] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    2.557479] sc2356 5-0030: --- __sc2356_power_off 1174
+[    2.566765] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.566810] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.742523] rkisp rkisp-vir0: first params buf queue
+[    2.910304] sc2356 5-0030: IOCTL window command 0xc01456e9 received, ret=20
+[    2.910338] sc2356 5-0030: window map virt_rect: [496x360@184,192]
+[    2.910347] sc2356 5-0030: window map phys_rect: [496x360@186,384]
+[    2.910357] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    2.910364] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    2.910373] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    2.911602] sc2356 5-0030: window 496x360@184,192
+[    2.938152] sc2356 5-0030: sc2356_ioctl: RKMODULE_SET_QUICK_STREAM_ONLY 1
+[    2.938550] rkisp_hw ff3f0000.isp: set isp clk = 297000000Hz
+[    2.939383] rkcif-mipi-lvds: stream[0] start streaming
+[    2.939421] rkcif-mipi-lvds: set csi idx 0 fail
+[    2.941490] rkcif-mipi-lvds: Allocate dummy buffer, size: 0x0099d000
+[    2.941617] rockchip-mipi-csi2 mipi0-csi2: stream on, src_sd: 00000000b37810e8, sd_name:rockchip-csi2-dphy0
+[    2.941676] rockchip-csi2-dphy0: dphy0, data_rate_mbps 648
+[    2.941699] rockchip-csi2-dphy csi2-dphy0: csi2_dphy_s_stream stream on:1, dphy0
+[    2.941707] rockchip-csi2-dphy csi2-dphy0: csi2_dphy_s_stream stream on:1, dphy0
+[    2.941715] sc2356 5-0030: --- sc2356_s_stream 1024
+[    2.953259] sc2356 5-0030: Streaming mode [496x360]
+[    2.953291] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    2.953299] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    2.953307] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    2.954553] sc2356 5-0030: Set vblank: val=35, cur_mode->height=360
+[    2.954589] sc2356 5-0030: Set vblank: modify exposure range[1,389]
+[    2.954600] sc2356 5-0030: Set vblank val={35, 0x23}
+[    2.954725] sc2356 5-0030: Set VTS_H: 0x1
+===DT_SC2356===
+/proc/device-tree/i2c@ffa40000/sc2356@30/compatible
+/proc/device-tree/i2c@ffa40000/sc2356@30/name
+===DT_CAMERA_NODES===
+/proc/device-tree/csi2-dphy0
+/proc/device-tree/csi2-dphy0-hw@ff3c0000
+/proc/device-tree/csi2-dphy1-hw@ff3d0000
+/proc/device-tree/csi2-dphy3
+/proc/device-tree/rkcif-mipi-lvds
+/proc/device-tree/rkcif-mipi-lvds-sditf
+/proc/device-tree/rkcif-mipi-lvds2
+/proc/device-tree/rkcif-mipi-lvds2-sditf
+/proc/device-tree/rkcif@ff3e0000
+/proc/device-tree/rkisp-vir0
+/proc/device-tree/rkisp-vir1
+===PROC_DEVICES===
+ 81 video4linux
+245 mpp_service
+251 media
+===PS_CAM===
+  371 root      0:00 /usr/bin/guardian_run /usr/bin/runCapFrame
+  375 root      0:00 {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  410 root      0:00 /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  411 root      0:00 /usr/bin/rkaiq_3A_server
+  413 root      0:00 logger -t rkaiq_3A
+  483 root      0:00 /usr/bin/CaptureFrame
+===DONE===
+

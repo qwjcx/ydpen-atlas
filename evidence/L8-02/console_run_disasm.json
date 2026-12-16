@@ -1,0 +1,88 @@
+﻿[
+ {
+  "sym": "youdao_console_run",
+  "addr": "0x1f00",
+  "size": 456,
+  "calls": [
+   {
+    "at": "0x1f44",
+    "mn": "bl",
+    "tgt": "0x1a80",
+    "sym": "memset"
+   },
+   {
+    "at": "0x1f60",
+    "mn": "bl",
+    "tgt": "0x1a30",
+    "sym": "time"
+   },
+   {
+    "at": "0x1f68",
+    "mn": "bl",
+    "tgt": "0x1900",
+    "sym": "strlen"
+   },
+   {
+    "at": "0x1f80",
+    "mn": "bl",
+    "tgt": "0x1ae0",
+    "sym": "system"
+   },
+   {
+    "at": "0x1f98",
+    "mn": "bl",
+    "tgt": "0x1bf0",
+    "sym": "strcpy"
+   },
+   {
+    "at": "0x1fd0",
+    "mn": "bl",
+    "tgt": "0x1b00",
+    "sym": "__stack_chk_fail"
+   },
+   {
+    "at": "0x1ffc",
+    "mn": "bl",
+    "tgt": "0x1b80",
+    "sym": "fread"
+   },
+   {
+    "at": "0x2028",
+    "mn": "bl",
+    "tgt": "0x19e0",
+    "sym": "fileno"
+   },
+   {
+    "at": "0x204c",
+    "mn": "bl",
+    "tgt": "0x1a00",
+    "sym": "fclose"
+   },
+   {
+    "at": "0x2068",
+    "mn": "bl",
+    "tgt": "0x1c90",
+    "sym": "waitpid"
+   },
+   {
+    "at": "0x2070",
+    "mn": "bl",
+    "tgt": "0x1c80",
+    "sym": "__errno_location"
+   },
+   {
+    "at": "0x208c",
+    "mn": "bl",
+    "tgt": "0x1bf0",
+    "sym": "strcpy"
+   },
+   {
+    "at": "0x20a4",
+    "mn": "bl",
+    "tgt": "0x1bf0",
+    "sym": "strcpy"
+   }
+  ],
+  "strings": []
+ }
+]

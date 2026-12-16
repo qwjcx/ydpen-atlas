@@ -1,0 +1,138 @@
+NEEDED: ['libydhal_devices.so', 'libydubus_sender.so', 'libydhal_comm.so', 'libcjson.so.1', 'libc.so.6', 'ld-linux-aarch64.so.1']
+UNDEFINED 18
+U puts
+U yd_hal_screen_module_destory
+U strlen
+U __stack_chk_fail
+U __stack_chk_guard
+U __cxa_finalize
+U __libc_start_main
+U ydubus_sender_init
+U atoi
+U yd_hal_screen_module_new
+U ydubus_sender_deinit
+U strncmp
+U usleep
+U abort
+U _ITM_deregisterTMCloneTable
+U __gmon_start__
+U _ITM_registerTMCloneTable
+U printf
+S ELF
+S /lib/ld-linux-aarch64.so.1
+S GNU
+S ydubus_sender_init
+S ydubus_sender_deinit
+S _ITM_deregisterTMCloneTable
+S __gmon_start__
+S _ITM_registerTMCloneTable
+S yd_hal_screen_module_new
+S yd_hal_screen_module_destory
+S puts
+S __stack_chk_fail
+S strlen
+S usleep
+S atoi
+S __libc_start_main
+S __cxa_finalize
+S printf
+S abort
+S strncmp
+S __stack_chk_guard
+S libydhal_devices.so
+S libydubus_sender.so
+S libydhal_comm.so
+S libcjson.so.1
+S libc.so.6
+S ld-linux-aarch64.so.1
+S GLIBC_2.17
+S GLIBC_2.34
+S D9@
+S ?@y
+S ?@y
+S eq_drc_process.output.control
+S yd_bt_mgr.bt_device.list
+S yd_bt_mgr.bt_device.event
+S yd_bt_mgr.bt_device.status
+S yd_bt_mgr.bt_device.control
+S yd_net_mgr.network.control
+S yd_net_mgr.network.status
+S yd_net_mgr.network.list
+S yd_sender_event.test
+S yd_ota_mgr.control
+S yd_ota_mgr.status
+S yd_ota_dl.control
+S yd_dal_common.soundrecord.control
+S yd_dal_common.soundrecord.status
+S yd_dal_common.soundplayer.control
+S yd_dal_common.soundplayer.status
+S yd_screen_mgr.screen.status
+S yd_gsensor_mgr.gsensor_device.status
+S yd_capture_frame.status
+S yd_lps_mgr.control
+S yd_lps_mgr.notify
+S yd_lps_mgr.status
+S yd_alarm.rtc.status
+S yd_dal_common.control
+S yd_dal_common.status
+S yd_lte_mgr.control
+S yd_lte_mgr.status
+S yd_quectel_mgr.control
+S yd_quectel_mgr.status
+S yd_quectel_mgr.notify
+S yd_camera_3a.control
+S yd_camera_3a.status
+S %s: %s Invalid argument!
+S get_brightness: %d
+S get_screen_state: SCREEN_ON
+S get_screen_state: SCREEN_OFF
+S bright_time:%d
+S set
+S set [0-100]:set screen brightness value
+S get
+S get:get screen brightness
+S on:set screen power on
+S off
+S off:set screen power off
+S switch
+S switch:set screen power swithch
+S state
+S state:get screen power state
+S down
+S down:set screen brightness down
+S restore
+S restore:set screen brightness restore
+S reset
+S reset: reset screen state on
+S keep
+S keep: keep screen on 30s
+S bright_time
+S bright_time [time]: set/get bright_time
+S %s [Usage]:
+S %s %s
+S %s yd_hal_screen_module_new return NULL.
+S hal_check_params
+S main
+S .shstrtab
+S .interp
+S .note.ABI-tag
+S .gnu.hash
+S .dynsym
+S .dynstr
+S .gnu.version
+S .gnu.version_r
+S .rela.dyn
+S .rela.plt
+S .init
+S .text
+S .fini
+S .rodata
+S .eh_frame_hdr
+S .eh_frame
+S .init_array
+S .fini_array
+S .data.rel.ro
+S .dynamic
+S .got
+S .data
+S .bss

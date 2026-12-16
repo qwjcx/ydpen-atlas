@@ -1,0 +1,2592 @@
+### META
+Linux YoudaoDictionaryPen-<redacted> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+Tue Dec 15 21:40:26 CST 2026
+ 21:40:26  up   0:24,  0 users,  load average: 1.43, 1.45, 1.17
+btime 1797340550
+processes 5291
+CLK_TCK: getconf unavailable (assume 100)
+
+### PS_FULL
+PID   PPID  USER     PGID  STAT ELAPSED COMMAND
+    1     0 root         1 S    24:37   init
+    2     0 root         0 SW   24:37   [kthreadd]
+    3     2 root         0 IW<  24:37   [rcu_gp]
+    4     2 root         0 IW<  24:37   [rcu_par_gp]
+    8     2 root         0 IW<  24:37   [mm_percpu_wq]
+    9     2 root         0 SW   24:37   [ksoftirqd/0]
+   10     2 root         0 IW   24:37   [rcu_sched]
+   11     2 root         0 SW   24:37   [migration/0]
+   12     2 root         0 SW   24:37   [cpuhp/0]
+   13     2 root         0 SW   24:37   [cpuhp/1]
+   14     2 root         0 SW   24:37   [migration/1]
+   15     2 root         0 SW   24:37   [ksoftirqd/1]
+   18     2 root         0 SW   24:37   [cpuhp/2]
+   19     2 root         0 SW   24:37   [migration/2]
+   20     2 root         0 SW   24:37   [ksoftirqd/2]
+   23     2 root         0 SW   24:37   [cpuhp/3]
+   24     2 root         0 SW   24:37   [migration/3]
+   25     2 root         0 SW   24:37   [ksoftirqd/3]
+   28     2 root         0 SW   24:37   [kdevtmpfs]
+   29     2 root         0 IW   24:37   [kworker/2:1-eve]
+   31     2 root         0 IW   24:37   [kworker/1:1-eve]
+   32     2 root         0 IW   24:37   [kworker/3:1-mm_]
+   33     2 root         0 SW   24:37   [oom_reaper]
+   34     2 root         0 IW<  24:37   [writeback]
+   63     2 root         0 IW<  24:37   [kblockd]
+   64     2 root         0 SW   24:37   [kconsole]
+   65     2 root         0 IW<  24:37   [devfreq_wq]
+   66     2 root         0 SW   24:37   [watchdogd]
+   67     2 root         0 IW   24:37   [kworker/u8:1-be]
+   69     2 root         0 SW   24:37   [irq/55-rockchip]
+   70     2 root         0 SW   24:37   [kswapd0]
+   71     2 root         0 IW<  24:37   [kworker/u9:0-hc]
+   73     2 root         0 SW   24:37   [hwrng]
+   75     2 root         0 IW   24:37   [kworker/0:3-eve]
+   76     2 root         0 SW   24:37   [irq/64-rk817]
+   79     2 root         0 IW   24:37   [kworker/u8:2-be]
+   80     2 root         0 IW<  24:37   [sdhci]
+   81     2 root         0 SW   24:37   [irq/45-mmc0]
+   84     2 root         0 IW<  24:37   [mmc_complete]
+   85     2 root         0 IW<  24:37   [kworker/3:1H-kb]
+   87     2 root         0 SW   24:37   [irq/39-rga2]
+   88     2 root         0 SW   24:37   [irq/89-rockchip]
+   89     2 root         0 SW   24:37   [irq/90-rockchip]
+   90     2 root         0 SW   24:37   [irq/91-rockchip]
+   91     2 root         0 SW   24:37   [irq/92-rockchip]
+   92     2 root         0 SW   24:37   [card0-crtc0]
+   93     2 root         0 IW<  24:37   [rk817-dc-wq]
+   94     2 root         0 IW<  24:37   [rk817-usb-wq]
+   95     2 root         0 SW   24:37   [irq/93-left_inp]
+   96     2 root         0 SW   24:37   [irq/94-right_in]
+   97     2 root         0 IW<  24:37   [rk817-bat-monit]
+   98     2 root         0 IW<  24:37   [rknpu_power_off]
+   99     2 root         0 SW<  24:37   [kworker/2:1H+be]
+  104     2 root         0 IW<  24:37   [kworker/1:1H-kb]
+  105     2 root         0 SW   24:37   [jbd2/mmcblk0p11]
+  106     2 root         0 IW<  24:37   [ext4-rsv-conver]
+  136     1 root       108 S    24:37   /usr/bin/guardian_run ubusd
+  146   136 root       108 S    24:37   ubusd
+  148     2 root         0 IW   24:37   [kworker/2:2-eve]
+  156     1 root       108 S    24:37   /usr/bin/guardian_run /usr/bin/runDictPen
+  159   156 root       108 S    24:37   {runDictPen} /bin/sh /usr/bin/runDictPen
+  195     2 root         0 IW<  24:37   [cfg80211]
+  214   159 root       108 S<   24:37   /usr/bin/miniapp
+  227     2 root         0 IW<  24:37   [hyn_wq]
+  229     2 root         0 SW   24:37   [irq/95-Hynitron]
+  250     2 root         0 IW<  24:37   [hyn_esd_workque]
+  321     1 root       108 S    24:35   /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  322     1 root       108 S    24:35   /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  324   321 root       108 S    24:35   {runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+  325   322 root       108 S    24:35   {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  342   325 root       108 S    24:35   {main} /oem/YoudaoDictPen/output/SoundPlayer
+  350   324 root       108 S    24:35   /usr/bin/sysconfig-manager MEB0… OVERHEAD_Y01_SKU_CHN_PRO
+  371     1 root       108 S    24:35   /usr/bin/guardian_run /usr/bin/runCapFrame
+  375   371 root       108 S    24:35   {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  391     2 root         0 IW    5:20   [kworker/u8:5-be]
+  410     1 root       408 S    24:35   /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  411   410 root       408 S    24:35   /usr/bin/rkaiq_3A_server
+  413   410 root       408 S    24:35   logger -t rkaiq_3A
+  414     1 dbus       414 S    24:35   dbus-daemon --system
+  417     1 root       108 S    24:35   /usr/bin/guardian_run /usr/bin/runWpas
+  418     1 root       108 S    24:35   /usr/bin/guardian_run /usr/bin/runWifiMgr
+  422   417 root       108 S    24:35   {runWpas} /bin/sh /usr/bin/runWpas
+  425   418 root       108 S    24:35   {runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+  432     2 root         0 IW<   4:59   [kworker/0:1H]
+  483   375 root       108 S    24:35   /usr/bin/CaptureFrame
+  510     2 root         0 IW<  24:35   [bes2600_wq]
+  516     2 root         0 IW<  24:35   [bes2600_bh]
+  518     2 root         0 IW<  24:35   [bes_sdio]
+  531     2 root         0 IW<  24:35   [kworker/2:2H-kb]
+  545   422 root       108 S    24:35   /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  569     2 root         0 IW    4:22   [kworker/0:0-eve]
+  604     2 root         0 IW    4:21   [kworker/3:2]
+  609   425 root       108 S    24:35   /usr/bin/wifi-manager 1
+  652     2 root         0 IW<   3:58   [kworker/3:0H-kb]
+  699     2 root         0 SW   24:34   [jbd2/mmcblk0p12]
+  700     2 root         0 IW<  24:34   [ext4-rsv-conver]
+  757     1 root       108 S    24:33   /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  759   757 root       108 S    24:33   {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  766     1 root       765 S    24:33   /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+  771     1 root       770 S    24:33   /sbin/klogd -n
+  798   759 root       108 S    24:33   {main} /oem/YoudaoDictPen/output/SoundRecord
+  805     2 root         0 SW<  24:33   [krfcommd]
+  847     2 root         0 SW   24:33   [tcpc_timer_type]
+  858     2 root         0 IW<  24:33   [kworker/u9:1-hu]
+  943     2 root         0 SW   24:33   [queue_work0]
+  945     2 root         0 SW   24:33   [queue_work1]
+  946     2 root         0 SW   24:33   [queue_work2]
+  951     2 root         0 SW   24:33   [irq/40-ff450000]
+ 1001     2 root         0 SW   24:33   [irq/100-gsensor]
+ 1025     1 dhcpcd    1024 S    24:33   dhcpcd: [manager] [ip4]
+ 1026  1025 root      1024 S    24:33   dhcpcd: [privileged proxy]
+ 1027  1025 dhcpcd    1024 S    24:33   dhcpcd: [network proxy]
+ 1028  1025 dhcpcd    1024 S    24:33   dhcpcd: [control proxy]
+ 1046     1 root       108 S    24:33   {watch_ntpd.sh} /bin/sh /usr/bin/watch_ntpd.sh
+ 1049     1 root       108 S    24:33   /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+ 1052  1049 root       108 S    24:33   {run_uevent_moni} /bin/sh /usr/bin/run_uevent_monitor
+ 1061     1 root       108 S    24:33   /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+ 1064  1052 root       108 S    24:33   /usr/bin/ueventmon
+ 1065  1061 root       108 S    24:33   {run_input_event} /bin/sh /usr/bin/run_input_event_monitor
+ 1076     1 root       108 S    24:33   /usr/bin/guardian_run /usr/bin/runBluez
+ 1080  1076 root       108 S    24:33   {runBluez} /bin/sh /usr/bin/runBluez
+ 1087  1065 root       108 S    24:33   /usr/bin/input_subsytem_monitor
+ 1090     1 root       108 S    24:32   /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1092  1090 root       108 S    24:32   {runBlueAlsa} /bin/sh /usr/bin/runBlueAlsa
+ 1105     1 root       108 S    24:32   /usr/bin/guardian_run /usr/bin/runBtMgr
+ 1108  1105 root       108 S    24:32   {runBtMgr} /bin/sh /usr/bin/runBtMgr
+ 1126     1 root       108 S    24:32   /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1129  1126 root       108 S    24:32   {runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+ 1158  1129 root       108 S    24:32   /usr/bin/ota_mgr
+ 1165  1092 root       108 S    24:32   /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+ 1172     1 root      1171 S    24:32   /usr/sbin/dnsmasq
+ 1238     1 root      1238 S    24:32   sh /userdisk/mitm_watchdog.sh
+ 1256     1 root      1256 S    24:32   sshd: /usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log [listener] 0 of 10-100 startups
+ 1265  1046 root       108 S     0:31   sleep 480
+ 1269  1238 root      1269 S    24:32   /userdisk/node /userdisk/mitm_server.js
+ 1285     1 root      1285 S    24:32   crond
+ 1390     2 root         0 IW<  24:32   [kworker/0:2H-kb]
+ 1403     1 root      1403 S    24:32   input-event-daemon -v
+ 1588     1 root      1588 S     0:08   -/bin/login
+ 1619     1 root       108 S    24:30   hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+ 1636  1238 root      1238 S     0:04   sleep 5
+ 1637  1256 root      1637 S     0:03   sshd: root@notty
+ 1641  1637 root      1641 S     0:02   sh -s
+ 1647  1641 root      1641 R     0:01   ps -eo pid,ppid,user,pgid,stat,etime,args
+ 1658  1080 root       108 S    24:30   /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+ 1688  1108 root       108 S    24:30   /usr/bin/bt-manager 0
+ 1735     2 root         0 IW<  24:29   [f_mtp]
+ 2281     2 root         0 IW<  21:48   [kworker/1:2H]
+ 2520     2 root         0 IW   19:18   [kworker/3:0-eve]
+ 2637     2 root         0 IW<  18:08   [kworker/0:0H-kb]
+ 3207     2 root         0 IW   14:22   [kworker/u8:3-be]
+ 3605     2 root         0 IW<  11:08   [kworker/2:0H]
+ 3738     2 root         0 IW<   9:46   [kworker/3:2H]
+ 3773     2 root         0 IW    9:23   [kworker/0:1-eve]
+ 3777     2 root         0 IW    9:21   [kworker/u8:0-be]
+ 3830     2 root         0 IW    8:48   [kworker/1:2-mm_]
+
+### INIT_PID
+init exe: /usr/bin/busybox
+init cmdline: init       
+
+### PROC_DETAIL
+--- PID 1025
+cmdline: dhcpcd: [manager] [ip4]          
+Name:	dhcpcd
+State:	S (sleeping)
+PPid:	1
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+Groups:	1001 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+starttime_ticks=488 vsize_bytes=2461696 rss_pages=368 comm=(dhcpcd)
+exe=/usr/sbin/dhcpcd
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> socket:[2747]
+  10 -> socket:[2754]
+  11 -> socket:[2759]
+  12 -> socket:[2764]
+  13 -> socket:[2761]
+  14 -> socket:[2762]
+  15 -> socket:[2765]
+  16 -> socket:[2766]
+  17 -> socket:[2767]
+  2 -> socket:[2747]
+  3 -> /run/dhcpcd/pid
+  4 -> socket:[2743]
+  5 -> socket:[2750]
+  7 -> socket:[2756]
+  8 -> socket:[2752]
+  9 -> /dev/urandom
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/sbin/dhcpcd
+--- PID 1026
+cmdline: dhcpcd: [privileged proxy]       
+Name:	dhcpcd
+State:	S (sleeping)
+PPid:	1025
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=488 vsize_bytes=2281472 rss_pages=360 comm=(dhcpcd)
+exe=/usr/sbin/dhcpcd
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> socket:[2747]
+  11 -> socket:[2755]
+  2 -> socket:[2747]
+  3 -> socket:[3576]
+  4 -> socket:[2743]
+  7 -> socket:[2751]
+  9 -> socket:[2753]
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/sbin/dhcpcd
+--- PID 1027
+cmdline: dhcpcd: [network proxy]          
+Name:	dhcpcd
+State:	S (sleeping)
+PPid:	1025
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+Groups:	1001 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+starttime_ticks=488 vsize_bytes=2265088 rss_pages=64 comm=(dhcpcd)
+exe=/usr/sbin/dhcpcd
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> socket:[2747]
+  2 -> socket:[2747]
+  3 -> socket:[3577]
+  4 -> socket:[2743]
+  5 -> socket:[2750]
+  9 -> socket:[2757]
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/sbin/dhcpcd
+--- PID 1028
+cmdline: dhcpcd: [control proxy]          
+Name:	dhcpcd
+State:	S (sleeping)
+PPid:	1025
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+Groups:	1001 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	1
+starttime_ticks=488 vsize_bytes=2260992 rss_pages=64 comm=(dhcpcd)
+exe=/usr/sbin/dhcpcd
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> socket:[2747]
+  12 -> socket:[2760]
+  15 -> socket:[2763]
+  2 -> socket:[2747]
+  3 -> socket:[9341]
+  4 -> socket:[2743]
+  5 -> socket:[2750]
+  6 -> socket:[9342]
+  8 -> socket:[2752]
+  9 -> socket:[2758]
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/sbin/dhcpcd
+--- PID 1046
+cmdline: /bin/sh /usr/bin/watch_ntpd.sh 
+Name:	watch_ntpd.sh
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=493 vsize_bytes=3133440 rss_pages=488 comm=(watch_ntpd.sh)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  10 -> /usr/bin/watch_ntpd.sh
+  2 -> /dev/console
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1049
+cmdline: /usr/bin/guardian_run /usr/bin/run_uevent_monitor 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=494 vsize_bytes=1826816 rss_pages=46 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1052
+cmdline: /bin/sh /usr/bin/run_uevent_monitor 
+Name:	run_uevent_moni
+State:	S (sleeping)
+PPid:	1049
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=494 vsize_bytes=3133440 rss_pages=437 comm=(run_uevent_moni)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/ueventmon.log
+  10 -> /usr/bin/run_uevent_monitor
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/ueventmon.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1061
+cmdline: /usr/bin/guardian_run /usr/bin/run_input_event_monitor 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=496 vsize_bytes=1826816 rss_pages=46 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1064
+cmdline: /usr/bin/ueventmon 
+Name:	ueventmon
+State:	S (sleeping)
+PPid:	1052
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=496 vsize_bytes=4366336 rss_pages=579 comm=(ueventmon)
+exe=/usr/bin/ueventmon
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/ueventmon.log
+  2 -> /userdata/applog/ueventmon.log
+  3 -> anon_inode:[eventpoll]
+  4 -> /tmp/zlog_udev_mon.lock
+  5 -> socket:[3579]
+  6 -> pipe:[3580]
+  7 -> pipe:[3580]
+  8 -> socket:[3581]
+  9 -> socket:[9592]
+mapped_files:
+/usr/bin/ueventmon
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libzlog.so.1.2
+--- PID 1065
+cmdline: /bin/sh /usr/bin/run_input_event_monitor 
+Name:	run_input_event
+State:	S (sleeping)
+PPid:	1061
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=496 vsize_bytes=3133440 rss_pages=95 comm=(run_input_event)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/input_subsytem_monitor.log
+  10 -> /usr/bin/run_input_event_monitor
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/input_subsytem_monitor.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1076
+cmdline: /usr/bin/guardian_run /usr/bin/runBluez 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=497 vsize_bytes=1826816 rss_pages=46 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1080
+cmdline: /bin/sh /usr/bin/runBluez 
+Name:	runBluez
+State:	S (sleeping)
+PPid:	1076
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=498 vsize_bytes=3133440 rss_pages=433 comm=(runBluez)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> /usr/bin/runBluez
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /dev/null
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1087
+cmdline: /usr/bin/input_subsytem_monitor 
+Name:	input_subsytem_
+State:	S (sleeping)
+PPid:	1065
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=499 vsize_bytes=29306880 rss_pages=1296 comm=(input_subsytem_)
+exe=/usr/bin/input_subsytem_monitor
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/input_subsytem_monitor.log
+  2 -> /userdata/applog/input_subsytem_monitor.log
+  3 -> anon_inode:[eventpoll]
+  4 -> /tmp/zlog_input_evt_mon.lock
+  5 -> socket:[3603]
+  6 -> pipe:[3604]
+  7 -> pipe:[3604]
+  8 -> socket:[3605]
+  9 -> /dev/input/event5
+mapped_files:
+/usr/bin/input_subsytem_monitor
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libgcc_s.so.1
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/librga.so.2.1.0
+/usr/lib/libssl.so.1.1
+/usr/lib/libstdc++.so.6.0.29
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libwpa_client.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libzlog.so.1.2
+--- PID 1090
+cmdline: /usr/bin/guardian_run /usr/bin/runBlueAlsa 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=500 vsize_bytes=1826816 rss_pages=46 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1092
+cmdline: /bin/sh /usr/bin/runBlueAlsa 
+Name:	runBlueAlsa
+State:	S (sleeping)
+PPid:	1090
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=500 vsize_bytes=3133440 rss_pages=464 comm=(runBlueAlsa)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> /usr/bin/runBlueAlsa
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /dev/null
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1105
+cmdline: /usr/bin/guardian_run /usr/bin/runBtMgr 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=502 vsize_bytes=1826816 rss_pages=45 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1108
+cmdline: /bin/sh /usr/bin/runBtMgr 
+Name:	runBtMgr
+State:	S (sleeping)
+PPid:	1105
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=502 vsize_bytes=3133440 rss_pages=441 comm=(runBtMgr)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> /usr/bin/runBtMgr
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /dev/null
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1126
+cmdline: /usr/bin/guardian_run /usr/bin/runOtaMgr 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=504 vsize_bytes=1826816 rss_pages=43 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1129
+cmdline: /bin/sh /usr/bin/runOtaMgr 
+Name:	runOtaMgr
+State:	S (sleeping)
+PPid:	1126
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=504 vsize_bytes=3133440 rss_pages=94 comm=(runOtaMgr)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/ota.log
+  10 -> /usr/bin/runOtaMgr
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/ota.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1158
+cmdline: /usr/bin/ota_mgr 
+Name:	ota_mgr
+State:	S (sleeping)
+PPid:	1129
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=508 vsize_bytes=248397824 rss_pages=2362 comm=(ota_mgr)
+exe=/usr/bin/ota_mgr
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/ota.log
+  2 -> /userdata/applog/ota.log
+  3 -> /tmp/ota_filelock
+  4 -> /userdata/cfg/ota_shm_data
+  5 -> anon_inode:[eventpoll]
+  6 -> pipe:[3003]
+  7 -> pipe:[3003]
+  8 -> socket:[3004]
+mapped_files:
+/userdata/cfg/ota_shm_data
+/usr/bin/ota_mgr
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libdl.so.2
+/usr/lib/libdmgr.so.1
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libnettle.so.8.4
+/usr/lib/libpsl.so.5.3.2
+/usr/lib/libpthread.so.0
+/usr/lib/librga.so.2.1.0
+/usr/lib/librt.so.1
+/usr/lib/librtmp.so.1
+/usr/lib/libssl.so.1.1
+/usr/lib/libstdc++.so.6.0.29
+/usr/lib/libtasn1.so.6.6.1
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libunistring.so.2.1.0
+/usr/lib/libwpa_client.so
+/usr/lib/libyd_img.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_ota.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libz.so.1.2.11
+/usr/lib/libzlog.so.1.2
+--- PID 1165
+cmdline: /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0 
+Name:	bluealsa
+State:	S (sleeping)
+PPid:	1092
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	3
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=510 vsize_bytes=160137216 rss_pages=1121 comm=(bluealsa)
+exe=/usr/bin/bluealsa
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  2 -> /dev/null
+  3 -> /dev/null
+  4 -> anon_inode:[eventfd]
+  5 -> anon_inode:[eventfd]
+  6 -> socket:[3707]
+  7 -> anon_inode:[eventfd]
+mapped_files:
+/usr/bin/bluealsa
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libblkid.so.1.1.0
+/usr/lib/libbluetooth.so.3.19.5
+/usr/lib/libc.so.6
+/usr/lib/libffi.so.8.1.0
+/usr/lib/libgio-2.0.so.0.6800.4
+/usr/lib/libglib-2.0.so.0.6800.4
+/usr/lib/libgmodule-2.0.so.0.6800.4
+/usr/lib/libgobject-2.0.so.0.6800.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libm.so.6
+/usr/lib/libmount.so.1.1.0
+/usr/lib/libpcre.so.1.2.13
+/usr/lib/libsbc.so.1.3.0
+/usr/lib/libz.so.1.2.11
+--- PID 1172
+cmdline: /usr/sbin/dnsmasq 
+Name:	dnsmasq
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=513 vsize_bytes=2879488 rss_pages=45 comm=(dnsmasq)
+exe=/usr/sbin/dnsmasq
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> pipe:[3712]
+  11 -> socket:[9065]
+  2 -> /dev/null
+  3 -> /tmp/dnsmasq.leases
+  4 -> socket:[3700]
+  5 -> socket:[3701]
+  6 -> socket:[3703]
+  7 -> socket:[3704]
+  8 -> anon_inode:inotify
+  9 -> pipe:[3712]
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libdbus-1.so.3.19.4
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/sbin/dnsmasq
+--- PID 1285
+cmdline: crond 
+Name:	crond
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=531 vsize_bytes=3133440 rss_pages=30 comm=(crond)
+exe=/usr/bin/busybox
+cwd=/tmp/cron/crontabs
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  2 -> /dev/null
+  3 -> socket:[3734]
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 136
+cmdline: /usr/bin/guardian_run ubusd 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=65 vsize_bytes=1826816 rss_pages=43 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1403
+cmdline: input-event-daemon -v 
+Name:	input-event-dae
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	4
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=555 vsize_bytes=27369472 rss_pages=122 comm=(input-event-dae)
+exe=/usr/bin/input-event-daemon
+cwd=/
+root=/
+fds:
+  0 -> /dev/console
+  1 -> /dev/console
+  2 -> /dev/console
+  3 -> /dev/input/event3
+  4 -> /dev/input/event4
+  5 -> /dev/input/event2
+  6 -> /dev/input/event9
+  7 -> /dev/input/event1
+  8 -> anon_inode:inotify
+mapped_files:
+/usr/bin/input-event-daemon
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 146
+cmdline: ubusd 
+Name:	ubusd
+State:	S (sleeping)
+PPid:	136
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=67 vsize_bytes=2330624 rss_pages=81 comm=(ubusd)
+exe=/usr/sbin/ubusd
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  10 -> socket:[2704]
+  11 -> socket:[9581]
+  12 -> socket:[9627]
+  13 -> socket:[3005]
+  14 -> socket:[9189]
+  15 -> socket:[11454]
+  2 -> /dev/console
+  3 -> /dev/urandom
+  4 -> anon_inode:[eventpoll]
+  5 -> pipe:[8694]
+  6 -> pipe:[8694]
+  7 -> socket:[8695]
+  8 -> socket:[8736]
+  9 -> socket:[2497]
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libubox.so
+/usr/sbin/ubusd
+--- PID 156
+cmdline: /usr/bin/guardian_run /usr/bin/runDictPen 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=68 vsize_bytes=1826816 rss_pages=45 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 159
+cmdline: /bin/sh /usr/bin/runDictPen 
+Name:	runDictPen
+State:	S (sleeping)
+PPid:	156
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=68 vsize_bytes=3133440 rss_pages=464 comm=(runDictPen)
+exe=/usr/bin/busybox
+cwd=/oem/YoudaoDictPen/output
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/DictPen_20261215_211552.log
+  10 -> /usr/bin/runDictPen
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/DictPen_20261215_211552.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 1619
+cmdline: hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep 
+Name:	hciattach
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=707 vsize_bytes=2138112 rss_pages=24 comm=(hciattach)
+exe=/usr/bin/hciattach
+cwd=/
+root=/
+fds:
+  3 -> /dev/ttyS1
+mapped_files:
+/usr/bin/hciattach
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 1658
+cmdline: /usr/libexec/bluetooth/bluetoothd -C -n -d -E 
+Name:	bluetoothd
+State:	S (sleeping)
+PPid:	1080
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=730 vsize_bytes=6152192 rss_pages=951 comm=(bluetoothd)
+exe=/usr/libexec/bluetooth/bluetoothd
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> /dev/rfkill
+  11 -> anon_inode:[signalfd]
+  12 -> socket:[9898]
+  13 -> socket:[9899]
+  14 -> socket:[9900]
+  15 -> socket:[9901]
+  16 -> socket:[9902]
+  17 -> socket:[9903]
+  18 -> socket:[9904]
+  19 -> socket:[9905]
+  2 -> /dev/null
+  20 -> socket:[9908]
+  3 -> anon_inode:[eventfd]
+  4 -> socket:[3994]
+  5 -> socket:[3995]
+  6 -> socket:[3996]
+  7 -> socket:[3997]
+  8 -> socket:[3998]
+  9 -> socket:[3999]
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libdbus-1.so.3.19.4
+/usr/lib/libglib-2.0.so.0.6800.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libpcre.so.1.2.13
+/usr/libexec/bluetooth/bluetoothd
+--- PID 1688
+cmdline: /usr/bin/bt-manager 0 
+Name:	bt-manager
+State:	S (sleeping)
+PPid:	1108
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	3
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=754 vsize_bytes=160083968 rss_pages=986 comm=(bt-manager)
+exe=/usr/bin/bt-manager
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  12 -> socket:[10528]
+  2 -> /dev/null
+  3 -> anon_inode:[eventfd]
+  4 -> /tmp/zlog_bt_manager.lock
+  5 -> socket:[11441]
+  6 -> socket:[9930]
+  7 -> anon_inode:[eventpoll]
+  8 -> pipe:[10527]
+  9 -> pipe:[10527]
+mapped_files:
+/usr/bin/bt-manager
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libblobmsg_json.so
+/usr/lib/libbluetooth.so.3.19.5
+/usr/lib/libc.so.6
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libdbus-1.so.3.19.4
+/usr/lib/libglib-2.0.so.0.6800.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libncurses.so.6.1
+/usr/lib/libpcre.so.1.2.13
+/usr/lib/libreadline.so.8.1
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libzlog.so.1.2
+--- PID 214
+cmdline: /usr/bin/miniapp 
+Name:	miniapp
+State:	S (sleeping)
+PPid:	159
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	46
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=76 vsize_bytes=2952830976 rss_pages=81556 comm=(miniapp)
+exe=/usr/bin/miniapp
+cwd=/oem/YoudaoDictPen/output
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/DictPen_20261215_211552.log
+  10 -> socket:[3190]
+  11 -> anon_inode:[eventfd]
+  12 -> anon_inode:[eventpoll]
+  13 -> anon_inode:[timerfd]
+  14 -> /dmabuf:
+  15 -> /dmabuf:
+  16 -> /dmabuf:
+  17 -> /dmabuf:
+  18 -> /dmabuf:
+  19 -> /dmabuf:
+  2 -> /userdata/applog/DictPen_20261215_211552.log
+  20 -> /dmabuf:
+  21 -> /dmabuf:
+  22 -> /dmabuf:
+  23 -> /dmabuf:
+  24 -> /dmabuf:
+  25 -> /dmabuf:
+  26 -> /dmabuf:
+  27 -> /dmabuf:
+  28 -> /dmabuf:
+  29 -> /dmabuf:
+  3 -> /dev/dri/card0
+  30 -> /dmabuf:
+  31 -> /dmabuf:
+  32 -> /dmabuf:
+  33 -> /dmabuf:
+  34 -> /dmabuf:
+  35 -> /dmabuf:
+  36 -> /dmabuf:
+  37 -> /dmabuf:
+  38 -> /dmabuf:
+  39 -> /dmabuf:
+  4 -> /tmp/zlog_miniapp.lock
+  40 -> /dmabuf:
+  41 -> /dmabuf:
+  42 -> /dmabuf:
+  43 -> /dmabuf:
+  44 -> /dmabuf:
+  45 -> /dmabuf:
+  46 -> /dmabuf:
+  47 -> /dmabuf:
+  48 -> /dmabuf:
+  49 -> /dmabuf:
+  5 -> /dev/dri/card1
+  50 -> /dmabuf:
+  51 -> /dmabuf:
+  52 -> /dmabuf:
+  53 -> /dmabuf:
+  54 -> /dmabuf:
+  55 -> /dmabuf:
+  56 -> /dmabuf:
+  57 -> /dmabuf:
+  58 -> /dev/input/event2
+  59 -> /dev/input/event0
+  6 -> /dev/input/event4
+  60 -> /dev/input/event3
+  61 -> socket:[9254]
+  62 -> socket:[9278]
+  63 -> /etc/miniapp/resources/fonts/Alibaba-PuHuiTi-Regular.otf
+  64 -> /dev/urandom
+  65 -> /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/data/database/media_player.db
+  66 -> anon_inode:[eventfd]
+  67 -> anon_inode:[eventpoll]
+  68 -> anon_inode:[timerfd]
+  69 -> /userdisk/database/studytimespan.db
+  7 -> anon_inode:[eventpoll]
+  70 -> /userdisk/database/parentcontrol.db
+  72 -> /etc/miniapp/resources/fonts/HarmonyOS_Sans_SC_Medium.ttf
+  73 -> socket:[2671]
+  75 -> socket:[13905]
+  76 -> /userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438/data/database/dicts.db
+  8 -> pipe:[3189]
+  9 -> pipe:[3189]
+mapped_files:
+/SYSV01090880
+/SYSV010b4410
+/SYSV010b4411
+/SYSV434f4352
+/SYSV434f4944
+/SYSV4373654d
+/dev/dri/card0
+/dev/dri/card1
+/dev/shm/sem.3H3a5Q
+/dev/shm/sem.A1eWlA
+/dev/shm/sem.F35ASr
+/dev/shm/sem.K4fLo1
+/dev/shm/sem.OWTZEU
+/dev/shm/sem.ShareRing_434f4352
+/dev/shm/sem.ShareRing_434f4944
+/dev/shm/sem.XDSQDL
+/dev/shm/sem.k8jlgi
+/dev/shm/sem.vcIPZQ
+/etc/miniapp/jsapis/libjsapi_export_core.so
+/etc/miniapp/messageknife/libgetdevicename.so
+/oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+/oem/YoudaoDictPen/output/libs/libbf.so
+/oem/YoudaoDictPen/output/libs/libcpr.so
+/oem/YoudaoDictPen/output/libs/libfuzzy_search.so
+/oem/YoudaoDictPen/output/libs/libmini-llm.so
+/oem/YoudaoDictPen/output/libs/libmini-nmt.so
+/oem/YoudaoDictPen/output/libs/libopencc.so
+/oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libqwen2translate.so
+/oem/YoudaoDictPen/output/libs/librknnrt.so
+/oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_controls.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_dict.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_log.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+/oem/YoudaoDictPen/output/libs/libyddal_business.so
+/oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_videoplayer.so
+/oem/YoudaoDictPen/output/libs/libyddal_db.so
+/oem/YoudaoDictPen/output/libs/libyocr.so
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/oem/secondary/etc/miniapp/jsapis/libjsapi_export.so
+/userdata/miniapp/data/mini_app/pkg/8080222437664451/b/libs/libbusiness_dictpen_home_814802493.so
+/userdata/miniapp/data/mini_app/pkg/8080222437664451/b/libs/libjsapi_dictpen_home_814802493.so
+/userdata/miniapp/data/mini_app/pkg/8080252464522508/b/libs/libbusiness_lookup_994887044.so
+/userdata/miniapp/data/mini_app/pkg/8080252464522508/b/libs/libjsapi_lookup_994887044.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/b/libs/libbusiness_mediaplayer_561825485.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/b/libs/libjsapi_mediaplayer_561825485.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846/b/libs/libbusiness_appstore_1231442050.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846/b/libs/libjsapi_appstoreIndependent_1231442050.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001671616562847/b/libs/libbusiness_parentcontrol_1708211392.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001671616562847/b/libs/libjsapi_parentcontrol_1708211392.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438/a/libs/libbusiness_settings_1699251389.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438/a/libs/libjsapi_settings_1699251389.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080282263329158/a/libs/libbusiness_user_center_990837814.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080282263329158/a/libs/libjsapi_user_center_990837814.so
+/usr/bin/miniapp
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libFLAC.so.8.3.0
+/usr/lib/libJQuickBase.so
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libavcodec.so.58.134.100
+/usr/lib/libavdevice.so.58.13.100
+/usr/lib/libavfilter.so.7.110.100
+/usr/lib/libavformat.so.58.76.100
+/usr/lib/libavresample.so.4.0.0
+/usr/lib/libavutil.so.56.70.100
+/usr/lib/libblkid.so.1.1.0
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libdl.so.2
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/libev.so.4.0.0
+/usr/lib/libexpat.so.1.8.1
+/usr/lib/libfalcon.so
+/usr/lib/libffi.so.8.1.0
+/usr/lib/libfreetype.so.6.17.4
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgio-2.0.so.0.6800.4
+/usr/lib/libglib-2.0.so.0.6800.4
+/usr/lib/libgmodule-2.0.so.0.6800.4
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libgobject-2.0.so.0.6800.4
+/usr/lib/libgomp.so.1.0.0
+/usr/lib/libgstapp-1.0.so.0.2200.0
+/usr/lib/libgstaudio-1.0.so.0.2200.0
+/usr/lib/libgstbase-1.0.so.0.2200.0
+/usr/lib/libgstpbutils-1.0.so.0.2200.0
+/usr/lib/libgstreamer-1.0.so.0.2200.0
+/usr/lib/libgstriff-1.0.so.0.2200.0
+/usr/lib/libgstrtp-1.0.so.0.2200.0
+/usr/lib/libgstsdp-1.0.so.0.2200.0
+/usr/lib/libgsttag-1.0.so.0.2200.0
+/usr/lib/libgstvideo-1.0.so.0.2200.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjsapi_proxy.so
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libmagic.so.1.0.0
+/usr/lib/libmount.so.1.1.0
+/usr/lib/libmp3lame.so.0.0.0
+/usr/lib/libnettle.so.8.4
+/usr/lib/libogg.so.0.8.5
+/usr/lib/libopus.so.0.8.0
+/usr/lib/libpcre.so.1.2.13
+/usr/lib/libpng16.so.16.37.0
+/usr/lib/libpsl.so.5.3.2
+/usr/lib/libpthread.so.0
+/usr/lib/libqrencode.so.4.1.1
+/usr/lib/libquickjs.so
+/usr/lib/librga.so.2.1.0
+/usr/lib/librtmp.so.1
+/usr/lib/libspeex.so.1.5.1
+/usr/lib/libsqlite3.so.0.8.6
+/usr/lib/libssl.so.1.1
+/usr/lib/libstdc++.so.6.0.29
+/usr/lib/libswresample.so.3.9.100
+/usr/lib/libswscale.so.5.9.100
+/usr/lib/libtasn1.so.6.6.1
+/usr/lib/libtheoradec.so.1.1.4
+/usr/lib/libtheoraenc.so.1.1.2
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libunistring.so.2.1.0
+/usr/lib/libuuid.so.1.3.0
+/usr/lib/libv4l2.so.0.0.0
+/usr/lib/libv4lconvert.so.0.0.0
+/usr/lib/libvorbis.so.0.4.9
+/usr/lib/libvorbisenc.so.2.0.12
+/usr/lib/libwpa_client.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydhal_ota.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libz.so.1.2.11
+/usr/lib/libzlog.so.1.2
+--- PID 321
+cmdline: /usr/bin/guardian_run /usr/bin/runSysconfigMgr 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=202 vsize_bytes=1826816 rss_pages=47 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 322
+cmdline: /usr/bin/guardian_run /usr/bin/runSoundPlayer start 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=202 vsize_bytes=1826816 rss_pages=44 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 324
+cmdline: /bin/sh /usr/bin/runSysconfigMgr 
+Name:	runSysconfigMgr
+State:	S (sleeping)
+PPid:	321
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=202 vsize_bytes=3133440 rss_pages=447 comm=(runSysconfigMgr)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> /usr/bin/runSysconfigMgr
+  11 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 325
+cmdline: /bin/sh /usr/bin/runSoundPlayer start 
+Name:	runSoundPlayer
+State:	S (sleeping)
+PPid:	322
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=202 vsize_bytes=3133440 rss_pages=465 comm=(runSoundPlayer)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/SoundPlayer.log
+  10 -> /usr/bin/runSoundPlayer
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/SoundPlayer.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 342
+cmdline: /oem/YoudaoDictPen/output/SoundPlayer 
+Name:	main
+State:	S (sleeping)
+PPid:	325
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	10
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=206 vsize_bytes=697393152 rss_pages=8558 comm=(main)
+exe=/oem/YoudaoDictPen/output/SoundPlayer
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/SoundPlayer.log
+  10 -> anon_inode:[eventpoll]
+  11 -> anon_inode:[timerfd]
+  12 -> /userdisk/uresource/localsound/charging.mp3
+  2 -> /userdata/applog/SoundPlayer.log
+  3 -> socket:[9044]
+  4 -> /tmp/zlog_soundplayer.lock
+  5 -> /dev/urandom
+  6 -> anon_inode:[eventfd]
+  7 -> anon_inode:[eventpoll]
+  8 -> anon_inode:[timerfd]
+  9 -> anon_inode:[eventfd]
+mapped_files:
+/SYSV01090880
+/dev/shm/sem.IsPlaying
+/dev/shm/sem.PPgqQc
+/dev/shm/sem.SoundPlayerSemRead
+/dev/shm/sem.SoundPlayerSemWrite
+/dev/shm/sem.U80zbQ
+/dev/shm/sem.WLmgTz
+/oem/YoudaoDictPen/output/SoundPlayer
+/oem/YoudaoDictPen/output/libs/libbf.so
+/oem/YoudaoDictPen/output/libs/libcpr.so
+/oem/YoudaoDictPen/output/libs/libfspTst_RK3326_Release.so
+/oem/YoudaoDictPen/output/libs/libfuzzy_search.so
+/oem/YoudaoDictPen/output/libs/libopencc.so
+/oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libpcre32.so.0
+/oem/YoudaoDictPen/output/libs/librknnrt.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_controls.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_log.so
+/oem/YoudaoDictPen/output/libs/libyddal_db.so
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/oem/YoudaoDictPen/output/libs/libytts.so
+/usr/lib/alsa-lib/libasound_module_pcm_rockaa.so
+/usr/lib/alsa-lib/libasound_module_rate_speexrate.so
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libFLAC.so.8.3.0
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libavcodec.so.58.134.100
+/usr/lib/libavdevice.so.58.13.100
+/usr/lib/libavfilter.so.7.110.100
+/usr/lib/libavformat.so.58.76.100
+/usr/lib/libavresample.so.4.0.0
+/usr/lib/libavutil.so.56.70.100
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libdl.so.2
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/libev.so.4.0.0
+/usr/lib/libfreetype.so.6.17.4
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libmp3lame.so.0.0.0
+/usr/lib/libnettle.so.8.4
+/usr/lib/libogg.so.0.8.5
+/usr/lib/libopus.so.0.8.0
+/usr/lib/libpng16.so.16.37.0
+/usr/lib/libpsl.so.5.3.2
+/usr/lib/libpthread.so.0
+/usr/lib/librga.so.2.1.0
+/usr/lib/librockaa.so
+/usr/lib/librtmp.so.1
+/usr/lib/libspeex.so.1.5.1
+/usr/lib/libsqlite3.so.0.8.6
+/usr/lib/libssl.so.1.1
+/usr/lib/libstdc++.so.6.0.29
+/usr/lib/libswresample.so.3.9.100
+/usr/lib/libswscale.so.5.9.100
+/usr/lib/libtasn1.so.6.6.1
+/usr/lib/libtheoradec.so.1.1.4
+/usr/lib/libtheoraenc.so.1.1.2
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libunistring.so.2.1.0
+/usr/lib/libuuid.so.1.3.0
+/usr/lib/libv4l2.so.0.0.0
+/usr/lib/libv4lconvert.so.0.0.0
+/usr/lib/libvorbis.so.0.4.9
+/usr/lib/libvorbisenc.so.2.0.12
+/usr/lib/libwpa_client.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydhal_ota.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libz.so.1.2.11
+/usr/lib/libzlog.so.1.2
+--- PID 350
+cmdline: /usr/bin/sysconfig-manager MEB0… OVERHEAD_Y01_SKU_CHN_PRO 
+Name:	sysconfig-manag
+State:	S (sleeping)
+PPid:	324
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	2
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=207 vsize_bytes=78893056 rss_pages=391 comm=(sysconfig-manag)
+exe=/usr/bin/sysconfig-manager
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  2 -> /dev/console
+  4 -> anon_inode:[eventpoll]
+  5 -> pipe:[8782]
+  6 -> pipe:[8782]
+  7 -> socket:[8783]
+mapped_files:
+/SYSV74747474
+/usr/bin/sysconfig-manager
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+--- PID 371
+cmdline: /usr/bin/guardian_run /usr/bin/runCapFrame 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=214 vsize_bytes=1826816 rss_pages=46 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 375
+cmdline: /bin/sh /usr/bin/runCapFrame 
+Name:	runCapFrame
+State:	S (sleeping)
+PPid:	371
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=214 vsize_bytes=3133440 rss_pages=464 comm=(runCapFrame)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/Capframe_20261215_211553.log
+  10 -> /usr/bin/runCapFrame
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/Capframe_20261215_211553.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 410
+cmdline: /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A 
+Name:	sh
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=221 vsize_bytes=3133440 rss_pages=94 comm=(sh)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  2 -> /dev/null
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 411
+cmdline: /usr/bin/rkaiq_3A_server 
+Name:	rkaiq_3A_server
+State:	S (sleeping)
+PPid:	410
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	21
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=222 vsize_bytes=337068032 rss_pages=9432 comm=(rkaiq_3A_server)
+exe=/usr/bin/rkaiq_3A_server
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> pipe:[3216]
+  10 -> /dev/v4l-subdev0
+  11 -> /dev/video0
+  12 -> /dev/video1
+  13 -> /dev/video26
+  14 -> /dev/video25
+  15 -> socket:[3369]
+  16 -> pipe:[3371]
+  17 -> pipe:[3371]
+  18 -> /dmabuf:
+  19 -> /dmabuf:
+  2 -> pipe:[3216]
+  20 -> /dmabuf:
+  21 -> /dmabuf:
+  22 -> /dmabuf:
+  23 -> /dmabuf:
+  24 -> /dmabuf:
+  25 -> /dmabuf:
+  26 -> /dmabuf:
+  27 -> /dmabuf:
+  28 -> /dmabuf:
+  29 -> /dmabuf:
+  3 -> /dev/video28
+  30 -> /tmp/aiq1.lock
+  31 -> /dev/v4l-subdev7
+  32 -> /dev/v4l-subdev9
+  33 -> /dev/video34
+  34 -> /dev/video35
+  35 -> /dev/v4l-subdev8
+  36 -> pipe:[950]
+  37 -> pipe:[950]
+  38 -> pipe:[953]
+  39 -> pipe:[953]
+  4 -> /dev/video35
+  40 -> pipe:[956]
+  41 -> pipe:[956]
+  42 -> pipe:[961]
+  43 -> pipe:[961]
+  44 -> /dev/v4l-subdev5
+  45 -> /dev/video11
+  46 -> /dev/video12
+  47 -> /dev/video33
+  48 -> /dev/video32
+  49 -> socket:[971]
+  5 -> /tmp/aiq0.lock
+  50 -> pipe:[972]
+  51 -> pipe:[972]
+  52 -> /dmabuf:
+  53 -> /dmabuf:
+  54 -> /dmabuf:
+  55 -> /dmabuf:
+  56 -> /dmabuf:
+  57 -> /dmabuf:
+  58 -> /dmabuf:
+  59 -> /dmabuf:
+  6 -> /dev/v4l-subdev2
+  60 -> /dmabuf:
+  61 -> /dmabuf:
+  62 -> /dmabuf:
+  63 -> /dmabuf:
+  7 -> /dev/v4l-subdev3
+  8 -> /dev/video27
+  9 -> /dev/video28
+mapped_files:
+/dev/video0
+/dev/video11
+/dev/video27
+/dev/video28
+/dev/video34
+/dev/video35
+/usr/bin/rkaiq_3A_server
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/libgcc_s.so.1
+/usr/lib/libm.so.6
+/usr/lib/librkaiq.so
+/usr/lib/libstdc++.so.6.0.29
+--- PID 414
+cmdline: dbus-daemon --system 
+Name:	dbus-daemon
+State:	S (sleeping)
+PPid:	1
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=222 vsize_bytes=2744320 rss_pages=333 comm=(dbus-daemon)
+exe=/usr/bin/dbus-daemon
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> socket:[4010]
+  2 -> /dev/null
+  3 -> anon_inode:[eventpoll]
+  4 -> socket:[8803]
+  5 -> anon_inode:inotify
+  6 -> socket:[8809]
+  7 -> socket:[8810]
+  8 -> socket:[2926]
+  9 -> socket:[10514]
+mapped_files:
+/usr/bin/dbus-daemon
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libdbus-1.so.3.19.4
+/usr/lib/libexpat.so.1.8.1
+--- PID 417
+cmdline: /usr/bin/guardian_run /usr/bin/runWpas 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=223 vsize_bytes=1826816 rss_pages=47 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 418
+cmdline: /usr/bin/guardian_run /usr/bin/runWifiMgr 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=223 vsize_bytes=1826816 rss_pages=47 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 422
+cmdline: /bin/sh /usr/bin/runWpas 
+Name:	runWpas
+State:	S (sleeping)
+PPid:	417
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=224 vsize_bytes=3133440 rss_pages=460 comm=(runWpas)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  10 -> /usr/bin/runWpas
+  2 -> /dev/console
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 425
+cmdline: /bin/sh /usr/bin/runWifiMgr 
+Name:	runWifiMgr
+State:	S (sleeping)
+PPid:	418
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=224 vsize_bytes=3133440 rss_pages=448 comm=(runWifiMgr)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> /usr/bin/runWifiMgr
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /dev/null
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 483
+cmdline: /usr/bin/CaptureFrame 
+Name:	CaptureFrame
+State:	S (sleeping)
+PPid:	375
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	3
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=239 vsize_bytes=127983616 rss_pages=5172 comm=(CaptureFrame)
+exe=/usr/bin/CaptureFrame
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/Capframe_20261215_211553.log
+  2 -> /userdata/applog/Capframe_20261215_211553.log
+  3 -> /dev/input/event3
+  4 -> /dev/video22
+  5 -> /dev/video23
+  6 -> /dev/v4l-subdev2
+mapped_files:
+/SYSV434f4352
+/SYSV434f4944
+/SYSV4373654d
+/dev/shm/sem.8ckqHX
+/dev/shm/sem.AabOtq
+/dev/shm/sem.camera_mode
+/dev/shm/sem.gInesl
+/dev/video22
+/dev/video23
+/usr/bin/CaptureFrame
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libgomp.so.1.0.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libnettle.so.8.4
+/usr/lib/libopencv_core.so.3.4.15
+/usr/lib/libopencv_imgproc.so.3.4.15
+/usr/lib/libpsl.so.5.3.2
+/usr/lib/libpthread.so.0
+/usr/lib/librga.so.2.1.0
+/usr/lib/librkcam.so.1.0
+/usr/lib/librknnrt.so
+/usr/lib/librtmp.so.1
+/usr/lib/libsensor.so
+/usr/lib/libssl.so.1.1
+/usr/lib/libstdc++.so.6.0.29
+/usr/lib/libtasn1.so.6.6.1
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libunistring.so.2.1.0
+/usr/lib/libwpa_client.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libyscreen_class.so
+/usr/lib/libz.so.1.2.11
+--- PID 545
+cmdline: /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf 
+Name:	wpa_supplicant
+State:	S (sleeping)
+PPid:	422
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=251 vsize_bytes=7450624 rss_pages=1385 comm=(wpa_supplicant)
+exe=/usr/sbin/wpa_supplicant
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  10 -> socket:[2636]
+  11 -> socket:[2637]
+  12 -> socket:[3488]
+  2 -> /dev/console
+  4 -> socket:[891]
+  5 -> socket:[892]
+  6 -> socket:[3430]
+  7 -> socket:[3431]
+  8 -> socket:[3433]
+  9 -> /dev/rfkill
+mapped_files:
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libc.so.6
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libnl-3.so.200.26.0
+/usr/lib/libnl-genl-3.so.200.26.0
+/usr/lib/libssl.so.1.1
+/usr/lib/libz.so.1.2.11
+/usr/sbin/wpa_supplicant
+--- PID 609
+cmdline: /usr/bin/wifi-manager 1 
+Name:	wifi-manager
+State:	S (sleeping)
+PPid:	425
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	3
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=271 vsize_bytes=93130752 rss_pages=1111 comm=(wifi-manager)
+exe=/usr/bin/wifi-manager
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  10 -> socket:[10242]
+  2 -> /dev/null
+  3 -> socket:[3068]
+  4 -> /tmp/zlog_wifi_manager.lock
+  5 -> socket:[3069]
+  6 -> socket:[3072]
+  7 -> anon_inode:[eventpoll]
+  8 -> pipe:[10241]
+  9 -> pipe:[10241]
+mapped_files:
+/usr/bin/wifi-manager
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libssl.so.1.1
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libuuid.so.1.3.0
+/usr/lib/libwpa_client.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libzlog.so.1.2
+--- PID 757
+cmdline: /usr/bin/guardian_run /usr/bin/runSoundRecord start 
+Name:	guardian_run
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=440 vsize_bytes=1826816 rss_pages=46 comm=(guardian_run)
+exe=/usr/bin/guardian_run
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/console
+  2 -> /dev/console
+mapped_files:
+/usr/bin/guardian_run
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+--- PID 759
+cmdline: /bin/sh /usr/bin/runSoundRecord start 
+Name:	runSoundRecord
+State:	S (sleeping)
+PPid:	757
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=440 vsize_bytes=3133440 rss_pages=465 comm=(runSoundRecord)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/SoundRecord.log
+  10 -> /usr/bin/runSoundRecord
+  11 -> /dev/console
+  12 -> /dev/console
+  2 -> /userdata/applog/SoundRecord.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 766
+cmdline: /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages 
+Name:	syslogd
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=440 vsize_bytes=3133440 rss_pages=95 comm=(syslogd)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> socket:[9262]
+  1 -> /dev/null
+  2 -> /dev/null
+  3 -> /userdata/syslog/messages
+  4 -> /userdata/syslog/rk817_battery.log
+  5 -> /userdata/applog/YD_PEN_APP.log
+  6 -> /userdata/syslog/cron.log
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 771
+cmdline: /sbin/klogd -n 
+Name:	klogd
+State:	S (sleeping)
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	1
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=441 vsize_bytes=3133440 rss_pages=93 comm=(klogd)
+exe=/usr/bin/busybox
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /dev/null
+  2 -> /dev/null
+  3 -> socket:[3514]
+mapped_files:
+/usr/bin/busybox
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libc.so.6
+/usr/lib/libresolv.so.2
+/usr/lib/libtirpc.so.3.0.0
+--- PID 798
+cmdline: /oem/YoudaoDictPen/output/SoundRecord 
+Name:	main
+State:	S (sleeping)
+PPid:	759
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+Groups:	 
+Threads:	10
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+starttime_ticks=445 vsize_bytes=495525888 rss_pages=6013 comm=(main)
+exe=/oem/YoudaoDictPen/output/SoundRecord
+cwd=/
+root=/
+fds:
+  0 -> /dev/null
+  1 -> /userdata/applog/SoundRecord.log
+  10 -> anon_inode:[eventpoll]
+  11 -> anon_inode:[timerfd]
+  12 -> anon_inode:[eventpoll]
+  13 -> pipe:[8990]
+  14 -> pipe:[8990]
+  15 -> socket:[8991]
+  16 -> /dev/urandom
+  17 -> /dev/urandom
+  18 -> /dev/urandom
+  19 -> /dev/urandom
+  2 -> /userdata/applog/SoundRecord.log
+  3 -> /dev/urandom
+  4 -> /tmp/zlog_soundrecord.lock
+  5 -> socket:[3522]
+  6 -> anon_inode:[eventfd]
+  7 -> anon_inode:[eventpoll]
+  8 -> anon_inode:[timerfd]
+  9 -> anon_inode:[eventfd]
+mapped_files:
+/SYSV010b4410
+/SYSV010b4411
+/dev/shm/sem.IsPlaying
+/dev/shm/sem.Miniapp2SoundRecordSemRead
+/dev/shm/sem.Miniapp2SoundRecordSemWrite
+/dev/shm/sem.SoundRecord2MiniappSemRead
+/dev/shm/sem.SoundRecord2MiniappSemWrite
+/oem/YoudaoDictPen/output/SoundRecord
+/oem/YoudaoDictPen/output/libs/libbf.so
+/oem/YoudaoDictPen/output/libs/libcpr.so
+/oem/YoudaoDictPen/output/libs/libfuzzy_search.so
+/oem/YoudaoDictPen/output/libs/libopencc.so
+/oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libyasr2.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_controls.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_log.so
+/oem/YoudaoDictPen/output/libs/libyddal_db.so
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libFLAC.so.8.3.0
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libavcodec.so.58.134.100
+/usr/lib/libavdevice.so.58.13.100
+/usr/lib/libavfilter.so.7.110.100
+/usr/lib/libavformat.so.58.76.100
+/usr/lib/libavresample.so.4.0.0
+/usr/lib/libavutil.so.56.70.100
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libdl.so.2
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/libev.so.4.0.0
+/usr/lib/libfreetype.so.6.17.4
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libgomp.so.1.0.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libmp3lame.so.0.0.0
+/usr/lib/libnettle.so.8.4
+/usr/lib/libogg.so.0.8.5
+/usr/lib/libopus.so.0.8.0
+/usr/lib/libpng16.so.16.37.0
+/usr/lib/libpsl.so.5.3.2
+/usr/lib/libpthread.so.0
+/usr/lib/librga.so.2.1.0
+/usr/lib/librtmp.so.1
+/usr/lib/libspeex.so.1.5.1
+/usr/lib/libsqlite3.so.0.8.6
+/usr/lib/libssl.so.1.1
+/usr/lib/libstdc++.so.6.0.29
+/usr/lib/libswresample.so.3.9.100
+/usr/lib/libswscale.so.5.9.100
+/usr/lib/libtasn1.so.6.6.1
+/usr/lib/libtheoradec.so.1.1.4
+/usr/lib/libtheoraenc.so.1.1.2
+/usr/lib/libubox.so
+/usr/lib/libubus.so
+/usr/lib/libunistring.so.2.1.0
+/usr/lib/libuuid.so.1.3.0
+/usr/lib/libv4l2.so.0.0.0
+/usr/lib/libv4lconvert.so.0.0.0
+/usr/lib/libvorbis.so.0.4.9
+/usr/lib/libvorbisenc.so.2.0.12
+/usr/lib/libwpa_client.so
+/usr/lib/libydhal_base.so
+/usr/lib/libydhal_comm.so
+/usr/lib/libydhal_devices.so
+/usr/lib/libydhal_logging.so
+/usr/lib/libydhal_ota.so
+/usr/lib/libydubus_center.so
+/usr/lib/libydubus_sender.so
+/usr/lib/libz.so.1.2.11
+/usr/lib/libzlog.so.1.2
+### END

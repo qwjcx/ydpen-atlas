@@ -1,0 +1,111 @@
+{
+ "note": "installed libs pulled read-only from pen via base64 (2026-12-16); raw binaries are NOT published (Tier 0). Summary only.",
+ "installed_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776/a/libs/",
+ "install_transform": {
+  "rename": "libs/arm64-orange/lib<name>.so -> libs/lib<name>_713674709.so",
+  "suffix": "_713674709",
+  "soname_rewritten": true,
+  "needed_self_refs_rewritten": true,
+  "runpath_set_to": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776/a/libs/",
+  "rpath_cleared": true
+ },
+ "libs": {
+  "libbusiness_ai_camera_713674709.so": {
+   "bytes": 490272,
+   "sha256": "4e7f1f59c3f06805cacaf6ad2ed1afb3ca39611487f330365c577146f4d09b1e",
+   "md5": "3ef9b5e989b14a9836d2dd1d6b49d08a",
+   "soname": "libbusiness_ai_camera_713674709.so",
+   "needed_count": 66,
+   "needed_ai_camera": [],
+   "runpath": [
+    "/userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776/a/libs/"
+   ],
+   "rpath": [],
+   "summary": {
+    "dynsym": 933,
+    "exported": 713,
+    "exported_func": 540,
+    "imported": 219,
+    "js_classes": 0,
+    "js_methods": 0
+   },
+   "jsapi": {}
+  },
+  "libjsapi_ai_camera_713674709.so": {
+   "bytes": 385488,
+   "sha256": "156284bbd29459dcfe3aa6140dca4740aa6ce439cca123446173ce46f00d37bd",
+   "md5": "f9802d884e1849d61374e279b4aa421c",
+   "soname": "libjsapi_ai_camera_713674709.so",
+   "needed_count": 67,
+   "needed_ai_camera": [
+    "libbusiness_ai_camera_713674709.so"
+   ],
+   "runpath": [
+    "/userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776/a/libs/"
+   ],
+   "rpath": [],
+   "summary": {
+    "dynsym": 661,
+    "exported": 514,
+    "exported_func": 398,
+    "imported": 146,
+    "js_classes": 2,
+    "js_methods": 30
+   },
+   "jsapi": {
+    "JSYAiCameraProxy": [
+     "OnGCCollect",
+     "cleanUp",
+     "getCameraList",
+     "getLatestPicture",
+     "initObserver",
+     "initPictureDir",
+     "onCameraChange",
+     "onCameraStartFinish",
+     "onCurrentCameraChange",
+     "onFrameVideo",
+     "onTakePictureFinish",
+     "releaseImageDataBuffer",
+     "selectCamera",
+     "setCameraOptions",
+     "setCamerarotation",
+     "setImageDataBuffer",
+     "setPictureFormat",
+     "setPictureRotation",
+     "setPreviewFormat",
+     "start",
+     "stop",
+     "takePicture"
+    ],
+    "JSYAiCameraUtilsProxy": [
+     "OnGCCollect",
+     "baseUrl",
+     "cropPicture",
+     "excuteCmd",
+     "getBase64StringDataFromFile",
+     "initObserver",
+     "rotatePicture",
+     "submitOcr"
+    ]
+   }
+  }
+ },
+ "jsapi_dump_copy": {
+  "path": "/userdisk/jsapi_dump/8001699004677776__libjsapi_ai_camera_713674709.so",
+  "bytes": 385488,
+  "md5": "f9802d884e1849d61374e279b4aa421c",
+  "same_as_installed": true
+ },
+ "package_libs": {
+  "libbusiness_ai_camera.so": {
+   "bytes": 354224,
+   "sha256": "54c552766a8008d4ee962556809c710b07be4fcb83f8951d6fc377f5078aa20b",
+   "md5": "1e6accc896110e8983d7addc287c5df6"
+  },
+  "libjsapi_ai_camera.so": {
+   "bytes": 214936,
+   "sha256": "ab00afb36f41a6e97842024c1e2efe997984b84acdb57eee653b85bc775bbee4",
+   "md5": "074368e775210c69d158bd43ded90169"
+  }
+ }
+}

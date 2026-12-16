@@ -1,0 +1,29 @@
+bucket	finding	L8-03_id	cluster	EID_or_ref
+L1-05	adbd_auth.sh 硬编码口令 MD5（32 hex；已脱敏）	L8-03-01	-	E-333553a44e59
+L2-06	root /etc/shadow $5$ SHA-256 crypt 58 字符	L8-03-02	-	E-540adbac4f02
+L5-02	libbusiness_mediaplayer.so mediaIdKey= 后 2×16 字符	L8-03-03	-	E-5f307b2e0dd6
+L5-03	libbusiness_reciter.so 2×32 alnum 凭据样（+28/45 非凭据）	L8-03-04	-	E-a899182b96c8
+L5-09	libbusiness_clouddisk.so 36 字符 Apollo secret 引用	L8-03-05	-	E-a9d3f6b11a27
+L5-10	JSPoemReciteProxy 日志格式串 appSecret: %s（0 硬编码候选）	L8-03-06	-	E-cfa08922ca5c
+L5-11	libbusiness_parentcontrol.so 3 条 key= 值（13/14/14）	L8-03-07	K03(首值)	E-71ae8dfbc154
+L5-12	getHardwareStudyGroupSignKey/Secretkey 符号（值未公开）	L8-03-08	-	E-58c9efb3feee
+L5-13	0 确认凭据（8 条标识符形掩码）	L8-03-09	-	E-31d17e0f4839
+L5-14	index.js.bin atom 2041/2043 = poemrecite appKey/appSecret	L8-03-10	K04+K05	E-7c45eee47ad9;E-a1f7fa995523
+L5-15	wordInput.js.bin 13@(=K02) + dictation 两 .so 11 字符合值	L8-03-11	K02	E-eef815190004;E-04f231e5d8e2
+L5-16	libbusiness_universal_scan.so 0x31cd2=K02 / 0x31ce0=K01 / 0x327df(21)	L8-03-12	K02+K01	E-6b33753ed639
+L5-17	libbusiness .rodata 2 条 11/14 字符	L8-03-13	-	E-88965069ac97
+L5-18	cut.js.bin K04/K05/K01 + .so keyid 值(11) + key= 串 K06	L8-03-14	K01+K04+K05+K06	E-b507a58a5723;E-85bb5ed9c7c7
+L5-19	index-bedd6193.js K04/K05/K01 + libbusiness_littlep.so K01	L8-03-15	K01+K04+K05	E-5dae35cd5b18;E-cc88ffea4cb6
+L5-20	libjsapi_hiecho.so 32 alnum 独立 + libbusiness K01	L8-03-16	K01	E-e6c9bd1cfda5;E-bbb62a96a2c7
+L5-21	libbusiness_mathbook.so 0xb805=K02（新检出）+ 60 条未公开候选	L8-03-17	K02	E-7cf09723b444;E-7844dcdb7a7f
+L5-22	0 确认凭据；atom 掩码 5 条为样式/标识符	L8-03-18	-	E-7b048d72a3d7;E-5f7f56dd0ddb
+L5-23	JS 13@#=K01；native 0x7a837 13@=K02	L8-03-19	K01+K02	E-d6ccb01c717a;E-e11286a89aef
+L5-24	5 JS 凭据 atom（K01/K08/K09/K04/K05）+ .so 0x2e655 13@（新）	L8-03-20	K01+K04+K05	E-664c7bd5dc3f;E-e46e1587c635
+L5-25	index.js.bin 13@=K02	L8-03-21	K02	E-f17008f9836d
+L5-29	key=<31>=K06 + 32/16/16 高熵串	L8-03-22	K06	E-cd99bb8a9833;E-b5151d79d050
+L5-35	libbusiness_user_center.so 13@#=K03 + 16 独立	L8-03-23	K03	E-0966317c04c0
+L5-37	102 条模式掩码 atom（xmlyNativeSdk 24；20 条凭据字段邻接）	L8-03-24	-	E-f64e800bf0a3;E-bd5c73881291
+L5-38	libbusiness_history.so 0x19939 13@#=K03（上传签名）	L8-03-25	K03	E-d448cf2bf583;E-f1f838ad5f56
+L6-08	poemrecite.json=K04+K05；speechasr.json 8/32（独立）	L8-03-26	K04+K05	E-10f90105bd55;E-aaad066e5266;E-31a3f0209f4f
+L7-02/L7-04	栈④固定 key 来源未知；ydsecret URI；export_core K02 @0xeb57c	L8-03-27	K02(export_core)	E-6ff709587147;E-f5d7db5658bd;E-83839458ae9f
+L3-08	libyddal_base_dict.so 16hex 常量（未证实为凭据）	L8-03-28	-	L3-08 out/libyddal_base_dict.so.strings.tsv

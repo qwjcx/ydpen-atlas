@@ -1,0 +1,264 @@
+# X-06 01 — rootfs_x shebang 脚本清单（SNAP-2026-12-15）
+#
+# 方法：服务器 rootfs_x 只读扫描 usr/bin、usr/sbin、etc、opt、rockchip-test（find -type f -size -200k，maxdepth 6），
+#       文件前 2 字节为 '#!' 即计；记录 path|mode|bytes|interpreter。结果：234 个（全树口径 268 取 numbers.json l8_02_scripts_shebang）。
+# 注：本清单为本桶 scoped 扫描子集，不含 usr/lib/pm-utils、usr/lib/perl5 等目录；raw 输出中的服务器绝对前缀已去除。
+# 目录分布：usr=149, etc=30, opt=4, rockchip-test=51
+# 解释器分布：#!/bin/sh=123, #!/bin/bash=54, #!/usr/bin/perl=30, #! /bin/sh=11, #!/usr/bin/perl -w=7, #!/bin/bash -e=6, #!/usr/bin/pulseaudio -nF=2, #!/usr/bin/env bash=1
+#
+# path | mode | bytes | interpreter
+usr/bin/kill_test.sh | 755 | 408 | #!/bin/sh
+usr/bin/wifi_start.sh | 755 | 293 | #!/bin/sh
+usr/bin/dropbear_service | 755 | 1354 | #!/bin/sh
+usr/bin/print_progress_mem_info.sh | 755 | 630 | #!/bin/sh
+usr/bin/get_pcba_version | 755 | 6560 | #!/bin/sh
+usr/bin/start_rknn.sh | 755 | 71 | #!/bin/sh
+usr/bin/ptargrep | 755 | 4392 | #!/usr/bin/perl
+usr/bin/tar_syslog | 755 | 201 | #!/bin/sh
+usr/bin/npu_init | 755 | 456 | #!/bin/sh
+usr/bin/adbd_auth.sh | 755 | 374 | #!/bin/sh
+usr/bin/watch_ntpd.sh | 755 | 799 | #!/bin/sh
+usr/bin/json_pp | 755 | 4989 | #!/usr/bin/perl
+usr/bin/mount-helper | 755 | 1883 | #!/bin/sh
+usr/bin/libnetcfg | 755 | 15775 | #!/usr/bin/perl
+usr/bin/runBtMgr | 755 | 1020 | #!/bin/sh
+usr/bin/padsp | 755 | 2225 | #!/bin/sh
+usr/bin/mpegtranscode | 755 | 1638 | #!/bin/sh
+usr/bin/ddcmon | 755 | 13286 | #!/usr/bin/perl -w
+usr/bin/prove | 755 | 13655 | #!/usr/bin/perl
+usr/bin/determine_maximum_mpps.sh | 755 | 4895 | #!/bin/bash
+usr/bin/lav2avi.sh | 755 | 2594 | #!/bin/bash
+usr/bin/bt_init.sh | 755 | 7329 | #!/bin/sh
+usr/bin/factory_reset | 755 | 1126 | #!/bin/sh
+usr/bin/pod2html | 755 | 4134 | #!/usr/bin/perl
+usr/bin/set_rk817_config | 755 | 264 | #!/bin/sh
+usr/bin/perlivp | 755 | 10807 | #!/usr/bin/perl
+usr/bin/ptardiff | 755 | 2628 | #!/usr/bin/perl
+usr/bin/factory_clear | 755 | 169 | #!/bin/sh
+usr/bin/perlthanks | 755 | 45246 | #!/usr/bin/perl
+usr/bin/switchPartition.sh | 755 | 2127 | #!/bin/sh
+usr/bin/check_stop_input_deamon_times.sh | 755 | 658 | #!/bin/sh
+usr/bin/S98usbdevice | 755 | 10932 | #!/bin/sh
+usr/bin/video_play_by_gst.sh | 755 | 1134 | #!/bin/sh
+usr/bin/enc2xs | 755 | 41749 | #!/usr/bin/perl
+usr/bin/system_power_off | 755 | 4574 | #!/bin/sh
+usr/bin/reset_input-event | 755 | 195 | #!/bin/sh
+usr/bin/recovery_other_system | 755 | 1654 | #!/bin/sh
+usr/bin/runSoundRecord | 755 | 1344 | #! /bin/sh
+usr/bin/save_sys_cfg | 755 | 601 | #!/bin/sh
+usr/bin/shasum | 755 | 9976 | #!/usr/bin/perl
+usr/bin/reboot_test.sh | 755 | 940 | #!/bin/sh
+usr/bin/on_ac_power | 755 | 1506 | #!/bin/sh
+usr/bin/check_lost_found_dir.sh | 755 | 2098 | #!/bin/sh
+usr/bin/runCapFrame | 755 | 3205 | #!/bin/sh
+usr/bin/decode-edid | 755 | 5600 | #!/usr/bin/perl -w
+usr/bin/stressapptest_test.sh | 755 | 1003 | #!/bin/sh
+usr/bin/cpan | 755 | 8357 | #!/usr/bin/perl
+usr/bin/ptar | 755 | 3549 | #!/usr/bin/perl
+usr/bin/create_udisk_img | 755 | 1357 | #!/bin/sh
+usr/bin/bt_load_bes2600_firmware | 755 | 249 | #!/bin/sh
+usr/bin/freq_adj | 755 | 2946 | #!/bin/sh
+usr/bin/input-event-handle | 755 | 3675 | #!/bin/sh
+usr/bin/check_updata_result | 755 | 508 | #!/bin/sh
+usr/bin/gcore | 755 | 3477 | #!/usr/bin/env bash
+usr/bin/corelist | 755 | 15372 | #!/usr/bin/perl
+usr/bin/sshd_sevice | 755 | 1126 | #!/bin/sh
+usr/bin/decode-dimms | 755 | 109436 | #!/usr/bin/perl -w
+usr/bin/streamzip | 755 | 5521 | #!/usr/bin/perl
+usr/bin/perldoc | 755 | 262 | #!/usr/bin/perl
+usr/bin/usbconfig | 755 | 431 | #!/bin/sh
+usr/bin/check_ota_version | 755 | 3092 | #!/bin/sh
+usr/bin/remount_diskpart | 755 | 297 | #!/bin/sh
+usr/bin/esdcompat | 755 | 2529 | #!/bin/sh
+usr/bin/print_battery_info.sh | 755 | 395 | #!/bin/sh
+usr/bin/camera_rule.sh | 755 | 201 | #!/bin/sh
+usr/bin/runDbus | 755 | 1691 | #!/bin/sh
+usr/bin/merge_video.sh | 755 | 306 | #!/bin/sh
+usr/bin/runRkbtServer | 755 | 791 | #!/bin/sh
+usr/bin/wifi_ap6xxx_rftest.sh | 755 | 402 | #!/bin/sh
+usr/bin/pod2text | 755 | 10803 | #!/usr/bin/perl
+usr/bin/cap_raw_img.sh | 755 | 10598 | #!/bin/bash
+usr/bin/pm-is-supported | 755 | 981 | #!/bin/sh
+usr/bin/system_post_wakeup | 755 | 14349 | #!/bin/sh
+usr/bin/setup_vars_opencv3.sh | 755 | 671 | #!/bin/bash
+usr/bin/runDictPen | 755 | 1907 | #!/bin/sh
+usr/bin/lav2mpeg | 755 | 17800 | #!/bin/bash
+usr/bin/runCapTools | 755 | 922 | #!/bin/sh
+usr/bin/zipdetails | 755 | 51239 | #!/usr/bin/perl
+usr/bin/load_sys_cfg | 755 | 294 | #!/bin/sh
+usr/bin/runSysconfigMgr | 755 | 1571 | #!/bin/sh
+usr/bin/get_usb_status | 755 | 443 | #!/bin/sh
+usr/bin/input_rule.sh | 755 | 302 | #!/bin/sh
+usr/bin/decode-vaio | 755 | 6528 | #!/usr/bin/perl -w
+usr/bin/pod2man | 755 | 15034 | #!/usr/bin/perl
+usr/bin/show_pid_cpurate.sh | 755 | 439 | #!/bin/sh
+usr/bin/check_ota_space | 755 | 1522 | #!/bin/sh
+usr/bin/factory_and_clear | 755 | 2561 | #!/bin/sh
+usr/bin/restart_rknn.sh | 755 | 252 | #!/bin/sh                                                                                                                                                     
+usr/bin/encguess | 755 | 3066 | #!/usr/bin/perl
+usr/bin/load_module.sh | 755 | 1414 | #!/bin/sh
+usr/bin/unfreeze | 755 | 172 | #!/bin/sh
+usr/bin/runBlueAlsa | 755 | 1865 | #!/bin/sh
+usr/bin/splain | 755 | 19411 | #!/usr/bin/perl
+usr/bin/usbenable | 755 | 267 | #!/bin/sh
+usr/bin/screen_switch_drmmode | 755 | 1000 | #!/bin/sh
+usr/bin/h2ph | 755 | 29224 | #!/usr/bin/perl
+usr/bin/bes_recovery | 755 | 398 | #!/bin/sh
+usr/bin/get_network_status | 755 | 2188 | #!/bin/sh
+usr/bin/runOtaMgr | 755 | 442 | #!/bin/sh
+usr/bin/recovery_wifi_bt | 755 | 934 | #!/bin/sh
+usr/bin/show_all_md5.sh | 755 | 401 | #!/bin/sh
+usr/bin/pa-info | 755 | 2039 | #!/bin/bash
+usr/bin/runWifiMgr | 755 | 747 | #!/bin/sh
+usr/bin/show_sysmem_status.sh | 755 | 635 | #!/bin/sh
+usr/bin/gdb-add-index | 755 | 4045 | #! /bin/sh
+usr/bin/disk-helper | 755 | 8794 | #!/bin/sh
+usr/bin/compile_et | 755 | 1342 | #!/bin/sh
+usr/bin/lmbench | 755 | 12049 | #!/bin/sh
+usr/bin/run_input_event_monitor | 700 | 302 | #!/bin/sh
+usr/bin/rm_free.sh | 755 | 751 | #!/bin/sh
+usr/bin/check_user_space.sh | 755 | 1275 | #!/bin/sh
+usr/bin/load_3A_server.sh | 755 | 410 | #!/bin/sh
+usr/bin/start_logging | 755 | 891 | #!/bin/sh
+usr/bin/runLcdEsd | 755 | 46 | #!/bin/sh
+usr/bin/revert_dhcpcd | 755 | 346 | #!/bin/sh
+usr/bin/strace-log-merge | 755 | 1821 | #!/bin/sh
+usr/bin/export_udisk | 755 | 1162 | #!/bin/sh
+usr/bin/clear_userdisk | 755 | 1570 | #!/bin/sh
+usr/bin/runGsorChger | 755 | 500 | #!/bin/sh
+usr/bin/runBluez | 755 | 2685 | #!/bin/sh
+usr/bin/usbdevice_action.sh | 755 | 130 | #! /bin/sh
+usr/bin/runSoundPlayer | 755 | 1055 | #! /bin/sh
+usr/bin/podchecker | 755 | 3658 | #!/usr/bin/perl
+usr/bin/perlbug | 755 | 45246 | #!/usr/bin/perl
+usr/bin/len_onoff.sh | 755 | 4165 | #!/bin/sh
+usr/bin/runUbusd | 755 | 57 | #!/bin/sh
+usr/bin/S10udev | 755 | 1594 | #!/bin/sh
+usr/bin/bt_pcba_test | 755 | 249 | #!/bin/sh
+usr/bin/mk_cmds | 755 | 1102 | #!/bin/sh
+usr/bin/screen_onoff | 755 | 1657 | #!/bin/sh
+usr/bin/runResourceManager | 755 | 932 | #! /bin/sh
+usr/bin/set_camera_crop.sh | 755 | 1233 | #!/bin/sh
+usr/bin/lavtc.sh | 755 | 26667 | #!/bin/bash
+usr/bin/anytovcd.sh | 755 | 27332 | #!/bin/sh
+usr/bin/run_uevent_monitor | 700 | 241 | #!/bin/sh
+usr/bin/runWpas | 755 | 2368 | #!/bin/sh
+usr/bin/pod2usage | 755 | 3948 | #!/usr/bin/perl
+usr/bin/h2xs | 755 | 60931 | #!/usr/bin/perl
+usr/bin/system_sleep_wakeup | 755 | 21518 | #!/bin/sh
+usr/bin/ssh-copy-id | 755 | 12676 | #!/bin/sh
+usr/bin/xsubpp | 755 | 5164 | #!/usr/bin/perl
+usr/bin/pl2pm | 755 | 4533 | #!/usr/bin/perl
+usr/bin/instmodsh | 755 | 4287 | #!/usr/bin/perl
+usr/bin/piconv | 755 | 8357 | #!/usr/bin/perl
+usr/bin/S40network | 755 | 2316 | #!/bin/sh
+usr/bin/safe_powerdown | 755 | 933 | #!/bin/sh
+usr/sbin/alsaconf | 755 | 35453 | #!/bin/bash
+usr/sbin/pm-powersave | 755 | 2138 | #!/bin/sh
+usr/sbin/i2c-stub-from-dump | 755 | 5585 | #!/usr/bin/perl -w
+etc/ssl/misc/tsget.pl | 755 | 6575 | #!/usr/bin/perl
+etc/usbmount/umount.d/00_remove_model_symlink | 755 | 710 | #!/bin/sh
+etc/usbmount/mount.d/00_create_model_symlink | 755 | 1447 | #!/bin/sh
+etc/network/if-pre-up.d/wait_iface | 755 | 576 | #!/bin/sh
+etc/network/nfs_check | 755 | 846 | #!/bin/sh
+etc/init.d/S99collect_panic | 755 | 905 | #!/bin/sh
+etc/init.d/S23klogd | 755 | 1004 | #!/bin/sh
+etc/init.d/S99_run_test_scripts | 755 | 478 | #! /bin/sh
+etc/init.d/S01DisableDebugUart | 755 | 349 | #!/bin/sh
+etc/init.d/ninfod.sh | 644 | 471 | #!/bin/sh
+etc/init.d/S80dnsmasq | 755 | 427 | #!/bin/sh
+etc/init.d/S20urandom | 755 | 1684 | #! /bin/sh
+etc/init.d/S49ntp | 755 | 763 | #! /bin/sh
+etc/init.d/S23sysctl | 755 | 2804 | #!/bin/sh
+etc/init.d/S99crond | 755 | 579 | #!/bin/sh
+etc/init.d/S99-auto-reboot | 755 | 546 | #!/bin/bash
+etc/init.d/rcK | 755 | 423 | #!/bin/sh
+etc/init.d/S01systeminit | 755 | 20590 | #!/bin/sh
+etc/init.d/S41dhcpcd | 755 | 617 | #!/bin/sh
+etc/init.d/rcS | 755 | 428 | #!/bin/sh
+etc/init.d/S20blocklink | 755 | 626 | #!/bin/sh
+etc/init.d/S99input-event-daemon | 755 | 5585 | #! /bin/sh
+etc/init.d/S21mountall.sh | 755 | 11894 | #!/bin/sh
+etc/init.d/S50launcher | 755 | 1683 | #!/bin/sh
+etc/init.d/S22syslogd | 755 | 1128 | #!/bin/sh
+etc/init.d/S10async_commit.sh | 755 | 428 | #!/bin/sh
+etc/init.d/S40load_modules | 755 | 413 | #!/bin/sh
+etc/profile.d/bootenv.sh | 644 | 268 | #!/bin/sh
+etc/pulse/system.pa | 644 | 1928 | #!/usr/bin/pulseaudio -nF
+etc/pulse/default.pa | 644 | 4746 | #!/usr/bin/pulseaudio -nF
+opt/unixbench/pgms/multi.sh | 755 | 773 | #! /bin/sh
+opt/unixbench/pgms/gfx-x11 | 755 | 26411 | #!/usr/bin/perl -w
+opt/unixbench/pgms/tst.sh | 755 | 787 | #! /bin/sh
+opt/unixbench/Run | 755 | 63803 | #!/usr/bin/perl -w
+rockchip-test/npu2/npu_stress_test.sh | 755 | 326 | #!/bin/bash
+rockchip-test/npu2/npu_test.sh | 755 | 985 | #!/bin/bash
+rockchip-test/npu2/rknn_demo.sh | 755 | 572 | #!/bin/bash
+rockchip-test/npu2/npu_freq_scaling.sh | 755 | 764 | #!/bin/bash
+rockchip-test/gpu/test_stress_glmark2.sh | 755 | 2770 | #!/bin/bash -e
+rockchip-test/gpu/gpu_test.sh | 755 | 1289 | #!/bin/bash
+rockchip-test/gpu/test_fullscreen_glmark2.sh | 755 | 3517 | #!/bin/bash -e
+rockchip-test/gpu/test_normal_glmark2.sh | 755 | 3357 | #!/bin/bash -e
+rockchip-test/gpu/test_offscreen_glmark2.sh | 755 | 3036 | #!/bin/bash -e
+rockchip-test/auto_reboot/S99-auto-reboot | 755 | 546 | #!/bin/bash
+rockchip-test/auto_reboot/auto_reboot.sh | 755 | 1787 | #!/bin/bash
+rockchip-test/flash_test/flash_stress_test.sh | 755 | 5797 | #!/bin/bash
+rockchip-test/flash_test/power_lost_test.sh | 755 | 1776 | #!/bin/bash
+rockchip-test/rockchip_test.sh | 755 | 3600 | #!/bin/bash
+rockchip-test/cpu/cpu_test.sh | 755 | 1051 | #!/bin/bash
+rockchip-test/cpu/cpu_freq_scaling.sh | 755 | 1150 | #!/bin/bash
+rockchip-test/video/test_gst_multivideo.sh | 755 | 1810 | #!/bin/bash
+rockchip-test/video/test_gst_video_fps.sh | 755 | 413 | #!/bin/bash
+rockchip-test/video/test_gst_video.sh | 755 | 320 | #!/bin/bash
+rockchip-test/video/video_test.sh | 755 | 1385 | #!/bin/bash
+rockchip-test/video/video_stresstest.sh | 755 | 472 | #!/bin/bash
+rockchip-test/video/test_gst_video_maxfps.sh | 755 | 403 | #!/bin/bash
+rockchip-test/recovery/test_function_recovery.sh | 755 | 232 | #!/bin/bash
+rockchip-test/recovery/recovery_test.sh | 755 | 787 | #!/bin/bash
+rockchip-test/suspend_resume/suspend_resume.sh | 755 | 1365 | #!/bin/bash
+rockchip-test/ddr/memtester_test.sh | 755 | 559 | #!/bin/bash
+rockchip-test/ddr/stressapptest_test.sh | 755 | 680 | #!/bin/bash
+rockchip-test/ddr/ddr_freq_scaling.sh | 755 | 1116 | #!/bin/bash
+rockchip-test/ddr/ddr_test.sh | 755 | 1395 | #!/bin/bash
+rockchip-test/audio/check_wavs.sh | 755 | 2448 | #!/bin/bash
+rockchip-test/audio/test_loopback.sh | 755 | 3173 | #!/bin/bash
+rockchip-test/audio/audio_functions_test.sh | 755 | 2586 | #!/bin/bash
+rockchip-test/audio/acodec_test/set_adc_alc_volume.sh | 755 | 206 | #!/bin/bash
+rockchip-test/audio/acodec_test/stop_aplay.sh | 755 | 356 | #!/bin/bash
+rockchip-test/audio/acodec_test/set_mixer_volume.sh | 755 | 297 | #!/bin/bash
+rockchip-test/audio/acodec_test/set_lineout_volume.sh | 755 | 191 | #!/bin/bash
+rockchip-test/audio/acodec_test/set_hpout_volume.sh | 755 | 191 | #!/bin/bash
+rockchip-test/audio/acodec_test/loop_playback.sh | 755 | 126 | #!/bin/bash
+rockchip-test/audio/acodec_test/set_adc_mic_volume.sh | 755 | 578 | #!/bin/bash
+rockchip-test/audio/acodec_test/stop_arecord.sh | 755 | 360 | #!/bin/bash
+rockchip-test/audio/acodec_test/test_err_agc_gain.sh | 755 | 215 | #!/bin/bash
+rockchip-test/chromium/test_chromium_with_video.sh | 755 | 825 | #!/bin/bash -e
+rockchip-test/chromium/chromium_test.sh | 755 | 881 | #!/bin/bash
+rockchip-test/chromium/test_simplebrowser.sh | 755 | 717 | #!/bin/bash -e
+rockchip-test/camera/camera_stresstest_v4l2.sh | 755 | 1668 | #!/bin/bash
+rockchip-test/camera/camera_stresstest_rkisp_demo.sh | 755 | 1945 | #!/bin/bash
+rockchip-test/camera/camera_usb_test.sh | 755 | 500 | #!/bin/bash
+rockchip-test/camera/camera_rkisp_test.sh | 755 | 343 | #!/bin/bash
+rockchip-test/camera/camera_test.sh | 755 | 1275 | #!/bin/bash
+rockchip-test/wifibt/wifi_onoff.sh | 755 | 649 | #!/bin/bash
+rockchip-test/wifibt/bt_onoff.sh | 755 | 469 | #!/bin/bash
+
+# ---- 非 shebang 的自动化工件（配置/规则/链接，来自 inventory.json 与本桶探针）----
+etc/mdev.conf | 190 | 0o666 | mdev 热插拔规则（3 条，见 03）
+etc/syslog.conf | 315 | 0o644 | 6 条路由（见 03）
+etc/inittab | 1056 | 0o644 | 10 条有效行（详见 L2-01）
+etc/profile | 469 | 0o644 | 登录 shell 入口，source /etc/profile.d/*.sh
+etc/profile.d/*.sh | 7 文件 | 0o644 | adbd_shell/adbd_tcp_port/bootenv/gst/lang/umask/xdg
+etc/udev/rules.d/90-pulseaudio-rockchip.rules | 3723 | 0o644 | pulseaudio 规则（udevd 未运行）
+usr/lib/udev/rules.d/*.rules | 30 文件（另 /etc/udev/rules.d 1 个） | 0o644 | 含 61-bes/61-usbdevice/61-partition-init/88-rockchip-camera/99-rockchip-permissions/usbmount 等
+etc/usbmount/usbmount.conf | 2956 | 0o644 | usbmount 配置（udev 驱动，未激活）
+etc/usbmount/mount.d/00_create_model_symlink | 1447 | 0o755 | 挂载后建 /var/run/usbmount 型号软链
+etc/usbmount/umount.d/00_remove_model_symlink | 710 | 0o755 | 卸载后删软链
+etc/network/interfaces | 77 | 0o644 | 仅 lo
+etc/network/if-pre-up.d/wait_iface | 576 | 0o755 | ifup 钩子：等网卡出现
+etc/network/nfs_check | 846 | 0o755 | ifup 钩子：NFS root 跳过配置
+etc/input-event-daemon_*.conf | 29 文件 | 0o644 | 按板型模板（Orange 为本机命中）
+etc/input-event-daemon.conf | 675 | 0o644 | 通用模板；运行态被 /data/cfg 同名文件 bind mount 覆盖
+etc/init.d/.usb_config | 11 | 0o644 | 仅 usb_mtp_en
+etc/debug.cfg | 112 | 0o644 | save_pic/save_res/save_tts/save_core/remount_rw
+etc/udev/udev.conf | 49 | 0o644 | 仅注释
+var/spool -> ../tmp | link | - | crond 的 spool 落 /tmp

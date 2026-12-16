@@ -1,0 +1,125 @@
+# L2-05 证据 01 · /etc/inittab、rcS 与 init.d 顺序
+# snapshot: SNAP-2026-12-15
+# source: fw_dump/rootfs.tar ./etc/inittab ./etc/init.d/* ; fw_dump/meta/initd_ls.txt
+# 说明: rootfs.tar 由 bsdtar 抽取单个成员；归档尾部缺 7 字节，bsdtar 报 returncode=1 警告，但成员字节数与设备 ls 大小一致。
+#       排序为 shell glob /etc/init.d/S??* 的字节序（C locale）。
+
+### INITD_LS (设备实测, fw_dump/meta/initd_ls.txt)
+total 136
+drwxr-xr-x  2 root root   601 Apr 22  2026 .
+drwxr-xr-x 23 root root  3629 Apr 22  2026 ..
+-rw-r--r--  1 root root    11 Apr 22  2026 .usb_config
+-rwxr-xr-x  1 root root   349 Apr 22  2026 S01DisableDebugUart
+-rwxr-xr-x  1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x  1 root root   428 Apr 22  2026 S10async_commit.sh
+-rwxr-xr-x  1 root root   626 Apr 22  2026 S20blocklink
+-rwxr-xr-x  1 root root  1684 Apr 22  2026 S20urandom
+-rwxr-xr-x  1 root root 11894 Apr 22  2026 S21mountall.sh
+-rwxr-xr-x  1 root root   284 Apr 22  2026 S22-app-launcher
+-rwxr-xr-x  1 root root  1128 Apr 22  2026 S22syslogd
+-rwxr-xr-x  1 root root  1004 Apr 22  2026 S23klogd
+-rwxr-xr-x  1 root root  2804 Apr 22  2026 S23sysctl
+-rwxr-xr-x  1 root root   413 Apr 22  2026 S40load_modules
+-rwxr-xr-x  1 root root   617 Apr 22  2026 S41dhcpcd
+-rwxr-xr-x  1 root root   763 Apr 22  2026 S49ntp
+-rwxr-xr-x  1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x  1 root root   427 Apr 22  2026 S80dnsmasq
+-rwxr-xr-x  1 root root   546 Apr 22  2026 S99-auto-reboot
+-rwxr-xr-x  1 root root   478 Apr 22  2026 S99_run_test_scripts
+-rwxr-xr-x  1 root root   905 Apr 22  2026 S99collect_panic
+-rwxr-xr-x  1 root root   579 Apr 22  2026 S99crond
+-rwxr-xr-x  1 root root  5585 Apr 22  2026 S99input-event-daemon
+-rw-r--r--  1 root root   471 Apr 22  2026 ninfod.sh
+-rwxr-xr-x  1 root root   423 Apr 22  2026 rcK
+-rwxr-xr-x  1 root root   428 Apr 22  2026 rcS
+
+### /etc/init.d 脚本 sha256 与字节数 (rootfs.tar)
+idx	name	bytes	sha256	mode	path	rcS 调用方式
+1	S01DisableDebugUart	349	9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6	0755	/etc/init.d/S01DisableDebugUart	fork+exec $i start
+2	S01systeminit	20590	1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778	0755	/etc/init.d/S01systeminit	fork+exec $i start
+3	S10async_commit.sh	428	b6ca18fbdbca90fb476369a77b9048bc76c7c9b5b8e5f964810617387b3a806e	0755	/etc/init.d/S10async_commit.sh	sourced-in-subshell (case *.sh)
+4	S20blocklink	626	0ac6214ca339065fc0311424d9c0598a147b6130f7c903d1cb6f930eaff9b4d1	0755	/etc/init.d/S20blocklink	fork+exec $i start
+5	S20urandom	1684	e9c45a92f7fe94f42fbf730ad9fe2990cd7fdaedbb419260c7f1badd04a060d6	0755	/etc/init.d/S20urandom	fork+exec $i start
+6	S21mountall.sh	11894	8e6dc89f65651b07fb2ee8aac68d70cdb534b0b8c1d8b2d3ab05d3500a77dd8d	0755	/etc/init.d/S21mountall.sh	sourced-in-subshell (case *.sh)
+7	S22-app-launcher	284	4f114cdbcd010d0de9ed7d5d3dbe3168298639ad762aebf1285e49c4b3f7b967	0755	/etc/init.d/S22-app-launcher	fork+exec $i start
+8	S22syslogd	1128	02ebed213a7df243598fb88679661de4ced097c4707ecd2fee45db41e30ee57e	0755	/etc/init.d/S22syslogd	fork+exec $i start
+9	S23klogd	1004	e2f967bf785912d605e5dd8055e1c2c668e8523a88df1c39109df00eb9564285	0755	/etc/init.d/S23klogd	fork+exec $i start
+10	S23sysctl	2804	a989161398e750ba7416e3345e1bc3011b84ecb51a89273ab4737b5be434311e	0755	/etc/init.d/S23sysctl	fork+exec $i start
+11	S40load_modules	413	69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e	0755	/etc/init.d/S40load_modules	fork+exec $i start
+12	S41dhcpcd	617	cd5629091708cd8b1fe7908abf2c46797de313081eb8efec1365c4578e5cc68e	0755	/etc/init.d/S41dhcpcd	fork+exec $i start
+13	S49ntp	763	e8b5508a34c5c9c207050a886ae1d0abe2887ab85fb257bbb45f50d3c6b6163a	0755	/etc/init.d/S49ntp	fork+exec $i start
+14	S50launcher	1683	5af93244036060e0bfc1b8d66d3e736085d3b86a19b69feb1a166793b483b3f0	0755	/etc/init.d/S50launcher	fork+exec $i start
+15	S80dnsmasq	427	8a994fff289c762dd62dbe4219785ce294aa731c38be7544cb61b52c5a217dad	0755	/etc/init.d/S80dnsmasq	fork+exec $i start
+16	S99-auto-reboot	546	ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f	0755	/etc/init.d/S99-auto-reboot	fork+exec $i start
+17	S99_run_test_scripts	478	684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241	0755	/etc/init.d/S99_run_test_scripts	fork+exec $i start
+18	S99collect_panic	905	1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404	0755	/etc/init.d/S99collect_panic	fork+exec $i start
+19	S99crond	579	a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2	0755	/etc/init.d/S99crond	fork+exec $i start
+20	S99input-event-daemon	5585	d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e	0755	/etc/init.d/S99input-event-daemon	fork+exec $i start
+
+### /etc/inittab (原文)
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+
+### /etc/init.d/rcS (原文)
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done

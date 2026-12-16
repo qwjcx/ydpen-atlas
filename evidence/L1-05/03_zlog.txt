@@ -1,0 +1,307 @@
+# L1-05 / 03 zlog 配置（15 份）与运行态（recorded，SNAP-2026-12-15）
+# 来源：rootfs_x usr/configs/zlog_*.conf（11）+ oem/YoudaoDictPen/output/configs/zlog_*.conf（4）；L2-04 ps/maps 摘录。
+
+[1] 配置清单（sha256 / 权限 / 大小 见 10_inventory_anchor.txt）
+  usr/configs (11): zlog_bt_manager.conf, zlog_dictpen.conf, zlog_hal_bluetooth.conf, zlog_hal_log_test.conf,
+                   zlog_input_evt_mon.conf, zlog_player.conf, zlog_recorder.conf, zlog_service.conf,
+                   zlog_sysconfig_manager.conf, zlog_uevent_monitor.conf, zlog_wifi_manager.conf
+  oem/YoudaoDictPen/output/configs (4): zlog_miniapp.conf, zlog_resourcemanager.conf,
+                   zlog_soundplayer.conf, zlog_soundrecord.conf
+
+[2] 运行态证据（L2-04/01_ps.txt 全量内存映射字符串统计）
+  libzlog.so.1.2 映射出现次数: 8
+  进程打开的 zlog rotate lock 文件（去重 7 个）:
+    /tmp/zlog_bt_manager.lock, /tmp/zlog_input_evt_mon.lock, /tmp/zlog_miniapp.lock,
+    /tmp/zlog_soundplayer.lock, /tmp/zlog_soundrecord.lock, /tmp/zlog_udev_mon.lock, /tmp/zlog_wifi_manager.lock
+  miniapp(PID 214) 持有 file: /tmp/zlog_miniapp.lock 与 /userdata/applog/DictPen_20261215_211552.log（L2-04/09_timeline_sockets.txt）
+
+[3] 配置正文（逐份；sha256 见 10）
+===== usr/configs/zlog_bt_manager.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_bt_manager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m%n"
+syslog  =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;syslog
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_dictpen.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_dictpen.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_hal_bluetooth.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_hal_bluetooth.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_hal_log_test.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_hal_log_test.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+hal_log_test.*     >syslog , LOG_LOCAL7;sysnodate
+hal_log_test.*     >stdout;full
+
+===== usr/configs/zlog_input_evt_mon.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_input_evt_mon.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+input_event_monitor.WARN     >syslog , LOG_LOCAL7;sysnodate
+input_event_monitor.WARN     >stdout;full
+
+===== usr/configs/zlog_player.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_player.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_recorder.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_recorder.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_service.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_sysconfig_manager.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_sysconfig_manager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m%n"
+syslog  =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;syslog
+*.WARN     >stdout;full
+
+===== usr/configs/zlog_uevent_monitor.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_udev_mon.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+uevent_monitor.WARN     >syslog , LOG_LOCAL7;sysnodate
+uevent_monitor.WARN     >stdout;full
+
+===== usr/configs/zlog_wifi_manager.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_wifi_manager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m%n"
+syslog  =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;syslog
+*.WARN        >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_miniapp.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_miniapp.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_resourcemanager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_soundplayer.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf =====
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_soundrecord.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+[4] 备注
+- 15 份配置共同点：strict init = true；buffer min = 1024；buffer max = 2MB；default format "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"；rotate lock file = /tmp/zlog_<name>.lock。
+- [rules] 以 *.WARN（个别为 input_event_monitor.WARN / uevent_monitor.WARN / hal_log_test.*）输出到 syslog LOG_LOCAL7 与 stdout。
+- 经 /etc/syslog.conf，local7.* 落到 /userdata/applog/YD_PEN_APP.log（实测存在 .log 与 .0–.9 共 10 份轮转；见 L2-04/06_logs.txt）。

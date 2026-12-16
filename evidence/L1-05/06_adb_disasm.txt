@@ -1,0 +1,486 @@
+# L1-05 / 06 ADB 开关调用链反汇编（capstone 5.0.7, ARM64；地址为文件内虚拟地址）
+# 由 scripts/disasm_adb2.py、scripts/disasm_hal_adb.py 的 stdout 脱敏后归档；GOT stub 名字由 .rela.dyn 解析。
+# 构建路径字符串一律替换为 <build-path>。
+
+==== libjsapi_export_core.so
+---- JSystemInfoProxy::getAdbEnable @0xd2de8 size=44
+  0xd2de8: stp     x29, x30, [sp, #-0x20]!
+  0xd2dec: mov     x29, sp
+  0xd2df0: str     x19, [sp, #0x10]
+  0xd2df4: mov     x19, x1
+  0xd2df8: bl      #0x7ec30  ; PLT _ZN7YDALAPI17YSystemInfoModule8InstanceEv
+  0xd2dfc: bl      #0x7d460  ; PLT _ZN7YDALAPI17YSystemInfoModule12getAdbEnableEv
+  0xd2e00: mov     w1, w0
+  0xd2e04: add     x0, x19, #0x50
+  0xd2e08: ldr     x19, [sp, #0x10]
+  0xd2e0c: ldp     x29, x30, [sp], #0x20
+  0xd2e10: b       #0x81500  ; PLT _ZN13JQReturnValue3SetEb
+---- JSystemInfoProxy::setAdbEnable @0xd3054 size=240
+  0xd3054: stp     x29, x30, [sp, #-0x60]!
+  0xd3058: adrp    x0, #0x136000
+  0xd305c: mov     x29, sp
+  0xd3060: ldr     x0, [x0, #0x900]
+  0xd3064: stp     x19, x20, [sp, #0x10]
+  0xd3068: mov     x19, x1
+  0xd306c: ldr     x2, [x1]
+  0xd3070: str     x21, [sp, #0x20]
+  0xd3074: ldr     x1, [x0]
+  0xd3078: str     x1, [sp, #0x58]
+  0xd307c: mov     x1, #0
+  0xd3080: ldr     w0, [x19, #8]
+  0xd3084: cmp     w0, #0
+  0xd3088: b.gt    #0xd30ac
+  0xd308c: mov     x0, #3
+  0xd3090: add     x20, sp, #0x38
+  0xd3094: stp     x2, x1, [sp, #0x38]
+  0xd3098: str     x0, [sp, #0x48]
+  0xd309c: mov     x0, x20
+  0xd30a0: strb    wzr, [sp, #0x50]
+  0xd30a4: bl      #0x7e2e0  ; PLT _ZN8JQNumber8getInt32Ev
+  0xd30a8: b       #0xd30bc
+  0xd30ac: ldr     x1, [x19, #0x10]
+  0xd30b0: ldr     x0, [x1, #8]
+  0xd30b4: ldr     x1, [x1]
+  0xd30b8: b       #0xd3090
+  0xd30bc: mov     w2, w0
+  0xd30c0: adrp    x1, #0xf5000
+  0xd30c4: add     x1, x1, #0xee9  ; "JSystemInfoProxy::setAdbEnable %d
+
+"
+  0xd30c8: mov     w0, #0x80
+  0xd30cc: bl      #0x813f0  ; PLT YLog_print
+  0xd30d0: bl      #0x7ec30  ; PLT _ZN7YDALAPI17YSystemInfoModule8InstanceEv
+  0xd30d4: mov     x21, x0
+  0xd30d8: mov     x0, x20
+  0xd30dc: bl      #0x7e2e0  ; PLT _ZN8JQNumber8getInt32Ev
+  0xd30e0: mov     w1, w0
+  0xd30e4: mov     x0, x21
+  0xd30e8: bl      #0x7fae0  ; PLT _ZN7YDALAPI17YSystemInfoModule12setAdbEnableEi
+  0xd30ec: mov     w1, w0
+  0xd30f0: add     x0, x19, #0x50
+  0xd30f4: bl      #0x7f840  ; PLT _ZN13JQReturnValue3SetEi
+  0xd30f8: mov     x0, x20
+  0xd30fc: bl      #0x7de00  ; PLT _ZN7JQValueD2Ev
+  0xd3100: adrp    x0, #0x136000
+  0xd3104: ldr     x0, [x0, #0x900]
+  0xd3108: ldr     x2, [sp, #0x58]
+  0xd310c: ldr     x1, [x0]
+  0xd3110: subs    x2, x2, x1
+  0xd3114: mov     x1, #0
+  0xd3118: b.eq    #0xd3134
+  0xd311c: bl      #0x810d0  ; PLT __stack_chk_fail
+  0xd3120: mov     x19, x0
+  0xd3124: mov     x0, x20
+  0xd3128: bl      #0x7de00  ; PLT _ZN7JQValueD2Ev
+  0xd312c: mov     x0, x19
+  0xd3130: bl      #0x7f590  ; PLT _Unwind_Resume
+  0xd3134: ldp     x19, x20, [sp, #0x10]
+  0xd3138: ldr     x21, [sp, #0x20]
+  0xd313c: ldp     x29, x30, [sp], #0x60
+  0xd3140: ret     
+==== libyddal_business_core.so
+---- YSystemInfoModule::getAdbEnable @0x12c310 size=8
+  0x12c310: ldr     x0, [x0]
+  0x12c314: b       #0xad4d0  ; PLT _ZN7YDALAPI8Internal24YSystemInfoModulePrivate12getAdbEnableEv
+---- YSystemInfoModulePrivate::getAdbEnable @0x12c0b4 size=8
+  0x12c0b4: ldrb    w0, [x0]
+  0x12c0b8: ret     
+---- YSystemInfoModule::setAdbEnable @0x12df48 size=8
+  0x12df48: ldr     x0, [x0]
+  0x12df4c: b       #0xb14c0  ; PLT _ZN7YDALAPI8Internal24YSystemInfoModulePrivate12setAdbEnableEi
+---- Internal::getAdbEnableImpl? 0xad4d0 @0xad4d0 size=120
+  0xad4d0: adrp    x16, #0x1ac000
+  0xad4d4: ldr     x17, [x16, #0xfa8]
+  0xad4d8: add     x16, x16, #0xfa8
+  0xad4dc: br      x17
+  0xad4e0: adrp    x16, #0x1ac000
+  0xad4e4: ldr     x17, [x16, #0xfb0]
+  0xad4e8: add     x16, x16, #0xfb0
+  0xad4ec: br      x17
+  0xad4f0: adrp    x16, #0x1ac000
+  0xad4f4: ldr     x17, [x16, #0xfb8]
+  0xad4f8: add     x16, x16, #0xfb8
+  0xad4fc: br      x17
+  0xad500: adrp    x16, #0x1ac000
+  0xad504: ldr     x17, [x16, #0xfc0]
+  0xad508: add     x16, x16, #0xfc0
+  0xad50c: br      x17
+  0xad510: adrp    x16, #0x1ac000
+  0xad514: ldr     x17, [x16, #0xfc8]
+  0xad518: add     x16, x16, #0xfc8
+  0xad51c: br      x17
+  0xad520: adrp    x16, #0x1ac000
+  0xad524: ldr     x17, [x16, #0xfd0]
+  0xad528: add     x16, x16, #0xfd0
+  0xad52c: br      x17
+  0xad530: adrp    x16, #0x1ac000
+  0xad534: ldr     x17, [x16, #0xfd8]
+  0xad538: add     x16, x16, #0xfd8
+  0xad53c: br      x17
+  0xad540: adrp    x16, #0x1ac000
+  0xad544: ldr     x17, [x16, #0xfe0]
+---- local 0x12bf30 (called with /tmp/.adbOn) @0x12bf30 size=96
+  0x12bf30: stp     x29, x30, [sp, #-0x40]!
+  0x12bf34: mov     x29, sp
+  0x12bf38: stp     x19, x20, [sp, #0x10]
+  0x12bf3c: mov     x19, x0
+  0x12bf40: adrp    x0, #0x1b1000
+  0x12bf44: str     x21, [sp, #0x20]
+  0x12bf48: mov     x20, x1
+  0x12bf4c: ldr     x0, [x0, #0xc88]
+  0x12bf50: ldr     x1, [x0]
+  0x12bf54: str     x1, [sp, #0x38]
+  0x12bf58: mov     x1, #0
+  0x12bf5c: add     x0, x19, #0x10
+  0x12bf60: str     x0, [x19]
+  0x12bf64: cbz     x20, #0x12bfdc
+  0x12bf68: mov     x0, x20
+  0x12bf6c: bl      #0xb3270  ; PLT strlen
+  0x12bf70: str     x0, [sp, #0x30]
+  0x12bf74: add     x21, x20, x0
+  0x12bf78: cmp     x0, #0xf
+  0x12bf7c: b.ls    #0x12bf9c
+  0x12bf80: add     x1, sp, #0x30
+  0x12bf84: mov     x0, x19
+  0x12bf88: mov     x2, #0
+  0x12bf8c: bl      #0xb0aa0  ; PLT _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm
+---- local 0xb3c00 @0xb3c00 size=64
+  0xb3c00: adrp    x16, #0x1b0000
+  0xb3c04: ldr     x17, [x16, #0x340]
+  0xb3c08: add     x16, x16, #0x340
+  0xb3c0c: br      x17
+  0xb3c10: adrp    x16, #0x1b0000
+  0xb3c14: ldr     x17, [x16, #0x348]
+  0xb3c18: add     x16, x16, #0x348
+  0xb3c1c: br      x17
+  0xb3c20: adrp    x16, #0x1b0000
+  0xb3c24: ldr     x17, [x16, #0x350]
+  0xb3c28: add     x16, x16, #0x350
+  0xb3c2c: br      x17
+  0xb3c30: adrp    x16, #0x1b0000
+  0xb3c34: ldr     x17, [x16, #0x358]
+  0xb3c38: add     x16, x16, #0x358
+  0xb3c3c: br      x17
+---- local 0xae290 @0xae290 size=96
+  0xae290: adrp    x16, #0x1ad000
+  0xae294: ldr     x17, [x16, #0x688]
+  0xae298: add     x16, x16, #0x688
+  0xae29c: br      x17
+  0xae2a0: adrp    x16, #0x1ad000
+  0xae2a4: ldr     x17, [x16, #0x690]
+  0xae2a8: add     x16, x16, #0x690
+  0xae2ac: br      x17
+  0xae2b0: adrp    x16, #0x1ad000
+  0xae2b4: ldr     x17, [x16, #0x698]
+  0xae2b8: add     x16, x16, #0x698
+  0xae2bc: br      x17
+  0xae2c0: adrp    x16, #0x1ad000
+  0xae2c4: ldr     x17, [x16, #0x6a0]
+  0xae2c8: add     x16, x16, #0x6a0
+  0xae2cc: br      x17
+  0xae2d0: adrp    x16, #0x1ad000
+  0xae2d4: ldr     x17, [x16, #0x6a8]
+  0xae2d8: add     x16, x16, #0x6a8
+  0xae2dc: br      x17
+  0xae2e0: adrp    x16, #0x1ad000
+  0xae2e4: ldr     x17, [x16, #0x6b0]
+  0xae2e8: add     x16, x16, #0x6b0
+  0xae2ec: br      x17
+---- local 0xae820 @0xae820 size=80
+  0xae820: adrp    x16, #0x1ad000
+  0xae824: ldr     x17, [x16, #0x950]
+  0xae828: add     x16, x16, #0x950
+  0xae82c: br      x17
+  0xae830: adrp    x16, #0x1ad000
+  0xae834: ldr     x17, [x16, #0x958]
+  0xae838: add     x16, x16, #0x958
+  0xae83c: br      x17
+  0xae840: adrp    x16, #0x1ad000
+  0xae844: ldr     x17, [x16, #0x960]
+  0xae848: add     x16, x16, #0x960
+  0xae84c: br      x17
+  0xae850: adrp    x16, #0x1ad000
+  0xae854: ldr     x17, [x16, #0x968]
+  0xae858: add     x16, x16, #0x968
+  0xae85c: br      x17
+  0xae860: adrp    x16, #0x1ad000
+  0xae864: ldr     x17, [x16, #0x970]
+  0xae868: add     x16, x16, #0x970
+  0xae86c: br      x17
+---- local 0xb1180 @0xb1180 size=96
+  0xb1180: adrp    x16, #0x1ae000
+  0xb1184: ldr     x17, [x16, #0xe00]
+  0xb1188: add     x16, x16, #0xe00
+  0xb118c: br      x17
+  0xb1190: adrp    x16, #0x1ae000
+  0xb1194: ldr     x17, [x16, #0xe08]
+  0xb1198: add     x16, x16, #0xe08
+  0xb119c: br      x17
+  0xb11a0: adrp    x16, #0x1ae000
+  0xb11a4: ldr     x17, [x16, #0xe10]
+  0xb11a8: add     x16, x16, #0xe10
+  0xb11ac: br      x17
+  0xb11b0: adrp    x16, #0x1ae000
+  0xb11b4: ldr     x17, [x16, #0xe18]
+  0xb11b8: add     x16, x16, #0xe18
+  0xb11bc: br      x17
+  0xb11c0: adrp    x16, #0x1ae000
+  0xb11c4: ldr     x17, [x16, #0xe20]
+  0xb11c8: add     x16, x16, #0xe20
+  0xb11cc: br      x17
+  0xb11d0: adrp    x16, #0x1ae000
+  0xb11d4: ldr     x17, [x16, #0xe28]
+  0xb11d8: add     x16, x16, #0xe28
+  0xb11dc: br      x17
+---- local 0xb19f0 @0xb19f0 size=64
+  0xb19f0: adrp    x16, #0x1af000
+  0xb19f4: ldr     x17, [x16, #0x238]
+  0xb19f8: add     x16, x16, #0x238
+  0xb19fc: br      x17
+  0xb1a00: adrp    x16, #0x1af000
+  0xb1a04: ldr     x17, [x16, #0x240]
+  0xb1a08: add     x16, x16, #0x240
+  0xb1a0c: br      x17
+  0xb1a10: adrp    x16, #0x1af000
+  0xb1a14: ldr     x17, [x16, #0x248]
+  0xb1a18: add     x16, x16, #0x248
+  0xb1a1c: br      x17
+  0xb1a20: adrp    x16, #0x1af000
+  0xb1a24: ldr     x17, [x16, #0x250]
+  0xb1a28: add     x16, x16, #0x250
+  0xb1a2c: br      x17
+
+==== usr/lib/libydhal_base.so
+---- youdao_set_adb @0x2d84 size=500
+  0x2d84: sub     sp, sp, #0x8c0
+  0x2d88: mov     x2, #0x3f0
+  0x2d8c: movi    v0.4s, #0
+  0x2d90: stp     x29, x30, [sp]
+  0x2d94: mov     x29, sp
+  0x2d98: stp     x21, x22, [sp, #0x20]
+  0x2d9c: mov     w21, w0
+  0x2da0: adrp    x0, #0x15000
+  0x2da4: stp     x19, x20, [sp, #0x10]
+  0x2da8: add     x19, sp, #0x38
+  0x2dac: ldr     x0, [x0, #0xff0]
+  0x2db0: ldr     x1, [x0]
+  0x2db4: str     x1, [sp, #0x8b8]
+  0x2db8: mov     x1, #0
+  0x2dbc: add     x0, sp, #0xc8
+  0x2dc0: add     x1, sp, #0x48
+  0x2dc4: stp     xzr, xzr, [sp, #0x38]
+  0x2dc8: str     q0, [x1, #0x60]
+  0x2dcc: stp     q0, q0, [x1]
+  0x2dd0: stp     q0, q0, [x1, #0x20]
+  0x2dd4: stp     q0, q0, [x1, #0x40]
+  0x2dd8: mov     w1, #0
+  0x2ddc: stp     xzr, xzr, [sp, #0xb8]
+  0x2de0: bl      #0x1a80  ; PLT memset
+  0x2de4: add     x0, sp, #0x400
+  0x2de8: mov     x2, #0x3f0
+  0x2dec: mov     w1, #0
+  0x2df0: stp     xzr, xzr, [x0, #0xb8]
+  0x2df4: add     x0, sp, #0x4c8
+  0x2df8: bl      #0x1a80  ; PLT memset
+  0x2dfc: mov     x1, x19
+  0x2e00: adrp    x0, #0x4000
+  0x2e04: add     x0, x0, #0x535  ; "get_pcba_version"
+  0x2e08: bl      #0x1950  ; PLT youdao_console_run
+  0x2e0c: ldrb    w0, [sp, #0x38]
+  0x2e10: cbnz    w0, #0x2e38
+  0x2e14: mov     w0, #-1
+  0x2e18: adrp    x1, #0x15000
+  0x2e1c: ldr     x1, [x1, #0xff0]
+  0x2e20: ldr     x3, [sp, #0x8b8]
+  0x2e24: ldr     x2, [x1]
+  0x2e28: subs    x3, x3, x2
+  0x2e2c: mov     x2, #0
+  0x2e30: b.eq    #0x2f64
+  0x2e34: bl      #0x1b00  ; PLT __stack_chk_fail
+  0x2e38: mov     x0, x19
+  0x2e3c: adrp    x1, #0x4000
+  0x2e40: add     x1, x1, #0x679  ; "RK3562_Orange_V0"
+  0x2e44: add     x20, sp, #0xb8
+  0x2e48: add     x22, sp, #0x4b8
+  0x2e4c: bl      #0x1b70  ; PLT strcmp
+  0x2e50: cbz     w0, #0x2eb8
+  0x2e54: adrp    x1, #0x4000
+  0x2e58: add     x1, x1, #0x68a  ; "RK3562_Y02_V0"
+  0x2e5c: mov     x0, x19
+  0x2e60: bl      #0x1b70  ; PLT strcmp
+  0x2e64: cbz     w0, #0x2eb8
+  0x2e68: adrp    x1, #0x4000
+  0x2e6c: add     x1, x1, #0x698  ; "RK3562_Y02-1_V0"
+  0x2e70: mov     x0, x19
+  0x2e74: bl      #0x1b70  ; PLT strcmp
+  0x2e78: cbz     w0, #0x2eb8
+  0x2e7c: adrp    x1, #0x4000
+  0x2e80: add     x1, x1, #0x6b7  ; "RK3562_Y03_V0"
+  0x2e84: mov     x0, x19
+  0x2e88: bl      #0x1b70  ; PLT strcmp
+  0x2e8c: cbz     w0, #0x2eb8
+  0x2e90: adrp    x1, #0x4000
+  0x2e94: add     x1, x1, #0x6c5  ; "RK3562_Y07_V0"
+  0x2e98: mov     x0, x19
+  0x2e9c: bl      #0x1b70  ; PLT strcmp
+  0x2ea0: cbz     w0, #0x2eb8
+  0x2ea4: adrp    x1, #0x4000
+  0x2ea8: add     x1, x1, #0x6fe  ; "Y08_CV1813_V0"
+  0x2eac: mov     x0, x19
+  0x2eb0: bl      #0x1b70  ; PLT strcmp
+  0x2eb4: cbnz    w0, #0x2f04
+  0x2eb8: mov     x0, x20
+  0x2ebc: adrp    x1, #0x4000
+  0x2ec0: add     x1, x1, #0x902  ; "sed -i '/usb_adb_en/d' /tmp/.usb_config; /usr/bin/S98usbdevice restart"
+  0x2ec4: bl      #0x1bf0  ; PLT strcpy
+  0x2ec8: adrp    x1, #0x4000
+  0x2ecc: add     x1, x1, #0x949  ; "grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /usr/bin/S98usbdevice restart"
+  0x2ed0: mov     x0, x22
+  0x2ed4: bl      #0x1bf0  ; PLT strcpy
+  0x2ed8: bl      #0x1b30  ; PLT set_all_fd_cloexec
+  0x2edc: cmp     w21, #1
+  0x2ee0: b.ne    #0x2f50
+  0x2ee4: mov     x1, #0
+  0x2ee8: adrp    x0, #0x4000
+  0x2eec: add     x0, x0, #0xb3a  ; "find /usr/bin/ -name sshd_service && /usr/bin/sshd_service restart"
+  0x2ef0: bl      #0x1950  ; PLT youdao_console_run
+  0x2ef4: mov     x0, x22
+  0x2ef8: mov     x1, #0
+  0x2efc: bl      #0x1950  ; PLT youdao_console_run
+  0x2f00: b       #0x2e18
+  0x2f04: adrp    x1, #0x4000
+  0x2f08: add     x1, x1, #0x6a8  ; "RK3326S_Y05_V0"
+  0x2f0c: mov     x0, x19
+  0x2f10: bl      #0x1b70  ; PLT strcmp
+  0x2f14: cbnz    w0, #0x2f34
+  0x2f18: mov     x0, x20
+  0x2f1c: adrp    x1, #0x4000
+  0x2f20: add     x1, x1, #0x9b0  ; "/usr/bin/usbdevice stop; sed -i '/usb_adb_en/d' /tmp/.usb_config; /usr/bin/usbdevice start"
+  0x2f24: bl      #0x1bf0  ; PLT strcpy
+  0x2f28: adrp    x1, #0x4000
+  0x2f2c: add     x1, x1, #0xa0b  ; "/usr/bin/usbdevice stop; grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /usr/bin/usbdevice start"
+  0x2f30: b       #0x2ed0
+  0x2f34: mov     x0, x20
+  0x2f38: adrp    x1, #0x4000
+  0x2f3c: add     x1, x1, #0xa86  ; "sed -i '/usb_adb_en/d' /tmp/.usb_config; /etc/init.d/S98usbdevice restart"
+  0x2f40: bl      #0x1bf0  ; PLT strcpy
+  0x2f44: adrp    x1, #0x4000
+  0x2f48: add     x1, x1, #0xad0  ; "grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /etc/init.d/S98usbdevice restart"
+  0x2f4c: b       #0x2ed0
+  0x2f50: cmp     w21, #2
+  0x2f54: b.ne    #0x2e14
+  0x2f58: mov     x0, x20
+  0x2f5c: mov     x1, #0
+  0x2f60: b       #0x2efc
+  0x2f64: ldp     x29, x30, [sp]
+  0x2f68: ldp     x19, x20, [sp, #0x10]
+  0x2f6c: ldp     x21, x22, [sp, #0x20]
+  0x2f70: add     sp, sp, #0x8c0
+  0x2f74: ret     
+
+==== oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+---- YSystemInfoAdapter::setAdbStatus @0x4f268 size=8
+  0x4f268: ldr     x0, [x0, #0x10]
+  0x4f26c: b       #0x31070  ; PLT _ZN11YADAPTERAPI8Internal25YSystemInfoAdapterPrivate12setAdbStatusER10adb_status
+
+---- YSystemInfoAdapterPrivate::setAdbStatus @0x4f11c size=332
+  0x4f11c: sub     sp, sp, #0x80
+  0x4f120: adrp    x0, #0x80000
+  0x4f124: stp     x29, x30, [sp, #0x10]
+  0x4f128: add     x29, sp, #0x10
+  0x4f12c: ldr     x0, [x0, #0xf10]
+  0x4f130: stp     x19, x20, [sp, #0x20]
+  0x4f134: add     x19, sp, #0x50
+  0x4f138: stp     x21, x22, [sp, #0x30]
+  0x4f13c: adrp    x20, #0x80000
+  0x4f140: adrp    x22, #0x5f000
+  0x4f144: str     x23, [sp, #0x40]
+  0x4f148: adrp    x21, #0x5f000
+  0x4f14c: adrp    x23, #0x5f000
+  0x4f150: ldr     x2, [x0]
+  0x4f154: str     x2, [sp, #0x78]
+  0x4f158: mov     x2, #0
+  0x4f15c: ldr     w0, [x1]
+  0x4f160: cmp     w0, #1
+  0x4f164: cset    w0, eq
+  0x4f168: add     w0, w0, #1
+  0x4f16c: bl      #0x30c30  ; PLT youdao_set_adb
+  0x4f170: cbnz    w0, #0x4f1e4
+  0x4f174: bl      #0x302a0  ; PLT _ZN7YLogger8InstanceEv
+  0x4f178: str     xzr, [sp]
+  0x4f17c: add     x1, x21, #0x93e  ; "YSystemInfoAdapterPrivate"
+  0x4f180: mov     x8, x19
+  0x4f184: add     x5, x23, #0xc77  ; "setAdbStatus"
+  0x4f188: add     x3, x22, #0x8d3  ; "<build-path>"
+  0x4f18c: mov     x7, #0x33a
+  0x4f190: mov     x6, #0xc
+  0x4f194: mov     x4, #0x6a
+  0x4f198: mov     w2, #0x80
+  0x4f19c: bl      #0x30900  ; PLT _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv
+  0x4f1a0: ldr     x0, [sp, #0x70]
+  0x4f1a4: adrp    x1, #0x5f000
+  0x4f1a8: add     x1, x1, #0xc84  ; "youdao_set_adb succsess"
+  0x4f1ac: bl      #0x30360  ; PLT _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+  0x4f1b0: ldr     x1, [x20, #0xee8]
+  0x4f1b4: bl      #0x31300  ; PLT _ZNSolsEPFRSoS_E
+  0x4f1b8: mov     x0, x19
+  0x4f1bc: bl      #0x2fbf0  ; PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+  0x4f1c0: mov     w0, #1
+  0x4f1c4: adrp    x1, #0x80000
+  0x4f1c8: ldr     x1, [x1, #0xf10]
+  0x4f1cc: ldr     x3, [sp, #0x78]
+  0x4f1d0: ldr     x2, [x1]
+  0x4f1d4: subs    x3, x3, x2
+  0x4f1d8: mov     x2, #0
+  0x4f1dc: b.eq    #0x4f250
+  0x4f1e0: bl      #0x315a0  ; PLT __stack_chk_fail
+  0x4f1e4: bl      #0x302a0  ; PLT _ZN7YLogger8InstanceEv
+  0x4f1e8: str     xzr, [sp]
+  0x4f1ec: add     x1, x21, #0x93e  ; "YSystemInfoAdapterPrivate"
+  0x4f1f0: mov     x8, x19
+  0x4f1f4: add     x5, x23, #0xc77  ; "setAdbStatus"
+  0x4f1f8: add     x3, x22, #0x8d3  ; "<build-path>"
+  0x4f1fc: mov     x7, #0x33d
+  0x4f200: mov     x6, #0xc
+  0x4f204: mov     x4, #0x6a
+  0x4f208: mov     w2, #0x10
+  0x4f20c: bl      #0x30900  ; PLT _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv
+  0x4f210: ldr     x0, [sp, #0x70]
+  0x4f214: adrp    x1, #0x5f000
+  0x4f218: add     x1, x1, #0xc9c  ; "youdao_set_adb failed"
+  0x4f21c: bl      #0x30360  ; PLT _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+  0x4f220: ldr     x1, [x20, #0xee8]
+  0x4f224: bl      #0x31300  ; PLT _ZNSolsEPFRSoS_E
+  0x4f228: mov     x0, x19
+  0x4f22c: bl      #0x2fbf0  ; PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+  0x4f230: mov     w0, #0
+  0x4f234: b       #0x4f1c4
+  0x4f238: mov     x20, x0
+  0x4f23c: mov     x0, x19
+  0x4f240: bl      #0x2fbf0  ; PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+  0x4f244: mov     x0, x20
+  0x4f248: bl      #0x305a0  ; PLT _Unwind_Resume
+  0x4f24c: b       #0x4f238
+  0x4f250: ldp     x29, x30, [sp, #0x10]
+  0x4f254: ldp     x19, x20, [sp, #0x20]
+  0x4f258: ldp     x21, x22, [sp, #0x30]
+  0x4f25c: ldr     x23, [sp, #0x40]
+  0x4f260: add     sp, sp, #0x80
+  0x4f264: ret
+
+# 调用链小结（由上列指令得出）
+# JS: JSystemInfoProxy::setAdbEnable(int) [libjsapi_export_core.so 0xd3054]
+#   → YLog_print("JSystemInfoProxy::setAdbEnable %d")
+#   → YDALAPI::YSystemInfoModule::Instance()->setAdbEnable(int)  (adapter/business core)
+#   → JQReturnValue::Set(int)
+# JSystemInfoProxy::getAdbEnable() [0xd2de8] → YSystemInfoModule::getAdbEnable() → JQReturnValue::Set(bool)
+# YDALAPI::Internal::YSystemInfoModulePrivate::setAdbEnable(int) [business_core 0x12dda0]:
+#   adb_status s = { (arg != 1) } → YSystemInfoAdapter::Instance()->setAdbStatus(s)
+#   arg==1 且 setAdbStatus 返回真 → FileUtils::createFile("/tmp/.adbOn")，成员 bool=1，返回 1
+#   arg==2 且 setAdbStatus 返回真 → FileUtils::remove("/tmp/.adbOn")，返回 2
+#   adb_status 字段==1 → adapter mode=2；否则 mode=1（见 libyddal_adapter_core 0x4f15c-0x4f16c）
+# youdao_set_adb(int mode) [libydhal_base.so 0x2d84]:
+#   youdao_console_run("get_pcba_version") 取板型；RK3562_Orange_V0 等 → 命令模板带 /usr/bin/S98usbdevice restart
+#   mode==1: grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; …restart（并先跑 sshd_service restart）
+#   mode==2: sed -i '/usb_adb_en/d' /tmp/.usb_config; …restart
+#   其他 mode → 返回 -1

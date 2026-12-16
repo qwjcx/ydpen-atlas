@@ -1,0 +1,157 @@
+{
+  "bucket": "L0-01",
+  "title": "SoC与总线",
+  "rubric": "C",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-16T01:09:17+08:00",
+  "capture_condition": "设备运行态，Linux 5.10.160 #6 SMP aarch64，RK3562 ORANGE LP4 V10；root 只读 SSH（2222）执行 collect_soc*.sh / collect_jsapi_surface.sh；只读 /proc /sys / debugfs / 设备树与 dmesg，未写任何设备节点或 sysfs，未调用 miniapp API；静态基线为 SNAP-2026-12-15 meta。",
+  "replay_command": "cmd /c \"ssh -i <key> -p 2222 root@<pen-ip> sh -s < collect_soc.sh > out1_live_soc_sysfs.txt 2>&1\" (cwd=evidence/L0-01)",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+  "redaction": "无设备 SN（Serial 行未收入/已改写）、无完整密钥、无本机绝对路径、无内网 IP 地址；笔地址一律写 <pen-ip>。",
+  "entries": [
+    {
+      "id": "E-99235427b30c",
+      "sha256": "99235427b30c3aae0f9738f7897f4f85231e503242a0bedab4172e0d81aa10e7",
+      "path": "evidence/L0-01/EVIDENCE.md",
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、文件清单、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-fd2fd354e0f7",
+      "sha256": "fd2fd354e0f797617d91048b11a15e1c3342c87c9f15358d1f4f4a3198b6cda5",
+      "path": "evidence/L0-01/out0_meta_excerpts.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "快照 meta 脱敏汇编（uname/version/cmdline/cpuinfo/meminfo/modules/devices/device_tree_ls/df/mounts；Serial 行已改写，段头含原始 sha256）"
+    },
+    {
+      "id": "E-08cdb1714f47",
+      "sha256": "08cdb1714f47e67c5b6bd75b41ef7b169761818a6884148ff8fda5698c7c21c4",
+      "path": "evidence/L0-01/collect_soc.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备端只读采集 #1：/proc/cpuinfo、cpufreq、topology、devfreq、thermal、opp_summary、platform devices/drivers、i2c、clk_summary、interrupts、iomem、RKNPU/DRM/PM domains"
+    },
+    {
+      "id": "E-b413054b694d",
+      "sha256": "b413054b694d8ac4256b164c3b2a889da7d4c6fbe4e549a1a2da6581f8234bf6",
+      "path": "evidence/L0-01/out1_live_soc_sysfs.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读输出 #1：SoC/CPU/时钟/互连/中断/IOMMU/外设驱动/PM 域（单次采样）"
+    },
+    {
+      "id": "E-4024c2470a8a",
+      "sha256": "4024c2470a8a9ab1bda52e7322578794cb11c83346ef4d386900e0e9cec63636",
+      "path": "evidence/L0-01/collect_soc2.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备端只读采集 #2：DT 关键节点属性、aliases、memory/reserved-memory、OPP 表、rknpu debugfs、DRM、IOMMU、实时 dmesg 摘录"
+    },
+    {
+      "id": "E-2e17c4e46f42",
+      "sha256": "2e17c4e46f424e2e01ef2d8a10f306155377c454da43d39e372e7652207c8838",
+      "path": "evidence/L0-01/out2_live_dt_npu.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读输出 #2：DT 节点属性、aliases、memory/reserved-memory、OPP 表、RKNPU debugfs、DRM、实时 dmesg 摘录"
+    },
+    {
+      "id": "E-960deec074ce",
+      "sha256": "960deec074ce54a204586fcbc8ba74002b1643e08176bec484f650707f3dcd4f",
+      "path": "evidence/L0-01/collect_soc3.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备端只读采集 #3：/proc/device-tree 顶层 status"
+    },
+    {
+      "id": "E-9b7a43a4a879",
+      "sha256": "9b7a43a4a8794b5e81b0d523ce3cbbfa83a47f30e9f09112c97e945d318152de",
+      "path": "evidence/L0-01/out4_dt_status.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读输出 #4：DT 顶层节点 status（57 okay / 8 disabled）"
+    },
+    {
+      "id": "E-ee1fd7df8cc2",
+      "sha256": "ee1fd7df8cc230680026e96049bd56e607804d55b6cdc5d922cf3daf97f996a8",
+      "path": "evidence/L0-01/collect_soc4.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备端只读采集 #4：/proc/device-tree compatible 全量（深度1-3）"
+    },
+    {
+      "id": "E-38e9bdbb6b0d",
+      "sha256": "38e9bdbb6b0ded4bcafdf5353c6eed8b0ab6fb325d5c0bf40a798d732fb549e3",
+      "path": "evidence/L0-01/out5_dt_compat.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读输出 #5：DT compatible 全量 169 条"
+    },
+    {
+      "id": "E-2fcb2d8034a6",
+      "sha256": "2fcb2d8034a674ce5f99b8b336d40c3260a16d4fb2665dde755f24a19b04248a",
+      "path": "evidence/L0-01/collect_jsapi_surface.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读提取 libjsapi_export_core.so 的 sha256、JS*Proxy vtable 类与方法符号"
+    },
+    {
+      "id": "E-6746945cfa76",
+      "sha256": "6746945cfa76b19299719decd834e6fd20f28dab545f93b8f28d1abb4818ec51",
+      "path": "evidence/L0-01/out6_jsapi_surface.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读输出 #6：libjsapi_export_core.so sha256、16 个 vtable 类、方法符号摘录"
+    },
+    {
+      "id": "E-a4d76481e932",
+      "sha256": "a4d76481e9326fe02f6baa06088e9cd3e14a675431b45465b77f5121a0e15687",
+      "path": "evidence/L0-01/digest_meta.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "由 fw_dump/meta 生成脱敏汇编 out0_meta_excerpts.txt"
+    },
+    {
+      "id": "E-3f2a8588876e",
+      "sha256": "3f2a8588876e071bb18517ccb13c6512845dfba51ea219d3020ec4b02841dd33",
+      "path": "evidence/L0-01/analyze_soc.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "由采集输出与 inventory.json 复算派生计数 → out3_derived.json"
+    },
+    {
+      "id": "E-82747dae00a3",
+      "sha256": "82747dae00a3950d0802993ea4bfd9aa5b17be209e0199d1bf26fd3bb8dd2bd4",
+      "path": "evidence/L0-01/out3_derived.json",
+      "kind": "derived",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "派生计数：42 模块、169 DT compatible、29 qos、8 iommu、57/8 status、CPU/NPU/DMC OPP、关键库 size+sha256"
+    },
+    {
+      "id": "E-c55f77a0b281",
+      "sha256": "c55f77a0b2816788d32c9a2af3ad367507c943452106b9c0e0830a31f8bbd043",
+      "path": "evidence/L0-01/make_manifest.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "生成本 manifest（E-<sha256[:12]>）的脚本"
+    }
+  ]
+}

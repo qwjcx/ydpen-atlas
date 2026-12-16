@@ -1,0 +1,547 @@
+{
+ "preset_libs_dir_label": "libs/arm64-orange",
+ "libs": {
+  "libbusiness_settings.so": {
+   "bytes": 227224,
+   "sha256": "c50d03b8328ecea9ae695fc10dd431f36a38b8a54fd10605963e7dc3faa460bc",
+   "md5": "d097ccdeaaaed9a8d823a586a2656d18",
+   "machine": 183,
+   "sections": [
+    ".hash",
+    ".gnu.hash",
+    ".dynsym",
+    ".dynstr",
+    ".gnu.version",
+    ".gnu.version_r",
+    ".rela.dyn",
+    ".rela.plt",
+    ".init",
+    ".plt",
+    ".text",
+    ".fini",
+    ".rodata",
+    ".eh_frame_hdr",
+    ".eh_frame",
+    ".gcc_except_table",
+    ".init_array",
+    ".fini_array",
+    ".data.rel.ro",
+    ".dynamic",
+    ".got",
+    ".data",
+    ".bss",
+    ".comment",
+    ".shstrtab"
+   ],
+   "dyn": {
+    "soname": "libbusiness_settings.so",
+    "needed": [
+     "libev.so.4",
+     "libssl.so.1.1",
+     "libcrypto.so.1.1",
+     "libyddal_business.so",
+     "libydhal_logging.so",
+     "libyddal_business_core.so",
+     "libquickjs.so",
+     "libJQuickBase.so",
+     "libfalcon.so",
+     "libyddal_base_nmt.so",
+     "libmini-llm.so",
+     "libqwen2translate.so",
+     "libyddal_base_dict.so",
+     "libmini-nmt.so",
+     "libyocr.so",
+     "libYoudaoStitch.so",
+     "libgetdevicename.so",
+     "libblobmsg_json.so",
+     "libubox.so",
+     "libyddal_common_soundrecord.so",
+     "libyddal_common_soundplayer.so",
+     "libyddal_adapter.so",
+     "libyddal_base.so",
+     "libyddal_db.so",
+     "libsqlite3.so.0",
+     "libyoudao_player_lim.so",
+     "libfuzzy_search.so",
+     "libyoudao_afe_lim.so",
+     "libbf.so",
+     "libswresample.so.3",
+     "libavutil.so.56",
+     "libjsapi_proxy.so",
+     "libavdevice.so.58",
+     "libavformat.so.58",
+     "libavfilter.so.7",
+     "libavcodec.so.58",
+     "libmagic.so.1",
+     "libgomp.so.1",
+     "libwpa_client.so",
+     "libyddal_common_videoplayer.so",
+     "libubus.so",
+     "libydhal_comm.so",
+     "libyddal_adapter_core.so",
+     "libydhal_base.so",
+     "libydhal_ota.so",
+     "libyddal_common_resourcemanager.so",
+     "libyddal_base_core.so",
+     "libcpr.so",
+     "libcurl.so.4",
+     "libopencc.so",
+     "libiconv.so.2",
+     "libFLAC.so.8",
+     "libspeex.so.1",
+     "libyddal_base_ipc.so",
+     "libyddal_base_log.so",
+     "libydubus_center.so",
+     "libydubus_sender.so",
+     "libuuid.so.1",
+     "libz.so.1",
+     "libyddal_base_controls.so",
+     "libydhal_devices.so",
+     "libstdc++.so.6",
+     "libm.so.6",
+     "libgcc_s.so.1",
+     "libc.so.6",
+     "ld-linux-aarch64.so.1"
+    ],
+    "runpath_count": 1
+   },
+   "lib": "libbusiness_settings.so",
+   "needed_count": 66,
+   "dynsym_total": 560,
+   "undef": 123,
+   "defined": 437,
+   "defined_func": 324,
+   "defined_obj": 106,
+   "js_classes": {},
+   "js_class_count": 0,
+   "js_method_count": 0,
+   "top_defined_classes": [
+    [
+     "(C/other)",
+     277
+    ],
+    [
+     "rapidjson",
+     62
+    ],
+    [
+     "YDICTMANAGER",
+     51
+    ],
+    [
+     "YDALBASEAPI",
+     17
+    ],
+    [
+     "YDALAPI",
+     17
+    ],
+    [
+     "cpr",
+     6
+    ]
+   ],
+   "imports_top_groups": [
+    [
+     "(C/other)",
+     77
+    ],
+    [
+     "YDALBASEAPI",
+     17
+    ],
+    [
+     "YDALAPI",
+     12
+    ],
+    [
+     "YDatabaseManager",
+     8
+    ],
+    [
+     "YQueryResult",
+     3
+    ],
+    [
+     "cpr",
+     2
+    ],
+    [
+     "YLogger",
+     2
+    ],
+    [
+     "JQuick",
+     1
+    ],
+    [
+     "YDALCOMMONAPI",
+     1
+    ]
+   ],
+   "custom_exports": [],
+   "urls_found": [
+    "http://www.w3.org/2001/10/synthesis",
+    "https://ai-bookcenter-edit-test.corp.youdao.com/",
+    "https://ai-bookcenter.youdao.com/",
+    "https://hardware-listen.youdao.com/apollo/sync/time",
+    "https://www.w3.org/2001/mstts"
+   ],
+   "config_paths_found": []
+  },
+  "libjsapi_settings.so": {
+   "bytes": 415640,
+   "sha256": "d97341473472928711c83d4870a1ad475af5a450f508b3d2b6a1deffbb157805",
+   "md5": "e0b791e0f2778fd2fa993ac7d1021994",
+   "machine": 183,
+   "sections": [
+    ".hash",
+    ".gnu.hash",
+    ".dynsym",
+    ".dynstr",
+    ".gnu.version",
+    ".gnu.version_r",
+    ".rela.dyn",
+    ".rela.plt",
+    ".init",
+    ".plt",
+    ".text",
+    ".fini",
+    ".rodata",
+    ".eh_frame_hdr",
+    ".eh_frame",
+    ".gcc_except_table",
+    ".init_array",
+    ".fini_array",
+    ".data.rel.ro",
+    ".dynamic",
+    ".got",
+    ".data",
+    ".bss",
+    ".comment",
+    ".shstrtab"
+   ],
+   "dyn": {
+    "soname": "libjsapi_settings.so",
+    "needed": [
+     "libbusiness_settings.so",
+     "libyddal_business.so",
+     "libyddal_business_core.so",
+     "libquickjs.so",
+     "libJQuickBase.so",
+     "libfalcon.so",
+     "libyddal_base_nmt.so",
+     "libmini-llm.so",
+     "libqwen2translate.so",
+     "libyddal_base_dict.so",
+     "libmini-nmt.so",
+     "libyocr.so",
+     "libYoudaoStitch.so",
+     "libgetdevicename.so",
+     "libblobmsg_json.so",
+     "libubox.so",
+     "libyddal_common_soundrecord.so",
+     "libyddal_common_soundplayer.so",
+     "libyddal_adapter.so",
+     "libyddal_base.so",
+     "libyddal_db.so",
+     "libsqlite3.so.0",
+     "libyoudao_player_lim.so",
+     "libfuzzy_search.so",
+     "libyoudao_afe_lim.so",
+     "libbf.so",
+     "libswresample.so.3",
+     "libavutil.so.56",
+     "libjsapi_proxy.so",
+     "libavdevice.so.58",
+     "libavformat.so.58",
+     "libavfilter.so.7",
+     "libavcodec.so.58",
+     "libmagic.so.1",
+     "libgomp.so.1",
+     "libwpa_client.so",
+     "libyddal_common_videoplayer.so",
+     "libubus.so",
+     "libydhal_comm.so",
+     "libyddal_adapter_core.so",
+     "libydhal_base.so",
+     "libydhal_ota.so",
+     "libyddal_common_resourcemanager.so",
+     "libyddal_base_core.so",
+     "libssl.so.1.1",
+     "libcpr.so",
+     "libcurl.so.4",
+     "libopencc.so",
+     "libiconv.so.2",
+     "libFLAC.so.8",
+     "libspeex.so.1",
+     "libyddal_base_ipc.so",
+     "libev.so.4",
+     "libyddal_base_log.so",
+     "libydubus_center.so",
+     "libydubus_sender.so",
+     "libuuid.so.1",
+     "libcrypto.so.1.1",
+     "libz.so.1",
+     "libyddal_base_controls.so",
+     "libydhal_devices.so",
+     "libydhal_logging.so",
+     "libstdc++.so.6",
+     "libm.so.6",
+     "libgcc_s.so.1",
+     "libc.so.6",
+     "ld-linux-aarch64.so.1"
+    ],
+    "runpath_count": 1
+   },
+   "lib": "libjsapi_settings.so",
+   "needed_count": 67,
+   "dynsym_total": 1076,
+   "undef": 212,
+   "defined": 864,
+   "defined_func": 698,
+   "defined_obj": 159,
+   "js_classes": {
+    "JSSettingsProxy": [
+     "OnGCCollect",
+     "checkOverDraw",
+     "clearSystemCache",
+     "downloadDictionary",
+     "getAllEnv",
+     "getAppDataStorageInfo",
+     "getDictionaryPublisher",
+     "getEnvValue",
+     "getLocalDictionarys",
+     "getLocalResourceInfo",
+     "getOnlineDictList",
+     "getOptionsKeepOn",
+     "getTestOptionsOn",
+     "getWarnLevelLog",
+     "initDealers",
+     "initObserver",
+     "isDetectTestEnv",
+     "isKeepOn",
+     "isOptionsOn",
+     "loadOptions",
+     "mockTheme",
+     "onGetLocalDictionaryListFinish",
+     "onGetOnlineDictionaryListFinish",
+     "onGetPublisherListFinish",
+     "onInternetConnectChanged",
+     "onRemoveFinished",
+     "onSpeedTest",
+     "onSyncGetDateTimeFinish",
+     "onUpdateError",
+     "onUpdateFinished",
+     "onUpdatingProcess",
+     "persist",
+     "removeDictionary",
+     "setEnvValue",
+     "setIsDetectTestEnv",
+     "setOptionsKeepOn",
+     "setTestOptionsOn",
+     "setWarnLevelLog",
+     "startAlwaysScreenOn",
+     "startSpeedTest",
+     "stopAlwaysScreenOn",
+     "stopSpeedTest",
+     "syncGetDateTime",
+     "updateDicts"
+    ]
+   },
+   "js_class_count": 1,
+   "js_method_count": 44,
+   "top_defined_classes": [
+    [
+     "(C/other)",
+     569
+    ],
+    [
+     "nlohmann",
+     142
+    ],
+    [
+     "JQuick",
+     48
+    ],
+    [
+     "JSSettingsProxy",
+     45
+    ],
+    [
+     "rapidjson",
+     24
+    ],
+    [
+     "JQBaseObject",
+     9
+    ],
+    [
+     "YDALBASEAPI",
+     8
+    ],
+    [
+     "JQReturnValue",
+     3
+    ],
+    [
+     "JQString",
+     2
+    ],
+    [
+     "JQObjectTemplate",
+     2
+    ],
+    [
+     "JQFunctionTemplate",
+     2
+    ],
+    [
+     "C11FuncTask",
+     1
+    ],
+    [
+     "JQBool",
+     1
+    ]
+   ],
+   "imports_top_groups": [
+    [
+     "(C/other)",
+     125
+    ],
+    [
+     "YDALBASEAPI",
+     20
+    ],
+    [
+     "JQuick",
+     18
+    ],
+    [
+     "QuickJS(JS_*)",
+     12
+    ],
+    [
+     "YDICTMANAGER",
+     8
+    ],
+    [
+     "YDALAPI",
+     7
+    ],
+    [
+     "YLogger",
+     4
+    ],
+    [
+     "JQFunctionTemplate",
+     4
+    ],
+    [
+     "JQObjectTemplate",
+     3
+    ],
+    [
+     "FileUtil",
+     3
+    ],
+    [
+     "YDALCOMMONAPI",
+     3
+    ],
+    [
+     "YADAPTERAPI",
+     2
+    ],
+    [
+     "JQBaseObject",
+     2
+    ],
+    [
+     "JQAsyncCallbackInfo",
+     1
+    ]
+   ],
+   "custom_exports": [
+    "custom_init_jsapis"
+   ],
+   "urls_found": [
+    "http://www.w3.org/2001/10/synthesis",
+    "https://www.w3.org/2001/mstts"
+   ],
+   "config_paths_found": [
+    "/etc/miniapp/resources/.screen.backup.json",
+    "/etc/miniapp/resources/cfg.json",
+    "/userdata/.testOptionsOn",
+    "/userdisk/applog.tar",
+    "/userdisk/applog.tar.gz"
+   ]
+  }
+ },
+ "installed_reference": {
+  "logical_name": "installed libjsapi_settings_1699251389.so",
+  "bytes": 703752,
+  "sha256": "29bb951057b430b9bab8c2d37cee9a8f42a0927af1699f2f7e866c0a4339b7c4",
+  "md5": "d09fd18db921dcebfda0937976ae5113",
+  "dynsym_total": 1076,
+  "undef": 212,
+  "defined": 864,
+  "defined_func": 698,
+  "defined_obj": 159,
+  "js_classes": {
+   "JSSettingsProxy": [
+    "OnGCCollect",
+    "checkOverDraw",
+    "clearSystemCache",
+    "downloadDictionary",
+    "getAllEnv",
+    "getAppDataStorageInfo",
+    "getDictionaryPublisher",
+    "getEnvValue",
+    "getLocalDictionarys",
+    "getLocalResourceInfo",
+    "getOnlineDictList",
+    "getOptionsKeepOn",
+    "getTestOptionsOn",
+    "getWarnLevelLog",
+    "initDealers",
+    "initObserver",
+    "isDetectTestEnv",
+    "isKeepOn",
+    "isOptionsOn",
+    "loadOptions",
+    "mockTheme",
+    "onGetLocalDictionaryListFinish",
+    "onGetOnlineDictionaryListFinish",
+    "onGetPublisherListFinish",
+    "onInternetConnectChanged",
+    "onRemoveFinished",
+    "onSpeedTest",
+    "onSyncGetDateTimeFinish",
+    "onUpdateError",
+    "onUpdateFinished",
+    "onUpdatingProcess",
+    "persist",
+    "removeDictionary",
+    "setEnvValue",
+    "setIsDetectTestEnv",
+    "setOptionsKeepOn",
+    "setTestOptionsOn",
+    "setWarnLevelLog",
+    "startAlwaysScreenOn",
+    "startSpeedTest",
+    "stopAlwaysScreenOn",
+    "stopSpeedTest",
+    "syncGetDateTime",
+    "updateDicts"
+   ]
+  },
+  "js_class_count": 1,
+  "js_method_count": 44,
+  "same_symbol_name_set_as_preset": true,
+  "same_js_api_as_preset": true
+ },
+ "exports_rows": 1301,
+ "imports_rows": 335
+}

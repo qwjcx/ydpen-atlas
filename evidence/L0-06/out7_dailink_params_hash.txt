@@ -1,0 +1,42 @@
+=== dai-link subnodes ===
+--- link@0 format: i2s
+  cpu.name = cpu
+  cpu.sound-dai = 000000d6
+  codec.name = codec
+  codec.sound-dai = 000000d700000000
+--- link@1 format: pdm
+  cpu.name = cpu
+  cpu.sound-dai = 000000d8
+  codec.name = codec
+  codec.sound-dai = 000000d700000001
+=== module parameters ===
+/sys/module/snd_soc_rk817/parameters/pa_mode = 7
+/sys/module/snd_soc_core/parameters/prealloc_buffer_size_kbytes = 512
+/sys/module/snd_pcm/parameters/max_alloc_per_card = 33554432
+/sys/module/snd_pcm/parameters/maximum_substreams = 4
+/sys/module/snd_pcm/parameters/preallocate_dma = 1
+=== runtime sha256 asound ===
+7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d  /etc/asound.conf
+7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d  /etc/asound.conf.VOrange-dvt
+c340c2ec61cd2e8fa41252fddf97cf4d471cdd004a341c66477e0feab18fd1c3  /etc/asound.conf.VAlmond
+cff2a2f183dbb7aa7c07b89c91cd06c4ce60333c0bf92c706e55827c291924a9  /etc/asound.state
+=== amixer numid count ===
+49
+=== gpio audio pins ===
+ gpio-125 (                    |spk-ctl             ) out lo 
+gpiochip5: GPIOs 509-511, parent: platform/rk805-pinctrl, rk817-gpio, can sleep:
+=== asoc dapm bias ===
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/rk817-codec/dapm/bias_level = Standby
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/ff800000.sai/dapm/bias_level = Off
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/ff830000.pdm/dapm/bias_level = Off
+
+=== rk817-codec dapm widgets ===
+HiFi Capture
+HiFi Playback
+Voice Capture
+Voice Playback
+bias_level
+=== /proc/asound/card0 pcm0p info (again) ===
+sh: redir error

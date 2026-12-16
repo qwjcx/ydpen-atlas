@@ -1,0 +1,107 @@
+{
+ "bucket": "L6-07",
+ "title": "localdict（本地离线词典数据）",
+ "snapshot": "SNAP-2026-12-15",
+ "probe_time": "2026-12-16T08:42:48+0800 (device clock)",
+ "tier0_note": "Tier 0 raw .dat samples not included; only derived facts and 256-byte prefixes are public.",
+ "entries": [
+  {
+   "id": "E-6bed72beb3f4",
+   "path": "evidence/L6-07/README.md",
+   "sha256": "6bed72beb3f45c2ef09265bc4cc205c4d8c8e6daad698849e31a049394ce3ef6",
+   "bytes": 2243,
+   "desc": "证据包说明与复算步骤"
+  },
+  {
+   "id": "E-7973b07b759d",
+   "path": "evidence/L6-07/out/disasm_base_dict_excerpt.txt",
+   "sha256": "7973b07b759d322c4fe1ca9a0c2a26674a2a2001b7177bd2a6f95b0d206836ed",
+   "bytes": 5909,
+   "desc": "libyddal_base_dict.so 反汇编摘录（decodeXORDefault/decodeXOR/readHeader）"
+  },
+  {
+   "id": "E-c18a5ad0c637",
+   "path": "evidence/L6-07/out/inventory.tsv",
+   "sha256": "c18a5ad0c6372927142faba9c2487a4666fab56c2f02fae7aa73d768b84a5743",
+   "bytes": 23207,
+   "desc": "117 行 localdict 文件清单（名字、字节、mtime、sha256、类别、.dat 头字段）"
+  },
+  {
+   "id": "E-57fddb2dd7f0",
+   "path": "evidence/L6-07/out/probe_meta.txt",
+   "sha256": "57fddb2dd7f0d8be2bfc474a26c58033e1c68b0e390a17b8e2ce800dd2b527ba",
+   "bytes": 1021,
+   "desc": "设备只读探针条件、时间、工具记录"
+  },
+  {
+   "id": "E-c9f411493cf4",
+   "path": "evidence/L6-07/out/samples.json",
+   "sha256": "c9f411493cf41f0b8e2334ad1ac97f97ec0635b1c77fd750593e8c538d1cae0f",
+   "bytes": 7603,
+   "desc": "4 个全量样本的格式解码校验与 JSON schema 统计（无完整正文）"
+  },
+  {
+   "id": "E-870ab9615217",
+   "path": "evidence/L6-07/out/summary.json",
+   "sha256": "870ab96152171759bb36cb40f2ff8c535839ab06a7cd795213f6d6295b7341c5",
+   "bytes": 20751,
+   "desc": "localdict 计数/常量/D 统计/verify 时间戳/全量条目列表"
+  },
+  {
+   "id": "E-3bf7324f7477",
+   "path": "evidence/L6-07/raw/heads_256B_2026-12-16.txt",
+   "sha256": "3bf7324f747741c01a006ea63d96984f1d259a5c78bcb75d91b3909ae282e5c8",
+   "bytes": 61013,
+   "desc": "设备只读探针原始输出：每文件前 256 B 十六进制"
+  },
+  {
+   "id": "E-f7a5232fd054",
+   "path": "evidence/L6-07/raw/ls_sha_2026-12-16.txt",
+   "sha256": "f7a5232fd0541f4aad662bd7197b91f8b194842f28cf2abf58b53c7087f3b427",
+   "bytes": 19756,
+   "desc": "设备只读探针原始输出：ls -lan + sha256sum *"
+  },
+  {
+   "id": "E-b27651edbebb",
+   "path": "evidence/L6-07/scripts/analyze_inventory.py",
+   "sha256": "b27651edbebb5539bc5a375f4e9e28c1adeb6474cf27443c66c98a26fdf2953a",
+   "bytes": 7449,
+   "desc": "脚本/证据文件: scripts/analyze_inventory.py"
+  },
+  {
+   "id": "E-169a1fd4ee93",
+   "path": "evidence/L6-07/scripts/build_manifest.py",
+   "sha256": "169a1fd4ee936245145d78dcd895d2f8cf32bd2ccfb6932b574e3588bd725f22",
+   "bytes": 2399,
+   "desc": "脚本/证据文件: scripts/build_manifest.py"
+  },
+  {
+   "id": "E-7aa5fdeffcd1",
+   "path": "evidence/L6-07/scripts/decode_samples.py",
+   "sha256": "7aa5fdeffcd1448d41e1138756a55401928c6c97d027115065195715bd2eb126",
+   "bytes": 7179,
+   "desc": "脚本/证据文件: scripts/decode_samples.py"
+  },
+  {
+   "id": "E-3ed8d7a969c3",
+   "path": "evidence/L6-07/scripts/probe_heads.sh",
+   "sha256": "3ed8d7a969c3290a8675ef62449ed6876baeb93b2e1d5f1565374a2509966119",
+   "bytes": 270,
+   "desc": "脚本/证据文件: scripts/probe_heads.sh"
+  },
+  {
+   "id": "E-f116a892d514",
+   "path": "evidence/L6-07/scripts/probe_ls_sha.sh",
+   "sha256": "f116a892d514565bd5874b49a189b96814110b5aac7af0a1f8eda068da05215d",
+   "bytes": 278,
+   "desc": "脚本/证据文件: scripts/probe_ls_sha.sh"
+  },
+  {
+   "id": "E-50401ad08305",
+   "path": "evidence/L6-07/scripts/probe_small_files.sh",
+   "sha256": "50401ad0830527d8f8bd9f309ff6e2e142d3f0dc07abb8fd4ae87eb0fefae1cd",
+   "bytes": 372,
+   "desc": "脚本/证据文件: scripts/probe_small_files.sh"
+  }
+ ]
+}

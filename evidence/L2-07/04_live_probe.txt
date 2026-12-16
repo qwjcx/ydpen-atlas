@@ -1,0 +1,44 @@
+# L2-07 证据 04：分析时点 live 只读探针（非 SNAP 镜像，补充交叉核对）
+# 条件：同一台笔，经 ssh 只读命令采集；未写文件、未运行任何测试脚本、未重启
+# 脱敏：主机名/地址/SN 不写入；命令中 pen 写作 <pen>
+
+== 权限与大小（stat -c '%A %U:%G %s %n'） ==
+drwxr-xr-x root:root 1024 /userdata
+drwxr-xr-x root:root 1024 /userdata/cfg
+-rw-r--r-- root:root 112  /userdata/cfg/debug.cfg
+drwxr-xr-x root:root 1024 /userdata/rockchip-test
+-rwxr-xr-x root:root 748  /userdata/rockchip-test/power_lost_test.sh
+drwxr-xr-x root:root 4096 /userdisk
+drwxr-xr-x root:root 4096 /userdisk/skip_re
+-rwxr-xr-x root:root 433  /userdisk/skip_re/skip_login.sh
+-rw-r--r-- root:root 25104 /userdisk/factory_and_clear.log
+
+== 哈希核对 ==
+0756a764c93d6122f3b19abe57fd6eddfdb22d3e9c0e95aade910481ede0c701  /userdata/rockchip-test/power_lost_test.sh
+  -> 与 userdata.img 内同一文件逐字节一致（见 03_userdata_snapshot.txt）
+a0f27f2ea979e949a763f0417512dab13ab43a7ef8b717fc9c6cd3cc63a78558  /userdisk/skip_re/skip_login.sh
+bac5f2ffe20abb7591eaf6817c0456d7287edd3a22dbf2f975938e0fb7d99440  /userdisk/factory_and_clear.log
+
+== /userdata/rockchip-test (live ls) ==
+仅一个文件：power_lost_test.sh (748 B)
+
+== /userdisk/skip_re/skip_login.sh (live, 433 B) 原文 ==
+#!/bin/sh
+# 小P 搜题代理自启钩子（备用层：/etc/init.d/S99_run_test_scripts 会执行本文件）
+[ -x /userdisk/mitm_boot.sh ] && ( setsid sh /userdisk/mitm_boot.sh >/dev/null 2>&1 & )
+true
+[ -x /userdisk/ssh/ssh_boot.sh ] && ( setsid sh /userdisk/ssh/ssh_boot.sh >/dev/null 2>&1 & )
+[ -f /userdisk/antishutdown.enabled ] && [ -x /userdisk/antishutdown.sh ] && ( setsid sh /userdisk/antishutdown.sh >/dev/null 2>&1 & )
+
+== live ps（BusyBox ps -ef 列：PID USER TIME COMMAND） ==
+ 1221 root      0:04 sh /userdisk/mitm_watchdog.sh
+ 1247 root      0:03 /userdisk/node /userdisk/mitm_server.js
+
+== live /userdisk/factory_and_clear.log 摘要（不摘录用户内容） ==
+行数=313；日期分布：2026-08-08 49 行，2026-11-27 264 行
+会话起始行：2026-08-08 20:36:31 - factory_and_clear；2026-11-27 19:33:21 - factory_and_clear
+factory_reset 标记出现 0 次；factory_and_clear 标记出现 2 次
+文件位于 /userdisk（持久分区），记录内容为被删除路径清单（含用户数据目录，原文不入库）
+
+== live /data/cfg/ota_shm_data ==
+-rw-r--r-- root:root 8192 /data/cfg/ota_shm_data；前 64 B 全 0（与 SNAP 的 all-zero 一致）

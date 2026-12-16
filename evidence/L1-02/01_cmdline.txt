@@ -1,0 +1,51 @@
+# /proc/cmdline @ SNAP-2026-12-15 (source: fw_dump/meta/cmdline.txt)
+# sha256(meta/cmdline.txt) = 2263f748c3963cba93e82ea4d1cc866ac23039c5bfd87f88b26b65a580a195fc
+# SHA256SUMS entry match: True
+
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+# token count: 8
+   1. earlycon = uart8250,mmio32,0xff210000
+   2. console = ttyFIQ0
+   3. ro  (flag)
+   4. rootwait  (flag)
+   5. loglevel = 8
+   6. driver_async_probe = sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm
+   7. androidboot.slot_suffix = _a
+   8. root = /dev/mmcblk0p9
+
+# Cross-check: fw_dump/meta/dmesg.txt line 35
+[    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+# dmesg cmdline == cmdline.txt: True
+
+# Related partition map (fw_dump/proc_partitions.txt)
+ 179        0   30539776 mmcblk0
+ 179        1       4096 mmcblk0p1
+ 179        2       4096 mmcblk0p2
+ 179        3       4096 mmcblk0p3
+ 179        4       4096 mmcblk0p4
+ 179        5       4096 mmcblk0p5
+ 179        6      32768 mmcblk0p6
+ 179        7      32768 mmcblk0p7
+ 179        8      65536 mmcblk0p8
+ 179        9    2621440 mmcblk0p9
+ 179       10    2621440 mmcblk0p10
+ 179       11     262144 mmcblk0p11
+ 179       12   24874991 mmcblk0p12
+# Related by-name links (fw_dump/by_name.txt)
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_a -> /dev/mmcblk0p6
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_b -> /dev/mmcblk0p7
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 misc -> /dev/mmcblk0p5
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 recovery -> /dev/mmcblk0p8
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 system_a -> /dev/mmcblk0p9
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 system_b -> /dev/mmcblk0p10
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_a -> /dev/mmcblk0p3
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_b -> /dev/mmcblk0p4
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_a -> /dev/mmcblk0p1
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_b -> /dev/mmcblk0p2
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdata -> /dev/mmcblk0p11
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdisk -> /dev/mmcblk0p12
+
+# /proc/cmdline consumers in rootfs (server rootfs_x, path relative to rootfs)
+#   etc/profile.d/bootenv.sh:2  STR=$(cat /proc/cmdline)
+#   etc/profile.d/bootenv.sh:5  export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")

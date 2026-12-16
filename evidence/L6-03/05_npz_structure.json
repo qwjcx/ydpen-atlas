@@ -1,0 +1,2828 @@
+{
+ "file": "oem/YoudaoDictPen/output/asr/model-weight.npz",
+ "file_bytes": 47084051,
+ "sha256": "9af88bcd3377a47c4bf13b1ab1a8b92c128dbfd3a2286253735ea0bf747060d9",
+ "zip_entries": 293,
+ "uncompressed_bytes": 47014245,
+ "compress_types": [
+  0
+ ],
+ "dtype_hist": {
+  "<f4": 6,
+  "<i2": 57,
+  "|i1": 230
+ },
+ "dtype_bytes": {
+  "<f4": 2371968,
+  "<i2": 20735104,
+  "|i1": 23907173
+ },
+ "shape_hist": {
+  "[80]": 2,
+  "[256, 1, 3, 3]": 1,
+  "[256]": 162,
+  "[256, 256, 3, 3]": 1,
+  "[4864, 256]": 1,
+  "[256, 256]": 72,
+  "[256, 2048]": 15,
+  "[2048]": 15,
+  "[2048, 256]": 15,
+  "[11639, 256]": 1,
+  "[1024, 256]": 2,
+  "[256, 11639]": 3,
+  "[11639]": 3
+ },
+ "groups": {
+  "normalize": {
+   "n": 2,
+   "bytes": 896
+  },
+  "encoder": {
+   "n": 200,
+   "bytes": 27688448
+  },
+  "decoder": {
+   "n": 89,
+   "bytes": 16333422
+  },
+  "ctc": {
+   "n": 2,
+   "bytes": 2991479
+  }
+ },
+ "quantscale_in_name_count": 287,
+ "quantscale_min": 1.5397378456590013e-05,
+ "quantscale_max": 0.7094017088882566,
+ "encoder_layer_indices": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "decoder_layer_indices": [
+  0,
+  1
+ ],
+ "items": [
+  {
+   "name": "normalize/mean.npy",
+   "size": 448,
+   "dtype": "<f4",
+   "shape": [
+    80
+   ],
+   "fortran": false
+  },
+  {
+   "name": "normalize/istd.npy",
+   "size": 448,
+   "dtype": "<f4",
+   "shape": [
+    80
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/embed/conv/0/weight.npy",
+   "size": 9344,
+   "dtype": "<f4",
+   "shape": [
+    256,
+    1,
+    3,
+    3
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/embed/conv/0/bias.npy",
+   "size": 1152,
+   "dtype": "<f4",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/embed/conv/2/weight.npy",
+   "size": 2359424,
+   "dtype": "<f4",
+   "shape": [
+    256,
+    256,
+    3,
+    3
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/embed/conv/2/bias.npy",
+   "size": 1152,
+   "dtype": "<f4",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/embed/out/0/weight_quantscale_0.0015419791709384632.npy",
+   "size": 2490496,
+   "dtype": "<i2",
+   "shape": [
+    4864,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/embed/out/0/bias_quantscale_0.28783861295444757.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_q/weight_quantscale_0.08504555169052964.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_q/bias_quantscale_0.022688195461363303.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_k/weight_quantscale_0.08563064965676134.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_k/bias_quantscale_0.008690804947079635.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_v/weight_quantscale_0.039366128876453306.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_v/bias_quantscale_0.002383334664847907.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_out/weight_quantscale_0.002095636138510878.npy",
+   "size": 131200,
+   "dtype": "<i2",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/self_attn/linear_out/bias_quantscale_0.001666009278774305.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/feed_forward/w_1/weight_quantscale_0.0014285614584590037.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/feed_forward/w_1/bias_quantscale_0.05455662134125477.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/feed_forward/w_2/weight_quantscale_0.0025164032890489098.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/feed_forward/w_2/bias_quantscale_0.0022309386203034874.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/norm1/weight_quantscale_0.058072942448413274.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/norm1/bias_quantscale_2.110680382139759e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/norm2/weight_quantscale_0.04516120595256175.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_0/norm2/bias_quantscale_5.530818801601874e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_q/weight_quantscale_0.04380651534072996.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_q/bias_quantscale_0.024717721413439652.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_k/weight_quantscale_0.05033979641170952.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_k/bias_quantscale_0.0006854925451316232.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_v/weight_quantscale_0.050529055708036646.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_v/bias_quantscale_0.0030199251775666486.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_out/weight_quantscale_0.0017601644406732098.npy",
+   "size": 131200,
+   "dtype": "<i2",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/self_attn/linear_out/bias_quantscale_0.0016957852686677907.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/feed_forward/w_1/weight_quantscale_0.00107526032638771.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/feed_forward/w_1/bias_quantscale_0.05586496488315853.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/feed_forward/w_2/weight_quantscale_0.0023891933160709042.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/feed_forward/w_2/bias_quantscale_0.0016814786695810453.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/norm1/weight_quantscale_0.011739129156578244.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/norm1/bias_quantscale_6.555898998583094e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/norm2/weight_quantscale_0.004064866876977635.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_1/norm2/bias_quantscale_0.0001326666274993214.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_q/weight_quantscale_0.06936207718736544.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_q/bias_quantscale_0.01769583994948019.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_k/weight_quantscale_0.08459088182824803.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_k/bias_quantscale_0.008820670796191598.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_v/weight_quantscale_0.0677191967100609.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_v/bias_quantscale_0.005082660772669034.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_out/weight_quantscale_0.0012057230427234098.npy",
+   "size": 131200,
+   "dtype": "<i2",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/self_attn/linear_out/bias_quantscale_0.0021223952496867084.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/feed_forward/w_1/weight_quantscale_0.24031553493710014.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/feed_forward/w_1/bias_quantscale_0.04226503222007451.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/feed_forward/w_2/weight_quantscale_0.0019369694363460784.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/feed_forward/w_2/bias_quantscale_0.31251585952878935.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/norm1/weight_quantscale_0.005002637547770823.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/norm1/bias_quantscale_8.583105956172544e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/norm2/weight_quantscale_0.0033838554160801446.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_2/norm2/bias_quantscale_0.0001460729594284059.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_q/weight_quantscale_0.02990668401943417.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_q/bias_quantscale_0.01887784417219988.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_k/weight_quantscale_0.06506848522997277.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_k/bias_quantscale_0.0007186242210583424.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_v/weight_quantscale_0.07295901381124661.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_v/bias_quantscale_0.0035297532719889965.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_out/weight_quantscale_0.28411066250538264.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/self_attn/linear_out/bias_quantscale_0.0014929415618154197.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/feed_forward/w_1/weight_quantscale_0.20818295816736898.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/feed_forward/w_1/bias_quantscale_0.05155466860673559.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/feed_forward/w_2/weight_quantscale_0.0023203315517159985.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/feed_forward/w_2/bias_quantscale_0.1960077060489204.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/norm1/weight_quantscale_0.006941116231632983.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/norm1/bias_quantscale_8.031653758352951e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/norm2/weight_quantscale_0.003103992366415309.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_3/norm2/bias_quantscale_0.00014953294293533462.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_q/weight_quantscale_0.05218216753381444.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_q/bias_quantscale_0.028268556895218497.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_k/weight_quantscale_0.10211148599940022.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_k/bias_quantscale_0.005402248675428976.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_v/weight_quantscale_0.05562006582425335.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_v/bias_quantscale_0.003903857600970531.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_out/weight_quantscale_0.18107022262933686.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/self_attn/linear_out/bias_quantscale_0.0007595366458378833.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/feed_forward/w_1/weight_quantscale_0.19124017550250677.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/feed_forward/w_1/bias_quantscale_0.035930851313072866.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/feed_forward/w_2/weight_quantscale_0.00171143743710773.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/feed_forward/w_2/bias_quantscale_0.1392686198076864.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/norm1/weight_quantscale_0.004655861948418805.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/norm1/bias_quantscale_0.00020371181329591022.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/norm2/weight_quantscale_0.0039055765144468293.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_4/norm2/bias_quantscale_0.0001435989273708799.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_q/weight_quantscale_0.04668340908260796.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_q/bias_quantscale_0.015919726664625752.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_k/weight_quantscale_0.09302534268596979.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_k/bias_quantscale_0.006649923136853796.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_v/weight_quantscale_0.0656983383058563.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_v/bias_quantscale_0.005020755013142984.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_out/weight_quantscale_0.15397324149064193.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/self_attn/linear_out/bias_quantscale_0.000789457227973683.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/feed_forward/w_1/weight_quantscale_0.12437429202823189.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/feed_forward/w_1/bias_quantscale_0.07819850050558255.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/feed_forward/w_2/weight_quantscale_0.002047979606497796.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/feed_forward/w_2/bias_quantscale_0.03465817669245202.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/norm1/weight_quantscale_0.0075284486680518925.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/norm1/bias_quantscale_0.0001583549469708487.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/norm2/weight_quantscale_0.0035115893431535857.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_5/norm2/bias_quantscale_0.00016166655462203721.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_q/weight_quantscale_0.05722115734430749.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_q/bias_quantscale_0.01291807711593748.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_k/weight_quantscale_0.11777256041999877.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_k/bias_quantscale_0.006728435595204511.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_v/weight_quantscale_0.0691420862993856.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_v/bias_quantscale_0.00450523162451316.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_out/weight_quantscale_0.1115365366297444.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/self_attn/linear_out/bias_quantscale_0.0825409551305095.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/feed_forward/w_1/weight_quantscale_0.10646033850241833.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/feed_forward/w_1/bias_quantscale_0.044515376954566775.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/feed_forward/w_2/weight_quantscale_0.45229531836321973.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/feed_forward/w_2/bias_quantscale_0.047266930107056626.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/norm1/weight_quantscale_0.00693686083545835.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/norm1/bias_quantscale_0.00016491889051367003.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/norm2/weight_quantscale_0.0037460697917487676.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_6/norm2/bias_quantscale_0.00015941728375438047.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_q/weight_quantscale_0.050765349170354405.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_q/bias_quantscale_0.015660257790032335.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_k/weight_quantscale_0.0770858103834738.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_k/bias_quantscale_0.003897439776443121.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_v/weight_quantscale_0.06826544183445728.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_v/bias_quantscale_0.006660582512382447.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_out/weight_quantscale_0.11625817066102516.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/self_attn/linear_out/bias_quantscale_0.08216658915121725.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/feed_forward/w_1/weight_quantscale_0.14122135432686392.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/feed_forward/w_1/bias_quantscale_0.09599123977300689.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/feed_forward/w_2/weight_quantscale_0.002772270787292307.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/feed_forward/w_2/bias_quantscale_0.09425100191371648.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/norm1/weight_quantscale_0.006725874472790816.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/norm1/bias_quantscale_0.00014963585722052437.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/norm2/weight_quantscale_0.0029623710264371135.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_7/norm2/bias_quantscale_0.0001667127744007777.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_q/weight_quantscale_0.04035929432065468.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_q/bias_quantscale_0.016783286267378197.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_k/weight_quantscale_0.05586619264497532.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_k/bias_quantscale_0.01428365707397461.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_v/weight_quantscale_0.1122413094588152.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_v/bias_quantscale_0.01420103377244604.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_out/weight_quantscale_0.12177763961431548.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/self_attn/linear_out/bias_quantscale_0.16970167385311577.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/feed_forward/w_1/weight_quantscale_0.16617232795775405.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/feed_forward/w_1/bias_quantscale_0.06577300274465966.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/feed_forward/w_2/weight_quantscale_0.0048562596830700475.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/feed_forward/w_2/bias_quantscale_0.09127756554310716.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/norm1/weight_quantscale_0.005427025903866986.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/norm1/bias_quantscale_0.0001544560643064931.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/norm2/weight_quantscale_0.006106254622692198.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_8/norm2/bias_quantscale_0.00024278780857185954.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_q/weight_quantscale_0.04235468511506328.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_q/bias_quantscale_0.01616084481787494.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_k/weight_quantscale_0.04777435242660402.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_k/bias_quantscale_0.035534265473132993.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_v/weight_quantscale_0.08315097628615972.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_v/bias_quantscale_0.01467087325148695.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_out/weight_quantscale_0.17604833888256644.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/self_attn/linear_out/bias_quantscale_0.38184299619179074.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/feed_forward/w_1/weight_quantscale_0.16676916287639948.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/feed_forward/w_1/bias_quantscale_0.050737816517747295.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/feed_forward/w_2/weight_quantscale_0.002463191481175325.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/feed_forward/w_2/bias_quantscale_0.12899678147683932.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/norm1/weight_quantscale_0.005479698106059878.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/norm1/bias_quantscale_0.00012158922605287219.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/norm2/weight_quantscale_0.020457551235289084.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_9/norm2/bias_quantscale_0.00040834799245653377.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_q/weight_quantscale_0.03597040626946397.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_q/bias_quantscale_0.02539858480138103.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_k/weight_quantscale_0.06686860933078556.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_k/bias_quantscale_0.019841473872267354.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_v/weight_quantscale_0.10504058026891994.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_v/bias_quantscale_0.019094193075585554.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_out/weight_quantscale_0.31559254803995446.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/self_attn/linear_out/bias_quantscale_0.3117400642455093.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/feed_forward/w_1/weight_quantscale_0.1940151875413309.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/feed_forward/w_1/bias_quantscale_0.06328615804356853.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/feed_forward/w_2/weight_quantscale_0.0030453198487319084.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/feed_forward/w_2/bias_quantscale_0.23189688855268822.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/norm1/weight_quantscale_0.0066424260927936225.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/norm1/bias_quantscale_9.177533453950863e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/norm2/weight_quantscale_0.05183633293692521.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_10/norm2/bias_quantscale_0.10349327748216043.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_q/weight_quantscale_0.029715969806581033.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_q/bias_quantscale_0.024552136894286147.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_k/weight_quantscale_0.04959517201100747.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_k/bias_quantscale_0.045009410287451555.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_v/weight_quantscale_0.1349464476577879.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_v/bias_quantscale_0.02406127058614896.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_out/weight_quantscale_0.3674798499880813.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/self_attn/linear_out/bias_quantscale_0.28055194043737697.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/feed_forward/w_1/weight_quantscale_0.1371034036471149.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/feed_forward/w_1/bias_quantscale_0.06270115769754245.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/feed_forward/w_2/weight_quantscale_0.003732635929262387.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/feed_forward/w_2/bias_quantscale_0.7094017088882566.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/norm1/weight_quantscale_0.008350877311286024.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/norm1/bias_quantscale_5.9740534706824717e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/norm2/weight_quantscale_0.07304266681821328.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/layer_11/norm2/bias_quantscale_0.0003371716462452935.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/after_norm/weight_quantscale_0.008648113941583107.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "encoder/after_norm/bias_quantscale_0.006247593192603644.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/embed/0/weight_quantscale_0.18647518308143915.npy",
+   "size": 2979712,
+   "dtype": "|i1",
+   "shape": [
+    11639,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_q/weight_quantscale_0.0750274658203125.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_q/bias_quantscale_0.0428233897592139.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_k/weight_quantscale_0.0855567736888495.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_k/bias_quantscale_0.004917781653366689.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_v/weight_quantscale_0.04221172783318467.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_v/bias_quantscale_0.014536856666324646.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_out/weight_quantscale_0.13422851862869864.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/self_attn/linear_out/bias_quantscale_0.3023731802392194.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_q/weight_quantscale_0.046720106770673134.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_q/bias_quantscale_0.023525110379917415.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_k/weight_quantscale_0.05924803816427396.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_k/bias_quantscale_0.05255804287167046.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_v/weight_quantscale_0.046066411836879456.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_v/bias_quantscale_0.007469800044232466.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_out/weight_quantscale_0.14228024820643148.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/src_attn/linear_out/bias_quantscale_0.25593735101654774.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/feed_forward/w_1/weight_quantscale_0.06793258697029174.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/feed_forward/w_1/bias_quantscale_0.04443993906336507.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/feed_forward/w_2/weight_quantscale_0.0017861692739601892.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/feed_forward/w_2/bias_quantscale_0.5010744530384935.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/norm1/weight_quantscale_0.04544666620690053.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/norm1/bias_quantscale_0.0011005023802359273.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/norm2/weight_quantscale_0.01707403115400179.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/norm2/bias_quantscale_0.004025924393511194.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/norm3/weight_quantscale_0.0015188238517505916.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_0/norm3/bias_quantscale_2.0634423323239624e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_q/weight_quantscale_0.03349154765211691.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_q/bias_quantscale_0.026407883861872154.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_k/weight_quantscale_0.04192903473621278.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_k/bias_quantscale_0.0010399783220816784.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_v/weight_quantscale_0.059218947343000275.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_v/bias_quantscale_0.004342730589738981.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_out/weight_quantscale_0.16198176286351962.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/self_attn/linear_out/bias_quantscale_0.1384766946627399.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_q/weight_quantscale_0.02877077718419353.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_q/bias_quantscale_0.023750956602922573.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_k/weight_quantscale_0.06623287651482529.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_k/bias_quantscale_0.05423814668430118.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_v/weight_quantscale_0.05973599651667077.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_v/bias_quantscale_0.011897922500850647.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_out/weight_quantscale_0.11803274079570619.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/src_attn/linear_out/bias_quantscale_0.1562419050321804.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/feed_forward/w_1/weight_quantscale_0.09191764621284064.npy",
+   "size": 524416,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/feed_forward/w_1/bias_quantscale_0.08184157394048736.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/feed_forward/w_2/weight_quantscale_0.00257603513218389.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/feed_forward/w_2/bias_quantscale_0.2621017816498524.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/norm1/weight_quantscale_0.0034637559117294673.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/norm1/bias_quantscale_2.351571043282697e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/norm2/weight_quantscale_0.003665066844835056.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/norm2/bias_quantscale_3.2836569346212166e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/norm3/weight_quantscale_0.000989856799756448.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/layer_1/norm3/bias_quantscale_2.6080800240777704e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_q/weight_quantscale_0.06631931545227532.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_q/bias_quantscale_0.02300053506385623.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_k/weight_quantscale_0.07627361027274544.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_k/bias_quantscale_0.0005802003534760062.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_v/weight_quantscale_0.04950346533707746.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_v/bias_quantscale_0.005558786429758147.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_out/weight_quantscale_0.2513284457950141.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/self_attn/linear_out/bias_quantscale_0.5174366507943221.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_q/weight_quantscale_0.05519918006236159.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_q/bias_quantscale_0.01809634373882624.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_k/weight_quantscale_0.08176868168387826.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_k/bias_quantscale_0.039814265694205216.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_v/weight_quantscale_0.0731330856563538.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_v/bias_quantscale_0.014569183972876841.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_out/weight_quantscale_0.152930492491234.npy",
+   "size": 65664,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/src_attn/linear_out/bias_quantscale_0.3184504471425935.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/feed_forward/w_1/weight_quantscale_0.0015035608258854064.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    256,
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/feed_forward/w_1/bias_quantscale_0.36108353382020486.npy",
+   "size": 2176,
+   "dtype": "|i1",
+   "shape": [
+    2048
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/feed_forward/w_2/weight_quantscale_0.006079611570306062.npy",
+   "size": 1048704,
+   "dtype": "<i2",
+   "shape": [
+    2048,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/feed_forward/w_2/bias_quantscale_0.439874423770454.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/norm1/weight_quantscale_0.038127384786530744.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/norm1/bias_quantscale_0.0013626004297902265.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/norm2/weight_quantscale_0.0595086390577902.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/norm2/bias_quantscale_0.0020391063427361916.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/norm3/weight_quantscale_0.0013402444640482503.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/layer_0/norm3/bias_quantscale_1.5397378456590013e-05.npy",
+   "size": 640,
+   "dtype": "<i2",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/subsample/out/weight_quantscale_0.0012847166361771231.npy",
+   "size": 262272,
+   "dtype": "|i1",
+   "shape": [
+    1024,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/subsample/out/bias_quantscale_0.0003381591495566481.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/subsample/out/weight_quantscale_0.0012501596700488114.npy",
+   "size": 262272,
+   "dtype": "|i1",
+   "shape": [
+    1024,
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/subsample/out/bias_quantscale_0.0003492486641162962.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/after_norm/weight_quantscale_0.00123824507702054.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/after_norm/bias_quantscale_0.0029315127162482793.npy",
+   "size": 384,
+   "dtype": "|i1",
+   "shape": [
+    256
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/output_layer/weight_quantscale_0.05660135914960245.npy",
+   "size": 2979712,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    11639
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/output_layer/bias_quantscale_0.024789079906433586.npy",
+   "size": 11767,
+   "dtype": "|i1",
+   "shape": [
+    11639
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/output_layer/weight_quantscale_0.08011950845793477.npy",
+   "size": 2979712,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    11639
+   ],
+   "fortran": false
+  },
+  {
+   "name": "decoder/r2l/output_layer/bias_quantscale_0.02121581430510273.npy",
+   "size": 11767,
+   "dtype": "|i1",
+   "shape": [
+    11639
+   ],
+   "fortran": false
+  },
+  {
+   "name": "ctc/ctc_lo/weight_quantscale_0.09264689918578141.npy",
+   "size": 2979712,
+   "dtype": "|i1",
+   "shape": [
+    256,
+    11639
+   ],
+   "fortran": false
+  },
+  {
+   "name": "ctc/ctc_lo/bias_quantscale_0.1227298421183909.npy",
+   "size": 11767,
+   "dtype": "|i1",
+   "shape": [
+    11639
+   ],
+   "fortran": false
+  }
+ ]
+}

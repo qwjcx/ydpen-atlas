@@ -1,0 +1,80 @@
+{
+ "nodes": [
+  "app.js.bin",
+  "index.js.bin",
+  "page.js.bin",
+  "services/record-service.js.bin"
+ ],
+ "node_count": 4,
+ "total_atoms": 345,
+ "ruleA": {
+  "desc": "W5 L5-00 口径：./ 或 ../ 前缀的 .js atom",
+  "edges": {
+   "app.js.bin": [],
+   "index.js.bin": [],
+   "page.js.bin": [],
+   "services/record-service.js.bin": []
+  },
+  "edge_count": 0,
+  "roots": [
+   "app.js.bin",
+   "index.js.bin",
+   "page.js.bin",
+   "services/record-service.js.bin"
+  ],
+  "indeg": {
+   "app.js.bin": 0,
+   "index.js.bin": 0,
+   "page.js.bin": 0,
+   "services/record-service.js.bin": 0
+  }
+ },
+ "ruleB": {
+  "desc": "扩展口径：任意 .js atom（含裸包相对路径）",
+  "edges": {
+   "app.js.bin": [
+    "services/record-service.js.bin"
+   ],
+   "index.js.bin": [],
+   "page.js.bin": [],
+   "services/record-service.js.bin": []
+  },
+  "edge_count": 1,
+  "roots": [
+   "app.js.bin",
+   "index.js.bin",
+   "page.js.bin"
+  ],
+  "indeg": {
+   "app.js.bin": 0,
+   "index.js.bin": 0,
+   "page.js.bin": 0,
+   "services/record-service.js.bin": 1
+  }
+ },
+ "js_atom_literals_per_module": {
+  "app.js.bin": [
+   "app.js",
+   "pages/index/index.js",
+   "services/record-service.js",
+   ".js"
+  ],
+  "index.js.bin": [
+   "index.js"
+  ],
+  "page.js.bin": [
+   "page.js"
+  ],
+  "services/record-service.js.bin": [
+   "record-service.js"
+  ]
+ },
+ "dangling_candidates": [
+  {
+   "from": "app.js.bin",
+   "atom": "pages/index/index.js",
+   "resolved": "pages/index/index.js.bin"
+  }
+ ],
+ "note": "app.js.bin 的 atom 序列含 services/record-service.js（无 ./ 前缀），另有 ./ 与 .js 两个拼接片段于原子表末尾（46/47），推断为动态 require 拼接；静态口径 A 记 0 边，口径 B 记 1 边。"
+}

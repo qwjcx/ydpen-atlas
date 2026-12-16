@@ -1,0 +1,50 @@
+# L5-17 JSAPI usage (lexical atom hits)
+files=11 atoms=2436
+
+## 1. module literal hits (atom == registered module name)
+### core 16 modules
+  JSLogManagerProxy            module=logmanager     files(1): app.js.bin
+  JSSoundPlayerProxy           module=soundPlayer    files(1): detail.js.bin
+  JSVolumenessProxy            module=volume         files(1): index.js.bin
+  JSWifiProxy                  module=wifi           files(3): content.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+### secondary 10 modules
+
+## 2. class-qualified unique-camel member hits
+class | module | vocab_members | hit_members | files
+  JSGlobalProxy | global | vocab=170 | hits=2 | showToast: app.js.bin; themeName: wifiManager-fd6582f3.js.bin
+  JSLogManagerProxy | logmanager | vocab=9 | hits=1 | logSpy: app.js.bin
+  JSSoundPlayerProxy | soundPlayer | vocab=19 | hits=1 | playFile: detail.js.bin
+  JSWifiProxy | wifi | vocab=19 | hits=1 | isOpen: content.js.bin,index.js.bin
+  JSUserCenterCommonProxy | userCenterCommon | vocab=21 | hits=19 | isLogin: index.js.bin; onIsLoginChanged: index.js.bin; onUserAvatarPathChanged: index.js.bin; onUserGenderChanged: index.js.bin; onUserGradeKeyChanged: index.js.bin; onUserGradeNameChanged: index.js.bin; onUserIdChanged: index.js.bin; onUserIdentityChanged: index.js.bin; onUserNameChanged: index.js.bin; onUserTagChanged: index.js.bin; queryUserInfo: index.js.bin; userAvatarPath: index.js.bin; userGender: index.js.bin; userGradeKey: index.js.bin; userGradeName: index.js.bin; userId: index.js.bin; userIdentity: index.js.bin; userName: index.js.bin; userTag: index.js.bin
+
+## 3. raw member-name hits (any member, not class-qualified; lower bound)
+  JSGlobalProxy(global): showToast: app.js.bin; themeName: wifiManager-fd6582f3.js.bin
+  JSLogManagerProxy(logmanager): logSpy: app.js.bin
+  JSSoundPlayerProxy(soundPlayer): play: detail.js.bin; playFile: detail.js.bin; stop: detail.js.bin
+  JSBlueToothProxy(bluetooth): close: index.js.bin; connect: index.js.bin; disconnect: index.js.bin; isConnected: content.js.bin,index.js.bin
+  JSLteProxy(lte): close: index.js.bin
+  JSWifiProxy(wifi): close: index.js.bin; connect: index.js.bin; disconnect: index.js.bin; isConnected: content.js.bin,index.js.bin; isOpen: content.js.bin,index.js.bin
+  JSUserCenterCommonProxy(userCenterCommon): isLogin: index.js.bin; logout: index.js.bin; onIsLoginChanged: index.js.bin; onUserAvatarPathChanged: index.js.bin; onUserGenderChanged: index.js.bin; onUserGradeKeyChanged: index.js.bin; onUserGradeNameChanged: index.js.bin; onUserIdChanged: index.js.bin; onUserIdentityChanged: index.js.bin; onUserNameChanged: index.js.bin; onUserTagChanged: index.js.bin; queryUserInfo: index.js.bin; userAvatarPath: index.js.bin; userGender: index.js.bin; userGradeKey: index.js.bin; userGradeName: index.js.bin; userId: index.js.bin; userIdentity: index.js.bin; userName: index.js.bin; userTag: index.js.bin
+  JScreenCastProxy(screenCast): stop: detail.js.bin
+  JSCVPlayerProxy(cvplayer): play: detail.js.bin; stop: detail.js.bin
+  JSVideoPlayerProxy(videoPlayer): play: detail.js.bin; stop: detail.js.bin
+  JSStreamTTSProxy(streamTTS): stop: detail.js.bin
+  JSProxyVHuman(vhuman): stop: detail.js.bin
+
+## 4. known non-JSAPI framework atom usage ($falcon/$service_proxy/pm/wifi service/etc.)
+  $falcon                  files(8): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, app.js.bin, cleanUp.js.bin, detail.js.bin, img.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  navTo                    files(2): app.js.bin, index.js.bin
+  falcon://                files(1): index.js.bin
+  $service_proxy           files(1): index.js.bin
+  pm                       files(1): index.js.bin
+  userCenter               files(0): 
+  $store                   files(5): app.js.bin, content.js.bin, detail.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  $toast                   files(3): app.js.bin, content.js.bin, index.js.bin
+  $log                     files(2): app.js.bin, index.js.bin
+  showToast                files(1): app.js.bin
+  getEntranceExamSprint    files(3): cleanUp.js.bin, entranceExamSprintModule-d41f4f11.js.bin, index.js.bin
+  soundPlayer              files(1): detail.js.bin
+  logmanager               files(1): app.js.bin
+  wifi                     files(3): content.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  $nextTick                files(3): content.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  setTimeout               files(3): content.js.bin, detail.js.bin, index.js.bin

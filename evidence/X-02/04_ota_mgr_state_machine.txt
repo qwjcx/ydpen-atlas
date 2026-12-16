@@ -1,0 +1,70 @@
+# X-02 ota_mgr / ota_download / update_engine state machine and timing (static, verified by disassembly)
+
+## version getter 0x52e0
+  str: SLOT
+  str: _r
+  str: 99.99.94
+  str: 99.99.90
+  str: /tmp/UpdateInfo
+  str: cat /Version| grep Version | awk '{print $2}'
+  str: _a
+  str: cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}'
+  str: cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}'
+  str: 2.0.3
+  str: _b
+  calls: getenv, getenv, strcpy, getenv, strcmp, access, youdao_console_run, getenv, strcmp, youdao_console_run, youdao_console_run, strcmp, getenv, strcmp, youdao_console_run
+  logic: getenv(SLOT); platform-dependent hard-coded 99.99.90/99.99.94 when SLOT unset;
+         if access(/tmp/UpdateInfo)==0: shell-read version_a/version_b by SLOT (_a/_b), else
+         shell-read 'cat /Version| grep Version | awk {print $2}'; also compares 2.0.3; returns -1 on bad SLOT.
+
+## check-version thread 0x5c64 (spawned by 0x5ba4 via pthread_create when pkg_status in {0,-1})
+  strings: get_cur_version error | is system_recovery | update success | check error:%d | has no new version | dmgr_segment_info_get error | segment.arr_len error | segment.segment_info[i]->segment_num error | startops:%lld, | md5:%s, | endops:%lld  | save_version_shm error | i : %d | num:%d,
+  calls: 0x52e0, puts, sem_post, puts, sem_post, 0x57c4, puts, sem_post, 0x3ee0, dmgr_check_version, printf, sem_post, 0x3704, puts, dmgr_segment_info_get, puts, printf, printf, printf, printf, printf, 0x556c, sem_post
+  flow: get_cur_version(0x52e0) -> dmgr init(0x3ee0) -> dmgr_check_version -> flag[@0x1b318+0x90]?
+        no new version -> response action=chk_ver status=0; new version -> dmgr_segment_info_get,
+        save_version_shm(0x556c), response action=chk_ver status=2 with md5/file_size/version_name/release_note.
+  status literals seen in response paths: -1 (get_cur_version error), -4 (is system_recovery), 0 (no new version), 2 (new version), 3 (handler busy).
+  -2 at 0x5c48 (sem_trywait busy in 0x5ba4).
+
+## checkversion callback 0x33c4
+  strings: [callback: checkversion_prepare] | error no:%d | [callback: checkversion_abored] | [callback: checkversion_finished] | [callback: new version %s]
+  calls: puts, printf, puts, printf, free, free, free, free, free, free, free, free, free, free, memset, 0x3370, 0x3370, 0x3370, 0x3370, 0x3370, strdup, strdup, strdup, 0x3370, strdup, sleep
+  branches on notification id: 1=prepare, 2=abored(error no:%d), 3=finished (copies version/md5/etc, sets flag, sleep(1))
+
+## download callback 0x39cc (notification ids 4..8 via .rodata table 0x766c int16 x4 base 0x3a30)
+  notify 4 -> 0x3a30
+  notify 5 -> 0x3a5c
+  notify 6 -> 0x3b94
+  notify 7 -> 0x3cf0
+  notify 8 -> 0x3d08
+  strings: [callback: download_prepare] | [callback: download_abored] | download verfied failed download count %d. | rm %s | segment package length error,current_segment_count:%u, cur_segment_save_file_size:%llu,start_pos:%llu,end_pos: | set download exit status to 3. | segment_num:%d,end_pos:%lld,saved_bytes:%lu, total_bytes:%lu, progress:%.02f, preprogress:%.02f, | segment_num:%d,saved_bytes:%lu, total_bytes:%lu, progress:%.02f, preprogress:%.02f, | [callback: download_finished] | [callback: download_partial_finished]
+  calls: puts, __stack_chk_fail, puts, sem_post, 0x3930, printf, snprintf, youdao_console_run, printf, puts, 0x382c, printf, printf, puts, puts
+  progress notify computes saved/total and writes float via 0x382c; finished sets flag=1; partial sets flag=2.
+
+## start_dl handler 0x69f4 and worker 0x603c
+  0x69f4 calls: 0x57c4, __stack_chk_fail, sem_wait, 0x3784, 0x3890, sem_init, pthread_attr_init, pthread_attr_setschedpolicy, pthread_create, pthread_detach, sem_trywait, 0x382c
+  0x69f4: if [0x1b2a8]==0 -> response action=start_dl status=-1; else for state in {5,6} sem_wait/sem_trywait,
+          sets pkg_status=1 (0x3784), install progress 0 (0x3890), stores process_id @0x1b054,
+          pthread_create(worker=0x603c), detach.
+  0x603c strings: %d | rb+ | /userdisk/update_ota.img | rm %s | segment_download_install_img | in func %s %d:get install img info failed. | %s_%d | md5sum %s | awk '{print $1}' | check_download_file_md5 | %s %d md5 not equal:%s %s | %s %d | %s %d file:%s i : %d num:%d | target_segment_file | target segment file failed. | mv %s %s | %s %d:%d %s | %s %d:open file:%s failed | %s %d %d %ld | malloc data failed. | rb | Open segment file:%s failed. | file_write_len %d segment_read_len %d | read file abored. read len : %d | read file abored. write len : %d | read file end. read len : %d | read file end. write len : %d | echo 1 > /proc/sys/vm/drop_caches | %s %d %d
+  0x603c calls: 0x38c4, 0x3860, 0x3ee0, 0x3930, 0x3124, fprintf, sprintf, 0x3d54, 0x3784, 0x3784, sprintf, youdao_console_run, strcmp, 0x3d54, printf, 0x35ac, 0x3784, 0x3188, 0x3784, sem_destroy, sem_post, __stack_chk_fail, printf, sprintf, printf, 0x38fc, dmgr_async_cancel_downloading, 0x3704, 0x3784, sprintf, printf, printf, 0x57c4, 0x3784, 0x3704, 0x38fc, dmgr_segment_async_download_version, 0x3784, sem_wait, printf, 0x3744, 0x3124, fprintf, printf, 0x3d54, puts, 0x3124, sprintf, youdao_console_run, sprintf, youdao_console_run, strcpy, printf, fopen, printf, fseek, printf, malloc, puts, fflush, fclose, fopen, printf, free, fwrite, printf, printf, printf, free, fclose, usleep, fread, printf, printf, free, fclose, sync, sprintf, youdao_console_run, youdao_console_run, 0x38fc, 0x35ac, printf, printf, printf, printf, sprintf, youdao_console_run, 0x382c, 0x3784
+  0x603c: dmgr_segment_async_download_version per segment -> sem_wait -> target_segment_file checks ->
+          md5sum check -> unpack_install_img(0x35ac) -> launcher(0x3188) -> pkg_status transitions + sem_post.
+
+## install launcher 0x3188
+  strings: /tmp/install_ota | mkdir %s%c | /tmp/install.img | mount %s %s%c | %d | SLOT | %Y%m%d%H%M%S | _r | /ota_download recovery | %s%s %s > /userdata/applog/ota_download_%s.log 2>&1 %c | /ota_download ab_update
+  commands: mkdir /tmp/install_ota; mount /tmp/install.img /tmp/install_ota;
+            if SLOT==_r or SLOT empty -> /tmp/install_ota/ota_download recovery <SLOT> > /userdata/applog/ota_download_<timestamp>.log 2>&1 &
+            else -> /tmp/install_ota/ota_download ab_update <SLOT> > ... &
+
+## unpack 0x35ac
+  strings: /tmp/install.img | rb+ | /userdisk/update_ota.img | unpack_install_img | %s %d:open file failed. | wb+ | %s %d:%d %d %d
+  0x35ac copies from /userdisk/update_ota.img (offset/length at .bss 0x1b280/0x1b284) to /tmp/install.img in 0x80000-byte chunks, usleep(10000) per chunk.
+
+## set_dl_status handler 0x5fac
+  strings: recovery | avb_update
+  calls: strcmp, 0x37b8, 0x57c4, strcmp
+
+## cancel/pause handler 0x6c4c (can_dl/pause_dl)
+  calls: 0x3744, 0x6b20, 0x6b20, 0x3744, sleep, dmgr_async_cancel_downloading, 0x57c4, 0x3744, sleep
+

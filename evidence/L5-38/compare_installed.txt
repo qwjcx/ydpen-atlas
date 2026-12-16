@@ -1,0 +1,32 @@
+L5-38 历史记录 — amr 预设包 vs 设备安装树（只读导出）
+
+amr 文件数=83 安装树文件数=83
+仅 amr 有: ["libs/arm64-orange/libbusiness_history.so","libs/arm64-orange/libjsapi_history.so"]
+仅安装树有: ["libs/libbusiness_history_404547366.so","libs/libjsapi_history_404547366.so"]
+同名文件 sha256 相同=81 不同=0
+
+manifest: amr=bcad455d94a46f54 dev=bcad455d94a46f54
+app.js.bin: amr=e1945f361c3966a0 dev=e1945f361c3966a0
+services/history.js.bin: amr=011d3cff2abae1ca dev=011d3cff2abae1ca
+list.js.bin: amr=9ccac26b68c991ac dev=9ccac26b68c991ac
+DictPenIndex-190fe936.js.bin: amr=5f24166d8e283357 dev=5f24166d8e283357
+index.js.bin: amr=569f0a1e23c6892a dev=569f0a1e23c6892a
+ApolloIndex-6c18035c.js.bin: amr=114ca4b07458132b dev=114ca4b07458132b
+
+== .so 对比（ELF） ==
+libjsapi_history.so: size=120728 sha256=471b9822fe0b87c00d154c99b1fc904b5dd288e77fb68f3d47a6edd79f1513f8
+   SONAME=libjsapi_history.so NEEDED=67 dynsym=407 exported=301 exported_FUNC=228 imported=105 sections=26 symtab=0
+   JSAPI=["JSHistoryProxy(14)"]
+libbusiness_history.so: size=133024 sha256=c0cfca65c70a88d97cfd801de498163b6dc3226198697ddcd6ac76f934fe8e1c
+   SONAME=libbusiness_history.so NEEDED=66 dynsym=362 exported=247 exported_FUNC=188 imported=114 sections=26 symtab=0
+   JSAPI=[]
+libjsapi_history_404547366.so: size=229288 sha256=45d7b385b58f4594558bb1b7f237805018953fa71abee207bcb54b015b936698
+   SONAME=libjsapi_history_404547366.so NEEDED=67 dynsym=407 exported=301 exported_FUNC=228 imported=105 sections=26 symtab=0
+   JSAPI=["JSHistoryProxy(14)"]
+libbusiness_history_404547366.so: size=229248 sha256=25ff57172d6c5228c011c95ffc9fc1d7b6ec548fab6ae5fc9b7a6c3ece358048
+   SONAME=libbusiness_history_404547366.so NEEDED=66 dynsym=362 exported=247 exported_FUNC=188 imported=114 sections=26 symtab=0
+   JSAPI=[]
+jsapi 导出符号集合: amr=299 installed=299 共同=299 仅amr=0 仅inst=0
+jsapi JSHistoryProxy 方法: amr={"JSHistoryProxy":["OnGCCollect","addHistory","containHistory","initObserver","loadMore","onAddHistoryFinish","onCheckHistoryFinish","onClearHistoryFinish","onLoadHistoryFinish","onRemoveHistoryFinish","removeAll","removeHistory","startUploadHistory","wipeData"]} inst={"JSHistoryProxy":["OnGCCollect","addHistory","containHistory","initObserver","loadMore","onAddHistoryFinish","onCheckHistoryFinish","onClearHistoryFinish","onLoadHistoryFinish","onRemoveHistoryFinish","removeAll","removeHistory","startUploadHistory","wipeData"]}
+business 导出符号集合: amr=245 installed=245 共同=245 仅amr=0 仅inst=0
+business 仅安装版有的导出（最多40）: 

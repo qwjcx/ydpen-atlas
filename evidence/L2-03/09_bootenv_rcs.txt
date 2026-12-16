@@ -1,0 +1,44 @@
+===== etc/profile.d/bootenv.sh
+#!/bin/sh
+STR=$(cat /proc/cmdline)
+
+export SN=$(expr "$STR" : ".*serialno=\(\S*\)")
+export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")
+
+board=`get_pcba_version`
+export ALSA_LIB_ADD_GAIN=1
+if [ "${board}" == "RK3562_Orange_V0" ];then
+    export ALSA_LIB_IS_DMIC=1
+fi
+===== etc/init.d/rcS
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+===== etc/init.d/S01systeminit (grep profile/source)
+149:        # https://bugs.launchpad.net/ubuntu/+source/e2fsprogs/+bug/1796788.
+517:# Load default env variables from profiles(e.g. /etc/profile.d/weston.sh)

@@ -1,0 +1,241 @@
+# L0-07 snapshot dmesg filter (source: fw_dump/meta/dmesg.txt, snapshot SNAP-2026-12-15)
+# filter: input: |led_control_probe|\[HYN\]|\[MIR3DA\] (mir3da_dev_init|interrupt index|laytou |Found Gsensor|Probe gsensor|mir3da chip info|Match Asic|mir3da_open_active_interrupt|mir3da_close_interrupt|gsensor_wake_status_store|mir3da_report_wakeup)|read gsensor raw data|rk817-charger|rk817_battery_probe|rk817-bat: (bat_type_res|probe init|name:|0x81|75$|get_charge_state|charge off|CHRG_CUR_SEL|rk817 driver version)|rk817-bat_get_charge_state|rk817_bat_get_charge_state|rk817-bat: rk817 driver version
+# matched lines: 237 / 3574
+
+178: [    0.467109] input: rk805 pwrkey as /devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+330: [    0.700877] input: lcd_gamma as /devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+332: [    0.701494] input: adc-keys as /devices/platform/adc-keys/input/input2
+338: [    0.704990] rk817-charger rk817-charger: DMA mask not set
+339: [    0.705038] rk817-charger rk817-charger: power_dc2otg missing!
+341: [    0.713965] led_control_probe() led control wakeup-source=1 and debounce-interval=1
+342: [    0.714075] input: led_control as /devices/platform/led_control/input/input3
+343: [    0.714513] led_control_probe() can not get hall-down gpio
+345: [    0.715054] rk817_battery_probe<4079> ===>
+346: [    0.718069] rk817-bat: bat_type_res len 4, size 1
+419: [    0.739405] rk817-bat: charge off...
+424: [    0.744413] rk817-bat: probe init: battery->dsoc = 81425, rsoc = 81380
+436: [    0.761057] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+467: [    0.762083] rk817-bat: name: 0x81
+468: [    0.762253] rk817-bat: 75
+527: [    0.926201] [HYN]hynitron_driver_init: Enter
+528: [    0.926226] [HYN][Info]Driver version: Hynitron TouchScreen Rockchip Driver V2.1 20201222
+529: [    0.926318] [HYN]hyn_probe: Enter
+530: [    0.926325] [HYN]hyn_platform_data_init: Enter
+531: [    0.926331] [HYN]hyn_parse_dt: Enter
+532: [    0.926339] [HYN][Info]display x(480 ) y(960 )
+533: [    0.926352] [HYN][Error]DTS Unable to get pwr_gpio
+534: [    0.931583] [HYN]DTS max touch number:2, irq gpio:13, reset gpio:14
+535: [    0.931607] [HYN]hyn_parse_dt: Exit(1580)
+536: [    0.931612] [HYN]hyn_gpio_configure: Enter
+540: [    0.972682] [HYN]hyn_gpio_configure: Exit(1423)
+541: [    0.972723] [HYN]hyn_ts_data_init: Enter
+542: [    0.972731] [HYN]config [hyn] scan_id = 20,config_chip_type:0x3240.
+544: [    0.972739] [HYN]config_chip_type:0x3240,main_addr:0x1a,x_overturn=0,y_overturn=1,xy_exchange=0,.
+546: [    0.972744] [HYN]hyn_ts_data_init: Exit(1622)
+566: [    1.032878] [HYN]hyn_firmware_info: Enter
+567: [    1.032903] [HYN]cst3xx_firmware_info: Enter
+569: [    1.044881] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+572: [    1.055692] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+574: [    1.058153] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+576: [    1.058654] [HYN][Info]chip_ic_module_id:0xa5.
+578: [    1.063812] [HYN]cst3xx_firmware_info: Exit(3370)
+579: [    1.063833] [HYN]hyn_firmware_info: Exit(3472)
+580: [    1.063839] [HYN][Info]hyn_firmware_info success.
+582: [    1.063845] [HYN]hyn_input_dev_int: Enter
+583: [    1.064149] input: hyn_ts as /devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+584: [    1.064530] [HYN]hyn_input_dev_int: Exit(1315)
+585: [    1.064691] [HYN][Info]irq in ts_data:95 irq in client:0
+586: [    1.064701] [HYN]hyn_irq_registration: Enter
+587: [    1.064929] [HYN][Info]IRQs are inconsistent, please check <interrupts> & <hynitron,irq-gpio> in DTS
+588: [    1.070469] [HYN][Info]IRQ request succussfully, irq=95 ,trigger_rising:1 .
+589: [    1.070490] [HYN]hyn_irq_registration: Exit(612)
+590: [    1.070503] [HYN]hyn_update_firmware_init: Enter
+591: [    1.070509] [HYN]hyn_firmware_info: Enter
+592: [    1.070515] [HYN]cst3xx_firmware_info: Enter
+596: [    1.081305] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+601: [    1.091672] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+608: [    1.094138] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+610: [    1.094385] [HYN][Info]chip_ic_module_id:0xa5.
+613: [    1.099564] [HYN]cst3xx_firmware_info: Exit(3370)
+614: [    1.099588] [HYN]hyn_firmware_info: Exit(3472)
+615: [    1.099595] [HYN]config [hyn] hyn_ts_data->config_chip_type = 12864
+617: [    1.099600] [HYN]config [hyn] scan_id = 20
+619: [    1.099605] [HYN]hyn_boot_update_fw: Enter
+620: [    1.099611] [HYN]hyn_find_fw_idx: Enter
+621: [    1.099617] [HYN][Info]hyn_find_fw_idx check_project_id:1,chip_ic_type :0x3240,chip_ic_project_id:0x530c,config_chip_type :0x3240.
+623: [    1.099623] [HYN][Info]hyn_find_fw_idx: proj_id:4.
+625: [    1.099628] [HYN][Info]find matched TP firmware(capacitive_hynitron_cst3240_update)!
+627: [    1.099633] [HYN]hyn_esd_suspend: Enter
+628: [    1.099638] [HYN]hyn_esd_suspend: Exit(154)
+629: [    1.099643] [HYN]cst3240_boot_update_fw: Enter
+630: [    1.099660] [HYN][Info]the updating firmware:project_id:0x530c,ic type:0x3240,fw_version:0x1000007,checksum:0xdb326876
+632: [    1.099667] [HYN][Error]fw checksum(0xdb326876), ic checksum(0xdb326876).
+634: [    1.099671] [HYN][Error] update_judge fail,no need to update firmware.
+636: [    1.099682] [HYN]hyn_esd_resume: Enter
+637: [    1.099687] [HYN]hyn_esd_resume: Exit(162)
+638: [    1.099692] [HYN]hyn_boot_update_fw: Exit(3609)
+639: [    1.099697] [HYN]hyn_update_firmware_init: Exit(1223)
+640: [    1.099702] [HYN]hyn_esd_init: Enter
+641: [    1.099707] [HYN]hyn_esd_get_status: Enter
+644: [    1.100099] [HYN]hyn_esd_get_status: Exit(293)
+645: [    1.100227] [HYN]hyn_init_esd_protect: Enter
+646: [    1.100235] [HYN] Clock ticks for an esd cycle: 1000
+647: [    1.100240] [HYN]hyn_init_esd_protect: Exit(323)
+648: [    1.100246] [HYN]hyn_esd_switch: Enter
+649: [    1.100251] [HYN] Esd protector started!
+650: [    1.100258] [HYN]hyn_esd_switch: Exit(191)
+651: [    1.100264] [HYN]hyn_create_esd_sysfs: Enter
+652: [    1.100269] [HYN]hyn_esd_init: Exit(313)
+659: [    1.160317] [HYN]Touch Panel Device Probe PASS!
+660: [    1.160334] [HYN]hyn_probe: Exit(1952)
+661: [    1.161033] [HYN]hynitron_driver_init: Exit(2106)
+819: [    4.618194] input: Typec_Headphone as /devices/platform/ff200000.i2c/i2c-0/0-0021/input/input5
+877: [    4.870371] [MIR3DA] mir3da_dev_init
+881: [    4.870473] [MIR3DA] interrupt index 2
+883: [    4.870479] [MIR3DA] laytou 2
+885: [    4.870695] input: gsensor_wakeup as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+886: [    4.870881] input: gsensor_xyz as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+887: [    4.871072] input: gsensor_orient as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+889: [    4.871642] [MIR3DA] Found Gsensor MIR3DA !
+890: [    4.871670] [MIR3DA] Probe gsensor module: NSA_NTO
+911: [    4.889477] [MIR3DA] mir3da chip info:0x60
+912: [    4.889496] [MIR3DA] Match Asic2518!!
+917: [    4.894770] input: fake-keys as /devices/virtual/input/input9
+960: [    5.881251] rk817-bat: CHRG_CUR_SEL: 0x1
+1050: [   62.194237] rk817-bat: charge off...
+1051: [   62.194248] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1120: [   67.321906] rk817-bat: CHRG_CUR_SEL: 0x1
+1142: [  123.634058] rk817-bat: charge off...
+1143: [  123.634070] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1209: [  128.763099] rk817-bat: CHRG_CUR_SEL: 0x1
+1232: [  185.073621] rk817-bat: charge off...
+1233: [  185.073632] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1300: [  190.203131] rk817-bat: CHRG_CUR_SEL: 0x1
+1322: [  246.513573] rk817-bat: charge off...
+1323: [  246.513583] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1390: [  251.642640] rk817-bat: CHRG_CUR_SEL: 0x1
+1409: [  307.953172] rk817-bat: charge off...
+1410: [  307.953185] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1477: [  313.080400] rk817-bat: CHRG_CUR_SEL: 0x1
+1501: [  369.393454] rk817-bat: charge off...
+1502: [  369.393467] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1567: [  374.521085] rk817-bat: CHRG_CUR_SEL: 0x1
+1592: [  430.833572] rk817-bat: charge off...
+1593: [  430.833582] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1659: [  435.960799] rk817-bat: CHRG_CUR_SEL: 0x1
+1682: [  492.276243] rk817-bat: charge off...
+1683: [  492.276259] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1750: [  497.402085] rk817-bat: CHRG_CUR_SEL: 0x1
+1772: [  553.713487] rk817-bat: charge off...
+1773: [  553.713497] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1840: [  558.842759] rk817-bat: CHRG_CUR_SEL: 0x1
+1853: [  606.037799] [HYN]hyn_suspend: Enter
+1854: [  606.037859] [HYN]hyn_esd_suspend: Enter
+1855: [  606.037866] [HYN]hyn_esd_switch: Enter
+1856: [  606.037872] [HYN]  Esd protector stopped!
+1857: [  606.037879] [HYN]hyn_esd_switch: Exit(191)
+1858: [  606.037885] [HYN]hyn_esd_suspend: Exit(154)
+1859: [  606.037898] [HYN][Error]hyn_enter_deep_sleep
+1860: [  606.037903] [HYN][Error]Set TP to sleep mode mutcap
+1861: [  606.038141] [HYN]hyn_suspend: Exit(1692)
+1870: [  615.154565] rk817-bat: charge off...
+1871: [  615.154660] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+1935: [  620.291944] rk817-bat: CHRG_CUR_SEL: 0x1
+1951: [  676.595849] rk817-bat: charge off...
+1952: [  676.595888] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2016: [  681.733748] rk817-bat: CHRG_CUR_SEL: 0x1
+2032: [  738.036166] rk817-bat: charge off...
+2033: [  738.036207] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2100: [  743.172120] rk817-bat: CHRG_CUR_SEL: 0x1
+2113: [  799.477751] rk817-bat: charge off...
+2114: [  799.477831] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2178: [  804.609131] rk817-bat: CHRG_CUR_SEL: 0x1
+2194: [  860.914951] rk817-bat: charge off...
+2195: [  860.914990] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2259: [  866.048836] rk817-bat: CHRG_CUR_SEL: 0x1
+2278: [  922.356145] rk817-bat: charge off...
+2279: [  922.356187] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2343: [  927.491613] rk817-bat: CHRG_CUR_SEL: 0x1
+2365: [  983.794506] rk817-bat: charge off...
+2366: [  983.794555] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2430: [  988.926285] rk817-bat: CHRG_CUR_SEL: 0x1
+2446: [ 1045.211426] rk817-bat: charge off...
+2447: [ 1045.211466] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2513: [ 1050.341335] rk817-bat: CHRG_CUR_SEL: 0x1
+2530: [ 1106.651911] rk817-bat: charge off...
+2531: [ 1106.651947] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2595: [ 1111.785015] rk817-bat: CHRG_CUR_SEL: 0x1
+2611: [ 1168.090688] rk817-bat: charge off...
+2612: [ 1168.090730] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2676: [ 1173.227137] rk817-bat: CHRG_CUR_SEL: 0x1
+2692: [ 1229.530125] rk817-bat: charge off...
+2693: [ 1229.530161] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2760: [ 1234.664680] rk817-bat: CHRG_CUR_SEL: 0x1
+2773: [ 1290.838050] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2780: [ 1290.972131] rk817-bat: charge off...
+2844: [ 1296.103171] rk817-bat: CHRG_CUR_SEL: 0x1
+2857: [ 1352.411184] rk817-bat: charge off...
+2858: [ 1352.411220] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+2927: [ 1357.546984] rk817-bat: CHRG_CUR_SEL: 0x1
+2940: [ 1384.260890] [HYN]hyn_resume: Enter
+2941: [ 1384.320933] [HYN]hyn_release_all_finger: Enter
+2942: [ 1384.320950] [HYN]hyn_release_all_finger: Exit(197)
+2943: [ 1384.320956] [HYN]hynitron_touch_setmode: Enter
+2944: [ 1384.321196] [HYN]hynitron_touch_setmode: Exit(519)
+2945: [ 1384.321202] [HYN]hyn_esd_resume: Enter
+2946: [ 1384.321207] [HYN]hyn_esd_switch: Enter
+2947: [ 1384.321212] [HYN] Esd protector started!
+2948: [ 1384.321218] [HYN]hyn_esd_switch: Exit(191)
+2949: [ 1384.321223] [HYN]hyn_esd_resume: Exit(162)
+2950: [ 1384.321232] [HYN]hyn_resume: Exit(1751)
+2955: [ 1386.968459] [MIR3DA] mir3da_open_active_interrupt
+2964: [ 1386.969058] [MIR3DA] gsensor_wake_status_store, wake_enable=1
+2966: [ 1387.035115] read gsensor raw data
+3010: [ 1391.049096] [MIR3DA] mir3da_close_interrupt
+3023: [ 1391.050228] [MIR3DA] gsensor_wake_status_store, wake_enable=0
+3033: [ 1394.643701] [HYN][Error]  buf[6] != 0xAB data is not valid..
+3035: [ 1394.644015] [HYN][Error]hyn_esd_check_func iic read check_sum error.
+3057: [ 1413.848661] rk817-bat: charge off...
+3058: [ 1413.848671] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+3125: [ 1418.975212] rk817-bat: CHRG_CUR_SEL: 0x1
+3155: [ 1475.278343] rk817-bat: charge off...
+3156: [ 1475.278368] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+3220: [ 1480.405563] rk817-bat: CHRG_CUR_SEL: 0x1
+3260: [ 1536.717637] rk817-bat: charge off...
+3261: [ 1536.717646] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+3326: [ 1541.842993] rk817-bat: CHRG_CUR_SEL: 0x1
+3354: [ 1598.155971] rk817-bat: charge off...
+3355: [ 1598.155982] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+3422: [ 1603.283229] rk817-bat: CHRG_CUR_SEL: 0x1
+3452: [ 1659.596882] rk817-bat: charge off...
+3453: [ 1659.596896] rk817-bat: rk817_bat_get_charge_state: ac_online=0, usb_online=0
+3518: [ 1664.724253] rk817-bat: CHRG_CUR_SEL: 0x1
+3524: [ 1667.790280] [HYN]hyn_suspend: Enter
+3525: [ 1667.790305] [HYN]hyn_esd_suspend: Enter
+3526: [ 1667.790311] [HYN]hyn_esd_switch: Enter
+3527: [ 1667.790316] [HYN]  Esd protector stopped!
+3528: [ 1667.790324] [HYN]hyn_esd_switch: Exit(191)
+3529: [ 1667.790329] [HYN]hyn_esd_suspend: Exit(154)
+3530: [ 1667.790343] [HYN][Error]hyn_enter_deep_sleep
+3531: [ 1667.790348] [HYN][Error]Set TP to sleep mode mutcap
+3532: [ 1667.790491] [HYN]hyn_suspend: Exit(1692)
+3546: [ 1678.945058] [HYN]hyn_resume: Enter
+3547: [ 1679.005106] [HYN]hyn_release_all_finger: Enter
+3548: [ 1679.005127] [HYN]hyn_release_all_finger: Exit(197)
+3549: [ 1679.005133] [HYN]hynitron_touch_setmode: Enter
+3550: [ 1679.005315] [HYN]hynitron_touch_setmode: Exit(519)
+3551: [ 1679.005322] [HYN]hyn_esd_resume: Enter
+3552: [ 1679.005327] [HYN]hyn_esd_switch: Enter
+3553: [ 1679.005331] [HYN] Esd protector started!
+3554: [ 1679.005337] [HYN]hyn_esd_switch: Exit(191)
+3555: [ 1679.005342] [HYN]hyn_esd_resume: Exit(162)
+3556: [ 1679.005352] [HYN]hyn_resume: Exit(1751)
+3561: [ 1679.804262] [HYN]hyn_suspend: Enter
+3562: [ 1679.804288] [HYN]hyn_esd_suspend: Enter
+3563: [ 1679.804294] [HYN]hyn_esd_switch: Enter
+3564: [ 1679.804300] [HYN]  Esd protector stopped!
+3565: [ 1679.804308] [HYN]hyn_esd_switch: Exit(191)
+3566: [ 1679.804313] [HYN]hyn_esd_suspend: Exit(154)
+3567: [ 1679.804326] [HYN][Error]hyn_enter_deep_sleep
+3568: [ 1679.804331] [HYN][Error]Set TP to sleep mode mutcap
+3569: [ 1679.804515] [HYN]hyn_suspend: Exit(1692)

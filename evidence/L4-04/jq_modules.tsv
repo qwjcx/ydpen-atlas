@@ -1,0 +1,14 @@
+module	js_module_entry	export_shape	init_symbol	init_addr	init_size	register_pc	wrapper	cmod_init	members_recovered	l3_01_count	delta	classes_ctors_consts
+fs	fs	instance(FileModule)	_ZN2jq7fs_initEPN9jqutil_v211JQModuleEnvE	0x76dae0	6652	0x75e3f8	0x75e360	0x75fcc0	15	14	1	
+path	path	instance(PathModule)	_ZN2jq9path_initEPN9jqutil_v211JQModuleEnvE	0x77c0b0	1176	0x75e40c	0x75e2e0	0x75fad0	1	1	0	
+zip	zip	object{ZipFile, ZIP_*}	_ZN2jq12zipfile_initEPN9jqutil_v211JQModuleEnvE	0x7a6220	1800	0x75e420	0x75e260	0x75f8d0	1	1	0	zip.ZipFile;zip.ZIP_STORED;zip.ZIP_DEFLATED;zip.ZIP_BZIP2;zip.ZIP_LZMA
+sqlite3	sqlite3	object{Database}	_ZN2jq12sqlite3_initEPN9jqutil_v211JQModuleEnvE	0x784e20	7008	0x75e434	0x75e1e0	0x75f6d0	14	14	0	sqlite3.Database
+util	util	instance(util)	_ZN2jq9util_initEPN9jqutil_v211JQModuleEnvE	0x78c290	1160	0x75e448	0x75e160	0x75f4e0	1	1	0	
+http	http	instance(Session)	_ZN2jq9http_initEPN9jqutil_v211JQModuleEnvE	0x762a60	2152	0x75e45c	0x75e0e0	0x75f2f0	3	3	0	
+storage	storage	instance(Storage)	_ZN2jq12storage_initEPN9jqutil_v211JQModuleEnvE	0x78bb20	4	0x75e470	0x75e060	0x75f0f0	5	5	0	
+crypto	crypto	object{Hash, base64Encode, base64Decode}	_ZN2jq11crypto_initEPN9jqutil_v211JQModuleEnvE	0x7a70b0	808	0x75e484	0x75dfe0	0x75eef0	7	9	-2	crypto.Hash
+miniapp	miniapp	instance(miniapp accessor template)	_ZN2jq12miniapp_initEPN9jqutil_v211JQModuleEnvE	0x775bc0	2456	0x75e498	0x75df60	0x75ecf0	4	4	0	
+wpa	wpa	object{WpaMonitor, start*, stop*}	_ZN2jq8wpa_initEPN9jqutil_v211JQModuleEnvE	0x78d240	1848	0x75e4ac	0x75dee0	0x75eaf0	3	3	0	wpa.WpaMonitor
+network	network	instance(NetworkModule)	_ZN2jq12network_initEPN9jqutil_v211JQModuleEnvE	0x77b8a0	1176	0x75e4c0	0x75de60	0x75e8f0	1	1	0	
+net	net	object{Socket}	_ZN2jq8net_initEPN9jqutil_v211JQModuleEnvE	0x7784a0	3656	0x75e4d4	0x75dde0	0x75e6f0	7	7	0	net.Socket
+process	process	instance(ProcessModule)	_ZN2jq12process_initEPN9jqutil_v211JQModuleEnvE	0x77e080	1436	0x75e4ec	0x75dd60	0x75e4f0	6	6	0	

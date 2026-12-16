@@ -1,0 +1,194 @@
+{
+ "bucket": "L5-06",
+ "title": "语文同步学",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001660789649766",
+  "app_name": "语文同步学",
+  "version": "2.8.10",
+  "preset_amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8001660789649766.amr",
+  "amr_sha256": "b66e2875550f131384e545124f38ac7252026393985832e576d6b7780af37be7",
+  "amr_bytes": 12323519,
+  "unpacked_dir_hint": "rootfs_x 预设包（分析在服务器工作区解包，未复制进公开仓库）",
+  "device_installed": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001660789649766/"
+ },
+ "redaction": [
+  "JS atom 脱敏钩子：24+ hex / 20+ 混合字母数字 atom 掩码（命中 0）",
+  ".so 的 RPATH 与 .cpp 源路径共 6+2 个构建路径串不导出",
+  "无设备 SN、无私钥、无凭据值、无本机绝对路径"
+ ],
+ "entries": [
+  {
+   "alias": "L5-06#1",
+   "eid": "E-e58511d4a240",
+   "file": "evidence/L5-06/atom_tables.json",
+   "bytes": 328389,
+   "sha256": "e58511d4a2408a32591b3e13fb3df58a085a5f7281a08b8ee1204a1ddf0d9ff1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "88 个 js.bin 的 QuickJS atom 表（20,335 atom；宽字符 393 条/去重 272 条；脱敏钩子 0 命中）"
+  },
+  {
+   "alias": "L5-06#2",
+   "eid": "E-18fc95a89f43",
+   "file": "evidence/L5-06/depgraph.json",
+   "bytes": 42403,
+   "sha256": "18fc95a89f437b4bfdfbce8348c874d967449a1c0818e7e99d8e86e74ace06d2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图：88 节点 / 467 条 ./X.js 边，入度/出度/根"
+  },
+  {
+   "alias": "L5-06#3",
+   "eid": "E-3d487332b0a7",
+   "file": "evidence/L5-06/elf_report.json",
+   "bytes": 1819361,
+   "sha256": "3d487332b0a707106ea0542493916a3d8aaaff817997ae559513bdc99809a771",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF 头/section/NEEDED/dynsym 全量（含 demangled）"
+  },
+  {
+   "alias": "L5-06#4",
+   "eid": "E-a4aae73c3ef0",
+   "file": "evidence/L5-06/app_audit.txt",
+   "bytes": 1626,
+   "sha256": "a4aae73c3ef03c55e3d2c6610c0bd1df635909fe8b877428de1d22d6827c695a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/文件清单对账输出（588/588 一致）"
+  },
+  {
+   "alias": "L5-06#5",
+   "eid": "E-bde872b40dab",
+   "file": "evidence/L5-06/pages.json",
+   "bytes": 4538,
+   "sha256": "bde872b40dabf1de56b2ed9c00c8947ce293860e68967ba5b9fb5f6c2ffa3449",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "app.js.bin pages 表 23 项与入口文件映射"
+  },
+  {
+   "alias": "L5-06#6",
+   "eid": "E-d63668275b09",
+   "file": "evidence/L5-06/ui_strings.json",
+   "bytes": 17001,
+   "sha256": "d63668275b09adc513db4102f7b6a44e93f1c5ae5619fb7bca12b90bd18ea33f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "393 条 UTF-16LE 宽 atom（去重 272）按模块"
+  },
+  {
+   "alias": "L5-06#7",
+   "eid": "E-e6898532bbfc",
+   "file": "evidence/L5-06/img_audit.json",
+   "bytes": 27742,
+   "sha256": "e6898532bbfc98198e9f6a748a5039330eb015ec8d0d38ef99e9896dd4878cae",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "472 images + 26 assets 与 atom 引用对账"
+  },
+  {
+   "alias": "L5-06#8",
+   "eid": "E-190fba7bf7de",
+   "file": "evidence/L5-06/kw_matrix.txt",
+   "bytes": 35581,
+   "sha256": "190fba7bf7de185c1261c1dcf08ff5bf93768e54df7f37e13d762db4e7c33bce",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "49 个关键词→模块矩阵"
+  },
+  {
+   "alias": "L5-06#9",
+   "eid": "E-d9ae7d7bc309",
+   "file": "evidence/L5-06/stats.json",
+   "bytes": 1449,
+   "sha256": "d9ae7d7bc3095660e444862c8c37146940da6eab898307e1857d175839651c88",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数与哈希"
+  },
+  {
+   "alias": "L5-06#10",
+   "eid": "E-8cd4bc2ee15b",
+   "file": "evidence/L5-06/jsapi_methods.json",
+   "bytes": 10800,
+   "sha256": "8cd4bc2ee15b554409be179439605bb9502b690b7ead837e55e7313f21e8c0f9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSChineseBookProxy 44 JS 方法/36 回调、JSMediaListProxy 39 方法、模块初始化导出"
+  },
+  {
+   "alias": "L5-06#11",
+   "eid": "E-f4a2b091630d",
+   "file": "evidence/L5-06/so_strings_filtered.txt",
+   "bytes": 5445,
+   "sha256": "f4a2b091630d63ab86949459e4cbe65dda08cadefef264f2fa91232336a39e11",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的域名（4）/SQL（38）/路径/文件名摘录（已去构建路径）"
+  },
+  {
+   "alias": "L5-06#12",
+   "eid": "E-a0c7e8b7dec6",
+   "file": "evidence/L5-06/device_probe.txt",
+   "bytes": 2467,
+   "sha256": "a0c7e8b7dec69ecfaaf58b3d3ee417289c9c9f02f49cc26de7c2473e2b449fd5",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针记录（安装树/so 哈希/进程 maps）"
+  },
+  {
+   "alias": "L5-06#13",
+   "eid": "E-148f9d56d623",
+   "file": "evidence/L5-06/README.md",
+   "bytes": 11444,
+   "sha256": "148f9d56d62348936a04af4e5d4dd8403a5685951f92ccff8fac3d8da8f5a6ca",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-06#14",
+   "eid": "E-00a9f354024d",
+   "file": "evidence/L5-06/analyze_app.py",
+   "bytes": 12049,
+   "sha256": "00a9f354024dddaf36a9a5f0efbc1a89c106982c044c33a6b00260b14376ecd2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "静态解剖脚本（manifest/atom/依赖图/页面/资源/矩阵）"
+  },
+  {
+   "alias": "L5-06#15",
+   "eid": "E-6b0cee558972",
+   "file": "evidence/L5-06/analyze_elf.py",
+   "bytes": 6799,
+   "sha256": "6b0cee558972ce87da95313f4e201f4339d1dc8701ce14383ffff5a590ce6abf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ELF/dynsym/JS API/字符串脚本"
+  },
+  {
+   "alias": "L5-06#16",
+   "eid": "E-5c6fa23ea583",
+   "file": "evidence/L5-06/device_probe_phase1.sh",
+   "bytes": 759,
+   "sha256": "5c6fa23ea58341713086019d99352403dfb7bc1219bab85987aaa7888874977e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针脚本（ssh sh -s stdin）"
+  },
+  {
+   "alias": "L5-06#17",
+   "eid": "E-258194115db1",
+   "file": "evidence/L5-06/make_manifest.js",
+   "bytes": 3013,
+   "sha256": "258194115db1eeab6c99eaa827be51eb59bac660901dd6c54645551c84cad66e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest（E 编号 = sha256[:12]；目录用 __dirname）"
+  }
+ ]
+}

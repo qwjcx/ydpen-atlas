@@ -1,0 +1,78 @@
+{
+ "source": "rootfs_x (erofs unpack, SNAP-2026-12-15)",
+ "method": "pyelftools: walk all regular files, ELF magic, PT_DYNAMIC DT_NEEDED contains 'quickjs'",
+ "elf_count": 1069,
+ "quick_named_files": [
+  {
+   "p": "usr/lib/libquickjs.so",
+   "t": "file",
+   "s": 952192,
+   "h": "17629d248379edc992dcc6e3a06071186f20b0e244c282ca1fbe9452856d2d01"
+  }
+ ],
+ "dt_needed_consumers": [
+  {
+   "p": "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "soname": "libjsapi_export_core.so",
+   "s": 1210280,
+   "h": "88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "soname": "libyddal_business.so",
+   "s": 2026552,
+   "h": "ea4f9da4ece70c23d3bc8a5b49ee04399d853bf35f0378b40c9670e82dcb8de7",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  },
+  {
+   "p": "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "soname": "libyddal_business_core.so",
+   "s": 1716232,
+   "h": "c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  },
+  {
+   "p": "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "soname": "libjsapi_export.so",
+   "s": 575416,
+   "h": "ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  },
+  {
+   "p": "usr/bin/miniapp",
+   "soname": "",
+   "s": 6032,
+   "h": "79127860d5c0db7a7b58414cc3300773e23f347a57e3ad03c868eafbafd8961e",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  },
+  {
+   "p": "usr/lib/libfalcon.so",
+   "soname": "libfalcon.so",
+   "s": 10559696,
+   "h": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  },
+  {
+   "p": "usr/lib/libjsapi_proxy.so",
+   "soname": "libjsapi_proxy.so",
+   "s": 657304,
+   "h": "9dc7acc15e02a34f1b5a442d3cd80e9cc9aaed9f5220dde28f969f4a1054efb4",
+   "needed_quickjs": [
+    "libquickjs.so"
+   ]
+  }
+ ]
+}

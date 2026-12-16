@@ -1,0 +1,1116 @@
+## usr/lib/libydubus_sender.so strings_ipc_total=13 shown=13
+  ydubus_sender_init
+  ydubus_sender_deinit
+  ydubus_sender_send_event
+  ydubus_sender_test
+  pthread_mutex_init
+  pthread_mutex_lock
+  pthread_mutex_unlock
+  pthread_mutex_destroy
+  libubus.so
+  libydubus_sender.so
+  ubus send %s %s%c
+  cmd len over %d, ubus_cmd:%s
+  cmd len over %d, ubus_cmd_len:%d
+## usr/lib/libydubus_center.so strings_ipc_total=15 shown=15
+  ubus_remove_object
+  ubus_register_event_handler
+  ubus_reconnect
+  ydubus_center_init
+  ubus_connect
+  ydubus_center_deinit
+  ubus_free
+  ydubus_center_exit
+  libubus.so
+  libydubus_center.so
+  Register digital_audio_device status's events receiver to ubusd, and then could receive from ubusd.
+  Register input_subsystem status's events receiver to ubusd, and then could receive from ubusd.
+  Register power_supply status's events receiver to ubusd, and then could receive from ubusd.
+  Invoke get from uevent.power_supply.status by id, and the id of RPC method could look up from ubusd.
+  Register mtp status's events receiver to ubusd, and then could receive from ubusd.
+## usr/lib/libubus.so strings_ipc_total=33 shown=33
+  ubus_reconnect
+  __ubus_strerror
+  ubus_lookup
+  ubus_complete_request
+  ubus_lookup_id
+  ubus_register_event_handler
+  ubus_invoke_fd
+  ubus_add_object
+  ubus_send_event
+  ubus_connect_ctx
+  ubus_auto_connect
+  ubus_connect
+  ubus_shutdown
+  ubus_free
+  ubus_validate_hdr
+  ubus_complete_deferred_request
+  ubus_remove_object
+  ubus_register_subscriber
+  ubus_subscribe
+  ubus_unsubscribe
+  ubus_abort_request
+  ubus_complete_request_async
+  ubus_send_reply
+  ubus_invoke_async_fd
+  ubus_invoke_with_msg_return
+  ubus_notify_async
+  ubus_notify
+  __ubus_monitor
+  ubus_register_acl
+  libubus.so
+  failed to connect to ubus
+  >/var/run/ubus/ubus.sock
+  ubus.acl.sequence
+## usr/lib/libubox.so strings_ipc_total=8 shown=8
+  sigaction
+  epoll_ctl
+  waitpid
+  epoll_wait
+  epoll_create
+  socket
+  listen
+  /tmp/cbuf-XXXXXX
+## usr/lib/libblobmsg_json.so strings_ipc_total=0 shown=0
+## usr/lib/libdbus-1.so.3.19.4 strings_ipc_total=640 shown=140
+  _dbus_string_free
+  _dbus_list_get_first_link
+  dbus_free
+  _dbus_list_clear
+  dbus_set_error
+  _dbus_string_append_byte
+  dbus_error_is_set
+  _dbus_no_memory_message
+  dbus_set_error_const
+  _dbus_string_init_const
+  _dbus_string_hex_decode
+  _dbus_string_set_length
+  dbus_address_entries_free
+  dbus_address_entry_get_method
+  dbus_address_entry_get_value
+  _dbus_string_equal_c_str
+  dbus_parse_address
+  dbus_malloc0
+  _dbus_string_init
+  _dbus_list_append
+  _dbus_string_find
+  _dbus_string_find_to
+  _dbus_string_copy_len
+  _dbus_list_get_length
+  dbus_malloc
+  dbus_address_escape_value
+  _dbus_string_steal_data
+  dbus_address_unescape_value
+  _dbus_string_array_contains
+  _dbus_string_append
+  _dbus_string_hex_encode
+  _dbus_string_copy
+  _dbus_credentials_clear
+  _dbus_string_validate_utf8
+  _dbus_append_user_from_current_process
+  _dbus_credentials_are_anonymous
+  _dbus_credentials_are_superset
+  _dbus_string_append_printf
+  _dbus_string_find_blank
+  _dbus_string_skip_blank
+  _dbus_list_pop_first
+  dbus_error_free
+  _dbus_string_append_int
+  dbus_error_has_name
+  _dbus_string_equal
+  _dbus_string_parse_int
+  _dbus_credentials_new
+  _dbus_credentials_unref
+  _dbus_auth_server_new
+  _dbus_auth_ref
+  _dbus_auth_unref
+  dbus_free_string_array
+  _dbus_auth_client_new
+  _dbus_auth_set_mechanisms
+  _dbus_auth_do_work
+  _dbus_string_delete
+  _dbus_string_move
+  _dbus_auth_get_bytes_to_send
+  _dbus_auth_bytes_sent
+  _dbus_auth_get_buffer
+  _dbus_auth_return_buffer
+  _dbus_auth_get_unused_bytes
+  _dbus_auth_delete_unused_bytes
+  _dbus_auth_set_credentials
+  _dbus_auth_get_identity
+  _dbus_auth_set_context
+  _dbus_string_replace_len
+  _dbus_auth_is_supported_mechanism
+  _dbus_auth_dump_supported_mechanisms
+  _dbus_getenv
+  _dbus_strdup
+  _dbus_warn_check_failed
+  dbus_connection_free_data_slot
+  dbus_connection_allocate_data_slot
+  dbus_connection_get_data
+  dbus_connection_set_data
+  dbus_connection_send_with_reply_and_block
+  dbus_message_unref
+  dbus_message_set_no_reply
+  dbus_connection_send
+  dbus_bus_register
+  _dbus_warn_return_if_fail
+  dbus_message_new_method_call
+  dbus_set_error_from_message
+  dbus_message_get_args
+  _dbus_register_shutdown_func
+  _dbus_warn
+  dbus_connection_ref
+  dbus_connection_open_private
+  dbus_connection_unref
+  dbus_connection_open
+  dbus_connection_set_exit_on_disconnect
+  dbus_bus_get
+  dbus_bus_get_private
+  dbus_bus_set_unique_name
+  dbus_bus_get_unique_name
+  dbus_bus_get_unix_user
+  dbus_message_append_args
+  dbus_bus_get_id
+  dbus_bus_request_name
+  dbus_bus_release_name
+  dbus_bus_name_has_owner
+  dbus_bus_start_service_by_name
+  dbus_bus_add_match
+  dbus_bus_remove_match
+  _dbus_atomic_inc
+  _dbus_list_alloc_link
+  _dbus_list_free_link
+  _dbus_atomic_dec
+  _dbus_sleep_milliseconds
+  _dbus_list_pop_first_link
+  dbus_message_is_signal
+  _dbus_connection_lock
+  _dbus_rmutex_lock
+  _dbus_connection_unlock
+  _dbus_rmutex_unlock
+  _dbus_list_append_link
+  dbus_connection_has_messages_to_send
+  _dbus_list_get_last
+  _dbus_list_get_last_link
+  _dbus_list_unlink
+  _dbus_list_prepend_link
+  _dbus_watch_list_add_watch
+  _dbus_watch_list_remove_watch
+  dbus_message_get_reply_serial
+  _dbus_hash_table_lookup_int
+  _dbus_pending_call_ref_unlocked
+  _dbus_hash_table_remove_int
+  _dbus_pending_call_unref_and_unlock
+  dbus_pending_call_unref
+  _dbus_hash_table_get_n_entries
+  _dbus_hash_iter_init
+  _dbus_hash_iter_next
+  _dbus_hash_iter_get_value
+  _dbus_hash_iter_remove_entry
+  _dbus_watch_list_new
+  _dbus_hash_table_new
+  dbus_message_new_signal
+  _dbus_hash_table_unref
+  _dbus_watch_list_free
+## usr/lib/libev.so.4.0.0 strings_ipc_total=28 shown=28
+  epoll_create1
+  epoll_create
+  epoll_ctl
+  epoll_wait
+  waitpid
+  ev_loop_fork
+  ev_loop_new
+  ev_run
+  sigaction
+  ev_loop_destroy
+  ev_async_start
+  ev_async_stop
+  ev_async_send
+  event_base_get_method
+  event_base_new
+  event_base_free
+  event_base_set
+  event_base_loop
+  event_base_dispatch
+  event_base_loopexit
+  event_base_once
+  event_base_priority_init
+  (libev) epoll_create
+  (libev) epoll_wait
+  ev_epoll.c
+  ("libev: I/O watcher with invalid fd found in epoll_ctl", errno != EBADF && errno != ELOOP && errno != EINVAL)
+  ("libev: ev_loop recursion during release detected", loop_done != EVBREAK_RECURSE)
+  epoll_modify
+## usr/lib/libevent-2.1.so.7.0.1 strings_ipc_total=106 shown=106
+  event_base_get_npriorities
+  event_base_gettimeofday_cached
+  bufferevent_ops_socket
+  evutil_closesocket
+  bufferevent_socket_get_conn_address_
+  bufferevent_socket_set_conn_address_fd_
+  evutil_socket_finished_connecting_
+  bufferevent_socket_set_conn_address_
+  bufferevent_socket_new
+  bufferevent_socket_connect
+  evutil_socket_
+  evutil_socket_connect_
+  bufferevent_socket_connect_hostname
+  bufferevent_socket_get_dns_error
+  bufferevent_base_set
+  event_base_update_cache_time
+  event_base_get_features
+  event_base_start_iocp_
+  event_base_stop_iocp_
+  event_base_get_num_events
+  event_base_get_max_events
+  event_base_get_method
+  event_base_loopbreak
+  event_base_loopcontinue
+  event_base_got_break
+  event_base_got_exit
+  event_base_get_running_event
+  event_base_init_common_timeout
+  event_base_priority_init
+  event_base_loop
+  event_base_dispatch
+  event_base_once
+  event_base_loopexit
+  event_base_free_nofinalize
+  event_base_free
+  event_base_new_with_config
+  event_base_new
+  event_base_foreach_event_nolock_
+  event_base_foreach_event
+  event_base_dump_events
+  event_base_active_by_fd
+  event_base_active_by_signal
+  event_base_add_virtual_
+  event_base_del_virtual_
+  event_base_assert_ok_nolock_
+  event_base_assert_ok_
+  epollops
+  evutil_socketpair
+  evutil_make_socket_nonblocking
+  evutil_make_listen_socket_reuseable
+  evutil_make_listen_socket_reuseable_port
+  evutil_make_listen_socket_ipv6only
+  evutil_make_tcp_listen_socket_deferred
+  evutil_make_socket_closeonexec
+  evutil_ersatz_socketpair_
+  listen
+  evconnlistener_free
+  evconnlistener_enable
+  evconnlistener_new
+  evconnlistener_new_bind
+  evconnlistener_disable
+  evconnlistener_get_fd
+  evconnlistener_get_base
+  evconnlistener_set_cb
+  evconnlistener_set_error_cb
+  epoll_create1
+  epoll_create
+  epoll_ctl
+  epoll_wait
+  sigaction
+  evhttp_foreach_bound_socket
+  evhttp_bind_listener
+  evhttp_accept_socket_with_handle
+  evhttp_bind_socket_with_handle
+  evhttp_bind_socket
+  evhttp_accept_socket
+  evhttp_bound_socket_get_fd
+  evhttp_bound_socket_get_listener
+  evhttp_del_accept_socket
+  socket
+  be_socket_setfd
+  be_socket_destruct
+  %s must be called *before* creating any events or event_bases
+  %s: event has no event_base set.
+  %s: Too many common timeouts already in use; we only support %d per event_base
+  %s: reentrant invocation.  Only one event_base_loop can run on each event_base at once.
+  %s: Unable to construct event_base
+  event_debug_assert_socket_nonblocking_
+  event_base_free_
+  listener.c
+  listener_read_cb
+  epoll_ctl(timerfd)
+  epoll.c
+  %s: epoll_wait reports %d
+  res <= epollop->nevents
+  epoll
+  epoll (with changelist)
+  epoll_apply_one_change
+  epoll_dispatch
+  %s: socketpair
+  Added a signal to event base %p with signals already added to event_base %p.  Only one can have signals at a time with the %s backend.  The base with the most recently added signal or the most recent 
+  Couldn't bind to outgoing address
+  bind-to:
+  %s: listen
+  %s: failed to bind to "%s"
+  %s: bufferevent_socket_new failed
+## oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so strings_ipc_total=101 shown=101
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivate10semaphorePEi
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivate10semaphoreVEi
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivate5writeEPKv
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivate4readEPv
+  _ZN11YDALBASEAPI9YShmAsync5writeEPKv
+  _ZN11YDALBASEAPI9YShmAsync4readEPv
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivateD2Ev
+  shmdt
+  shmctl
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivateD1Ev
+  _ZN11YDALBASEAPI9YShmAsyncD2Ev
+  _ZN11YDALBASEAPI9YShmAsyncD1Ev
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivateC2Eii
+  shmget
+  shmat
+  _ZN11YDALBASEAPI8Internal16YShmAsyncPrivateC1Eii
+  _ZN11YDALBASEAPI9YShmAsyncC2Eii
+  _ZN11YDALBASEAPI9YShmAsyncC1Eii
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivate10semaphorePEP5sem_ti
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivate13cdcMonoTimeUsEv
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivate12semTimedWaitEP5sem_tl
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivate10semaphoreVEP5sem_t
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivateD2Ev
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivateD1Ev
+  _ZN11YDALBASEAPI8YShmSyncD2Ev
+  _ZN11YDALBASEAPI8YShmSyncD1Ev
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivateC2EPKcii
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivateC1EPKcii
+  _ZN11YDALBASEAPI8YShmSyncC2EPKcii
+  _ZN11YDALBASEAPI8YShmSyncC1EPKcii
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivate4readEPv
+  _ZN11YDALBASEAPI8YShmSync4readEPv
+  _ZN11YDALBASEAPI8Internal15YShmSyncPrivate5writeEPKv
+  _ZN11YDALBASEAPI8YShmSync5writeEPKv
+  pthread_mutex_lock
+  pthread_mutex_unlock
+  _ZN11YDALBASEAPI8Internal18YUbusCenterPrivateD2Ev
+  ydubus_center_deinit
+  _ZN11YDALBASEAPI8Internal18YUbusCenterPrivateD1Ev
+  _ZN11YDALBASEAPI11YUbusCenterD2Ev
+  _ZN11YDALBASEAPI11YUbusCenterD1Ev
+  pthread_self
+  pthread_setname_np
+  ydubus_center_init
+  _ZN11YDALBASEAPI8Internal18YUbusCenterPrivateC2EPNS_11YUbusCenterE
+  _ZN11YDALBASEAPI11YUbusSender8InstanceEv
+  _ZN11YDALBASEAPI8Internal18YUbusCenterPrivateC1EPNS_11YUbusCenterE
+  _ZN11YDALBASEAPI11YUbusCenterC2Ev
+  _ZN11YDALBASEAPI11YUbusCenterC1Ev
+  _ZN11YDALBASEAPI11YUbusCenter8InstanceEv
+  _ZN11YDALBASEAPI8Internal18YUbusSenterPrivate11sendMessageEiPKc
+  ydubus_sender_send_event
+  _ZN11YDALBASEAPI11YUbusSender11sendMessageEiPKc
+  _ZN11YDALBASEAPI8Internal18YUbusSenterPrivateC2EPNS_11YUbusSenderE
+  ydubus_sender_init
+  _ZN11YDALBASEAPI8Internal18YUbusSenterPrivateC1EPNS_11YUbusSenderE
+  _ZN11YDALBASEAPI11YUbusSenderC2Ev
+  _ZN11YDALBASEAPI11YUbusSenderC1Ev
+  _ZN11YDALBASEAPI8Internal18YUbusSenterPrivateD2Ev
+  _ZN11YDALBASEAPI8Internal18YUbusSenterPrivateD1Ev
+  _ZN11YDALBASEAPI11YUbusSenderD2Ev
+  _ZN11YDALBASEAPI11YUbusSenderD1Ev
+  libydubus_center.so
+  libydubus_sender.so
+  ~YShmAsyncPrivate
+  YShmAsyncPrivate::~YShmAsyncPrivate()
+  ~YShmAsync
+  YShmAsync::~YShmAsync()
+  "YShmAsyncPrivate create begin"
+  YShmAsyncPrivate::YShmAsyncPrivate shmid : 
+  YShmAsyncPrivate::YShmAsyncPrivate create len : 
+  YShmSyncPrivate::semaphoreV sem value : 
+  ~YShmSyncPrivate
+  YShmSyncPrivate::~YShmSyncPrivate()
+  ~YShmSync
+  YShmSync::~YShmSync()
+  ftok 2 failed
+  ftok failed
+  YShmSyncPrivate::YShmSyncPrivate shmid : 
+  YShmSyncPrivate::YShmSyncPrivate create len : 
+  m_shm->semWrite == SEM_FAILED
+  YShmSyncPrivate::YShmSyncPrivate semWrite value : 
+  m_shm->semRead == SEM_FAILED
+  YShmSyncPrivate::YShmSyncPrivate semRead value : 
+  YShmSyncPrivate::read lock begin
+  YShmSyncPrivate::read : 
+  YShmSyncPrivate::write lock begin
+  YShmSyncPrivate::write : 
+  ~YUbusCenterPrivate
+  YUbusCenter
+  destory YUbusCenterPrivate
+  init ydubus_center_init
+  init ydubus_center_init ret:
+   new YUbusCenterPrivate 
+  ydubus_center_handler
+  ydubus_center_handler object_name=
+  *NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN11YDALBASEAPI8Internal18YUbusCenterPrivateC4EPNS3_11YUbusCenterEEUlvE_EEEEEE
+  YUbusSenter
+  YUbusSenterPrivate::YUbusSenterPrivate
+  ~YUbusSenterPrivate
+  destory YUbusSenterPrivate
+## usr/sbin/ubusd strings_ipc_total=9 shown=9
+  /var/run/ubus/ubus.sock
+  ubusd
+    -s <socket>:
+  Set the unix domain socket to listen on
+  ubus.
+  ubus.object.add
+  ubus.object.remove
+  ubus.acl.sequence
+  listen
+## usr/bin/dbus-daemon strings_ipc_total=300 shown=140
+  _dbus_concat_dir_and_file
+  dbus_message_new_error
+  _dbus_hash_table_insert_string
+  _dbus_string_append_printf_valist
+  dbus_connection_set_max_message_unix_fds
+  _dbus_list_pop_first
+  _dbus_list_copy
+  _dbus_pipe_write
+  dbus_server_set_auth_mechanisms
+  dbus_server_allocate_data_slot
+  dbus_server_set_timeout_functions
+  _dbus_timeout_restart
+  _dbus_string_find_eol
+  dbus_server_set_data
+  _dbus_string_init_const
+  _dbus_logv
+  _dbus_string_equal
+  _dbus_connection_set_pending_fds_function
+  _dbus_list_find_last
+  dbus_message_get_type
+  _dbus_hash_table_from_array
+  _dbus_string_copy
+  _dbus_list_foreach
+  dbus_connection_ref
+  _dbus_uuid_encode
+  _dbus_hash_table_lookup_string
+  _dbus_generate_uuid
+  _dbus_list_get_length
+  _dbus_server_toggle_all_watches
+  _dbus_watch_new
+  dbus_realloc
+  dbus_message_append_args
+  _dbus_string_steal_data
+  dbus_connection_close
+  _dbus_register_shutdown_func
+  _dbus_string_parse_int
+  _dbus_string_set_length
+  dbus_message_iter_get_arg_type
+  _dbus_hash_table_to_array
+  _dbus_credentials_new_from_current_process
+  _dbus_list_get_stats
+  _dbus_list_remove_last
+  dbus_message_iter_open_container
+  _dbus_credentials_unref
+  _dbus_warn
+  dbus_move_error
+  _dbus_hash_iter_init
+  dbus_connection_free_preallocated_send
+  _dbus_auth_is_supported_mechanism
+  dbus_connection_allocate_data_slot
+  dbus_connection_set_allow_anonymous
+  _dbus_watch_invalidate
+  dbus_message_get_member
+  _dbus_mem_pool_new
+  _dbus_mem_pool_dealloc
+  _dbus_hash_iter_next
+  dbus_message_has_sender
+  dbus_message_get_path
+  _dbus_hash_table_free_preallocated_entry
+  dbus_message_ref
+  _dbus_string_skip_white
+  dbus_connection_add_filter
+  dbus_connection_set_dispatch_status_function
+  _dbus_hash_table_remove_string
+  dbus_server_unref
+  _dbus_hash_table_insert_string_preallocated
+  dbus_connection_set_max_received_unix_fds
+  dbus_message_iter_close_container
+  dbus_message_new_signal
+  _dbus_log
+  _dbus_type_reader_get_signature
+  _dbus_watch_unref
+  dbus_message_iter_append_basic
+  dbus_server_get_data
+  _dbus_string_append_len
+  dbus_error_has_name
+  dbus_message_get_args
+  dbus_message_has_path
+  dbus_timeout_get_enabled
+  dbus_connection_set_data
+  dbus_connection_set_windows_user_function
+  _dbus_ensure_standard_fds
+  dbus_malloc
+  _dbus_hash_table_unref
+  _dbus_list_append
+  dbus_message_new_method_return
+  _dbus_pipe_init_stdout
+  dbus_malloc0
+  _dbus_list_get_last
+  _dbus_list_insert_before_link
+  _dbus_auth_dump_supported_mechanisms
+  _dbus_list_append_link
+  dbus_connection_set_max_received_size
+  dbus_connection_get_is_connected
+  dbus_server_set_watch_functions
+  _dbus_connection_get_pending_fds_count
+  dbus_connection_can_send_type
+  dbus_message_set_error_name
+  dbus_set_error_const
+  _dbus_string_init
+  _dbus_list_get_last_link
+  _dbus_list_free_link
+  dbus_connection_get_windows_user
+  _dbus_file_get_contents
+  dbus_server_disconnect
+  dbus_message_type_from_string
+  dbus_error_is_set
+  dbus_connection_preallocate_send
+  _dbus_hash_table_new
+  dbus_connection_set_max_message_size
+  _dbus_hash_iter_get_uintptr_key
+  _dbus_credentials_to_string_append
+  dbus_connection_set_timeout_functions
+  _dbus_list_unlink
+  _dbus_list_length_is_one
+  _dbus_string_copy_len
+  _dbus_list_pop_first_link
+  dbus_message_iter_init_append
+  dbus_connection_set_watch_functions
+  _dbus_timeout_new
+  _dbus_string_validate_utf8
+  _dbus_hash_iter_remove_entry
+  dbus_message_is_method_call
+  _dbus_connection_get_stats
+  dbus_connection_get_outgoing_size
+  _dbus_string_append
+  dbus_message_has_destination
+  dbus_message_type_to_string
+  dbus_message_get_auto_start
+  _dbus_getpid
+  dbus_connection_get_dispatch_status
+  dbus_connection_remove_filter
+  _dbus_hash_table_preallocate_entry
+  _dbus_string_free
+  _dbus_type_reader_get_current_type
+  _dbus_list_remove_link
+  _dbus_write_socket
+  _dbus_validate_path
+  _dbus_list_remove
+  _dbus_list_alloc_link
+## usr/bin/ubus strings_ipc_total=20 shown=20
+  ubus_lookup_id
+  ubus_send_event
+  ubus_free
+  __ubus_monitor
+  ubus_register_subscriber
+  ubus_invoke_fd
+  ubus_connect
+  ubus_subscribe
+  ubus_lookup
+  ubus_strerror
+  ubus_register_event_handler
+  libubus.so
+   -s <socket>:
+  Set the unix domain socket to connect to
+   - listen [<path>...]
+  Wait for multiple objects to appear on ubus
+  Monitor ubus traffic
+  ubus.object.add
+  Failed to connect to ubus
+  listen
+## usr/bin/miniapp strings_ipc_total=0 shown=0
+## usr/bin/miniapp_cli strings_ipc_total=4 shown=4
+  socket
+  Error socket(AF_LOCAL, SOCK_STREAM, 0)
+  /var/run/miniapp-dbg.socket
+  -- dump QuickJS memory to /tmp/httpdump.snapshot.
+## usr/bin/CaptureFrame strings_ipc_total=11 shown=11
+  ydubus_sender_send_event
+  ydubus_center_deinit
+  ydubus_center_init
+  pthread_detach
+  sigaction
+  pthread_create
+  waitpid
+  libydubus_sender.so
+  libydubus_center.so
+  /tmp/.3A_not_init
+  /tmp/sensor.conf
+## usr/bin/guardian_run strings_ipc_total=1 shown=1
+  sigaction
+## usr/bin/wifi-manager strings_ipc_total=36 shown=36
+  ydubus_center_deinit
+  ydubus_center_init
+  ydubus_sender_deinit
+  ydubus_sender_init
+  ydubus_sender_send_event
+  wpa_ctrl_request
+  wpa_ctrl_recv
+  wpa_ctrl_attach
+  wpa_ctrl_pending
+  wpa_ctrl_detach
+  wpa_ctrl_open
+  wpa_ctrl_close
+  pthread_self
+  socket
+  pthread_attr_init
+  pthread_cond_signal
+  pthread_create
+  pthread_mutex_lock
+  pthread_attr_destroy
+  pthread_attr_setdetachstate
+  pthread_mutex_unlock
+  pthread_setname_np
+  pthread_cond_wait
+  libydubus_center.so
+  libydubus_sender.so
+  /var/run/wpa_supplicant/wlan0
+  %s[%d] %s() pthread_attr_init() failed
+  %s[%d] %s() pthread_create() failed
+  _wpa_ctrl_command
+  _wpa_ctrl_monitor_task
+  _wpa_ctrl_monitor
+  %s[%d] %s() Create wpa_ctrl_thread error!
+  %s[%d] %s() wpa_ctrl_thread_run failed. 
+  wpa_ctrl_thread_start
+  run_wpa_ctrl_pthread
+  run_wpa_timer_pthread
+## usr/bin/bt-manager strings_ipc_total=118 shown=118
+  dbus_message_new_error
+  dbus_bus_request_name
+  dbus_connection_send
+  dbus_watch_handle
+  dbus_message_copy
+  dbus_pending_call_steal_reply
+  dbus_validate_path
+  dbus_message_get_type
+  dbus_bus_get_private
+  dbus_bus_get
+  dbus_watch_get_enabled
+  dbus_connection_ref
+  dbus_message_append_args
+  dbus_connection_send_with_reply
+  dbus_connection_close
+  dbus_connection_set_exit_on_disconnect
+  dbus_message_iter_get_arg_type
+  dbus_bus_remove_match
+  dbus_connection_list_registered
+  dbus_message_iter_open_container
+  dbus_message_get_member
+  dbus_message_get_path
+  dbus_message_ref
+  dbus_connection_add_filter
+  dbus_connection_set_dispatch_status_function
+  dbus_message_iter_close_container
+  dbus_message_new_signal
+  dbus_message_iter_append_basic
+  dbus_message_get_args
+  dbus_timeout_get_enabled
+  dbus_message_new_method_return
+  dbus_malloc0
+  dbus_connection_get_is_connected
+  dbus_timeout_handle
+  dbus_message_iter_get_fixed_array
+  dbus_timeout_set_data
+  dbus_error_is_set
+  dbus_watch_get_flags
+  dbus_connection_set_timeout_functions
+  dbus_pending_call_unref
+  dbus_timeout_get_interval
+  dbus_message_iter_init_append
+  dbus_connection_set_watch_functions
+  dbus_message_append_args_valist
+  dbus_message_is_method_call
+  dbus_message_iter_append_fixed_array
+  dbus_connection_get_dispatch_status
+  dbus_connection_remove_filter
+  dbus_pending_call_set_notify
+  dbus_message_has_member
+  dbus_free_string_array
+  dbus_message_iter_get_basic
+  dbus_connection_register_object_path
+  dbus_watch_set_data
+  dbus_pending_call_cancel
+  dbus_watch_get_unix_fd
+  dbus_message_unref
+  dbus_error_init
+  dbus_message_iter_recurse
+  dbus_message_set_no_reply
+  dbus_connection_dispatch
+  dbus_bus_add_match
+  dbus_type_is_container
+  dbus_type_is_fixed
+  dbus_connection_unref
+  dbus_set_error
+  dbus_connection_unregister_object_path
+  dbus_message_get_signature
+  dbus_type_is_basic
+  dbus_bus_get_unique_name
+  dbus_message_get_interface
+  dbus_message_iter_init
+  dbus_message_iter_get_signature
+  dbus_error_free
+  dbus_message_new_method_call
+  dbus_message_iter_next
+  dbus_free
+  dbus_message_get_sender
+  dbus_message_new
+  dbus_connection_get_object_path_data
+  dbus_set_error_from_message
+  dbus_validate_interface
+  dbus_message_has_signature
+  dbus_message_get_no_reply
+  ydubus_center_deinit
+  ydubus_center_init
+  ydubus_sender_deinit
+  ydubus_sender_init
+  ydubus_sender_send_event
+  socketpair
+  socket
+  pthread_attr_init
+  pthread_cond_signal
+  pthread_create
+  pthread_mutex_lock
+  pthread_attr_destroy
+  pthread_attr_setdetachstate
+  pthread_mutex_unlock
+  pthread_cond_wait
+  libdbus-1.so.3
+  libubus.so
+  libydubus_center.so
+  libydubus_sender.so
+  ubus_color
+  %s:%d  %s() dbus_conn init fail
+  %s:%d  %s() socket creat failed
+  %s:%d  %s() socket write failed
+  %s:%d  %s() socket connect failed: %d
+  /tmp/in_call
+  %s:%d  %s() g_dbus_proxy_set_property_basic set Alias failed.
+  %s:%d  %s() g_dbus_proxy_set_property_basic set Pairable failed.
+  %s:%d  %s() g_dbus_proxy_method_call Disconnect return FALSE
+  %s:%d  %s() g_dbus_proxy_method_call connect return FALSE
+  %s:%d  %s() g_dbus_proxy_method_call RemoveDevice return FALSE
+  %s:%d  %s() g_dbus_proxy_method_call %s failed.
+  %s:%d  %s() pthread_attr_init() failed
+  %s:%d  %s() pthread_create() failed
+  "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+## usr/bin/ota_mgr strings_ipc_total=24 shown=24
+  ydubus_center_deinit
+  ydubus_center_exit
+  ydubus_center_init
+  ydubus_sender_send_event
+  pthread_attr_setschedpolicy
+  pthread_detach
+  sigaction
+  pthread_attr_init
+  pthread_create
+  shmget
+  shmctl
+  libydubus_center.so
+  libydubus_sender.so
+  /tmp/install_ota
+  /tmp/install.img
+  /tmp/client.crt
+  /tmp/UpdateInfo
+  cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}'
+  cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}'
+  /dev/shm/ota_mgr0
+  rm shm id
+  save_version_shm error
+  /userdata/cfg/ota_shm_data
+  /tmp/ota_filelock
+## usr/bin/sysconfig-manager strings_ipc_total=14 shown=14
+  ydubus_center_init
+  sigaction
+  pthread_attr_init
+  pthread_create
+  pthread_mutex_lock
+  pthread_attr_destroy
+  pthread_attr_setdetachstate
+  pthread_mutex_unlock
+  libydubus_sender.so
+  libydubus_center.so
+  libubus.so
+  echo screen_on=1 > /tmp/.screen_state
+  echo screen_on=0 > /tmp/.screen_state
+  pthread_attr_init() failed
+## oem/YoudaoDictPen/output/SoundPlayer strings_ipc_total=38 shown=38
+  _ZN11YDALBASEAPI11YUbusSender11sendMessageEiPKc
+  _ZN11YDALBASEAPI11YUbusSender8InstanceEv
+  _ZN11YDALBASEAPI11YThreadCond27condition_wait_with_timeoutEP14pthread_cond_tP15pthread_mutex_ti
+  _ZN11YDALBASEAPI8YShmSync4readEPv
+  _ZN11YDALBASEAPI8YShmSyncC1EPKcii
+  pthread_once
+  pthread_self
+  pthread_cond_init
+  pthread_cond_signal
+  pthread_mutex_lock
+  pthread_cond_clockwait
+  pthread_mutex_init
+  pthread_mutex_unlock
+  pthread_setname_np
+  libydubus_sender.so
+  libydubus_center.so
+  /tmp/mp3playing
+  /tmp/up_audio_output_thread_priority
+  /tmp/%s/
+  sp_read_shm
+  /tmp/tmpSaveRealSound.mp3
+  /tmp/headSetStatus
+  @@@@ ubus call switchTtsAutoPronType==action
+  @@@@ ubus call playtts==from file=
+  @@@@ ubus call playTts==action=
+  @@@@ ubus call playStreamTts==request=
+  @@@@ ubus call playTts==method=
+  @@@@ ubus call playAudioDataFromMemory==action
+  @@@@ ubus call playFile==action=uuid
+  @@@@ ubus call YSOUNDPLAYER->stop()
+  @@@@ ubus call YSOUNDPLAYER->quickStop()
+  @@@@ ubus call getDuration==action
+  @@@@ ubus call headSetStatusChanged==action
+  @@@@ ubus call netWorkChanged==action
+  @@@@ ubus call setPlaySpeed==action=strUuid=
+  @@@@ ubus call playOnlineAudio=strUuid=
+  @@@@ ubus call playMedia==strUuid=
+  @@@@ ubus call setPlayTTSParam==
+## oem/YoudaoDictPen/output/SoundRecord strings_ipc_total=14 shown=14
+  _ZN11YDALBASEAPI11YUbusSender11sendMessageEiPKc
+  _ZN11YDALBASEAPI11YUbusSender8InstanceEv
+  _ZN11YDALBASEAPI11YUbusCenter8InstanceEv
+  _ZN11YDALBASEAPI8YShmSync4readEPv
+  _ZN11YDALBASEAPI8YShmSync5writeEPKv
+  _ZN11YDALBASEAPI8YShmSyncC1EPKcii
+  pthread_once
+  pthread_mutex_lock
+  pthread_mutex_unlock
+  libydubus_center.so
+  libydubus_sender.so
+  libubus.so
+  /userdata/shm/SoundRecord2Miniapp
+  /userdata/shm/Miniapp2SoundRecord
+## usr/lib/libfalcon.so strings_ipc_total=382 shown=220
+  pthread_setcancelstate
+  pthread_attr_init
+  pthread_attr_setschedpolicy
+  pthread_attr_setstacksize
+  pthread_attr_setinheritsched
+  pthread_attr_setdetachstate
+  pthread_create
+  pthread_setname_np
+  pthread_attr_destroy
+  _ZN6JQuick4bindIMN7greenui15DRMNativeWindowEFvffEPS2_ffEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_RKT1_RKT2_
+  pthread_mutex_lock
+  pthread_mutex_unlock
+  _ZN6JQuick4bindIMN6falcon11FalconStackEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_RKSt3mapIS8_S8_St4lessIS8_ESaISt4pairIS9_S8_EEElEPS2_S8_S8_SH_xEENS_8FunctionIFNS_15FunctionWrapperIT_
+  _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEES6_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESD_RKT0_
+  _ZN6JQuick4bindIPFvvEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES5_
+  _ZN6JQuick4bindIMNS_14FloatingWindowEFvvENS_2spIS1_EEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick11ModalWindow8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick9Component8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick4bindIM15JQPublishObjectFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_13JQPublishTypeENS_2spIN6falcon5JSAmsEEES7_S7_SA_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES
+  _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES6_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESD_RKT0_RKT1_
+  im_enable_shm_as_szm
+  _ZN10ime_pinyin12SpellingTrie14szm_enable_shmEb
+  pthread_mutex_trylock
+  _ZN6JQuick4bindIMNS_3gst11VideoPlayerEFvvEPS2_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFviiENS_2spIS2_EEiiEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES9_RKT0_RKT1_RKT2_
+  _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS8_S8_St4lessIS8_ESaISt4pairIS9_S8_EEEENS_2spIS2_EES8_SH_EENS_8FunctionIFNS_15FunctionWrapper
+  _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_RKSt3mapIS8_S8_St4lessIS8_ESaISt4pairIS9_S8_EEEENS_2spIS2_EES8_S8_SH_EENS_8FunctionIFNS_15FunctionW
+  _ZN6JQuick4bindIMN6falcon14FalconJSBridgeEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorINS_4JsonESaISC_EEENS_2spIS2_EES8_SE_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEv
+  _ZN6JQuick4bindIMN6falcon18FalconPageAnimatorEFvbEPS2_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_RKT1_
+  _ZN6JQuick4bindIMN6falcon14JSPageInstanceEFvvEPS2_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEEES6_S6_SF_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESM_RKT0_RK
+  _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapISA_SA_St4lessISA_ESaISt4pairISB_SA_EEESL_lES4_SA_SJ_SJ_xEENS_8FunctionIFNS_15FunctionWrapp
+  _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES4_SA_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESH_RKT0_RKT1_RKT2_
+  _ZN6JQuick4bindIPFvP9JSContextNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEES2_S8_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESD_RKT0_RKT1_
+  _ZN6JQuick4bindIPFvP9JSRuntimeRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEES2_S8_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESF_RKT0_RKT1_
+  _ZN6JQuick4bindIMNS_15ScopedJSRuntimeEFvvEPS1_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES7_RKT0_
+  _ZN6JQuick4bindIMNS_10WXJSBridgeEFvvENS_2spIS1_EEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick4bindIPFvNS_2spINS_10WXJSBridgeEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorINS_4JsonESaISD_EEES3_S9_SF_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESM_RKT
+  _ZN6JQuick4bindIMN6falcon17JSImageTagHandlerEFviNS_2spIN7greenui8DrawableEEEEPS2_iS6_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESC_RKT0_RKT1_RKT2_
+  _ZN14BindingXModule4bindER22JQFunctionCallbackInfo
+  _ZN14BindingXModule6unbindER22JQFunctionCallbackInfo
+  _ZN14BindingXModule9unbindAllER22JQFunctionCallbackInfo
+  _ZN6JQuick4bindIM8NextTickFvvENS_2spIS1_EEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick4bindIM15AnimationModuleFviENS_2spIS1_EEiEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_RKT1_
+  _ZN6JQuick8bindingx12BindingXCore9doReleaseEv
+  _ZN6JQuick8bindingx12BindingXCoreD1Ev
+  _ZN6JQuick8bindingx12BindingXCore8doUnbindERKNS_4JsonE
+  _ZN6JQuick8bindingx12BindingXCore6doBindB5cxx11ERKNS_4JsonEPNS0_14IEventCallbackE
+  _ZN6JQuick8bindingx12BindingXCoreC1EPNS_10WXInstanceE
+  _ZTSN6JQuick8bindingx14IEventCallbackE
+  _ZTIN6JQuick8bindingx14IEventCallbackE
+  _ZN6JQuick4bindIM12SubSchedulerFvvEPS1_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES7_RKT0_
+  _ZN6JQuick8WXCanvas8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick9Component10bindStylesERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEE
+  _ZN6JQuick9Component16rebindDataUnsafeEv
+  _ZN6JQuick9Component10rebindDataEv
+  _ZN6JQuick9Component14bindAttributesERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEE
+  _ZN6JQuick16BorderBackground8bindViewEPN7greenui4ViewE
+  _ZN6JQuick5WRoot8bindRootEPNS_9ComponentE
+  _ZN6JQuick5WXGif8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick7WXImage8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick7WXInput8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick4bindIMNS_10WXScrollerEFvvENS_2spIS1_EEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick4bindIMNS_8WXSliderEFvvENS_2spIS1_EEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick6WXText8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick10WXTextarea8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick4bindIMNS_9ComponentEFvRKNS_9TransformEENS_2spIS1_EES2_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESB_RKT0_RKT1_
+  _ZN6JQuick4bindIMNS_9ComponentEFvRKNS_15TransformOriginEENS_2spIS1_EES2_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESB_RKT0_RKT1_
+  _ZN6JQuick4bindIMNS_10WXInstanceEFvNS_2spINS_9ComponentEEEENS2_IS1_EES4_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESA_RKT0_RKT1_
+  _ZN6JQuick4bindIMNS_10WXRichTextEFvvENS_2spIS1_EEEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEES8_RKT0_
+  _ZN6JQuick10WXRichText8bindDataERKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St4lessIS7_ESaISt4pairIKS7_S7_EEESG_RKSt3setIS7_S9_SaIS7_EE
+  _ZN6JQuick8bindingx13createHandlerERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS_10WXInstanceE
+  _ZN6JQuick8bindingx20BindingXTouchHandlerC1EPNS_10WXInstanceE
+  _ZN6JQuick8bindingx12BindingXCoreC2EPNS_10WXInstanceE
+  _ZN6JQuick8bindingx12BindingXCoreD2Ev
+  _ZN6JQuick8bindingx13IEventHandler7disableEv
+  _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_PN6JQuick8bindingx13IEventHandlerEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE4findERS7_
+  _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_St3mapIS5_PN6JQuick8bindingx13IEventHandlerESt4lessIS5_ESaIS6_IS7_SC_EEEESt10_Select1stISI_ESE_SaISI_EE24_M_get_insert_un
+  _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_St3mapIS5_PN6JQuick8bindingx13IEventHandlerESt4lessIS5_ESaIS6_IS7_SC_EEEESt10_Select1stISI_ESE_SaISI_EE29_M_get_insert_hi
+  _ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_PN6JQuick8bindingx13IEventHandlerEESt10_Select1stISC_ESt4lessIS5_ESaISC_EE24_M_get_insert_unique_posERS7_
+  _ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPN6JQuick8bindingx13IEventHandlerESt4lessIS5_ESaISt4pairIKS5_S9_EEEixERSD_
+  _ZN6JQuick8bindingx10Expression6createERKNS_4JsonE
+  _ZN6JQuick8bindingx13IEventHandler14bindExpressionERKNS_4JsonEPNS0_10ExpressionERKSt6vectorIS2_SaIS2_EEPNS0_14IEventCallbackE
+  _ZN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEEclEv
+  _ZThn120_N6JQuick8bindingx20BindingXTouchHandlerD1Ev
+  _ZTVN6JQuick8bindingx20BindingXTouchHandlerE
+  _ZN6JQuick8bindingx18AnchorEventHandlerD2Ev
+  _ZThn120_N6JQuick8bindingx20BindingXTouchHandlerD0Ev
+  _ZN6JQuick8bindingx20BindingXTouchHandlerD2Ev
+  _ZN6JQuick8bindingx20BindingXTouchHandlerD1Ev
+  _ZN6JQuick8bindingx20BindingXTouchHandlerD0Ev
+  _ZN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEED2Ev
+  _ZTVN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEEE
+  _ZN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEED1Ev
+  _ZN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEED0Ev
+  _ZN6JQuick8bindingx20BindingXTouchHandlerC2EPNS_10WXInstanceE
+  _ZN6JQuick8bindingx18AnchorEventHandlerC2EPNS_10WXInstanceE
+  _ZN6JQuick4bindIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbENS_2spIS2_EES8_ffbEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESH_RKT0_RKT1_
+  _ZN6JQuick8bindingx20BindingXTouchHandler16fireEventByStateERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffb
+  _ZN6JQuick8bindingx13IEventHandler8callbackERKNS_4JsonEb
+  _ZN6JQuick8bindingx20BindingXTouchHandler7onTouchEPN7greenui4ViewERNS2_11MotionEventE
+  _ZN6JQuick8bindingx13IEventHandler22evaluateExitExpressionERKNS_4JsonE
+  _ZN6JQuick8bindingx13IEventHandler17consumeExpressionERKNS_4JsonE
+  _ZThn120_N6JQuick8bindingx20BindingXTouchHandler7onTouchEPN7greenui4ViewERNS2_11MotionEventE
+  _ZN6JQuick8bindingx20BindingXTouchHandler16onBindExpressionEv
+  _ZN6JQuick8bindingx13IEventHandler16onBindExpressionEv
+  _ZN6JQuick8bindingx20BindingXTouchHandler6onExitERKNS_4JsonE
+  _ZN6JQuick8bindingx13IEventHandler6onExitERKNS_4JsonE
+  _ZN6JQuick8bindingx20BindingXTouchHandler8onEnableEv
+  _ZN6JQuick8bindingx13IEventHandler8onEnableEv
+  _ZN6JQuick8bindingx20BindingXTouchHandler9onDisableEv
+  _ZN6JQuick8bindingx13IEventHandler9onDisableEv
+  _ZTSN6JQuick8bindingx20BindingXTouchHandlerE
+  _ZTIN6JQuick8bindingx20BindingXTouchHandlerE
+  _ZTIN6JQuick8bindingx18AnchorEventHandlerE
+  _ZTSN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEEE
+  _ZTIN6JQuick17BoundFunctionImplINS_15FunctionWrapperIMNS_8bindingx20BindingXTouchHandlerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEffbEEEFvNS_2spIS3_EES9_ffbEEE
+  _ZN6JQuick8bindingx18AnchorEventHandler9bindTokenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN6JQuick8bindingx18AnchorEventHandler12onBindAnchorEPNS_9ComponentE
+  _ZN6JQuick8bindingx8_asArrayERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx10_translateERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx7_matrixERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx6_scaleERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx10ExpressionD2Ev
+  _ZTVN6JQuick8bindingx10ExpressionE
+  _ZN6JQuick8bindingx10ExpressionD1Ev
+  _ZN6JQuick8bindingx10ExpressionD0Ev
+  _ZN6JQuick8bindingx4_absERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_acosERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_cbrtERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_logERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_asinERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_sqrtERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_cosERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_tanERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_ceilERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx6_roundERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_sinERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx6_floorERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_atanERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_expERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_signERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_maxERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_minERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_powERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx6_atan2ERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx4_rgbERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx7_linearERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx11_easeInQuadERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeInCubicERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeOutQuadERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeInQuartERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx11_easeInBackERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx13_easeOutCubicERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeInQuintERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeOutSineERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeOutBackERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeOutCircERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx13_easeOutQuartERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx11_easeInSineERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx11_easeInCircERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx13_easeOutQuintERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeInOutSineERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx5_rgbaERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx11_easeInExpoERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_easeOutExpoERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx15_easeInOutCubicERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeInOutQuadERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx15_easeInOutQuartERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeInOutBackERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx15_easeInOutQuintERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeInOutCircERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeOutBounceERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx13_easeInBounceERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeInOutExpoERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_easeInElasticERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx15_easeOutElasticERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx17_easeInOutElasticERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx16_easeInOutBounceERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx12_cubicBezierERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx14_evaluateColorERKSt6vectorINS_4JsonESaIS2_EE
+  _ZN6JQuick8bindingx13strictlyEqualERKNS_4JsonES3_
+  _ZN6JQuick8bindingx5equalERKNS_4JsonES3_
+  _ZNK6JQuick8bindingx10Expression7executeEPNS_10WXInstanceERKNS_4JsonES6_
+  _ZN6JQuick8bindingx12sJSFunctionsB5cxx11E
+  _ZNK6JQuick8bindingx10Expression7executeEPNS_10WXInstanceERKNS_4JsonE
+  _ZN6JQuick8bindingx22__init_JSFunctions_mapEv
+  _ZN6JQuick8bindingx10ExpressionC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN6JQuick8bindingx10ExpressionC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN6JQuick8bindingx10ExpressionC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_4JsonE
+  _ZN6JQuick8bindingx10ExpressionC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_4JsonE
+  _ZTSN6JQuick8bindingx10ExpressionE
+  _ZTIN6JQuick8bindingx10ExpressionE
+  _ZN6JQuick8bindingx13_ColorUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx13IEventHandler9bindTokenERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN6JQuick8bindingx15_OpacityUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx18_TranslateXUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx18_TranslateYUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx14_ScaleXUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx14_ScaleYUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx14_RotateUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx15_RotateXUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx15_RotateYUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx23_BackgroundColorUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx22_ContentOffsetXUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx22_ContentOffsetYUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx17_TranslateUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx13_ScaleUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx21_ContentOffsetUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx13_WidthUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx14_HeightUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx18_MarginLeftUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx19_MarginRightUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx17_MarginTopUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx20_MarginBottomUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx19_PaddingLeftUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx20_PaddingRightUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx18_PaddingTopUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx21_PaddingBottomUpdaterEPNS_9ComponentERKNS_4JsonES5_
+  _ZN6JQuick8bindingx13IEventHandlerD2Ev

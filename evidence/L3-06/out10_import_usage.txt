@@ -1,0 +1,99 @@
+==== importers of ^snd_pcm_open$  (6 shown)
+  usr/bin/bluealsa-aplay                                                   1  snd_pcm_open
+  usr/lib/alsa-lib/libasound_module_pcm_a52.so                             1  snd_pcm_open
+  usr/lib/libavdevice.so.58.13.100                                         1  snd_pcm_open
+  usr/lib/libfluidsynth.so.3.0.3                                           1  snd_pcm_open
+  usr/lib/libsox.so.3.0.0                                                  1  snd_pcm_open
+  usr/lib/libydhal_devices.so                                              1  snd_pcm_open
+==== importers of ^snd_pcm_(writei|readi)$  (6 shown)
+  usr/bin/bluealsa-aplay                                                   1  snd_pcm_writei
+  usr/lib/alsa-lib/libasound_module_pcm_a52.so                             1  snd_pcm_writei
+  usr/lib/libavdevice.so.58.13.100                                         2  snd_pcm_readi,snd_pcm_writei
+  usr/lib/libfluidsynth.so.3.0.3                                           1  snd_pcm_writei
+  usr/lib/libsox.so.3.0.0                                                  2  snd_pcm_readi,snd_pcm_writei
+  usr/lib/libydhal_devices.so                                              2  snd_pcm_readi,snd_pcm_writei
+==== importers of ^snd_pcm_hw_params$  (6 shown)
+  usr/bin/bluealsa-aplay                                                   1  snd_pcm_hw_params
+  usr/lib/alsa-lib/libasound_module_pcm_a52.so                             1  snd_pcm_hw_params
+  usr/lib/libavdevice.so.58.13.100                                         1  snd_pcm_hw_params
+  usr/lib/libfluidsynth.so.3.0.3                                           1  snd_pcm_hw_params
+  usr/lib/libsox.so.3.0.0                                                  1  snd_pcm_hw_params
+  usr/lib/libydhal_devices.so                                              1  snd_pcm_hw_params
+==== importers of ^snd_ctl_open$  (1 shown)
+  usr/lib/libydhal_devices.so                                              1  snd_ctl_open
+==== importers of ^avcodec_  (5 shown)
+  oem/YoudaoDictPen/output/SoundPlayer                                     8  avcodec_alloc_context3,avcodec_find_decoder,avcodec_flush_buffers,avcodec_free_context,avcodec_open2,avcodec_parameters_to_context
+  usr/lib/alsa-lib/libasound_module_pcm_a52.so                             7  avcodec_alloc_context3,avcodec_close,avcodec_find_encoder,avcodec_find_encoder_by_name,avcodec_open2,avcodec_receive_packet
+  usr/lib/libavdevice.so.58.13.100                                         4  avcodec_descriptor_get,avcodec_descriptor_get_by_name,avcodec_get_name,avcodec_pix_fmt_to_codec_tag
+  usr/lib/libavfilter.so.7.110.100                                         8  avcodec_alloc_context3,avcodec_find_decoder,avcodec_flush_buffers,avcodec_free_context,avcodec_open2,avcodec_parameters_to_context
+  usr/lib/libavformat.so.58.76.100                                        22  avcodec_alloc_context3,avcodec_chroma_pos_to_enum,avcodec_close,avcodec_decode_subtitle2,avcodec_descriptor_get,avcodec_enum_to_chroma_pos
+==== importers of ^avformat_  (3 shown)
+  oem/YoudaoDictPen/output/SoundPlayer                                     6  avformat_alloc_context,avformat_close_input,avformat_find_stream_info,avformat_free_context,avformat_network_init,avformat_open_input
+  usr/lib/libavdevice.so.58.13.100                                         4  avformat_alloc_context,avformat_alloc_output_context2,avformat_free_context,avformat_new_stream
+  usr/lib/libavfilter.so.7.110.100                                         4  avformat_close_input,avformat_find_stream_info,avformat_match_stream_specifier,avformat_open_input
+==== importers of ^swr_  (4 shown)
+  oem/YoudaoDictPen/output/SoundPlayer                                     5  swr_alloc,swr_alloc_set_opts,swr_convert,swr_free,swr_init
+  usr/lib/alsa-lib/libasound_module_rate_lavrate.so                        6  swr_alloc,swr_convert,swr_free,swr_get_delay,swr_init,swr_set_compensation
+  usr/lib/libavcodec.so.58.134.100                                         6  swr_alloc,swr_close,swr_convert,swr_free,swr_init,swr_is_initialized
+  usr/lib/libavfilter.so.7.110.100                                        10  swr_alloc,swr_alloc_set_opts,swr_convert,swr_free,swr_get_class,swr_get_delay
+==== importers of ^sws_  (1 shown)
+  usr/lib/libavfilter.so.7.110.100                                        12  sws_alloc_context,sws_freeContext,sws_getCoefficients,sws_getColorspaceDetails,sws_getContext,sws_get_class
+==== importers of ^opus_  (3 shown)
+  usr/lib/gstreamer-1.0/libgstopus.so                                      9  opus_multistream_decode,opus_multistream_decoder_create,opus_multistream_decoder_ctl,opus_multistream_decoder_destroy,opus_multistream_encode,opus_multistream_encoder_create
+  usr/lib/libavcodec.so.58.134.100                                        12  opus_multistream_decode,opus_multistream_decode_float,opus_multistream_decoder_create,opus_multistream_decoder_ctl,opus_multistream_decoder_destroy,opus_multistream_encode
+  usr/lib/libsndfile.so.1.0.31                                            12  opus_get_version_string,opus_multistream_decode_float,opus_multistream_decoder_create,opus_multistream_decoder_ctl,opus_multistream_decoder_destroy,opus_multistream_encode_float
+==== importers of ^speex_  (4 shown)
+  usr/bin/speexdec                                                        14  speex_bits_destroy,speex_bits_init,speex_bits_read_from,speex_bits_remaining,speex_decode_int,speex_decode_stereo_int
+  usr/bin/speexenc                                                        16  speex_bits_destroy,speex_bits_init,speex_bits_insert_terminator,speex_bits_pack,speex_bits_reset,speex_bits_write
+  usr/lib/gstreamer-1.0/libgstspeex.so                                    28  speex_bits_destroy,speex_bits_init,speex_bits_insert_terminator,speex_bits_nbytes,speex_bits_read_from,speex_bits_remaining
+  usr/lib/libavcodec.so.58.134.100                                        26  speex_bits_destroy,speex_bits_init,speex_bits_nbytes,speex_bits_pack,speex_bits_peek_unsigned,speex_bits_read_from
+==== importers of ^FLAC__stream_(decoder|encoder)_  (6 shown)
+  usr/bin/flac                                                            55  FLAC__stream_decoder_delete,FLAC__stream_decoder_finish,FLAC__stream_decoder_get_decode_position,FLAC__stream_decoder_get_resolved_state_string,FLAC__stream_decoder_get_state,FLAC__stream_decoder_init_file
+  usr/bin/metaflac                                                        10  FLAC__stream_decoder_delete,FLAC__stream_decoder_get_decode_position,FLAC__stream_decoder_get_resolved_state_string,FLAC__stream_decoder_init_file,FLAC__stream_decoder_new,FLAC__stream_decoder_process_until_end_of_metadata
+  usr/lib/gstreamer-1.0/libgstflac.so                                     46  FLAC__stream_decoder_delete,FLAC__stream_decoder_flush,FLAC__stream_decoder_get_state,FLAC__stream_decoder_init_stream,FLAC__stream_decoder_new,FLAC__stream_decoder_process_single
+  usr/lib/libFLAC++.so.6.3.0                                              85  FLAC__stream_decoder_delete,FLAC__stream_decoder_finish,FLAC__stream_decoder_flush,FLAC__stream_decoder_get_bits_per_sample,FLAC__stream_decoder_get_blocksize,FLAC__stream_decoder_get_channel_assignment
+  usr/lib/libsndfile.so.1.0.31                                            20  FLAC__stream_decoder_delete,FLAC__stream_decoder_finish,FLAC__stream_decoder_get_decode_position,FLAC__stream_decoder_get_state,FLAC__stream_decoder_init_stream,FLAC__stream_decoder_new
+  usr/lib/libsox.so.3.0.0                                                 23  FLAC__stream_decoder_delete,FLAC__stream_decoder_finish,FLAC__stream_decoder_get_state,FLAC__stream_decoder_init_stream,FLAC__stream_decoder_new,FLAC__stream_decoder_process_single
+==== importers of ^mad_  (1 shown)
+  usr/lib/libsox.so.3.0.0                                                 17  mad_bit_read,mad_frame_decode,mad_frame_finish,mad_frame_init,mad_header_decode,mad_header_init
+==== importers of ^mpg123_  (0 shown)
+==== importers of ^lame_  (2 shown)
+  usr/lib/libavcodec.so.58.134.100                                        21  lame_close,lame_encode_buffer,lame_encode_buffer_float,lame_encode_buffer_int,lame_encode_flush,lame_get_encoder_delay
+  usr/lib/libsox.so.3.0.0                                                 21  lame_close,lame_encode_buffer_float,lame_encode_flush,lame_get_VBR,lame_get_id3v2_tag,lame_get_lametag_frame
+==== importers of ^sf_  (3 shown)
+  usr/lib/libsox.so.3.0.0                                                  8  sf_close,sf_command,sf_format_check,sf_open_virtual,sf_read_int,sf_seek
+  usr/lib/pulseaudio/libpulsecommon-14.2.so                                9  sf_command,sf_error_number,sf_get_string,sf_readf_float,sf_readf_int,sf_readf_short
+  usr/lib/pulseaudio/libpulsecore-14.2.so                                  4  sf_close,sf_open,sf_open_fd,sf_read_raw
+==== importers of ^vorbis_synthesis$  (3 shown)
+  usr/lib/libavcodec.so.58.134.100                                         1  vorbis_synthesis
+  usr/lib/libsndfile.so.1.0.31                                             1  vorbis_synthesis
+  usr/lib/libvorbisfile.so.3.3.8                                           1  vorbis_synthesis
+==== importers of ^ogg_stream_  (6 shown)
+  usr/bin/speexdec                                                         5  ogg_stream_clear,ogg_stream_init,ogg_stream_packetout,ogg_stream_pagein,ogg_stream_reset_serialno
+  usr/bin/speexenc                                                         5  ogg_stream_clear,ogg_stream_flush,ogg_stream_init,ogg_stream_packetin,ogg_stream_pageout
+  usr/lib/libFLAC.so.8.3.0                                                 8  ogg_stream_clear,ogg_stream_flush,ogg_stream_init,ogg_stream_packetin,ogg_stream_packetout,ogg_stream_pagein
+  usr/lib/libsndfile.so.1.0.31                                            12  ogg_stream_clear,ogg_stream_flush,ogg_stream_flush_fill,ogg_stream_init,ogg_stream_packetin,ogg_stream_packetout
+  usr/lib/libsox.so.3.0.0                                                  5  ogg_stream_clear,ogg_stream_flush,ogg_stream_init,ogg_stream_packetin,ogg_stream_pageout
+  usr/lib/libvorbisfile.so.3.3.8                                           7  ogg_stream_clear,ogg_stream_init,ogg_stream_packetout,ogg_stream_packetpeek,ogg_stream_pagein,ogg_stream_reset
+==== importers of ^sbc_  (1 shown)
+  usr/bin/bluealsa                                                         7  sbc_decode,sbc_encode,sbc_finish,sbc_get_codesize,sbc_get_frame_length,sbc_init_a2dp
+==== importers of ^rockaa_  (5 shown)
+  usr/bin/rockaa_capt                                                      5  rockaa_capt_effect_create,rockaa_capt_effect_destroy,rockaa_capt_effect_process,rockaa_capt_effect_results,rockaa_common_handle_wav
+  usr/bin/rockaa_play                                                      3  rockaa_play_effect_create,rockaa_play_effect_destroy,rockaa_play_effect_process
+  usr/bin/rockaa_sample_capt                                               4  rockaa_capt_effect_create,rockaa_capt_effect_destroy,rockaa_capt_effect_process,rockaa_capt_effect_results
+  usr/bin/rockaa_sample_play                                               3  rockaa_play_effect_create,rockaa_play_effect_destroy,rockaa_play_effect_process
+  usr/lib/alsa-lib/libasound_module_pcm_rockaa.so                          6  rockaa_capt_effect_create,rockaa_capt_effect_destroy,rockaa_capt_effect_process,rockaa_play_effect_create,rockaa_play_effect_destroy,rockaa_play_effect_process
+==== importers of ^rkaudio_  (0 shown)
+==== importers of ^YouDao(Afe|Player)Lim_  (1 shown)
+  oem/YoudaoDictPen/output/SoundPlayer                                     3  YouDaoPlayerLim_Delete,YouDaoPlayerLim_New,YouDaoPlayerLim_Process
+==== importers of ^_ZN13YDALCOMMONAPI  (0 shown)
+==== audio-ish imports of oem/YoudaoDictPen/output/SoundPlayer (46 of 340)
+  YouDaoPlayerLim_Delete, YouDaoPlayerLim_New, YouDaoPlayerLim_Process, av_dict_free, av_dict_get, av_dict_set, av_frame_alloc, av_frame_free, av_free, av_freep, av_get_bytes_per_sample, av_get_default_channel_layout, av_malloc, av_opt_set_int, av_opt_set_sample_fmt, av_packet_alloc, av_packet_free, av_packet_unref, av_read_frame, av_register_all, av_rescale_rnd, av_samples_alloc, av_seek_frame, av_strerror, avcodec_alloc_context3, avcodec_find_decoder, avcodec_flush_buffers, avcodec_free_context, avcodec_open2, avcodec_parameters_to_context, avcodec_receive_frame, avcodec_send_packet, avfilter_register_all, avformat_alloc_context, avformat_close_input, avformat_find_stream_info, avformat_free_context, avformat_network_init, avformat_open_input, avio_alloc_context, avio_context_free, swr_alloc, swr_alloc_set_opts, swr_convert, swr_free, swr_init
+==== audio-ish imports of oem/YoudaoDictPen/output/SoundRecord (0 of 251)
+  
+==== audio-ish imports of usr/lib/libydhal_devices.so (89 of 244)
+  snd_ctl_ascii_elem_id_parse, snd_ctl_ascii_value_parse, snd_ctl_close, snd_ctl_elem_id_clear, snd_ctl_elem_id_free, snd_ctl_elem_id_malloc, snd_ctl_elem_info, snd_ctl_elem_info_clear, snd_ctl_elem_info_free, snd_ctl_elem_info_get_max, snd_ctl_elem_info_get_max64, snd_ctl_elem_info_get_min, snd_ctl_elem_info_get_min64, snd_ctl_elem_info_get_type, snd_ctl_elem_info_malloc, snd_ctl_elem_info_set_id, snd_ctl_elem_read, snd_ctl_elem_value_clear, snd_ctl_elem_value_free, snd_ctl_elem_value_get_boolean, snd_ctl_elem_value_get_byte, snd_ctl_elem_value_get_enumerated, snd_ctl_elem_value_get_integer, snd_ctl_elem_value_get_integer64, snd_ctl_elem_value_malloc, snd_ctl_elem_value_set_boolean, snd_ctl_elem_value_set_byte, snd_ctl_elem_value_set_enumerated, snd_ctl_elem_value_set_id, snd_ctl_elem_value_set_integer, snd_ctl_elem_value_set_integer64, snd_ctl_elem_write, snd_ctl_open, snd_hctl_close, snd_hctl_elem_get_name, snd_hctl_elem_get_numid, snd_hctl_elem_next, snd_hctl_first_elem, snd_hctl_load, snd_hctl_open, snd_pcm_bytes_to_frames, snd_pcm_close, snd_pcm_format_name, snd_pcm_frames_to_bytes, snd_pcm_hw_params, snd_pcm_hw_params_any, snd_pcm_hw_params_can_pause, snd_pcm_hw_params_free, snd_pcm_hw_params_get_buffer_size, snd_pcm_hw_params_get_buffer_time_max, snd_pcm_hw_params_get_channels_max, snd_pcm_hw_params_get_channels_min, snd_pcm_hw_params_get_period_size, snd_pcm_hw_params_get_rate_max, snd_pcm_hw_params_get_rate_min, snd_pcm_hw_params_is_monotonic, snd_pcm_hw_params_malloc, snd_pcm_hw_params_set_access, snd_pcm_hw_params_set_buffer_size_near, snd_pcm_hw_params_set_buffer_time_near, snd_pcm_hw_params_set_channels, snd_pcm_hw_params_set_format, snd_pcm_hw_params_set_period_size_near, snd_pcm_hw_params_set_period_time_near, snd_pcm_hw_params_set_rate_near, snd_pcm_hw_params_test_format, snd_pcm_name, snd_pcm_open, snd_pcm_prepare, snd_pcm_readi, snd_pcm_resume, snd_pcm_state, snd_pcm_state_name, snd_pcm_status, snd_pcm_status_free, snd_pcm_status_get_state, snd_pcm_status_get_trigger_htstamp, snd_pcm_status_malloc, snd_pcm_status_sizeof, snd_pcm_sw_params, snd_pcm_sw_params_current, snd_pcm_sw_params_free, snd_pcm_sw_params_malloc, snd_pcm_sw_params_set_avail_min, snd_pcm_sw_params_set_start_threshold, snd_pcm_sw_params_set_stop_threshold, snd_pcm_wait, snd_pcm_writei, snd_strerror
+==== audio-ish imports of oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so (0 of 77)
+  
+==== audio-ish imports of oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so (0 of 85)
+  

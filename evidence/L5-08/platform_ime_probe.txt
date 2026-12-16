@@ -1,0 +1,47 @@
+usr/lib/libfalcon.so 10559696 96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5
+etc/miniapp/jsapis/libjsapi_export_core.so 1210280 88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535
+etc/miniapp/resources/ime_res/lib64/dict_pinyin.dat 1071858 dc1663160a5312c49300a8149d71e44a305c97a86383eb124e8b2faea4606c90
+etc/miniapp/resources/ime_res/lib/dict_pinyin.dat 180914 714da7c7baab90ae54c244aee794f11b3e063222865eae6a809081b7266bc96f
+NEEDLE /etc/miniapp/resources/ime_res/lib64/dict_pinyin.dat offsets [8759168] count 1
+NEEDLE data/mini_app/user_dict.dat offsets [8759224] count 1
+NEEDLE ime_res/lib/dict_pinyin.dat offsets [] count 0
+--- strings near dict_pinyin.dat (filtered) ---
+   N7greenui11InputMethodE
+   N7greenui15InputMethodImplE
+   N7greenui7IMPanelE
+   N2im13FalconIMPanelE
+   N2im11IMPanelRootE
+   N2im11FalconIMAppE
+   supportChinese
+   im.confirm
+   im.clear
+   im.delete
+   /etc/miniapp/resources/ime_res/lib64/dict_pinyin.dat
+   data/mini_app/user_dict.dat
+   im.searchWord
+   im.searchWord(%s)
+   im.append
+   im.append(%s)
+   N10ime_pinyin12AtomDictBaseE
+   N10ime_pinyin8UserDictE
+   N10ime_pinyin8DictTrieE
+--- dynsym counts ---
+libfalcon dynsym 19831
+  _ZN10ime_pinyin 250
+  ime_pinyin 271
+  _ZN2im13FalconIMPanel 23
+  _ZN2im11IMPanelRoot 6
+  _ZN2im11FalconIMApp 8
+  _ZN7greenui15InputMethodImpl 10
+  _ZN7greenui16InputMethodProxy 14
+  _ZN7greenui19GlobalGesture 7
+libjsapi_export_core dynsym 3192
+  JSGlobalProxy 369
+  JSBrightnessProxy 75
+  JSButtonEventModuleProxy 131
+  JSSoundPlayerProxy 139
+  JSVolumenessProxy 59
+  JSLogManagerProxy 21
+--- libfalcon referenced paths (ime) ---
+   /etc/miniapp/resources/ime_res/lib64/dict_pinyin.dat
+   data/mini_app/user_dict.dat

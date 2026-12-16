@@ -1,0 +1,208 @@
+L5-27 单词本 — 设备只读探针记录（recorded；ssh stdin 脚本；主机名已掩码；wordbook.db 表名用户 tag 已掩码）
+
+=== probe A：安装树/库哈希/db 列表 ===
+== base ==
+total 16
+drwxr-xr-x  4 root root 4096 Nov  9 22:56 .
+drwxr-xr-x 40 root root 4096 Dec 15 10:44 ..
+drwxr-xr-x  6 root root 4096 Nov  9 22:56 b
+drwxr-xr-x  2 root root 4096 Aug  5  2017 data
+== b top ==
+total 1420
+drwxr-xr-x 6 root root   4096 Nov  9 22:56 .
+drwxr-xr-x 4 root root   4096 Nov  9 22:56 ..
+-rw-r--r-- 1 root root  91332 Nov  3 18:34 ApolloPage-42d99b83.js.bin
+-rw-r--r-- 1 root root   3587 Nov  3 18:34 BackToolButton-ce988960.js.bin
+-rw-r--r-- 1 root root  18366 Nov  3 18:34 BasePage-f5d1eb86.js.bin
+-rw-r--r-- 1 root root   8659 Nov  3 18:34 BaseToolIcon-67a19915.js.bin
+-rw-r--r-- 1 root root   6100 Nov  3 18:34 Button-b0bf1778.js.bin
+-rw-r--r-- 1 root root  35808 Nov  3 18:34 DataLoadingComponent-03cddddf.js.bin
+-rw-r--r-- 1 root root  17617 Nov  3 18:34 Dialog-98417fcf.js.bin
+-rw-r--r-- 1 root root   7985 Nov  3 18:34 DialogCloseToolButton-07b6f4d9.js.bin
+-rw-r--r-- 1 root root   2908 Nov  3 18:34 LoadingIcon-f3c58859.js.bin
+-rw-r--r-- 1 root root  14043 Nov  3 18:34 NetworkFailed-2161b68f.js.bin
+-rw-r--r-- 1 root root   9927 Nov  3 18:34 NetworkFailed-3cf5f0d0.js.bin
+-rw-r--r-- 1 root root    992 Nov  3 18:34 SettingTwoToolButton-42b26989.js.bin
+-rw-r--r-- 1 root root    839 Nov  3 18:34 SettingTwoToolButton-4350b90f.js.bin
+-rw-r--r-- 1 root root  20401 Nov  3 18:34 Switch-25374e8e.js.bin
+-rw-r--r-- 1 root root  11521 Nov  3 18:34 TabButtonsView-0824a10f.js.bin
+-rw-r--r-- 1 root root   9780 Nov  3 18:34 TabButtonsView-dd7e10a2.js.bin
+-rw-r--r-- 1 root root   1174 Nov  3 18:34 VerticalScroller-b12bc6f4.js.bin
+-rw-r--r-- 1 root root  67896 Nov  3 18:34 WordBookCard-75520a51.js.bin
+-rw-r--r-- 1 root root  25188 Nov  3 18:34 WordBookCard-b3fe179a.js.bin
+-rw-r--r-- 1 root root   4203 Nov  3 18:34 WordBookModeSwitchButton-a416943a.js.bin
+-rw-r--r-- 1 root root   7990 Nov  3 18:34 WordBookModeSwitchButton-b4a6c6f8.js.bin
+-rw-r--r-- 1 root root  35740 Nov  3 18:34 WordBookSettingDialog-599dec27.js.bin
+-rw-r--r-- 1 root root  52115 Nov  3 18:34 WordBookSettingDialog-5f75c335.js.bin
+-rw-r--r-- 1 root root  29064 Nov  3 18:34 WordBookSettingDialog-f421f4bb.js.bin
+-rw-r--r-- 1 root root  18173 Nov  3 18:34 WordItem-d5d9d56a.js.bin
+-rw-r--r-- 1 root root  69174 Nov  3 18:34 Y03Page-fa64fcc8.js.bin
+-rw-r--r-- 1 root root  75367 Nov  3 18:34 aplloSetting.js.bin
+-rw-r--r-- 1 root root 220018 Nov  3 18:34 apolloIndex-351c02cd.js.bin
+-rw-r--r-- 1 root root  62053 Nov  3 18:34 app.js.bin
+-rw-r--r-- 1 root root  12775 Nov  3 18:34 app_icon.png
+drwxr-xr-x 3 root root   4096 Nov  9 22:56 assets
+-rw-r--r-- 1 root root    177 Nov  3 18:34 background_y05-37d881b5.js.bin
+-rw-r--r-- 1 root root    109 Nov  3 18:34 bg-y06-d3d0391c.js.bin
+-rw-r--r-- 1 root root    179 Nov  3 18:34 brightnessManager-8c4ec41f.js.bin
+-rw-r--r-- 1 root root    183 Nov  3 18:34 buttonEventManager-acde0c27.js.bin
+-rw-r--r-- 1 root root   4800 Nov  3 18:34 dataloading-0bf4e1af.js.bin
+-rw-r--r-- 1 root root    110 Nov  3 18:34 default-27649e0a.js.bin
+-rw-r--r-- 1 root root    156 Nov  3 18:34 globalManager-3d6cf71e.js.bin
+drwxr-xr-x 2 root root  12288 Nov  9 22:56 images
+-rw-r--r-- 1 root root   3377 Nov  3 18:34 index-3244a59e.js.bin
+-rw-r--r-- 1 root root  32244 Nov  3 18:34 index-478ec414.js.bin
+-rw-r--r-- 1 root root   1546 Nov  3 18:34 index.js.bin
+drwxr-xr-x 2 root root   4096 Nov  9 22:56 libs
+-rw-r--r-- 1 root root    165 Nov  3 18:34 logManager-2eb961c4.js.bin
+-rw-r--r-- 1 root root   7894 Nov  3 18:34 lookupServiceManager-112dc69e.js.bin
+-rw-r--r-- 1 root root  22262 Nov  3 18:34 manifest.json
+-rw-r--r-- 1 root root    345 Nov  3 18:34 page.js.bin
+-rw-r--r-- 1 root root  76931 Nov  3 18:34 pdfPreview.js.bin
+drwxr-xr-x 2 root root   4096 Nov  9 22:56 services
+-rw-r--r-- 1 root root    177 Nov  3 18:34 setting_button-6ded78d8.js.bin
+-rw-r--r-- 1 root root  10585 Nov  3 18:34 share.js.bin
+-rw-r--r-- 1 root root   1560 Nov  3 18:34 simulator.js.bin
+-rw-r--r-- 1 root root    183 Nov  3 18:34 soundPlayerManager-a18b95e5.js.bin
+-rw-r--r-- 1 root root   7080 Nov  3 18:34 userCenterManager-529a8dce.js.bin
+-rw-r--r-- 1 root root    109 Nov  3 18:34 wb_fav-27fa3208.js.bin
+-rw-r--r-- 1 root root    233 Nov  3 18:34 wb_syncing-6e8f6b1d.js.bin
+-rw-r--r-- 1 root root  40718 Nov  3 18:34 wordItem-1596dc4a.js.bin
+-rw-r--r-- 1 root root   8735 Nov  3 18:34 wordbookManager-ce913ce5.js.bin
+-rw-r--r-- 1 root root  73923 Nov  3 18:34 y03Index-bdaa06c4.js.bin
+-rw-r--r-- 1 root root  49365 Nov  3 18:34 y06Index-5314e868.js.bin
+== b counts ==
+172
+5804	/userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b
+5477665	/userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b
+== b groups ==
+images 103
+assets 10
+libs 2
+services 1
+== md5 ==
+847f9a4e34a5a5c5f5340d728b471480  /userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b/manifest.json
+1c422ab709e776af9c8c4642fb2f224c  /userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b/app.js.bin
+b9ae0ca23023782f8404160342d2ef1f  /userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b/services/wordbook.js.bin
+== libs ==
+total 1272
+drwxr-xr-x 2 root root   4096 Nov  9 22:56 .
+drwxr-xr-x 6 root root   4096 Nov  9 22:56 ..
+-rw-r--r-- 1 root root 826584 Nov  9 22:56 libbusiness_wordbook_2113184942.so
+-rw-r--r-- 1 root root 462976 Nov  9 22:56 libjsapi_wordbook_2113184942.so
+390e2f8a202055bf3f6eecd58c426679  /userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b/libs/libbusiness_wordbook_2113184942.so
+2b52a13f5c1916fc756cddbe506c0b60  /userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b/libs/libjsapi_wordbook_2113184942.so
+== version ==
+== jsapi_dump ==
+-rw-r--r-- 1 root root 462976 Dec 15 18:11 /userdisk/jsapi_dump/8080212246010681__libjsapi_wordbook_2113184942.so
+2b52a13f5c1916fc756cddbe506c0b60  /userdisk/jsapi_dump/8080212246010681__libjsapi_wordbook_2113184942.so
+== data dirs ==
+total 8
+drwxr-xr-x 2 root root 4096 Aug  5  2017 .
+drwxr-xr-x 4 root root 4096 Nov  9 22:56 ..
+== global databases ==
+-rw-r--r-- 1 root root 188416 Dec 11 00:04 /userdisk/database/wordbook.db
+== wordbook.db tables ==
+table_scanInfo_InvalidId                        
+table_scanInfo_urs<redacted>
+table_syncInfo_InvalidId                        
+table_syncInfo_urs<redacted>
+table_wordbook_InvalidId                        
+== wordbook.db schema (names redacted manually later) ==
+CREATE TABLE table_wordbook_InvalidId( word VARCHAR(2048),translate TEXT,dict_type SMALLINT,src_lang VARCHAR(16),dst_lang VARCHAR(16),wordgroup_type TINYINT,lang_type TINYINT,item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,example TEXT,primary key (word, src_lang, dst_lang));
+CREATE TABLE table_syncInfo_InvalidId( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);
+CREATE TABLE table_scanInfo_InvalidId( date CHAR(16) PRIMARY KEY,num INTEGER DEFAULT 0,timestamp INTEGER);
+CREATE TABLE table_wordbook_urs<redacted>( word VARCHAR(2048),translate TEXT,dict_type SMALLINT,src_lang VARCHAR(16),dst_lang VARCHAR(16),wordgroup_type TINYINT,lang_type TINYINT,item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,example TEXT,primary key (word, src_lang, dst_lang));
+CREATE TABLE table_syncInfo_urs<redacted>( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);
+CREATE TABLE table_scanInfo_urs<redacted>( date CHAR(16) PRIMARY KEY,num INTEGER DEFAULT 0,timestamp INTEGER);
+== maps miniapp ==
+pid=260
+/etc/miniapp/jsapis/libjsapi_export_core.so
+/etc/miniapp/messageknife/libgetdevicename.so
+/oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+/oem/YoudaoDictPen/output/libs/libbf.so
+/oem/YoudaoDictPen/output/libs/libcpr.so
+/oem/YoudaoDictPen/output/libs/libfuzzy_search.so
+/oem/YoudaoDictPen/output/libs/libmini-llm.so
+/oem/YoudaoDictPen/output/libs/libmini-nmt.so
+/oem/YoudaoDictPen/output/libs/libopencc.so
+/oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libqwen2translate.so
+/oem/YoudaoDictPen/output/libs/librknnrt.so
+/oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_controls.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_dict.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_log.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+/oem/YoudaoDictPen/output/libs/libyddal_business.so
+/oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so
+/oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so
+== logs ==
+total 15213
+drwxr-xr-x  2 root root    1024 Dec 16 08:08 .
+drwxr-xr-x 12 root root    1024 Dec 15 10:13 ..
+-rw-r--r--  1 root root    4047 Dec 16 08:08 Capframe_20261216_080834.log
+-rw-r--r--  1 root root  804912 Dec 16 10:03 DictPen_20261216_080833.log
+-rw-r--r--  1 root root    2756 Dec 16 08:08 ResourceManager.log
+-rw-r--r--  1 root root   26615 Dec 16 08:38 SoundPlayer.log
+-rw-r--r--  1 root root    8387 Dec 16 08:38 SoundRecord.log
+-rw-r--r--  1 root root   43387 Dec 16 10:02 UserAction.log
+-rw-r--r--  1 root root 1228857 Dec 16 07:44 UserAction.log.0
+DONE
+
+
+=== probe B：运行期 maps / 日志引用 / 数据目录 ===
+== proc maps wordbook ==
+pid=260
+== logs referencing appid ==
+/userdata/applog/DictPen_20261216_080833.log
+/userdata/applog/YD_PEN_APP.log
+11
+== logs wordbook service lines (bounded) ==
+== data dir emptiness ==
+0
+== /userdisk/miniapp/data ? ==
+total 16
+drwxr-xr-x 4 root root 4096 Feb 24  2026 .
+drwxr-xr-x 3 root root 4096 Feb 24  2026 ..
+drwxr-xr-x 3 root root 4096 Feb 24  2026 8001654057944134
+drwxr-xr-x 3 root root 4096 Feb 24  2026 8080292001695606
+== wordbook.db pragma user_version/schema_version ==
+0
+12
+== dump appid names from xml? skip ==
+DONE
+
+
+=== probe C：日志中 appid 行（截断 220 字符） ===
+782:12-16 08:08:39.816093 WARN   260:545091480832 [APP_UPD] API [getUpdateInfo] called with appid [8080212246010681]
+838:12-16 08:08:39.819694 WARN   260:547541216512 [APP_UPD] [8080212246010681] markCheckPending
+839:12-16 08:08:39.819729 WARN   260:547541216512 [APP_UPD] [8080212246010681] doGlobalCb: 101 to 1 cbs
+960:12-16 08:08:39.950715 WARN   260:545125297408 [APP_UPD] Do checking appid[8080212246010681] oldversion(2.8.11)
+968:12-16 08:08:39.951141 WARN   260:545125297408 [YAppUpdaterModule] [appUpdateInfoCallback] appUpdateInfoCallback request: params=[{"appId": "8080212693101341", "curAppVersion": "2.8.10"}, {"appId": "8080212680903142",
+1034:12-16 08:08:40.071690 WARN   260:545678552320 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== 0cprRes.text={"code":0,"data":{"app":[{"appId":"8080212693101341","env":"release","rollingBack":4
+1035:12-16 08:08:40.071895 WARN   260:545678552320 [YAppUpdaterModule] [operator()] appUpdateInfoCallback=request=finish== send params str={"code":0,"params":{"app":[{"appId":"8080212693101341","env":"release","rollingBa
+1040:12-16 08:08:40.072251 WARN   260:545678552320 [APP_UPD] appid 8080212246010681 no updates, rbCode: 407
+1055:12-16 08:08:40.072839 WARN   260:547541216512 [APP_UPD] [8080212246010681] markUpToDate
+1056:12-16 08:08:40.072879 WARN   260:547541216512 [APP_UPD] [8080212246010681] doUpdateInfoCb: to 1 cbs
+1057:12-16 08:08:40.072943 WARN   260:547541216512 [APP_UPD] [8080212246010681] doGlobalCb: 103 to 1 cbs
+--- YD_PEN_APP ---
+1510:Dec 16 08:08:39 <pen-host> local7.warn miniapp[260]: 260:545091480832 [APP_UPD] API [getUpdateInfo] called with appid [8080212246010681]
+1566:Dec 16 08:08:39 <pen-host> local7.warn miniapp[260]: 260:547541216512 [APP_UPD] [8080212246010681] markCheckPending
+1567:Dec 16 08:08:39 <pen-host> local7.warn miniapp[260]: 260:547541216512 [APP_UPD] [8080212246010681] doGlobalCb: 101 to 1 cbs
+1671:Dec 16 08:08:39 <pen-host> local7.warn miniapp[260]: 260:545125297408 [APP_UPD] Do checking appid[8080212246010681] oldversion(2.8.11)
+1745:Dec 16 08:08:40 <pen-host> local7.warn miniapp[260]: 260:545678552320 [APP_UPD] appid 8080212246010681 no updates, rbCode: 407
+1760:Dec 16 08:08:40 <pen-host> local7.warn miniapp[260]: 260:547541216512 [APP_UPD] [8080212246010681] markUpToDate
+1761:Dec 16 08:08:40 <pen-host> local7.warn miniapp[260]: 260:547541216512 [APP_UPD] [8080212246010681] doUpdateInfoCb: to 1 cbs
+1762:Dec 16 08:08:40 <pen-host> local7.warn miniapp[260]: 260:547541216512 [APP_UPD] [8080212246010681] doGlobalCb: 103 to 1 cbs
+DONE

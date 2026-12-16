@@ -1,0 +1,361 @@
+{
+ "bucket": "L5-11",
+ "title": "家长管控",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001671616562847",
+  "preset_amr": "oem/secondary/etc/miniapp/resources/presetpkgs/8001671616562847.amr",
+  "installed_tree": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001671616562847/b"
+ },
+ "redaction": [
+  "不含完整 SN / 设备名 / 用户标识前缀",
+  "不含本机绝对路径与盘符路径；脚本用 __dirname",
+  "不含 pen-ip 与构建机路径（已替换为占位）",
+  ".so 内 3 条 key= 签名盐值已脱敏为 key=<redacted>",
+  "数据库只取 schema/pragma/行数，不取行内容"
+ ],
+ "entries": [
+  {
+   "alias": "L5-11#1",
+   "eid": "E-8acf2aaeb597",
+   "file": "evidence/L5-11/atom_tables.json",
+   "bytes": 18836,
+   "sha256": "8acf2aaeb597970e46613428347f0151a3ea6236eb20e869f35642b6e8372cf6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "4 个 js.bin 的 QuickJS 原子表（50/56/64/209，合计 379 atom，宽字符 0）"
+  },
+  {
+   "alias": "L5-11#2",
+   "eid": "E-7779d2bfed60",
+   "file": "evidence/L5-11/depgraph.json",
+   "bytes": 1218,
+   "sha256": "7779d2bfed60f3684a73c403278d1b8699ed6854711080274d944cd86f0a9d36",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：4 节点 / 0 边 / 4 根 / 0 悬空；app.js pages 与 services 注册"
+  },
+  {
+   "alias": "L5-11#3",
+   "eid": "E-2f4f232fbaf7",
+   "file": "evidence/L5-11/elf_report.json",
+   "bytes": 537290,
+   "sha256": "2f4f232fbaf75807f23d41ef35edcd5a80514c6c4af1bca1a94f1c3137d0a02b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF64 全量解析：头/section/DT_NEEDED/dynsym/导入/JS*Proxy；构建 RPATH 已脱敏"
+  },
+  {
+   "alias": "L5-11#4",
+   "eid": "E-b4d00a169a93",
+   "file": "evidence/L5-11/so_symbols.json",
+   "bytes": 30366,
+   "sha256": "b4d00a169a93b19e3280c6025f1aba4466a34e6a923e34410b0403e366b87d52",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "导出符号按类分组（YDALAPI::YParentControlPrivate 40、YParentControlModule 23、YPARENTCONTROLCOMMON 6 等）"
+  },
+  {
+   "alias": "L5-11#5",
+   "eid": "E-3219379a63d0",
+   "file": "evidence/L5-11/jsapi_class_symbols.json",
+   "bytes": 3077,
+   "sha256": "3219379a63d080242070050f8b862c5800aa8000ff55be1a8a78a0fd320fc358",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSParentControlProxy 类符号 26 个（构造/析构 + 12 JS 方法 + 7 信号处理器 + 2 生命周期）"
+  },
+  {
+   "alias": "L5-11#6",
+   "eid": "E-71ae8dfbc154",
+   "file": "evidence/L5-11/so_strings.json",
+   "bytes": 245329,
+   "sha256": "71ae8dfbc154b74b238df8df0b69c2286376751a98eddfe3bc6b775a88d107e4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 可读 ASCII 串（已剔除构建路径与 3 条 key= 值）"
+  },
+  {
+   "alias": "L5-11#7",
+   "eid": "E-2b2bbcff2808",
+   "file": "evidence/L5-11/so_literals.txt",
+   "bytes": 15300,
+   "sha256": "2b2bbcff2808fed5b1f5d2fe0d3356840ab8e4cc572d825e9fdcdfd66c961708",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "精选字面量：URL、API、DDL、日志、字段名（已脱敏）"
+  },
+  {
+   "alias": "L5-11#8",
+   "eid": "E-637c8c8dd6d3",
+   "file": "evidence/L5-11/app_audit.json",
+   "bytes": 5739,
+   "sha256": "637c8c8dd6d3975bcb73b30101197de28327cf1e99a9523ba7fc5acf3b9b657d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".amr 哈希、manifest 字段、cert 6 条重算、已安装 b/ 树 md5/size 对账"
+  },
+  {
+   "alias": "L5-11#9",
+   "eid": "E-b0aa10d29d3b",
+   "file": "evidence/L5-11/app_stats.json",
+   "bytes": 6111,
+   "sha256": "b0aa10d29d3b1fc2f4e6900ec7b8fbe243bf55c5402d22b42d46a1a6afd7d5fb",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本桶计数汇总（数字口径来源）"
+  },
+  {
+   "alias": "L5-11#10",
+   "eid": "E-a65da909398f",
+   "file": "evidence/L5-11/cross_app_usage.json",
+   "bytes": 7574,
+   "sha256": "a65da909398f2d3208f4b5e0956f4067f7b8e7a91043365447cf975415073366",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "同批已有卡桶的 atom_tables 中 parentcontrol 词法命中（读时点）"
+  },
+  {
+   "alias": "L5-11#11",
+   "eid": "E-84f0557cdeeb",
+   "file": "evidence/L5-11/device_tree.txt",
+   "bytes": 2940,
+   "sha256": "84f0557cdeeb926bb9e2f1df1ad50155cc9236b1ab80d12ddd4802f8eb691e5e",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读安装树探针输出（b/ 目录、data 空目录、miniapp 进程）"
+  },
+  {
+   "alias": "L5-11#12",
+   "eid": "E-ef0ea6e38117",
+   "file": "evidence/L5-11/device_installed.txt",
+   "bytes": 2244,
+   "sha256": "ef0ea6e381179b45fa85c903aa2e5c581d5abd16ac997e44cf462cb3225719d5",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备 md5sum/size 探针输出（4 js.bin+manifest 与 .amr 同 md5，.so 摊平改名）"
+  },
+  {
+   "alias": "L5-11#13",
+   "eid": "E-211b76e80bf1",
+   "file": "evidence/L5-11/device_live.txt",
+   "bytes": 1133,
+   "sha256": "211b76e80bf1519b310cf989b91188bbedc7cd616cddd4cd8ab61fde61cc4c0e",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "miniapp maps 含两个 parentcontrol .so；applog 目录规模"
+  },
+  {
+   "alias": "L5-11#14",
+   "eid": "E-73792e8064cf",
+   "file": "evidence/L5-11/device_dbschema.txt",
+   "bytes": 1022,
+   "sha256": "73792e8064cff3f021e35e3a02c0f85ed51bcaea9895e80fcb2c63af013ab632",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "parentcontrol.db / studytimespan.db 的 sqlite schema 与 pragma（不含行内容）"
+  },
+  {
+   "alias": "L5-11#15",
+   "eid": "E-121b78575ac9",
+   "file": "evidence/L5-11/device_dbcounts.txt",
+   "bytes": 827,
+   "sha256": "121b78575ac9aa61a229137a66b7c858dacab2c573e7b3e7fdef87d3e1993a83",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "表行数（24 / 1）、YD_PEN_APP.log 命中数 22 与脱敏摘录"
+  },
+  {
+   "alias": "L5-11#16",
+   "eid": "E-a598e09e69d2",
+   "file": "evidence/L5-11/device_logs.txt",
+   "bytes": 3152,
+   "sha256": "a598e09e69d27bf36c4e9c642b80c2b9b7bbecba66d3e6bdcd269a4c78f7787c",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "YD_PEN_APP.log 中 parentcontrol 22 条命中摘录（设备名/用户前缀已脱敏）"
+  },
+  {
+   "alias": "L5-11#17",
+   "eid": "E-c543a722e144",
+   "file": "evidence/L5-11/README.md",
+   "bytes": 5259,
+   "sha256": "c543a722e1444d43634c44478bfca4904aaeea9122ed65d3278e917c2c62ad08",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现步骤、脱敏与局限"
+  },
+  {
+   "alias": "L5-11#18",
+   "eid": "E-697f5deb6f1e",
+   "file": "scripts/parse_atoms.js",
+   "bytes": 1661,
+   "sha256": "697f5deb6f1e2ad2910341859f86a5f15c868594884ff18453ed4ee07ea3600a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS atom 表解析器（ver1 + leb128）"
+  },
+  {
+   "alias": "L5-11#19",
+   "eid": "E-7210a3c5e249",
+   "file": "scripts/depgraph.js",
+   "bytes": 1745,
+   "sha256": "7210a3c5e249418a1ce3e59d0c7f52d208ac05f8ab56a99a7cf6538dd4ebedad",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 边重建与 pages/services 提取"
+  },
+  {
+   "alias": "L5-11#20",
+   "eid": "E-d4b77a667db8",
+   "file": "scripts/elf_dump.js",
+   "bytes": 5632,
+   "sha256": "d4b77a667db87da25fe70eb38c79a3748b183af840920bc1d205ca642c4da2ef",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ELF64 解析器（dynsym/DT_NEEDED/JS*Proxy；RPATH 脱敏）"
+  },
+  {
+   "alias": "L5-11#21",
+   "eid": "E-528487d517b2",
+   "file": "scripts/symbols_scan.js",
+   "bytes": 1400,
+   "sha256": "528487d517b2ab845144faffe122ac53dfeea645a6dd0e51833ba151fe5fa568",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "导出符号按类分组"
+  },
+  {
+   "alias": "L5-11#22",
+   "eid": "E-f68d46146464",
+   "file": "scripts/api_table.js",
+   "bytes": 1051,
+   "sha256": "f68d4614646444e71c4aff01ff401ed5e7de9cd38af82b86a2e61b209816546c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSParentControlProxy 成员符号抽取"
+  },
+  {
+   "alias": "L5-11#23",
+   "eid": "E-367adca3c46c",
+   "file": "scripts/strings_scan.js",
+   "bytes": 1621,
+   "sha256": "367adca3c46cefa23591df9caa7f79f200208ebed69e6b3916e2f19b1f774a25",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "字符串扫描 + key=/构建路径脱敏"
+  },
+  {
+   "alias": "L5-11#24",
+   "eid": "E-d6fedec71892",
+   "file": "scripts/literals_curated.js",
+   "bytes": 804,
+   "sha256": "d6fedec7189214d08fd21501d388228cf2092b5f4b75b574a279d0ba2c752f0a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "精选字面量输出"
+  },
+  {
+   "alias": "L5-11#25",
+   "eid": "E-72cee6a70e74",
+   "file": "scripts/build_audit.js",
+   "bytes": 3859,
+   "sha256": "72cee6a70e740fd044c022ddca4e54510da6e800e74b16f35e1d5b637c43df3e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/已安装树对账"
+  },
+  {
+   "alias": "L5-11#26",
+   "eid": "E-af0abc8b404a",
+   "file": "scripts/build_stats.js",
+   "bytes": 5158,
+   "sha256": "af0abc8b404a935cea1b15677e8722c7dc65006a2ea0edafb94cc9097b7147b5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "计数汇总"
+  },
+  {
+   "alias": "L5-11#27",
+   "eid": "E-fd239734b79b",
+   "file": "scripts/cross_app_usage.js",
+   "bytes": 2795,
+   "sha256": "fd239734b79b6f055d371e97fcfda778c327e1f8c5907246d3f49667424355b3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "同批桶词法引用汇总"
+  },
+  {
+   "alias": "L5-11#28",
+   "eid": "E-04a0f1f9416c",
+   "file": "scripts/build_manifest.js",
+   "bytes": 4529,
+   "sha256": "04a0f1f9416c297a17b777604feb05a71a287c32d014d935b7e2e135f4f927c2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本 manifest 生成器"
+  },
+  {
+   "alias": "L5-11#29",
+   "eid": "E-3e2fcac49714",
+   "file": "scripts/probe_pen.sh",
+   "bytes": 731,
+   "sha256": "3e2fcac497149cbeec07032504d73fa83db73c283761ddee84dca1988ab69890",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备安装树只读探针（ssh stdin）"
+  },
+  {
+   "alias": "L5-11#30",
+   "eid": "E-f9380169934b",
+   "file": "scripts/probe_md5.sh",
+   "bytes": 595,
+   "sha256": "f9380169934bd955a436ff95758f83d9757952e8c97f9d115585555ceeb4c83b",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备 md5sum/size 只读探针"
+  },
+  {
+   "alias": "L5-11#31",
+   "eid": "E-e4b5d60a4c2d",
+   "file": "scripts/probe_live.sh",
+   "bytes": 410,
+   "sha256": "e4b5d60a4c2d2b957573780cf6894c3079e2a2870284a34b69a04cbfab72aca4",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "miniapp maps/applog 只读探针"
+  },
+  {
+   "alias": "L5-11#32",
+   "eid": "E-a1f8af8b0a56",
+   "file": "scripts/probe_dbschema.sh",
+   "bytes": 923,
+   "sha256": "a1f8af8b0a567439799960a52558f55403b2a95dd5dcc3b6ddc59b7bf1f65697",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "sqlite schema 只读探针"
+  },
+  {
+   "alias": "L5-11#33",
+   "eid": "E-fe6bfdaff2d5",
+   "file": "scripts/probe_dbcounts.sh",
+   "bytes": 436,
+   "sha256": "fe6bfdaff2d5a0db6844589d7ebe3a8c36b0f34815629a886e076fa855ac9876",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "表行数与日志命中只读探针"
+  },
+  {
+   "alias": "L5-11#34",
+   "eid": "E-84415d1a2e6d",
+   "file": "scripts/probe_logs.sh",
+   "bytes": 111,
+   "sha256": "84415d1a2e6dcb82e8c0584ad84b50769ca78aa43d804ce861a1342c9ac1c883",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "YD_PEN_APP.log parentcontrol 行只读摘录"
+  }
+ ]
+}

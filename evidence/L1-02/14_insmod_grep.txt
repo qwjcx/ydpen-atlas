@@ -1,0 +1,80 @@
+etc/init.d/S01systeminit:610:        # insmod early driver
+etc/init.d/S01systeminit:612:		insmod hynitron_touch.ko &
+etc/init.d/S01systeminit:613:		insmod dw9714.ko &
+etc/init.d/S01systeminit:614:		insmod gc05a2.ko &
+etc/init.d/S01systeminit:645:        # insmod wifi
+usr/bin/npu_init:5:		printf "insmod NPU modules: "
+usr/bin/npu_init:6:		insmod /lib/modules/rknpu.ko
+usr/bin/npu_init:14:		rmmod /lib/modules/rknpu.ko
+usr/bin/bt_init.sh:48:		insmod /usr/lib/modules/hci_uart.ko
+usr/bin/bt_init.sh:85:		rmmod hci_uart
+usr/bin/bt_init.sh:138:		#insmod /lib/modules/hci_uart.ko
+usr/bin/bt_init.sh:139:		insmod /usr/bin/hci_uart.ko
+usr/bin/bt_init.sh:169:		#insmod /lib/modules/hci_uart.ko
+usr/bin/bt_init.sh:170:		insmod /usr/bin/hci_uart.ko
+usr/bin/bt_init.sh:217:			insmod /system/lib/modules/hci_uart.ko
+usr/bin/system_post_wakeup:9:			insmod /vendor/lib/modules/8723ds.ko
+usr/bin/system_post_wakeup:15:			insmod /system/lib/modules/8723ds.ko
+usr/bin/system_post_wakeup:52:			insmod /lib/modules/8723ds.ko
+usr/bin/system_post_wakeup:89:			insmod /system/lib/modules/8723ds.ko
+usr/bin/system_post_wakeup:126:			insmod /system/lib/modules/8723ds.ko
+usr/bin/load_module.sh:5:insmod hynitron_touch.ko
+usr/bin/load_module.sh:6:insmod rk817_battery.ko
+usr/bin/load_module.sh:7:insmod rk817_charger.ko
+usr/bin/load_module.sh:8:insmod rk_fiq_debugger.ko
+usr/bin/load_module.sh:9:insmod typec.ko
+usr/bin/load_module.sh:11:insmod rfkill.ko
+usr/bin/load_module.sh:12:insmod rfkill-rk.ko
+usr/bin/load_module.sh:13:insmod bluetooth.ko
+usr/bin/load_module.sh:14:insmod rfcomm.ko
+usr/bin/load_module.sh:15:insmod cfg80211.ko
+usr/bin/load_module.sh:16:insmod libarc4.ko
+usr/bin/load_module.sh:17:insmod mac80211.ko
+usr/bin/load_module.sh:18:insmod video_rkcif.ko
+usr/bin/load_module.sh:19:insmod video_rkisp.ko
+usr/bin/load_module.sh:21:insmod usbcore.ko
+usr/bin/load_module.sh:22:insmod udc-core.ko
+usr/bin/load_module.sh:23:insmod libcomposite.ko
+usr/bin/load_module.sh:24:insmod usb_f_fs.ko
+usr/bin/load_module.sh:25:insmod typec.ko
+usr/bin/load_module.sh:26:insmod typec_displayport.ko
+usr/bin/load_module.sh:27:insmod roles.ko
+usr/bin/load_module.sh:28:insmod tcpm.ko
+usr/bin/load_module.sh:29:insmod tcpci.ko
+usr/bin/load_module.sh:30:insmod tcpci_husb311.ko
+usr/bin/load_module.sh:31:insmod tcpci_core_cc.ko
+usr/bin/load_module.sh:32:insmod tcpc_husb320_cc.ko
+usr/bin/load_module.sh:33:insmod husb320.ko
+usr/bin/load_module.sh:34:insmod snd-hwdep.ko
+usr/bin/load_module.sh:35:insmod snd-rawmidi.ko
+usr/bin/load_module.sh:36:insmod snd-seq-midi-event.ko
+usr/bin/load_module.sh:37:insmod snd-seq-midi.ko
+usr/bin/load_module.sh:38:insmod snd-usbmidi-lib.ko
+usr/bin/load_module.sh:39:insmod snd-usb-audio.ko
+usr/bin/load_module.sh:40:insmod usb_f_mtp.ko
+usr/bin/load_module.sh:41:insmod usb_f_uvc.ko
+usr/bin/load_module.sh:42:insmod gspca_main.ko
+usr/bin/load_module.sh:43:insmod dwc3.ko
+usr/bin/load_module.sh:44:insmod dwc3-of-simple.ko
+usr/bin/load_module.sh:45:insmod usbhid.ko
+usr/bin/load_module.sh:46:insmod usbmon.ko
+usr/bin/load_module.sh:47:insmod uvcvideo.ko
+usr/bin/load_module.sh:48:insmod xhci-hcd.ko
+usr/bin/load_module.sh:49:insmod xhci-plat-hcd.ko
+usr/bin/load_module.sh:50:insmod usb_device_notify.ko
+usr/bin/load_module.sh:52:insmod hci_uart.ko
+usr/bin/load_module.sh:53:insmod rk_vcodec.ko
+usr/bin/load_module.sh:54:insmod rga3.ko
+usr/bin/load_module.sh:55:insmod dio4480.ko
+usr/bin/load_module.sh:58:insmod snd-soc-rockchip-sai.ko
+usr/bin/load_module.sh:59:insmod snd-soc-rockchip-multicodecs.ko
+usr/bin/load_module.sh:60:insmod snd-soc-aw883xx.ko
+usr/bin/load_module.sh:61:insmod rknpu.ko
+usr/bin/load_module.sh:62:insmod sc7a20_i2c.ko
+usr/bin/load_module.sh:63:insmod led_control.ko
+usr/bin/load_module.sh:64:insmod rockchip_saradc.ko
+usr/bin/load_module.sh:66:insmod gs-da267.ko
+usr/bin/load_module.sh:67:insmod fake_keys.ko
+usr/bin/runBluez:34:	insmod /lib/modules/rfcomm.ko
+usr/bin/runBluez:35:	insmod /lib/modules/skwbt.ko
+usr/bin/runBluez:49:	insmod /system/lib/modules/rfcomm.ko

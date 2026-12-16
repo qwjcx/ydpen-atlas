@@ -1,0 +1,926 @@
+########## configs directory listing
+<rootfs_x>/oem/YoudaoDictPen/output/configs:
+total 48
+drwxr-xr-x  5 root root 4096 Apr 22  2026 .
+drwxr-xr-x 10 root root 4096 Apr 22  2026 ..
+drwxr-xr-x  2 root root 4096 Apr 22  2026 audiogain
+-rw-r--r--  1 root root  192 Apr 22  2026 bf.bin
+drwxr-xr-x  2 root root 4096 Apr 22  2026 poemrecite
+drwxr-xr-x  2 root root 4096 Apr 22  2026 speechasr
+-rw-r--r--  1 root root  645 Apr 22  2026 yd_dbus_session.conf
+-rw-r--r--  1 root root  160 Apr 22  2026 youdao_afe_lim.bin
+-rw-r--r--  1 root root  394 Apr 22  2026 zlog_miniapp.conf
+-rw-r--r--  1 root root  402 Apr 22  2026 zlog_resourcemanager.conf
+-rw-r--r--  1 root root  398 Apr 22  2026 zlog_soundplayer.conf
+-rw-r--r--  1 root root  398 Apr 22  2026 zlog_soundrecord.conf
+
+<rootfs_x>/oem/YoudaoDictPen/output/configs/audiogain:
+total 12
+drwxr-xr-x 2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 5 root root 4096 Apr 22  2026 ..
+-rw-r--r-- 1 root root  115 Apr 22  2026 youdao_player_lim.bin
+
+<rootfs_x>/oem/YoudaoDictPen/output/configs/poemrecite:
+total 12
+drwxr-xr-x 2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 5 root root 4096 Apr 22  2026 ..
+-rw-r--r-- 1 root root   87 Apr 22  2026 poemrecite.json
+
+<rootfs_x>/oem/YoudaoDictPen/output/configs/speechasr:
+total 12
+drwxr-xr-x 2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 5 root root 4096 Apr 22  2026 ..
+-rw-r--r-- 1 root root   79 Apr 22  2026 speechasr.json
+########## sha256 of config candidates
+ab2a55442e73a8a237eb43bb262772d7804a36cde37a1b58091fe58e9ccbeb22  734  <rootfs_x>/etc/miniapp/resources/cfg.json
+d914176fd50bd7f565700006a31aa97b79d3ad17cee20c8e5ff2061d5cb74817  4  <rootfs_x>/etc/miniapp/resources/env.json
+3f92fd415e5ae1e109ce8e37169eab408a9d6c0f5727d84ec929b4e7d14ad8c2  567  <rootfs_x>/etc/miniapp/resources/local_packages.json
+fc8dafb84305b178862d2998168a0d344b7dbf756973809d6465a76786cdb3ac  92  <rootfs_x>/etc/miniapp/resources/local_deviceinfo.json
+df95109dd22dde5a9562c7d25d82c4e9805159302801256f777b992ede7987c0  8594  <rootfs_x>/oem/secondary/etc/miniapp/resources/local_packages.json
+9762bdd59ae8972f1f2b420b70cd92d6047ad59b18ebba80f7b5576891a536b8  394  <rootfs_x>/oem/YoudaoDictPen/output/configs/zlog_miniapp.conf
+234c2dea2b26e0085d7669a980a0c3db9355cafdc6c1d207bdff59af6d89c2fb  398  <rootfs_x>/oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf
+b52abbaeff26be947cf9354ef6970f65e7d0f7f5322ed851bd66447bfbbdcabd  398  <rootfs_x>/oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf
+aa26561cd5465db946b6804dddb6927bf3d2d6712b20d2812e474e18fa41b378  402  <rootfs_x>/oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf
+54861d0dfa32847fcad882237caba57b64cfe2008f7bd0ab02e0aa81beeec6c0  645  <rootfs_x>/oem/YoudaoDictPen/output/configs/yd_dbus_session.conf
+706fbccc5de8377feede9d0cf9eadddc279f148960d96e4082814148327588d7  192  <rootfs_x>/oem/YoudaoDictPen/output/configs/bf.bin
+8451e483b2f096b80f4dd6c7b7fa4dfbe5bf338a101c4b4bd1bd252016860368  160  <rootfs_x>/oem/YoudaoDictPen/output/configs/youdao_afe_lim.bin
+f6a5f4f22492c011866f81d9b49451d6fe37d9023bea2781cdd69789976329e1  115  <rootfs_x>/oem/YoudaoDictPen/output/configs/audiogain/youdao_player_lim.bin
+98cec8c5a72c6bc5e67deb7f8b252aa01899216a22ca6e2e88620808caedab5a  87  <rootfs_x>/oem/YoudaoDictPen/output/configs/poemrecite/poemrecite.json
+1eb60e3bb7204e8fae416e44c9d42fcac6381f5ceab4e6b395d34b9747fe4b6a  79  <rootfs_x>/oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+d5e42df54b7e76de83b9b7696ebddafc0179fd84e49f3a4da1865b4688525f47  1030  <rootfs_x>/oem/YoudaoDictPen/output/ocr/rk3562.cfg
+1e210e300889329ae3b009cc1aaadc2bcfe8ecb44fbdde0b3c7573bea71ddaa0  2302  <rootfs_x>/oem/YoudaoDictPen/output/asr/conf.json
+555e58a823191c5226d00cdeba3797f0e236abd8ac27c8b41f60dbe896f8d86c  341  <rootfs_x>/oem/YoudaoDictPen/output/nmt/transformer_c2e/model.cfg
+36ad937f276e8b878c7c4b349074e85e3f737789a6e1eaed839c985c2292f16a  1307  <rootfs_x>/oem/YoudaoDictPen/output/nmt/transformer_c2e/checklist
+72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1  64  <rootfs_x>/oem/YoudaoDictPen/output/nmt/llmModel/model.cfg
+b709b23575b3ade39f7cd9e5b02c9d45ccd79882495ac1a3b555e2adec9598f1  2029087  <rootfs_x>/oem/YoudaoDictPen/output/nmt/llmModel/tokenizer.txt
+a45577518f005eedd979d759d3ce5e087abae99868e98242960f586ecdb5fffb  8647  <rootfs_x>/oem/YoudaoDictPen/output/tts/Fontsyd/model/conf.json
+b11df4bb854040beb38043c78598b2ba27605380fb39e12637217863007f44d6  2294  <rootfs_x>/oem/YoudaoDictPen/output/vhuman/conf.json
+########## text configs (verbatim, secrets redacted)
+===== etc/miniapp/resources/cfg.json
+{
+    "screen": {
+        "width": 960,
+        "height": 266,
+        "xoffset": 0,
+        "yoffset": 107,
+        "dbuffer": true,
+        "direction": 270,
+        "tp_direction": 270,
+        "tp_xoffset": 113,
+        "tp_yoffset": 0,
+        "bpp": 32
+    },
+    "device": {
+        "fb": "/dev/fb0",
+        "tp": "/dev/input/by-path/hyn_ts",
+        "mouse": "/dev/input/mouse0"
+    },
+    "debugger": {
+        "enable": true
+    },
+    "crash_report": {
+        "enable": true
+    },
+    "filemanager": {
+        "max_cache_size": 10485760,
+        "big_file_size": 524288
+    },
+    "imageloader": {
+        "image_cache_size": 12582912
+    },
+    "linksdk": {
+        "one_type_one_secret_pre_registration": true
+    }
+}
+
+===== etc/miniapp/resources/env.json
+{
+}
+
+===== etc/miniapp/resources/local_packages.json
+{
+    "version": "4.8.7",
+    "PackageList": [
+        {
+            "id": "8080222437664451",
+            "Name": "词典笔桌面",
+            "Category": "HOME",
+            "SystemApp": true,
+            "Important": true,
+            "Path": "resources/presetpkgs/8080222437664451.amr"
+        },
+        {
+            "id": "8080252464522508",
+            "Name": "查词翻译",
+            "Category": "SCANTRANS",
+            "SystemApp": true,
+            "Important": true,
+            "Path": "resources/presetpkgs/8080252464522508.amr"
+        }
+    ]
+}
+===== oem/secondary/etc/miniapp/resources/local_packages.json
+{
+    "version": "4.8.7",
+    "PackageList": [
+        {
+            "id": "8080282888534774",
+            "Name": "验证引导",
+            "Category": "GUIDE",
+            "SystemApp": true,
+            "Important": true,
+            "Path": "resources/presetpkgs/8080282888534774.amr"
+        },
+        {
+            "id": "8080272425914438",
+            "Name": "设置",
+            "Category": "SETTING",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080272425914438.amr"
+        },
+        {
+            "id": "8080222501178405",
+            "Name": "下拉菜单",
+            "Category": "TOP_PANEL",
+            "SystemApp": true,
+            "Important": true,
+            "Path": "resources/presetpkgs/8080222501178405.amr"
+        },
+        {
+            "id": "8001666679481944",
+            "Name": "输入法",
+            "Category": "IM_PANEL_DICT",
+            "SystemApp": true,
+            "Important": true,
+            "Path": "resources/presetpkgs/8001666679481944.amr"
+        },
+        {
+            "id": "8080282263329158",
+            "Name": "个人中心",
+            "Category": "USER_CENTER",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080282263329158.amr"
+        },
+        {
+            "id": "8001657592345846",
+            "Name": "应用商店",
+            "Category": "APPSTORE",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001657592345846.amr"
+        },
+        {
+            "id": "8001671616562847",
+            "Name": "家长管控",
+            "Category": "PARENTCONTROL",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001671616562847.amr"
+        },
+        {
+            "id": "8001650599023931",
+            "Name": "音频播放器",
+            "Category": "MEDIAPLAYER",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001650599023931.amr"
+        },
+        {
+            "id": "8001661999525016",
+            "Name": "视频播放器",
+            "Category": "VIDEOPLAYER",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001661999525016.amr"
+        },
+        {
+            "id": "8001670668055425",
+            "Name": "录音服务",
+            "Category": "RECORD_SERVICES",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001670668055425.amr"
+        },
+        {
+            "id": "8001684209830578",
+            "Name": "查词问答",
+            "Category": "SCAN_QA",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001684209830578.amr"
+        },
+        {
+            "id": "8080232418330628",
+            "Name": "有道随身听",
+            "Category": "LISTENING",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080232418330628.amr"
+        },
+        {
+            "id": "8080262605498742",
+            "Name": "拼读",
+            "Category": "SPELL",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080262605498742.amr"
+        },
+        {
+            "id": "8080212693101341",
+            "Name": "跟读",
+            "Category": "REPEAT_AFTER",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080212693101341.amr"
+        },
+        {
+            "id": "8001678699362882",
+            "Name": "背诵",
+            "Category": "TEXT_MEMORY",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001678699362882.amr"
+        },
+        {
+            "id": "8080212246010681",
+            "Name": "单词本",
+            "Category": "WORD_BOOK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080212246010681.amr"
+        },
+        {
+            "id": "8080292157485624",
+            "Name": "历史记录",
+            "Category": "HISTORY",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080292157485624.amr"
+        },
+        {
+            "id": "8080212680903142",
+            "Name": "写作指导",
+            "Category": "ESSAY_CHECKER",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080212680903142.amr"
+        },
+        {
+            "id": "8080212335092787",
+            "Name": "英语同步学",
+            "Category": "TEXTBOOK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8080212335092787.amr"
+        },
+        {
+            "id": "8001654057944134",
+            "Name": "背单词",
+            "Category": "RECITER",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001654057944134.amr"
+        },
+        {
+            "id": "8001657101235091",
+            "Name": "小语种翻译",
+            "Category": "TRANSLATOR",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001657101235091.amr"
+        },
+        {
+            "id": "8001660789649766",
+            "Name": "语文同步学",
+            "Category": "CHINESEBOOK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001660789649766.amr"
+        },
+        {
+            "id": "8001667273038889",
+            "Name": "有道云盘",
+            "Category": "CLOUDDISK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001667273038889.amr"
+        },
+        {
+            "id": "8001712908385557",
+            "Name": "Hi Echo",
+            "Category": "Hi_Echo",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001712908385557.amr"
+        },
+        {
+            "id": "8001707294117702",
+            "Name": "小P老师",
+            "Category": "LITTLE_P",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001707294117702.amr"
+        },
+        {
+            "id": "8001673244388308",
+            "Name": "学习小组",
+            "Category": "StudyGroup",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001673244388308.amr"
+        },
+        {
+            "id": "8001699004677776",
+            "Name": "Ai-慧眼",
+            "Category": "AI_CAMERA",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001699004677776.amr"
+        },
+        {
+            "id": "8001679380845889",
+            "Name": "听写",
+            "Category": "DICTATION",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001679380845889.amr"
+        },
+        {
+            "id": "8001732611320145",
+            "Name": "新课标",
+            "Category": "NEWTEXTBOOK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001732611320145.amr"
+        },
+        {
+            "id": "8001735023580768",
+            "Name": "拍照朗读",
+            "Category": "PHOTOGRAPH_READING",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001735023580768.amr"
+        },
+        {
+            "id": "8001736586947101",
+            "Name": "耳机",
+            "Category": "youdao_openear",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001736586947101.amr"
+        },
+        {
+            "id": "8001733817189797",
+            "Name": "语文写作",
+            "Category": "CHINESE_ARTICLE",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001733817189797.amr"
+        },
+        {
+            "id": "8001730445555047",
+            "Name": "数学同步学",
+            "Category": "MATHBOOK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001730445555047.amr"
+        }
+    ]
+}
+
+===== oem/YoudaoDictPen/output/configs/zlog_miniapp.conf
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_miniapp.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_soundplayer.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_soundrecord.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_resourcemanager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+
+===== oem/YoudaoDictPen/output/configs/yd_dbus_session.conf
+<!-- Bus that listens on a debug pipe and doesn't create any restrictions -->
+ 
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-BUS Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig>
+  <type>session</type>
+ 
+  <listen>unix:tmpdir=/tmp</listen>
+ 
+  <standard_session_servicedirs />
+  
+  <policy context="default">
+    <!-- Allow everything to be sent -->
+    <allow send_destination="*" eavesdrop="true"/>
+    <!-- Allow everything to be received -->
+    <allow eavesdrop="true"/>
+    <!-- Allow anyone to own anything -->
+    <allow own="*"/>
+    <allow user="*"/>
+  </policy>
+ 
+</busconfig>
+===== oem/YoudaoDictPen/output/configs/poemrecite/poemrecite.json
+{
+    "appKey":"[REDACTED]",
+    "appSecret":"[REDACTED]"
+}
+===== oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+{
+    "appKey":"[REDACTED]",
+    "appSecret":"[REDACTED]"
+}
+===== oem/YoudaoDictPen/output/ocr/rk3562.cfg
+{
+  "det_model" : "orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt",
+  "paragraph_model" : "orange-parag-fp16-v6.0.2.2.rknn.encrypt",
+  "formula_model" : "orange-formula_det-v9.0.1.0.rknn.encrypt",
+  "ocr_model_standard" : ["int8_model_lpdarknet_rs512_fc512_hybirdctc_32x640_iter56w_v2.7rm_spp3x3-sim-b20.rknn", "int8_model_lpdarknet_rs512_fc512_hybirdctc_32x1600_iter56w_v2.7rm_spp3x3-sim-b20.rknn"],
+  "ocr_model_standard_label" : ["label.skq.23500", "label.skq.23500"],
+  "ocr_model_pro" : ["orange-rec-32x1280-v9.0.1.2.rknn.encrypt", "orange-rec-32x640-v9.0.1.2.rknn.encrypt", "orange-rec-32x320-v9.0.1.2.rknn.encrypt"],
+  "ocr_model_std_lite" : ["orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt", "orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt", "orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt"],
+  "ocr_model_pro_label" : ["label.skq.23377", "label.skq.23377", "label.skq.23377"],
+  "ocr_model_std_lite_label" : ["label.skq.23377", "label.skq.23377", "label.skq.23377"],
+  "torn_line": "orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt"
+}
+
+===== oem/YoudaoDictPen/output/nmt/transformer_c2e/model.cfg
+model-path=model-140000-qsh64
+src-vocab=en.vocab
+tgt-vocab=en.vocab
+beam-width=1
+num-frequent-words=1000
+num-candidate-words=4000
+bpe_codec_file=cnen.codec
+lang_resource_path=lang_resource
+use-placeholder=true
+placeholder-count=5
+bpe_exclude_voc_file=bpe_exclude.voc
+use-target-case-label=true
+tgt-case-vocab=truecase.vocab
+version=20220322
+
+===== oem/YoudaoDictPen/output/nmt/llmModel/model.cfg
+model-path=model.npz
+tokenizer-path=tokenizer.txt
+num-threads=8
+
+===== etc/miniapp/resources/local_deviceinfo.json (digits masked)
+{
+  "product_key": "",
+  "product_secret": "",
+  "device_name": "",
+  "device_secret": ""
+}
+
+########## binary configs hex (first 192 bytes)
+===== oem/YoudaoDictPen/output/configs/bf.bin
+ 22 31 44 31 25 75 3b 4c 72 72 72 72 43 31 25 42
+ 26 2d 17 44 31 3e 2d 72 75 72 81 80 82 82 82 7b
+ 4c 72 72 72 72 30 44 31 25 2d 17 43 29 3c 2d 72
+ 75 72 84 7d 80 7b 4c 72 72 72 72 25 29 33 17 28
+ 3d 25 72 75 72 84 7b 4c 72 72 72 72 25 29 33 17
+ 43 42 31 33 29 28 2f 72 75 72 82 68 82 84 7b 4c
+ 72 72 72 72 27 3d 3e 17 43 27 3d 28 2e 17 3c 27
+ 28 2d 17 29 28 2e 2d 3a 72 75 72 81 7b 4c 72 72
+ 72 72 2e 2d 26 31 39 17 42 44 27 33 2d 43 43 17
+ 29 28 17 30 44 2d 41 3d 2d 28 33 39 72 75 72 81
+ 7b 4c 72 72 72 72 3d 43 2d 17 42 27 43 3e 17 30
+ 29 26 3e 2d 44 72 75 72 82 7b 4c 35 7b 4c 4c 4c
+===== oem/YoudaoDictPen/output/configs/youdao_afe_lim.bin
+ 22 31 44 31 25 75 3b 45 4c 45 4c 72 72 72 72 30
+ 44 31 25 2d 23 29 3c 2d 72 75 72 84 7d 80 7b 45
+ 4c 72 72 72 72 43 31 25 42 24 31 3e 2d 72 75 72
+ 81 80 82 82 82 7b 45 4c 45 4c 72 72 72 72 26 29
+ 25 17 25 29 33 17 2a 2d 31 2e 44 27 27 25 72 75
+ 72 81 80 7b 45 4c 72 72 72 72 26 29 25 17 25 29
+ 33 17 2e 2d 30 17 2e 34 2f 31 29 28 72 75 72 81
+ 80 68 79 82 84 82 7b 45 4c 72 72 72 72 26 29 25
+ 17 25 29 33 17 2e 2d 30 17 27 3d 3e 33 2d 29 26
+ 72 75 72 65 81 7b 45 4c 35 7b 45 4c 45 4c 45 4c
+===== oem/YoudaoDictPen/output/configs/audiogain/youdao_player_lim.bin
+ 22 31 44 31 25 75 3b 45 4c 45 4c 72 72 72 72 26
+ 29 25 17 25 29 33 17 2a 2d 31 2e 44 27 27 25 72
+ 75 72 81 80 7b 45 4c 45 4c 72 72 72 72 26 29 25
+ 17 25 29 33 17 2e 2d 30 17 27 3d 3e 33 2d 29 26
+ 72 75 72 65 82 68 81 7b 45 4c 45 4c 72 72 72 72
+ 26 29 25 17 3e 31 44 2f 2d 3e 17 26 2d 40 2d 26
+ 72 75 72 65 84 82 68 82 7b 45 4c 35 7b 45 4c 45
+ 4c 45 4c
+########## asr conf.json (verbatim)
+{
+  "system": {
+    "am_thread_num": "3",
+    "log_level": "info",
+    "options": [
+    ]
+  },
+
+  "models": [
+    {
+      "name": "wenet-quant-12elayers",
+      "lang": "cn",
+      "model_type": "pipeline",
+      "normalize_model_file": "model-weight.npz",
+      "ctc_model_file": "model-weight.npz",
+      "encoder_model_file": "model-weight.npz",
+      "decoder_model_file": "model-weight.npz",
+      "encoder_extra_cnn_model_rootdir": "cnnblock",
+      "words_file": "words.txt",
+      "output_interface_format": "zhushou",
+      "options":[
+        {"n":"quant","v":"true"},
+        {"n":"beam","v":"4"},
+        {"n":"layers","v":"12"},
+        {"n":"right_chunk_size","v":"0"},
+        {"n":"hdim","v":"256"},
+        {"n":"sosid","v":"11638"},
+        {"n":"eosid","v":"11638"},
+        {"n":"ctc_weight","v":"0.5"},
+        {"n":"num_bins","v":"80"},
+        {"n":"sample_rate","v":"16000"},
+        {"n":"feat_left_ctx","v":"3"},
+        {"n":"feat_chunk_size","v":"64"},
+        {"n":"encoder_use_extra_cnn_model","v":"true"},
+        {"n":"search_type","v":"ctc"},
+        {"n":"tlgfst_file","v":"TLG.fst"},
+        {"n":"do_rescore","v":"true"},
+        {"n":"do_decoder","v":"true"},
+        {"n":"do_hotwords","v":"false"},
+        {"n":"query_context_file","v":"hotwords.txt"},
+        {"n":"clear_every_endpoint","v":"true"},
+        {"n":"ffn_active_fun","v":"gelu"},
+        {"n":"decoder_ffn_active_fun","v":"relu"},
+        {"n":"decoder_subsampling","v":"true"},
+        {"n":"do_lm","v":"true"},
+        {"n":"lm_type","v":"ngram"},
+        {"n":"lm_model_file","v":"cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin"},
+        {"n":"lstm_lm_layers","v":"1"},
+        {"n":"lstm_lm_hidden","v":"384"},
+        {"n":"use_lm_interval","v":"4"},
+        {"n":"lm_weight","v":"0.5"},
+        {"n":"length_bonus_weight","v":"2.0"},
+        {"n":"force_ep_utt_ms","v":"8000"},
+        {"n":"force_ep_tail_sil_ms","v":"3000"},
+        {"n":"normal_ep_tail_sil_ms","v":"3000"},
+        {"n":"do_homophone","v":"false"},
+        {"n":"pinyin2homophone_file","v":"homophone/py2homo-20220114.tsv"},
+        {"n":"char2pinyin_file","v":"homophone/char2py-20220114.tsv"},
+        {"n":"word2pinyin_file","v":"homophone/word2py-20220114.tsv"}
+      ]
+    }
+  ]
+}
+
+########## tts conf.json (verbatim)
+{
+  "system": {
+    "model_date": "2024.06.28",
+    "model_description": "v1.0.11_3562",
+    "options": [
+      {"n":"frontend_thread","v":"rv1106_128m_p6_df39ccdc1"},
+      {"n":"online","v":"1"}
+    ]
+  },
+  "models": [
+    {
+      "lang": "cn",
+      "tone": "youxiaoqin",
+      "input_scale":"0.0",
+      "mask_scale":"0.0",
+      "encoder_path": "cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_192.rknn",
+      "encoder_path1": "cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_64.rknn",
+      "encoder_path2": "cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_512.rknn",
+      "decoder_path": "cn_youxiaoqin/am_dec_cn_youxiaoqin_20230208_int8_256.rknn",
+      "voc_path": "cn_youxiaoqin/voc_cn_youxiaoqin_20220620_24k_fp16_2d.rknn",
+      "options":[
+        {"n":"volume","v":"1"},
+        {"n":"lang_speed","v":"1.1"},
+        {"n":"acoustic_thread","v":"1"},
+        {"n":"vocoder_thread","v":"1"},
+        {"n":"encoder_output_len","v":"256"},
+        {"n":"do_open_am_streaming","v":"0"},
+        {"n":"am_streaming_chunk_size","v":"50"},
+        {"n":"am_streaming_left_context","v":"10"},
+        {"n":"am_streaming_right_context","v":"10"},
+        {"n":"am_streaming_last_chunk_minimum_len","v":"25"},
+        {"n":"voc_chunk_size","v":"100"},
+        {"n":"voc_chunk_step","v":"100"},
+        {"n":"hop_size","v":"384"},
+        {"n":"chunk_begin_frame","v":"20"},
+        {"n":"chunk_end_frame","v":"20"},
+        {"n":"chunk_size_to_next","v":"20"},
+        {"n":"tst_set_model","v":"1"},
+        {"n":"tst_speed","v":"0.75"},
+        {"n":"tst_pitch","v":"0"},
+        {"n":"enable_set_big_core","v":"true"}
+      ]
+    },
+	    {
+      "lang": "cn",
+      "tone": "youxiaopi",
+      "input_scale":"0.0",
+      "mask_scale":"0.0",
+      "encoder_path": "cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_192.rknn",
+      "encoder_path1": "cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_64.rknn",
+      "encoder_path2": "cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_512.rknn",
+      "decoder_path": "cn_youxiaopi/am_dec_cn_youxiaopi_20240605_int8_256.rknn",
+      "voc_path": "cn_youxiaopi/npu_voc140_cn_youxiaopi_24k_float16_20240605.rknn",
+      "options":[
+        {"n":"volume","v":"1"},
+        {"n":"lang_speed","v":"1.1"},
+        {"n":"acoustic_thread","v":"1"},
+        {"n":"vocoder_thread","v":"1"},
+        {"n":"encoder_output_len","v":"256"},
+        {"n":"do_open_am_streaming","v":"0"},
+        {"n":"am_streaming_chunk_size","v":"50"},
+        {"n":"am_streaming_left_context","v":"10"},
+        {"n":"am_streaming_right_context","v":"10"},
+        {"n":"am_streaming_last_chunk_minimum_len","v":"25"},
+        {"n":"voc_chunk_size","v":"100"},
+        {"n":"voc_chunk_step","v":"100"},
+        {"n":"hop_size","v":"384"},
+        {"n":"chunk_begin_frame","v":"20"},
+        {"n":"chunk_end_frame","v":"20"},
+        {"n":"chunk_size_to_next","v":"20"},
+        {"n":"tst_set_model","v":"1"},
+        {"n":"tst_speed","v":"0.75"},
+        {"n":"tst_pitch","v":"0"},
+        {"n":"enable_set_big_core","v":"true"}
+      ]
+    },
+    {
+      "lang": "en",
+      "tone": "youxiaoke",
+      "input_scale":"0.0",
+      "mask_scale":"0.0",
+      "encoder_path": "en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_192.rknn",
+      "encoder_path1": "en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_64.rknn",
+      "encoder_path2": "en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_512.rknn",
+      "decoder_path": "en_youxiaoke/am_dec_en_youxiaoke_20230104_int8_256.rknn",
+      "voc_path": "en_youxiaoke/voc_en_youxiaoke_20220715_24k_fp16_2d.rknn",
+      "options":[
+        {"n":"volume","v":"1"},
+        {"n":"lang_speed","v":"1.1"},
+        {"n":"acoustic_thread","v":"1"},
+        {"n":"vocoder_thread","v":"1"},
+        {"n":"encoder_output_len","v":"256"},
+        {"n":"do_open_am_streaming","v":"0"},
+        {"n":"am_streaming_chunk_size","v":"50"},
+        {"n":"am_streaming_left_context","v":"10"},
+        {"n":"am_streaming_right_context","v":"10"},
+        {"n":"am_streaming_last_chunk_minimum_len","v":"25"},
+        {"n":"voc_chunk_size","v":"100"},
+        {"n":"voc_chunk_step","v":"100"},
+        {"n":"hop_size","v":"384"},
+        {"n":"chunk_begin_frame","v":"20"},
+        {"n":"chunk_end_frame","v":"20"},
+        {"n":"chunk_size_to_next","v":"20"},
+        {"n":"tst_set_model","v":"1"},
+        {"n":"tst_speed","v":"0.75"},
+        {"n":"tst_pitch","v":"0"},
+        {"n":"enable_set_big_core","v":"true"}
+      ]
+    },
+    {
+      "lang": "jp",
+      "tone": "youxiaoying",
+      "input_scale":"0.0",
+      "mask_scale":"0.0",
+      "encoder_path": "jp_youxiaoying/am_enc_jp_1117_int8_192.rknn",
+      "encoder_path1": "jp_youxiaoying/am_enc_jp_1117_int8_64.rknn",
+      "encoder_path2": "jp_youxiaoying/am_enc_jp_1117_int8_512.rknn",
+      "decoder_path": "jp_youxiaoying/am_dec_jp_1117_int8_256.rknn",
+      "voc_path": "jp_youxiaoying/voc_jp_youxiaoying_20221117_24k_fp16_2d.rknn",
+      "options":[
+        {"n":"volume","v":"1"},
+        {"n":"lang_speed","v":"1.1"},
+        {"n":"acoustic_thread","v":"1"},
+        {"n":"vocoder_thread","v":"1"},
+        {"n":"encoder_output_len","v":"256"},
+        {"n":"do_open_am_streaming","v":"0"},
+        {"n":"am_streaming_chunk_size","v":"50"},
+        {"n":"am_streaming_left_context","v":"10"},
+        {"n":"am_streaming_right_context","v":"10"},
+        {"n":"am_streaming_last_chunk_minimum_len","v":"25"},
+        {"n":"voc_chunk_size","v":"100"},
+        {"n":"voc_chunk_step","v":"100"},
+        {"n":"hop_size","v":"384"},
+        {"n":"chunk_begin_frame","v":"20"},
+        {"n":"chunk_end_frame","v":"20"},
+        {"n":"chunk_size_to_next","v":"20"},
+        {"n":"tst_set_model","v":"1"},
+        {"n":"tst_speed","v":"0.75"},
+        {"n":"tst_pitch","v":"0"},
+        {"n":"enable_set_big_core","v":"true"}
+      ]
+    },
+    {
+      "lang": "ko",
+      "tone": "youxiaoshan",
+      "input_scale":"0.0",
+      "mask_scale":"0.0",
+      "encoder_path": "ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_192.rknn",
+      "encoder_path1": "ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_64.rknn",
+      "encoder_path2": "ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_512.rknn",
+      "decoder_path": "ko_youxiaoshan/am_dec_ko_youxiaoshan_int8_256.rknn",
+      "voc_path": "ko_youxiaoshan/voc_ko_24k_fp16_2d.rknn",
+      "options":[
+        {"n":"volume","v":"1"},
+        {"n":"lang_speed","v":"1.1"},
+        {"n":"acoustic_thread","v":"1"},
+        {"n":"vocoder_thread","v":"1"},
+        {"n":"encoder_output_len","v":"256"},
+        {"n":"do_open_am_streaming","v":"0"},
+        {"n":"am_streaming_chunk_size","v":"50"},
+        {"n":"am_streaming_left_context","v":"10"},
+        {"n":"am_streaming_right_context","v":"10"},
+        {"n":"am_streaming_last_chunk_minimum_len","v":"25"},
+        {"n":"voc_chunk_size","v":"100"},
+        {"n":"voc_chunk_step","v":"100"},
+        {"n":"hop_size","v":"384"},
+        {"n":"chunk_begin_frame","v":"20"},
+        {"n":"chunk_end_frame","v":"20"},
+        {"n":"chunk_size_to_next","v":"20"},
+        {"n":"tst_set_model","v":"1"},
+        {"n":"tst_speed","v":"0.75"},
+        {"n":"tst_pitch","v":"0"},
+        {"n":"enable_set_big_core","v":"true"}
+      ]
+    },
+    {
+      "lang": "en",
+      "tone": "youxiaokai",
+      "input_scale":"0.0",
+      "mask_scale":"0.0",
+      "encoder_path": "en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_192.rknn",
+      "encoder_path1": "en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_64.rknn",
+      "encoder_path2": "en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_512.rknn",
+      "decoder_path": "en_youxiaokai/am_dec_en_youxiaokai_20221117_int8_256.rknn",
+      "voc_path": "en_youxiaokai/voc_en_youxiaokai_20221117_24k_fp16_2d.rknn",
+      "options":[
+        {"n":"volume","v":"1"},
+        {"n":"lang_speed","v":"1.1"},
+        {"n":"acoustic_thread","v":"1"},
+        {"n":"vocoder_thread","v":"1"},
+        {"n":"encoder_output_len","v":"256"},
+        {"n":"do_open_am_streaming","v":"0"},
+        {"n":"am_streaming_chunk_size","v":"50"},
+        {"n":"am_streaming_left_context","v":"10"},
+        {"n":"am_streaming_right_context","v":"10"},
+        {"n":"am_streaming_last_chunk_minimum_len","v":"25"},
+        {"n":"voc_chunk_size","v":"100"},
+        {"n":"voc_chunk_step","v":"100"},
+        {"n":"hop_size","v":"384"},
+        {"n":"chunk_begin_frame","v":"20"},
+        {"n":"chunk_end_frame","v":"20"},
+        {"n":"chunk_size_to_next","v":"20"},
+        {"n":"tst_set_model","v":"1"},
+        {"n":"tst_speed","v":"0.75"},
+        {"n":"tst_pitch","v":"0"},
+        {"n":"enable_set_big_core","v":"true"}
+      ]
+    }
+  ]
+}
+
+
+########## vhuman conf.json (verbatim)
+{
+  "system": {
+    "am_thread_num": "3",
+    "log_level": "info",
+    "options": [
+    ]
+  },
+
+  "models": [
+    {
+      "name": "wenet-quant-12elayers",
+      "lang": "cn",
+      "model_type": "pipeline",
+      "normalize_model_file": "model-weight-hash.npz",
+      "ctc_model_file": "model-weight-hash.npz",
+      "encoder_model_file": "model-weight-hash.npz",
+      "decoder_model_file": "model-weight-hash.npz",
+      "encoder_extra_cnn_model_rootdir": "cnnblock",
+      "words_file": "words.txt",
+      "output_interface_format": "zhushou",
+      "options":[
+        {"n":"quant","v":"true"},
+        {"n":"do_rehash_keys","v":"true"},
+        {"n":"beam","v":"4"},
+        {"n":"layers","v":"12"},
+        {"n":"right_chunk_size","v":"0"},
+        {"n":"hdim","v":"256"},
+        {"n":"sosid","v":"11638"},
+        {"n":"eosid","v":"11638"},
+        {"n":"ctc_weight","v":"0.5"},
+        {"n":"num_bins","v":"80"},
+        {"n":"sample_rate","v":"16000"},
+        {"n":"max_cache_chunk_size","v":"80"},
+        {"n":"feat_left_ctx","v":"3"},
+        {"n":"feat_chunk_size","v":"64"},
+        {"n":"encoder_use_extra_cnn_model","v":"true"},
+        {"n":"search_type","v":"ctc"},
+        {"n":"do_rescore","v":"false"},
+        {"n":"do_decoder","v":"false"},
+        {"n":"do_hotwords","v":"false"},
+        {"n":"ffn_active_fun","v":"gelu"},
+        {"n":"decoder_ffn_active_fun","v":"relu"},
+        {"n":"decoder_subsampling","v":"true"}
+      ],
+      "video_stage": [
+        {"n":"debug", "v":"false"},
+        {"n":"modeltype", "v":"rknn"},
+        {"n":"wav2lip_model_file", "v":"vhuman_96x96_fp16.rknn"},
+        {"n":"frame_weight_file", "v":"frames_weight_h256_w256.npz"},
+        {"n":"mel_input_shape", "v":"1x1x256x4"},
+        {"n":"img_input_shape", "v":"1x6x96x96"},
+        {"n":"output_shape", "v":"1x3x96x96"},
+        {"n":"max_batch", "v":"1"},
+        {"n":"infer_input_img_size", "v":"96"},
+        {"n":"start_push_min_wait_ms", "v":"500"}
+      ],
+      "rtmp_stage": [
+        {"n":"debug", "v":"false"},
+        {"n":"workers_num", "v":"2"},
+        {"n":"video_pusher_img_width", "v":"256"},
+        {"n":"video_pusher_img_height", "v":"256"},
+        {"n":"destroy_delay_millsec", "v":"500"},
+        {"n":"movie_quality_crf", "v":"15"}
+      ]
+    }
+  ]
+}
+
+########## processor/thread hints: /proc/<miniapp|SoundRecord|SoundPlayer> on pen is separate probe

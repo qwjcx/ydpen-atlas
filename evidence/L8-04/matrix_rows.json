@@ -1,0 +1,484 @@
+{
+ "schema": "L8-04 attack surface matrix rows v1",
+ "snapshot": "SNAP-2026-12-15",
+ "note": "curated rows; each row cites existing bucket/section; no exploitation steps",
+ "rows": [
+  {
+   "id": "PHY-1",
+   "layer": "物理/USB",
+   "entry": "调试 UART 控制台（ttyFIQ0 console / earlycon=uart8250,mmio32）",
+   "prereq": "物理接触（拆机/焊线）+ 串口；上电早期",
+   "auth": "用户态 S01DisableDebugUart 写 devmem 关 UART；inittab 无 ttyFIQ0 getty → 无串口登录 shell；U-Boot 是否提供交互式命令行未知",
+   "impact_cia": "I（部分 C）",
+   "impact": "早期内核日志/启动输出可读；若能中断 U-Boot 则可能改 bootargs（未证）",
+   "evidence": "L1-05 §2；L1-01 §0.9；L1-02 §0.2",
+   "mitigation": "保留关闭 UART 的首脚本；量产不引出 UART；锁定 U-Boot 命令行与按键中断",
+   "confidence": "确证（关断与无 getty）；未知（U-Boot 交互）",
+   "numbers": []
+  },
+  {
+   "id": "PHY-2",
+   "layer": "物理/USB",
+   "entry": "U-Boot 下载/恢复模式（rockusb/bootrom 命令字串；reboot_mode=fastboot；recovery-key/usb/env/cmd/misc 判定与 fastboot 分支）",
+   "prereq": "物理接触 + 按键/USB 上电；或可写 misc/U-Boot env（见 UPD-2）",
+   "auth": "未见解锁校验/口令/强制签名证据；AVB unlock 与安全启动状态未知",
+   "impact_cia": "C / I / A",
+   "impact": "刷写 boot/recovery/rootfs 或引导到 recovery，形成持久化控制",
+   "evidence": "L1-03 §5.2 与 evidence/L1-03/04_uboot_ab_state_machine.txt；L1-01 §0.8",
+   "mitigation": "关闭或锁定下载模式；强制 FIT rsa2048 验签与 AVB；eMMC 写保护/安全启动熔丝",
+   "confidence": "确证（分支存在）；未知（可利用性与校验是否强制）",
+   "numbers": []
+  },
+  {
+   "id": "PHY-3",
+   "layer": "物理/USB",
+   "entry": "ADB 通道（USB ffs.adb + adbd；JS setAdbEnable → /tmp/.usb_config → S98usbdevice restart）",
+   "prereq": "物理 USB + 开启 ADB（设置隐藏手势 keepClickTimes；个人中心验证流程；或小程序 JS 调 setAdbEnable（3 个 app 词法含该方法））",
+   "auth": "默认关（.usb_config 仅 usb_mtp_en、ps 无 adbd）；adbd 认证机制未验证（adbd_auth.sh 在盘）",
+   "impact_cia": "C / I / A",
+   "impact": "若 adbd 以 root 运行则等价 root shell；开关状态可被业务层改写",
+   "evidence": "L1-05 §6；L5-34 §6.1；L5-35 §0；L4-01 core_members.tsv；L5-00 jsapi_usage.json",
+   "mitigation": "量产保持默认关；审计隐藏手势与 JS 调用；adbd 降权并强制 host-key 认证",
+   "confidence": "确证（默认关与调用链）；未知（开启后权限边界）",
+   "numbers": [
+    "l1_05_adb_js_methods"
+   ]
+  },
+  {
+   "id": "PHY-4",
+   "layer": "物理/USB",
+   "entry": "工厂测试套件 /rockchip-test 与散装测试 ELF（ts_test、ota_hal_test、mpi_* 等）及 stress/aging/reboot 脚本",
+   "prereq": "本机 shell（root）或产线模式；无 init 自启",
+   "auth": "脚本内含 reboot、rm -rf、dd、io -4 写寄存器等高权限动作，无二次确认",
+   "impact_cia": "C / I / A",
+   "impact": "后利用工具面（已获 root shell 后无增益）；误用可清数据/写寄存器",
+   "evidence": "L2-07 §3、§8；L1-05 §0.9",
+   "mitigation": "量产固件移除测试二进制与套件，产线模式签名或一次性授权",
+   "confidence": "确证",
+   "numbers": []
+  },
+  {
+   "id": "LOC-1",
+   "layer": "本地",
+   "entry": "默认 root 进程模型（任一本地代码执行或可控输入进入服务进程）",
+   "prereq": "本地代码执行 / 可控制某 root 服务输入",
+   "auth": "172 任务中 168 个 uid=0 且 CapEff 41 位全开；仅 4 个非 root（dbus 1000，dhcpcd×3 1001）且 CapBnd 全量；未见 seccomp/LSM 生效证据",
+   "impact_cia": "C / I / A",
+   "impact": "单点缺陷即可控全系统；进程间无权限隔离",
+   "evidence": "L2-06 §0.2/§3/§0.4；L2-04 §0.4",
+   "mitigation": "服务按最小权限降权、裁剪 Capability、NoNewPrivs+seccomp、启用 LSM；不要在 root 进程处理不可信解析",
+   "confidence": "确证",
+   "numbers": [
+    "l2_06_tasks_snapshot",
+    "l2_06_tasks_uid0",
+    "l2_06_tasks_nonroot",
+    "l2_06_capeff_full_tasks"
+   ]
+  },
+  {
+   "id": "LOC-2",
+   "layer": "本地",
+   "entry": "setuid-root busybox（4755；9 个 SUID 文件；192 个 applet 链接，含 su/login/passwd/setpriv/vlock）",
+   "prereq": "本地非 root uid 可执行 busybox/applet（快照仅 4 个非 root 服务账号，无普通登录账户）",
+   "auth": "su/login 需口令；其余 applet 依赖 busybox 自身实现；无 busybox.conf",
+   "impact_cia": "C（潜在）/ A",
+   "impact": "applet 缺陷可本地提权；su/setpriv 扩大本地攻击面",
+   "evidence": "L2-06 §5",
+   "mitigation": "量产去掉 busybox SUID 位，按需精确授权；跟踪 busybox CVE",
+   "confidence": "确证（存在与模式）；推断（影响）",
+   "numbers": [
+    "l2_06_suid_files"
+   ]
+  },
+  {
+   "id": "LOC-3",
+   "layer": "本地",
+   "entry": "可写分区持久化：/userdata(p11 ext4 rw)、/userdisk(p12 ext4 rw)；S99-auto-reboot source /userdata/rockchip-test/power_lost_test.sh；S99_run_test_scripts 执行 /userdisk/skip_re/skip_login.sh",
+   "prereq": "能写上述目录的 root 进程（小程序文件 API 的目录边界未知）+ 重启",
+   "auth": "仅 DAC；无签名/哈希校验；/data→userdata 符号链接",
+   "impact_cia": "C / I / A",
+   "impact": "开机以 root 执行可写分区脚本 → 持久化；现场已见项目期注入钩子被拉起",
+   "evidence": "L1-04 §0.1/§0.10；L2-05 §0.6/§0.7；L2-07 §0.2；L2-01 §0.9",
+   "mitigation": "移除测试钩子；/userdata/rockchip-test 只读或签名；启动脚本不得 source 可写路径；限制小程序文件 API 目录",
+   "confidence": "确证（机制与项目期利用链）；未知（原厂默认是否已含触发文件）",
+   "numbers": [
+    "l1_04_mounts_entries"
+   ]
+  },
+  {
+   "id": "LOC-4",
+   "layer": "本地",
+   "entry": "持久调试开关 /userdata/cfg/debug.cfg（112 B；remount_rw、save_core 等键）",
+   "prereq": "写 /userdata/cfg/debug.cfg + 触发 remount_diskpart / run* 启动",
+   "auth": "root 写；无签名",
+   "impact_cia": "C / I",
+   "impact": "remount_rw=1 可把 / 与 /oem 重挂 rw（破坏只读根边界）；save_core=1 产生 core dump 到 /userdisk/corefile",
+   "evidence": "L2-07 §0.7；L1-05 §5",
+   "mitigation": "生产移除 remount_rw 消费；debug.cfg 写保护/签名；core dump 限权与脱敏",
+   "confidence": "确证（键与消费者）；推断（后果）",
+   "numbers": [
+    "l2_07_debug_cfg_bytes"
+   ]
+  },
+  {
+   "id": "LOC-5",
+   "layer": "本地",
+   "entry": "/tmp（1777 tmpfs）文件存在性判据：/tmp/mp3playing、/tmp/MiniappCreateFinishFlag、/tmp/SecondaryStartupFlag、/tmp/.adbOn、/tmp/.usb_config、/tmp/UNIX.domain* 等",
+   "prereq": "任意本地 uid 可写 /tmp（tmpfs，无 noexec）；判据只查存在性",
+   "auth": "无属主/内容校验；sticky 只限制删除不限制创建",
+   "impact_cia": "A / I",
+   "impact": "伪造 /tmp/mp3playing 可抑制自动挂起/关机（持续耗电）；伪造标志位干扰启动等待/状态判据（重启清除）",
+   "evidence": "L2-06 §8；L0-09 out_live_power.txt；L2-01 §0.5；L1-05 §6；report/antishutdown.md（内部记录）",
+   "mitigation": "状态标志移入 0700 root-only 目录并校验属主/类型；不以外来文件存在性做唯一切换",
+   "confidence": "确证（目录权限与现场文件）；推断（抑制休眠/关机，据 report/antishutdown.md）；未知（非 root 触发路径未实跑）",
+   "numbers": []
+  },
+  {
+   "id": "LOC-6",
+   "layer": "本地",
+   "entry": "共享内存 IPC：/dev/shm（0777 tmpfs，无 sticky）+ 命名信号量 sem.*（14 个）+ /userdata/shm 0 字节 ftok 键文件 + SysV shm/sem",
+   "prereq": "本地可访问 /dev/shm 的任意 uid 进程；键文件可读",
+   "auth": "无（共享名字空间；无属主校验证据）",
+   "impact_cia": "I / A",
+   "impact": "抢占/删除同名信号量或写共享段，干扰 miniapp↔SoundRecord、OTA 等 IPC，或阻塞服务",
+   "evidence": "L2-06 §8；L7-04 §0.8 与 08_ubus_shm.txt；L4-07 §0.3",
+   "mitigation": "shm/sem 放入 0700 目录或权限受限的 POSIX 对象；启动清理与属主校验；消息完整性校验",
+   "confidence": "确证（现状）；推断（干扰后果）",
+   "numbers": [
+    "l4_07_sysv_shm_segments_live",
+    "l4_07_sysv_shm_bytes_live",
+    "l4_07_dev_shm_sem_files_live",
+    "l4_07_sysv_sem_arrays_live"
+   ]
+  },
+  {
+   "id": "LOC-7",
+   "layer": "本地",
+   "entry": "日志与转储：/userdata/syslog/messages、/userdata/applog/*.log、pstore/ramoops（4 区）+ /userdisk/corefile",
+   "prereq": "物理接触或本地读取权限（日志文件具体 mode 未逐项核查）",
+   "auth": "目录 0755 root；文件权限未全量核查",
+   "impact_cia": "I",
+   "impact": "日志可能含设备信息、路径、业务数据；开启 save_core 后 core dump 含内存数据",
+   "evidence": "L1-05 §3/§4/§8；L2-07 §0.7",
+   "mitigation": "日志目录 0700、落盘脱敏、限制轮转保留；生产关闭 core dump",
+   "confidence": "确证（存在）；未知（敏感内容与文件权限）",
+   "numbers": [
+    "l1_05_ramoops_total_bytes"
+   ]
+  },
+  {
+   "id": "LOC-8",
+   "layer": "本地",
+   "entry": "工厂清除脚本：factory_clear 写 /userdata/recovery/command=--wipe_all 并 reboot recovery；factory_and_clear / factory_reset",
+   "prereq": "root shell 或经业务层触发；下次 recovery 读取",
+   "auth": "root；脚本内无二次确认",
+   "impact_cia": "A（含 C/I）",
+   "impact": "清空用户数据、重置激活/配置（device_provisioned=false）",
+   "evidence": "L2-07 §4；L1-03 §5.2",
+   "mitigation": "触发前确认与鉴权；recovery 侧校验命令来源；日志审计",
+   "confidence": "确证（脚本行为）；未知（UI 触发条件）",
+   "numbers": []
+  },
+  {
+   "id": "SYS-1",
+   "layer": "系统服务",
+   "entry": "ubus：ubusd 监听 /var/run/ubus/ubus.sock（0666，root）；libubus + 31 个 yd_* 事件主题 + 4 个 uevent 主题",
+   "prereq": "任意本地 uid 可 connect（0666）",
+   "auth": "未见启用 ACL/鉴权证据（libubus 导出 ubus_register_acl，但是否注册 ACL 未知）；事件发送走 `ubus send <topic>`；未见来源校验",
+   "impact_cia": "I / A",
+   "impact": "可窃听/伪造总线事件；能否调用对象方法未验证（无 ubus list 采集）",
+   "evidence": "L2-06 §6；L4-07 §0；L7-04 §7 与 08_ubus_shm.txt；report/live-anomaly-ubus.md",
+   "mitigation": "socket 0600 root；启用 ubus ACL；事件带来源校验；监控 socket 文件与 ubusd 一致性",
+   "confidence": "确证（权限与主题）；未知（ACL 与方法可达）",
+   "numbers": [
+    "l2_06_sock_mode_ubus",
+    "l4_07_ydubus_sender_topics"
+   ]
+  },
+  {
+   "id": "SYS-2",
+   "layer": "系统服务",
+   "entry": "D-Bus system bus：/var/run/dbus/system_bus_socket（0777）；dbus-daemon --system（uid 1000）；BlueZ（org.bluez）经 bt-manager 使用",
+   "prereq": "任意本地 uid 可连接；`<auth>EXTERNAL</auth>` 交换对端 uid",
+   "auth": "EXTERNAL 身份握手在配置中；总线 policy 未审，未见收紧证据",
+   "impact_cia": "I / A",
+   "impact": "若 policy 允许，可枚举/调用蓝牙及系统服务；信息泄露与状态干扰",
+   "evidence": "L2-06 §6；L0-08 §1；L2-03 04_runscripts_snapshot（dbus-daemon --system）",
+   "mitigation": "socket 0660 root:dbus；policy 收敛为白名单；审计 bt-manager 的 D-Bus 调用面",
+   "confidence": "确证（socket/进程/权限）；未知（policy 实际效果）",
+   "numbers": [
+    "l2_06_sock_mode_dbus_system"
+   ]
+  },
+  {
+   "id": "SYS-3",
+   "layer": "系统服务",
+   "entry": "miniapp 调试口：/var/run/miniapp-dbg.socket（0755 root，HTTP 风格 AF_UNIX）+ miniapp_cli（install/uninstall/start/startService/dumpMemory/debugApp/capture 等）",
+   "prereq": "root 权限进程（0755 → 仅 owner root 可 connect）",
+   "auth": "未见鉴权证据（协议未抓包）；DAC 仅 owner 可写",
+   "impact_cia": "C / I / A",
+   "impact": "可安装/启停小程序、导出内存、截图、改调试目标",
+   "evidence": "L1-05 §7；evidence/L1-05/07_miniapp_dbg_socket.txt；L3-01（libfalcon socket/bind/listen 串）",
+   "mitigation": "socket 0600 且仅调试构建开启；量产移除命令或做命令白名单与鉴权",
+   "confidence": "确证（socket/命令）；未知（协议鉴权）",
+   "numbers": [
+    "l2_06_sock_mode_miniapp_dbg"
+   ]
+  },
+  {
+   "id": "SYS-4",
+   "layer": "系统服务",
+   "entry": "guardian_run 监督（14 实例：13 个 run* + ubusd）无退避无上限；S22-app-launcher stop 分支 killall guardian_run；run* 依赖等待死循环无超时",
+   "prereq": "本地可 kill 进程或触发 stop 分支（root）",
+   "auth": "无",
+   "impact_cia": "A（次要 I）",
+   "impact": "服务崩溃→立即重启风暴；stop 时泛杀全部 guardian_run；依赖缺失时启动阻塞无超时",
+   "evidence": "L2-04 §0.1/§0.2；L2-03 §0.2/§0.5/§0.6；L2-02",
+   "mitigation": "重生退避与上限；停止单服务不用 killall 泛杀；等待加超时并上报状态",
+   "confidence": "确证",
+   "numbers": [
+    "l2_04_guardian_run_instances",
+    "l2_04_guardian_supervised_targets"
+   ]
+  },
+  {
+   "id": "NET-1",
+   "layer": "网络",
+   "entry": "miniapp 监听 TCP 0.0.0.0:9307（fd61，inode 9254，uid 0，全接口）；同进程另监听 miniapp-dbg.socket",
+   "prereq": "同一 Wi-Fi/局域网可达 <pen-ip>:9307；无需本地权限",
+   "auth": "未见鉴权/TLS 证据；libfalcon 内含 WebSocket Server 绑定模板与 DbgCmdViews（captureFB/setDebugApp/setRenderConfig 等）——是否即 9307 未证",
+   "impact_cia": "C / I / A（潜在）",
+   "impact": "若为调试/控制面且无鉴权，可远程触发调试命令；当前仅确证监听与 root 属主",
+   "evidence": "L2-04 §0.6 与 02_sockets.txt、01_ps.txt（fd61→inode 9254）；L1-05 §7；L3-01 exports_grouped/string_refs",
+   "mitigation": "绑定 127.0.0.1 或默认关闭；防火墙限制入站；增加 auth token；量产禁调试 server",
+   "confidence": "确证（监听/归属）；推断（用途）；未知（协议/鉴权/可达性）",
+   "numbers": []
+  },
+  {
+   "id": "NET-2",
+   "layer": "网络",
+   "entry": "dnsmasq（UDP 0.0.0.0:53、67；TCP 53）与 dhcpcd（UDP 68）",
+   "prereq": "同网段主机或恶意 AP 可达",
+   "auth": "DNS/DHCP 协议自身无鉴权",
+   "impact_cia": "I / A",
+   "impact": "DNS 查询/内网信息暴露；可干扰本机解析；若作为 DHCP server 会影响同网设备（角色未定）",
+   "evidence": "L2-04 02_sockets.txt（inode 3700/3703/3704→dnsmasq，3577→dhcpcd）；L0-08 §1",
+   "mitigation": "按接口绑定并限制来源；仅在需要的模式开 DHCP；防火墙阻断非可信网段",
+   "confidence": "确证（监听/属主）；未知（dnsmasq 业务用途）",
+   "numbers": []
+  },
+  {
+   "id": "NET-3",
+   "layer": "网络",
+   "entry": "Wi-Fi 配置面：wpa_supplicant -c /userdata/cfg/wpa_supplicant.conf（可写分区）；wifi-manager 经 /var/run/wpa_supplicant/wlan0（0770）；hostapd 在盘但无进程",
+   "prereq": "能写 /userdata/cfg（root）或物理接触；恶意 AP/同网",
+   "auth": "配置与 ctrl socket 仅 root；Wi-Fi 凭据存储形态归 L8-03",
+   "impact_cia": "I / C",
+   "impact": "改 wpa 配置可劫持上行网络；可被诱导关联恶意 AP",
+   "evidence": "L0-08 §1；L2-06 §6；L1-04 §0.1",
+   "mitigation": "凭据加密与完整性保护；Wi-Fi 管理接口鉴权；业务侧证书固定",
+   "confidence": "确证（配置位置/权限）；推断（劫持后果）",
+   "numbers": []
+  },
+  {
+   "id": "NET-4",
+   "layer": "网络",
+   "entry": "明文 http 与内网域：生产明文 http URL 8 条（L7-01 独立口径：7 主机含明文 http 字面量）；明文测试/corp URL 11 条（3 个 corp 主机，非标准端口）；corp 内网域 4 主机",
+   "prereq": "中间人（同网/恶意 AP/DNS 劫持）；或打开 USE_TEST_URL 开关",
+   "auth": "明文无 TLS；部分接口 isCheckSign=false 免验签（背单词 3 条）；corp 可达性未知",
+   "impact_cia": "I / C",
+   "impact": "请求/响应可被截获与篡改；内网主机名/端口暴露",
+   "evidence": "L7-03 §5；L7-01 §3–§5；L5-03；L7-02",
+   "mitigation": "全量 HTTPS 并启用证书校验/HSTS；从生产包移除明文与 corp 常量；服务端拒绝明文",
+   "confidence": "确证（URL 字面量）；未知（现网可达与实际调用）",
+   "numbers": [
+    "l7_03_plain_http_urls",
+    "l7_03_http_test_corp_urls",
+    "l7_03_corp_hosts_so",
+    "l7_01_hosts_total",
+    "l7_01_urls_total"
+   ]
+  },
+  {
+   "id": "NET-5",
+   "layer": "网络",
+   "entry": "构建期测试开关：USE_TEST_URL / USE_DEV_URL / USE_TEST_URL_<feature>（getenv 存在即真）；JS isUsingTestMode/getEnvValue/setEnvValue（设置 debugmodeMixin 59 个 USE_* 原子）",
+   "prereq": "能为进程设置环境变量（本地 root、JS debug 面板、或父进程继承）",
+   "auth": "无 feature 白名单；默认现场 159 进程 0 命中，sys_config 无 test 键（生产态）",
+   "impact_cia": "I / C（次要 A）",
+   "impact": "切到测试/内网/明文 http 端点；误设 USE_TEST_URL=0 反会打开测试模式",
+   "evidence": "L7-03 §2/§3/§6；L4-01",
+   "mitigation": "生产构建剔除测试主机与开关逻辑；移除 setEnvValue；环境变量只读白名单",
+   "confidence": "确证（解析语义）；未知（debug UI 可达性）",
+   "numbers": [
+    "l7_03_settings_debug_use_flags"
+   ]
+  },
+  {
+   "id": "NET-6",
+   "layer": "网络",
+   "entry": "live 观测：/etc/hosts 与 /etc/ssl/certs/ca-certificates.crt 被 bind 到 /userdisk 下文件（hosts.new / ca-bundle-merged.crt）；SNAP 静态树无此覆盖",
+   "prereq": "写 /userdisk + 建立 bind 的能力；建立者未知（项目期注入迹象）",
+   "auth": "无签名；root 操作",
+   "impact_cia": "I（部分 C）",
+   "impact": "可劫持域名解析与 TLS 信任链（中间人）",
+   "evidence": "L1-04 §0.9/§0.10；L7-01（C-102 注记）",
+   "mitigation": "量产核实不存在此类 bind；CA 更新走签名包并校验；启动时校验 /etc 关键文件哈希",
+   "confidence": "确证（live mount）；未知（原厂默认与建立者）",
+   "numbers": []
+  },
+  {
+   "id": "APP-1",
+   "layer": "应用层",
+   "entry": ".amr 安装：miniapp_cli install（root CLI）、PkgUploadViews::install（/userdata/download/tmp.amr）、Primary/SecondaryStartup 预装",
+   "prereq": "写 /userdata/download/tmp.amr 或 root CLI；本地 root",
+   "auth": "manifest 无 signature/permissions 字段；cert 为 {size,md5} 完整性清单（39 包 17,170/17,170 一致）非签名；PMS 校验 size+md5；ZIP 无路径穿越/无 zip64（阳性）",
+   "impact_cia": "C / I / A（潜在）",
+   "impact": "可替换/植入小程序；小程序 JS 再触达 APP-3 的系统 API",
+   "evidence": "L4-06 §6/§8 与 summary.json；L5-00；L4-01",
+   "mitigation": "AMR 非对称签名+安装源白名单（系统/商店）；禁止从可写目录安装；版本防回滚",
+   "confidence": "确证（无签名、MD5 清单）；未知（下载通道是否另有云端签名）",
+   "numbers": [
+    "l4_06_preset_amr_total",
+    "l4_06_preset_amr_cert_entries",
+    "l4_06_preset_amr_cert_md5_ok"
+   ]
+  },
+  {
+   "id": "APP-2",
+   "layer": "应用层",
+   "entry": "falcon 跨 app 服务调用（falcon://<appid>/<service>；$service_proxy/connect/startService；35/38 app 含 falcon://，34/38 含 $service_proxy）",
+   "prereq": "任意已运行小程序 JS；目标服务已注册",
+   "auth": "manifest 无 permissions；未见调用方校验或服务 ACL（L3-01 关键串仅见 Permission denied. 一处，属 closeApp 路径）",
+   "impact_cia": "I / A",
+   "impact": "跨 app 读写服务数据、触发其它 app 动作；越权访问其它 app 能力",
+   "evidence": "L5-00 §4.4；L4-06 §3.1；L5-07 §9；L3-01 §0 与字符串表",
+   "mitigation": "服务级调用方 appid 白名单；manifest 声明权限；敏感服务加会话令牌",
+   "confidence": "确证（机制与无 permissions 字段）；未知（运行时是否校验）",
+   "numbers": [
+    "l5_00_apps_jsbin_total",
+    "l5_00_apps_require_edges_total"
+   ]
+  },
+  {
+   "id": "APP-3",
+   "layer": "应用层",
+   "entry": "JSAPI 暴露面：core 16 类/493 成员（300 可调）、secondary 10/122（73 可调）、falcon 261；高危名 execShell、reboot、powerOff、resetFactory、setAdbEnable、getEnvValue、createFile/createDirectory、md5sum、feedWatchdog、captureAndSaveToPath",
+   "prereq": "任一已安装 app 的 JS 代码执行（或安装任意 .amr）",
+   "auth": "未见按 appid 的权限校验；词法使用：execShell 1 app（设置）、setAdbEnable 3 app、resetFactory 2、reboot 1、powerOff 3、getEnvValue 1、httpBridge 8、connect 70（38 app 词法）",
+   "impact_cia": "C / I / A",
+   "impact": "可改 ADB、重启/关机、恢复出厂、读环境变量、写文件、采集屏幕，均在 root 的 miniapp 进程内",
+   "evidence": "L4-01 §0 与 core_members.tsv；L4-02 §0；L5-00 jsapi_usage.json；L1-05 §6",
+   "mitigation": "移除 execShell 等调试/系统 API；按 appid+签名白名单化 JSAPI；setAdbEnable 需物理确认；审计调用日志",
+   "confidence": "确证（符号与使用统计）；未知（execShell 语义与调用门槛）",
+   "numbers": [
+    "jsapi_core_classes",
+    "jsapi_core_methods",
+    "jsapi_secondary_classes",
+    "jsapi_secondary_methods",
+    "falcon_jsapi"
+   ]
+  },
+  {
+   "id": "APP-4",
+   "layer": "应用层",
+   "entry": "QuickJS 字节码 .js.bin（BC_VERSION=1，原子表+对象区）无签名校验；libquickjs 保留 eval intrinsic 与 QJS_CompileScript",
+   "prereq": "能改 .amr/.js.bin，或运行时注入 JS；本地 root",
+   "auth": "无字节码签名或加载哈希校验证据（libquickjs 401 导出，无隐藏）",
+   "impact_cia": "C / I",
+   "impact": "恶意 JS 在 root miniapp 进程内执行，可触达 APP-3 全部 API",
+   "evidence": "L3-02 §0 与 jsbin_parse.json；L4-02",
+   "mitigation": "加载前验签/哈希；禁用 eval 与动态 import；JS 层与原生 API 之间的能力授权",
+   "confidence": "确证（字节码结构与 eval）；推断（篡改路径）",
+   "numbers": [
+    "quickjs_export_symbols_defined",
+    "quickjs_undefined_imports"
+   ]
+  },
+  {
+   "id": "APP-5",
+   "layer": "应用层",
+   "entry": "native 解析面：libfalcon（10.5 MB，19,828 导出，含 QuickJS/nvue/HTTP/WS/Lottie）、libquickjs（Bellard 2020-07-05）、libjsapi_*、libyddal_*、libyocr/libYoudaoStitch",
+   "prereq": "可提供畸形输入（网络响应、模型/词库文件、JS 调用、图片/视频/字体）",
+   "auth": "进程 root；缓解现状：ET_DYN(PIE)、GNU_STACK 非执行(NX)、导入 __stack_chk_fail、libquickjs Full RELRO；libfalcon 仅有 GNU_RELRO 段（BIND_NOW 未证）；无全库加固普查",
+   "impact_cia": "C / I / A",
+   "impact": "内存破坏→root 进程 RCE 或 DoS（全系统因 LOC-1 放大）",
+   "evidence": "L3-01 elf_meta.json；L3-02 §0 与 elf_meta.json；L4-01 dynsym_named.tsv；L6-05",
+   "mitigation": "升级 QuickJS 与三方库；全量 PIE+Full RELRO+stack protector+FORTIFY/CFI；服务降权/seccomp；对网络与文件格式解析做 fuzz",
+   "confidence": "确证（加固项存在）；未知（其余库加固与 ASLR）",
+   "numbers": [
+    "falcon_export_symbols"
+   ]
+  },
+  {
+   "id": "APP-6",
+   "layer": "应用层",
+   "entry": "模型/词库解析：OCR 目录 22 文件（10 个 .rknn.encrypt，cfg 引用 12 名）；localdict 117 文件 1,928,240,634 B（100 .dat=65 完整+35 patch，自定义 XOR+zlib+JSON 解码）",
+   "prereq": "写 /userdisk/uresource/localdict（rw，需 root）或供应链替换；/oem 为 ro",
+   "auth": "无签名；依赖 version.info 的 md5（模型 10/10 一致；libyocr.so/libYoudaoStitch.so md5 与 version.info 不一致）",
+   "impact_cia": "I / C",
+   "impact": "词库/模型被替换→错误结果或模型投毒；畸形数据触发解析器内存破坏（进程 root）",
+   "evidence": "L6-07 §0；L6-05 §1/§2；L3-08",
+   "mitigation": "模型/词典签名与运行时哈希校验；数据目录只读或校验后挂载；解析器加固与隔离；供应链核验",
+   "confidence": "确证（文件/格式/哈希现状）；推断（攻击后果）",
+   "numbers": [
+    "l6_07_total_bytes",
+    "ocr_dir_files_total"
+   ]
+  },
+  {
+   "id": "UPD-1",
+   "layer": "更新",
+   "entry": "OTA 校验：ota_mgr/ota_download/update_engine 使用 update_file_md5.txt + check_update_md5sum（MD5）；下载暂存 /tmp/src_disk、/userdisk/.../ota_resource",
+   "prereq": "中间人/恶意更新源，或能写 OTA 暂存区（root）；依赖下载通道信任",
+   "auth": "MD5 完整性校验（字符串与函数确证）；未见 OTA 包非对称验签调用；FIT 的 rsa2048 签名节点只出现在 boot/recovery FIT 配置",
+   "impact_cia": "C / I / A",
+   "impact": "若可替换 OTA 包或 MD5 清单→持久化 root；仅 MD5 不抗主动篡改",
+   "evidence": "L7-04 §7 与 07_ota.txt；L1-03 §5.3；L1-01 §0.7",
+   "mitigation": "OTA 镜像与清单做非对称签名；防降级计数；服务端签名与下载校验分离",
+   "confidence": "确证（MD5 流程）；未知（是否另有云端签名/FIT 强制）",
+   "numbers": []
+  },
+  {
+   "id": "UPD-2",
+   "layer": "更新",
+   "entry": "misc 分区 A/B 元数据：0x800 AvbABData（priority/tries/successful_boot，crc32）、0x4000 command/recovery（boot-recovery、--rk_fwupdate、--factory_mode=whole|small）、0x100000 INF 版本块",
+   "prereq": "写 misc 分区（root/块设备）或改 U-Boot env",
+   "auth": "仅 crc32 检错，无签名；U-Boot 读 misc command 决定 recovery 入口",
+   "impact_cia": "C / I / A",
+   "impact": "强制 recovery/factory wipe；篡改槽位优先级/tries 影响启动与回滚",
+   "evidence": "L1-03 §5.2/§7 与 03_misc_ab_layout.txt；L1-01 §0.8/§0.9",
+   "mitigation": "misc 仅 update_engine/recovery 可写；crc 换签名；U-Boot 对 misc 字段做范围校验",
+   "confidence": "确证（结构与入口）；未知（写权限边界）",
+   "numbers": []
+  },
+  {
+   "id": "UPD-3",
+   "layer": "更新",
+   "entry": "recovery/boot FIT：recovery.img 独立 FIT（kernel+fdt+gzip ramdisk+resource），conf 有 sha256,rsa2048 签名节点；recovery ramdisk 为 4.8.3 旧版（含 force_go_back_system_a）",
+   "prereq": "进入 recovery（按键/USB/env/misc command，见 PHY-2/UPD-2）",
+   "auth": "4 个 payload 的 sha256 自洽；rsa2048 签名是否强制校验未知；无 AVB 强制执行证据",
+   "impact_cia": "C / I",
+   "impact": "若验签不强制→刷入自签 recovery 持久化；旧版 ramdisk（4.8.3）组件面更旧",
+   "evidence": "L1-03 §0.4/§0.5 与 02_recovery_ramdisk.txt；L1-01 §0.7",
+   "mitigation": "强制 FIT 签名校验（安全启动熔丝）；recovery 同步到 4.8.7；防降级",
+   "confidence": "确证（结构/签名节点）；未知（是否强制）",
+   "numbers": []
+  },
+  {
+   "id": "UPD-4",
+   "layer": "更新",
+   "entry": "OTA/电源状态共享：/userdata/cfg/ota_shm_data（8192 B）偏移 9 字节；/dev/shm/ota_mgr0（SysV shm）",
+   "prereq": "写 /userdata/cfg/ota_shm_data（root）",
+   "auth": "无校验；system_power_off/sleep 的 check_ota_status 只读偏移 9 字节",
+   "impact_cia": "A",
+   "impact": "偏移 9 非 0 → 认为 OTA_download=working → 阻止自动关机/休眠（耗电/拒绝服务）",
+   "evidence": "L2-07 §0.8；L1-05 相关电源脚本引用",
+   "mitigation": "OTA 状态放入受保护 IPC/对象；校验目录权限；监控异常防关机",
+   "confidence": "确证（字节语义与消费者）；推断（影响）",
+   "numbers": [
+    "l2_07_ota_shm_bytes"
+   ]
+  }
+ ]
+}

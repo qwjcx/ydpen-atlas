@@ -1,0 +1,65 @@
+L6-06 · 库字符串与调用链（静态）
+
+一、libvhumanoffline.so（17,453,864 B，sha256 0f50711fc20bed0f60a614204823d824ece99e7a41e1be09f0f3d809bed72b7c）
+来源：oem/YoudaoDictPen/output/libs/libvhumanoffline.so；ELF 元数据/导出符号见 L3-04（E-c8fc26036b9e 等）。
+
+1) 与数据装载相关的字符串（strings -n 4 过滤；均为字面）：
+conf.json / models / options / video_stage / rtmp_stage
+encoder_model_file / encoder_model_path / normalize_model_file / normalize_model_path / ctc_model_file / ctc_model_path / decoder_model_file / decoder_model_path
+encoder_extra_cnn_model_rootdir / decoder_subsampling_l2r_model_rootdir / decoder_subsampling_r2l_model_rootdir
+encoder_use_extra_cnn_model / do_rehash_keys / words_file / wav2lip_model_file / frame_weight_file
+mel_input_shape / img_input_shape / output_shape / max_batch / infer_input_img_size / start_push_min_wait_ms
+hash / coords / scaling_frequency.sh / sh %s -c rk3562
+
+2) 装载/错误/框架字符串（节选）：
+read error. conf file no models conf.
+WenetModel loading from 
+success load model
+Load Wav2lip Model ERROR
+LoadNcnnModel: load {}
+load_ncnn_model.status = {}
+Create Wav2LipInferHandler all time use {}
+Wav2LipInferHandler::MakeInputAndInferAndData2Items all time use= %d
+BaseFrameWeightInfo npz_file={}
+frame_counter != frames_num / coords_counter != frames_num / coords.dtype != uint8 ...
+npzfile not exist. / Error in npz_load: unable to open npz file / npz_load: Error! Unable to open file
+SetLang error. asr_config == nullptr.
+WenetEncoderBlock InitSubsamplingModel / WenetDecoderBlock InitSubsamplingModel
+N5wenet13PipelineModelE / N5wenet16WenetModelWeightE / N5wenet9NCNNModelE / N5wenet9BaseModelE
+
+3) 命中计数（strings -n 4 | grep -c -F）：
+wav2lip_model_file=1；frame_weight_file=1；words_file=1；do_rehash_keys=1；encoder_extra_cnn_model_rootdir=1；
+model-weight-hash=0；frames_weight_h256=0（模型文件名不硬编码在库内，来自 conf.json 字段值）。
+
+4) 由 L3-04 已知（不复述全表）：导出 16 个 vhumanoffline:: 符号（InitVHuman、StartVideoEngine、InterruptVideo、EndVideoEngine、AcceptWaveform(short const*,int)、AcceptWaveform(char const*,int)、WavformPushEnd、StartPushWavform、WaitASREnd、SetSuccessCallback、SetErrorCallback、SetLogCallback、SetFrameCallback、SetEncOutputDumpFile、VHumanReleaseAll、HardRelease）；NEEDED 23 个（含 librknnrt.so、gstreamer/ffmpeg 系）。
+
+二、libjsapi_export.so（575,416 B，sha256 ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb）
+来源：oem/secondary/etc/miniapp/jsapis/libjsapi_export.so。
+- 模块入口符号：vhuman_module_init_jsapis、vhumanonline_module_init_jsapis。
+- 字符串：vhuman、vhuman_main、VHuman、vhumanonline、VhumanOnline、InitVHuman: begin、InitVHuman: end: 、/oem/YoudaoDictPen/output/vhuman、/tmp/vhuman_tmp_pcm_file.pcm、g.vhumanRunning、g.vhumanThreadContext、vhuman_thread、vhuman_on_stop、VHumanReleaseAll: begin/end。
+- 构建机源文件路径串（含 jsapi/vhuman/jsapi_vhuman_module.cpp 后缀）已脱敏，不录。
+- JSProxyVHuman 定义的 FUNC 符号（地址为文件内 st_value 十六进制）：
+  JSProxyVHuman::JSProxyVHuman 0x65fb4
+  JSProxyVHuman::~JSProxyVHuman 0x65d90 / 0x65e40
+  JSProxyVHuman::OnGCCollect 0x664d4
+  JSProxyVHuman::start 0x67e18 / 0x68828
+  JSProxyVHuman::stop 0x661fc / 0x66434
+  JSProxyVHuman::startVideoEngine 0x683e8 / 0x684f4
+  JSProxyVHuman::stopVideoEngine 0x6867c / 0x68788
+  JSProxyVHuman::interruptVideo 0x693bc
+  JSProxyVHuman::setBackgroundMode 0x63fb0
+  JSProxyVHuman::setImageDataBuffer 0x64120
+  JSProxyVHuman::sendMP3File 0x641ec
+  JSProxyVHuman::sendPCMFile 0x648fc
+- 该库 UND 导入的 vhumanoffline:: 符号（demangle 去参，12 个）：InitVHuman、StartVideoEngine、InterruptVideo、EndVideoEngine、WavformPushEnd、StartPushWavform、AcceptWaveform(char const*,int)、SetSuccessCallback、SetErrorCallback、SetLogCallback、SetFrameCallback、VHumanReleaseAll。
+
+三、静态调用链（推断层级，未在运行中逐步验证）
+app JS（require/加载模块名 "vhuman"）→ libjsapi_export.so（vhuman_module_init_jsapis / JSProxyVHuman::start→InitVHuman("/oem/YoudaoDictPen/output/vhuman")→startVideoEngine / sendPCMFile / sendMP3File→stop / VHumanReleaseAll）→ libvhumanoffline.so：
+  (a) InitVHuman(dir) 读取 dir/conf.json → models[0]（wenet-quant-12elayers）：model-weight-hash.npz（normalize+encoder+ctc；do_rehash_keys=true）+ cnnblock/（model.param+model.model，encoder_extra_cnn_model_rootdir）+ words_file=words.txt（盘上缺失，见 §未知）
+  (b) video_stage：vhuman_96x96_fp16.rknn（wav2lip，RKNN，rk3562，IC 输入 mel_input[1,1,256,4] + img_input[1,6,96,96] → output[1,3,96,96]）+ frames_weight_h256_w256.npz（75 组 coords+frames，256×256×3 画布）
+  (c) rtmp_stage：workers_num=2、推流图 256×256、crf=15（对端地址/协议属 L7，本卡不展开）
+证据依据：字符串键名 + conf 字段值 + L3-04 反依赖（jsapi_export.so NEEDED libvhumanoffline.so 且 UND 12 符号）+ 笔上 /proc/<pid>/maps（见 08_live_probe.txt）。
+
+四、应用层可达性
+- 全树非二进制文本/JS 字节码扫描（排除 .so/.rknn/.npz/.model）中，字符串 "vhuman" 仅命中 oem/YoudaoDictPen/output/vhuman/conf.json 一处（etc/miniapp 与 oem/secondary/etc/miniapp 均 0 命中）。
+- 结论：快照内预设 .amr / miniapp JS 字节码未直接出现 "vhuman" 字面量；是否存在经动态模块名或 base64/压缩串加载的调用方【未知】。

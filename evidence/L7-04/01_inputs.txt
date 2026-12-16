@@ -1,0 +1,43 @@
+# L7-04 evidence - input inventory (27 ELF/zip members + 3 supplemental targets)
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+input key	path (relative to rootfs_x)	bytes	sha256	n_strings>=4
+ddal_business_core	oem/YoudaoDictPen/output/libs/libyddal_business_core.so	1716232	c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983	7393
+ddal_business	oem/YoudaoDictPen/output/libs/libyddal_business.so	2026552	ea4f9da4ece70c23d3bc8a5b49ee04399d853bf35f0378b40c9670e82dcb8de7	10975
+ddal_base	oem/YoudaoDictPen/output/libs/libyddal_base.so	968704	295335c048e4581b2e0e5bd672383a29bd031ead416f77819762795c80032ef4	3703
+ddal_base_core	oem/YoudaoDictPen/output/libs/libyddal_base_core.so	1126672	9bb76133b57c091c2731e6fba09269fe732fbf94e094b567c617eb62ef5817e8	4889
+ddal_base_ipc	oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so	422384	fa66966d965fd26ce1145a9d5d932a0041919411e6901b9b85ee7792e9074d5a	1833
+ddal_common_soundrecord	oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so	108456	862e9f5dc0be017dd0986b6f17cf7941cea93059884a757c6a2a4d6e853bceea	555
+ddal_common_soundplayer	oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so	83864	823b0be54be1e5a13e89c51a22076f36f2cdf1b377d63488308797b78b36cbc3	520
+ddal_common_resourcemanager	oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so	161688	7c4cc15cf2445ce2cbca6f9247b3a41b2a6450e4b2999fa3b06644b7fe2d21cd	773
+export_core	etc/miniapp/jsapis/libjsapi_export_core.so	1210280	88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535	5324
+export_secondary	oem/secondary/etc/miniapp/jsapis/libjsapi_export.so	575416	ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb	2565
+ota_mgr	usr/bin/ota_mgr	47336	f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce	513
+ota_download	usr/bin/ota_download	109144	085f7a0cf9b8ddece28b0b88d65f6eebc7b538f8c25a8fa21a7fd83e1761b773	868
+update_engine	usr/bin/update_engine	102024	f74a0a30c138f7f1d4f6d1bb11fb3480a96d287ae6a8de635f120c38fdf3ee7b	650
+check_ota_version	usr/bin/check_ota_version	3092	1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695	75
+check_ota_space	usr/bin/check_ota_space	1522	d4dec1f3c313769ccdde60d68423bdf1b44e89f1ebb4391a52b449c8bb7d0398	45
+ydhal_ota	usr/lib/libydhal_ota.so	10000	e930168ec70f303acfa601c2fda4312fc54403d65ab811483f2dfe8c7c71359a	87
+libdmgr	usr/lib/libdmgr.so.1	2880784	14fc4d50f7446aa6b4e5eb20378db769b95728e4a01aac8d7394dc0a1fff7a7c	15303
+ydubus_sender	usr/lib/libydubus_sender.so	14288	0e129f198fa0bd3993d022b9e1203110f59b9531a4fc24a2538de3a3506c310e	102
+ydubus_center	usr/lib/libydubus_center.so	10080	cb00845d4bc73f00d8e406c06ce7950fb1db4f726d9ae355564f0a91b43205f8	61
+app_hiecho	oem/secondary/etc/miniapp/resources/presetpkgs/8001712908385557.amr!libs/arm64-orange/libbusiness_hiecho.so	309160	a7e874c788d001109d4742fea0ca66355447496d9541355d17b4b911176a452e	1316
+app_littlep	oem/secondary/etc/miniapp/resources/presetpkgs/8001707294117702.amr!libs/arm64-orange/libbusiness_littlep.so	945072	836eadc86ff9825354995b3137883f447bac0fcffd74623fbd92473657f2ef2e	3537
+app_parentcontrol	oem/secondary/etc/miniapp/resources/presetpkgs/8001671616562847.amr!libs/arm64-orange/libbusiness_parentcontrol.so	321432	7c9c31168fbb022f65180665cbdfc56580374d3788d47496151b80fe6037c0da	1515
+app_universal_scan	oem/secondary/etc/miniapp/resources/presetpkgs/8001684209830578.amr!libs/arm64-orange/libbusiness_universal_scan.so	255912	dd3ffd7656df3742837e795febd10ff83da3e0d57b7b2838f574d2d12b53fef7	1249
+app_photograph_reading	oem/secondary/etc/miniapp/resources/presetpkgs/8001735023580768.amr!libs/arm64-orange/libbusiness_photograph_reading.so	223144	fa6db1834fa79f89d6bd6181cb8a030a8ed423edf24c334b73098c10d107188e	1066
+app_ai_camera	oem/secondary/etc/miniapp/resources/presetpkgs/8001699004677776.amr!libs/arm64-orange/libbusiness_ai_camera.so	354224	54c552766a8008d4ee962556809c710b07be4fcb83f8951d6fc377f5078aa20b	1667
+app_record	oem/secondary/etc/miniapp/resources/presetpkgs/8001670668055425.amr!libs/arm64-orange/libbusiness_record.so	190360	2d2a25e2badd9cf56f4e80473c710c125d133e6f1d39dfe772b71d96f707488c	958
+app_appstore	oem/secondary/etc/miniapp/resources/presetpkgs/8001657592345846.amr!libs/arm64-orange/libbusiness_appstore.so	239512	63c9c2507dffbeebc5a594ae2dbe61bbc996f53977b0f7a48c0e2ce43fd02139	1165
+libyasr2	(supplemental scan; new target)	17578016	1ea0f5db6023d323b8d8ac9352f37e53ef4575f88623a58a386746fd211b0f27	-
+SoundRecord	(supplemental scan; new target)	374864	e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6	-
+SoundPlayer	(supplemental scan; new target)	395344	cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140	-
+export_core	(supplemental scan; repeat of main target)	1210280	88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535	-
+export_secondary	(supplemental scan; repeat of main target)	575416	ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb	-
+ddal_business_core	(supplemental scan; repeat of main target)	1716232	c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983	-
+ddal_common_soundrecord	(supplemental scan; repeat of main target)	108456	862e9f5dc0be017dd0986b6f17cf7941cea93059884a757c6a2a4d6e853bceea	-
+
+tooling: server python3.12 + pyelftools 0.33 + capstone 5.0.7; raw scans kept in Tier 0 vault, not in evidence/.
+note: check_ota_version and check_ota_space are shell scripts; ota_mgr/ota_download/update_engine are stripped ELFs.
+note: app_* targets are zip members (libs/arm64-orange/libbusiness_*.so) read from preset .amr; offsets refer to the member.

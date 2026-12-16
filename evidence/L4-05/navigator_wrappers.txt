@@ -1,0 +1,74 @@
+### JSNavigator::init @0x33af20 size=580
+  _ZN6falcon18JSNavigatorHandlerC1EPNS_11JSNavigatorE
+  str:navToApp
+  JS_GetGlobalObject
+  JS_NewObject
+  JS_SetOpaque
+  JS_SetPropertyStr
+  JS_NewCFunction2
+
+### JSNavigatorHandler::wrap_navToApp @0x33b2f0 size=1412
+  JS_ToCStringLen2
+  JS_FreeCString
+  jquick_get_current_time
+  str:../../../framework/core/jquick_falcon/falcon/app/navigator/JSNavigator.cpp
+  _ZN6JQuick6Looper13getMainLooperEv
+  _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEEES6_S6_SF_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESM_RKT0_RKT1_RKT2_
+  _ZN6JQuick7Handler3runEPNS_4TaskE
+  _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  _ZN6JQuick8REF_BASE5UNREFEv
+
+### JSNavigatorHandler::wrap_navToPage @0x33b880 size=1772
+  _ZN6falcon14getJSNavigatorEP9JSContext
+  _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  jquick_get_current_time
+  str:../../../framework/core/jquick_falcon/falcon/app/navigator/JSNavigator.cpp
+  _ZN6JQuick6Looper13getMainLooperEv
+  _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapISA_SA_St4lessISA_ESaISt4pairISB_SA_EEESL_lES4_SA_SJ_SJ_xEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESQ_RKT0_RKT1_RKT2_RKT3_RKT4_
+  _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  JS_ToCStringLen2
+  JS_FreeCString
+  _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  _ZN6JQuick8REF_BASE5UNREFEv
+
+### JSNavigatorHandler::wrap_closePageById @0x33bf70 size=1352
+  _ZN6falcon14getJSNavigatorEP9JSContext
+  JS_ToCStringLen2
+  JS_FreeCString
+  _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  _ZN6falcon9FalconApp16appAnimationTypeEv
+  _ZN6JQuick6Looper13getMainLooperEv
+  _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES4_SA_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESH_RKT0_RKT1_RKT2_
+  _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  _ZN6JQuick8REF_BASE5UNREFEv
+
+### JSNavigatorHandler::wrap_closePageByName @0x33c4c0 size=1316
+  _ZN6falcon14getJSNavigatorEP9JSContext
+  JS_ToCStringLen2
+  JS_FreeCString
+  _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  _ZN6JQuick6Looper13getMainLooperEv
+  _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES4_SA_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESH_RKT0_RKT1_RKT2_
+  _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  _ZN6JQuick8REF_BASE5UNREFEv
+
+### JSNavigatorHandler::wrap_closeApp @0x33c9f0 size=2648
+  _ZN6falcon14getJSNavigatorEP9JSContext
+  _ZNK6falcon9FalconApp11isSystemAppEv
+  _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  _ZN6JQuick6Looper13getMainLooperEv
+  _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbES6_bEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESD_RKT0_RKT1_
+  _ZN6JQuick7Handler3runEPNS_4TaskE
+  _ZN6falcon9FalconApp16appAnimationTypeEv
+  JS_ToCStringLen2
+  JS_FreeCString
+  JS_ToBool
+  str:Permission denied.
+  JS_ThrowReferenceError
+  _ZN6JQuick8REF_BASE5UNREFEv
+

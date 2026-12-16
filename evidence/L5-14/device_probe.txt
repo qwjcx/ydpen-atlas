@@ -1,0 +1,56 @@
+﻿# L5-14 背诵 · 设备只读探针记录（recorded；只读命令，未改设备状态）
+# 方式: 本地 device_probe.sh 经 ssh stdin 送入 sh -s；主机=词典笔 root@<pen-ip>:2222；采集时间见 date 行
+# 注: 主机关联域名已脱敏；无 SN/凭据/本机路径。
+
+### date
+Wed Dec 16 07:15:20 CST 2026
+Linux 5.10.160 aarch64
+ 07:15:20  up   8:52,  0 users,  load average: 2.47, 2.89, 2.56
+### pkg dir count
+38
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001678699362882
+### installed tree
+ApolloTips-4c83c2ce.js.bin
+ApolloTips.js.bin
+Dialog-52c933a6.js.bin
+QuitConfirmDialog-95cc15a1.js.bin
+QuitConfirmDialog.js.bin
+ScoreResult.js.bin
+SilenceStopDialog.js.bin
+VerticalScroller-2736f438.js.bin
+app.js.bin
+assets
+globalManager-842ef7f6.js.bin
+images
+index.js.bin
+manifest.json
+nav.js.bin
+313
+14728	/userdisk/secondary/miniapp/data/mini_app/pkg/8001678699362882/a
+total 16
+drwxr-xr-x  4 root root 4096 Jul 24 16:11 .
+drwxr-xr-x 40 root root 4096 Dec 15 10:44 ..
+drwxr-xr-x  4 root root 4096 Jul 24 16:11 a
+drwxr-xr-x  2 root root 4096 Aug  5  2017 data
+### key file hashes
+manifest.json ba886693730f873b942e63afcbc4e97a
+app.js.bin 307a62e86759c74ae669f0641d1bdcca
+index.js.bin 0c00a7ea3723122ebd7f72cb422bc672
+### aggregate md5 manifest (read-only pipe)
+96e426d6ff70adce9e55cc1d504ae204  -
+c29ea9a46daf6caa7d5243736eef55cc6cafd078bc85e86020ad610450dd63bb  -
+### so files under package
+0
+### data dir
+total 8
+drwxr-xr-x 2 root root 4096 Aug  5  2017 .
+drwxr-xr-x 4 root root 4096 Jul 24 16:11 ..
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001678699362882/data
+### jsapi_dump entries for 2882
+0
+### miniapp proc and maps
+miniapp pid=222
+/usr/lib/libfalcon.so
+/usr/lib/libquickjs.so
+### applog
+### pkg appids present

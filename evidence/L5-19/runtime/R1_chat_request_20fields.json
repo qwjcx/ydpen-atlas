@@ -1,0 +1,109 @@
+{
+ "what": "小P 一次真实问答请求的 multipart 体（旧调查真机抓包回填）",
+ "raw_bytes": 104449,
+ "boundary": "--------------------------7bc8084421f12118",
+ "field_count": 20,
+ "fields": [
+  {
+   "name": "osAppVersion",
+   "bytes": 6,
+   "note": "2.8.11（枚举）"
+  },
+  {
+   "name": "appVersion",
+   "bytes": 5,
+   "note": "4.8.7"
+  },
+  {
+   "name": "client",
+   "bytes": 6,
+   "note": "orange"
+  },
+  {
+   "name": "deviceId",
+   "bytes": 16,
+   "note": "设备标识；与 deviceSn / imei 同值（已脱敏）"
+  },
+  {
+   "name": "deviceSku",
+   "bytes": 24,
+   "note": "OVERHEAD_Y01_SKU_CHN_PRO"
+  },
+  {
+   "name": "deviceSn",
+   "bytes": 16,
+   "note": "设备序列号（已脱敏）"
+  },
+  {
+   "name": "imei",
+   "bytes": 16,
+   "note": "同 deviceSn（已脱敏）"
+  },
+  {
+   "name": "keyid",
+   "bytes": 13,
+   "note": "dictpen_keyid"
+  },
+  {
+   "name": "messageContents",
+   "bytes": 38,
+   "note": "JSON 数组 [{\"text\":{\"content\":\"…\"},\"type\":\"text\"}]"
+  },
+  {
+   "name": "messageInfo",
+   "bytes": 159,
+   "note": "JSON：stage / subscribe / modelPromptRateSchema / sensitiveScope 等"
+  },
+  {
+   "name": "messageScene",
+   "bytes": 17,
+   "note": "dayiPracticeAsk"
+  },
+  {
+   "name": "messageSource",
+   "bytes": 14,
+   "note": "yd_gpt_dictpen"
+  },
+  {
+   "name": "mid",
+   "bytes": 13,
+   "note": "13 字节 id"
+  },
+  {
+   "name": "model",
+   "bytes": 7,
+   "note": "YDPX7-1"
+  },
+  {
+   "name": "mysticTime",
+   "bytes": 13,
+   "note": "13 位毫秒时间戳"
+  },
+  {
+   "name": "pointParam",
+   "bytes": 25,
+   "note": "deviceSn,keyid,mysticTime（声明参与签名的字段）"
+  },
+  {
+   "name": "product",
+   "bytes": 7,
+   "note": "dictpen"
+  },
+  {
+   "name": "screen",
+   "bytes": 7,
+   "note": "960x266"
+  },
+  {
+   "name": "sign",
+   "bytes": 32,
+   "note": "32 位 hex（签名字段）"
+  },
+  {
+   "name": "messageImages",
+   "bytes": 189226,
+   "note": "189,226 B（大字段，图像相关）"
+  }
+ ],
+ "redaction": "仅字段名、长度与类别；SN/IMEI/设备号均已脱敏；不复制原始 body"
+}

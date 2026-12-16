@@ -1,0 +1,25 @@
+# L6-01 pen read-only probe (recorded). Commands were piped to: ssh -i <key> -p <port> root@<pen-ip> "sh -s"
+# Scripts: probe_pen_userdata.sh, probe_pen_llmmodel.sh, probe_pen_hashnpz.sh
+
+== /userdata top level ==
+DictPenData  applog  cfg  lib  local  miniapp  recovery  rockchip-test  shm  syslog  (.activation, .disable_app_whitelist_clean)
+== find /userdata -maxdepth 7 (llmModel | model.npz | tokenizer.txt) ==
+(0 hits)
+== /oem/YoudaoDictPen/output/nmt ==
+llmModel/  transformer_c2e/  transformer_e2c/
+== /oem/YoudaoDictPen/output/nmt/llmModel ==
+-rw-r--r-- 1 root root        64 model.cfg
+-rw-r--r-- 1 root root 273048446 model.npz
+-rw-r--r-- 1 root root   2029087 tokenizer.txt
+== /oem/YoudaoDictPen/output/nmt/llmModel/model.cfg ==
+model-path=model.npz
+tokenizer-path=tokenizer.txt
+num-threads=8
+== sha256sum on pen ==
+72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1  model.cfg
+4aebd2fbbb7808afea6acfdd495f842a9d42d4b93fd11afebfeb56c2e901bafb  model.npz
+b709b23575b3ade39f7cd9e5b02c9d45ccd79882495ac1a3b555e2adec9598f1  tokenizer.txt
+== /proc/*/maps grep libmini-llm.so ==
+/proc/222 miniapp
+== /proc/*/fd/* grep (model.npz|tokenizer.txt|llmModel) ==
+(0 hits at sample time)

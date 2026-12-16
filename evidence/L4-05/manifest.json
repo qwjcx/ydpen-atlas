@@ -1,0 +1,282 @@
+{
+ "bucket": "L4-05",
+ "title": "页面栈与路由",
+ "rubric": "B",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "name": "libfalcon.so",
+  "device_path": "/usr/lib/libfalcon.so",
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "bytes": 10559696,
+  "in_repo": false,
+  "note": "第三方固件库，公开仓库不收录二进制本体；哈希锚定见 evidence/L3-01/elf_meta.json"
+ },
+ "toolchain": {
+  "python": "3.14.6",
+  "capstone": "5.0.7 (sub_falcon/_vendor)"
+ },
+ "redaction": "无本机绝对路径、设备 SN、密钥、设备 IP；js.bin 只留派生的可打印串与哈希",
+ "entries": [
+  {
+   "alias": "L4-05#1",
+   "id": "E-e95a110f9809",
+   "file": "evidence/L4-05/README.md",
+   "bytes": 7963,
+   "sha256": "e95a110f980924fad3752760c51d826f915115fc966e8a2c1a4d4dfc1f74913a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "证据包说明（复现命令、产物、关键摘录、限制）"
+  },
+  {
+   "alias": "L4-05#2",
+   "id": "E-3d0ca8645be6",
+   "file": "evidence/L4-05/summary.json",
+   "bytes": 5344,
+   "sha256": "3d0ca8645be6b189e6771245e5fb05ebad612370e4f3f1221f6a7340d9c45802",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "机器可读结论汇总（地址/计数/调用边/页面栈偏移/URL 方案）"
+  },
+  {
+   "alias": "L4-05#3",
+   "id": "E-13025f699203",
+   "file": "evidence/L4-05/demangle_sigs.py",
+   "bytes": 3762,
+   "sha256": "13025f699203febfac04bb50a20c2d824b267a87b2899a37eedbc5880f248b5c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "反修饰 22 个路由相关符号并简写 std 类型（itanium_demangler）"
+  },
+  {
+   "alias": "L4-05#4",
+   "id": "E-93babac7b122",
+   "file": "evidence/L4-05/demangled_signatures.txt",
+   "bytes": 1622,
+   "sha256": "93babac7b1227a56a0570d7752b1707304a5c08d675d1f9038f05fd931de741e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "22 个路由相关符号的简化签名（startApp/launchPage/createApp/createPage/ParseFalconSchema 等）"
+  },
+  {
+   "alias": "L4-05#5",
+   "id": "E-e56b99acc987",
+   "file": "evidence/L4-05/list_routing_symbols.py",
+   "bytes": 1472,
+   "sha256": "e56b99acc987986bba553c9fc332b168ee5548fd07787db97b0a1ae0718689ed",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "由 dynsym 抽取 8 个路由核心类直接成员函数（短方法名）的脚本"
+  },
+  {
+   "alias": "L4-05#6",
+   "id": "E-2d71fe3fc9e9",
+   "file": "evidence/L4-05/routing_class_symbols.tsv",
+   "bytes": 17230,
+   "sha256": "2d71fe3fc9e91b041de74c550363d68211e6b4aa26641f41d32bf14552bad6ec",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "178 行路由核心类导出符号表（class/addr/size/method/mangled）"
+  },
+  {
+   "alias": "L4-05#7",
+   "id": "E-4777ceb6410e",
+   "file": "evidence/L4-05/extract_framework_strings.py",
+   "bytes": 1160,
+   "sha256": "4777ceb6410e453eaebafeadec3655af8d068c37b0b5f24549547ccd6d388d38",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "提取三个 framework js.bin 的可打印 ASCII 串并记录哈希"
+  },
+  {
+   "alias": "L4-05#8",
+   "id": "E-6f7dbfb19ef3",
+   "file": "evidence/L4-05/framework_bins.json",
+   "bytes": 709,
+   "sha256": "6f7dbfb19ef3a665cce1557b5811c997e4a584522f51ba4fae88514fd7af38cf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "三个 js.bin 的字节数/sha256/可打印串数（二进制不入库）"
+  },
+  {
+   "alias": "L4-05#9",
+   "id": "E-d386b38ba880",
+   "file": "evidence/L4-05/js-framework.min.bin.strings.txt",
+   "bytes": 12539,
+   "sha256": "d386b38ba880bcba1b68d4d7461bebbec9a8a2c87deb92e6d81f86d8dcc9971b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "js-framework.min.bin 的可打印 ASCII 串（888 条）"
+  },
+  {
+   "alias": "L4-05#10",
+   "id": "E-f05bdc967daa",
+   "file": "evidence/L4-05/jsfm-nvue.js.bin.strings.txt",
+   "bytes": 13453,
+   "sha256": "f05bdc967daa24d09d340709ceb950cf5b0f9bad5415546bd397b9f507fc8b68",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "jsfm-nvue.js.bin 的可打印 ASCII 串（1100 条）"
+  },
+  {
+   "alias": "L4-05#11",
+   "id": "E-f8c587a4cb79",
+   "file": "evidence/L4-05/jsfm-service.js.bin.strings.txt",
+   "bytes": 1322,
+   "sha256": "f8c587a4cb79e9fcc638d42e7dab9d3980f8fd2e83df634156869fb08d2ee8df",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "jsfm-service.js.bin 的可打印 ASCII 串（89 条）"
+  },
+  {
+   "alias": "L4-05#12",
+   "id": "E-d2cc58b5885f",
+   "file": "evidence/L4-05/count_classes.py",
+   "bytes": 1648,
+   "sha256": "d2cc58b5885fa5384b5f0a3d4658029492c3d2da567e60c592efa31da1111623",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "按 L3-01 同规则统计 falcon 路由相关类的已定义 .dynsym 符号"
+  },
+  {
+   "alias": "L4-05#13",
+   "id": "E-b443541b1e8c",
+   "file": "evidence/L4-05/class_counts.json",
+   "bytes": 515,
+   "sha256": "b443541b1e8c140916a07378c1ad2fd3f4f8909e904d1dbcfa93525dead0f78d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "路由相关类符号计数（FalconApp 67 / FalconStack 33 / FalconPage 31 等）"
+  },
+  {
+   "alias": "L4-05#14",
+   "id": "E-9569c70dacd7",
+   "file": "evidence/L4-05/scan_uri_refs.py",
+   "bytes": 3442,
+   "sha256": "9569c70dacd7b481f000f885da502f5b89e1ff7aa600e59b337e53ecc97e2d6c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "ADRP 扫描：定位引用路由 rodata 串的 .text 地址与所属函数"
+  },
+  {
+   "alias": "L4-05#15",
+   "id": "E-83384a83ca7f",
+   "file": "evidence/L4-05/uri_refs.txt",
+   "bytes": 2189,
+   "sha256": "83384a83ca7f151aa2915bff938644814eb9a0ce8b9f847eda98b28cca0bba6a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "falcon://、arg0 报错串、launchMode/launchMultiPage/MultiPage、backpressed、__NAVIGATOR 名字的引用点"
+  },
+  {
+   "alias": "L4-05#16",
+   "id": "E-707dd4ddc83a",
+   "file": "evidence/L4-05/dis_routing.py",
+   "bytes": 4544,
+   "sha256": "707dd4ddc83a6b412095710fe4405b4966a7627ab20f026d96517ec425d263a0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "Capstone 反汇编摘录生成脚本（URI 处理器/navTo thunk/launchPage/栈访问器/popPage/handleBackPress）"
+  },
+  {
+   "alias": "L4-05#17",
+   "id": "E-f6db00ad0da7",
+   "file": "evidence/L4-05/dis_routing.txt",
+   "bytes": 77389,
+   "sha256": "f6db00ad0da76e5e2c488aa890611c82d645346af8c04b5a71e06fab83f75c4a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "反汇编摘录输出（PLT 解析到符号名）"
+  },
+  {
+   "alias": "L4-05#18",
+   "id": "E-bdb15a167eb6",
+   "file": "evidence/L4-05/dis_navigator.py",
+   "bytes": 3606,
+   "sha256": "bdb15a167eb6e3d2b40a808ac12bb085acb08a11dd7831746e317aed67e56e89",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "JSNavigator::init 与 5 个 __NAVIGATOR wrapper 的 BL/字符串摘要脚本"
+  },
+  {
+   "alias": "L4-05#19",
+   "id": "E-f3b2142f92d2",
+   "file": "evidence/L4-05/navigator_wrappers.txt",
+   "bytes": 3555,
+   "sha256": "f3b2142f92d21384ff6402600a612387b72a318241d08b99e7859e820f9160e6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "navigator wrapper 摘要输出"
+  },
+  {
+   "alias": "L4-05#20",
+   "id": "E-97ec29537609",
+   "file": "evidence/L4-05/dump_callgraph.py",
+   "bytes": 3793,
+   "sha256": "97ec29537609f313cc22664d16c2a75101146f58a202f852a62f746880ff4cfe",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "选定函数 BL 目标（.dynsym + .rela.plt）与字符串引用提取脚本"
+  },
+  {
+   "alias": "L4-05#21",
+   "id": "E-1dcb560d18ce",
+   "file": "evidence/L4-05/callgraph_spec.json",
+   "bytes": 2237,
+   "sha256": "1dcb560d18ceca6e2d1b5cd9c5672f9d6d1af9e738bcbeba33e0a562561a8c9c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "dump_callgraph.py 的输入函数清单（45 项）"
+  },
+  {
+   "alias": "L4-05#22",
+   "id": "E-459b85016bac",
+   "file": "evidence/L4-05/callgraph_routing.txt",
+   "bytes": 24650,
+   "sha256": "459b85016bac56a9dca57a4f823b1ee7e7a04cf35c5bba22c756dad19b3f1ed5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "45 个路由/生命周期函数的 BL 目标与字符串引用"
+  },
+  {
+   "alias": "L4-05#23",
+   "id": "E-08435cc6345e",
+   "file": "evidence/L4-05/find_callers.py",
+   "bytes": 2654,
+   "sha256": "08435cc6345ee7c5dcbbb2e097d929465500ec871b40635786ba4b74e64f5acb",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "反向边扫描脚本（BL 目标经 PLT 名匹配）"
+  },
+  {
+   "alias": "L4-05#24",
+   "id": "E-17acf7a93a7c",
+   "file": "evidence/L4-05/callers_spec.json",
+   "bytes": 832,
+   "sha256": "17acf7a93a7cc6e15ed6f3542e4ffb423049bb4888afbe36bdcab0a0145eff8f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "find_callers.py 输入的去向符号清单"
+  },
+  {
+   "alias": "L4-05#25",
+   "id": "E-502a78c3824d",
+   "file": "evidence/L4-05/callers_routing.txt",
+   "bytes": 3077,
+   "sha256": "502a78c3824d748257f2413cf6852f655009ac24cb363fbd4891ee16f4b7533e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "反向边结果（谁调用 startApp/launchPage/createApp/createPage/popPage/closePage/handleBackPress）"
+  },
+  {
+   "alias": "L4-05#26",
+   "id": "E-871f7defe01d",
+   "file": "evidence/L4-05/build_manifest.py",
+   "bytes": 4343,
+   "sha256": "871f7defe01d01f7745267c9fd901e1dc79d56deedc5fb8dba2ae0d5e2b0d8e8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "生成本 manifest.json"
+  }
+ ]
+}

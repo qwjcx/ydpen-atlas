@@ -1,0 +1,158 @@
+# L7-04 evidence - HTTP common parameters, headers and signing templates
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== YHttpCommonParams string pool (libyddal_business_core.so) ==
+[ddal_business_core] 0x1546a8 | product
+[ddal_business_core] 0x1546b0 | appVersion
+[ddal_business_core] 0x1546bb | client
+[ddal_business_core] 0x1546c2 | deviceSn
+[ddal_business_core] 0x1546cf | screen
+[ddal_business_core] 0x1546d6 | imei
+[ddal_business_core] 0x1546db | deviceSku
+[ddal_business_core] 0x1546e5 | prepareParams
+[ddal_business_core] 0x154756 | YHttpCommonParams
+[ddal_business_core] 0x154768 | s_params
+[ddal_business_core] 0x154771 | commonParamsString
+[ddal_business_core] 0x154784 | paramsString
+[ddal_business_core] 0x154791 | osAppCategory
+[ddal_business_core] 0x15479f | commonParamsAndAppInfoString
+[ddal_business_core] 0x1547bc | paramsAndAppInfoString
+[ddal_business_core] 0x1547d3 | osAppId
+[ddal_business_core] 0x1547db | osAppName
+[ddal_business_core] 0x1547e5 | osAppVersion
+[ddal_business_core] 0x1547f2 | mysticTime
+[ddal_business_core] 0x1547fd | pointParam
+[ddal_business_core] 0x154808 | signParams
+[ddal_business_core] 0x154817 | signSrc
+[ddal_business_core] 0x15481f | uuuuuuuubtnufruuuuuuuuuuuuuuuuuu
+
+== UniversalScan GetCommonParams block (libbusiness_universal_scan.so) ==
+[app_universal_scan] 0x31c00 | versalScanManager.cpp
+[app_universal_scan] 0x31c16 | YUniversalScanManager
+[app_universal_scan] 0x31c2c | =universal=scan=YUniversalScanManagerPrivate=urlData=
+[app_universal_scan] 0x31c62 | =ocrNewVec=
+[app_universal_scan] 0x31c6e | notifyTtsResult
+[app_universal_scan] 0x31c7e | =universalscan=notifyTtsResult=resultType=
+[app_universal_scan] 0x31ca9 | =file=
+[app_universal_scan] 0x31cb0 | =index=
+[app_universal_scan] 0x31cb8 | =sessionId=
+[app_universal_scan] 0x31cc4 | dictpen_keyid
+[app_universal_scan] 0x31cd2 | <REDACTED-CRED len=13>
+[app_universal_scan] 0x31cee | /zhiyun/tts
+[app_universal_scan] 0x31cfa | deviceId
+[app_universal_scan] 0x31d03 | product
+[app_universal_scan] 0x31d0b | appVersion
+[app_universal_scan] 0x31d16 | client
+[app_universal_scan] 0x31d1d | deviceSn
+[app_universal_scan] 0x31d26 | mid
+[app_universal_scan] 0x31d2a | screen
+[app_universal_scan] 0x31d31 | model
+[app_universal_scan] 0x31d37 | imei
+[app_universal_scan] 0x31d3c | deviceSku
+[app_universal_scan] 0x31d46 | osAppId
+[app_universal_scan] 0x31d4e | osAppName
+[app_universal_scan] 0x31d58 | osAppCategory
+[app_universal_scan] 0x31d66 | osAppVersion
+[app_universal_scan] 0x31d73 | GetCommonParams
+
+== sign/query templates (scan hits) ==
+[ddal_business_core] 0x158920 | ?sn=%s&reportTime=%s&salt=%s&sign=%s&zipType=%s&softwareVersion=%s&result=%s&row=%s&yid=%s
+[ddal_business_core] 0x168dab | from=%s&keyid=%s&mysticTime=%s&q=%s&to=%s&key=%s
+[ddal_business_core] 0x168e11 | from=%s&keyid=%s&mysticTime=%s&q=%s&to=%s&sign=%s
+[ddal_business_core] 0x169158 | https://fanyi.youdao.com/translate_a?keyfrom=%s&version=2.1&client=%s&i=%s&from=%s&to=%s&doctype=json&salt=%s&sign=%s&imei=%s
+[ddal_business_core] 0x1691d6 | https://fanyi.youdao.com/llm/trans/flow?client=%s&i=%s&from=%s&to=%s&salt=%s&sign=%s&imei=%s
+[ddal_business_core] 0x169233 | https://fanyi.youdao.com/v4/translate_a?keyfrom=%s&client=%s&from=%s&to=%s&doctype=json&salt=%s&sign=%s&imei=%s
+[app_universal_scan] 0x34ff2 | salt=%s
+[app_universal_scan] 0x34ffa | sign=%s
+[app_ai_camera] 0x46d7b | keyfrom=%s
+
+== httpBridge parameter pool (libjsapi_export_core.so 0xef8c0-0xefb40) ==
+[export_core] 0xef8c0 | <REDACTED-CRED len=29>
+[export_core] 0xef8de | httpbridge
+[export_core] 0xef8e9 | HttpBridge
+[export_core] 0xef8f4 | httpBridge
+[export_core] 0xef8ff | <BUILD_PATH>
+[export_core] 0xef970 | JSHttpBridgeProxy
+[export_core] 0xef983 | [91m
+[export_core] 0xef988 | r.text
+[export_core] 0xef994 | r.url
+[export_core] 0xef99a | r.status_code
+[export_core] 0xef9a8 | r.error.message
+[export_core] 0xef9b8 | appId
+[export_core] 0xef9be | keyId
+[export_core] 0xef9c4 | secretKey
+[export_core] 0xef9ce | method
+[export_core] 0xef9d5 | timeout
+[export_core] 0xef9dd | useCookies
+[export_core] 0xef9e8 | isOpenApi
+[export_core] 0xef9f2 | POST
+[export_core] 0xef9f7 | POSTRAW
+[export_core] 0xef9ff | POSTFILE
+[export_core] 0xefa08 | requestMethod
+[export_core] 0xefa16 | isUseCookies
+[export_core] 0xefa23 | cookies
+[export_core] 0xefa2b | headers
+[export_core] 0xefa33 | Content-Type
+[export_core] 0xefa40 | application/json
+[export_core] 0xefa51 | body
+[export_core] 0xefa56 | params
+[export_core] 0xefa5d | urlParams
+[export_core] 0xefa6b | URL with params:
+[export_core] 0xefa7c | POST_RAW request:
+[export_core] 0xefa8e |  Content-Type:
+[export_core] 0xefa9d |  body:
+[export_core] 0xefaa4 | osAppVersion
+[export_core] 0xefab1 | files
+[export_core] 0xefab7 | files is empty
+[export_core] 0xefac8 | appKey
+[export_core] 0xefacf | salt
+[export_core] 0xefad4 | curtime
+[export_core] 0xefadc | signType
+[export_core] 0xefae8 | sign
+[export_core] 0xefaed | <REDACTED-CRED len=31>
+[export_core] 0xefb0d | <REDACTED-CRED len=11>
+[export_core] 0xefb19 | <REDACTED-CRED len=19>
+[export_core] 0xefb2d | <REDACTED-CRED len=51>
+
+== app-level sign literals ==
+[app_parentcontrol] 0x3e517 | _keyid
+[app_parentcontrol] 0x3e51e | mysticTime
+[app_parentcontrol] 0x3e529 | %02x
+[app_parentcontrol] 0x3e52e | sign
+[app_parentcontrol] 0x3e533 | pointParam
+[app_parentcontrol] 0x3e53e | key=<REDACTED>
+[app_parentcontrol] 0x3e666 | <REDACTED-HEX len=16>
+[app_appstore] 0x32117 | connectServer
+[app_appstore] 0x32184 | dictpen
+[app_appstore] 0x3218c | dictpenKeyId
+[app_appstore] 0x32199 | <REDACTED-CRED len=16>
+[app_hiecho] 0x3f4c8 | uuid
+[app_hiecho] 0x3f4cd | dictpen_keyid
+[app_hiecho] 0x3f4db | <REDACTED-CRED len=13>
+[app_hiecho] 0x3f4e9 | osAppVersion
+[app_hiecho] 0x3f4f6 | messageImages
+
+== header / auth-related strings ==
+[ddal_business_core] 0x1547e5 | osAppVersion
+[ddal_business_core] 0x157863 | dictpen_keyid
+[ddal_business_core] 0x1598d3 | appId
+[ddal_business] 0x18784a | appKey
+[ddal_business] 0x187851 | appSecret
+[ddal_business] 0x18ca6c | User-Agent
+[ddal_business] 0x18d945 | Content-Type
+[ddal_business] 0x18da2f | Authorization
+[ddal_business] 0x18daef | Accept-Language
+[ddal_business] 0x18db18 | Accept-Ranges
+[app_hiecho] 0x3e42c | Accept
+[app_hiecho] 0x3f460 | Content-type
+
+== classify/text endpoint context (libyddal_business.so) ==
+[ddal_business] 0x187824 | YClassifyText
+[ddal_business] 0x187832 | classify text response:
+[ddal_business] 0x18784a | appKey
+[ddal_business] 0x187851 | appSecret
+[ddal_business] 0x18785b | appId
+[ddal_business] 0x187861 | dictpen_keyid
+[ddal_business] 0x18786f | <REDACTED-CRED len=13>
+[ddal_business] 0x187880 | https://hardware-os-server.youdao.com/tools/classify/text

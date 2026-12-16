@@ -1,0 +1,29 @@
+L5-27 单词本 — 预设 amr 2.8.10 vs 设备安装树 2.8.11 对比
+
+files: 172 vs 172；相同路径哈希一致 168；同名不同哈希 2（app.js.bin、manifest.json）；libs 2 个改名（arm64-orange/libX.so -> libs/libX_2113184942.so）
+app.js.bin：同 size 62053 B，atom 表 9990 vs 9990（55 模块全等），唯一 atom 差异 "2.8.10" -> "2.8.11"
+manifest.json：同 size 22262 B；version 2.8.10 -> 2.8.11；cert 170 条不变；cert 指向 libs/arm64-orange/*.so，安装盘为改名后的 libs/lib*_2113184942.so（安装期把 .so 摊平改名，与 L4-06 一致）
+安装盘 cert 对账：168/170 命中（2 条 .so 不在盘上）；盘上不在 cert 的 4 项 = app_icon.png、manifest.json 与两个改名 .so
+
+原生库字节/dynsym 对比（aarch64 ELF64 ET_DYN）：
+  libjsapi_wordbook.so size=255896 sha256=28e8347076a7167552228c7619e64574ef3c669a07cc2025fd42d41f059006e6 dynsym=782 exported=649 exported_FUNC=486 imported=132 JSAPI_methods=46
+  libbusiness_wordbook.so size=637872 sha256=aa460c9c95c2e820df20365383aa69def12f3072f36f1bacad9eb5131278ddbd dynsym=1536 exported=1284 exported_FUNC=1017 imported=251 JSAPI_methods=0
+  libjsapi_wordbook_2113184942.so size=462976 sha256=713ab6f627198781239d0ebd7958aef7bbbcd4a67a306b8bb0d9987a7ab733f5 dynsym=782 exported=649 exported_FUNC=486 imported=132 JSAPI_methods=46
+  libbusiness_wordbook_2113184942.so size=826584 sha256=f09c63a90e08857116558e26278a556496da9e0022cc673b48a3c66389eaad82 dynsym=1549 exported=1297 exported_FUNC=1030 imported=251 JSAPI_methods=0
+
+jsapi：amr 与安装版导出符号集合完全一致（649 exported，JSWordBookProxy 46 方法相同）；.text 79,104 B 相同；安装版 .dynstr/.hash 被移到文件尾部并扩容（69492->69755 B），文件 255896->462976 B —— 推断为安装期改写 SONAME/NEEDED（带 _2113184942 后缀）导致；与 L4-06 processArchLibs 一致【推断】
+business：安装版 exported 1284->1297（+13），新增游标分页符号：
+  + _ZN18WordBookListPaging7RequestC2ERKS0_
+  + _ZN18WordBookListPaging4failERKNS_7RequestE
+  + _ZN18WordBookListCursorC1EOS_
+  + _ZN18WordBookListPaging7RequestC1ERKS0_
+  + _ZN18WordBookListCursorD1Ev
+  + _ZN18WordBookListCursorC2EOS_
+  + _ZNK7YDALAPI17YWordBookDatabase13loadListItemsERK18WordBookListCursorN12YEnumWrapper19WordGroupTypeSimpleERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt8functionIFvRK12YQueryResultEE
+  + _ZN7YDALAPI24YWordBookDatabasePrivate13loadListItemsERK18WordBookListCursorN12YEnumWrapper19WordGroupTypeSimpleERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSt8functionIFvRK12YQueryResultEE
+  + _ZN18WordBookListCursorD2Ev
+  + _ZN18WordBookListPaging11resetLockedEv
+  + _ZN18WordBookListCursorC1Ev
+  + _ZN18WordBookListCursorC2Ev
+  + _ZNK18WordBookListCursor8precedesERKS_
+business 安装版 .text 232720->237248 B、.rodata 40307->40855 B；.dynstr/.hash 同样追加到文件尾（file 637872->826584 B）

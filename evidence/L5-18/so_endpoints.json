@@ -1,0 +1,153 @@
+{
+ "libs": {
+  "libjsapi_ai_camera.so": {
+   "urls": [
+    "http://www.w3.org/2001/10/synthesis",
+    "https://dictpen-server-test.youdao.com",
+    "https://dictpen-server.youdao.com",
+    "https://openapi.youdao.com",
+    "https://www.w3.org/2001/mstts"
+   ],
+   "domains": [
+    "dictpen-server-test.youdao.com",
+    "dictpen-server.youdao.com",
+    "openapi.youdao.com",
+    "www.w3.org"
+   ],
+   "api_paths": [],
+   "params": [],
+   "log_markers": [
+    "ai_camera_module_init_jsapis",
+    "ai_camera_utils_module_init_jsapis",
+    "JSYAiCameraProxy::initPictureDir === create dir: %s",
+    "JSYAiCameraProxy::setImageDataBuffer ===== size=%zu image_buffer=%p",
+    "JSYAiCameraProxy::releaseImageDataBuffer =====",
+    "JSYAiCameraProxy::start",
+    "JSYAiCameraProxy::stop",
+    "JSYAiCameraProxy::OnGCCollect with lock ===== ",
+    "JSYAiCameraProxy::getCameraList",
+    "YAiCamera",
+    "JSYAiCameraProxy::onCurrentCameraChange %s",
+    "JSYAiCameraProxy::onCameraChange %s",
+    "JSYAiCameraProxy::setPictureFormat",
+    "JSYAiCameraProxy::setPreviewFormat",
+    "JSYAiCameraProxy::takePicture",
+    "JSYAiCameraProxy::onCameraStartFinish %s",
+    "JSYAiCameraProxy::onTakePictureFinish  appid %s",
+    "JSYAiCameraProxy::onTakePictureFinish  path %s",
+    "YAiCameraUtils"
+   ]
+  },
+  "libbusiness_ai_camera.so": {
+   "urls": [
+    "http://www.w3.org/2001/10/synthesis",
+    "https://dictpen-server-test.youdao.com",
+    "https://dictpen-server.youdao.com",
+    "https://write-server.youdao.com",
+    "https://writingai-test.inner.youdao.com",
+    "https://www.w3.org/2001/mstts"
+   ],
+   "domains": [
+    "dictpen-server-test.youdao.com",
+    "dictpen-server.youdao.com",
+    "write-server.youdao.com",
+    "writingai-test.inner.youdao.com",
+    "www.w3.org"
+   ],
+   "api_paths": [
+    "/writeserver/writing/correct/ocr",
+    "/zhiyun/ocr/trans"
+   ],
+   "params": [
+    "AI_CAMERA_USING_ARTICLE",
+    "appVersion=%s",
+    "client=%s",
+    "dictpen_keyid",
+    "imageBase64",
+    "imei=%s",
+    "keyfrom=%s",
+    "keyid=p****",
+    "ocrPicId",
+    "ocrPicId=%s",
+    "ocrType",
+    "requestId",
+    "stLevel=%s",
+    "userId=%s"
+   ],
+   "log_markers": [
+    "YAiCamera::selectCamera === new YCcCamera()",
+    "YAiCamera::selectCamera === set current camera",
+    "YAiCamera",
+    "YAiCameraUtils",
+    "YUsbCameraPrivate:: deletePicture",
+    "YCcCamera",
+    "YCcCameraPrivate::stop()",
+    "YCcCameraPrivate::YCcCameraPrivate()",
+    "YCcCameraPrivate::~YCcCameraPrivate()",
+    "YCcCameraPrivate::start()",
+    "YCcCameraPrivate::run",
+    "YCcCameraPrivate::run ==> test_fps =",
+    "YCcCameraPrivate::run ==> acquire_buffer fail. ret=",
+    "YCcCameraPrivate::run stop",
+    "YCcCameraPrivate::setPreviewFormat width ",
+    "YCcCameraPrivate::setPictureFormat() width ",
+    "YCcCameraPrivate::takePicture() === input: ",
+    "YCcCameraPrivate::takePicture() === camera was not started. ",
+    "YCcCameraPrivate::takePicture ==>set_picture_format: ",
+    "YCcCameraPrivate::setCamerarotation ",
+    "YCcCameraPrivate::setPictureRotation ",
+    "YCcCameraPrivate::getCameraList"
+   ]
+  }
+ },
+ "js_api_paths": [
+  [
+   "builtinFeature-8f22f873.js.bin",
+   "/userdisk/Pictures/"
+  ],
+  [
+   "cut.js.bin",
+   "/zhiyun/image/rotateAndCutQuestion"
+  ],
+  [
+   "index.js.bin",
+   "/userdisk/camera/"
+  ],
+  [
+   "index.js.bin",
+   "/userdisk/Pictures/"
+  ]
+ ],
+ "endpoints": [
+  {
+   "scheme": "https",
+   "host": "dictpen-server.youdao.com",
+   "env": "prod",
+   "source": "both libs"
+  },
+  {
+   "scheme": "https",
+   "host": "dictpen-server-test.youdao.com",
+   "env": "test",
+   "source": "both libs"
+  },
+  {
+   "scheme": "https",
+   "host": "write-server.youdao.com",
+   "env": "prod",
+   "source": "libbusiness"
+  },
+  {
+   "scheme": "https",
+   "host": "writingai-test.inner.youdao.com",
+   "env": "test",
+   "source": "libbusiness"
+  },
+  {
+   "scheme": "https",
+   "host": "openapi.youdao.com",
+   "env": "n/a",
+   "source": "libjsapi"
+  }
+ ]
+}

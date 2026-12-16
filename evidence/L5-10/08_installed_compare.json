@@ -1,0 +1,140 @@
+{
+ "preset": {
+  "amr_bytes": 127150,
+  "amr_sha256": "7079c0630a18416299509a6467d6898844d1ae9b8c45c8ac18f18c01c1d14675",
+  "members": 7,
+  "files": 7,
+  "total_bytes": 411084
+ },
+ "installed_probe": {
+  "pkg_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425",
+  "a_file_count": 7,
+  "data_dir_empty": true,
+  "manifest_bytes": 1280,
+  "manifest_md5": "0e2fcfde6646cfbeb084236bff79a083"
+ },
+ "js_bin_compare": [
+  {
+   "file": "app.js.bin",
+   "preset_bytes": 1444,
+   "installed_bytes": 1444,
+   "preset_md5": "9778c6d9168df00bf249046a00109474",
+   "installed_md5": "9778c6d9168df00bf249046a00109474",
+   "md5_match": true,
+   "preset_sha256": "5f68dabde2416d5921a5308525542993c2f37f351b7214e2e2eb966441e59ba1"
+  },
+  {
+   "file": "index.js.bin",
+   "preset_bytes": 1632,
+   "installed_bytes": 1632,
+   "preset_md5": "673d8cc5dabf4625fd74fa780a7b5827",
+   "installed_md5": "673d8cc5dabf4625fd74fa780a7b5827",
+   "md5_match": true,
+   "preset_sha256": "0aca455071e4556adb4006093188dfddf6f7c3b7cf09f53872ddf17fc205fbb9"
+  },
+  {
+   "file": "page.js.bin",
+   "preset_bytes": 1333,
+   "installed_bytes": 1333,
+   "preset_md5": "d03832ec5a0976999495f2309909eb45",
+   "installed_md5": "d03832ec5a0976999495f2309909eb45",
+   "md5_match": true,
+   "preset_sha256": "68af022630f218636bbf6017404a404f5de5155da0fb3eb28c183ce66c6150e8"
+  },
+  {
+   "file": "services/record-service.js.bin",
+   "preset_bytes": 8291,
+   "installed_bytes": 8291,
+   "preset_md5": "f784214cbc0c12381f8f0a557494dd39",
+   "installed_md5": "f784214cbc0c12381f8f0a557494dd39",
+   "md5_match": true,
+   "preset_sha256": "30aa91f3bb68b158e5607a69e0d7dac377e5b9701a3c34eea41fff5f928f201f"
+  }
+ ],
+ "so_compare": [
+  {
+   "lib": "libbusiness",
+   "preset_path": "libs/arm64-orange/libbusiness_record.so",
+   "installed_path": "libs/libbusiness_record_683955627.so",
+   "preset_bytes": 190360,
+   "preset_sha256": "2d2a25e2badd9cf56f4e80473c710c125d133e6f1d39dfe772b71d96f707488c",
+   "preset_md5": "5e7f0a6133b01868f3266c5f63166f09",
+   "installed_bytes": 249480,
+   "installed_sha256": "49ea7b4a865cb25d704e93a3efe5d59fef730908555acd3e6840b8645166d0bf",
+   "installed_md5": "4493d9dd510e8de659fba2c69eb65c06",
+   "bytes_equal": false,
+   "sha256_equal": false
+  },
+  {
+   "lib": "libjsapi",
+   "preset_path": "libs/arm64-orange/libjsapi_record.so",
+   "installed_path": "libs/libjsapi_record_683955627.so",
+   "preset_bytes": 206744,
+   "preset_sha256": "5a1b1d078f562e126207f364229bbc1c14e26f991d5efb768e8467a0ed2fd81b",
+   "preset_md5": "6660ff6e9e75339f86b56e7a544f6a99",
+   "installed_bytes": 374680,
+   "installed_sha256": "053d7ab12de9c3a53e06bf8107b029dd89dbbddfee4e9f4096ca0b0417a1bea2",
+   "installed_md5": "0a5044ac714f3cf1883276058221ae85",
+   "bytes_equal": false,
+   "sha256_equal": false
+  }
+ ],
+ "elf_compare_recorded": {
+  "libbusiness": {
+   "preset": {
+    "dynsym": 534,
+    "exported": 404,
+    "exported_func": 298,
+    "imported": 127,
+    "needed": 66,
+    "rpath": true,
+    "runpath": false
+   },
+   "installed": {
+    "dynsym": 534,
+    "exported": 404,
+    "exported_func": 298,
+    "imported": 127,
+    "needed": 66,
+    "rpath": false,
+    "runpath": true
+   },
+   "exported_names_equal": true,
+   "needed_equal": true,
+   "needed_first_diff": "installed NEEDED 含 libbusiness_record_683955627.so 命名为 SONAME；预设为 libbusiness_record.so"
+  },
+  "libjsapi": {
+   "preset": {
+    "dynsym": 610,
+    "exported": 452,
+    "exported_func": 337,
+    "imported": 155,
+    "needed": 67,
+    "js_classes": 4,
+    "js_methods": 78
+   },
+   "installed": {
+    "dynsym": 610,
+    "exported": 452,
+    "exported_func": 337,
+    "imported": 155,
+    "needed": 67,
+    "js_classes": 4,
+    "js_methods": 78
+   },
+   "exported_names_equal": true,
+   "jsapi_classes_methods_equal": true,
+   "needed_diff": "installed NEEDED[0] = libbusiness_record_683955627.so；预设 NEEDED[0] = libbusiness_record.so"
+  },
+  "note": "笔上 .so 的 ELF 解析在分析机临时目录完成（原始 .so 不入公开证据）；记录数字可由 09 探针的 sha256 复核。"
+ },
+ "runtime": {
+  "miniapp_pid": 222,
+  "record_so_mapped": [
+   "libbusiness_record_683955627.so",
+   "libjsapi_record_683955627.so"
+  ],
+  "app_level_so_mapped_count": 22,
+  "source": "11_runtime_maps_probe.txt"
+ }
+}

@@ -1,0 +1,60 @@
+=== /etc/profile.d/bootenv.sh ===
+total 36
+drwxr-xr-x  2 root root  177 Apr 22  2026 .
+drwxr-xr-x 23 root root 3629 Apr 22  2026 ..
+-rw-r--r--  1 root root   44 Apr 22  2026 adbd_shell.sh
+-rw-r--r--  1 root root   25 Apr 22  2026 adbd_tcp_port.sh
+-rw-r--r--  1 root root  268 Apr 22  2026 bootenv.sh
+-rw-r--r--  1 root root 2542 Apr 22  2026 gst.sh
+-rw-r--r--  1 root root   23 Apr 22  2026 lang.sh
+-rw-r--r--  1 root root   10 Apr 22  2026 umask.sh
+-rw-r--r--  1 root root   52 Apr 22  2026 xdg.sh
+#!/bin/sh
+STR=$(cat /proc/cmdline)
+
+export SN=$(expr "$STR" : ".*serialno=\(\S*\)")
+export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")
+
+board=`get_pcba_version`
+export ALSA_LIB_ADD_GAIN=1
+if [ "${board}" == "RK3562_Orange_V0" ];then
+    export ALSA_LIB_IS_DMIC=1
+fi
+=== S01systeminit runSound lines ===
+584:    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+682:        killall runSoundRecord
+=== S22-app-launcher runSound lines ===
+     1	case "$1" in
+     2	  start)
+     3		freq_adj high
+     4	    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+     5	    ;;
+     6	  stop)
+     7	    killall guardian_run
+     8	    killall SoundPlayer
+     9	    killall SoundRecord
+    10	    killall CaptureFrame
+    11	    ;;
+    12	  *)
+=== S01systeminit around 584 ===
+    /usr/bin/guardian_run /usr/bin/runDictPen &
+    wait_miniapp_finish
+    echo "S01systeminit start miniapp over" >/dev/kmsg
+    sleep 0.3
+    /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+    #sleep 0.1
+    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+    sleep 0.1
+}
+
+echo_console() {
+	echo "$1" | tee /dev/console
+}
+=== runtime runSound wrappers present ===
+-rwxr-xr-x 1 root root 10016 Apr 22  2026 /usr/bin/guardian_run
+-rwxr-xr-x 1 root root  1865 Apr 22  2026 /usr/bin/runBlueAlsa
+-rwxr-xr-x 1 root root  1055 Apr 22  2026 /usr/bin/runSoundPlayer
+-rwxr-xr-x 1 root root  1344 Apr 22  2026 /usr/bin/runSoundRecord
+=== profile references to bootenv ===
+head: invalid trailing option -- 
+Try 'head --help' for more information.

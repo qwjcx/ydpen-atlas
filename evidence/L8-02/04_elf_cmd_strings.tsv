@@ -1,0 +1,46 @@
+#tag	path	text
+adb_cmd	etc/miniapp/jsapis/libjsapi_export_core.so	_ZN16JSystemInfoProxy12setAdbEnableER22JQFunctionCallbackInfo
+adb_cmd	etc/miniapp/jsapis/libjsapi_export_core.so	N7YDALAPI17YSystemInfoModule12setAdbEnableEi
+adb_cmd	etc/miniapp/jsapis/libjsapi_export_core.so	JSystemInfoProxy::setAdbEnable %d
+adb_cmd	etc/miniapp/jsapis/libjsapi_export_core.so	setAdbEnable
+ubus_cmd	oem/YoudaoDictPen/output/SoundPlayer	ubus call switchTtsAutoPronType==action
+ubus_cmd	oem/YoudaoDictPen/output/SoundPlayer	ubus call playtts==from file=
+ubus_cmd	oem/YoudaoDictPen/output/SoundPlayer	ubus call playTts==action=
+ubus_cmd	oem/YoudaoDictPen/output/SoundPlayer	ubus call playStreamTts==request=
+adb_cmd	oem/YoudaoDictPen/output/libs/libyddal_business_core.so	al24YSystemInfoModulePrivate12setAdbEnableEi
+adb_cmd	oem/YoudaoDictPen/output/libs/libyddal_business_core.so	N7YDALAPI17YSystemInfoModule12setAdbEnableEi
+adb_cmd	oem/YoudaoDictPen/output/libs/libyddal_business_core.so	/tmp/.adbOn
+adb_cmd	oem/YoudaoDictPen/output/libs/libyddal_business_core.so	setAdbEnable
+sys_config	usr/bin/wifi-manager	sys_config wifi 1
+sys_config	usr/bin/wifi-manager	%s[%d] %s() cmd[sys_config wifi 0] console run failed.
+sys_config	usr/bin/wifi-manager	%s[%d] %s() cmd[sys_config wifi 1] console run failed.
+sys_config	usr/bin/wifi-manager	sys_config wifi 0
+sys_config	usr/bin/sysconfig-manager	yd_hal_sys_config_module_new
+sys_config	usr/bin/sysconfig-manager	yd_hal_sys_config_module_destory
+sys_config	usr/bin/sysconfig-manager	/data/cfg/sys_config.conf
+update_engine	usr/bin/update_engine	*** update_engine: Version V1.1.0 ***.
+sh_c	usr/bin/lat_proc	Process fork+/bin/sh -c
+update_engine	usr/bin/ota_download	/tmp/install_ota/update_engine --%s="version_a=%s version_b=%s status=%d"
+update_engine	usr/bin/ota_download	/tmp/install_ota/update_engine --misc=other
+update_engine	usr/bin/ota_download	update_engine --misc=display | grep '0]->priority' | awk -F "= " '{print $2}' | awk
+update_engine	usr/bin/ota_download	update_engine --misc=display | grep '1]->priority' | awk -F "= " '{print $2}' | awk
+ubus_cmd	usr/bin/bluealsa	ubus send yd_bt_mgr.bt_device.status '{"bvra":"1"}'
+ubus_cmd	usr/bin/bluealsa	ubus send yd_bt_mgr.bt_device.event '{"hfp_battery":"%d"}'
+update_engine	usr/bin/switchPartition	update_engine --misc=display | grep tries_remaining
+sys_config	usr/bin/bt-manager	sys_config bt 1
+sys_config	usr/bin/bt-manager	sys_config bt 0
+update_engine	usr/lib/libydhal_devices.so	/usr/bin/update_engine --misc=now
+update_engine	usr/lib/libydhal_devices.so	/usr/bin/update_engine --misc=check &
+sys_config	usr/lib/libydhal_devices.so	youdao_load_sys_config
+sys_config	usr/lib/libydhal_devices.so	youdao_save_sys_config
+sys_config	usr/lib/libydhal_devices.so	/data/cfg/sys_config.conf
+sys_config	usr/lib/libydhal_devices.so	hal-screen: open file failed:sys_config.conf.
+ubus_cmd	usr/lib/libydubus_sender.so	ubus send %s %s%c
+sys_config	usr/lib/libydhal_base.so	youdao_save_sys_config
+sys_config	usr/lib/libydhal_base.so	youdao_load_sys_config
+sys_config	usr/lib/libydhal_base.so	yd_hal_sys_config_module_new
+sys_config	usr/lib/libydhal_base.so	yd_hal_sys_config_module_destory
+adb_cmd	usr/lib/libydhal_base.so	sed -i '/usb_adb_en/d' /tmp/.usb_config; /usr/bin/S98usbdevice restart
+adb_cmd	usr/lib/libydhal_base.so	grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /u
+adb_cmd	usr/lib/libydhal_base.so	/bin/usbdevice stop; sed -i '/usb_adb_en/d' /tmp/.usb_config; /usr/bin/usbdevice start
+adb_cmd	usr/lib/libydhal_base.so	/usr/bin/usbdevice stop; grep usb_adb_en /tmp/.usb_config || echo usb_adb_en >> /tmp/.usb_config; /u

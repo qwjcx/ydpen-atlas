@@ -1,0 +1,39 @@
+# X-02 ota_download: flow / verification tools / crypto imports
+
+imports (130): _ITM_deregisterTMCloneTable, _ITM_registerTMCloneTable, __ctype_b_loc, __cxa_finalize, __errno_location, __gmon_start__, __isoc99_sscanf, __libc_start_main, __stack_chk_fail, __stack_chk_guard, _exit, abort, access, atoi, cJSON_AddArrayToObject, cJSON_AddItemToArray, cJSON_AddStringToObject, cJSON_CreateObject, cJSON_Delete, cJSON_GetObjectItem, cJSON_HasObjectItem, cJSON_Parse, cJSON_Print, cJSON_PrintUnformatted, check_ota_rkimg_head, check_ota_ydimg_head, chmod, close, close_img, closedir, dirfd, dmgr_alloc, dmgr_async_cancel_checking, dmgr_async_cancel_downloading, dmgr_check_version, dmgr_free, dmgr_register_deviceinfo, dmgr_register_notifier, dmgr_register_serverinfo, dmgr_segment_async_download_version, dmgr_segment_info_get, execv, exit, fclose, feof, fflush, fgets, file_lock, file_lock_init, file_unlock, flock, fopen, fork, fprintf, fread, free, fseek, ftell, fwrite, get_ota_rkimg_hdr, get_ota_rkimg_head, get_ota_ydimg_hdr, get_ota_ydimg_head, getenv, gettimeofday, ioctl, lseek, lseek64, malloc, memcmp, memcpy, memset, mmap, mount, munmap, open, open_img, openat, opendir, pipe, printf, pthread_attr_init, pthread_attr_setschedpolicy, pthread_create, pthread_detach, pthread_join, putchar, puts, read, readdir, readlink, realloc, remove, sem_destroy, sem_init, sem_post, sem_wait, set_image_data, setenv, sigaction, sleep, snprintf, sprintf, stat, stderr, stdout, strcasecmp, strchr, strcmp, strcpy, strdup, strerror, strlen, strncmp, strncpy, strnlen, strstr, sync, system, usleep, waitpid, write, yd_hal_store_module_destory, yd_hal_store_module_new, ydubus_center_deinit, ydubus_center_exit, ydubus_center_init, ydubus_sender_send_event, youdao_console_run, youdao_get_platform_version
+crypto-related imports: (none)
+
+  str 0x153e8: md5sum %s | awk '{print $1}'
+  str 0x16638: /tmp/install_ota/hpatchz -f -C-new /dev/block/by-name/%s_a %s /dev/block/by-name/%s_b %llu %llu
+  str 0x16698: /tmp/install_ota/hpatchz -f -C-new /dev/block/by-name/%s_b %s /dev/block/by-name/%s_a %llu %llu
+  str 0x16cd0: /tmp/install_ota/rkupdate
+  str 0x16930: /tmp/install_ota/os_check_install_md5.sh /tmp/src_disk %s %s %d %d
+  str 0x15570: /tmp/install_ota/update_engine --%s="version_a=%s version_b=%s status=%d"
+  str 0x155e8: /tmp/install_ota/update_engine --misc=other
+  str 0x15718: /tmp/install_ota/update_engine --misc=other_clear
+  str 0x156e8: /tmp/install_ota/update_engine --misc=init
+  str 0x15718: /tmp/install_ota/update_engine --misc=other_clear
+  str 0x158d0: touch /userdata/cfg/ota_finish
+  str 0x158f0: umount /tmp/install_ota 2>&1
+  str 0x15270: /tmp/UpdateInfo
+  str 0x152c0: cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}'
+  str 0x15308: cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}'
+  str 0x167d8: check_update_md5sum failed
+  str 0x16e58: check_update_md5sum_block
+  str 0x16ec0: check_update_md5sum
+  str 0x167f8: install ota pkt failed
+  str 0x16a30: update uboot failed
+  str 0x14e10: invalid Dictpen version
+  str 0x16810: update ota pkg %s successful 
+  str 0x16cf0: update full pkg %s successful 
+  str 0x13608: /userdisk/update_ota.img
+  str 0x153a8: rm /userdisk/update_ota.img
+  str 0x15f70: /userdisk/update_ota.img
+  str 0x163d8: get_img_info /userdisk/update_ota.img | grep up_version | awk -F= '{print $2}'
+
+selected function 0x92a0 size=2456
+  0x92a0 referenced strings: SLOT | _r | rm %s | /tmp/UpdateInfo | segment_download_install_img | %d | %s_%d | target segment file failed. | echo 1 > /proc/sys/vm/drop_caches | touch /userdata/cfg/ota_finish | umount /tmp/install_ota 2>&1 | %s%c
+  0x92a0 calls: 0x40a0, 0x4038, printf, sprintf, 0x40e4, dmgr_async_cancel_downloading, dmgr_segment_async_download_version, 0x3f88, sem_wait, 0x7f38, 0x7a30, puts, youdao_console_run, 0x4004, 0x7c58, getenv, 0x871c, 0x8cec, 0x8a00, strcmp, remove, sync, 0x9d94, sem_destroy, 0x411c, 0x9248, sleep, 0x80c0, exit, 0x11890, __stack_chk_fail
+  tail: remove(/tmp/UpdateInfo) @0x9904; sync; shell 'touch /userdata/cfg/ota_finish';
+        'umount /tmp/install_ota 2>&1'; sem_destroy; exit.
+  own version reader 0x755c mirrors ota_mgr 0x52e0 (SLOT/_a/_b, /tmp/UpdateInfo, 99.99.90/99.99.94, 2.0.3).

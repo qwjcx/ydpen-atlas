@@ -1,0 +1,78 @@
+module	member	kind	registration	cpp_symbol	addr	note
+fs	fs.readdir	method/async	SetPromise	jq::JSFsModule::readdir	76f850	options.withFileTypes -> Dirent[]
+fs	fs.stat	method/async	SetPromise	jq::JSFsModule::stat	770ee0	stat64 字段 dev/mode/nlink/ino/uid/gid/size/rdev/blocks/blksize/atimeMs/mtimeMs/ctimeMs/birthtimeMs
+fs	fs.exists	method/async	SetPromise	jq::JSFsModule::exists	76d380	bool
+fs	fs.readFile	method/async	SetPromise	jq::JSFsModule::readFile	76d5c0	返回字符串
+fs	fs.mkdir	method/async	SetPromise	jq::JSFsModule::mkdir	76cf00	递归 mkdirs；不走 Sandbox::changePath
+fs	fs.rm	method/async	SetPromise	jq::JSFsModule::rm	76d850	目录递归删除/文件删除；不走 Sandbox::changePath
+fs	fs.statfs	method/async	SetPromise	jq::JSFsModule::statfs	770490	statvfs64；不走 Sandbox::changePath
+fs	Dirent.name	accessor	SetAccessor	jq::JSDirent::nameGetter	7732e0	readdir({withFileTypes:true}) 返回对象；L3-01 未计
+fs	Dirent.isBlockDevice	method/sync	Set(int,fn)	jq::JSDirent::isBlockDevice	773590	
+fs	Dirent.isCharacterDevice	method/sync	Set(int,fn)	jq::JSDirent::isCharacterDevice	773410	
+fs	Dirent.isDirectory	method/sync	Set(int,fn)	jq::JSDirent::isDirectory	773470	
+fs	Dirent.isFIFO	method/sync	Set(int,fn)	jq::JSDirent::isFIFO	7734d0	
+fs	Dirent.isFile	method/sync	Set(int,fn)	jq::JSDirent::isFile	773530	
+fs	Dirent.isSocket	method/sync	Set(int,fn)	jq::JSDirent::isSocket	773350	
+fs	Dirent.isSymbolicLink	method/sync	Set(int,fn)	jq::JSDirent::isSymbolicLink	7733b0	
+path	path.join	method/sync	Set(int,fn)	jq::JSPathModule::join	77c550	pathjoin(vector<string>)，纯字符串拼接
+zip	zip.ZipFile	class/ctor	Set(const char*,tpl)	jq::JSZipFile::OnCtor	7a58b0	构造函数入参=zip 文件路径
+zip	ZipFile.extractall	method/async	SetPromise	jq::JSZipFile::extractall	7a5d10	目标目录经 Sandbox::changePath；zip 包路径不沙箱
+zip	zip.ZIP_STORED	const	Set(int,int)	-		常量，L3-01 未计
+zip	zip.ZIP_DEFLATED	const	Set(int,int)	-		常量，L3-01 未计
+zip	zip.ZIP_BZIP2	const	Set(int,int)	-		常量，L3-01 未计
+zip	zip.ZIP_LZMA	const	Set(int,int)	-		常量，L3-01 未计
+sqlite3	sqlite3.Database	class/ctor	Set(const char*,tpl)	jq::JSDatabase::OnCtor	789090	模块对象属性
+sqlite3	Database.open	method/async	SetPromise	jq::JSDatabase::open	7830b0	:memory: 或 Sandbox::changePath + ensureFileDir 后 sqlite3_open
+sqlite3	Database.close	method/async	SetPromise	jq::JSDatabase::close	782a40	
+sqlite3	Database.exec	method/async	SetPromise	jq::JSDatabase::exec	783c10	sqlite3_exec，支持多语句
+sqlite3	Database.prepare	method/async	SetPromise	jq::JSDatabase::prepare	783fb0	返回 Statement
+sqlite3	Database.path	accessor	SetAccessor	jq::JSDatabase::pathGetter	788ad0	属 Database，不属 Statement（L3-01 表记在 Statement 下）
+sqlite3	Statement.columnNameList	method/async	SetPromise	jq::JSStatement::columnNameList	786980	env 内登记名 sqlite3.Statement
+sqlite3	Statement.bindParameterList	method/async	SetPromise	jq::JSStatement::bindParameterList	786db0	
+sqlite3	Statement.bind	method/async	SetPromise	jq::JSStatement::bind	784ae0	支持位置/命名参数
+sqlite3	Statement.step	method/async	SetPromise	jq::JSStatement::step	787800	
+sqlite3	Statement.run	method/async	SetPromise	jq::JSStatement::run	7825b0	
+sqlite3	Statement.all	method/async	SetPromise	jq::JSStatement::all	787a00	
+sqlite3	Statement.reset	method/async	SetPromise	jq::JSStatement::reset	782740	
+sqlite3	Statement.clearBindings	method/async	SetPromise	jq::JSStatement::clearBindings	7828c0	
+sqlite3	Statement.finalize	method/async	SetPromise	jq::JSStatement::finalize	7846c0	
+util	util.setObjectBaseProto	method/sync	Set(int,fn)	jq::JSUtil::setObjectBaseProto	78c720	subObject/protoObject 须为对象
+http	http.request	method/async	SetPromise	jq::JSHttp::request	768500	libcurl；options: url/method/headers/data/timeout/connectTimeout/decompress/progressInterval/maxRedirects/progress/stream/contentType
+http	http.download	method/async	SetPromise	jq::JSHttp::download	768750	options: url/outPath/stream/progress；outPath 不经 Sandbox
+http	http.postFormData	method/async	SetPromise	jq::JSHttp::postFormData	768990	multipart/form-data；file_text/file_binary
+storage	storage.setStorage	method/async	SetPromise	jq::JSStorage::setStorage	78b170	
+storage	storage.getStorage	method/async	SetPromise	jq::JSStorage::getStorage	78b4d0	缺省返回字符串 __null__
+storage	storage.getStorageKeys	method/async	SetPromise	jq::JSStorage::getStorageKeys	78bb30	
+storage	storage.removeStorage	method/async	SetPromise	jq::JSStorage::removeStorage	78b830	
+storage	storage.clearStorage	method/async	SetPromise	jq::JSStorage::clearStorage	78b000	
+crypto	crypto.Hash	class/ctor	Set(const char*,tpl)	jq::JSHash::OnCtor	7a7b80	构造参数仅 md5 | sha256
+crypto	Hash.update	method/sync	Set(int,fn)	jq::JSHash::update	7a7800	入参 ArrayBuffer
+crypto	Hash.digest	method/sync	Set(int,fn)	jq::JSHash::digest	7a7f40	finalise 后不可复用
+crypto	Hash.hexdigest	method/sync	Set(int,fn)	jq::JSHash::hexdigest	7a79b0	%02x 小写十六进制
+crypto	Hash.hashFile	method/async	SetPromise	jq::JSHash::hashFile	7a8470	直接 fopen 任意路径，不经 Sandbox
+crypto	Hash.updateFile	method/async	SetPromise	jq::JSHash::updateFile	7a8010	直接 fopen 任意路径，不经 Sandbox
+crypto	crypto.base64Encode	method/sync	Set(int,PFv)	jq::Base64Encode	7a6c50	入参 ArrayBuffer
+crypto	crypto.base64Decode	method/sync	Set(int,PFv)	jq::Base64Decode	7a6e10	入参 String
+miniapp	miniapp.dataDir	accessor	SetAccessor	jq::JSMiniapp::getDataDir	7756e0	JS 侧是属性 dataDir（非 getDataDir() 方法）
+miniapp	miniapp.appid	accessor	SetAccessor	jq::JSMiniapp::getAppid	775880	JS 侧是属性 appid
+miniapp	miniapp.appDir	accessor	SetAccessor	jq::JSMiniapp::getAppDir	775a20	JS 侧是属性 appDir
+miniapp	miniapp.topApp	accessor	SetAccessor	jq::JSMiniapp::getTopApp	775600	JS 侧是属性 topApp
+wpa	wpa.WpaMonitor	class/ctor	Set(const char*,tpl)	jq::JSWpaMonitor::OnCtor	78dab0	构造函数入参=interface 名
+wpa	WpaMonitor.doCommand	method/async	_SetAsync	jq::doCommand	78cd70	WpaClient::doStringCommand(cmd) 原样下发 wpa 控制命令
+wpa	wpa.startWpaMonitorManager	method/sync	Set(int,PFv)	jq::startWpaMonitorManager	78d000	入参=wpa socket 路径（任意字符串）
+wpa	wpa.stopWpaMonitorManager	method/sync	Set(int,PFv)	jq::stopWpaMonitorManager	78ccd0	
+network	network.getStatus	method/async	SetPromise	jq::JSNetwork::getStatus	77b6e0	返回 connect / disconnect；探针 8.8.8.8:53
+net	net.Socket	class/ctor	JS_SetPropertyStr	jq::JSNet::OnCtor	7767c0	模板名 NetModule，导出属性名 Socket；options{host,port,type}
+net	Socket.connect	method/async	SetPromise	jq::JSNet::connect	777090	socket/getaddrinfo/connect/fcntl O_NONBLOCK/IOPoll
+net	Socket.close	method/async	SetPromise	jq::JSNet::close	778370	
+net	Socket.send	method/async	SetPromise	jq::JSNet::send	7777e0	string 或 ArrayBuffer/TypedArray/DataView
+net	Socket.localAddress	accessor	SetAccessor	jq::JSNet::localAddressGetter	77a160	
+net	Socket.localPort	accessor	SetAccessor	jq::JSNet::localPortGetter	779f00	
+net	Socket.remoteAddress	accessor	SetAccessor	jq::JSNet::remoteAddressGetter	779c50	
+net	Socket.remotePort	accessor	SetAccessor	jq::JSNet::remotePortGetter	77a030	
+process	process.exec	method/async	SetPromise	jq::JSProcess::exec	77e710	options: maxBuffer/cwd/argv0/timeout/killSignal/env；openpty+fork+chdir+waitpid；PATH=/bin:/usr/bin
+process	ChildProcess.kill	method/sync	Set(int,fn)	jq::JSChildProcess::kill	781850	exec 返回对象；env 内登记名 ChildProcess
+process	ChildProcess.killed	accessor	SetAccessor	jq::JSChildProcess::killed	781b50	
+process	ChildProcess.pid	accessor	SetAccessor	jq::JSChildProcess::pid	7815e0	
+process	ChildProcess.exitCode	accessor	SetAccessor	jq::JSChildProcess::exitCode	781aa0	
+process	ChildProcess.signalCode	accessor	SetAccessor	jq::JSChildProcess::signalCode	7819f0	

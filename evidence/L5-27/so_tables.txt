@@ -1,0 +1,42 @@
+L5-27 单词本 — wordbook.db 表结构证据
+
+[A] business .so 内嵌 schema 字面量（amr 2.8.10 与安装 2.8.11 相同；来自去重字符串）
+  DELETE FROM 
+  CREATE TABLE IF NOT EXISTS 
+  ( word VARCHAR(2048),translate TEXT,dict_type SMALLINT,src_lang VARCHAR(16),dst_lang VARCHAR(16),wordgroup_type TINYINT,lang_type TINYINT,item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,example TEXT,primary key (word, src_lang, dst_lang));
+  ( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);
+  ( date CHAR(16) PRIMARY KEY,num INTEGER DEFAULT 0,timestamp INTEGER)
+  REPLACE INTO 
+  :word
+  :translate
+  :dict_type, :src_lang, :dst_lang, :wordgroup_type, :lang_type, :item_state, :sync_state, :timestamp, :example
+  :dict_type
+  :wordgroup_type
+  :lang_type
+  :item_state
+  :sync_state
+  SELECT * FROM 
+  select * from sqlite_master where type = 'table' order by name
+  INSERT INTO %s(date, num, timestamp) values(:date, 1, :timestamp)
+   ON CONFLICT(date) DO UPDATE SET num =num+1, timestamp=:timestamp
+  :date
+  REPLACE INTO %s (date, num, timestamp) values(:date, :num, :timestamp)
+   ON CONFLICT(date) DO UPDATE SET num=excluded.num, timestamp=excluded.timestamp
+  SELECT 1 FROM 
+  UPDATE 
+  SELECT count(*) FROM 
+  SELECT *,rowId FROM 
+  :pagesize
+   VALUES('tagid', :tag, :timestamp)
+  get tag %s and timestamp %s from table %s
+  INSERT OR IGNORE INTO %s SELECT * FROM %s
+
+[B] 表名模式：table_wordbook_<tag> / table_syncInfo_<tag> / table_scanInfo_<tag>；无效身份 tag = InvalidId
+    设备实测 6 张表 = 3 类 × 2 个 tag（InvalidId + <user-tag>）
+
+[C] 设备 /userdisk/database/wordbook.db（只读 sqlite3 -readonly，row count 未读取；用户 tag 已掩码）
+  size=188416 B mtime=Dec 11 00:04；sqlite_master 对象数=12；PRAGMA user_version=0
+  CREATE TABLE table_wordbook_<tag>( word VARCHAR(2048),translate TEXT,dict_type SMALLINT,src_lang VARCHAR(16),dst_lang VARCHAR(16),wordgroup_type TINYINT,lang_type TINYINT,item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,example TEXT,primary key (word, src_lang, dst_lang));
+  CREATE TABLE table_syncInfo_<tag>( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);
+  CREATE TABLE table_scanInfo_<tag>( date CHAR(16) PRIMARY KEY,num INTEGER DEFAULT 0,timestamp INTEGER);
+  <tag> 取值：InvalidId 与一个设备账号派生串（已掩码为 <user-tag>）

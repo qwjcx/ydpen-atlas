@@ -1,0 +1,44 @@
+# L6-05 公式模型与辅助文件（recorded）
+snapshot: SNAP-2026-12-15
+
+## 1. cascade_0507.xml（50,012 B）
+head -c 900 摘录:
+<?xml version="1.0"?>
+<opencv_storage>
+<cascade>
+  <stageType>BOOST</stageType>
+  <featureType>HAAR</featureType>
+  <height>30</height>
+  <width>30</width>
+  <stageParams>
+    <boostType>GAB</boostType>
+    <minHitRate>9.9500000476837158e-01</minHitRate>
+    <maxFalseAlarm>5.0000000000000000e-01</maxFalseAlarm>
+    ...
+  <stageNum>10</stageNum>
+结论: OpenCV Haar/Boot 级联分类器（30×30 窗口，10 stages）【确证格式】。libyocr.so 字符串无 cascade_0507 引用；libYoudaoStitch.so 有 cascade_0507 字符串引用【确证】。具体检测目标（公式/字符/其他）未知【未知】。
+
+## 2. formula_cnn_v1.1.6.param（1,974 B）+ formula_cnn_v1.1.6.bin（1,633,020 B）
+param 头两行:
+7767517
+23 23
+层序列摘录: Input net_input → Convolution(48,3×3) → ReLU → Pooling(2×2) → Convolution(10,1×1) → ReLU → Convolution(96,3×3) → ReLU → Pooling → Convolution(20,1×1) → ReLU → Convolution(192,3×3) → ReLU → Pooling → Convolution(40,1×1) → ReLU → Convolution(384,3×3) → ReLU → Pooling → Convolution(80,1×1) → ReLU → Convolution(384,2×2) → ReLU net_output
+结论: ncnn 文本 param（magic 7767517，23 层/23 blob），输入 net_input、输出 net_output；formula_cnn_v1.1.6.bin 推断为对应 ncnn 权重【确证 param 格式；权重映射为推断】。
+
+## 3. formula_v1.1.6.npz（19,431,894 B）
+unzip -l: 105 个 .npy 条目，解压后总计 19,413,256 B。
+条目分组: featureExtractor.ConvNet.*（weight/bias/running_mean/running_var/num_batches_tracked） + encoder.encoders.3.*（self_attn.linear_{q,k,v,out}, feed_forward.w_1/w_2, norm1/norm2） + encoder.after_norm.* + predict.weight（8,493,184 B）/predict.bias（33,304 B）。
+npy 头抽样: featureExtractor.ConvNet.0.weight.npy → descr '<f4'（float32），shape (48,1,3,3)，fortran_order False。
+结论: 类 PyTorch state_dict 的 formula transformer 权重（ConvNet 特征提取 + 4 层 encoder + predict 头）【确证结构】；libyocr.so 含 /formula_v1.1.6.npz、ocr_model_formula_transformer、dictpen_formula_v1.0.4、yocr_formula_engine 字符串【确证】。
+
+## 4. ocr_patch.bin（12,269 B）+ ocr_patch.bin.md5（99 B）
+ocr_patch.bin.md5 全文:
+Generate from models/ocr_patch_20220126.txt
+4b6ae9572d3dd223cd528d19044aec16  models/ocr_patch.bin
+实测 md5sum ocr_patch.bin = 4b6ae9572d3dd223cd528d19044aec16（匹配自身清单与 version.info）【确证】。
+头部 hex（32 B）: 42 41 41 41 bc 43 41 41 41 41 41 41 41 41 41 41 0d 24 32 32 2e 2f 41 14 2f 28 35 41 13 24 22 38
+结论: 非纯文本二进制补丁表，由 2022-01-26 文本源生成【确证 md5 清单；二进制格式未知】。libyocr.so 含 'Word Start Patches'、'Word Middle Patches'、'load patch failed'、'Patch with start %d, middle %d' 字符串 → 词首/词中切分补丁表【推断】。
+
+## 5. libYoudaoStitch.so 相关引用
+grep 字符串命中: cascade_0507 ×1, rk3562 ×1, stroke_table ×2；不含 label.skq / ocr_patch / conver.list / formula_v1.1.6 命中。
+导出符号样例: _Z12stitchImagesPv, _Z12ydstitch_endv, _Z21ydstitch_load_ocr_bigPv, 以及 yocr_init_dictpen_model / yocr_recognize / yocr_recognize_flow 等 yocr_* 符号。

@@ -1,0 +1,179 @@
+{
+ "nodes": [
+  "app.js.bin",
+  "globalManager-3d6cf71e.js.bin",
+  "hScreenIndex-11a01f16.js.bin",
+  "hvScreenBasePage-4740ddd3.js.bin",
+  "index-73d86c87.js.bin",
+  "index.js.bin",
+  "indexPage-f54f401f.js.bin",
+  "mediaPlayerManager-b9135783.js.bin",
+  "nav.js.bin",
+  "vScreenIndex-1a6b098a.js.bin"
+ ],
+ "edges": [
+  [
+   "app.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "hScreenIndex-11a01f16.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "hScreenIndex-11a01f16.js.bin",
+   "hvScreenBasePage-4740ddd3.js.bin"
+  ],
+  [
+   "hScreenIndex-11a01f16.js.bin",
+   "indexPage-f54f401f.js.bin"
+  ],
+  [
+   "hvScreenBasePage-4740ddd3.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "hvScreenBasePage-4740ddd3.js.bin",
+   "indexPage-f54f401f.js.bin"
+  ],
+  [
+   "index-73d86c87.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "index-73d86c87.js.bin",
+   "indexPage-f54f401f.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "hScreenIndex-11a01f16.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "index-73d86c87.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "vScreenIndex-1a6b098a.js.bin"
+  ],
+  [
+   "indexPage-f54f401f.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "indexPage-f54f401f.js.bin",
+   "mediaPlayerManager-b9135783.js.bin"
+  ],
+  [
+   "mediaPlayerManager-b9135783.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "mediaPlayerManager-b9135783.js.bin",
+   "indexPage-f54f401f.js.bin"
+  ],
+  [
+   "nav.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "vScreenIndex-1a6b098a.js.bin",
+   "globalManager-3d6cf71e.js.bin"
+  ],
+  [
+   "vScreenIndex-1a6b098a.js.bin",
+   "hvScreenBasePage-4740ddd3.js.bin"
+  ],
+  [
+   "vScreenIndex-1a6b098a.js.bin",
+   "indexPage-f54f401f.js.bin"
+  ]
+ ],
+ "edge_count": 20,
+ "roots": [
+  "app.js.bin",
+  "index.js.bin",
+  "nav.js.bin"
+ ],
+ "dangling": [],
+ "outdeg": {
+  "app.js.bin": 1,
+  "globalManager-3d6cf71e.js.bin": 0,
+  "hScreenIndex-11a01f16.js.bin": 3,
+  "hvScreenBasePage-4740ddd3.js.bin": 2,
+  "index-73d86c87.js.bin": 2,
+  "index.js.bin": 4,
+  "indexPage-f54f401f.js.bin": 2,
+  "mediaPlayerManager-b9135783.js.bin": 2,
+  "nav.js.bin": 1,
+  "vScreenIndex-1a6b098a.js.bin": 3
+ },
+ "indeg": {
+  "app.js.bin": 0,
+  "globalManager-3d6cf71e.js.bin": 9,
+  "hScreenIndex-11a01f16.js.bin": 1,
+  "hvScreenBasePage-4740ddd3.js.bin": 2,
+  "index-73d86c87.js.bin": 1,
+  "index.js.bin": 0,
+  "indexPage-f54f401f.js.bin": 5,
+  "mediaPlayerManager-b9135783.js.bin": 1,
+  "nav.js.bin": 0,
+  "vScreenIndex-1a6b098a.js.bin": 1
+ },
+ "per_module": {
+  "app.js.bin": {
+   "bytes": 7277,
+   "atoms": 108,
+   "wide": 0
+  },
+  "globalManager-3d6cf71e.js.bin": {
+   "bytes": 156,
+   "atoms": 6,
+   "wide": 0
+  },
+  "hScreenIndex-11a01f16.js.bin": {
+   "bytes": 881,
+   "atoms": 47,
+   "wide": 0
+  },
+  "hvScreenBasePage-4740ddd3.js.bin": {
+   "bytes": 167610,
+   "atoms": 585,
+   "wide": 21
+  },
+  "index-73d86c87.js.bin": {
+   "bytes": 100537,
+   "atoms": 588,
+   "wide": 1
+  },
+  "index.js.bin": {
+   "bytes": 2183,
+   "atoms": 61,
+   "wide": 0
+  },
+  "indexPage-f54f401f.js.bin": {
+   "bytes": 210983,
+   "atoms": 1496,
+   "wide": 25
+  },
+  "mediaPlayerManager-b9135783.js.bin": {
+   "bytes": 414,
+   "atoms": 25,
+   "wide": 0
+  },
+  "nav.js.bin": {
+   "bytes": 18739,
+   "atoms": 196,
+   "wide": 2
+  },
+  "vScreenIndex-1a6b098a.js.bin": {
+   "bytes": 881,
+   "atoms": 47,
+   "wide": 0
+  }
+ }
+}

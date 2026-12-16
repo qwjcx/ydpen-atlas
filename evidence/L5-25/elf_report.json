@@ -1,0 +1,1508 @@
+{
+ "libbusiness_youdao_openear.so": {
+  "size": 51096,
+  "sha256": "44e088f7aa93d55a21e237700b1b04d900526278f71a4582c7802928a811fa7e",
+  "md5": "42c2e07c1d97435665af6e906356028a",
+  "ident": "7f454c46020101030000000000000000",
+  "e_type": 3,
+  "e_machine": 183,
+  "secs": [
+   {
+    "name": ".hash",
+    "typ": 5,
+    "size": 1088,
+    "addr": 400
+   },
+   {
+    "name": ".gnu.hash",
+    "typ": 1879048182,
+    "size": 672,
+    "addr": 1488
+   },
+   {
+    "name": ".dynsym",
+    "typ": 11,
+    "size": 3336,
+    "addr": 2160
+   },
+   {
+    "name": ".dynstr",
+    "typ": 3,
+    "size": 11060,
+    "addr": 5496
+   },
+   {
+    "name": ".gnu.version",
+    "typ": 1879048191,
+    "size": 278,
+    "addr": 16556
+   },
+   {
+    "name": ".gnu.version_r",
+    "typ": 1879048190,
+    "size": 192,
+    "addr": 16840
+   },
+   {
+    "name": ".rela.dyn",
+    "typ": 4,
+    "size": 912,
+    "addr": 17032
+   },
+   {
+    "name": ".rela.plt",
+    "typ": 4,
+    "size": 1968,
+    "addr": 17944
+   },
+   {
+    "name": ".init",
+    "typ": 1,
+    "size": 24,
+    "addr": 19912
+   },
+   {
+    "name": ".plt",
+    "typ": 1,
+    "size": 1344,
+    "addr": 19936
+   },
+   {
+    "name": ".text",
+    "typ": 1,
+    "size": 13616,
+    "addr": 21280
+   },
+   {
+    "name": ".fini",
+    "typ": 1,
+    "size": 20,
+    "addr": 34896
+   },
+   {
+    "name": ".rodata",
+    "typ": 1,
+    "size": 6023,
+    "addr": 34920
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "typ": 1,
+    "size": 492,
+    "addr": 40944
+   },
+   {
+    "name": ".eh_frame",
+    "typ": 1,
+    "size": 2580,
+    "addr": 41440
+   },
+   {
+    "name": ".gcc_except_table",
+    "typ": 1,
+    "size": 497,
+    "addr": 44020
+   },
+   {
+    "name": ".init_array",
+    "typ": 14,
+    "size": 24,
+    "addr": 112136
+   },
+   {
+    "name": ".fini_array",
+    "typ": 15,
+    "size": 8,
+    "addr": 112160
+   },
+   {
+    "name": ".data.rel.ro",
+    "typ": 1,
+    "size": 136,
+    "addr": 112168
+   },
+   {
+    "name": ".dynamic",
+    "typ": 6,
+    "size": 1568,
+    "addr": 112304
+   },
+   {
+    "name": ".got",
+    "typ": 1,
+    "size": 816,
+    "addr": 113872
+   },
+   {
+    "name": ".data",
+    "typ": 1,
+    "size": 16,
+    "addr": 114688
+   },
+   {
+    "name": ".bss",
+    "typ": 8,
+    "size": 256,
+    "addr": 114704
+   },
+   {
+    "name": ".comment",
+    "typ": 1,
+    "size": 37,
+    "addr": 0
+   },
+   {
+    "name": ".shstrtab",
+    "typ": 3,
+    "size": 224,
+    "addr": 0
+   }
+  ],
+  "needed": [
+   "libev.so.4",
+   "libssl.so.1.1",
+   "libcrypto.so.1.1",
+   "libyddal_business.so",
+   "libydhal_logging.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "soname": "libbusiness_youdao_openear.so",
+  "rpath_redacted": true,
+  "rpath_segments": 14,
+  "runpath_segments": 0,
+  "file": "libbusiness_youdao_openear.so",
+  "summary": {
+   "dynsym": 139,
+   "exported": 83,
+   "exported_func": 60,
+   "imported": 55,
+   "js_classes": 0,
+   "js_methods": 0,
+   "mangled_top": {
+    "rapidjson": 24,
+    "YDALAPI": 21,
+    "YDALBASEAPI": 6,
+    "cpr": 5,
+    "YLogger": 2
+   }
+  },
+  "jsapi": {},
+  "jsapi_nonJS_top": [
+   [
+    "rapidjson",
+    24
+   ],
+   [
+    "YDALAPI",
+    21
+   ],
+   [
+    "YDALBASEAPI",
+    6
+   ],
+   [
+    "cpr",
+    5
+   ],
+   [
+    "YLogger",
+    2
+   ]
+  ],
+  "exported_named": [
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_EC2EPS5_mPS4_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 116,
+    "shndx": 11
+   },
+   {
+    "name": "_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 201,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseStringILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_b",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 648,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN3cpr9ParameterC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorIS2_EEEEEEvm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 112,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseValueILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 504,
+    "shndx": 11
+   },
+   {
+    "name": "_ZZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE19ParseStringToStreamILj0ES2_S2_NS_19GenericStringStreamIS2_EENS4_11StackStreamIcEEEEvRT2_RT3_E6escape",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 256,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivateC2EPNS_20YYoudaoOpenEarModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 636,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ResizeEm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 88,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandIcEEvm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt7__cxx119to_stringEi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 296,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E4BoolEb",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 124,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTVSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 56,
+    "shndx": 19
+   },
+   {
+    "name": "_ZTISt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24,
+    "shndx": 19
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivateD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 228,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTSSt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 47,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivate11requestDataENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_St8functionIFvbS7_S7_EES7_",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 1316,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTSSt19_Sp_make_shared_tag",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseArrayILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 368,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt14_Function_baseD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt8functionIFvbNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EEC1ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 96,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN7YDALAPI20YYoudaoOpenEarModuleC1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 72,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN3cpr9ParameterD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseNumberILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 1904,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTSSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 65,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivate12addAppParamsERN3cpr10ParametersE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 460,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson19MemoryPoolAllocatorINS_12CrtAllocatorEE6MallocEm",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 176,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt12__shared_ptrImLN9__gnu_cxx12_Lock_policyE2EEC2ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 76,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 52,
+    "shndx": 13
+   },
+   {
+    "name": "__end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 124,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivateD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 228,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt14_Function_baseD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE9ParseHex4INS_19GenericStringStreamIS2_EEEEjRT_m",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 256,
+    "shndx": 11
+   },
+   {
+    "name": "__bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN7YDALAPI20YYoudaoOpenEarModuleC2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 72,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE11ShrinkToFitEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 64,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivate21packCommonGetResponseERKN3cpr9ErrorCodeERKiRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 500,
+    "shndx": 11
+   },
+   {
+    "name": "_ZZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEixIS5_EERS6_RKNS0_IS2_T_EEE6buffer",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 24,
+    "shndx": 23
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 16,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E5ParseILj0ES2_EERS6_PKNT0_2ChE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 384,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_ED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt8functionIFvbNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EEC2ERKS7_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 96,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTISt11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 16,
+    "shndx": 19
+   },
+   {
+    "name": "_ZZN9rapidjson8internal5Pow10EiE1e",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 2472,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN7YDALAPI20YYoudaoOpenEarModuleD1Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 56,
+    "shndx": 11
+   },
+   {
+    "name": "__bss_start__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN9rapidjson8internal8FastPathEdi",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 180,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson4UTF8IcE6EncodeINS_13GenericReaderIS1_S1_NS_12CrtAllocatorEE11StackStreamIcEEEEvRT_j",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 412,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 128,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEixIKcEENS_8internal9DisableIfINS9_15RemoveSfinaeTagIPFRNS9_9SfinaeTagENS9_7NotExprINS9_6IsSameINS9_11RemoveConstIT_E4TypeEcEEEEEE4TypeERS6_E4TypeEPSH_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 224,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt6vectorIN3cpr9ParameterESaIS1_EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivate13checkResponseERKN3cpr8ResponseERN9rapidjson15GenericDocumentINS6_4UTF8IcEENS6_19MemoryPoolAllocatorINS6_12CrtAllocatorEEESB_EE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 404,
+    "shndx": 11
+   },
+   {
+    "name": "_edata",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 22
+   },
+   {
+    "name": "_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE7DestroyEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 56,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_ED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 108,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN7YDALAPI20YYoudaoOpenEarModule8instanceE",
+    "type": "OBJECT",
+    "bind": "GLOBAL",
+    "size": 16,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN7YDALAPI20YYoudaoOpenEarModuleD2Ev",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 56,
+    "shndx": 11
+   },
+   {
+    "name": "_end",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag",
+    "type": "OBJECT",
+    "bind": "10",
+    "size": 16,
+    "shndx": 13
+   },
+   {
+    "name": "_ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24,
+    "shndx": 19
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EED1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt23_Sp_counted_ptr_inplaceIhSaIhELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 100,
+    "shndx": 11
+   },
+   {
+    "name": "_bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseObjectILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 476,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 60,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_EC1EPS5_mPS4_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 116,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt6vectorIN3cpr9ParameterESaIS1_EED2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 92,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN3cpr9ParameterD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN3cpr9ParameterC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 72,
+    "shndx": 11
+   },
+   {
+    "name": "__bss_start",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZNSt12__shared_ptrImLN9__gnu_cxx12_Lock_policyE2EEC1ERKS2_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 76,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN7YDALAPI8Internal27YYoudaoOpenEarModulePrivateC1EPNS_20YYoudaoOpenEarModuleE",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 636,
+    "shndx": 11
+   }
+  ],
+  "exported_unmangled": [
+   {
+    "name": "__end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "__bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "__bss_start__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_edata",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_end",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "__bss_start",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   }
+  ],
+  "imported": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "_Unwind_Resume",
+   "_ZN11YDALBASEAPI12YHttpManager8InstanceEv",
+   "_ZN11YDALBASEAPI12YHttpManager8asyncGetERKSt8functionIFvRKN3cpr8ResponseEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS2_10ParametersENS0_12HttpPriorityEiRKNS2_7CookiesE",
+   "_ZN11YDALBASEAPI13YHttpCanceler12createIdWrapEv",
+   "_ZN11YDALBASEAPI13YHttpCanceler3addERKSt10shared_ptrImE",
+   "_ZN11YDALBASEAPI13YHttpCanceler6removeERKSt10shared_ptrImE",
+   "_ZN11YDALBASEAPI13YHttpCancelerD1Ev",
+   "_ZN3cpr13CurlContainerINS_9ParameterEE3AddERKSt16initializer_listIS1_E",
+   "_ZN7YDALAPI10YAppHelper12getOsAppNameERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI10YAppHelper15getOsAppDataDirERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI10YAppHelper15getOsAppVersionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI10YAppHelper16getOsAppCategoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI12YLoginModule15getLoginCookiesEv",
+   "_ZN7YDALAPI12YLoginModule8InstanceEv",
+   "_ZN7YDALAPI16YRapidJsonHelper8toStringB5cxx11ERKN9rapidjson15GenericDocumentINS1_4UTF8IcEENS1_19MemoryPoolAllocatorINS1_12CrtAllocatorEEES6_EE",
+   "_ZN7YDALAPI17YHttpCommonParams15getCommonParamsERN3cpr10ParametersE",
+   "_ZN7YLogger8InstanceEv",
+   "_ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt8ios_base4InitC1Ev",
+   "_ZNSt8ios_base4InitD1Ev",
+   "_ZSt19__throw_logic_errorPKc",
+   "_ZSt25__throw_bad_function_callv",
+   "_ZSt4cout",
+   "_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_",
+   "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+   "_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE",
+   "_ZTVN10__cxxabiv117__class_type_infoE",
+   "_ZTVN10__cxxabiv120__si_class_type_infoE",
+   "_ZdlPv",
+   "_Znwm",
+   "__cxa_atexit",
+   "__cxa_finalize",
+   "__getauxval",
+   "__gmon_start__",
+   "__gxx_personality_v0",
+   "__libc_single_threaded",
+   "__stack_chk_fail",
+   "__stack_chk_guard",
+   "free",
+   "malloc",
+   "memcmp",
+   "memcpy",
+   "realloc",
+   "strcmp",
+   "strlen"
+  ]
+ },
+ "libjsapi_youdao_openear.so": {
+  "size": 22424,
+  "sha256": "0ee8ca92645b69fb6699283fee9ff6756cce8b22c2e17e4804cdc177822938ea",
+  "md5": "02d993c9141c0f2a1efb85b1d5f27b9b",
+  "ident": "7f454c46020101000000000000000000",
+  "e_type": 3,
+  "e_machine": 183,
+  "secs": [
+   {
+    "name": ".hash",
+    "typ": 5,
+    "size": 576,
+    "addr": 400
+   },
+   {
+    "name": ".gnu.hash",
+    "typ": 1879048182,
+    "size": 220,
+    "addr": 976
+   },
+   {
+    "name": ".dynsym",
+    "typ": 11,
+    "size": 1800,
+    "addr": 1200
+   },
+   {
+    "name": ".dynstr",
+    "typ": 3,
+    "size": 4509,
+    "addr": 3000
+   },
+   {
+    "name": ".gnu.version",
+    "typ": 1879048191,
+    "size": 150,
+    "addr": 7510
+   },
+   {
+    "name": ".gnu.version_r",
+    "typ": 1879048190,
+    "size": 192,
+    "addr": 7664
+   },
+   {
+    "name": ".rela.dyn",
+    "typ": 4,
+    "size": 672,
+    "addr": 7856
+   },
+   {
+    "name": ".rela.plt",
+    "typ": 4,
+    "size": 1008,
+    "addr": 8528
+   },
+   {
+    "name": ".init",
+    "typ": 1,
+    "size": 24,
+    "addr": 9536
+   },
+   {
+    "name": ".plt",
+    "typ": 1,
+    "size": 704,
+    "addr": 9568
+   },
+   {
+    "name": ".text",
+    "typ": 1,
+    "size": 2552,
+    "addr": 10272
+   },
+   {
+    "name": ".fini",
+    "typ": 1,
+    "size": 20,
+    "addr": 12824
+   },
+   {
+    "name": ".rodata",
+    "typ": 1,
+    "size": 2586,
+    "addr": 12844
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "typ": 1,
+    "size": 188,
+    "addr": 15432
+   },
+   {
+    "name": ".eh_frame",
+    "typ": 1,
+    "size": 800,
+    "addr": 15624
+   },
+   {
+    "name": ".gcc_except_table",
+    "typ": 1,
+    "size": 77,
+    "addr": 16424
+   },
+   {
+    "name": ".init_array",
+    "typ": 14,
+    "size": 24,
+    "addr": 83848
+   },
+   {
+    "name": ".fini_array",
+    "typ": 15,
+    "size": 8,
+    "addr": 83872
+   },
+   {
+    "name": ".data.rel.ro",
+    "typ": 1,
+    "size": 104,
+    "addr": 83880
+   },
+   {
+    "name": ".dynamic",
+    "typ": 6,
+    "size": 1584,
+    "addr": 83984
+   },
+   {
+    "name": ".got",
+    "typ": 1,
+    "size": 448,
+    "addr": 85568
+   },
+   {
+    "name": ".data",
+    "typ": 1,
+    "size": 16,
+    "addr": 86016
+   },
+   {
+    "name": ".bss",
+    "typ": 8,
+    "size": 416,
+    "addr": 86032
+   },
+   {
+    "name": ".comment",
+    "typ": 1,
+    "size": 37,
+    "addr": 0
+   },
+   {
+    "name": ".shstrtab",
+    "typ": 3,
+    "size": 224,
+    "addr": 0
+   }
+  ],
+  "needed": [
+   "libbusiness_youdao_openear.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libyddal_base_log.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libydhal_logging.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "soname": "libjsapi_youdao_openear.so",
+  "rpath_redacted": true,
+  "rpath_segments": 14,
+  "runpath_segments": 0,
+  "file": "libjsapi_youdao_openear.so",
+  "summary": {
+   "dynsym": 75,
+   "exported": 28,
+   "exported_func": 16,
+   "imported": 46,
+   "js_classes": 1,
+   "js_methods": 1,
+   "mangled_top": {
+    "YDALAPI": 3,
+    "JQFunctionTemplate": 3,
+    "JQuick": 3,
+    "JQBaseObject": 3,
+    "YLogger": 2,
+    "JSYoudaoOpenEarProxy": 1
+   }
+  },
+  "jsapi": {
+   "JSYoudaoOpenEarProxy": [
+    "OnGCCollect"
+   ]
+  },
+  "jsapi_nonJS_top": [
+   [
+    "YDALAPI",
+    3
+   ],
+   [
+    "JQFunctionTemplate",
+    3
+   ],
+   [
+    "JQuick",
+    3
+   ],
+   [
+    "JQBaseObject",
+    3
+   ],
+   [
+    "YLogger",
+    2
+   ]
+  ],
+  "exported_named": [
+   {
+    "name": "_ZN20JSYoudaoOpenEarProxyD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 20,
+    "shndx": 11
+   },
+   {
+    "name": "_bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN20JSYoudaoOpenEarProxyD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 20,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN6JQuick5MutexD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN12JQBaseObject6OnCtorER22JQFunctionCallbackInfo",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "__bss_start__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "youdao_openear_module_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 20,
+    "shndx": 11
+   },
+   {
+    "name": "_ZN6JQuick5MutexD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 24,
+    "shndx": 11
+   },
+   {
+    "name": "__bss_start",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN12JQBaseObject8OnGCMarkEP9JSRuntime7JSValuePFvS1_P16JSGCObjectHeaderE",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "custom_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 28,
+    "shndx": 11
+   },
+   {
+    "name": "_end",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZN20JSYoudaoOpenEarProxy11OnGCCollectEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 296,
+    "shndx": 11
+   },
+   {
+    "name": "__end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 200,
+    "shndx": 11
+   },
+   {
+    "name": "_edata",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 22
+   },
+   {
+    "name": "_ZTS20JSYoudaoOpenEarProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 23,
+    "shndx": 13
+   },
+   {
+    "name": "_ZN6JQuick8REF_BASE5UNREFEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 136,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTI20JSYoudaoOpenEarProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 24,
+    "shndx": 19
+   },
+   {
+    "name": "_ZN12JQBaseObject6OnInitEv",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 4,
+    "shndx": 11
+   },
+   {
+    "name": "__bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0,
+    "shndx": 23
+   },
+   {
+    "name": "_ZNSt14_Function_baseD1Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 200,
+    "shndx": 11
+   },
+   {
+    "name": "_ZNSt14_Function_baseD2Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   },
+   {
+    "name": "_ZTV20JSYoudaoOpenEarProxy",
+    "type": "OBJECT",
+    "bind": "WEAK",
+    "size": 64,
+    "shndx": 19
+   },
+   {
+    "name": "_ZN20JSYoudaoOpenEarProxyD0Ev",
+    "type": "FUNC",
+    "bind": "WEAK",
+    "size": 40,
+    "shndx": 11
+   }
+  ],
+  "exported_unmangled": [
+   {
+    "name": "_bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "__bss_start__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "youdao_openear_module_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 20
+   },
+   {
+    "name": "__bss_start",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "custom_init_jsapis",
+    "type": "FUNC",
+    "bind": "GLOBAL",
+    "size": 28
+   },
+   {
+    "name": "_end",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "__end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "_edata",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   },
+   {
+    "name": "__bss_end__",
+    "type": "NOTYPE",
+    "bind": "GLOBAL",
+    "size": 0
+   }
+  ],
+  "imported": [
+   "JS_AddModuleExport",
+   "JS_NewCModule",
+   "JS_NewObject",
+   "JS_SetModuleExport",
+   "JS_SetPropertyStr",
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "_Unwind_Resume",
+   "_ZN12JQBaseObjectC2EP9JSContext7JSValue",
+   "_ZN12JQBaseObjectD2Ev",
+   "_ZN18JQFunctionTemplate11GetFunctionEv",
+   "_ZN18JQFunctionTemplate16InstanceTemplateEv",
+   "_ZN18JQFunctionTemplate3NewEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI20YYoudaoOpenEarModule8instanceE",
+   "_ZN7YDALAPI20YYoudaoOpenEarModuleC1Ev",
+   "_ZN7YDALAPI20YYoudaoOpenEarModuleD1Ev",
+   "_ZN7YLogger8InstanceEv",
+   "_ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt8ios_base4InitC1Ev",
+   "_ZNSt8ios_base4InitD1Ev",
+   "_ZSt19__throw_logic_errorPKc",
+   "_ZSt25__throw_bad_function_callv",
+   "_ZTI12JQBaseObject",
+   "_ZTVN10__cxxabiv117__class_type_infoE",
+   "_ZTVN10__cxxabiv120__si_class_type_infoE",
+   "_ZdlPvm",
+   "_Znwm",
+   "__cxa_atexit",
+   "__cxa_finalize",
+   "__gmon_start__",
+   "__gxx_personality_v0",
+   "__stack_chk_fail",
+   "__stack_chk_guard",
+   "jquick_atomic_dec",
+   "jquick_mutex_create",
+   "jquick_mutex_destroy",
+   "jquick_mutex_lock",
+   "jquick_mutex_unlock",
+   "puts",
+   "registerCModuleLoader",
+   "strcmp",
+   "strlen"
+  ]
+ }
+}

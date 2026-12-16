@@ -1,0 +1,146 @@
+=== video4linux names ===
+      2 rkcif_scale_ch0
+      2 rkcif_scale_ch1
+      2 rkcif_scale_ch2
+      2 rkcif_scale_ch3
+      2 rkcif_tools_id0
+      2 rkcif_tools_id1
+      2 rkcif_tools_id2
+      2 rkisp-input-params
+      2 rkisp-statistics
+      2 rkisp_iqtool
+      2 rkisp_mainpath
+      2 rkisp_rawrd0_m
+      2 rkisp_rawrd2_s
+      2 rkisp_selfpath
+      2 stream_cif_mipi_id0
+      2 stream_cif_mipi_id1
+      2 stream_cif_mipi_id2
+      2 stream_cif_mipi_id3
+=== video node count ===
+36
+=== i2c devices ===
+0-0020
+0-0021
+0-0026
+1-001a
+2-000c
+2-0037
+5-0030
+i2c-0
+i2c-1
+i2c-2
+i2c-5
+=== dmesg camera ===
+[    0.473591] : get_remote_sensor: video pad[0] is null
+[    0.473596] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473608] : get_remote_sensor: video pad[0] is null
+[    0.473612] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473622] : get_remote_sensor: video pad[0] is null
+[    0.473627] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.473638] : get_remote_sensor: video pad[0] is null
+[    0.473643] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474609] : get_remote_sensor: video pad[0] is null
+[    0.474614] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474626] : get_remote_sensor: video pad[0] is null
+[    0.474631] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474642] : get_remote_sensor: video pad[0] is null
+[    0.474646] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.474657] : get_remote_sensor: video pad[0] is null
+[    0.474662] : rkcif_update_sensor_info: stream[0] get remote sensor_sd failed!
+[    0.490854] sc2356 5-0030: driver version: 00.01.01
+[    0.490869] sc2356 5-0030: Find sc2356 9 modes
+[    0.490881] sc2356 5-0030: No HDR, use default mode 496x360
+[    0.636774] sc2356 5-0030: window map virt_rect: [360x496@48,120]
+[    0.636784] sc2356 5-0030: window map phys_rect: [360x496@50,240]
+[    0.636791] sc2356 5-0030: window overflow!
+[    0.636818] sc2356 5-0030: Failed to get reset-gpios
+[    0.636873] sc2356 5-0030: could not get default pinstate
+[    0.636880] sc2356 5-0030: could not get sleep pinstate
+[    0.637123] sc2356 5-0030: --- __sc2356_power_on 1110
+[    0.667208] sc2356 5-0030: Detected SC2356 sensor id=0XEB15
+[    0.667230] sc2356 5-0030: Set link freq=648000000
+[    0.667238] sc2356 5-0030: Set pclk 81000000/121500000
+[    0.667287] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_f_sc2356 5-0030:bus type 5
+=== input devices ===
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="rk805 pwrkey"
+P: Phys=rk805_pwrkey/input0
+S: Sysfs=/devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+U: Uniq=
+H: Handlers=kbd event0 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0001 Product=0001 Version=0100
+N: Name="lcd_gamma"
+P: Phys=
+S: Sysfs=/devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=0
+B: EV=3
+B: KEY=1000000 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="adc-keys"
+P: Phys=adc-keys/input0
+S: Sysfs=/devices/platform/adc-keys/input/input2
+U: Uniq=
+H: Handlers=kbd event2 dmcfreq 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000 0
+
+I: Bus=0000 Vendor=0001 Product=0001 Version=0100
+N: Name="led_control"
+P: Phys=
+S: Sysfs=/devices/platform/led_control/input/input3
+U: Uniq=
+H: Handlers=event3 
+B: PROP=0
+B: EV=3
+B: KEY=40 0 0
+
+=== device-tree top ===
+#address-cells
+#size-cells
+adb_mtp_notify
+adc-keys
+aliases
+arm-pmu
+backlight
+bus-soc
+charge-animation
+chosen
+clock-controller@ff100000
+clocks
+compatible
+cpu0-opp-table
+cpuinfo
+cpus
+csi2-dphy0
+csi2-dphy0-hw@ff3c0000
+csi2-dphy1-hw@ff3d0000
+csi2-dphy3
+debug@fed90000
+dfi@ff4c0000
+display-subsystem
+dma-controller@ff990000
+dma-controller@ff9a0000
+dmc
+dmc-opp-table
+dsi@ffb10000
+fiq-debugger
+firmware
+gpu-opp-table
+gpu@ff320000
+i2c@ff200000
+i2c@ffa00000
+i2c@ffa10000
+i2c@ffa20000
+i2c@ffa30000
+i2c@ffa40000
+interrupt-controller@fe901000
+interrupt-parent

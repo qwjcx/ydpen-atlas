@@ -1,0 +1,14 @@
+const fs=require('fs');
+const A=JSON.parse(fs.readFileSync('atom_tables.json','utf8'));
+const mods=Object.keys(A);
+const kws={lifecycle:['beforeVueInstantiate','onNewOptions','onShow','onHide','onLoad','onUnload','onLaunch','onDestroy','created','mounted','beforeDestroy','destroyed','activated','deactivated','render','staticRenderFns','watch','computed','methods','mixins','$nextTick','$refs'],framework:['$falcon','__pages','__AppClazz','__loadModuleDefault','useDefaultBasePageClass','Page','App','pageShowing','pageHidden','loadRootPage','$themeColor','__pageId__'],navigation:['navigateTo','navigateBack','redirectTo','switchTab','reLaunch','openPage','closePage','openApp','closeApp','startApp','appid','pageId','pagePath','$router','router','push','replace','back','postMessage','getCurrentPages'],bridge:['requireNativePlugin','invokeNative','callNative','JSGlobalProxy','JSSoundPlayerProxy','JSUserCenterCommonProxy','JSTranslatorProxy','jsapi','native','Proxy'],network:['request','http','https','XMLHttpRequest','fetch','axios','$http','url','host','connect','socket'],storage:['localStorage','setStorageSync','getStorageSync','$storage','storage','sqlite','database']};
+const matrix={}; const pua=s=>[...s].every(c=>{const p=c.codePointAt(0);return p>=0xE000&&p<=0xF8FF;});
+for(const [grp,list] of Object.entries(kws)){ matrix[grp]={}; for(const k of list){ const hit=mods.filter(m=>A[m].atoms.includes(k)); if(hit.length) matrix[grp][k]=hit.map(x=>x.replace('.js.bin','')); } }
+fs.writeFileSync('kw_matrix.json',JSON.stringify(matrix,null,1));
+for(const [g,o] of Object.entries(matrix)){ console.log('## '+g); for(const [k,v] of Object.entries(o)) console.log('  '+k+' ('+v.length+'): '+v.join(', ')); }
+const proxy=new Set(); for(const m of mods) for(const a of A[m].atoms) if(/Proxy$/.test(a)||/^JS[A-Z]/.test(a)) proxy.add(a);
+console.log('## PROXY-LIKE ATOMS ('+proxy.size+'):'); console.log([...proxy].sort().join(', ').slice(0,3000));
+console.log('## app atoms order index for pages/routes');
+const app=A['app.js.bin'].atoms; ['pages','pages/index/index.js','pages/page/page.vue','pages/page/BilingualPage.vue','pages/page/NetworkPage.vue','pages/page/ResultDetail.js','pages/page/DictTypePolyPhone.vue','pages/page/DtKoToChDetail.vue','pages/page/DtChToKoDetail.vue'].forEach(s=>console.log('  '+s+' @ '+app.indexOf(s)));
+console.log('## pua icon atoms per module'); for(const m of mods) { const p=A[m].wide.filter(pua); if(p.length) console.log('  '+m+': '+p.length); }
+let total=0, wideTotal=0; for(const m of mods){ total+=A[m].atom_count; wideTotal+=A[m].wide.length; } console.log('TOTAL atoms',total,'wide',wideTotal,'mods',mods.length);

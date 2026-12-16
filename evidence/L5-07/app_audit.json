@@ -1,0 +1,164 @@
+{
+ "amr": {
+  "bytes": 981174,
+  "sha256": "35e7c91bb27d1e74931d300a9859943c68186de76b2650b0911d8a62958b151d",
+  "members": 85,
+  "uncompressed_bytes": 1637110,
+  "all_deflate": true,
+  "zip64_any": false,
+  "comment_len": 0,
+  "dup_names": 0,
+  "abs_or_dotdot": 0,
+  "backslash_any": false,
+  "testzip": null
+ },
+ "manifest": {
+  "top_keys": [
+   "appName",
+   "version",
+   "appid",
+   "icon",
+   "quickjs",
+   "meta",
+   "props",
+   "cert"
+  ],
+  "fields": {
+   "appName": "视频播放器",
+   "version": "2.8.10",
+   "appid": "8001661999525016",
+   "icon": "app_icon.png",
+   "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+   },
+   "meta": {
+    "otaVersion": "4.8.6"
+   },
+   "props": {
+    "page_rotation_sku": {
+     "y03": {
+      "index": 270,
+      "screenCast": 270
+     },
+     "y05": {
+      "index": 270,
+      "screenCast": 270
+     },
+     "y07": {
+      "index": 270,
+      "screenCast": 270
+     }
+    },
+    "supportUnInstall": false,
+    "addDesktop": {
+     "coco_platform": false,
+     "almond_platform": false,
+     "x3s_platform": false,
+     "apollo_platform": false,
+     "plum_platform": false,
+     "melon_platform": false,
+     "exam_platform": false,
+     "olive_platform": false,
+     "hermes_platform": false,
+     "y02_1_platform": false
+    }
+   },
+   "cert": {
+    "entries": 83
+   }
+  },
+  "cert_entries": 83
+ },
+ "cert_check": {
+  "ok": 83,
+  "bad": [],
+  "missing": [],
+  "cert_ext": {
+   ".bin": 8,
+   ".png": 74,
+   ".so": 1
+  },
+  "disk_files": 85,
+  "disk_not_in_cert": [
+   "app_icon.png",
+   "manifest.json"
+  ],
+  "cert_not_on_disk": []
+ },
+ "files": {
+  "count": 85,
+  "bytes": 1637110,
+  "by_class": {
+   ".js.bin": {
+    "count": 8,
+    "bytes": 623662
+   },
+   ".json": {
+    "count": 1,
+    "bytes": 11281
+   },
+   ".png": {
+    "count": 75,
+    "bytes": 832287
+   },
+   ".so": {
+    "count": 1,
+    "bytes": 169880
+   }
+  }
+ },
+ "hashes": {
+  "Constant-2d727919.js.bin": {
+   "bytes": 3686,
+   "md5": "b36317210013a867599ee5cbb7c25142",
+   "sha256": "c6dff1274a93ddbc7497526073230d35e5ae3cac9dc669c4c34a4817ac69a5d1"
+  },
+  "app.js.bin": {
+   "bytes": 41698,
+   "md5": "cfd17d62ae9ba474b0dfa3ee1874ca7c",
+   "sha256": "18d2649b486420484260493a336c3ba5d52c8fdd9d5137744061fbe054fe054f"
+  },
+  "back-ec59a8fd.js.bin": {
+   "bytes": 15079,
+   "md5": "1b1a95e997b0bc5d4240ea8951e7ec58",
+   "sha256": "4247b256d6230271593897b713fed07fad66d3a5a7c3782933cbff494b4bd6d4"
+  },
+  "globalManager-842ef7f6.js.bin": {
+   "bytes": 159,
+   "md5": "0fe0386d64b0ebdf71f3d9a9b495b783",
+   "sha256": "69225c74492627d6dcb52f0f741232e102c5cddba9947669e85ea3bd95c029a8"
+  },
+  "index.js.bin": {
+   "bytes": 500168,
+   "md5": "7b806d7dde3cd879425efa824b0d7923",
+   "sha256": "4d8c9e8c36f8c4c3525cb805ab293129740550ca8aa54df6a7f6c2d5feba179d"
+  },
+  "libs/arm64-orange/libjsapi_softvideo.so": {
+   "bytes": 169880,
+   "md5": "0fd1156d7d54ba9e696ad18fa867762c",
+   "sha256": "27d21db54563b64167e9cf066ab793813750003623fa473815732f1932213ff2"
+  },
+  "manifest.json": {
+   "bytes": 11281,
+   "md5": "fdc5f70ea70f071d756807d9ec72febf",
+   "sha256": "56db15a99426979f2429332cb6ae5d2111538687bacc1ebd843432da91fd3c59"
+  },
+  "providers/video-player.js.bin": {
+   "bytes": 1025,
+   "md5": "8a082cfba3c029d6233adeebadadb543",
+   "sha256": "2283a4fb590f04bea5861bed06d40f861476d8bec182559f00e223d923722cdf"
+  },
+  "screenCast.js.bin": {
+   "bytes": 60058,
+   "md5": "eb3ea04cb72f86f79c41ef237f5191f3",
+   "sha256": "cc63ae76c52bb9d65a951e1ad4a7d957d57442e939971e375732eab6f50c6471"
+  },
+  "services/video-service.js.bin": {
+   "bytes": 1789,
+   "md5": "7eb64c1825b170c950c67019f388c205",
+   "sha256": "2e75a3cf53f44f4f5f005c05b59e6de7553d2cdd6e1dadc869412595f0e90391"
+  }
+ },
+ "png_bad_magic": []
+}

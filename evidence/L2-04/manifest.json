@@ -1,0 +1,255 @@
+{
+  "bucket": "L2-04",
+  "title": "常驻进程逐个",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "capture": {
+    "method": "SSH 只读采集（ssh -p 2222 root@<device-ip>，-T 管道执行 scripts/*.sh）",
+    "device_uptime_ps": "约 22 分钟（ps ELAPSED 最大 21:57，mm:ss）",
+    "btime": 1797340550,
+    "note": "原始输出含完整设备 SN（仅 sysconfig-manager argv 一处），入库前已脱敏为 MEB0…；原始未脱敏件与 guardian_run 二进制原件均未入库。"
+  },
+  "redaction": "scripts/redact_scan.py 对全部入库文件扫描：完整SN/MAC/hostname后缀/设备IP/本机绝对路径/私钥/psk 均 0 命中。",
+  "evidence": [
+    {
+      "id": "E-394a18162f72",
+      "sha256": "394a18162f72e4fb2b8de5e974629a5552cf9bdeac3a4e32f94a8c5e02eec6da",
+      "bytes": 67821,
+      "path": "evidence/L2-04/01_ps.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "ps 全量（PID/PPID/USER/PGID/STAT/ETIME/ARGS）+ 逐进程 /proc/<pid>/{status,stat,cmdline,exe,cwd,fd,maps} 摘录；SN 已脱敏为 MEB0…",
+      "command": "ssh <pen> sh -s < scripts/collect_01_ps.sh | python scripts/sanitize.py"
+    },
+    {
+      "id": "E-0c74053b3c7a",
+      "sha256": "0c74053b3c7ae93327956c6c57745206c283178f020700ff76a8487ada6f61dd",
+      "bytes": 12335,
+      "path": "evidence/L2-04/02_sockets.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "/proc/net/{unix,tcp,tcp6,udp,udp6}、BusyBox netstat 能力探测、/run /tmp /dev/shm /var/run 目录与 socket 文件权限",
+      "command": "ssh <pen> sh -s < scripts/collect_02_sockets.sh"
+    },
+    {
+      "id": "E-7750b0a762ef",
+      "sha256": "7750b0a762ef2bca016d05c442884205382d5f5a395c908ef50d31c225360808",
+      "bytes": 41495,
+      "path": "evidence/L2-04/03_initd.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "/etc/inittab、rcS/rcK 与 S01systeminit/S22-app-launcher/S50launcher/S22syslogd/S23klogd/S41dhcpcd/S49ntp/S80dnsmasq/S99crond/S99input-event-daemon 原文及启动者 grep",
+      "command": "ssh <pen> sh -s < scripts/collect_03_initd.sh"
+    },
+    {
+      "id": "E-f0a5e94bb53d",
+      "sha256": "f0a5e94bb53d06dad23bec48763a38a7a8f39eb1fb24dda01f98cc647fecfa7c",
+      "bytes": 29720,
+      "path": "evidence/L2-04/04_runscripts.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "/usr/bin/run* 与 watch_ntpd.sh 原文（runDictPen、runSysconfigMgr、runSoundPlayer、runSoundRecord、runCapFrame、runWpas、runWifiMgr、runBluez、runBlueAlsa、runBtMgr、runOtaMgr、run_uevent_monitor、run_input_event_monitor、runDbus、runUbusd 等）",
+      "command": "ssh <pen> sh -s < scripts/collect_04_runscripts.sh"
+    },
+    {
+      "id": "E-7fd51f1bf339",
+      "sha256": "7fd51f1bf339e82f3631242dd91b475b4193393f5bd0411046990eee82c53f9e",
+      "bytes": 11292,
+      "path": "evidence/L2-04/05_guardian.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "关键二进制/脚本 ls -l 与 sha256；guardian_run strings；load_3A_server.sh、S40network、bt_init.sh 原文；/tmp/guard_list 探测",
+      "command": "ssh <pen> sh -s < scripts/collect_05_guardian.sh"
+    },
+    {
+      "id": "E-e1d23e1fd20a",
+      "sha256": "e1d23e1fd20a90da760914685d2c83fdbedeb047844c6c034d08e076dfb2ed34",
+      "bytes": 18177,
+      "path": "evidence/L2-04/06_logs.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "/data/applog 清单与头尾摘录、/userdata/syslog/messages 选择摘录、dmesg 子集、wpa.log",
+      "command": "ssh <pen> sh -s < scripts/collect_06_logs.sh"
+    },
+    {
+      "id": "E-d6fce8977f12",
+      "sha256": "d6fce8977f12cf88d577172f2ad00e82ab362b1ab795d0b8e3056c77ea5d87c1",
+      "bytes": 2094,
+      "path": "evidence/L2-04/07_misc.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "/etc/syslog.conf、passwd/group（dbus/dhcpcd 账号）、dhcpcd.conf/dnsmasq.conf 非秘密项、wpa_supplicant.conf 仅键名、guardian_run 环境、/tmp 标志",
+      "command": "ssh <pen> sh -s < scripts/collect_07_misc.sh"
+    },
+    {
+      "id": "E-d8a21fe75ea7",
+      "sha256": "d8a21fe75ea78081e4e1ede41dc679afbdd6a011d3104a49c1220bacb9af5ed6",
+      "bytes": 5745,
+      "path": "evidence/L2-04/08_guardian_disasm.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "guardian_run（sha256 ed0c397f…）capstone AArch64 反汇编 + .rodata 字符串 + .rela.plt 符号映射（静态，非运行）",
+      "command": "python scripts/analyze_guardian.py guardian_run（二进制原件不入库）"
+    },
+    {
+      "id": "E-f6672f6800a4",
+      "sha256": "f6672f6800a4d7e36ce1364409099a417f73bce655c1e8d9b2a76a5493de2a4b",
+      "bytes": 11557,
+      "path": "evidence/L2-04/09_timeline_sockets.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "由 01_ps.txt（/proc/<pid>/stat 第22字段 starttime）与 02_sockets.txt 推导的启动时序（HZ=100 假设，btime=1797340550）与进程↔socket/设备映射",
+      "command": "python scripts/derive_timeline.py evidence/L2-04"
+    },
+    {
+      "id": "E-6e62260d3749",
+      "sha256": "6e62260d37497c9a1b277b991a9cefd954c1559d0319e64d59f69200f325a24d",
+      "bytes": 1002,
+      "path": "evidence/L2-04/10_probe.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "get_pcba_version=RK3562_Orange_V0、sys_config wifi=1/bt=0/sku、/proc/device-tree/model、/proc/cmdline、socket 文件权限（ubus 0666、dbus 0777、wpa_supplicant/wlan0 0770、miniapp-dbg 0755、/dev/log 0666）",
+      "command": "ssh <pen> sh -s < scripts/collect_08_probe.sh"
+    },
+    {
+      "id": "E-9299cb7a4fdb",
+      "sha256": "9299cb7a4fdb21e9bbc0db3b27686b19eb2e774164db9db89a2d067a26d2d6a0",
+      "bytes": 3289,
+      "path": "evidence/L2-04/scripts/analyze_guardian.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "capstone 反汇编与字符串/重定位提取",
+      "command": ""
+    },
+    {
+      "id": "E-c4f4b3226ad4",
+      "sha256": "c4f4b3226ad46835661b87ff17deffdfe5984deaabc8a69a058e08b5fd59226f",
+      "bytes": 1834,
+      "path": "evidence/L2-04/scripts/collect_01_ps.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：进程与 /proc 明细（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-501f050b39d5",
+      "sha256": "501f050b39d572c1460e881ad561e70da1766d9e4ecc4d7291951b0d83c49761",
+      "bytes": 572,
+      "path": "evidence/L2-04/scripts/collect_02_sockets.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：socket 表与运行时目录（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-7935e490fc82",
+      "sha256": "7935e490fc82f3a2315d985d5d3eb26ee09b4231c2f8247e193b9837dabf41f0",
+      "bytes": 760,
+      "path": "evidence/L2-04/scripts/collect_03_initd.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：init.d 与 inittab（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-a75b6f72139a",
+      "sha256": "a75b6f72139ad0dfd624511706aefa4b93b8a034de1d658038342d797cecb7b9",
+      "bytes": 615,
+      "path": "evidence/L2-04/scripts/collect_04_runscripts.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：run* 启动脚本原文（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-2e2cd19675ec",
+      "sha256": "2e2cd19675ec4f392392fa1b80c1ca150fe57ca4af25ae5418291464397ad383",
+      "bytes": 2146,
+      "path": "evidence/L2-04/scripts/collect_05_guardian.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：二进制哈希、guardian_run strings、辅助脚本（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-9dd59df254c5",
+      "sha256": "9dd59df254c553b6eb6a20695bf0153d04e9ae50a6f93b167ab64b6a23c97a98",
+      "bytes": 1438,
+      "path": "evidence/L2-04/scripts/collect_06_logs.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：日志与 dmesg 摘录（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-d1daa62a855d",
+      "sha256": "d1daa62a855d65e9036a29596f1b7c4475963525cb02184d6f87a0579a1d6796",
+      "bytes": 1383,
+      "path": "evidence/L2-04/scripts/collect_07_misc.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：syslog.conf、账号、配置文件非秘密项（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-1df7d18f3fde",
+      "sha256": "1df7d18f3fdeb00843257e4fbab4b6c2b307afa77de76ec54c9723f4b5e92120",
+      "bytes": 392,
+      "path": "evidence/L2-04/scripts/collect_08_probe.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "采集脚本：板型/配置读数与 socket 权限（只读）",
+      "command": ""
+    },
+    {
+      "id": "E-77ced0175d71",
+      "sha256": "77ced0175d71b6868835a077d7be87c183350623dbba40fb7fedfba1130bf413",
+      "bytes": 260,
+      "path": "evidence/L2-04/scripts/decode_b64.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "将笔侧 base64 输出解码为本地临时文件（仅用于静态反汇编，原件不入库）",
+      "command": ""
+    },
+    {
+      "id": "E-9879f78e11c9",
+      "sha256": "9879f78e11c9ddc5bc5d771656adaa1a979c2ae90a095dde58a50863adb6f1eb",
+      "bytes": 2363,
+      "path": "evidence/L2-04/scripts/derive_timeline.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "由 01_ps.txt + 02_sockets.txt 推导时序与 socket 归属",
+      "command": ""
+    },
+    {
+      "id": "E-9247f4f9e06c",
+      "sha256": "9247f4f9e06c87e984d53fa4bd03a383524976ddccd9d26239a281802b842858",
+      "bytes": 5836,
+      "path": "evidence/L2-04/scripts/make_manifest.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "生成本 manifest（sha256 内容寻址 E 编号）",
+      "command": "python scripts/make_manifest.py evidence/L2-04"
+    },
+    {
+      "id": "E-30316d969870",
+      "sha256": "30316d969870f75af1c98c591b05b83c5cc8381bc89e09a460623d6e5d153636",
+      "bytes": 777,
+      "path": "evidence/L2-04/scripts/redact_scan.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "脱敏模式扫描（结果 0 命中）",
+      "command": ""
+    },
+    {
+      "id": "E-bf74f9c39f4b",
+      "sha256": "bf74f9c39f4b016eac81410574f08b35c6ef9d6474cac9dd987147b87f804848",
+      "bytes": 702,
+      "path": "evidence/L2-04/scripts/sanitize.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "脱敏：SN→MEB0…、MAC→<MAC>、hostname→<redacted>、设备IP→<device-ip>",
+      "command": ""
+    }
+  ]
+}

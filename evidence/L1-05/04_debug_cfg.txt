@@ -1,0 +1,80 @@
+# L1-05 / 04 debug.cfg（recorded，SNAP-2026-12-15）
+
+[1] etc/debug.cfg（sha256 07be96c72d87…，112 B，0644）
+
+[for camera]
+save_pic=0
+save_res=0
+
+[for sound]
+save_tts=0
+
+[for crash]
+save_core=0
+
+[for debug]
+remount_rw=0
+
+[2] etc/init.d/S01systeminit 640–660 行（含复制逻辑 /data/cfg/debug.cfg）
+
+        # run ubusd
+        /usr/bin/guardian_run ubusd &
+        export LC_ALL='zh_CN.utf8'
+        mkdir -p /data/cfg
+        mkdir -p /data/applog
+        # insmod wifi
+        /usr/bin/S40network start &
+        if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+                cp /etc/dnsmasq.conf /userdata/bin/
+        fi
+        # copy debug cfg
+        if [ ! -f /data/cfg/debug.cfg ];then
+                cp /etc/debug.cfg /data/cfg/debug.cfg
+        fi
+        # configure system audio cards
+        audio_params_init_on_orange
+        # start miniapp
+        echo "S01systeminit start miniapp" >/dev/kmsg
+        application_init_with_fb
+        echo "S01systeminit start early app over" >/dev/kmsg
+        capture_frame_start
+
+[3] 路径：/data -> userdata；S01systeminit 先 mkdir -p /data/cfg /data/applog，再在缺文件时 cp /etc/debug.cfg /data/cfg/debug.cfg
+
+[4] 消费点（rootfs_x grep -rn debug.cfg usr/bin etc/init.d）
+usr/bin/runBtMgr:30:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runSoundRecord:6:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runCapFrame:12:save_core=$(cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}')
+usr/bin/remount_diskpart:9:remount_rw=`cat /data/cfg/debug.cfg | grep "remount_rw=" | awk -F= '{print $2}'`
+usr/bin/runRkbtServer:12:save_core=`cat /data/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runDictPen:15:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runSysconfigMgr:30:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runBlueAlsa:6:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runOtaMgr:5:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runWifiMgr:23:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runBluez:103:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runSoundPlayer:5:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runResourceManager:5:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+usr/bin/runWpas:37:save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+etc/init.d/S01systeminit:650:        # copy debug cfg
+etc/init.d/S01systeminit:651:        if [ ! -f /data/cfg/debug.cfg ];then
+etc/init.d/S01systeminit:652:                cp /etc/debug.cfg /data/cfg/debug.cfg
+
+[5] usr/bin/remount_diskpart 正文
+#!/bin/sh
+mode=$1
+if [ "ro" != "$mode" ] && [ "rw" != "$mode" ] ;then
+	echo "used: $0 mode "
+	echo "mode : rw/ro"
+	exit
+fi
+
+remount_rw=`cat /data/cfg/debug.cfg | grep "remount_rw=" | awk -F= '{print $2}'`
+if [ "1" == "$remount_rw" ] ;then
+	mount -o remount,$mode /
+	mount -o remount,$mode /oem
+fi
+
+[6] 备注
+- 13 个 run* 脚本读取 save_core=；remount_diskpart 读取 remount_rw=（=1 时对 / 与 /oem 执行 mount -o remount,$mode）。
+- save_pic / save_res / save_tts 在本快照 rootfs 的 shell 脚本中未见消费点（可能由二进制读取，未知）。

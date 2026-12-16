@@ -1,0 +1,152 @@
+{
+ "bucket": "L8-01",
+ "title": "权限模型审计（rubric F）",
+ "rubric": "F",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "static": "rootfs_x（system_a.img erofs 解包树；只读）",
+  "libfalcon": {
+   "rootfs_rel": "usr/lib/libfalcon.so",
+   "bytes": 10559696,
+   "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+   "in_repo": false
+  },
+  "jsapi": {
+   "core_sha256": "88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535",
+   "secondary_sha256": "ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb"
+  },
+  "live_probe": "2026-12-16 14:20 CST 单次只读 ssh 探针（uptime 22333 s，内核 5.10.160）；补充证据，非 SNAP 镜像",
+  "cross_app": "evidence/L5-*/ 原子表与 cross_app*.json（W5-W8 既有公开证据）"
+ },
+ "toolchain": {
+  "server": "python3.12.3 + pyelftools 0.33 + capstone 5.0.7",
+  "local": "PowerShell 5.1"
+ },
+ "redaction": [
+  "不含二进制/固件/amr/so 本体",
+  "不含完整 SN、密钥/凭据值",
+  "不含内网地址或主机名",
+  "不含本机绝对路径与构建路径",
+  "脚本以参数/相对路径定位"
+ ],
+ "entries": [
+  {
+   "id": "E-4f371c88d552",
+   "sha256": "4f371c88d55240b9a0b013942d1b1273ac83d4214f5eef5cfd5fda76c8b2a289",
+   "path": "evidence/L8-01/app_permissions_live.txt",
+   "bytes": 4039,
+   "description": "笔上只读探针：miniapp 凭据/挂载/目录与文件模式/世界可写计数/SUID/socket/cfg",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-40c9223bc6dc",
+   "sha256": "40c9223bc6dc6f5f079a0e1ea2dabe2b647df3fa0904fd4f0db0478582562869",
+   "path": "evidence/L8-01/cross_app_services.json",
+   "bytes": 3454,
+   "description": "evidence/L5-* 原子表 falcon://<appid>/<service> 词法聚合（按桶去重，词法下界）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5fb2ae7f452f",
+   "sha256": "5fb2ae7f452f689a80b151df07dc1eae301435a96fe2ccac473d55f87309cbdd",
+   "path": "evidence/L8-01/jsapi_export_capability.json",
+   "bytes": 2451,
+   "description": "系统 JSAPI 导出面：module_init 符号、*Proxy 类、permission 子串命中=0、setAdbEnable",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ffc225f1e2b5",
+   "sha256": "ffc225f1e2b5597d4ede3590dd3e707237a7f8eefcfd3e4a81da10d1a81b3369",
+   "path": "evidence/L8-01/libfalcon_perm_model.json",
+   "bytes": 17128,
+   "description": "libfalcon.so 权限模型静态分析：checkPermission/pm/startService 授权/SharedPreferences permissionIds/JSAPI 装载/cfg.json",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-66b355bd9a5d",
+   "sha256": "66b355bd9a5d5126ddba617bbd301fbae496704cbf31c23d77567e0bf227ccf3",
+   "path": "evidence/L8-01/manifest_perm_scan.json",
+   "bytes": 947,
+   "description": "rootfs_x 39 个预设 .amr 的 manifest 键统计（permissions=0、sign 类键=0）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-74a7c3a69fae",
+   "sha256": "74a7c3a69fae1c7e0841d2eb786e5a4aefe692cb990f6279f8e319c2d13b6b02",
+   "path": "evidence/L8-01/permission_surfaces.tsv",
+   "bytes": 5302,
+   "description": "16 行权限面矩阵（域/对象/机制/默认/证据/置信），供卡片与 L8-04 复用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c293731185ab",
+   "sha256": "c293731185ab1106481aff762c96dddcbf2128779bb55d6790c587c776d515ac",
+   "path": "evidence/L8-01/README.md",
+   "bytes": 6809,
+   "description": "证据包说明：对象/锚定哈希/复现命令/期望值/限制与脱敏",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-22bfce8811d2",
+   "sha256": "22bfce8811d20cd35073ee0f4cf797245680c4994826c1da9077a350c2f22972",
+   "path": "scripts/aggregate_cross_app.ps1",
+   "bytes": 1782,
+   "description": "复现 cross_app_services.json 的本地 PowerShell 聚合脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c45b62fe915d",
+   "sha256": "c45b62fe915d49fc3712d523d0b5016c791048b8a59e50cb0e3868a1df7fc779",
+   "path": "scripts/build_manifest.ps1",
+   "bytes": 3735,
+   "description": "生成本 manifest.json 的脚本（sha256 -> E-id）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d3e238f3c9ea",
+   "sha256": "d3e238f3c9eac51880d5e0d0e9ab26960673fdf30b3c8c960e387b1b0727cc9c",
+   "path": "scripts/collect_manifest_perms_remote.py",
+   "bytes": 1962,
+   "description": "复现 manifest_perm_scan.json 的服务器只读脚本（参数：rootfs_x）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2b870d8e817f",
+   "sha256": "2b870d8e817f75408d71e5c890c1dd0567cfa6d450572c6ca514108833fe2860",
+   "path": "scripts/jsapi_exports_remote.py",
+   "bytes": 1538,
+   "description": "复现 jsapi_export_capability.json 的服务器只读脚本（参数：core/secondary .so）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-907ab3edd15f",
+   "sha256": "907ab3edd15f2ffee0f39c4f704cda45d59aaac03b0a32bea8266fbd07cc0f8f",
+   "path": "scripts/libfalcon_perm_model_remote.py",
+   "bytes": 10515,
+   "description": "复现 libfalcon_perm_model.json 的服务器只读脚本（参数：libfalcon.so）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-71a93aa8436d",
+   "sha256": "71a93aa8436d75e17bcafdae85810a6b563a9d772c08c68d7c2b02fd10dbcfb4",
+   "path": "scripts/probe_pen.sh",
+   "bytes": 3315,
+   "description": "复现 app_permissions_live.txt 的笔上只读脚本（ssh sh -s stdin）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

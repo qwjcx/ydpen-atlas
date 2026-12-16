@@ -1,0 +1,371 @@
+51cc4: sub sp, sp, #0xa0
+51cc8: adrp x2, #0x75000
+51ccc: stp x29, x30, [sp, #0x10]
+51cd0: add x29, sp, #0x10
+51cd4: ldr x2, [x2, #0xb50]
+51cd8: stp x19, x20, [sp, #0x20]
+51cdc: add x20, sp, #0x70
+51ce0: stp x21, x22, [sp, #0x30]
+51ce4: adrp x19, #0x75000
+51ce8: adrp x22, #0x57000
+51cec: stp x23, x24, [sp, #0x40]
+51cf0: adrp x21, #0x57000
+51cf4: adrp x23, #0x57000
+51cf8: str x25, [sp, #0x50]
+51cfc: ldr x3, [x2]
+51d00: str x3, [sp, #0x98]
+51d04: mov x3, #0
+51d08: str x1, [x0]
+51d0c: adrp x24, #0x76000
+51d10: ldrb w0, [x24, #0xdc0]
+51d14: cbz w0, #0x51d8c
+51d18: bl #0x2e940 ; -> PLT _ZN7YLogger8InstanceEv
+51d1c: str xzr, [sp]
+51d20: add x1, x21, #0xc39
+51d24: mov x8, x20
+51d28: add x5, x23, #0xc4d
+51d2c: add x3, x22, #0xbd8
+51d30: mov x7, #0x10c
+51d34: mov x6, #0x12
+51d38: mov x4, #0x60
+51d3c: mov w2, #0x80
+51d40: bl #0x2ea10 ; -> PLT _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv
+51d44: ldr x0, [sp, #0x90]
+51d48: adrp x1, #0x57000
+51d4c: add x1, x1, #0xca0
+51d50: bl #0x2d5f0 ; -> PLT _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+51d54: ldrb w1, [x24, #0xdc0]
+51d58: bl #0x2e510 ; -> PLT _ZNSo9_M_insertIbEERSoT_
+51d5c: ldr x1, [x19, #0xb80]
+51d60: bl #0x517d4
+51d64: mov x0, x20
+51d68: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51d6c: adrp x0, #0x75000
+51d70: ldr x0, [x0, #0xb50]
+51d74: ldr x2, [sp, #0x98]
+51d78: ldr x1, [x0]
+51d7c: subs x2, x2, x1
+51d80: mov x1, #0
+51d84: b.eq #0x51e80
+51d88: bl #0x2c780 ; -> PLT __stack_chk_fail
+51d8c: mov w0, #1
+51d90: strb w0, [x24, #0xdc0]
+51d94: add x25, sp, #0x60
+51d98: add x24, sp, #0x68
+51d9c: bl #0x2e840 ; -> PLT _ZN11YDALBASEAPI11YUbusSender8InstanceEv
+51da0: str xzr, [sp, #0x60]
+51da4: mov x0, #0x10
+51da8: bl #0x2d600 ; -> PLT _Znwm
+51dac: adrp x1, #0x73000
+51db0: add x1, x1, #0xc00
+51db4: add x1, x1, #0x10
+51db8: str x1, [x0]
+51dbc: mov x2, #0
+51dc0: mov x1, x24
+51dc4: str x0, [sp, #0x68]
+51dc8: mov x0, x25
+51dcc: bl #0x2d3d0 ; -> PLT _ZNSt6thread15_M_start_threadESt10unique_ptrINS_6_StateESt14default_deleteIS1_EEPFvvE
+51dd0: mov x0, x24
+51dd4: bl #0x2cab0 ; -> PLT _ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED1Ev
+51dd8: mov x0, x25
+51ddc: bl #0x2e770 ; -> PLT _ZNSt6thread6detachEv
+51de0: b #0x51df8
+51de4: mov x19, x0
+51de8: mov x0, x24
+51dec: bl #0x2cab0 ; -> PLT _ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED1Ev
+51df0: mov x0, x19
+51df4: bl #0x2e780 ; -> PLT _Unwind_Resume
+51df8: bl #0x2e940 ; -> PLT _ZN7YLogger8InstanceEv
+51dfc: str xzr, [sp]
+51e00: mov x8, x20
+51e04: add x5, x23, #0xc4d
+51e08: add x3, x22, #0xbd8
+51e0c: add x1, x21, #0xc39
+51e10: mov x7, #0x11a
+51e14: mov x6, #0x12
+51e18: mov x4, #0x60
+51e1c: mov w2, #0x80
+51e20: bl #0x2ea10 ; -> PLT _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv
+51e24: ldr x0, [sp, #0x90]
+51e28: adrp x1, #0x57000
+51e2c: add x1, x1, #0xcaa
+51e30: bl #0x2d5f0 ; -> PLT _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+51e34: ldr x1, [x19, #0xb80]
+51e38: bl #0x517d4
+51e3c: mov x0, x20
+51e40: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51e44: ldr x0, [sp, #0x60]
+51e48: cbz x0, #0x51d6c
+51e4c: bl #0x2c600 ; -> PLT _ZSt9terminatev
+51e50: mov x19, x0
+51e54: mov x0, x20
+51e58: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51e5c: b #0x51df0
+51e60: mov x19, x0
+51e64: mov x0, x20
+51e68: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51e6c: mov x0, x19
+51e70: ldr x1, [sp, #0x60]
+51e74: cbz x1, #0x51df4
+51e78: b #0x51e4c
+51e7c: b #0x51e70
+51e80: ldp x29, x30, [sp, #0x10]
+51e84: ldp x19, x20, [sp, #0x20]
+51e88: ldp x21, x22, [sp, #0x30]
+51e8c: ldp x23, x24, [sp, #0x40]
+51e90: ldr x25, [sp, #0x50]
+51e94: add sp, sp, #0xa0
+51e98: ret 
+===== YUbusCenter ctor 0x51efc size 800
+51efc: stp x29, x30, [sp, #-0x40]!
+51f00: mov x29, sp
+51f04: str x21, [sp, #0x20]
+51f08: mov x21, x0
+51f0c: adrp x0, #0x75000
+51f10: stp x19, x20, [sp, #0x10]
+51f14: ldr x0, [x0, #0xb50]
+51f18: ldr x1, [x0]
+51f1c: str x1, [sp, #0x38]
+51f20: mov x1, #0
+51f24: mov x0, #8
+51f28: bl #0x2d600 ; -> PLT _Znwm
+51f2c: mov x19, x0
+51f30: mov x1, x21
+51f34: bl #0x2c490 ; -> PLT _ZN11YDALBASEAPI8Internal18YUbusCenterPrivateC1EPNS_11YUbusCenterE
+51f38: mov x20, x21
+51f3c: str x19, [x20], #8
+51f40: mov x8, x20
+51f44: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f48: add x8, x21, #0x18
+51f4c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f50: add x8, x21, #0x28
+51f54: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f58: add x8, x21, #0x38
+51f5c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f60: add x8, x21, #0x48
+51f64: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f68: add x8, x21, #0x58
+51f6c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f70: add x8, x21, #0x68
+51f74: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f78: add x8, x21, #0x78
+51f7c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f80: add x8, x21, #0x88
+51f84: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f88: add x8, x21, #0x98
+51f8c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f90: add x8, x21, #0xa8
+51f94: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51f98: add x8, x21, #0xb8
+51f9c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fa0: add x8, x21, #0xc8
+51fa4: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fa8: add x8, x21, #0xd8
+51fac: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fb0: add x8, x21, #0xe8
+51fb4: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fb8: add x8, x21, #0xf8
+51fbc: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fc0: add x8, x21, #0x108
+51fc4: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fc8: add x8, x21, #0x118
+51fcc: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fd0: add x8, x21, #0x128
+51fd4: bl #0x2e860 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJ19audio_device_type_tNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fd8: add x8, x21, #0x138
+51fdc: bl #0x2e860 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJ19audio_device_type_tNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fe0: add x8, x21, #0x148
+51fe4: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51fe8: add x8, x21, #0x158
+51fec: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51ff0: add x8, x21, #0x168
+51ff4: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+51ff8: add x8, x21, #0x178
+51ffc: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+52000: add x8, x21, #0x188
+52004: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+52008: add x8, x21, #0x198
+5200c: bl #0x2cb00 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEJEESt10shared_ptrIT_EDpOT0_
+52010: add x8, x21, #0x1a8
+52014: bl #0x2cc80 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEEJEESt10shared_ptrIT_EDpOT0_
+52018: add x8, x21, #0x1b8
+5201c: bl #0x2cc80 ; -> PLT _ZSt11make_sharedIN11YDALBASEAPI8observer6detail12ObserverImplIJPcmEEEJEESt10shared_ptrIT_EDpOT0_
+52020: b #0x521ec
+52024: mov x20, x0
+52028: mov x0, x19
+5202c: bl #0x2d510 ; -> PLT _ZdlPv
+52030: mov x0, x20
+52034: bl #0x2e780 ; -> PLT _Unwind_Resume
+52038: mov x19, x0
+5203c: add x0, x21, #0x1b0
+52040: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52044: add x0, x21, #0x1a0
+52048: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5204c: add x0, x21, #0x190
+52050: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52054: add x0, x21, #0x180
+52058: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5205c: add x0, x21, #0x170
+52060: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52064: add x0, x21, #0x160
+52068: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5206c: add x0, x21, #0x150
+52070: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52074: add x0, x21, #0x140
+52078: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5207c: add x0, x21, #0x130
+52080: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52084: add x0, x21, #0x120
+52088: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5208c: add x0, x21, #0x110
+52090: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52094: add x0, x21, #0x100
+52098: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5209c: add x0, x21, #0xf0
+520a0: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520a4: add x0, x21, #0xe0
+520a8: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520ac: add x0, x21, #0xd0
+520b0: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520b4: add x0, x21, #0xc0
+520b8: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520bc: add x0, x21, #0xb0
+520c0: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520c4: add x0, x21, #0xa0
+520c8: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520cc: add x0, x21, #0x90
+520d0: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520d4: add x0, x21, #0x80
+520d8: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520dc: add x0, x21, #0x70
+520e0: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520e4: add x0, x21, #0x60
+520e8: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520ec: add x0, x21, #0x50
+520f0: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520f4: add x0, x21, #0x40
+520f8: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+520fc: add x0, x21, #0x30
+52100: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52104: add x0, x21, #0x20
+52108: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+5210c: add x0, x20, #8
+52110: bl #0x2e530 ; -> PLT _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev
+52114: mov x0, x19
+52118: b #0x52034
+5211c: mov x19, x0
+52120: b #0x52044
+52124: mov x19, x0
+52128: b #0x5204c
+5212c: mov x19, x0
+52130: b #0x52054
+52134: mov x19, x0
+52138: b #0x5205c
+5213c: mov x19, x0
+52140: b #0x52064
+52144: mov x19, x0
+52148: b #0x5206c
+5214c: mov x19, x0
+52150: b #0x52074
+52154: mov x19, x0
+52158: b #0x5207c
+5215c: mov x19, x0
+52160: b #0x52084
+52164: mov x19, x0
+52168: b #0x5208c
+5216c: mov x19, x0
+52170: b #0x52094
+52174: mov x19, x0
+52178: b #0x5209c
+5217c: mov x19, x0
+52180: b #0x520a4
+52184: mov x19, x0
+52188: b #0x520ac
+5218c: mov x19, x0
+52190: b #0x520b4
+52194: mov x19, x0
+52198: b #0x520bc
+5219c: mov x19, x0
+521a0: b #0x520c4
+521a4: mov x19, x0
+521a8: b #0x520cc
+521ac: mov x19, x0
+521b0: b #0x520d4
+521b4: mov x19, x0
+521b8: b #0x520dc
+521bc: mov x19, x0
+521c0: b #0x520e4
+521c4: mov x19, x0
+521c8: b #0x520ec
+521cc: mov x19, x0
+521d0: b #0x520f4
+521d4: mov x19, x0
+521d8: b #0x520fc
+521dc: mov x19, x0
+521e0: b #0x52104
+521e4: mov x19, x0
+521e8: b #0x5210c
+521ec: adrp x0, #0x75000
+521f0: ldr x0, [x0, #0xb50]
+521f4: ldr x2, [sp, #0x38]
+521f8: ldr x1, [x0]
+521fc: subs x2, x2, x1
+52200: mov x1, #0
+52204: b.eq #0x5220c
+52208: bl #0x2c780 ; -> PLT __stack_chk_fail
+5220c: ldp x19, x20, [sp, #0x10]
+52210: ldr x21, [sp, #0x20]
+52214: ldp x29, x30, [sp], #0x40
+52218: ret 
+===== YUbusSender Instance 0x54418 size 128
+54418: stp x29, x30, [sp, #-0x30]!
+5441c: mov x29, sp
+54420: stp x19, x20, [sp, #0x10]
+54424: adrp x20, #0x76000
+54428: add x0, x20, #0xea0
+5442c: str x21, [sp, #0x20]
+54430: ldar x1, [x0]
+54434: tbnz w1, #0, #0x5445c
+54438: bl #0x2e870 ; -> PLT __cxa_guard_acquire
+5443c: cbz w0, #0x5445c
+54440: mov x0, #8
+54444: bl #0x2d600 ; -> PLT _Znwm
+54448: mov x21, x0
+5444c: bl #0x2d6d0 ; -> PLT _ZN11YDALBASEAPI11YUbusSenderC1Ev
+54450: add x0, x20, #0xea0
+54454: str x21, [x0, #8]
+54458: bl #0x2ce80 ; -> PLT __cxa_guard_release
+5445c: add x20, x20, #0xea0
+54460: ldr x21, [sp, #0x20]
+54464: ldr x0, [x20, #8]
+54468: ldp x19, x20, [sp, #0x10]
+5446c: ldp x29, x30, [sp], #0x30
+54470: ret 
+54474: mov x19, x0
+54478: mov x0, x21
+5447c: bl #0x2d510 ; -> PLT _ZdlPv
+54480: add x0, x20, #0xea0
+54484: bl #0x2ce40 ; -> PLT __cxa_guard_abort
+54488: mov x0, x19
+5448c: bl #0x2e780 ; -> PLT _Unwind_Resume
+54490: mov x19, x0
+54494: b #0x54480
+===== YUbusSender ctor 0x543d0 size 72
+543d0: stp x29, x30, [sp, #-0x20]!
+543d4: mov x29, sp
+543d8: stp x19, x20, [sp, #0x10]
+543dc: mov x20, x0
+543e0: mov x0, #8
+543e4: bl #0x2d600 ; -> PLT _Znwm
+543e8: mov x19, x0
+543ec: mov x1, x20
+543f0: bl #0x2daf0 ; -> PLT _ZN11YDALBASEAPI8Internal18YUbusSenterPrivateC1EPNS_11YUbusSenderE
+543f4: str x19, [x20]
+543f8: ldp x19, x20, [sp, #0x10]
+543fc: ldp x29, x30, [sp], #0x20
+54400: ret 
+54404: mov x20, x0
+54408: mov x0, x19
+5440c: bl #0x2d510 ; -> PLT _ZdlPv
+54410: mov x0, x20
+54414: bl #0x2e780 ; -> PLT _Unwind_Resume

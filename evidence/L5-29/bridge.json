@@ -1,0 +1,362 @@
+{
+ "native_jsapi": {
+  "module_atom": "article",
+  "class": "Article",
+  "module_name_in_so": "article",
+  "registration_imports": [
+   "JS_AddModuleExport",
+   "JS_FreeAtom",
+   "JS_FreeCString",
+   "JS_NewAtom",
+   "JS_NewCModule",
+   "JS_NewObject",
+   "JS_NewStringLen",
+   "JS_SetModuleExport",
+   "JS_SetPropertyStr",
+   "JS_ThrowTypeError",
+   "JS_ToCStringLen2",
+   "JS_ToInt32",
+   "jquick_atomic_dec",
+   "jquick_atomic_inc",
+   "jquick_mutex_create",
+   "jquick_mutex_destroy",
+   "jquick_mutex_lock",
+   "jquick_mutex_unlock",
+   "jquick_thread_get_current",
+   "registerCModuleLoader"
+  ],
+  "errors": [
+   "article level must be int!",
+   "uniqueKey should be string",
+   "article should be string",
+   "parse json error:"
+  ],
+  "methods_js_atoms": {
+   "loadData": [
+    "index.js.bin"
+   ],
+   "loadHistories": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "setArticleLevel": [
+    "index.js.bin"
+   ],
+   "parsingResultData": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "submitArticleData": [
+    "index.js.bin"
+   ],
+   "clearHistories": [
+    "index.js.bin"
+   ],
+   "startOnlineOcr": [
+    "index.js.bin"
+   ],
+   "wipeData": [
+    "index.js.bin"
+   ],
+   "enableHandwritten": [
+    "index.js.bin"
+   ],
+   "disableHandwritten": [
+    "index.js.bin"
+   ],
+   "submitCameraContent": [
+    "index.js.bin"
+   ]
+  },
+  "signals_js_atoms": {
+   "loadHistoriesFinish": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "scoreInstructionsFinshed": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "grammarProblemsFinshed": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "wordsRecommendedFinshed": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "rawEssayFinshed": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "parseDataAllFinshed": [
+    "History-9d5b5aa0.js.bin",
+    "index.js.bin"
+   ],
+   "submitArticleFinished": [
+    "index.js.bin"
+   ],
+   "submitArticleFailed": [
+    "index.js.bin"
+   ],
+   "onlineOCRFinished": [
+    "index.js.bin"
+   ],
+   "onlineOCRFailed": [
+    "index.js.bin"
+   ]
+  },
+  "methods_native_count": 11,
+  "signals_native_count": 10
+ },
+ "getters": {
+  "getArticleManager": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "getLogManager": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "getSystemInfoManager": [
+   "index.js.bin"
+  ],
+  "getButtonEventManager": [
+   "index.js.bin"
+  ],
+  "getCameraManager": [
+   "index.js.bin"
+  ],
+  "getGlobalManager": [
+   "app.js.bin",
+   "globalManager-842ef7f6.js.bin",
+   "index.js.bin"
+  ],
+  "getThemeManager": []
+ },
+ "jsapi_class_atoms": {
+  "article": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "history.js.bin",
+   "index.js.bin"
+  ],
+  "logmanager": [
+   "History-9d5b5aa0.js.bin",
+   "history.js.bin",
+   "index.js.bin"
+  ],
+  "systemInfo": [
+   "index.js.bin"
+  ],
+  "buttonEvent": [
+   "index.js.bin"
+  ],
+  "camera": [
+   "index.js.bin"
+  ],
+  "soundPlayer": [],
+  "brightness": [],
+  "volume": [],
+  "wifi": []
+ },
+ "camera_bridge": {
+  "getCameraManager": [
+   "index.js.bin"
+  ],
+  "getCameraList": [
+   "index.js.bin"
+  ],
+  "hasCamera": [
+   "index.js.bin"
+  ],
+  "firstCamera": [
+   "index.js.bin"
+  ],
+  "getTakepictureRusult": [
+   "index.js.bin"
+  ],
+  "onTakepictureFinish": [
+   "index.js.bin"
+  ],
+  "onCameraChange": [],
+  "submitCameraContent": [
+   "index.js.bin"
+  ],
+  "$setupCamera": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "AiCamera": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "EasayChecker": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "targetAppId": [
+   "index.js.bin"
+  ],
+  "pictureArray": [
+   "index.js.bin"
+  ]
+ },
+ "nav": {
+  "$falcon": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "history.js.bin",
+   "index.js.bin"
+  ],
+  "navTo": [
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "falcon://": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "Settings": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "/wifi": [
+   "index.js.bin"
+  ],
+  "closedOnWifiConnected": [
+   "index.js.bin"
+  ],
+  "showToast": [
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "showDialog": [
+   "index.js.bin"
+  ],
+  "$toast": [
+   "app.js.bin",
+   "index.js.bin"
+  ]
+ },
+ "log_events": [
+  "essay_change_level_click",
+  "essay_fullview_click",
+  "essay_fullview_stay",
+  "essay_fullview_view",
+  "essay_grammar_more",
+  "essay_grammar_more_stay",
+  "essay_grammar_view",
+  "essay_history_click",
+  "essay_history_result_stay",
+  "essay_history_result_view",
+  "essay_level_result",
+  "essay_multiline_click",
+  "essay_oneline_click",
+  "essay_result_grammar",
+  "essay_result_score_click",
+  "essay_result_stay",
+  "essay_result_view",
+  "essay_result_wordadvice",
+  "essay_score_stay",
+  "essay_score_view",
+  "essay_submit",
+  "essay_wordadvice_stay",
+  "essay_wordadvice_view",
+  "photo_entry_click\t"
+ ],
+ "business_classes": {
+  "CameraImageInfo": [
+   "C1",
+   "C2",
+   "D1",
+   "D2"
+  ],
+  "ImageDataOutput": [
+   ""
+  ],
+  "ImageDataOutputString": [
+   ""
+  ],
+  "Internal::YArticleModulePrivate": [
+   "",
+   "addJsapiSize",
+   "clearHistories",
+   "disableHandwritten",
+   "enableHandwritten",
+   "getJsapiSize",
+   "loadData",
+   "loadHistories",
+   "loadHistoriesFinished",
+   "parsingResultData",
+   "removeJsapiSize",
+   "setArticleLevel",
+   "startOnlineOcr",
+   "submitArticle",
+   "submitCameraContent",
+   "wipeData"
+  ],
+  "YArticleHistorys": [
+   "C1",
+   "C2"
+  ],
+  "YArticleManager": [
+   "C1",
+   "C2",
+   "D0",
+   "D1",
+   "D2",
+   "disableHandwritten",
+   "doAfterLogin",
+   "doClearHistories",
+   "doLoadData",
+   "doParsingResultData",
+   "doStartOnlineOcr",
+   "doSubmitArticle",
+   "doSubmitCameraContent",
+   "doSubmitOcr",
+   "doWipeData",
+   "enableHandwritten",
+   "sendDefaultHistoriesToService",
+   "setArticleLevel",
+   "setIsChecking",
+   "setIsOcrRunning",
+   "submitCameraContent"
+  ],
+  "YArticleManagerPrivate": [
+   "D1",
+   "D2",
+   "addHistory",
+   "checkArticleDir",
+   "clearHistories",
+   "mvFilesFromDefaultDirToCurrentUsrDir",
+   "parsingResultData",
+   "readHistory",
+   "readPicture",
+   "updateOcrPicId",
+   "writeHistory"
+  ],
+  "YArticleModule": [
+   "C1",
+   "C2",
+   "D1",
+   "D2",
+   "addJsapiSize",
+   "clearHistories",
+   "disableHandwritten",
+   "enableHandwritten",
+   "getJsapiSize",
+   "loadData",
+   "loadHistories",
+   "parsingResultData",
+   "removeJsapiSize",
+   "setArticleLevel",
+   "startOnlineOcr",
+   "submitArticle",
+   "submitCameraContent",
+   "wipeData"
+  ]
+ },
+ "business_unsigned_exports_sample_note": "third-party/std/cpr/nlohmann symbols excluded from app_classes"
+}

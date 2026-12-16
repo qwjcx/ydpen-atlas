@@ -1,0 +1,136 @@
+51aa8: sub sp, sp, #0xa0
+51aac: adrp x0, #0x75000
+51ab0: stp x29, x30, [sp, #0x10]
+51ab4: add x29, sp, #0x10
+51ab8: ldr x0, [x0, #0xb50]
+51abc: stp x19, x20, [sp, #0x20]
+51ac0: add x20, sp, #0x70
+51ac4: stp x21, x22, [sp, #0x30]
+51ac8: add x21, sp, #0x50
+51acc: stp x23, x24, [sp, #0x40]
+51ad0: ldr x1, [x0]
+51ad4: str x1, [sp, #0x98]
+51ad8: mov x1, #0
+51adc: mov x0, x21
+51ae0: adrp x1, #0x57000
+51ae4: add x1, x1, #0xc3a
+51ae8: bl #0x517dc
+51aec: bl #0x2e760 ; -> PLT pthread_self
+51af0: mov x19, x0
+51af4: mov x8, x20
+51af8: mov x0, x21
+51afc: mov x2, #0xf
+51b00: mov x1, #0
+51b04: bl #0x2d700 ; -> PLT _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6substrEmm
+51b08: ldr x1, [sp, #0x70]
+51b0c: mov x0, x19
+51b10: bl #0x2d930 ; -> PLT pthread_setname_np
+51b14: mov x0, x20
+51b18: bl #0x2daa0 ; -> PLT _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+51b1c: bl #0x2e940 ; -> PLT _ZN7YLogger8InstanceEv
+51b20: str xzr, [sp]
+51b24: adrp x24, #0x57000
+51b28: adrp x23, #0x57000
+51b2c: adrp x22, #0x57000
+51b30: mov x8, x20
+51b34: add x5, x24, #0xc60
+51b38: add x3, x23, #0xbd8
+51b3c: add x1, x22, #0xc39
+51b40: mov x7, #0x115
+51b44: mov x6, #0xa
+51b48: mov x4, #0x60
+51b4c: mov w2, #0x10
+51b50: bl #0x2ea10 ; -> PLT _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv
+51b54: ldr x0, [sp, #0x90]
+51b58: adrp x1, #0x57000
+51b5c: add x1, x1, #0xc6b
+51b60: bl #0x2d5f0 ; -> PLT _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+51b64: mov x0, x20
+51b68: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51b6c: adrp x1, #0x52000
+51b70: add x1, x1, #0x2a8
+51b74: adrp x0, #0x76000
+51b78: add x0, x0, #0x818
+51b7c: mov x2, #0
+51b80: bl #0x2dbe0 ; -> PLT ydubus_center_init
+51b84: mov w19, w0
+51b88: bl #0x2e940 ; -> PLT _ZN7YLogger8InstanceEv
+51b8c: str xzr, [sp]
+51b90: mov x8, x20
+51b94: add x5, x24, #0xc60
+51b98: add x3, x23, #0xbd8
+51b9c: add x1, x22, #0xc39
+51ba0: mov x7, #0x117
+51ba4: mov x6, #0xa
+51ba8: mov x4, #0x60
+51bac: mov w2, #0x10
+51bb0: bl #0x2ea10 ; -> PLT _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv
+51bb4: ldr x0, [sp, #0x90]
+51bb8: adrp x1, #0x57000
+51bbc: add x1, x1, #0xc83
+51bc0: bl #0x2d5f0 ; -> PLT _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+51bc4: mov w1, w19
+51bc8: bl #0x2e740 ; -> PLT _ZNSolsEi
+51bcc: mov x0, x20
+51bd0: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51bd4: mov x0, x21
+51bd8: bl #0x2daa0 ; -> PLT _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+51bdc: adrp x0, #0x75000
+51be0: ldr x0, [x0, #0xb50]
+51be4: ldr x2, [sp, #0x98]
+51be8: ldr x1, [x0]
+51bec: subs x2, x2, x1
+51bf0: mov x1, #0
+51bf4: b.eq #0x51c24
+51bf8: bl #0x2c780 ; -> PLT __stack_chk_fail
+51bfc: mov x19, x0
+51c00: mov x0, x20
+51c04: bl #0x2e9d0 ; -> PLT _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev
+51c08: mov x0, x21
+51c0c: bl #0x2daa0 ; -> PLT _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv
+51c10: mov x0, x19
+51c14: bl #0x2e780 ; -> PLT _Unwind_Resume
+51c18: b #0x51bfc
+51c1c: mov x19, x0
+51c20: b #0x51c08
+51c24: ldp x29, x30, [sp, #0x10]
+51c28: ldp x19, x20, [sp, #0x20]
+51c2c: ldp x21, x22, [sp, #0x30]
+51c30: ldp x23, x24, [sp, #0x40]
+51c34: add sp, sp, #0xa0
+51c38: ret 
+51c3c: stp x29, x30, [sp, #-0x20]!
+51c40: mov x29, sp
+51c44: stp x19, x20, [sp, #0x10]
+51c48: mov x19, x0
+51c4c: cbnz x19, #0x51c5c
+51c50: ldp x19, x20, [sp, #0x10]
+51c54: ldp x29, x30, [sp], #0x20
+51c58: ret 
+51c5c: ldr x0, [x19, #0x18]
+51c60: bl #0x51c3c
+51c64: ldr x20, [x19, #0x10]
+51c68: add x0, x19, #0x28
+51c6c: bl #0x2cff0 ; -> PLT _ZNSt4pairISt8functionIFvPcmEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED1Ev
+51c70: mov x0, x19
+51c74: mov x19, x20
+51c78: bl #0x2d510 ; -> PLT _ZdlPv
+51c7c: b #0x51c4c
+51c80: stp x29, x30, [sp, #-0x20]!
+51c84: mov x29, sp
+51c88: stp x19, x20, [sp, #0x10]
+51c8c: mov x19, x0
+51c90: cbnz x19, #0x51ca0
+51c94: ldp x19, x20, [sp, #0x10]
+51c98: ldp x29, x30, [sp], #0x20
+51c9c: ret 
+51ca0: ldr x0, [x19, #0x18]
+51ca4: bl #0x51c80
+51ca8: ldr x20, [x19, #0x10]
+51cac: add x0, x19, #0x28
+51cb0: bl #0x2d1a0 ; -> PLT _ZNSt4pairISt8functionIFv19audio_device_type_tNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEED1Ev
+51cb4: mov x0, x19
+51cb8: mov x19, x20
+51cbc: bl #0x2d510 ; -> PLT _ZdlPv
+51cc0: b #0x51c90
+51cc4: sub sp, sp, #0xa0

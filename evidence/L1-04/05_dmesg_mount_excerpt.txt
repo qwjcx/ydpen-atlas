@@ -1,0 +1,54 @@
+# fw_dump/meta/dmesg.txt excerpt (snapshot SNAP-2026-12-15), line numbers 1-based
+
+--- dmesg.txt lines 486-506 ---
+486: [    0.768635] rockchip-suspend not set sleep-mode-config for mem-ultra
+487: [    0.768640] rockchip-suspend not set wakeup-config for mem-ultra
+488: [    0.768905] ALSA device list:
+489: [    0.768913]   #0: ff800000.sai-rk817-hifi
+490: [    0.770671] erofs: (device mmcblk0p9): mounted with root inode @ nid 36.
+491: [    0.770703] VFS: Mounted root (erofs filesystem) readonly on device 179:9.
+492: [    0.770754] devtmpfs: mounted
+493: [    0.771189] Freeing unused kernel memory: 1152K
+494: [    0.784806] Run /sbin/init as init process
+495: [    0.784813]   with arguments:
+496: [    0.784817]     /sbin/init
+497: [    0.784821]   with environment:
+498: [    0.784826]     HOME=/
+499: [    0.784830]     TERM=linux
+500: [    0.862871] EXT4-fs (mmcblk0p11): mounted filesystem with ordered data mode. Opts: (null)
+501: [    0.900601] S01 run=================
+502: [    0.906738] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+503: [    0.919178] watchdog drivers/watchdog/watchdog_dev.c: control_store: 603: stop
+504: [    0.919508] S10udev
+505: [    0.919982] S10udev end
+506: [    0.920065] mount data..
+
+--- dmesg.txt lines 760-772 ---
+760: [    3.250101] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+761: [    3.250109] sc2356 5-0030: Sync window mode[496x360@184,192]
+762: [    3.251361] sc2356 5-0030: Set vblank: val=35, cur_mode->height=360
+763: [    3.251389] sc2356 5-0030: Set vblank: modify exposure range[1,389]
+764: [    3.251402] sc2356 5-0030: Set vblank val={35, 0x23}
+765: [    3.251544] sc2356 5-0030: Set VTS_H: 0x1
+766: [    3.251677] sc2356 5-0030: Set VTS_L: 0x8b
+767: [    3.251688] sc2356 5-0030: cur_vts=0x18b
+768: [    3.253372] sc2356 5-0030: QUICK_STREAM_ONLY mode , wait QUICK_STREAM cmd to stream on
+769: [    3.363835] EXT4-fs (mmcblk0p12): mounted filesystem with ordered data mode. Opts: (null)
+770: [    3.372141] system_boot_phase2.status
+771: [    3.424566] RKNPU: allocate iova start: 0x00000000f50a0000, size: 245760
+772: [    3.424796] RKNPU: allocate size: 122880 with cache size: 122880
+
+--- dmesg.txt lines 918-929 ---
+918: [    4.895653] end load modules-----------------------------------------
+919: [    5.123612] ieee80211 phy0: bes2600_scan_complete_cb status: 0
+920: [    5.127883] ieee80211 phy0: [SCAN] Scan completed.
+921: [    5.127913] coex_wifi_bt_ts_request type:1, value:0x0
+922: [    5.127952] bes2600_scan_work 564 0.
+923: [    5.128016] epta cmd: wlan:20000 bt:80000 enable:0
+924: [    5.129317] bes2600_hw_scan 261 if_id:0,num_channel:13.
+925: [    5.129344] coex_wifi_bt_ts_request type:1, value:0x2
+926: [    5.129381] epta cmd: wlan:102400 bt:0 enable:0
+927: [    5.161423] Adding 524284k swap on /userdisk/swap//swap.file.  Priority:-2 extents:3 across:3153916k SS
+928: [    5.225626] bes2600_chrdev_write cmd=ifname:none cmd:BT_ON
+929: [    5.225626] .
+

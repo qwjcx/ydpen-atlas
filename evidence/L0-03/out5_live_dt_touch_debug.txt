@@ -1,0 +1,175 @@
+=== i2c 1-001a full listing
+total 0
+drwxr-xr-x 4 root root    0 Dec 16 00:50 .
+drwxr-xr-x 5 root root    0 Dec 16 00:50 ..
+lrwxrwxrwx 1 root root    0 Dec 16 00:50 driver -> ../../../../../bus/i2c/drivers/hyn_ts
+drwxr-xr-x 3 root root    0 Dec 16 00:50 input
+-r--r--r-- 1 root root 4096 Dec 16 00:50 modalias
+-r--r--r-- 1 root root 4096 Dec 16 00:50 name
+lrwxrwxrwx 1 root root    0 Dec 16 00:50 of_node -> ../../../../../firmware/devicetree/base/i2c@ffa00000/hynitron@1a
+drwxr-xr-x 2 root root    0 Dec 16 00:50 power
+lrwxrwxrwx 1 root root    0 Dec 16 00:50 subsystem -> ../../../../../bus/i2c
+lrwxrwxrwx 1 root root    0 Dec 16 00:50 supplier:i2c:0-0020 -> ../../../../virtual/devlink/i2c:0-0020--i2c:1-001a
+lrwxrwxrwx 1 root root    0 Dec 16 00:50 supplier:platform:ff260000.gpio -> ../../../../virtual/devlink/platform:ff260000.gpio--i2c:1-001a
+lrwxrwxrwx 1 root root    0 Dec 16 00:50 supplier:regulator:regulator.11 -> ../../../../virtual/devlink/regulator:regulator.11--i2c:1-001a
+-rw-r--r-- 1 root root 4096 Dec 16 00:50 uevent
+=== find hyn in sys
+/sys/bus/i2c/drivers/hyn_ts
+/sys/firmware/devicetree/base/i2c@ffa00000/hynitron@1a
+/sys/module/hynitron_touch
+/sys/module/hynitron_touch/drivers/i2c:hyn_ts
+=== module hynitron_touch
+total 0
+drwxr-xr-x  6 root root    0 Dec 16 00:50 .
+drwxr-xr-x 96 root root    0 Dec 16 00:50 ..
+-r--r--r--  1 root root 4096 Dec 16 00:50 coresize
+drwxr-xr-x  2 root root    0 Dec 16 00:50 drivers
+drwxr-xr-x  2 root root    0 Dec 16 00:50 holders
+-r--r--r--  1 root root 4096 Dec 16 00:50 initsize
+-r--r--r--  1 root root 4096 Dec 16 00:50 initstate
+drwxr-xr-x  2 root root    0 Dec 16 00:50 notes
+-r--r--r--  1 root root 4096 Dec 16 00:50 refcnt
+drwxr-xr-x  2 root root    0 Dec 16 00:50 sections
+-r--r--r--  1 root root 4096 Dec 16 00:50 taint
+--w-------  1 root root 4096 Dec 16 00:50 uevent
+ls: cannot access '/sys/module/hynitron_touch/parameters': No such file or directory
+/sys/module/hynitron_touch/parameters/*=cat: '/sys/module/hynitron_touch/parameters/*': No such file or directory
+=== input4/event4 dev
+event4 dev=13:68
+input4 dev=cat: /sys/class/input/input4/dev: No such file or directory
+=== debug touchscreen
+ls: cannot access '/sys/kernel/debug/touchscreen': No such file or directory
+/sys/kernel/debug/touchscreen/*=head: cannot open '/sys/kernel/debug/touchscreen/*' for reading: No such file or directory 
+=== debug dri full
+total 0
+drwxr-xr-x 6 root root 0 Dec 15 22:22 .
+drwxr-xr-x 6 root root 0 Jan  1  1970 ..
+drwxr-xr-x 2 root root 0 Dec 15 22:22 DSI-1
+drwxr-xr-x 2 root root 0 Dec 15 22:22 Writeback-1
+-r--r--r-- 1 root root 0 Dec 15 22:22 active_regs
+-r--r--r-- 1 root root 0 Dec 15 22:22 clients
+drwxr-xr-x 3 root root 0 Dec 15 22:22 crtc-0
+-r--r--r-- 1 root root 0 Dec 15 22:22 framebuffer
+-r--r--r-- 1 root root 0 Dec 15 22:22 gem_names
+-r--r--r-- 1 root root 0 Dec 15 22:22 internal_clients
+-r--r--r-- 1 root root 0 Dec 15 22:22 mm_dump
+-r--r--r-- 1 root root 0 Dec 15 22:22 name
+-r--r--r-- 1 root root 0 Dec 15 22:22 regs
+-r--r--r-- 1 root root 0 Dec 15 22:22 state
+-r--r--r-- 1 root root 0 Dec 15 22:22 summary
+drwxr-xr-x 2 root root 0 Dec 15 22:22 video_port0
+=== debug dri framebuffer count
+2
+framebuffer[127]:
+	allocated by = miniapp
+	format=AR24 little-endian (0x34325241)
+	size=480x960
+			size=1843200
+framebuffer[125]:
+	allocated by = miniapp
+	format=AR24 little-endian (0x34325241)
+	size=480x960
+			size=1843200
+=== DT hyn node props
+compatible:  68 79 6e 69 74 72 6f 6e 2c 68 79 6e 5f 74 73 00 
+status:  6f 6b 61 79 00 
+reg:  00 00 00 1a 
+hynitron,irq-gpio:  00 00 00 47 00 00 00 0d 00 00 00 08 
+hynitron,reset-gpio:  00 00 00 47 00 00 00 0e 00 00 00 00 
+hynitron,max-touch-number:  00 00 00 02 
+hynitron,display-coords:  00 00 01 e0 00 00 03 c0 
+=== DT hyn strings
+compatible=hynitron,hyn_ts
+status=okay
+=== DT panel@0 listing
+backlight
+compatible
+disable-delay-ms
+display-timings
+dsi,flags
+dsi,format
+dsi,lanes
+enable-delay-ms
+init-delay-ms
+name
+panel-exit-sequence
+panel-init-sequence
+pinctrl-0
+pinctrl-names
+ports
+power-supply
+prepare-delay-ms
+reg
+reset-delay-ms
+reset-gpios
+unprepare-delay-ms
+vdd-supply
+=== DT panel props
+compatible:  73 69 6d 70 6c 65 2d 70 61 6e 65 6c 2d 64 73 69  00 
+reg:  00 00 00 00 
+panel-init-sequence:  39 00 06 ff 77 01 00 00 13 15 00 02 ef 08 39 00  06 ff 77 01 00 00 10 39 00 03 c0 77 00 39 00 03  c1 11 0c 39 00 03 c2 07 02 15 00 02 cc 30 39 00  11 b0 06 cf 14 0c 0f 03 00 0a 07 1b 03 12 10 25  36 1e 39 00 11 b1 0c d4 18 0c 0e 06 03 06 08 23  06 12 10 30 2f
+reset-gpios:  00 00 00 52 00 00 00 0f 00 00 00 01 
+power-supply:  00 00 00 aa 
+backlight:  00 00 00 b9 
+dsi,lanes:  00 00 00 02 
+dsi,format:  00 00 00 00 
+dsi,flags:  00 00 0a 03 
+=== DT dsi props
+rockchip,lane-rate:  00 00 01 a4 
+status:  6f 6b 61 79 00 
+=== DT backlight brightness-levels count
+sh: python3: not found
+=== DT backlight default
+sh: python3: not found
+=== pwm chip
+npwm=1
+DRIVER=rockchip-pwm
+OF_NAME=pwm
+OF_FULLNAME=/pwm@ff230030
+OF_COMPATIBLE_0=rockchip,rk3562-pwm
+OF_COMPATIBLE_1=rockchip,rk3328-pwm
+OF_COMPATIBLE_N=2
+MODALIAS=of:NpwmT(null)Crockchip,rk3562-pwmCrockchip,rk3328-pwm
+/sys/devices/platform/ff230030.pwm
+rockchip,rk3562-pwmrockchip,rk3328-pwm
+=== DT vop
+compatible=rockchip,rk3562-vop
+status=okay
+assigned-clock-parents
+assigned-clocks
+clock-names
+clocks
+compatible
+interrupts
+iommus
+name
+ports
+power-domains
+reg
+reg-names
+reset-names
+resets
+rockchip,grf
+status
+=== DT display-subsystem
+rockchip,display-subsystem
+=== DT chosen bootargs
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+=== ps
+  137 root     guardian_run     /usr/bin/guardian_run ubusd
+  159 root     guardian_run     /usr/bin/guardian_run /usr/bin/runDictPen
+  222 root     miniapp          /usr/bin/miniapp
+  322 root     guardian_run     /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  323 root     guardian_run     /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  373 root     guardian_run     /usr/bin/guardian_run /usr/bin/runCapFrame
+  423 root     guardian_run     /usr/bin/guardian_run /usr/bin/runWpas
+  424 root     guardian_run     /usr/bin/guardian_run /usr/bin/runWifiMgr
+  746 root     guardian_run     /usr/bin/guardian_run /usr/bin/runSoundRecord start
+ 1036 root     guardian_run     /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+ 1050 root     guardian_run     /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+ 1059 root     guardian_run     /usr/bin/guardian_run /usr/bin/runBluez
+ 1072 root     guardian_run     /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1085 root     guardian_run     /usr/bin/guardian_run /usr/bin/runBtMgr
+ 1100 root     guardian_run     /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1391 root     input-event-dae  input-event-daemon -v
+=== done

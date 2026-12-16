@@ -1,0 +1,45 @@
+#!/bin/sh
+
+self_pid=$$
+
+if [ "$1" != "nodelay" ] ;then
+	if [ "" == "$1" ] ; then
+		delay=2
+	else
+		delay=$1
+	fi
+	sleep $delay
+fi
+
+#temp for debug
+is_voltameter_reset=`dmesg | grep "is_first_power_on = 1"`
+if [ "" != "$is_voltameter_reset" ] ;then
+	bug_dir=meter_reset_`date +%Y%m%d_%H%M%S`
+	if [ ! -d /userdata/syslog/$bug_dir ]; then
+		mkdir -p /userdata/syslog/$bug_dir
+	fi
+	dmesg >/userdata/syslog/$bug_dir/dmesg_log
+fi
+
+#kill guardian deamon
+killall -9 guardian_run
+
+#kill process who use /userdata/
+pid_list=`fuser -m /userdata/`
+for pid in $pid_list ;do
+	if [ "$pid" != "$self_pid" ] ;then
+		kill -9 $pid
+	fi
+done
+
+sync
+
+ac_online=`cat /sys/class/power_supply/ac/online`
+usb_online=`cat /sys/class/power_supply/usb/online`
+if [ "$ac_online" == "1" -o "$usb_online" == "1" ]; then
+	logger -t $(basename $0) "[$$]: Prepare to charge ..."
+	reboot charge
+else
+	logger -t $(basename $0) "[$$]: Prepare to power off..."
+	poweroff
+fi

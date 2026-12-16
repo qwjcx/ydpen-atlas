@@ -1,0 +1,131 @@
+{
+  "bucket": "L6-02",
+  "title": "Transformer NMT 模型与数据",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-16",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读静态采集（服务器 rootfs_x 解包树 + 笔上 /oem、/userdata 只读核对）；不含模型权重、原始固件、密钥、完整 SN 或构建绝对路径。",
+  "capture_method": "read-only ssh（cat/od/xxd/wc/md5sum/readelf/strings/python3 解析）+ inventory.json 基线",
+  "items": [
+    {
+      "id": "E-d3cf8d5fa0ee",
+      "sha256": "d3cf8d5fa0eec624276a60ddbf53a22ba846eae13525594a13c6e540ff94e45a",
+      "size_bytes": 4707,
+      "path": "evidence/L6-02/01_inventory.txt",
+      "description": "29 条目（nmt 27 文件 + 2 库）相对路径/字节/权限/sha256 与子目录统计",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-c918ebbb2a9d",
+      "sha256": "c918ebbb2a9d61abcde396706def886289810c70460bef7043a1d5c2024fa3bb",
+      "size_bytes": 3897,
+      "path": "evidence/L6-02/02_config_and_text.txt",
+      "description": "c2e model.cfg、checklist、bpe_exclude.voc、e2c checklist/无 cfg、lang_resource 14 文件预览、llmModel 边界",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-1676625aed9c",
+      "sha256": "1676625aed9c7b97f7d1400c9b75e741f34a5bca6c8102af6abef2d97b567727",
+      "size_bytes": 4958,
+      "path": "evidence/L6-02/03_headers.txt",
+      "description": "YBB 容器头、magic 偏移、e2c 与 c2e 对比、payload 熵抽样",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-2c597b82218f",
+      "sha256": "2c597b82218fc78a1f44cab753111447ab155592898f67701d30b516ff2f945c",
+      "size_bytes": 3115,
+      "path": "evidence/L6-02/04_vocab_structure.json",
+      "description": "en.vocab.bin 76296 项、truecase.vocab.bin 144 项、cnen.codec.bin 64000 项偏移表与样本 token",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-f09652dab2c7",
+      "sha256": "f09652dab2c7b4cc5ab9f786be8504fad3f3dcfaed5cbf75696e44b69921670a",
+      "size_bytes": 1719,
+      "path": "evidence/L6-02/05_md5_checklist.txt",
+      "description": "服务器与笔上 md5sum -c 校验输出（c2e 20/20、e2c 2/2 OK）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-ce16adce3924",
+      "sha256": "ce16adce392413bc41d0d87857835c8e6e80107f1a929259b31edc18e226d5c8",
+      "size_bytes": 9345,
+      "path": "evidence/L6-02/06_libs_symbols_strings.txt",
+      "description": "libmini-nmt.so 与 libyddal_base_nmt.so 的 NEEDED/SONAME/dynsym/字符串/反向 NEEDED",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-120d44044e4e",
+      "sha256": "120d44044e4e26b037922bf7a2f6c3b71d6ba8f70d9981ceab1f32749a4d6358",
+      "size_bytes": 2209,
+      "path": "evidence/L6-02/07_live_pen.txt",
+      "description": "笔上只读：挂载、/userdata 顶层、nmt 类文件查找、/oem nmt 大小、进程映射三库",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-82eadfb29e53",
+      "sha256": "82eadfb29e531055b3f3ac05766142da4e231ea0d6382ce599de15eef216bbb2",
+      "size_bytes": 3101,
+      "path": "evidence/L6-02/README.md",
+      "description": "证据包说明、复现命令、口径与限制",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-b5ee8df3076c",
+      "sha256": "b5ee8df3076c66f92809829c9efa3f3cfe3a74c396957757430c4a89c88b90d6",
+      "size_bytes": 1963,
+      "path": "evidence/L6-02/scripts/gen_config_text.sh",
+      "description": "采集 02_config_and_text.txt 的只读脚本",
+      "replay": "replay"
+    },
+    {
+      "id": "E-b37523c175ff",
+      "sha256": "b37523c175ffcd724fffad7511f3f6e3f6030b86e176b5233d48fc568b3fbb86",
+      "size_bytes": 2698,
+      "path": "evidence/L6-02/scripts/gen_headers.py",
+      "description": "采集 03_headers.txt 的只读脚本",
+      "replay": "replay"
+    },
+    {
+      "id": "E-5d3d29fc7603",
+      "sha256": "5d3d29fc7603a702592c7497e9066e3eaca84170a4d04bb008d9a4661b5aae35",
+      "size_bytes": 2748,
+      "path": "evidence/L6-02/scripts/gen_libs.sh",
+      "description": "采集 06_libs_symbols_strings.txt 的只读脚本",
+      "replay": "replay"
+    },
+    {
+      "id": "E-65644de71fd9",
+      "sha256": "65644de71fd99b3f55247cfedf2e9bf3571dacde4b6b9e2d05451bab4e51b8f8",
+      "size_bytes": 1665,
+      "path": "evidence/L6-02/scripts/gen_live_pen.sh",
+      "description": "笔上只读探针采集脚本（stdin 方式）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-e6d5162ebc38",
+      "sha256": "e6d5162ebc384fb013b9e02f4a04d1b5cdbde0774eaa0254b9ee55367600b794",
+      "size_bytes": 286,
+      "path": "evidence/L6-02/scripts/gen_md5_pen.sh",
+      "description": "笔上 md5sum -c 采集脚本（stdin 方式）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-613b457636be",
+      "sha256": "613b457636be63a2912f26a19090a8373631c1e4854dd91b5856b34948c33d7e",
+      "size_bytes": 368,
+      "path": "evidence/L6-02/scripts/gen_md5_server.sh",
+      "description": "服务器 md5sum -c 采集脚本",
+      "replay": "replay"
+    },
+    {
+      "id": "E-6c27887c5b9a",
+      "sha256": "6c27887c5b9aa62d9e677fb598569e765bd7bc2178b5cf16bcc9b383b9ed5043",
+      "size_bytes": 2434,
+      "path": "evidence/L6-02/scripts/gen_vocab_json.py",
+      "description": "从词表/編解码器二进制解析偏移表并输出 04_vocab_structure.json",
+      "replay": "replay"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# syslog.conf
+#; /etc/syslog.conf
+#; Recommended syslog configuration.
+
+cron.info	/userdata/syslog/cron.log
+local1.*	/userdata/applog/UserAction.log
+local2.*        /userdata/applog/OfflineRM.log
+local7.*	/userdata/applog/YD_PEN_APP.log
+user.alert	/userdata/syslog/rk817_battery.log
+kern.alert	/userdata/syslog/rk817_battery.log
+
+# run* stdout/stderr redirect lines -> /userdata/applog/*
+usr/bin/runBlueAlsa: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runBluez: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runBtMgr: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runBtMgr: /usr/bin/${service_name} $bt > /data/applog/btmgr.log 2>&1
+usr/bin/runCapFrame: if [ ! -d /userdata/applog ]; then
+usr/bin/runCapFrame: mkdir /userdata/applog
+usr/bin/runCapFrame: if [ ! -d /userdisk/corefile ]; then
+usr/bin/runCapFrame: mkdir /userdisk/corefile
+usr/bin/runCapFrame: echo "/userdisk/corefile/core-%e-%p-%t" >/proc/sys/kernel/core_pattern
+usr/bin/runCapFrame: log_num=$(find /data/applog/ -name "Capframe*" | wc -l)
+usr/bin/runCapFrame: find /data/applog/ -name "Capframe*" | xargs ls -tr | head -1 | xargs rm
+usr/bin/runCapFrame: LOG_FILE=/userdata/applog/Capframe_$(date +%Y%m%d_%H%M%S).log
+usr/bin/runCapFrame: #stdbuf -o0 /usr/bin/CaptureFrame $mode > $LOG_FILE 2>&1
+usr/bin/runCapFrame: $start_cmd /usr/bin/CaptureFrame $mode >$LOG_FILE 2>&1
+usr/bin/runCapFrame: f_path="/userdisk/corefile/Capframe*"
+usr/bin/runCapFrame: cp $LOG_FILE /userdisk/corefile/
+usr/bin/runDictPen: if [ ! -d /userdata/applog ] ;then
+usr/bin/runDictPen: mkdir /userdata/applog
+usr/bin/runDictPen: if [ ! -d /userdisk/corefile ] ;then
+usr/bin/runDictPen: mkdir /userdisk/corefile
+usr/bin/runDictPen: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runDictPen: #log_num=`find /userdata/applog/ -name "DictPen*" | wc -l`
+usr/bin/runDictPen: #log_file=`find /userdata/applog/ -name "DictPen*"`
+usr/bin/runDictPen: #find /data/applog/ -name "DictPen*" | xargs ls -tr | head -1 | xargs rm
+usr/bin/runDictPen: rm -rf /data/applog/DictPen*
+usr/bin/runDictPen: LOG_FILE=/userdata/applog/DictPen_`date +%Y%m%d_%H%M%S`.log
+usr/bin/runDictPen: /usr/bin/miniapp > $LOG_FILE 2>&1
+usr/bin/runOtaMgr: LOG_FILE=/userdata/applog/ota.log
+usr/bin/runOtaMgr: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runOtaMgr: /usr/bin/ota_mgr >> $LOG_FILE 2>&1
+usr/bin/runResourceManager: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runResourceManager: /oem/YoudaoDictPen/output/ResourceManager > /data/applog/ResourceManager.log 2>&1
+usr/bin/runRkbtServer: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runSoundPlayer: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runSoundPlayer: /oem/YoudaoDictPen/output/SoundPlayer > /data/applog/SoundPlayer.log 2>&1
+usr/bin/runSoundRecord: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runSoundRecord: /oem/YoudaoDictPen/output/SoundRecord > /data/applog/SoundRecord.log 2>&1
+usr/bin/runSysconfigMgr: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runSysconfigMgr: /usr/bin/sysconfig-manager  "$sn" "$sku" > /data/applog/sysconfig-manager.log 2>&1
+usr/bin/runWifiMgr: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/runWifiMgr: /usr/bin/${service_name} $wifi > /data/applog/wifimgr.log 2>&1
+usr/bin/runWpas: echo "wpa_supplicant start ..." > /data/applog/wpa.log
+usr/bin/runWpas: echo "check wpas.conf content format" >> /data/applog/wpa.log
+usr/bin/runWpas: echo "check wpa_supplicant.conf successfully!" >> /data/applog/wpa.log
+usr/bin/runWpas: echo "cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+usr/bin/runWpas: echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+usr/bin/runWpas: echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+usr/bin/runWpas: echo "/bin/rm /var/run/wpa_supplicant/wlan0" >> /data/applog/wpa.log
+usr/bin/runWpas: echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+usr/bin/run_input_event_monitor: if [ -f /data/applog/input_subsytem_monitor.log ] ;then
+usr/bin/run_input_event_monitor: rm -f /data/applog/input_subsytem_monitor.log
+usr/bin/run_input_event_monitor: /usr/bin/input_subsytem_monitor >> /data/applog/input_subsytem_monitor.log 2>&1
+usr/bin/run_uevent_monitor: if [ -f /data/applog/ueventmon.log ] ;then
+usr/bin/run_uevent_monitor: rm -f /data/applog/ueventmon.log
+usr/bin/run_uevent_monitor: ${runtime_dir}/bin/ueventmon >> /data/applog/ueventmon.log 2>&1

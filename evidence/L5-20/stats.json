@@ -1,0 +1,604 @@
+{
+ "appid": "8001712908385557",
+ "appName": "Hi Echo",
+ "version": "2.8.10",
+ "manifest_sha256": "0bab648b656e8d2d07e7a142612550f4ff290dbb01036d5fc24fcdce3ce728a5",
+ "files_total": 809,
+ "js_bin_total": 57,
+ "js_bin_root": 57,
+ "js_bin_bytes": 1391600,
+ "atoms_total": 13678,
+ "atoms_wide_total": 220,
+ "atoms_wide_unique": 121,
+ "atoms_versions": {
+  "1": 57
+ },
+ "dep_nodes": 57,
+ "dep_edges": 242,
+ "dep_unresolved": 0,
+ "dep_roots_indeg0": 19,
+ "dep_zero_out": 19,
+ "pages_count": 14,
+ "pages_exists": 14,
+ "hook_counts": {
+  "beforeVueInstantiate": 1,
+  "onNewOptions": 5,
+  "onShow": 6,
+  "onHide": 6,
+  "onLoad": 5,
+  "onUnload": 5,
+  "onLaunch": 1,
+  "onDestroy": 1,
+  "created": 20,
+  "mounted": 23,
+  "beforeDestroy": 12,
+  "pageShowing": 8,
+  "pageHidden": 8,
+  "render": 41,
+  "staticRenderFns": 40,
+  "watch": 6,
+  "computed": 27,
+  "methods": 30,
+  "mixins": 5,
+  "_scopeId": 40,
+  "__file": 40,
+  "themes": 41,
+  "launchMode": 10,
+  "activated": 0,
+  "deactivated": 0,
+  "beforeCreate": 0,
+  "beforeMount": 0,
+  "updated": 0,
+  "beforeUpdate": 0,
+  "destroyed": 4,
+  "errorCaptured": 0,
+  "backpressed": 6
+ },
+ "scope_ids": 136,
+ "vue_files_unique": 150,
+ "themes": [
+  "theme-almond",
+  "theme-apollo",
+  "theme-coco",
+  "theme-exam",
+  "theme-hermes",
+  "theme-hermes-plus",
+  "theme-melon",
+  "theme-olive",
+  "theme-pear",
+  "theme-pineapple",
+  "theme-plum",
+  "theme-popcorn",
+  "theme-x3s",
+  "theme-y02-1",
+  "theme-y03",
+  "theme-y03-270",
+  "theme-y05",
+  "theme-y06",
+  "theme-y07",
+  "theme-y07-270",
+  "theme-y09",
+  "theme-y11"
+ ],
+ "falcon_urls": [
+  "falcon://",
+  "falcon://8001650599023931/mediaPlayerService",
+  "falcon://8001670668055425/record-service",
+  "falcon://8001691056137658/points-service",
+  "falcon://8080252464522508/lookup",
+  "falcon://8080282263329158/userCenter"
+ ],
+ "indegree_top": [
+  [
+   "VerticalScroller-2736f438.js.bin",
+   22
+  ],
+  [
+   "index-769c19d5.js.bin",
+   17
+  ],
+  [
+   "BackButton-747936d2.js.bin",
+   16
+  ],
+  [
+   "BackButton-4d54e94f.js.bin",
+   14
+  ],
+  [
+   "globalManager-842ef7f6.js.bin",
+   14
+  ],
+  [
+   "Constant-995dda7d.js.bin",
+   13
+  ],
+  [
+   "retry_icon-e042accb.js.bin",
+   13
+  ],
+  [
+   "HorizontalScroller-bb43ef7f.js.bin",
+   9
+  ],
+  [
+   "ColorButton-8393bdb6.js.bin",
+   8
+  ],
+  [
+   "ColorButton-c15ee06b.js.bin",
+   8
+  ],
+  [
+   "Loading-32d58f03.js.bin",
+   8
+  ],
+  [
+   "TitleBar-a63e689c.js.bin",
+   8
+  ]
+ ],
+ "outdegree_top": [
+  [
+   "ApolloTalkView.js.bin",
+   20
+  ],
+  [
+   "index-41e092c4.js.bin",
+   19
+  ],
+  [
+   "vIndex-793be609.js.bin",
+   19
+  ],
+  [
+   "apolloIndex-9998b16e.js.bin",
+   18
+  ],
+  [
+   "indexPage-86648561.js.bin",
+   15
+  ],
+  [
+   "TalkView.js.bin",
+   13
+  ],
+  [
+   "ApolloIELTSDetail.js.bin",
+   11
+  ],
+  [
+   "IELTSDetail.js.bin",
+   11
+  ],
+  [
+   "ApolloReportDetailPage.js.bin",
+   9
+  ],
+  [
+   "ReportDetailPage.js.bin",
+   9
+  ],
+  [
+   "RolePage.js.bin",
+   8
+  ],
+  [
+   "ApolloSceneIntroPage.js.bin",
+   7
+  ]
+ ],
+ "module_summary": {
+  "ApolloCommonExpression.js.bin": {
+   "atoms": 216,
+   "wide": 3,
+   "size": 18603,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "ApolloIELTSDetail.js.bin": {
+   "atoms": 243,
+   "wide": 0,
+   "size": 14096,
+   "indeg": 0,
+   "outdeg": 11
+  },
+  "ApolloReportDetailPage.js.bin": {
+   "atoms": 748,
+   "wide": 19,
+   "size": 132022,
+   "indeg": 0,
+   "outdeg": 9
+  },
+  "ApolloSceneIntroPage.js.bin": {
+   "atoms": 207,
+   "wide": 5,
+   "size": 15413,
+   "indeg": 0,
+   "outdeg": 7
+  },
+  "ApolloTalkView.js.bin": {
+   "atoms": 1308,
+   "wide": 34,
+   "size": 155030,
+   "indeg": 0,
+   "outdeg": 20
+  },
+  "ApolloTeachDetailPage.js.bin": {
+   "atoms": 200,
+   "wide": 1,
+   "size": 12701,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "ApolloVocabulary.js.bin": {
+   "atoms": 222,
+   "wide": 1,
+   "size": 14298,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "BackButton-4d54e94f.js.bin": {
+   "atoms": 96,
+   "wide": 0,
+   "size": 4344,
+   "indeg": 14,
+   "outdeg": 0
+  },
+  "BackButton-747936d2.js.bin": {
+   "atoms": 109,
+   "wide": 0,
+   "size": 5198,
+   "indeg": 16,
+   "outdeg": 0
+  },
+  "BackToolButton-bd094f9e.js.bin": {
+   "atoms": 167,
+   "wide": 0,
+   "size": 8216,
+   "indeg": 6,
+   "outdeg": 2
+  },
+  "BaseToolIcon-bae3833b.js.bin": {
+   "atoms": 110,
+   "wide": 0,
+   "size": 7057,
+   "indeg": 7,
+   "outdeg": 0
+  },
+  "ChildTopicDetailPage.js.bin": {
+   "atoms": 206,
+   "wide": 3,
+   "size": 13950,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "ColorButton-8393bdb6.js.bin": {
+   "atoms": 106,
+   "wide": 0,
+   "size": 6109,
+   "indeg": 8,
+   "outdeg": 0
+  },
+  "ColorButton-c15ee06b.js.bin": {
+   "atoms": 110,
+   "wide": 0,
+   "size": 6542,
+   "indeg": 8,
+   "outdeg": 0
+  },
+  "CommonExpression.js.bin": {
+   "atoms": 181,
+   "wide": 3,
+   "size": 11609,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "Constant-995dda7d.js.bin": {
+   "atoms": 212,
+   "wide": 0,
+   "size": 4622,
+   "indeg": 13,
+   "outdeg": 0
+  },
+  "FreeTalkRobot-f6a15ba6.js.bin": {
+   "atoms": 1184,
+   "wide": 27,
+   "size": 128359,
+   "indeg": 2,
+   "outdeg": 6
+  },
+  "HorizontalScroller-bb43ef7f.js.bin": {
+   "atoms": 46,
+   "wide": 0,
+   "size": 1227,
+   "indeg": 9,
+   "outdeg": 0
+  },
+  "HorizontalSelecter-b46a4231.js.bin": {
+   "atoms": 119,
+   "wide": 2,
+   "size": 5932,
+   "indeg": 2,
+   "outdeg": 1
+  },
+  "IELTSDetail.js.bin": {
+   "atoms": 287,
+   "wide": 2,
+   "size": 23261,
+   "indeg": 0,
+   "outdeg": 11
+  },
+  "Loading-32d58f03.js.bin": {
+   "atoms": 131,
+   "wide": 1,
+   "size": 9222,
+   "indeg": 8,
+   "outdeg": 3
+  },
+  "Loading-66b9474b.js.bin": {
+   "atoms": 135,
+   "wide": 2,
+   "size": 10216,
+   "indeg": 7,
+   "outdeg": 3
+  },
+  "ReportDetailPage.js.bin": {
+   "atoms": 629,
+   "wide": 18,
+   "size": 94449,
+   "indeg": 0,
+   "outdeg": 9
+  },
+  "RequestNetwork-706dc5aa.js.bin": {
+   "atoms": 192,
+   "wide": 4,
+   "size": 16982,
+   "indeg": 3,
+   "outdeg": 3
+  },
+  "RequestNetwork-ccf0d986.js.bin": {
+   "atoms": 144,
+   "wide": 2,
+   "size": 8733,
+   "indeg": 4,
+   "outdeg": 3
+  },
+  "RolePage-adbf4bac.js.bin": {
+   "atoms": 367,
+   "wide": 4,
+   "size": 33611,
+   "indeg": 2,
+   "outdeg": 6
+  },
+  "RolePage.js.bin": {
+   "atoms": 12,
+   "wide": 0,
+   "size": 286,
+   "indeg": 0,
+   "outdeg": 8
+  },
+  "SceneIntroPage.js.bin": {
+   "atoms": 248,
+   "wide": 5,
+   "size": 25572,
+   "indeg": 0,
+   "outdeg": 7
+  },
+  "Subtitle-12acd101.js.bin": {
+   "atoms": 189,
+   "wide": 1,
+   "size": 13852,
+   "indeg": 2,
+   "outdeg": 1
+  },
+  "Subtitle-4e792252.js.bin": {
+   "atoms": 157,
+   "wide": 1,
+   "size": 9057,
+   "indeg": 2,
+   "outdeg": 1
+  },
+  "TalkView.js.bin": {
+   "atoms": 885,
+   "wide": 29,
+   "size": 115112,
+   "indeg": 0,
+   "outdeg": 13
+  },
+  "TeachDetailPage.js.bin": {
+   "atoms": 247,
+   "wide": 1,
+   "size": 23012,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "TitleBar-041e1b64.js.bin": {
+   "atoms": 103,
+   "wide": 0,
+   "size": 5661,
+   "indeg": 5,
+   "outdeg": 1
+  },
+  "TitleBar-a63e689c.js.bin": {
+   "atoms": 118,
+   "wide": 0,
+   "size": 6025,
+   "indeg": 8,
+   "outdeg": 1
+  },
+  "VerticalScroller-2736f438.js.bin": {
+   "atoms": 45,
+   "wide": 0,
+   "size": 1187,
+   "indeg": 22,
+   "outdeg": 0
+  },
+  "Vocabulary.js.bin": {
+   "atoms": 198,
+   "wide": 1,
+   "size": 10363,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  "apolloIndex-9998b16e.js.bin": {
+   "atoms": 806,
+   "wide": 11,
+   "size": 104963,
+   "indeg": 1,
+   "outdeg": 18
+  },
+  "app.js.bin": {
+   "atoms": 187,
+   "wide": 0,
+   "size": 29689,
+   "indeg": 0,
+   "outdeg": 1
+  },
+  "button_background-60f63aec.js.bin": {
+   "atoms": 4,
+   "wide": 0,
+   "size": 120,
+   "indeg": 6,
+   "outdeg": 0
+  },
+  "confirm_color-681ad8ad.js.bin": {
+   "atoms": 4,
+   "wide": 0,
+   "size": 116,
+   "indeg": 6,
+   "outdeg": 0
+  },
+  "echo-8c7b1507.js.bin": {
+   "atoms": 30,
+   "wide": 0,
+   "size": 887,
+   "indeg": 2,
+   "outdeg": 3
+  },
+  "exit2-f9a3e43c.js.bin": {
+   "atoms": 463,
+   "wide": 1,
+   "size": 23439,
+   "indeg": 2,
+   "outdeg": 1
+  },
+  "globalManager-842ef7f6.js.bin": {
+   "atoms": 7,
+   "wide": 0,
+   "size": 159,
+   "indeg": 14,
+   "outdeg": 0
+  },
+  "index-41e092c4.js.bin": {
+   "atoms": 236,
+   "wide": 0,
+   "size": 12541,
+   "indeg": 1,
+   "outdeg": 19
+  },
+  "index-769c19d5.js.bin": {
+   "atoms": 34,
+   "wide": 0,
+   "size": 922,
+   "indeg": 17,
+   "outdeg": 0
+  },
+  "index.js.bin": {
+   "atoms": 16,
+   "wide": 0,
+   "size": 616,
+   "indeg": 0,
+   "outdeg": 1
+  },
+  "indexPage-86648561.js.bin": {
+   "atoms": 1329,
+   "wide": 39,
+   "size": 212678,
+   "indeg": 2,
+   "outdeg": 15
+  },
+  "learn_icon-7fa629e3.js.bin": {
+   "atoms": 4,
+   "wide": 0,
+   "size": 113,
+   "indeg": 2,
+   "outdeg": 0
+  },
+  "logManager-ae4935c9.js.bin": {
+   "atoms": 8,
+   "wide": 0,
+   "size": 168,
+   "indeg": 6,
+   "outdeg": 0
+  },
+  "lookupServiceManager-c8477f3d.js.bin": {
+   "atoms": 110,
+   "wide": 0,
+   "size": 7894,
+   "indeg": 3,
+   "outdeg": 0
+  },
+  "retry_icon-e042accb.js.bin": {
+   "atoms": 4,
+   "wide": 0,
+   "size": 113,
+   "indeg": 13,
+   "outdeg": 0
+  },
+  "sequence_icon-88f3aa7d.js.bin": {
+   "atoms": 4,
+   "wide": 0,
+   "size": 116,
+   "indeg": 2,
+   "outdeg": 0
+  },
+  "simulator.js.bin": {
+   "atoms": 32,
+   "wide": 0,
+   "size": 958,
+   "indeg": 0,
+   "outdeg": 2
+  },
+  "soundPlayerManager-80713fba.js.bin": {
+   "atoms": 8,
+   "wide": 0,
+   "size": 186,
+   "indeg": 8,
+   "outdeg": 0
+  },
+  "talk_mask-3b7b8c09.js.bin": {
+   "atoms": 6,
+   "wide": 0,
+   "size": 172,
+   "indeg": 4,
+   "outdeg": 0
+  },
+  "userCenterManager-fb2bbe2b.js.bin": {
+   "atoms": 352,
+   "wide": 0,
+   "size": 19587,
+   "indeg": 4,
+   "outdeg": 2
+  },
+  "vIndex-793be609.js.bin": {
+   "atoms": 157,
+   "wide": 0,
+   "size": 4234,
+   "indeg": 1,
+   "outdeg": 19
+  }
+ },
+ "apps_assets": [
+  "assets/daniel_v1.mp3",
+  "assets/echo_v1.mp3",
+  "assets/images/app_icon/theme-popcorn/app_icon.png",
+  "assets/images/app_icon/theme-y07/app_icon.png",
+  "assets/sherry_v1.mp3"
+ ],
+ "icons_prop": {
+  "theme-popcorn": "assets/images/app_icon/theme-popcorn/app_icon.png",
+  "theme-y02-1": "assets/images/app_icon/theme-popcorn/app_icon.png",
+  "theme-y07": "assets/images/app_icon/theme-y07/app_icon.png"
+ }
+}

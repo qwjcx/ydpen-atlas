@@ -1,0 +1,496 @@
+=== ps -ef ===
+PID   USER     TIME  COMMAND
+    1 root      0:00 init
+    2 root      0:00 [kthreadd]
+    3 root      0:00 [rcu_gp]
+    4 root      0:00 [rcu_par_gp]
+    7 root      0:00 [kworker/u8:0-ev]
+    8 root      0:00 [mm_percpu_wq]
+    9 root      0:00 [ksoftirqd/0]
+   10 root      0:00 [rcu_sched]
+   11 root      0:00 [migration/0]
+   12 root      0:00 [cpuhp/0]
+   13 root      0:00 [cpuhp/1]
+   14 root      0:00 [migration/1]
+   15 root      0:00 [ksoftirqd/1]
+   18 root      0:00 [cpuhp/2]
+   19 root      0:00 [migration/2]
+   20 root      0:00 [ksoftirqd/2]
+   23 root      0:00 [cpuhp/3]
+   24 root      0:00 [migration/3]
+   25 root      0:00 [ksoftirqd/3]
+   27 root      0:00 [kworker/3:0H-kb]
+   28 root      0:00 [kdevtmpfs]
+   29 root      0:00 [kworker/2:1-eve]
+   31 root      0:00 [kworker/1:1-eve]
+   32 root      0:00 [kworker/3:1-eve]
+   33 root      0:00 [oom_reaper]
+   34 root      0:00 [writeback]
+   63 root      0:00 [kblockd]
+   64 root      0:00 [kconsole]
+   65 root      0:00 [devfreq_wq]
+   66 root      0:00 [watchdogd]
+   67 root      0:00 [kworker/u8:1-be]
+   68 root      0:00 [kworker/0:1H-kb]
+   69 root      0:00 [irq/55-rockchip]
+   70 root      0:00 [kswapd0]
+   71 root      0:00 [kworker/u9:0-hc]
+   73 root      0:00 [hwrng]
+   75 root      0:00 [kworker/0:3+eve]
+   76 root      0:00 [irq/64-rk817]
+   79 root      0:00 [kworker/u8:2-be]
+   80 root      0:00 [sdhci]
+   81 root      0:00 [irq/45-mmc0]
+   83 root      0:00 [kworker/3:2-mm_]
+   84 root      0:00 [mmc_complete]
+   85 root      0:00 [kworker/3:1H-kb]
+   87 root      0:00 [irq/39-rga2]
+   88 root      0:00 [irq/89-rockchip]
+   89 root      0:00 [irq/90-rockchip]
+   90 root      0:00 [irq/91-rockchip]
+   91 root      0:00 [irq/92-rockchip]
+   92 root      0:00 [card0-crtc0]
+   93 root      0:00 [rk817-dc-wq]
+   94 root      0:00 [rk817-usb-wq]
+   95 root      0:00 [irq/93-left_inp]
+   96 root      0:00 [irq/94-right_in]
+   97 root      0:00 [rk817-bat-monit]
+   98 root      0:00 [rknpu_power_off]
+   99 root      0:00 [kworker/2:1H+be]
+  104 root      0:00 [kworker/1:1H-kb]
+  105 root      0:00 [jbd2/mmcblk0p11]
+  106 root      0:00 [ext4-rsv-conver]
+  136 root      0:00 /usr/bin/guardian_run ubusd
+  146 root      0:00 ubusd
+  148 root      0:00 [kworker/2:2-eve]
+  156 root      0:00 /usr/bin/guardian_run /usr/bin/runDictPen
+  159 root      0:00 {runDictPen} /bin/sh /usr/bin/runDictPen
+  195 root      0:00 [cfg80211]
+  214 root      0:07 /usr/bin/miniapp
+  227 root      0:00 [hyn_wq]
+  229 root      0:00 [irq/95-Hynitron]
+  250 root      0:00 [hyn_esd_workque]
+  277 root      0:00 [kworker/1:2-eve]
+  321 root      0:00 /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  322 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  324 root      0:00 {runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+  325 root      0:00 {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  342 root      0:00 {main} /oem/YoudaoDictPen/output/SoundPlayer
+  350 root      0:00 /usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO
+  371 root      0:00 /usr/bin/guardian_run /usr/bin/runCapFrame
+  375 root      0:00 {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  410 root      0:00 /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  411 root      0:00 /usr/bin/rkaiq_3A_server
+  413 root      0:00 logger -t rkaiq_3A
+  414 dbus      0:00 dbus-daemon --system
+  417 root      0:00 /usr/bin/guardian_run /usr/bin/runWpas
+  418 root      0:00 /usr/bin/guardian_run /usr/bin/runWifiMgr
+  422 root      0:00 {runWpas} /bin/sh /usr/bin/runWpas
+  425 root      0:00 {runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+  483 root      0:00 /usr/bin/CaptureFrame
+  510 root      0:00 [bes2600_wq]
+  516 root      0:00 [bes2600_bh]
+  518 root      0:00 [bes_sdio]
+  531 root      0:00 [kworker/2:2H-kb]
+  545 root      0:00 /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  609 root      0:00 /usr/bin/wifi-manager 1
+  699 root      0:00 [jbd2/mmcblk0p12]
+  700 root      0:00 [ext4-rsv-conver]
+  757 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  759 root      0:00 {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  766 root      0:00 /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+  771 root      0:00 /sbin/klogd -n
+  798 root      0:00 {main} /oem/YoudaoDictPen/output/SoundRecord
+  805 root      0:00 [krfcommd]
+  847 root      0:00 [tcpc_timer_type]
+  858 root      0:00 [kworker/u9:1-hu]
+  918 root      0:00 [kworker/0:4-eve]
+  943 root      0:00 [queue_work0]
+  945 root      0:00 [queue_work1]
+  946 root      0:00 [queue_work2]
+  951 root      0:00 [irq/40-ff450000]
+ 1001 root      0:00 [irq/100-gsensor]
+ 1025 dhcpcd    0:00 dhcpcd: [manager] [ip4]
+ 1026 root      0:00 dhcpcd: [privileged proxy]
+ 1027 dhcpcd    0:00 dhcpcd: [network proxy]
+ 1028 dhcpcd    0:00 dhcpcd: [control proxy]
+ 1046 root      0:00 {watch_ntpd.sh} /bin/sh /usr/bin/watch_ntpd.sh
+ 1049 root      0:00 /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+ 1052 root      0:00 {run_uevent_moni} /bin/sh /usr/bin/run_uevent_monitor
+ 1061 root      0:00 /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+ 1064 root      0:00 /usr/bin/ueventmon
+ 1065 root      0:00 {run_input_event} /bin/sh /usr/bin/run_input_event_monitor
+ 1076 root      0:00 /usr/bin/guardian_run /usr/bin/runBluez
+ 1080 root      0:00 {runBluez} /bin/sh /usr/bin/runBluez
+ 1087 root      0:00 /usr/bin/input_subsytem_monitor
+ 1090 root      0:00 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1092 root      0:00 {runBlueAlsa} /bin/sh /usr/bin/runBlueAlsa
+ 1105 root      0:00 /usr/bin/guardian_run /usr/bin/runBtMgr
+ 1108 root      0:00 {runBtMgr} /bin/sh /usr/bin/runBtMgr
+ 1126 root      0:00 /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1129 root      0:00 {runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+ 1158 root      0:00 /usr/bin/ota_mgr
+ 1165 root      0:00 /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+ 1172 root      0:00 /usr/sbin/dnsmasq
+ 1238 root      0:00 sh /userdisk/mitm_watchdog.sh
+ 1256 root      0:00 sshd: /usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log [listener] 0 of 10-100 startups
+ 1269 root      0:00 /userdisk/node /userdisk/mitm_server.js
+ 1285 root      0:00 crond
+ 1390 root      0:00 [kworker/0:2H]
+ 1403 root      0:00 input-event-daemon -v
+ 1513 root      0:00 [kworker/u8:4-ev]
+ 1619 root      0:00 hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+ 1658 root      0:00 /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+ 1688 root      0:00 /usr/bin/bt-manager 0
+ 1735 root      0:00 [f_mtp]
+ 2235 root      0:00 [kworker/2:3H]
+ 2281 root      0:00 [kworker/1:2H]
+ 2520 root      0:00 [kworker/3:0-mm_]
+ 2637 root      0:00 [kworker/0:0H-kb]
+ 2847 root      0:00 sleep 480
+ 3149 root      0:00 [kworker/0:0-eve]
+ 3207 root      0:00 [kworker/u8:3-ev]
+ 3209 root      0:00 -/bin/login
+ 3214 root      0:00 sleep 5
+ 3219 root      0:00 sshd: root@notty
+ 3222 root      0:00 sh /userdisk/sample.sh
+ 3225 root      0:00 [kworker/1:0]
+ 3295 root      0:00 ps -ef
+=== init.d ===
+total 136
+drwxr-xr-x  2 root root   601 Apr 22  2026 .
+drwxr-xr-x 23 root root  3629 Apr 22  2026 ..
+-rw-r--r--  1 root root    11 Apr 22  2026 .usb_config
+-rwxr-xr-x  1 root root   349 Apr 22  2026 S01DisableDebugUart
+-rwxr-xr-x  1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x  1 root root   428 Apr 22  2026 S10async_commit.sh
+-rwxr-xr-x  1 root root   626 Apr 22  2026 S20blocklink
+-rwxr-xr-x  1 root root  1684 Apr 22  2026 S20urandom
+-rwxr-xr-x  1 root root 11894 Apr 22  2026 S21mountall.sh
+-rwxr-xr-x  1 root root   284 Apr 22  2026 S22-app-launcher
+-rwxr-xr-x  1 root root  1128 Apr 22  2026 S22syslogd
+-rwxr-xr-x  1 root root  1004 Apr 22  2026 S23klogd
+-rwxr-xr-x  1 root root  2804 Apr 22  2026 S23sysctl
+-rwxr-xr-x  1 root root   413 Apr 22  2026 S40load_modules
+-rwxr-xr-x  1 root root   617 Apr 22  2026 S41dhcpcd
+-rwxr-xr-x  1 root root   763 Apr 22  2026 S49ntp
+-rwxr-xr-x  1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x  1 root root   427 Apr 22  2026 S80dnsmasq
+-rwxr-xr-x  1 root root   546 Apr 22  2026 S99-auto-reboot
+-rwxr-xr-x  1 root root   478 Apr 22  2026 S99_run_test_scripts
+-rwxr-xr-x  1 root root   905 Apr 22  2026 S99collect_panic
+-rwxr-xr-x  1 root root   579 Apr 22  2026 S99crond
+-rwxr-xr-x  1 root root  5585 Apr 22  2026 S99input-event-daemon
+-rw-r--r--  1 root root   471 Apr 22  2026 ninfod.sh
+-rwxr-xr-x  1 root root   423 Apr 22  2026 rcK
+-rwxr-xr-x  1 root root   428 Apr 22  2026 rcS
+=== run scripts ===
+--- runDictPen
+#!/bin/sh
+APP_PATH=/oem/YoudaoDictPen/output
+cd $APP_PATH
+export LD_LIBRARY_PATH=$APP_PATH/libs:$LD_LIBRARY_PATH:/etc/miniapp/jsapis:/etc/miniapp/messageknife
+
+if [ ! -d /userdata/applog ] ;then
+	mkdir /userdata/applog
+fi
+
+#enable core dump
+if [ ! -d /userdisk/corefile ] ;then
+	mkdir /userdisk/corefile
+fi
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+    ulimit -c 10485760
+    echo 1 > /proc/sys/kernel/core_uses_pid
+    echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+    ulimit -c 0
+fi
+
+if [ ! -d /userdata/DictPenData/CapData ] ;then
+	mkdir -p /userdata/DictPenData/CapData
+fi
+
+
+#log_num=`find /userdata/applog/ -name "DictPen*" | wc -l`
+#log_num=`expr $log_num - 10`
+#
+#log_file=`find /userdata/applog/ -name "DictPen*"`
+#if [ "${log_file}" ];then
+#	echo ${log_file} | xargs ls -tr | head -1 | xargs rm
+#fi
+
+#find /data/applog/ -name "DictPen*" | xargs ls -tr | head -1 | xargs rm
+
+rm -rf /data/applog/DictPen*
+
+--- runSysconfigMgr
+#!/bin/sh
+
+service_name="sysconfig-manager"
+/usr/bin/killall -9 ${service_name}
+
+# check sys_config.conf
+sys_config_state=`cat /data/cfg/sys_config.conf | grep sku=`
+if [ -z "${sys_config_state}" ]; then
+	rm -f /data/cfg/sys_config.conf
+fi
+
+pcba_version=`/usr/bin/get_pcba_version`
+if [ "${pcba_version}" == "Cherry_Cvitek_1826_V0" ] || [ "${pcba_version}" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba_version}" == "CV1826_Melon_V0" ] || [ "${pcba_version}" == "Plum_V0" ] || \
+    [ "${pcba_version}" == "PineApple_V0" ] || [ "${pcba_version}" == "Y08_CV1813_V0" ];then
+	sn=`yd_misc_info_tool -r YD_LINUX_SN_ID -t string | awk '{print $2}'`
+	sku=`yd_misc_info_tool -r YD_LINUX_SKU_ID -t string | awk '{print $2}'`
+elif [ "${pcba_version}" == "Almond_V0" ];then
+	sn=`vendor_storage -r VENDOR_SN_ID -t string | awk '{print $2}'`
+	sku=`vendor_storage -r VENODR_RESERVE_ID_14 -t string | awk '{print $2}'`
+else
+	sn=`vendor_storage -r VENDOR_SN_ID -t string | awk '{print $2}'`
+	sku=`vendor_storage -r VENODR_RESERVE_ID_14 -t string | awk '{print $2}'`
+	if [ -z "sku" ];then
+		if [ "${pcba_version}" == "Exam_V0" ];then
+			sku="OVERHEAD_D2_SKU_CLA_ADV"
+		fi
+	fi
+fi
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+	/usr/bin/sysconfig-manager  "$sn" "$sku" > /data/applog/sysconfig-manager.log 2>&1
+else
+	ulimit -c 0
+	/usr/bin/sysconfig-manager  "$sn" "$sku" > /dev/null
+fi
+--- runSoundPlayer
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/SoundPlayer ] || exit 0
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill bluealsa
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 SoundPlayer
+
+	printf "Starting SoundPlayer: "
+	if [ "x`get_pcba_version`" = "xRK3562_Orange_V0" ]; then
+		# orange platform we only use pdm mic link to soc directly
+		export ALSA_LIB_IS_DMIC=true
+	fi
+	/oem/YoudaoDictPen/output/SoundPlayer > /data/applog/SoundPlayer.log 2>&1
+	echo "done"
+}
+
+stop() {
+	printf "Stopping SoundPlayer: "
+	/usr/bin/killall -9 SoundPlayer
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+--- runSoundRecord
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/SoundRecord ] || exit 0
+
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill SoundRecord
+	if [ "`get_pcba_version`" == "Almond_V0" ]; then
+		export ALSA_LIB_ADD_GAIN=3
+	elif [ "`get_pcba_version`" == "RK3562_Olive_V0" ]; then
+		export ALSA_LIB_ADD_GAIN=1
+		export ALSA_LIB_IS_DMIC=1
+	fi
+	logger -t "alsa-lib-input-gain" -p user.err "ALSA_LIB_ADD_GAIN=${ALSA_LIB_ADD_GAIN}"
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 SoundRecord
+
+	printf "Starting SoundRecord: "
+	if [ "x`get_pcba_version`" = "xRK3562_Orange_V0" ]; then
+		# orange platform we only use pdm mic link to soc directly
+		export ALSA_LIB_IS_DMIC=true
+	fi
+	/oem/YoudaoDictPen/output/SoundRecord > /data/applog/SoundRecord.log 2>&1
+	echo "done"
+}
+
+stop() {
+	printf "Stopping SoundRecord: "
+	/usr/bin/killall -9 SoundRecord
+	echo "done"
+}
+--- runCapFrame
+#!/bin/sh
+
+if [ ! -d /userdata/applog ]; then
+	mkdir /userdata/applog
+fi
+
+#enable core dump
+if [ ! -d /userdisk/corefile ]; then
+	mkdir /userdisk/corefile
+fi
+
+save_core=$(cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}')
+if [ "1" == "$save_core" ]; then
+	ulimit -c 10485760
+	echo 1 >/proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" >/proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+if [ ! -d /userdata/DictPenData/CapData ]; then
+	mkdir -p /userdata/DictPenData/CapData
+fi
+
+pcba=$(get_pcba_version)
+if [ "$pcba" == "Cherry_V0" ]; then
+	mode=cherry_auto
+elif [ "$pcba" == "Cherry-3566_V0" ]; then
+	mode=cherry_auto
+elif [ "$pcba" == "Cherry_X3" ]; then
+	mode=cherry_no_oid
+elif [ "$pcba" == "Dictpen2.0_V5" ]; then
+	mode=g2_auto
+elif [ "$pcba" == "Cherry_Cvitek_1826_V0" ] \
+	|| [ "$pcba" == "Cherry_Cvitek_1826_V1_5G" ] \
+	|| [ "${pcba}" == "CV1826_Melon_V0" ] \
+	|| [ "${pcba}" == "PineApple_V0" ] \
+	|| [ "${pcba}" == "Plum_V0" ]; then
+	mode=cherry_auto
+elif [ "$pcba" == "Y08_CV1813_V0" ]; then
+--- runWifiMgr
+#!/bin/sh
+
+service_name="wifi-manager"
+/usr/bin/killall -9 ${service_name}
+
+wpa_state=`ps | grep wpa_supplicant | grep -v grep`
+while :
+do
+	if [ "" != "${wpa_state}" ]; then
+		break
+	fi
+	sleep 0.1
+	wpa_state=`ps | grep wpa_supplicant | grep -v grep`
+done
+sleep 0.1
+
+# check system config bt state
+wifi=`sys_config wifi`
+if [ "0" != "$wifi" ];then
+    wifi=1
+fi
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+	/usr/bin/${service_name} $wifi > /data/applog/wifimgr.log 2>&1
+else
+	ulimit -c 0
+	/usr/bin/${service_name} $wifi > /dev/null  2>&1
+fi
+--- runWpas
+#!/bin/sh
+# check cfg dir
+if [ ! -d /userdata/cfg ] ;then
+	mkdir -p /userdata/cfg
+fi
+# check wpas.conf content format each startup
+echo "wpa_supplicant start ..." > /data/applog/wpa.log
+if [ -f "/userdata/cfg/wpa_supplicant.conf" ]; then
+	echo "check wpas.conf content format" >> /data/applog/wpa.log
+	if [ `grep -c "ctrl_interface=/var/run/wpa_supplicant" /userdata/cfg/wpa_supplicant.conf` -eq 1 ] \
+		&& [ `grep -c "update_config=1" /userdata/cfg/wpa_supplicant.conf` -eq 1 ]; then
+		echo "check wpa_supplicant.conf successfully!" >> /data/applog/wpa.log
+	elif [ `grep -c "ctrl_interface=/var/run/wpa_supplicant" /userdata/cfg/wpa_supplicant.conf.bak` -eq 1 ] \
+		&& [ `grep -c "update_config=1" /userdata/cfg/wpa_supplicant.conf.bak` -eq 1 ]; then
+		cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf
+		echo "cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+	else
+		cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf
+		echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+	fi
+else
+	cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf
+	echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+fi
+cp /userdata/cfg/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf.bak
+sync
+
+# kill wpas
+/usr/bin/killall -9 wpa_supplicant
+
+# rm wpas tmp unix-socket fd
+if [ -f /var/run/wpa_supplicant/wlan0 ] ;then
+	/bin/rm /var/run/wpa_supplicant/wlan0
+	echo "/bin/rm /var/run/wpa_supplicant/wlan0" >> /data/applog/wpa.log
+fi
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+=== dmesg head ===
+[    0.149278] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.149287] Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+[    0.154384] Machine model: Rockchip RK3562 ORANGE LP4 V10 Board
+[    0.154410] earlycon: uart8250 at MMIO32 0x00000000ff210000 (options '')
+[    0.158566] printk: bootconsole [uart8250] enabled
+[    0.159075] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.160744] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@00000000': base 0x0000000000000000, size 0 MiB
+[    0.162557] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-cubic-lut@00000000': base 0x0000000000000000, size 0 MiB
+[    0.163761] Reserved memory: created CMA memory pool at 0x0000000009000000, size 112 MiB
+[    0.164506] OF: reserved mem: initialized node isp@9000000, compatible id shared-dma-pool
+[    0.188503] Zone ranges:
+[    0.188748]   DMA32    [mem 0x0000000000000000-0x000000003fffffff]
+[    0.189324]   Normal   empty
+[    0.189593] Movable zone start for each node
+[    0.189986] Early memory node ranges
+[    0.190317]   node   0: [mem 0x0000000000000000-0x000000000010ffff]
+[    0.190894]   node   0: [mem 0x0000000000110000-0x000000003fffffff]
+[    0.191474] Initmem setup node 0 [mem 0x0000000000000000-0x000000003fffffff]
+[    0.192125] On node 0 totalpages: 262144
+[    0.192490]   DMA32 zone: 4096 pages used for memmap
+[    0.192948]   DMA32 zone: 0 pages reserved
+[    0.193326]   DMA32 zone: 262144 pages, LIFO batch:63
+[    0.199417] cma: Reserved 16 MiB at 0x000000003dc00000
+[    0.199978] psci: probing for conduit method from DT.
+[    0.200449] psci: PSCIv1.1 detected in firmware.
+[    0.200874] psci: Using standard PSCI v0.2 function IDs
+[    0.201357] psci: MIGRATE_INFO_TYPE not supported.
+[    0.201800] psci: SMC Calling Convention v1.2
+[    0.202409] percpu: Embedded 21 pages/cpu s46040 r8192 d31784 u86016
+[    0.203011] pcpu-alloc: s46040 r8192 d31784 u86016 alloc=21*4096

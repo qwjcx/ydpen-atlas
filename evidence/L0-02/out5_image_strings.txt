@@ -1,0 +1,17 @@
+﻿=== misc.img strings count 4
+.?2]w
+U-Boot
+false
+version_a=4.8.7 version_b=4.8.7 status=0
+=== trust_b nonzero bytes 0 first None last None
+=== boot_a.img first 256KB strings count 1232
+FIT source file for Linux | images |  flat_dt | %arm64 | )N#t<h | ;sha256 | kernel |  kernel | %arm64 | @linux | ;sha256 | configurations | Boot Linux kernel with FDT blob | qkernel | signature | ;sha256,rsa2048 | kernel | description | #address-cells | compression | uboot-ignore | default | rollback-index | kernel | padding
+=== uboot_a.img first 256KB strings count 218
+FIT Image with ATF/OP-TEE/U-Boot/MCU | images | U-Boot |  standalone | %arm64 | *U-Boot | >sha256 | ARM Trusted Firmware |  firmware | %arm64 | *arm-trusted-firmware | >sha256 | ARM Trusted Firmware |  firmware | %arm64 | *arm-trusted-firmware | >sha256 | ARM Trusted Firmware |  firmware | %arm64 | *arm-trusted-firmware | >sha256 | U-Boot dtb |  flat_dt | %arm64
+=== recovery.img first 256KB strings count 1232
+U-Boot FIT source file for arm | images | flat_dt | ,sha256 | kernel | kernel | 1linux | ,sha256 | ramdisk | ramdisk | 1linux | ,sha256 | resource | ,sha256 | configurations | Ukernel | \ramdisk | dresource | signature | ,sha256,rsa2048 | kernel | ramdisk | description | compression | default
+boot_a.img FDT magic 0xd00dfeed totalsize 1536
+boot_b.img FDT magic 0xd00dfeed totalsize 1536
+recovery.img FDT magic 0xd00dfeed totalsize 2048
+uboot_a.img FDT magic 0xd00dfeed totalsize 2048
+uboot_b.img FDT magic 0xd00dfeed totalsize 2048

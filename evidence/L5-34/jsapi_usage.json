@@ -1,0 +1,3175 @@
+{
+ "summary": {
+  "classes_total": 27,
+  "classes_with_hits": 22,
+  "method_hits_total": 186,
+  "strong_method_hits": 160,
+  "unique_atoms": 8099
+ },
+ "caveat": "Atom-name intersection is lexical only: common short names may be false positives (weak_common_name). Class names themselves are not present in JS atoms; a hit means a method-name atom exists in that module, not that it is invoked on that proxy.",
+ "classes": {
+  "JSBlueToothProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 39,
+   "present_count": 11,
+   "strong_present_count": 6,
+   "present": {
+    "btGetInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "bt.js.bin",
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "checkDoing": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "bt.js.bin"
+     ]
+    },
+    "close": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "Dialog-2c9a540c.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "bt.js.bin",
+      "styleSelect.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "connect": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "instruction.js.bin",
+      "styleSelect.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "disconnect": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "instruction.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "isBtOpen": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "apolloIndex-862f7bf9.js.bin",
+      "bt.js.bin",
+      "index-96da07b8.js.bin",
+      "styleSelect.js.bin"
+     ]
+    },
+    "isConnected": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "apolloIndex-862f7bf9.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "index-96da07b8.js.bin",
+      "instruction.js.bin",
+      "styleSelect.js.bin",
+      "timeCorrectionApollo.js.bin",
+      "update.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "open": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "bt.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "remove": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "bt.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "scanStart": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "bt.js.bin"
+     ]
+    },
+    "scanStop": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "bt.js.bin"
+     ]
+    }
+   }
+  },
+  "JSBrightnessProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 14,
+   "present_count": 2,
+   "strong_present_count": 2,
+   "present": {
+    "getBrightness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "brightnessMixin-a66e1e5e.js.bin"
+     ]
+    },
+    "setBrightness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "brightnessMixin-a66e1e5e.js.bin"
+     ]
+    }
+   }
+  },
+  "JSButtonEventModuleProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 51,
+   "present_count": 0,
+   "strong_present_count": 0,
+   "present": {}
+  },
+  "JSGlobalProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 159,
+   "present_count": 34,
+   "strong_present_count": 34,
+   "present": {
+    "clearTextEditContent": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "InputPage-b13c3ab3.js.bin"
+     ]
+    },
+    "closeTextEdit": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "InputPage-b13c3ab3.js.bin"
+     ]
+    },
+    "execShell": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "getBagMode": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "multiline.js.bin"
+     ]
+    },
+    "getBrightness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "brightnessMixin-a66e1e5e.js.bin"
+     ]
+    },
+    "getCloseScreenTime": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "apolloIndex-862f7bf9.js.bin",
+      "closeScreenMixin-e4208acc.js.bin",
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "getEnvValue": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "Vdictionary-7a3ce4d4.js.bin",
+      "closeScreenMixin-e4208acc.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin",
+      "mockThemeMixin-f0f78e14.js.bin"
+     ]
+    },
+    "getIsSetShaked": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "shake.js.bin"
+     ]
+    },
+    "getUseLLMStatus": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "voice.js.bin"
+     ]
+    },
+    "httpGetOvermindConfig": {
+     "kind": "method_async",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "isOnline": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "dictionaryManager.js.bin",
+      "preferencesPage.js.bin",
+      "setDictDownload.js.bin",
+      "setPreferences.js.bin",
+      "timeCorrection.js.bin",
+      "traffic.js.bin",
+      "update.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "powerOff": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "alarm.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "refreshHomePage": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "homepage.js.bin"
+     ]
+    },
+    "requestLteCardDetails": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    },
+    "requestLteRealNameStatus": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    },
+    "requestLteRealNameUrlCode": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    },
+    "resetFactory": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "resetMixin-9e5aaabe.js.bin"
+     ]
+    },
+    "sendWifiConnectedOperateResult": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    },
+    "setBagMode": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "multiline.js.bin"
+     ]
+    },
+    "setBrightness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "brightnessMixin-a66e1e5e.js.bin"
+     ]
+    },
+    "setCloseScreenTime": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "closeScreenMixin-e4208acc.js.bin"
+     ]
+    },
+    "setCurrentAppId": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "apolloIndex-862f7bf9.js.bin",
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "setIsRightHandMode": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "habit.js.bin"
+     ]
+    },
+    "setLiftScanConfig": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "multiline.js.bin"
+     ]
+    },
+    "setShaked": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "shake.js.bin"
+     ]
+    },
+    "setUseLLM": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "voice.js.bin"
+     ]
+    },
+    "showSystemDialog": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "showToast": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "InputPage-b13c3ab3.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "dictionaryManager.js.bin",
+      "multiline.js.bin",
+      "setDictDownload.js.bin",
+      "timeCorrection.js.bin",
+      "timeCorrectionApollo.js.bin",
+      "update.js.bin",
+      "userLoginPage.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "startAlmondMultiScan": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "CommonUtils-d5f1dec5.js.bin"
+     ]
+    },
+    "startPermanentScreenOn": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "closeScreenMixin-e4208acc.js.bin"
+     ]
+    },
+    "startTextEdit": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "InputPage-b13c3ab3.js.bin",
+      "countdownSet.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "stopPermanentScreenOn": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "closeScreenMixin-e4208acc.js.bin"
+     ]
+    },
+    "themeName": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "ApolloPage-456ac532.js.bin",
+      "InputPage-b13c3ab3.js.bin",
+      "ResetDialog-db312d99.js.bin",
+      "aboutApollo.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "accent.js.bin",
+      "accentApollo.js.bin",
+      "alarm.js.bin",
+      "bt.js.bin",
+      "catAppInfoApollo.js.bin",
+      "catAppInfoMixin-79199376.js.bin",
+      "catEnvApollo.js.bin",
+      "cleanup.js.bin",
+      "cleanupApollo.js.bin",
+      "cleanupMixin-8bc7d06a.js.bin",
+      "closeScreenMixin-e4208acc.js.bin",
+      "closescreen.js.bin",
+      "closescreenApollo.js.bin",
+      "debugModeItemApollo.js.bin",
+      "debugModeItemMixin-1b9d52dd.js.bin",
+      "debugmodeApollo.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin",
+      "dictionary.js.bin",
+      "earProtection.js.bin",
+      "index-96da07b8.js.bin",
+      "instruction.js.bin",
+      "introduction.js.bin",
+      "legal.js.bin",
+      "legalMixin-3ea8c288.js.bin",
+      "mock.js.bin",
+      "questions.js.bin",
+      "resetApollo.js.bin",
+      "resetMixin-9e5aaabe.js.bin",
+      "seek_increase-2b52282b.js.bin",
+      "speedTestApollo.js.bin",
+      "speedTestMixin-96324d21.js.bin",
+      "storageApollo.js.bin",
+      "storageMixin-2272ca7b.js.bin",
+      "systemCleanUp.js.bin",
+      "timeCorrection.js.bin",
+      "timeCorrectionApollo.js.bin",
+      "update.js.bin",
+      "volumeMixin-57386e26.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "translate": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    }
+   }
+  },
+  "JSGsensornessProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 14,
+   "present_count": 2,
+   "strong_present_count": 2,
+   "present": {
+    "businessStartTest": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "shake.js.bin"
+     ]
+    },
+    "stopTest": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "shake.js.bin"
+     ]
+    }
+   }
+  },
+  "JSHeadCameraProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 8,
+   "present_count": 0,
+   "strong_present_count": 0,
+   "present": {}
+  },
+  "JSHttpBridgeProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 2,
+   "present_count": 0,
+   "strong_present_count": 0,
+   "present": {}
+  },
+  "JSLogManagerProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 10,
+   "present_count": 1,
+   "strong_present_count": 1,
+   "present": {
+    "logSpy": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "AutoPronunciation-b07ced66.js.bin",
+      "CommonUtils-d5f1dec5.js.bin",
+      "Vdictionary-7a3ce4d4.js.bin",
+      "accentMixin-53921c14.js.bin",
+      "alarm.js.bin",
+      "apolloIndex-862f7bf9.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "brightnessMixin-a66e1e5e.js.bin",
+      "closeScreenMixin-e4208acc.js.bin",
+      "dictionaryManager.js.bin",
+      "homeModel.js.bin",
+      "index-96da07b8.js.bin",
+      "multiline.js.bin",
+      "preferencesPage.js.bin",
+      "setDictDownload.js.bin",
+      "setDictionaryChinese.js.bin",
+      "setDictionaryEnglish.js.bin",
+      "setPreferences.js.bin",
+      "styleSelect.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "volumeMixin-57386e26.js.bin"
+     ]
+    }
+   }
+  },
+  "JSLteProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 16,
+   "present_count": 5,
+   "strong_present_count": 3,
+   "present": {
+    "close": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "Dialog-2c9a540c.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "bt.js.bin",
+      "styleSelect.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "getIccid": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    },
+    "getLteProvider": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    },
+    "getStatus": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "traffic.js.bin"
+     ]
+    },
+    "open": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "bt.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    }
+   }
+  },
+  "JSSoundPlayerProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 21,
+   "present_count": 4,
+   "strong_present_count": 2,
+   "present": {
+    "play": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin",
+      "instruction.js.bin"
+     ]
+    },
+    "playFile": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "slide-38e7b030.js.bin"
+     ]
+    },
+    "stop": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    },
+    "switchTtsAutoPronType": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    }
+   }
+  },
+  "JSStrUtilsProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 4,
+   "present_count": 0,
+   "strong_present_count": 0,
+   "present": {}
+  },
+  "JSTelProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 60,
+   "present_count": 13,
+   "strong_present_count": 12,
+   "present": {
+    "call": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "app.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "getDataFlow": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getSimState": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getTelNumber": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getTelProvider": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getVolume": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    },
+    "onNumberChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "onProviderChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "onSimState": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "onTelSimInserted": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "setDataFlow": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "setOtgMode": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "setVolume": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    }
+   }
+  },
+  "JSUserCenterCommonProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 23,
+   "present_count": 20,
+   "strong_present_count": 20,
+   "present": {
+    "isLogin": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "apolloIndex-862f7bf9.js.bin",
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "userLoginPage.js.bin"
+     ]
+    },
+    "logout": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "onIsLoginChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserAvatarPathChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserGenderChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserGradeKeyChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserGradeNameChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserIdChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserIdentityChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserNameChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "onUserTagChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "Vdictionary-7a3ce4d4.js.bin",
+      "setDictionary.js.bin",
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "queryUserInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "Vdictionary-7a3ce4d4.js.bin",
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "userAvatarPath": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "userGender": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "userGradeKey": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "userGradeName": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "userId": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "userIdentity": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    },
+    "userName": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "apolloIndex-862f7bf9.js.bin",
+      "index-96da07b8.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "userLoginPage.js.bin"
+     ]
+    },
+    "userTag": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "Vdictionary-7a3ce4d4.js.bin",
+      "setDictionary.js.bin",
+      "userCenterManager-786a4f00.js.bin"
+     ]
+    }
+   }
+  },
+  "JSVolumenessProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 9,
+   "present_count": 4,
+   "strong_present_count": 4,
+   "present": {
+    "getVolume": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    },
+    "setVolume": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    },
+    "startVolumeThread": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    },
+    "stopVolumeThread": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    }
+   }
+  },
+  "JSWifiProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 21,
+   "present_count": 12,
+   "strong_present_count": 7,
+   "present": {
+    "close": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "Dialog-2c9a540c.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "bt.js.bin",
+      "styleSelect.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "connect": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "instruction.js.bin",
+      "styleSelect.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "disconnect": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "instruction.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "getWifiQual": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "isConnected": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "apolloIndex-862f7bf9.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "index-96da07b8.js.bin",
+      "instruction.js.bin",
+      "styleSelect.js.bin",
+      "timeCorrectionApollo.js.bin",
+      "update.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "isOpen": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "onGetWifiPassWd": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    },
+    "open": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "bt.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "scan": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    },
+    "startWifiQualTimer": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "stopWifiQualTimer": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "wifiPageBackButtonClicked": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    }
+   }
+  },
+  "JSystemInfoProxy": {
+   "source": "L4-01 core_members.tsv",
+   "methods_total": 29,
+   "present_count": 17,
+   "strong_present_count": 17,
+   "present": {
+    "getAdbEnable": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getCompanyMainBody": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getDeviceName": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "appSystemMixin-b41ff4e6.js.bin",
+      "index-96da07b8.js.bin",
+      "legalMixin-3ea8c288.js.bin",
+      "multiline.js.bin"
+     ]
+    },
+    "getDeviceSKUInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "closeScreenMixin-e4208acc.js.bin"
+     ]
+    },
+    "getDeviceType": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getMacInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getNetCodeId": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getSKU": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getSKUSerial": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getSNInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getShakeControlScanModeEnabled": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "getStorageInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "cleanupMixin-8bc7d06a.js.bin",
+      "storageMixin-2272ca7b.js.bin"
+     ]
+    },
+    "getSwitchScanModeEnabled": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "multiline.js.bin"
+     ]
+    },
+    "getSystemTime": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "getVersion": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "setAdbEnable": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "setHandedness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "habit.js.bin"
+     ]
+    }
+   }
+  },
+  "JSCVPlayerProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 19,
+   "present_count": 3,
+   "strong_present_count": 0,
+   "present": {
+    "pause": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "instruction.js.bin"
+     ]
+    },
+    "play": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin",
+      "instruction.js.bin"
+     ]
+    },
+    "stop": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    }
+   }
+  },
+  "JSPinnessProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 4,
+   "present_count": 1,
+   "strong_present_count": 1,
+   "present": {
+    "getPinStatus": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "homeModel.js.bin"
+     ]
+    }
+   }
+  },
+  "JSProxyVHuman": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 10,
+   "present_count": 2,
+   "strong_present_count": 0,
+   "present": {
+    "start": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "seek_increase-2b52282b.js.bin"
+     ]
+    },
+    "stop": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    }
+   }
+  },
+  "JSOtaProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 25,
+   "present_count": 12,
+   "strong_present_count": 12,
+   "present": {
+    "getIsPause": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "getOtaFileSize": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "getProcessType": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "getUpdateProgressValue": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "getUpdateStep": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "update.js.bin"
+     ]
+    },
+    "getVersionDescribe": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "getVersionMsg": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin",
+      "update.js.bin"
+     ]
+    },
+    "onCheckUpdate": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin",
+      "update.js.bin"
+     ]
+    },
+    "onReStart": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "onStartDownload": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "setDownloadPause": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "setUpdateSwitch": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "update.js.bin"
+     ]
+    }
+   }
+  },
+  "JScreenCastProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 12,
+   "present_count": 1,
+   "strong_present_count": 0,
+   "present": {
+    "stop": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    }
+   }
+  },
+  "JSVideoPlayerProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 15,
+   "present_count": 3,
+   "strong_present_count": 0,
+   "present": {
+    "pause": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "instruction.js.bin"
+     ]
+    },
+    "play": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin",
+      "instruction.js.bin"
+     ]
+    },
+    "stop": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    }
+   }
+  },
+  "JSUploadAppLogProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 13,
+   "present_count": 9,
+   "strong_present_count": 9,
+   "present": {
+    "clearRecoveryLogDir": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "detectingCrashLogs": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getUploadStatus": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "gzipApplogDir": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "onDetectingCrashLogs": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "onGetUploadStatus": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "onGzipApplogDir": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "onUploadProgress": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "onUploadSuccess": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    }
+   }
+  },
+  "JSResourceProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 9,
+   "present_count": 2,
+   "strong_present_count": 1,
+   "present": {
+    "check": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "update.js.bin"
+     ]
+    },
+    "setListeningList": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin"
+     ]
+    }
+   }
+  },
+  "JSCameraProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 8,
+   "present_count": 0,
+   "strong_present_count": 0,
+   "present": {}
+  },
+  "JSStreamTTSProxy": {
+   "source": "L4-02 methods_elf_jsapi.json",
+   "methods_total": 7,
+   "present_count": 1,
+   "strong_present_count": 0,
+   "present": {
+    "stop": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "accentMixin-53921c14.js.bin"
+     ]
+    }
+   }
+  },
+  "JSSettingsProxy": {
+   "source": "L5-34 native_jsapi.json (libjsapi_settings.so)",
+   "methods_total": 44,
+   "present_count": 27,
+   "strong_present_count": 27,
+   "present": {
+    "checkOverDraw": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "clearSystemCache": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "systemCleanUp.js.bin"
+     ]
+    },
+    "downloadDictionary": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "dictionaryManager.js.bin",
+      "setDictDownload.js.bin"
+     ]
+    },
+    "getAllEnv": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "catEnvMixin-3437a27c.js.bin"
+     ]
+    },
+    "getAppDataStorageInfo": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "cleanupMixin-8bc7d06a.js.bin"
+     ]
+    },
+    "getDictionaryPublisher": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "preferencesPage.js.bin",
+      "setPreferences.js.bin"
+     ]
+    },
+    "getEnvValue": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "Vdictionary-7a3ce4d4.js.bin",
+      "closeScreenMixin-e4208acc.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin",
+      "mockThemeMixin-f0f78e14.js.bin"
+     ]
+    },
+    "getLocalDictionarys": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "Vdictionary-7a3ce4d4.js.bin"
+     ]
+    },
+    "getLocalResourceInfo": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "catResInfoMixin-b08907df.js.bin"
+     ]
+    },
+    "getOnlineDictList": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "dictionaryManager.js.bin",
+      "setDictDownload.js.bin",
+      "setDictionaryEnglish.js.bin"
+     ]
+    },
+    "getOptionsKeepOn": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "getTestOptionsOn": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "storageMixin-2272ca7b.js.bin"
+     ]
+    },
+    "getWarnLevelLog": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "isDetectTestEnv": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "loadOptions": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "InputPage-b13c3ab3.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "agreementMessage.js.bin",
+      "buttonBindingEdit.js.bin",
+      "debugModeItemMixin-1b9d52dd.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin",
+      "dictionaryManager.js.bin",
+      "preferencesPage.js.bin",
+      "setDictDownload.js.bin",
+      "setPreferences.js.bin",
+      "userAgreementDetail.js.bin",
+      "userLoginPage.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "mockTheme": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "app.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin",
+      "mockTheme.js.bin",
+      "mockThemeApollo.js.bin",
+      "mockThemeMixin-f0f78e14.js.bin"
+     ]
+    },
+    "onSpeedTest": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "speedTestMixin-96324d21.js.bin"
+     ]
+    },
+    "removeDictionary": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "dictionaryManager.js.bin",
+      "setDictDownload.js.bin"
+     ]
+    },
+    "setEnvValue": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "closeScreenMixin-e4208acc.js.bin",
+      "debugmodeApollo.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "setIsDetectTestEnv": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "setOptionsKeepOn": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "setTestOptionsOn": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "resetMixin-9e5aaabe.js.bin",
+      "storageMixin-2272ca7b.js.bin"
+     ]
+    },
+    "setWarnLevelLog": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "startSpeedTest": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "speedTestMixin-96324d21.js.bin"
+     ]
+    },
+    "stopSpeedTest": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "speedTestMixin-96324d21.js.bin"
+     ]
+    },
+    "syncGetDateTime": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "timeCorrection.js.bin",
+      "timeCorrectionApollo.js.bin"
+     ]
+    },
+    "updateDicts": {
+     "kind": "native-export",
+     "weak_common_name": false,
+     "modules": [
+      "services/settings.js.bin"
+     ]
+    }
+   }
+  }
+ },
+ "adb_switch": {
+  "atoms_present": {
+   "getAdbEnable": [
+    "legalMixin-3ea8c288.js.bin"
+   ],
+   "setAdbEnable": [
+    "legalMixin-3ea8c288.js.bin"
+   ],
+   "setOtgMode": [
+    "legalMixin-3ea8c288.js.bin"
+   ],
+   "getOtgMode": [],
+   "tryOpenAdbClicked": [
+    "legal.js.bin",
+    "legalApollo.js.bin",
+    "legalMixin-3ea8c288.js.bin"
+   ]
+  },
+  "class_mapping": {
+   "JSystemInfoProxy": [
+    "getAdbEnable",
+    "setAdbEnable"
+   ],
+   "JSTelProxy": [
+    "getOtgMode",
+    "setOtgMode"
+   ]
+  },
+  "hits": {
+   "JSystemInfoProxy": {
+    "getAdbEnable": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getCompanyMainBody": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getDeviceName": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "appSystemMixin-b41ff4e6.js.bin",
+      "index-96da07b8.js.bin",
+      "legalMixin-3ea8c288.js.bin",
+      "multiline.js.bin"
+     ]
+    },
+    "getDeviceSKUInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "closeScreenMixin-e4208acc.js.bin"
+     ]
+    },
+    "getDeviceType": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getMacInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getNetCodeId": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getSKU": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getSKUSerial": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "getSNInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin"
+     ]
+    },
+    "getShakeControlScanModeEnabled": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "getStorageInfo": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "cleanupMixin-8bc7d06a.js.bin",
+      "storageMixin-2272ca7b.js.bin"
+     ]
+    },
+    "getSwitchScanModeEnabled": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "multiline.js.bin"
+     ]
+    },
+    "getSystemTime": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "getVersion": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "index-96da07b8.js.bin"
+     ]
+    },
+    "setAdbEnable": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "setHandedness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "habit.js.bin"
+     ]
+    }
+   },
+   "JSTelProxy": {
+    "call": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "app.js.bin",
+      "debugmodeMixin-a03a0bee.js.bin"
+     ]
+    },
+    "getDataFlow": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getSimState": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getTelNumber": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getTelProvider": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "getVolume": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    },
+    "onNumberChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "onProviderChanged": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "onSimState": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "onTelSimInserted": {
+     "kind": "signal",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "setDataFlow": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "tel.js.bin"
+     ]
+    },
+    "setOtgMode": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "legalMixin-3ea8c288.js.bin"
+     ]
+    },
+    "setVolume": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "volumeMixin-57386e26.js.bin"
+     ]
+    }
+   }
+  },
+  "contexts": {
+   "setAdbEnable": [
+    {
+     "module": "legalMixin-3ea8c288.js.bin",
+     "i": 177,
+     "ctx": [
+      "margin-top",
+      "flex-start",
+      "justify-content",
+      "16px",
+      "gap",
+      "theme-y05",
+      "-y03",
+      "timer",
+      "clearTimeout",
+      "setTimeout",
+      "setAdbEnable",
+      "console",
+      "log",
+      "tryOpenAdbClicked --> isOK:",
+      "setOtgMode",
+      "$refs",
+      "toast",
+      "show",
+      "adb调试已经启用",
+      "adb调试启用失败",
+      "adb调试关闭成功"
+     ]
+    }
+   ],
+   "getAdbEnable": [
+    {
+     "module": "legalMixin-3ea8c288.js.bin",
+     "i": 132,
+     "ctx": [
+      "netCertificateVisible",
+      "itemLegalStyle",
+      "themeName",
+      "computed",
+      "tryOpenAdbClicked",
+      "backButtonClicked",
+      "methods",
+      "beforeDestroy",
+      "enabled",
+      "keepClickTimes",
+      "getAdbEnable",
+      "openAdbInterfaceCalled",
+      "$falcon",
+      "env",
+      "custom",
+      "theme",
+      "theme-coco",
+      "globalThemeName",
+      "getCompanyMainBody",
+      "mainBody",
+      "getDeviceName"
+     ]
+    }
+   ],
+   "setOtgMode": [
+    {
+     "module": "legalMixin-3ea8c288.js.bin",
+     "i": 181,
+     "ctx": [
+      "gap",
+      "theme-y05",
+      "-y03",
+      "timer",
+      "clearTimeout",
+      "setTimeout",
+      "setAdbEnable",
+      "console",
+      "log",
+      "tryOpenAdbClicked --> isOK:",
+      "setOtgMode",
+      "$refs",
+      "toast",
+      "show",
+      "adb调试已经启用",
+      "adb调试启用失败",
+      "adb调试关闭成功",
+      "adb调试关闭失败",
+      "$page",
+      "finish"
+     ]
+    }
+   ],
+   "tryOpenAdbClicked": [
+    {
+     "module": "legal.js.bin",
+     "i": 172,
+     "ctx": [
+      "$t",
+      "message.settings_about_legal_regulation",
+      "title",
+      "attrs",
+      "div",
+      "staticClass",
+      "itemLegalStyle",
+      "_d",
+      "enabled",
+      "click",
+      "tryOpenAdbClicked",
+      "on",
+      "text",
+      "_v",
+      "_s",
+      "country",
+      " ",
+      "manufacturer",
+      "deviceVersion",
+      "中国制造",
+      "_e"
+     ]
+    },
+    {
+     "module": "legalApollo.js.bin",
+     "i": 128,
+     "ctx": [
+      "backgroundColor",
+      "attrs",
+      "backButtonClicked",
+      "on",
+      "div",
+      "staticClass",
+      "itemStyle",
+      "_d",
+      "enabled",
+      "click",
+      "tryOpenAdbClicked",
+      "text",
+      "_v",
+      "_s",
+      "country",
+      " ",
+      "manufacturer",
+      "deviceVersion",
+      "deviceCMIIT",
+      "img",
+      "src"
+     ]
+    },
+    {
+     "module": "legalMixin-3ea8c288.js.bin",
+     "i": 126,
+     "ctx": [
+      "data",
+      "netCode",
+      "itemStyle",
+      "iconStyle",
+      "currentLegalInfo",
+      "deviceCMIIT",
+      "netCertificateVisible",
+      "itemLegalStyle",
+      "themeName",
+      "computed",
+      "tryOpenAdbClicked",
+      "backButtonClicked",
+      "methods",
+      "beforeDestroy",
+      "enabled",
+      "keepClickTimes",
+      "getAdbEnable",
+      "openAdbInterfaceCalled",
+      "$falcon",
+      "env",
+      "custom"
+     ]
+    }
+   ]
+  }
+ },
+ "brightness": {
+  "class": {
+   "all_methods": [
+    "OnGCCollect",
+    "getBrightness",
+    "getScreenState",
+    "getTpUpdateStatus",
+    "initObserver",
+    "keepScreenOn",
+    "onBrightnessChange",
+    "onBrightnessValueChanged",
+    "onScreenStatusChanged",
+    "onTpUpdateResult",
+    "screenOnOff",
+    "setBrightness",
+    "startAlwaysScreenOn",
+    "stopAlwaysScreenOn"
+   ],
+   "hits": {
+    "getBrightness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "brightnessMixin-a66e1e5e.js.bin"
+     ]
+    },
+    "setBrightness": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "brightnessMixin-a66e1e5e.js.bin"
+     ]
+    }
+   },
+   "hits_count": 2
+  },
+  "manager_getter": {
+   "getBrightnessManager": [
+    "SettingManager-41d1e6fb.js.bin",
+    "brightnessMixin-a66e1e5e.js.bin"
+   ]
+  },
+  "atoms_present": {
+   "getBrightness": [
+    "brightnessMixin-a66e1e5e.js.bin"
+   ],
+   "setBrightness": [
+    "brightnessMixin-a66e1e5e.js.bin"
+   ],
+   "brightnessValue": [
+    "brightness.js.bin",
+    "brightnessApollo.js.bin",
+    "brightnessMixin-a66e1e5e.js.bin"
+   ],
+   "control_luminance_adjust": [
+    "brightnessMixin-a66e1e5e.js.bin"
+   ]
+  },
+  "contexts": {
+   "getBrightness": [
+    {
+     "module": "brightnessMixin-a66e1e5e.js.bin",
+     "i": 27,
+     "ctx": [
+      "requireConponents",
+      "pageHidden",
+      "pageShowing",
+      "sendLog",
+      "methods",
+      "currentTitle",
+      "isY03Theme",
+      "computed",
+      "mounted",
+      "beforeDestroy",
+      "getBrightness",
+      "brightnessValue",
+      "isPageActive",
+      "亮度",
+      "title",
+      "$falcon",
+      "env",
+      "custom",
+      "theme",
+      "theme-coco",
+      "globalThemeName"
+     ]
+    }
+   ],
+   "setBrightness": [
+    {
+     "module": "brightnessMixin-a66e1e5e.js.bin",
+     "i": 44,
+     "ctx": [
+      "custom",
+      "theme",
+      "theme-coco",
+      "globalThemeName",
+      "isLoad",
+      "isMoveStart",
+      "isClicked",
+      "control_luminance_adjust",
+      "action",
+      "type",
+      "setBrightness",
+      "result",
+      "$options",
+      "components",
+      "console",
+      "log",
+      "\n\n\nyoudao-settings-brightness===pageHidden\n\n\n",
+      "\n\n\nyoudao-settings-brightness===pageShowing\n\n\n",
+      "logSpy",
+      "rlogs",
+      "stringify"
+     ]
+    }
+   ]
+  }
+ },
+ "wifi": {
+  "class": {
+   "all_methods": [
+    "OnGCCollect",
+    "close",
+    "connect",
+    "disconnect",
+    "getIP",
+    "getState",
+    "getWifiQual",
+    "initObserver",
+    "isConnected",
+    "isOpen",
+    "onGetWifiPassWd",
+    "onInternetConnectChanged",
+    "onWifiListChanged",
+    "onWifiQualChanged",
+    "onWifiScanError",
+    "onWifiStatusChanged",
+    "open",
+    "scan",
+    "startWifiQualTimer",
+    "stopWifiQualTimer",
+    "wifiPageBackButtonClicked"
+   ],
+   "hits": {
+    "close": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "Dialog-2c9a540c.js.bin",
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "bt.js.bin",
+      "styleSelect.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "connect": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "instruction.js.bin",
+      "styleSelect.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "disconnect": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "bt.js.bin",
+      "instruction.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "getWifiQual": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "isConnected": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "aboutMixin-224de002.js.bin",
+      "alarm.js.bin",
+      "apolloIndex-862f7bf9.js.bin",
+      "appSystemMixin-b41ff4e6.js.bin",
+      "index-96da07b8.js.bin",
+      "instruction.js.bin",
+      "styleSelect.js.bin",
+      "timeCorrectionApollo.js.bin",
+      "update.js.bin",
+      "userCenterManager-786a4f00.js.bin",
+      "userInfo-37016d8a.js.bin"
+     ]
+    },
+    "isOpen": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "onGetWifiPassWd": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    },
+    "open": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "alarm.js.bin",
+      "bt.js.bin",
+      "traffic.js.bin",
+      "wifi.js.bin"
+     ]
+    },
+    "scan": {
+     "kind": "method",
+     "weak_common_name": true,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    },
+    "startWifiQualTimer": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "stopWifiQualTimer": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "styleSelect.js.bin"
+     ]
+    },
+    "wifiPageBackButtonClicked": {
+     "kind": "method",
+     "weak_common_name": false,
+     "modules": [
+      "wifi.js.bin"
+     ]
+    }
+   },
+   "hits_count": 12
+  },
+  "manager_getter": {
+   "getWifiManager": [
+    "SettingManager-41d1e6fb.js.bin",
+    "aboutMixin-224de002.js.bin",
+    "apolloIndex-862f7bf9.js.bin",
+    "dictionaryManager.js.bin",
+    "index-96da07b8.js.bin",
+    "preferencesPage.js.bin",
+    "setDictDownload.js.bin",
+    "setPreferences.js.bin",
+    "styleSelect.js.bin",
+    "timeCorrection.js.bin",
+    "timeCorrectionApollo.js.bin",
+    "update.js.bin",
+    "wifi.js.bin",
+    "wifiManager-bb9a0645.js.bin"
+   ]
+  },
+  "contexts": {
+   "getWifiManager": [
+    {
+     "module": "SettingManager-41d1e6fb.js.bin",
+     "i": 47,
+     "ctx": [
+      "Wifi",
+      "Ota",
+      "BlueTooth",
+      "Resource",
+      "Volume",
+      "getSystemInfoManager",
+      "getBatteryInfoManager",
+      "getBrightnessManager",
+      "getHeadSetManager",
+      "getSoundPlayerManager",
+      "getWifiManager",
+      "getOtaManager",
+      "getBluetoothManager",
+      "getResourceManager",
+      "getVolumeManager"
+     ]
+    },
+    {
+     "module": "aboutMixin-224de002.js.bin",
+     "i": 59,
+     "ctx": [
+      "onHasNewAppsPush",
+      "onHasPersonTutorNews",
+      "onAppStateChanged",
+      "off",
+      "onAppApplyMsg",
+      "appDownloadAuthorityChanged",
+      "getParentControlManager",
+      "getSystemInfoManager",
+      "getOtaManager",
+      "getGlobalManager",
+      "getWifiManager",
+      "getSettingsManager",
+      "page",
+      "data",
+      "getModel",
+      "getVersion",
+      "getStorage",
+      "getSN",
+      "getWLANAddress",
+      "getPepVerifyCode",
+      "itemClicked"
+     ]
+    },
+    {
+     "module": "apolloIndex-862f7bf9.js.bin",
+     "i": 204,
+     "ctx": [
+      "staticRenderFns",
+      "_compiled",
+      "data-v-3dbbb1d6",
+      "_scopeId",
+      "reduce",
+      "themes",
+      "style",
+      "src/components/apollo/SettingOption.vue",
+      "__file",
+      "getLogManager",
+      "getWifiManager",
+      "getBluetoothManager",
+      "getGlobalManager",
+      "youdao-apollo-settings",
+      "ApolloPage",
+      "MineLoggingOutDialog",
+      "components",
+      "mixins",
+      "isHermesFramework",
+      "isHermesPlusFramework",
+      "userIcon"
+     ]
+    },
+    {
+     "module": "dictionaryManager.js.bin",
+     "i": 62,
+     "ctx": [
+      "u",
+      "I",
+      "C",
+      "z",
+      "j",
+      "v",
+      "T",
+      "O",
+      "k",
+      "getGlobalManager",
+      "getWifiManager",
+      "getSettingsManager",
+      "getLogManager",
+      "dictionaryManager",
+      "BasePage",
+      "VerticalScroller",
+      "FlProgress",
+      "LoadingIcon",
+      "RequestNetwork",
+      "Dialog",
+      "Button"
+     ]
+    }
+   ]
+  }
+ },
+ "manager_getters": {
+  "getAlarmManager": [
+   "alarm.js.bin"
+  ],
+  "getAppStoreManager": [
+   "appSystemMixin-b41ff4e6.js.bin"
+  ],
+  "getBatteryInfoManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "batteryInfoManager-ee35d945.js.bin",
+   "homeModel.js.bin",
+   "styleSelect.js.bin",
+   "update.js.bin",
+   "wifi.js.bin"
+  ],
+  "getBluetoothManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "bt.js.bin",
+   "index-96da07b8.js.bin",
+   "styleSelect.js.bin"
+  ],
+  "getBrightnessManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "brightnessMixin-a66e1e5e.js.bin"
+  ],
+  "getGlobalManager": [
+   "CommonUtils-d5f1dec5.js.bin",
+   "InputPage-b13c3ab3.js.bin",
+   "aboutMixin-224de002.js.bin",
+   "accent.js.bin",
+   "alarm.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "appSystemMixin-b41ff4e6.js.bin",
+   "bt.js.bin",
+   "buttonBindingMixin-719cd265.js.bin",
+   "closeScreenMixin-e4208acc.js.bin",
+   "countdownDate.js.bin",
+   "countdownSet.js.bin",
+   "debugmodeApollo.js.bin",
+   "debugmodeMixin-a03a0bee.js.bin",
+   "dictionary.js.bin",
+   "dictionaryManager.js.bin",
+   "globalManager-3d6cf71e.js.bin",
+   "habit.js.bin",
+   "homepage.js.bin",
+   "index-96da07b8.js.bin",
+   "mock.js.bin",
+   "multiScan.js.bin",
+   "multiline.js.bin",
+   "preferencesPage.js.bin",
+   "resetMixin-9e5aaabe.js.bin",
+   "setDictDownload.js.bin",
+   "setPreferences.js.bin",
+   "shake.js.bin",
+   "styleSelect.js.bin",
+   "tel.js.bin",
+   "timeCorrection.js.bin",
+   "timeCorrectionApollo.js.bin",
+   "traffic.js.bin",
+   "update.js.bin",
+   "userInfo-37016d8a.js.bin",
+   "userLoginPage.js.bin",
+   "voice.js.bin",
+   "wifi.js.bin"
+  ],
+  "getGsensorManager": [
+   "shake.js.bin"
+  ],
+  "getHeadSetManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "styleSelect.js.bin"
+  ],
+  "getLearningCenterManager": [
+   "userInfo-37016d8a.js.bin",
+   "userLoginPage.js.bin"
+  ],
+  "getLogManager": [
+   "AutoPronunciation-b07ced66.js.bin",
+   "CommonUtils-d5f1dec5.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "accentMixin-53921c14.js.bin",
+   "alarm.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "appSystemMixin-b41ff4e6.js.bin",
+   "brightnessMixin-a66e1e5e.js.bin",
+   "buttonBindingMixin-719cd265.js.bin",
+   "closeScreenMixin-e4208acc.js.bin",
+   "dictionary-25f01055.js.bin",
+   "dictionaryManager.js.bin",
+   "homeModel.js.bin",
+   "index-96da07b8.js.bin",
+   "logManager-2eb961c4.js.bin",
+   "multiline.js.bin",
+   "preferencesPage.js.bin",
+   "setDictDownload.js.bin",
+   "setDictionary.js.bin",
+   "setDictionaryChinese.js.bin",
+   "setDictionaryEnglish.js.bin",
+   "setPreferences.js.bin",
+   "styleSelect.js.bin",
+   "userInfo-37016d8a.js.bin",
+   "volumeMixin-57386e26.js.bin"
+  ],
+  "getLteManager": [
+   "traffic.js.bin"
+  ],
+  "getOtaManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "aboutMixin-224de002.js.bin",
+   "index-96da07b8.js.bin",
+   "update.js.bin"
+  ],
+  "getParentControlManager": [
+   "aboutMixin-224de002.js.bin"
+  ],
+  "getPinManager": [
+   "homeModel.js.bin"
+  ],
+  "getResourceManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "index-96da07b8.js.bin",
+   "setDictionary.js.bin"
+  ],
+  "getSettingsManager": [
+   "SettingsManager-635b89d6.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "aboutMixin-224de002.js.bin",
+   "catEnvMixin-3437a27c.js.bin",
+   "catResInfoMixin-b08907df.js.bin",
+   "cleanupMixin-8bc7d06a.js.bin",
+   "closeScreenMixin-e4208acc.js.bin",
+   "debugmodeApollo.js.bin",
+   "debugmodeMixin-a03a0bee.js.bin",
+   "dictionaryManager.js.bin",
+   "mockThemeMixin-f0f78e14.js.bin",
+   "preferencesPage.js.bin",
+   "resetMixin-9e5aaabe.js.bin",
+   "services/settings.js.bin",
+   "setDictDownload.js.bin",
+   "setDictionary.js.bin",
+   "setDictionaryEnglish.js.bin",
+   "setPreferences.js.bin",
+   "speedTestMixin-96324d21.js.bin",
+   "storageMixin-2272ca7b.js.bin",
+   "systemCleanUp.js.bin",
+   "timeCorrection.js.bin",
+   "timeCorrectionApollo.js.bin"
+  ],
+  "getSoundPlayerManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "accentMixin-53921c14.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "volumeMixin-57386e26.js.bin"
+  ],
+  "getSystemInfoManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "aboutMixin-224de002.js.bin",
+   "appSystemMixin-b41ff4e6.js.bin",
+   "cleanupMixin-8bc7d06a.js.bin",
+   "closeScreenMixin-e4208acc.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legalMixin-3ea8c288.js.bin",
+   "multiline.js.bin",
+   "storageMixin-2272ca7b.js.bin",
+   "styleSelect.js.bin",
+   "systemInfoManager-7da3fe4d.js.bin"
+  ],
+  "getTelManager": [
+   "legalMixin-3ea8c288.js.bin",
+   "tel.js.bin",
+   "telManager-60673f31.js.bin"
+  ],
+  "getUploadLogManager": [
+   "aboutMixin-224de002.js.bin"
+  ],
+  "getUserCenterManager": [
+   "Vdictionary-7a3ce4d4.js.bin",
+   "index-96da07b8.js.bin",
+   "setDictionary.js.bin",
+   "userCenterManager-786a4f00.js.bin",
+   "userInfo-37016d8a.js.bin"
+  ],
+  "getVolumeManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "volumeMixin-57386e26.js.bin"
+  ],
+  "getWifiManager": [
+   "SettingManager-41d1e6fb.js.bin",
+   "aboutMixin-224de002.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "dictionaryManager.js.bin",
+   "index-96da07b8.js.bin",
+   "preferencesPage.js.bin",
+   "setDictDownload.js.bin",
+   "setPreferences.js.bin",
+   "styleSelect.js.bin",
+   "timeCorrection.js.bin",
+   "timeCorrectionApollo.js.bin",
+   "update.js.bin",
+   "wifi.js.bin",
+   "wifiManager-bb9a0645.js.bin"
+  ]
+ },
+ "service_literals_present": {
+  "systemInfo": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "appSystem.js.bin",
+   "appSystemApollo.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "closescreen.js.bin",
+   "closescreenApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "multiline.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "styleSelect.js.bin",
+   "systemInfoManager-7da3fe4d.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "batteryInfo": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "batteryInfoManager-ee35d945.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "homeModel.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "styleSelect.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "brightness": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "app.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "headSetInfo": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "styleSelect.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "soundPlayer": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "wifi": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "aboutMixin-224de002.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "app.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "dictionaryManager.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "preferencesPage.js.bin",
+   "setDictDownload.js.bin",
+   "setDictionary.js.bin",
+   "setPreferences.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "styleSelect.js.bin",
+   "timeCorrection.js.bin",
+   "timeCorrectionApollo.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin",
+   "wifiManager-bb9a0645.js.bin"
+  ],
+  "ota": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "bluetooth": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "styleSelect.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "resource": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "catResInfo.js.bin",
+   "catResInfoApollo.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "cleanupMixin-8bc7d06a.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "storageMixin-2272ca7b.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "volume": [
+   "SettingManager-41d1e6fb.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "app.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "bt.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "habit.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "setDictionary.js.bin",
+   "setPronunciation.js.bin",
+   "slide-38e7b030.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "update.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin",
+   "wifi.js.bin"
+  ],
+  "logmanager": [
+   "Vdictionary-7a3ce4d4.js.bin",
+   "accent-45861bbf.js.bin",
+   "accentApollo.js.bin",
+   "alarm.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "appSystem.js.bin",
+   "appSystemApollo.js.bin",
+   "brightness.js.bin",
+   "brightnessApollo.js.bin",
+   "buttonBinding.js.bin",
+   "buttonBindingEdit.js.bin",
+   "closescreen.js.bin",
+   "closescreenApollo.js.bin",
+   "dictionary-25f01055.js.bin",
+   "dictionaryManager.js.bin",
+   "homeModel.js.bin",
+   "index-96da07b8.js.bin",
+   "logManager-2eb961c4.js.bin",
+   "multiline.js.bin",
+   "preferencesPage.js.bin",
+   "setDictDownload.js.bin",
+   "setDictionary.js.bin",
+   "setDictionaryChinese.js.bin",
+   "setDictionaryEnglish.js.bin",
+   "setPreferences.js.bin",
+   "setPronunciation.js.bin",
+   "styleSelect.js.bin",
+   "userLoginPage.js.bin",
+   "volume.js.bin",
+   "volumeApollo.js.bin"
+  ],
+  "settings": [
+   "SettingsManager-635b89d6.js.bin",
+   "Vdictionary-7a3ce4d4.js.bin",
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "apolloIndex-862f7bf9.js.bin",
+   "app.js.bin",
+   "catEnv.js.bin",
+   "catEnvApollo.js.bin",
+   "catResInfo.js.bin",
+   "catResInfoApollo.js.bin",
+   "cleanup.js.bin",
+   "cleanupApollo.js.bin",
+   "closescreen.js.bin",
+   "closescreenApollo.js.bin",
+   "debugmode.js.bin",
+   "debugmodeApollo.js.bin",
+   "dictionaryManager.js.bin",
+   "mockTheme.js.bin",
+   "mockThemeApollo.js.bin",
+   "preferencesPage.js.bin",
+   "reset.js.bin",
+   "resetApollo.js.bin",
+   "services/settings.js.bin",
+   "setDictDownload.js.bin",
+   "setDictionary.js.bin",
+   "setDictionaryEnglish.js.bin",
+   "setPreferences.js.bin",
+   "speedTest.js.bin",
+   "speedTestApollo.js.bin",
+   "storage.js.bin",
+   "storageApollo.js.bin",
+   "systemCleanUp.js.bin",
+   "timeCorrection.js.bin",
+   "timeCorrectionApollo.js.bin"
+  ],
+  "uploadapplog": [
+   "about.js.bin",
+   "aboutApollo.js.bin",
+   "aboutMixin-224de002.js.bin"
+  ],
+  "userCenterCommon": [
+   "apolloIndex-862f7bf9.js.bin",
+   "userInfo-37016d8a.js.bin",
+   "userLoginPage.js.bin"
+  ],
+  "tel": [
+   "app.js.bin",
+   "index-96da07b8.js.bin",
+   "legal.js.bin",
+   "legalApollo.js.bin",
+   "tel.js.bin",
+   "telManager-60673f31.js.bin"
+  ],
+  "gsensor": [
+   "shake.js.bin"
+  ],
+  "pin": [
+   "homeModel.js.bin"
+  ]
+ }
+}

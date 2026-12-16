@@ -1,0 +1,937 @@
+
+===== uname =====
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+
+===== cpuinfo_filtered =====
+processor	: 0
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 1
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 2
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 3
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+
+===== soc0 =====
+
+===== cpu_present_online =====
+present: 0-3
+online: 0-3
+possible: 0-3
+
+===== cpufreq_policy0 =====
+affected_cpus: 0 1 2 3 
+cpuinfo_cur_freq: 408000 
+cpuinfo_max_freq: 1416000 
+cpuinfo_min_freq: 408000 
+cpuinfo_transition_latency: 95000 
+related_cpus: 0 1 2 3 
+scaling_available_frequencies: 408000 600000 816000 1008000 1200000 1416000  
+scaling_available_governors: ondemand userspace performance  
+scaling_cur_freq: 408000 
+scaling_driver: cpufreq-dt 
+scaling_governor: userspace 
+scaling_max_freq: 1416000 
+scaling_min_freq: 408000 
+scaling_setspeed: 408000 
+
+===== cpufreq_cpu0 =====
+affected_cpus: 0 1 2 3 
+cpuinfo_cur_freq: 408000 
+cpuinfo_max_freq: 1416000 
+cpuinfo_min_freq: 408000 
+cpuinfo_transition_latency: 95000 
+related_cpus: 0 1 2 3 
+scaling_available_frequencies: 408000 600000 816000 1008000 1200000 1416000  
+scaling_available_governors: ondemand userspace performance  
+scaling_cur_freq: 408000 
+scaling_driver: cpufreq-dt 
+scaling_governor: userspace 
+scaling_max_freq: 1416000 
+scaling_min_freq: 408000 
+scaling_setspeed: 408000 
+
+===== cpu_topology =====
+-- cpu0
+  core_cpus: 1
+  core_cpus_list: 0
+  core_id: 0
+  core_siblings: f
+  core_siblings_list: 0-3
+  die_cpus: 1
+  die_cpus_list: 0
+  die_id: -1
+  package_cpus: f
+  package_cpus_list: 0-3
+  physical_package_id: 0
+  thread_siblings: 1
+  thread_siblings_list: 0
+-- cpu1
+  core_cpus: 2
+  core_cpus_list: 1
+  core_id: 1
+  core_siblings: f
+  core_siblings_list: 0-3
+  die_cpus: 2
+  die_cpus_list: 1
+  die_id: -1
+  package_cpus: f
+  package_cpus_list: 0-3
+  physical_package_id: 0
+  thread_siblings: 2
+  thread_siblings_list: 1
+-- cpu2
+  core_cpus: 4
+  core_cpus_list: 2
+  core_id: 2
+  core_siblings: f
+  core_siblings_list: 0-3
+  die_cpus: 4
+  die_cpus_list: 2
+  die_id: -1
+  package_cpus: f
+  package_cpus_list: 0-3
+  physical_package_id: 0
+  thread_siblings: 4
+  thread_siblings_list: 2
+-- cpu3
+  core_cpus: 8
+  core_cpus_list: 3
+  core_id: 3
+  core_siblings: f
+  core_siblings_list: 0-3
+  die_cpus: 8
+  die_cpus_list: 3
+  die_id: -1
+  package_cpus: f
+  package_cpus_list: 0-3
+  physical_package_id: 0
+  thread_siblings: 8
+  thread_siblings_list: 3
+
+===== cpu_capacity =====
+cpu0 capacity: 1024
+cpu1 capacity: 1024
+cpu2 capacity: 1024
+cpu3 capacity: 1024
+
+===== cpuidle =====
+available_governors
+current_driver
+current_governor
+current_governor_ro
+driver
+state0
+state1
+
+===== cpu_cache =====
+
+===== dt_root =====
+model: Rockchip RK3562 ORANGE LP4 V10 Board 
+compatible: rockchip,rk3562-orange-v10 rockchip,rk3562 
+
+===== dt_chosen =====
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+===== dt_cpus =====
+#address-cells
+#size-cells
+cpu@0
+cpu@1
+cpu@2
+cpu@3
+idle-states
+name
+cpus/cpu@0/compatible:  61 72 6d 2c 63 6f 72 74 65 78 2d 61 35 33 20 
+cpus/cpu@1/compatible:  61 72 6d 2c 63 6f 72 74 65 78 2d 61 35 33 20 
+cpus/cpu@2/compatible:  61 72 6d 2c 63 6f 72 74 65 78 2d 61 35 33 20 
+cpus/cpu@3/compatible:  61 72 6d 2c 63 6f 72 74 65 78 2d 61 35 33 20 
+cpus/cpu@0/enable-method:  70 73 63 69 20 
+cpus/cpu@1/enable-method:  70 73 63 69 20 
+cpus/cpu@2/enable-method:  70 73 63 69 20 
+cpus/cpu@3/enable-method:  70 73 63 69 20 
+cpus/cpu@0/reg:  20 20 20 20 20 20 20 20 
+cpus/cpu@1/reg:  20 20 20 20 20 20 20 01 
+cpus/cpu@2/reg:  20 20 20 20 20 20 20 02 
+cpus/cpu@3/reg:  20 20 20 20 20 20 20 03 
+
+===== dt_compat_map =====
+
+===== dt_status =====
+gpu@ff320000 status: disabled 
+npu@ff300000 status: okay 
+dsi@ffb10000 status: okay 
+vop@ff400000 status: okay 
+rkvdec@ff340100 status: okay 
+rga@ff440000 status: okay 
+jpegd@ff450000 status: okay 
+isp@ff3f0000 status: okay 
+rkcif@ff3e0000 status: okay 
+memory status: (none)
+dmc status: okay 
+bus-soc status: (none)
+
+===== dt_bus_soc =====
+compatible
+name
+rockchip,busfreq-policy
+rockchip,soc-bus-table
+compatible: rockchip,rk3562-bus 
+name: bus-soc 
+rockchip,busfreq-policy: smc 
+rockchip,soc-bus-table:      <binary blob, elided>
+
+===== dt_compat_counts =====
+compatible_props=0
+
+===== devfreq =====
+-- dmc
+  cur_freq: 324000000 
+  min_freq: 324000000 
+  max_freq: 1272000000 
+  available_frequencies: 324000000 528000000 780000000 1272000000 
+  available_governors: rknpu_ondemand dmc_ondemand userspace performance simple_ondemand 
+  governor: userspace 
+  load: 
+  polling_interval: 50 
+  device: dmc
+-- ff300000.npu
+  cur_freq: 300000000 
+  min_freq: 300000000 
+  max_freq: 800000000 
+  available_frequencies: 300000000 400000000 500000000 600000000 700000000 800000000 
+  available_governors: rknpu_ondemand dmc_ondemand userspace performance simple_ondemand 
+  governor: rknpu_ondemand 
+  load: 100@300000000Hz 
+  polling_interval: 50 
+  device: ff300000.npu
+
+===== thermal =====
+thermal_zone0: type=soc-thermal temp=32500 policy=step_wise
+thermal_zone1: type=battery temp=32000 policy=step_wise
+cooling_device0: type=thermal-cpufreq-0 cur=0 max=5
+
+===== opp_debug =====
+cpu0
+cpu1
+cpu2
+cpu3
+opp_summary
+platform-dmc
+platform-ff300000.npu
+ device                rate(Hz)    target(uV)    min(uV)    max(uV)
+-------------------------------------------------------------------
+ platform-ff300000.npu
+                      300000000       825000      825000     1000000
+                      400000000       825000      825000     1000000
+                      500000000       825000      825000     1000000
+                      600000000       825000      825000     1000000
+                      700000000       850000      850000     1000000
+                      800000000       900000      900000     1000000
+ platform-dmc
+                      324000000       850000      850000      850000
+                      528000000       850000      850000      850000
+                      780000000       850000      850000      850000
+                     1272000000       850000      850000      850000
+ cpu0
+                      408000000       825000      825000     1150000
+                      600000000       825000      825000     1150000
+                      816000000       825000      825000     1150000
+                     1008000000       850000      850000     1150000
+                     1200000000       925000      925000     1150000
+                     1416000000      1000000     1000000     1150000
+
+===== platform_devices_drivers =====
+10f000.scmi-shmem -> none
+110000.ramoops -> ramoops
+adb_mtp_notify -> youdao,usb_device_notify
+adc-keys -> adc_keys
+alarmtimer.0.auto -> alarmtimer
+arm-pmu -> none
+backlight -> pwm-backlight
+bus-soc -> rockchip,bus
+charge-animation -> none
+clocks -> none
+cpufreq-dt -> cpufreq-dt
+cpuinfo -> rockchip-cpuinfo
+csi2-dphy0 -> rockchip-csi2-dphy
+csi2-dphy3 -> rockchip-csi2-dphy
+display-subsystem -> rockchip-drm
+dmabuf -> none
+dmc -> rockchip-dmc
+fe500000.usb -> dwc3
+fed90000.debug -> none
+fee03800.qos -> none
+fee10000.qos -> none
+fee10100.qos -> none
+fee10200.qos -> none
+fee10300.qos -> none
+fee10400.qos -> none
+fee20000.qos -> none
+fee20100.qos -> none
+fee30000.qos -> none
+fee40000.qos -> none
+fee50000.qos -> none
+fee60000.qos -> none
+fee70000.qos -> none
+fee70100.qos -> none
+fee80000.qos -> none
+fee90000.qos -> none
+fee90100.qos -> none
+fee90200.qos -> none
+feea0000.qos -> none
+feea0100.qos -> none
+feeb0000.qos -> none
+feeb0100.qos -> none
+feeb0200.qos -> none
+feeb0300.qos -> none
+feeb0400.qos -> none
+feeb0500.qos -> none
+feeb0600.qos -> none
+feeb0700.qos -> none
+feeb0800.qos -> none
+ff010000.syscon -> none
+ff010000.syscon:reboot-mode -> syscon-reboot-mode
+ff030000.syscon -> none
+ff040000.syscon -> none
+ff040070.mclkout-sai0 -> rockchip-clk-out
+ff040070.mclkout-sai1 -> rockchip-clk-out
+ff040070.mclkout-sai2 -> rockchip-clk-out
+ff060000.syscon -> none
+ff090000.syscon -> none
+ff098000.syscon -> none
+ff100324.aclk_vepu -> clock-link
+ff100324.hclk_vepu -> clock-link
+ff100328.aclk_vdpu -> clock-link
+ff10032c.aclk_vi_isp -> clock-link
+ff100334.aclk_vo -> clock-link
+ff100338.aclk_rga_jdec -> clock-link
+ff200000.i2c -> rk3x-i2c
+ff230030.pwm -> rockchip-pwm
+ff258000.power-management -> none
+ff258000.power-management:power-controller -> rockchip-pm-domain
+ff260000.gpio -> rockchip-gpio
+ff300000.npu -> RKNPU
+ff30a000.iommu -> rk_iommu
+ff340100.rkvdec -> mpp_rkvdec2
+ff340800.iommu -> rk_iommu
+ff380000.mipi0-csi2-hw -> rockchip-mipi-csi2-hw
+ff390000.mipi1-csi2-hw -> rockchip-mipi-csi2-hw
+ff3a0000.mipi2-csi2-hw -> rockchip-mipi-csi2-hw
+ff3b0000.mipi3-csi2-hw -> rockchip-mipi-csi2-hw
+ff3c0000.csi2-dphy0-hw -> rockchip-csi2-dphy-hw
+ff3d0000.csi2-dphy1-hw -> rockchip-csi2-dphy-hw
+ff3e0000.rkcif -> rkcifhw
+ff3f0000.isp -> rkisp_hw
+ff400000.vop -> rockchip-vop2
+ff407e00.iommu -> rk_iommu
+ff440000.rga -> rga2
+ff440f00.iommu -> rk_iommu
+ff450000.jpegd -> mpp_jpgdec
+ff450480.iommu -> rk_iommu
+ff4c0000.dfi -> rockchip-dfi
+ff620000.gpio -> rockchip-gpio
+ff630000.gpio -> rockchip-gpio
+ff670000.serial -> dw-apb-uart
+ff730000.saradc -> rockchip-saradc
+ff740000.usb2-phy -> rockchip-usb2phy
+ff800000.sai -> rockchip-sai
+ff830000.pdm -> rockchip-pdm
+ff870000.mmc -> sdhci-dwcmshc
+ff890000.mmc -> dwmmc_rockchip
+ff8e0000.rng -> rockchip-rng
+ff930000.otp -> rockchip-otp
+ff9a0000.dma-controller -> none
+ffa00000.i2c -> rk3x-i2c
+ffa10000.i2c -> rk3x-i2c
+ffa40000.i2c -> rk3x-i2c
+ffa50000.timer -> none
+ffa60000.watchdog -> dw_wdt
+ffa70000.tsadc -> rockchip-thermal
+ffac0000.gpio -> rockchip-gpio
+ffad0000.gpio -> rockchip-gpio
+ffb10000.dsi -> dw-mipi-dsi-rockchip
+ffb20000.phy -> inno-dsidphy
+fiq-debugger -> rk-fiq-debugger
+fiq_debugger.0 -> fiq_debugger
+firmware:scmi -> arm-scmi
+led_control -> led_control
+mipi0-csi2 -> rockchip-mipi-csi2
+mipi2-csi2 -> rockchip-mipi-csi2
+mpp-srv -> mpp_service
+pinctrl -> rockchip-pinctrl
+psci -> psci-cpuidle-domain
+psci-cpuidle -> psci-cpuidle
+reg-dummy -> reg-dummy
+regulatory.0 -> none
+rk805-pinctrl -> rk805-pinctrl
+rk805-pwrkey -> rk805-pwrkey
+rk808-clkout -> rk808-clkout
+rk808-regulator -> rk808-regulator
+rk808-rtc -> rk808-rtc
+rk817-battery -> rk817-battery
+rk817-charger -> rk817-charger
+rk817-codec -> rk817-codec
+rk817-sound -> asoc-simple-card
+rkcif-mipi-lvds -> rkcif
+rkcif-mipi-lvds-sditf -> rkcif_sditf
+rkcif-mipi-lvds2 -> rkcif
+rkcif-mipi-lvds2-sditf -> rkcif_sditf
+rkisp-vir0 -> rkisp
+rkisp-vir1 -> rkisp
+rockchip-suspend -> rockchip-pm
+rockchip-system-monitor -> rockchip-system-monitor
+serial8250 -> serial8250
+snd-soc-dummy -> snd-soc-dummy
+timer -> none
+usbdrd -> dwc3-of-simple
+vcc-sys -> reg-fixed-voltage
+vcc_af_2v8 -> reg-fixed-voltage
+wireless-bluetooth -> rfkill_bt
+wireless-wlan -> wlan-platdata
+
+===== platform_drivers =====
+RKNPU
+adc_keys
+alarmtimer
+arm-scmi
+asoc-simple-card
+clock-link
+cpufreq-dt
+dw-apb-uart
+dw-mipi-dsi-rockchip
+dw_mmc
+dw_wdt
+dwc3
+dwc3-of-simple
+dwmmc_rockchip
+fiq_debugger
+flash-led-gpio
+gpio-clk
+gpio-keys
+gpio-keys-polled
+gpio-regulator
+inno-dsidphy
+led_control
+mpp_jpgdec
+mpp_rkvdec2
+mpp_service
+mpp_vdpu2
+of_fixed_clk
+of_fixed_factor_clk
+psci-cpuidle
+psci-cpuidle-domain
+pwm-backlight
+pwm-regulator
+pwrseq_simple
+ramoops
+reg-dummy
+reg-fixed-voltage
+rfkill_bt
+rga2
+rga3_core0
+rga3_core1
+rk-fiq-debugger
+rk-multicodecs
+rk3x-i2c
+rk805-pinctrl
+rk805-pwrkey
+rk808-clkout
+rk808-regulator
+rk808-rtc
+rk817-battery
+rk817-charger
+rk817-codec
+rk_iommu
+rkcif
+rkcif_sditf
+rkcifhw
+rkisp
+rkisp_hw
+rockchip,bus
+rockchip-clk-out
+rockchip-cpuinfo
+rockchip-csi2-dphy
+rockchip-csi2-dphy-hw
+rockchip-dfi
+rockchip-dmc
+rockchip-drm
+rockchip-edp-phy-grf
+rockchip-gpio
+rockchip-mipi-csi2
+rockchip-mipi-csi2-hw
+rockchip-mipi-dphy-rx
+rockchip-otp
+rockchip-pdm
+rockchip-pinctrl
+rockchip-pm
+rockchip-pm-domain
+rockchip-pwm
+rockchip-rng
+rockchip-sai
+rockchip-saradc
+rockchip-system-monitor
+rockchip-thermal
+rockchip-usb2phy
+rockchip-vop2
+rockchip_headset
+sdhci-arasan
+sdhci-dwcmshc
+serial8250
+snd-soc-dummy
+soc-audio
+sram
+syscon
+syscon-reboot-mode
+wlan-platdata
+xhci-hcd
+youdao,usb_device_notify
+
+===== i2c_devices =====
+0-0020 name=rk817 driver=rk808
+0-0021 name=husb320 driver=husb320
+0-0026 name=gs_mir3da driver=mir3da
+1-001a name=hyn_ts driver=hyn_ts
+2-000c name=dw9714 driver=dw9714
+2-0037 name=gc05a2 driver=gc05a2
+5-0030 name=sc2356 driver=sc2356
+i2c-0 name=rk3x-i2c driver=
+i2c-1 name=rk3x-i2c driver=
+i2c-2 name=rk3x-i2c driver=
+i2c-5 name=rk3x-i2c driver=
+
+===== i2c_adapters =====
+i2c-0 name=rk3x-i2c base= 00 00 00 00 ff 20 00 00 00 00 00 00 00 00 10 00
+i2c-1 name=rk3x-i2c base= 00 00 00 00 ff a0 00 00 00 00 00 00 00 00 10 00
+i2c-2 name=rk3x-i2c base= 00 00 00 00 ff a1 00 00 00 00 00 00 00 00 10 00
+i2c-5 name=rk3x-i2c base= 00 00 00 00 ff a4 00 00 00 00 00 00 00 00 10 00
+
+===== spi_devices =====
+* modalias= driver=
+
+===== mmc =====
+-- mmc0
+  of_node=../../../firmware/devicetree/base/mmc@ff870000
+-- mmc1
+  of_node=../../../firmware/devicetree/base/mmc@ff890000
+
+===== clocks =====
+                                 enable  prepare  protect                                duty
+   clock                          count    count    count        rate   accuracy phase  cycle
+---------------------------------------------------------------------------------------------
+total_clk_rows=383
+ scmi_clk_ddr                         0        0        0   324000000          0     0  50000
+ scmi_clk_npu                         1        2        0   300000000          0     0  50000
+ scmi_clk_gpu                         0        0        0   500000000          0     0  50000
+ scmi_clk_cpu                         0        0        0   408000000          0     0  50000
+    aclk_core_pre                     0        0        0   204000000          0     0  50000
+    pclk_dbg_pre                      0        0        0   136000000          0     0  50000
+       pclk_dbg_daplite               0        0        0   136000000          0     0  50000
+    clk_pmu1_uart0                    1        1        0    24000000          0     0  50000
+       sclk_pmu1_uart0                1        1        0    24000000          0     0  50000
+    clk_pmu0_i2c0                     0        1        0    24000000          0     0  50000
+    clk_usb2phy_xin24m                1        1        0    24000000          0     0  50000
+       clk_usb2phy_ref                2        2        0    24000000          0     0  50000
+          usb480m_phy                 1        1        0   480000000          0     0  50000
+    clk_ddr_fail_safe                 0        0        0    24000000          0     0  50000
+    clk_usb3otg_ref                   1        1        0    24000000          0     0  50000
+    clk_usb3otg_suspend               1        1        0    24000000          0     0  50000
+    clk_uart9                         0        0        0    24000000          0     0  50000
+       sclk_uart9                     0        0        0    24000000          0     0  50000
+    clk_uart8                         0        0        0    24000000          0     0  50000
+       sclk_uart8                     0        0        0    24000000          0     0  50000
+    clk_uart7                         0        0        0    24000000          0     0  50000
+       sclk_uart7                     0        0        0    24000000          0     0  50000
+    clk_uart6                         0        0        0    24000000          0     0  50000
+       sclk_uart6                     0        0        0    24000000          0     0  50000
+    clk_uart5                         0        0        0    24000000          0     0  50000
+       sclk_uart5                     0        0        0    24000000          0     0  50000
+    clk_uart4                         0        0        0    24000000          0     0  50000
+       sclk_uart4                     0        0        0    24000000          0     0  50000
+    clk_uart3                         0        0        0    24000000          0     0  50000
+       sclk_uart3                     0        0        0    24000000          0     0  50000
+       clk_uart3_frac                 0        0        0     2560000          0     0  50000
+    clk_uart2                         0        0        0    24000000          0     0  50000
+       sclk_uart2                     0        0        0    24000000          0     0  50000
+    clk_uart1                         1        1        0    24000000          0     0  50000
+       sclk_uart1                     1        1        0    24000000          0     0  50000
+    tmclk_emmc                        1        1        0    24000000          0     0  50000
+    cclk_sdmmc0                       0        0        0      400000          0     0  50000
+       sdmmc0_sample                  0        0        0      200000          0     0  50000
+       sdmmc0_drv                     0        0        0      200000          0   180  50000
+    tmclk_ddr_mon                     0        0        0    24000000          0     0  50000
+          cclk_sdmmc1                 1        1        0   100000000          0     0  50000
+             sdmmc1_sample            0        0        0    50000000          0    21  50000
+             sdmmc1_drv               0        0        0    50000000          0    90  50000
+          cclk_emmc                   1        1        0   200000000          0     0  50000
+          bclk_emmc                   1        1        0   200000000          0     0  50000
+          aclk_vi                     2        2        0   500000000          0     0  50000
+             aclk_vi_isp              4        5        0   500000000          0     0  50000
+                hclk_vi               3        4        0   250000000          0     0  50000
+                   hclk_vicap         1        2        0   250000000          0     0  50000
+                   hclk_isp           1        2        0   250000000          0     0  50000
+                pclk_vi               3        3        0   100000000          0     0  50000
+                   pclk_csiphy1       1        1        0   100000000          0     0  50000
+                   pclk_csiphy0       1        1        0   100000000          0     0  50000
+                   pclk_csihost3       0        0        0   100000000          0     0  50000
+                   pclk_csihost2       0        0        0   100000000          0     0  50000
+                   pclk_csihost1       0        0        0   100000000          0     0  50000
+                   pclk_csihost0       1        1        0   100000000          0     0  50000
+                aclk_isp              1        2        0   500000000          0     0  50000
+                aclk_vicap            1        2        0   500000000          0     0  50000
+          clk_pmu1_uart0_src          0        0        0  1000000000          0     0  50000
+             clk_pmu1_uart0_frac       0        0        0    64000000          0     0  50000
+             clk_pmu1_spi0            0        0        0   200000000          0     0  50000
+             busclk_pdpmu0            4        6        0   100000000          0     0  50000
+                pclk_pmu1_mailbox       0        0        0   100000000          0     0  50000
+                pclk_pmu1_wdtns       0        0        0   100000000          0     0  50000
+                pclk_pmu1_pwm0        0        1        0   100000000          0     0  50000
+                pclk_pmu1_spi0        0        0        0   100000000          0     0  50000
+                pclk_pmu1_uart0       1        1        0   100000000          0     0  50000
+                hclk_pmu1_mem         0        0        0   100000000          0     0  50000
+                pclk_pmu1_cru         0        0        0   100000000          0     0  50000
+                pclk_pmu0_i2c0        0        1        0   100000000          0     0  50000
+                pclk_pmu0_scrkeygen       0        0        0   100000000          0     0  50000
+                pclk_pmu0_sgrf        0        0        0   100000000          0     0  50000
+                pclk_pmu0_grf         0        0        0   100000000          0     0  50000
+                pclk_pmu0_gpio0       1        1        0   100000000          0     0  50000
+                pclk_ioc_pmuio        1        1        0   100000000          0     0  50000
+                pclk_pmu0_pvtm        0        0        0   100000000          0     0  50000
+                pclk_pmu0_hp_timer       0        0        0   100000000          0     0  50000
+                pclk_pmu0_pmu         0        0        0   100000000          0     0  50000
+                pclk_pmu0_cru         0        0        0   100000000          0     0  50000
+          clk_gpu_pre                 0        0        0   500000000          0     0  50000
+             clk_gpu                  0        0        0   500000000          0     0  50000
+             aclk_gpu_pre             0        0        0   500000000          0     0  50000
+          aclk_top                    1        1        0   500000000          0     0  50000
+          dclk_vop1                   0        0        0   250000000          0     0  50000
+          clk_isp                     1        2        0   297000000          0     0  50000
+          dclk_vop                    0        1        0    31263158          0     0  50000
+          aclk_vo_pre                 1        1        0   396000000          0     0  50000
+             aclk_vo                  1        3        0   396000000          0     0  50000
+                hclk_vo_pre           0        1        0   198000000          0     0  50000
+                   hclk_vop           0        2        0   198000000          0     0  50000
+                aclk_vop              0        2        0   396000000          0     0  50000
+          aclk_vepu_pre               0        0        0   297000000          0     0  50000
+             aclk_vepu                0        0        0   297000000          0     0  50000
+                hclk_vepu_pre         0        0        0   148500000          0     0  50000
+                   hclk_vepu          0        0        0   148500000          0     0  50000
+                      hclk_rkvenc       0        0        0   148500000          0     0  50000
+                aclk_rkvenc           0        0        0   297000000          0     0  50000
+          clk_rkvdec_hevc_ca          0        3        0   396000000          0     0  50000
+          aclk_vdpu_pre               0        1        0   198000000          0     0  50000
+             aclk_vdpu                0        2        0   198000000          0     0  50000
+                hclk_vdpu_pre         0        1        0    99000000          0     0  50000
+                   hclk_rkvdec        0        3        0    99000000          0     0  50000
+                aclk_rkvdec           0        3        0   198000000          0     0  50000
+          clk_rga_core                0        1        0   396000000          0     0  50000
+          aclk_rga_pre                0        1        0   396000000          0     0  50000
+             aclk_rga_jdec            0        3        0   396000000          0     0  50000
+                hclk_rga_pre          0        2        0   198000000          0     0  50000
+                   hclk_jdec          0        3        0   198000000          0     0  50000
+                   hclk_rga           0        3        0   198000000          0     0  50000
+                aclk_rga              0        3        0   396000000          0     0  50000
+                aclk_jdec             0        3        0   396000000          0     0  50000
+          aclk_php                    2        2        0   297000000          0     0  50000
+             aclk_usb3otg             1        1        0   297000000          0     0  50000
+             aclk_pcie20_dbi          0        0        0   297000000          0     0  50000
+             aclk_pcie20_slv          0        0        0   297000000          0     0  50000
+             aclk_pcie20_mst          0        0        0   297000000          0     0  50000
+             pclk_php                 1        1        0    99000000          0     0  50000
+                pclk_pcie20           0        0        0    99000000          0     0  50000
+          clk_uart9_src               0        0        0   594000000          0     0  50000
+             clk_uart9_frac           0        0        0    63360000          0     0  50000
+          clk_uart8_src               0        0        0   594000000          0     0  50000
+             clk_uart8_frac           0        0        0    63360000          0     0  50000
+          clk_uart7_src               0        0        0   594000000          0     0  50000
+             clk_uart7_frac           0        0        0    63360000          0     0  50000
+          clk_uart6_src               0        0        0   594000000          0     0  50000
+             clk_uart6_frac           0        0        0    63360000          0     0  50000
+          clk_uart5_src               0        0        0   594000000          0     0  50000
+             clk_uart5_frac           0        0        0    63360000          0     0  50000
+          clk_uart4_src               0        0        0   594000000          0     0  50000
+             clk_uart4_frac           0        0        0    63360000          0     0  50000
+          clk_uart3_src               0        0        0   594000000          0     0  50000
+          clk_uart2_src               0        0        0   594000000          0     0  50000
+             clk_uart2_frac           0        0        0    63360000          0     0  50000
+          clk_uart1_src               0        0        0   594000000          0     0  50000
+             clk_uart1_frac           0        0        0    63360000          0     0  50000
+          sclk_sfc                    0        0        0   198000000          0     0  50000
+          pclk_peri                   7        7        0    99000000          0     0  50000
+             pclk_peri_gpio2          1        1        0    99000000          0     0  50000
+             pclk_peri_gpio1          1        1        0    99000000          0     0  50000
+             pclk_ioc_vccio234        1        1        0    99000000          0     0  50000
+             pclk_saradc              1        1        0    99000000          0     0  50000
+             pclk_pipephy             0        0        0    99000000          0     0  50000
+             pclk_usb2phy             1        1        0    99000000          0     0  50000
+             pclk_otpphy              0        0        0    99000000          0     0  50000
+             pclk_otpc_s              0        0        0    99000000          0     0  50000
+             pclk_otpc_ns             0        0        0    99000000          0     0  50000
+             pclk_peri_grf            0        0        0    99000000          0     0  50000
+             pclk_peri_wdt            0        0        0    99000000          0     0  50000
+             pclk_can1                0        0        0    99000000          0     0  50000
+             pclk_can0                0        0        0    99000000          0     0  50000
+             pclk_pwm3_peri           0        0        0    99000000          0     0  50000
+             pclk_pwm2_peri           0        0        0    99000000          0     0  50000
+             pclk_pwm1_peri           0        0        0    99000000          0     0  50000
+             pclk_uart9               0        0        0    99000000          0     0  50000
+             pclk_uart8               0        0        0    99000000          0     0  50000
+             pclk_uart7               0        0        0    99000000          0     0  50000
+             pclk_uart6               0        0        0    99000000          0     0  50000
+             pclk_uart5               0        0        0    99000000          0     0  50000
+             pclk_uart4               0        0        0    99000000          0     0  50000
+
+===== interrupts =====
+           CPU0       CPU1       CPU2       CPU3       
+ 11:     900551     805213     867239     775803     GICv2  30 Level     arch_timer
+ 14:     270057     430275     335985     347738     GICv2  77 Level     rk_timer
+ 19:         11          0          0          0     GICv2 150 Level     dmc
+ 20:     180531          0          0          0     GICv2  44 Level     ff200000.i2c
+ 23:          0          0          0          0     GICv2 151 Level     ff30a000.iommu, ff300000.npu
+ 24:          0          0          0          0     GICv2 154 Level     ff340100.rkvdec
+ 25:          0          0          0          0     GICv2 155 Level     ff340800.iommu
+ 26:          0          0          0          0     GICv2 114 Level     rockchip-mipi-csi2-hw
+ 27:          0          0          0          0     GICv2 115 Level     rockchip-mipi-csi2-hw
+ 28:          0          0          0          0     GICv2 116 Level     rockchip-mipi-csi2-hw
+ 29:          0          0          0          0     GICv2 117 Level     rockchip-mipi-csi2-hw
+ 30:          0          0          0          0     GICv2 118 Level     rockchip-mipi-csi2-hw
+ 31:          0          0          0          0     GICv2 119 Level     rockchip-mipi-csi2-hw
+ 32:          0          0          0          0     GICv2  60 Level     rockchip-mipi-csi2-hw
+ 33:          0          0          0          0     GICv2  61 Level     rockchip-mipi-csi2-hw
+ 34:       1121          0          0          0     GICv2 131 Level     rkcifhw
+ 35:          0          0          0          0     GICv2 120 Level     rkisp_hw
+ 36:        522          0          0          0     GICv2 121 Level     rkisp_hw
+ 37:       1110          0          0          0     GICv2 122 Level     rkisp_hw
+ 38:      53116          0          0          0     GICv2 167 Level     ff407e00.iommu, ff400000.vop
+ 39:        516          0          0          0     GICv2 158 Level     ff440f00.iommu, rga2
+ 40:          0          0          0          0     GICv2 153 Level     ff450000.jpegd
+ 41:          0          0          0          0     GICv2 152 Level     ff450480.iommu
+ 42:        102          0          0          0     GICv2  63 Level     ttyS1
+ 43:     141700          0          0          0     GICv2  72 Level     ff730000.saradc
+ 44:          0          0          0          0     GICv2 110 Level     sai
+ 45:     256803          0          0          0     GICv2  95 Level     mmc0
+ 46:   47746876          0          0          0     GICv2  89 Level     dw-mci
+ 48:        132          0          0          0     GICv2 143 Level     ff990000.dma-controller
+ 49:          0          0          0          0     GICv2 142 Level     ff990000.dma-controller
+ 51:      10605          0          0          0     GICv2  45 Level     ffa00000.i2c
+ 52:       7441          0          0          0     GICv2  46 Level     ffa10000.i2c
+ 53:        628          0          0          0     GICv2  49 Level     ffa40000.i2c
+ 54:          0          0          0          0     GICv2 134 Edge      ffa60000.watchdog
+ 55:          0          0          0          0     GICv2 157 Level     rockchip_thermal
+ 62:          0          0          0          0     GICv2 274 Edge      debug-signal
+ 63:          0          0          0          0     GICv2  62 Level     debug
+ 64:         35          0          0          0  rockchip_gpio_irq   3 Level     rk817
+ 65:          0          0         16          0     rk817   0 Edge      rk805_pwrkey_fall
+ 66:          0          0         16          0     rk817   1 Edge      rk805_pwrkey_rise
+ 70:          0          0          0          0     rk817   5 Edge      RTC alarm
+ 73:          0          0          2          0     rk817   8 Edge      rk817_plug_in
+ 74:          0          0          1          0     rk817   9 Edge      rk817_plug_out
+ 89:          0          0          0          0     GICv2 187 Level     rockchip_usb2phy_ls
+ 90:          2          0          0          0     GICv2 185 Level     rockchip_usb2phy_bvalid
+ 91:          0          0          0          0     GICv2 186 Level     rockchip_usb2phy_id
+ 92:          0          0          0          0     GICv2 188 Level     rockchip_usb2phy_ls
+ 93:          0          0          0          0  rockchip_gpio_irq   8 Level     left_input
+ 94:          1          0          0          0  rockchip_gpio_irq   6 Level     right_input
+ 95:       3038          0          0          0  rockchip_gpio_irq  13 Edge      Hynitron Touch Int
+ 98:          5          0          0          0  rockchip_gpio_irq   0 Edge      husb320_int_gpio
+ 99:          0          0          0          0     GICv2 181 Level     dwc3
+100:          0          0          0          0  rockchip_gpio_irq   5 Edge      gsensor-irq
+IPI0:   8373474   21713490    8936253   23239097       Rescheduling interrupts
+IPI1:   1230846     388482      58445     367879       Function call interrupts
+IPI2:         0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0       CPU stop (for crash dump) interrupts
+IPI4:     53074      84094      69355      77285       Timer broadcast interrupts
+IPI5:     47955      27642      44320      45975       IRQ work interrupts
+IPI6:         0          0          0          0       CPU wake-up interrupts
+Err:          0
+
+===== iomem =====
+00000000-0010ffff : reserved
+00110000-3fffffff : System RAM
+  00110000-001effff : reserved
+  00208000-00217fff : reserved
+  00308000-00a27fff : Kernel code
+  00a28000-00b47fff : reserved
+  00b48000-00d77fff : Kernel data
+  09000000-0fffffff : reserved
+  3db80000-3fbfffff : reserved
+  3fc44000-3fd44fff : reserved
+  3fd45000-3fd98fff : reserved
+  3fd9b000-3fd9bfff : reserved
+  3fd9c000-3fd9cfff : reserved
+  3fd9d000-3fdadfff : reserved
+  3fdae000-3fdfcfff : reserved
+  3fdfd000-3fffffff : reserved
+fe50c100-fe8fffff : fe500000.usb usb@fe500000
+ff200000-ff200fff : ff200000.i2c i2c@ff200000
+ff260000-ff2600ff : ff260000.gpio gpio@ff260000
+ff30a000-ff30a03f : ff30a000.iommu iommu@ff30a000
+ff340800-ff34083f : ff340800.iommu iommu@ff340800
+ff340900-ff34093f : ff340800.iommu iommu@ff340800
+ff380000-ff38ffff : ff380000.mipi0-csi2-hw csihost_regs
+ff390000-ff39ffff : ff390000.mipi1-csi2-hw csihost_regs
+ff3a0000-ff3affff : ff3a0000.mipi2-csi2-hw csihost_regs
+ff3b0000-ff3bffff : ff3b0000.mipi3-csi2-hw csihost_regs
+ff3c0000-ff3cffff : ff3c0000.csi2-dphy0-hw csi2-dphy0-hw@ff3c0000
+ff3d0000-ff3dffff : ff3d0000.csi2-dphy1-hw csi2-dphy1-hw@ff3d0000
+ff3e0000-ff3e07ff : ff3e0000.rkcif cif_regs
+ff3f0000-ff3f7eff : ff3f0000.isp isp@ff3f0000
+ff400000-ff401fff : ff400000.vop regs
+ff405000-ff405fff : ff400000.vop gamma_lut
+ff407e00-ff407eff : ff407e00.iommu iommu@ff407e00
+ff440f00-ff440fff : ff440f00.iommu iommu@ff440f00
+ff450480-ff4504bf : ff450480.iommu iommu@ff450480
+ff4c0000-ff4c03ff : ff4c0000.dfi dfi@ff4c0000
+ff620000-ff6200ff : ff620000.gpio gpio@ff620000
+ff630000-ff6300ff : ff630000.gpio gpio@ff630000
+ff670000-ff67001f : serial
+ff730000-ff7300ff : ff730000.saradc saradc@ff730000
+ff740000-ff74ffff : ff740000.usb2-phy usb2-phy@ff740000
+ff800000-ff800fff : ff800000.sai sai@ff800000
+ff830000-ff830fff : ff830000.pdm pdm@ff830000
+ff870000-ff87ffff : ff870000.mmc mmc@ff870000
+ff890000-ff89ffff : ff890000.mmc mmc@ff890000
+ff8e0000-ff8e01ff : ff8e0000.rng rng@ff8e0000
+ff930000-ff933fff : ff930000.otp otp@ff930000
+ff990000-ff993fff : dma-controller@ff990000
+  ff990000-ff993fff : ff990000.dma-controller dma-controller@ff990000
+ffa00000-ffa00fff : ffa00000.i2c i2c@ffa00000
+ffa10000-ffa10fff : ffa10000.i2c i2c@ffa10000
+ffa40000-ffa40fff : ffa40000.i2c i2c@ffa40000
+ffa60000-ffa600ff : ffa60000.watchdog watchdog@ffa60000
+ffa70000-ffa703ff : ffa70000.tsadc tsadc@ffa70000
+ffac0000-ffac00ff : ffac0000.gpio gpio@ffac0000
+ffad0000-ffad00ff : ffad0000.gpio gpio@ffad0000
+ffb10000-ffb1ffff : ffb10000.dsi dsi@ffb10000
+ffb20000-ffb2ffff : ffb20000.phy phy
+
+===== nvidia_npu =====
+devfreq
+driver
+driver_override
+drm
+iommu
+iommu_group
+modalias
+of_node
+power
+subsystem
+supplier:i2c:0-0020
+supplier:platform:ff258000.power-management:power-controller
+supplier:platform:ff30a000.iommu
+supplier:platform:firmware:scmi
+supplier:regulator:regulator.4
+uevent
+driver=RKNPU
+/dev/dri:
+card0
+card1
+renderD128
+renderD129
+delayms
+freq
+load
+power
+reset
+version
+volt
+
+===== gpu =====
+driver=
+total 0
+crw-rw---- 1 root root 226,   0 Dec 15 22:22 card0
+crw-rw---- 1 root root 226,   1 Dec 15 22:22 card1
+crw-rw---- 1 root root 226, 128 Dec 15 22:22 renderD128
+crw-rw---- 1 root root 226, 129 Dec 15 22:22 renderD129
+-- /sys/kernel/debug/dri/0/name
+rockchip dev=display-subsystem unique=display-subsystem
+-- /sys/kernel/debug/dri/0/clients
+             command   pid dev master a   uid      magic
+             miniapp   222   0   y    y     0          0
+0
+1
+128
+129
+
+===== pm_genpd =====
+-- /sys/kernel/debug/pm_genpd/pm_genpd_summary
+domain                          status          children
+    /device                                             runtime status
+----------------------------------------------------------------------
+php                             on              
+    /devices/platform/usbdrd/fe500000.usb               active
+rga                             off-0           
+    /devices/platform/ff440f00.iommu                    suspended
+    /devices/platform/ff450480.iommu                    suspended
+    /devices/platform/ff440000.rga                      suspended
+    /devices/platform/ff450000.jpegd                    suspended
+vo                              off-0           rga
+    /devices/platform/ff400000.vop                      suspended
+vepu                            off-0           
+vi                              on              vepu
+    /devices/platform/ff3e0000.rkcif                    active
+    /devices/platform/ff3f0000.isp                      active
+vdpu                            off-0           
+    /devices/platform/ff340800.iommu                    suspended
+    /devices/platform/ff340100.rkvdec                   suspended
+npu                             on              
+    /devices/platform/ff30a000.iommu                    active
+    /devices/platform/ff300000.npu                      active
+gpu                             off-0           
+gpu
+npu
+php
+pm_genpd_summary
+rga
+vdpu
+vepu
+vi
+vo
+
+===== modules_count =====
+42
+fake_keys gs_da267 dio4480 rk_vcodec hci_uart usb_device_notify xhci_plat_hcd xhci_hcd uvcvideo usbmon usbhid dwc3_of_simple dwc3 gspca_main usb_f_uvc usb_f_mtp snd_usb_audio snd_usbmidi_lib snd_seq_midi snd_seq_midi_event snd_rawmidi snd_hwdep tcpc_husb320_cc tcpci_core_cc roles typec_displayport usb_f_fs libcomposite udc_core usbcore rfcomm bluetooth typec bes2600 mac80211 libarc4 cfg80211 rfkill_rk rfkill hynitron_touch dw9714 gc05a2 
+
+===== builtin_drivers =====
+RKNPU adc_keys alarmtimer arm-scmi asoc-simple-card clock-link cpufreq-dt dw-apb-uart dw-mipi-dsi-rockchip dw_mmc dw_wdt dwc3 dwc3-of-simple dwmmc_rockchip fiq_debugger flash-led-gpio gpio-clk gpio-keys gpio-keys-polled gpio-regulator inno-dsidphy led_control mpp_jpgdec mpp_rkvdec2 mpp_service mpp_vdpu2 of_fixed_clk of_fixed_factor_clk psci-cpuidle psci-cpuidle-domain pwm-backlight pwm-regulator pwrseq_simple ramoops reg-dummy reg-fixed-voltage rfkill_bt rga2 rga3_core0 rga3_core1 rk-fiq-debugger rk-multicodecs rk3x-i2c rk805-pinctrl rk805-pwrkey rk808-clkout rk808-regulator rk808-rtc rk817-battery rk817-charger rk817-codec rk_iommu rkcif rkcif_sditf rkcifhw rkisp rkisp_hw rockchip,bus rockchip-clk-out rockchip-cpuinfo rockchip-csi2-dphy rockchip-csi2-dphy-hw rockchip-dfi rockchip-dmc rockchip-drm rockchip-edp-phy-grf rockchip-gpio rockchip-mipi-csi2 rockchip-mipi-csi2-hw rockchip-mipi-dphy-rx rockchip-otp rockchip-pdm rockchip-pinctrl rockchip-pm rockchip-pm-domain rockchip-pwm rockchip-rng rockchip-sai rockchip-saradc rockchip-system-monitor rockchip-thermal rockchip-usb2phy rockchip-vop2 rockchip_headset sdhci-arasan sdhci-dwcmshc serial8250 snd-soc-dummy soc-audio sram syscon syscon-reboot-mode wlan-platdata xhci-hcd youdao,usb_device_notify 
+
+===== rknn_userspace =====
+/usr/lib/libdrm.so
+/usr/lib/libdrm.so.2
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/librga.so
+/usr/lib/librga.so.2
+/usr/lib/librga.so.2.1.0
+/usr/lib/librknn_api.so
+/usr/lib/librknnrt.so
+
+===== end =====
+done

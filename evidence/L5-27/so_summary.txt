@@ -1,0 +1,32 @@
+L5-27 单词本 — 原生库 ELF 摘要与 JS API 全表（均为 aarch64 ELF64 little-endian）
+
+== libjsapi_wordbook.so ==
+ size=255896 sha256=28e8347076a7167552228c7619e64574ef3c669a07cc2025fd42d41f059006e6
+ e_type=3 e_machine=183 sections=26 NEEDED=67 SONAME=libjsapi_wordbook.so
+ dynsym=782 exported=649 exported_FUNC=486 imported=132 symtab=0
+ JSAPI classes=1 methods=46
+   JSWordBookProxy (46): OnGCCollect, addToWordBook, autoPronounce, batchDeleteFromWordBook, canAutoPlay, checkNeedDataMirgration, containsItem, dataMigration, deleteFromWordBook, downloadPdf, exportWordCard, getSyncTime, handleLoginStatusChanged, increaseScanWordCount, initObserver, loadItems, loadMore, log, modifyWordBookTag, onAddWordFinish, onBatchDeleteWordFinish, onCheckWordFinish, onDataMigrationFinished, onDeleteWordFinish, onDownloadPdfFinished, onDownloadPdfProcess, onGetWordCountFinish, onLoadIncItemsFinished, onLoadItemsFinished, onLoadWordFinish, onReloadFinish, onRequestPdfFinished, onSyncFinished, onSyncState, onWordCardSoundFinished, queryWordCountInDatabase, reload, requestPdf, setCanAutoPlay, startSync, startSyncQueryLoop, stopSyncQueryLoop, switchLang, switchType, wipeData, wordCount
+
+== libbusiness_wordbook.so ==
+ size=637872 sha256=aa460c9c95c2e820df20365383aa69def12f3072f36f1bacad9eb5131278ddbd
+ e_type=3 e_machine=183 sections=26 NEEDED=66 SONAME=libbusiness_wordbook.so
+ dynsym=1536 exported=1284 exported_FUNC=1017 imported=251 symtab=0
+ JSAPI classes=0 methods=0
+
+== libjsapi_wordbook_2113184942.so ==
+ size=462976 sha256=713ab6f627198781239d0ebd7958aef7bbbcd4a67a306b8bb0d9987a7ab733f5
+ e_type=3 e_machine=183 sections=26 NEEDED=67 SONAME=libjsapi_wordbook_2113184942.so
+ dynsym=782 exported=649 exported_FUNC=486 imported=132 symtab=0
+ JSAPI classes=1 methods=46
+   JSWordBookProxy (46): OnGCCollect, addToWordBook, autoPronounce, batchDeleteFromWordBook, canAutoPlay, checkNeedDataMirgration, containsItem, dataMigration, deleteFromWordBook, downloadPdf, exportWordCard, getSyncTime, handleLoginStatusChanged, increaseScanWordCount, initObserver, loadItems, loadMore, log, modifyWordBookTag, onAddWordFinish, onBatchDeleteWordFinish, onCheckWordFinish, onDataMigrationFinished, onDeleteWordFinish, onDownloadPdfFinished, onDownloadPdfProcess, onGetWordCountFinish, onLoadIncItemsFinished, onLoadItemsFinished, onLoadWordFinish, onReloadFinish, onRequestPdfFinished, onSyncFinished, onSyncState, onWordCardSoundFinished, queryWordCountInDatabase, reload, requestPdf, setCanAutoPlay, startSync, startSyncQueryLoop, stopSyncQueryLoop, switchLang, switchType, wipeData, wordCount
+
+== libbusiness_wordbook_2113184942.so ==
+ size=826584 sha256=f09c63a90e08857116558e26278a556496da9e0022cc673b48a3c66389eaad82
+ e_type=3 e_machine=183 sections=26 NEEDED=66 SONAME=libbusiness_wordbook_2113184942.so
+ dynsym=1549 exported=1297 exported_FUNC=1030 imported=251 symtab=0
+ JSAPI classes=0 methods=0
+
+== JSWordBookProxy 46 方法分类（按命名） ==
+callback on* (16): onAddWordFinish, onBatchDeleteWordFinish, onCheckWordFinish, onDataMigrationFinished, onDeleteWordFinish, onDownloadPdfFinished, onDownloadPdfProcess, onGetWordCountFinish, onLoadIncItemsFinished, onLoadItemsFinished, onLoadWordFinish, onReloadFinish, onRequestPdfFinished, onSyncFinished, onSyncState, onWordCardSoundFinished
+other/lifecycle (2): OnGCCollect, initObserver
+request-style (28): addToWordBook, autoPronounce, batchDeleteFromWordBook, canAutoPlay, checkNeedDataMirgration, containsItem, dataMigration, deleteFromWordBook, downloadPdf, exportWordCard, getSyncTime, handleLoginStatusChanged, increaseScanWordCount, loadItems, loadMore, log, modifyWordBookTag, queryWordCountInDatabase, reload, requestPdf, setCanAutoPlay, startSync, startSyncQueryLoop, stopSyncQueryLoop, switchLang, switchType, wipeData, wordCount

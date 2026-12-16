@@ -1,0 +1,112 @@
+== identity ==
+uid=0(root) gid=0(root) groups=0(root),10(wheel)
+== time/uptime ==
+Wed Dec 16 14:26:47 CST 2026
+22694.96
+== kernel ==
+5.10.160
+== miniapp process ==
+PID=260
+Name:	miniapp
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+== adbd process count ==
+0
+== mount lines ==
+/dev/root / erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /dev/shm tmpfs rw,relatime,mode=777 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,relatime,mode=755 0 0
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+== directory modes ==
+755 0 0 /
+755 0 0 /userdata
+755 0 0 /userdisk
+1777 0 0 /tmp
+777 0 0 /dev/shm
+755 0 0 /run
+755 0 0 /oem
+755 0 0 /etc/miniapp/jsapis
+755 0 0 /oem/secondary/etc/miniapp/jsapis
+755 0 0 /etc/miniapp/resources/cfg.json
+== app pkg count ==
+38
+== sample app dir modes ==
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/data
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/b
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/data
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001654057944134
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001654057944134/a
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001654057944134/data
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001657101235091
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001657101235091/a
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001657101235091/data
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846/b
+755 0 0 /userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846/data
+== non-root owned under pkg ==
+0
+== non-root owned under mini_app data ==
+0
+== world-writable counts (regular files/dirs, symlinks excluded) ==
+usr: 0
+etc: 1
+rootfs: 2
+userdisk-secondary: 0
+userdata: 49
+userdisk-root: 10
+  (project-period working files; not original firmware baseline)
+== rootfs world-writable entries ==
+/etc/mdev.conf
+/tmp
+== suid rootfs list ==
+/usr/bin/busybox
+/usr/bin/clockdiff
+/usr/bin/mount
+/usr/bin/ping
+/usr/bin/traceroute6
+/usr/bin/umount
+/usr/libexec/dbus-daemon-launch-helper
+/usr/libexec/gstreamer-1.0/gst-ptp-helper
+/usr/libexec/ssh-keysign
+== suid counts ==
+rootfs-suid: 9
+rootfs-sgid: 0
+userdisk-userdata-suid: 0
+userdisk-userdata-sgid: 0
+== jsapi dirs ==
+/etc/miniapp/jsapis:
+total 1184
+-rwxr-xr-x 1 root root 1210280 Apr 22  2026 libjsapi_export_core.so
+
+/oem/secondary/etc/miniapp/jsapis:
+total 564
+-rwxr-xr-x 1 root root 575416 Apr 22  2026 libjsapi_export.so
+== sockets ==
+755 0 0 socket /var/run/miniapp-dbg.socket
+666 0 0 socket /dev/log
+666 0 0 socket /var/run/ubus/ubus.sock
+777 0 0 socket /run/dbus/system_bus_socket
+== cfg json debugger ==
+19:    "debugger": {
+20-        "enable": true
+21-    },
+22-    "crash_report": {
+23-        "enable": true
+== sample pkg file modes ==
+644 0 0 109 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a/ic-pop-67ea1dba.js.bin
+644 0 0 118 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a/marked_favorite-3284f640.js.bin
+644 0 0 13433 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a/DataLoading-e0baa5b3.js.bin
+644 0 0 167 /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a/back-99ea0fc8.js.bin
+== sample libs modes ==
+644 0 0 156200 /userdisk/secondary/miniapp/data/mini_app/pkg/8080282263329158/a/libs/libbusiness_user_center_990837814.so
+644 0 0 228208 /userdisk/secondary/miniapp/data/mini_app/pkg/8080282263329158/a/libs/libjsapi_user_center_990837814.so
+644 0 0 602136 /userdisk/secondary/miniapp/data/mini_app/pkg/8001654057944134/a/libs/libbusiness_reciter_1024734147.so
+== done ==

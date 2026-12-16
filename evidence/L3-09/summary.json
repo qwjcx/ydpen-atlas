@@ -1,0 +1,591 @@
+{
+ "scope": "usr/lib/ (inventory items whose path starts with usr/lib/)",
+ "entries_total": 2417,
+ "files_total": 2040,
+ "links_total": 377,
+ "files_bytes_total": 146998138,
+ "files_mib_total": 140.19,
+ "links_lstat_size_sum": 7672,
+ "mode_counts_files": {
+  "0o755": 492,
+  "0o644": 204,
+  "0o444": 1294,
+  "0o555": 50
+ },
+ "format_counts_files": {
+  "text": 1467,
+  "elf": 531,
+  "script": 29,
+  "data": 13
+ },
+ "elf_files_total": 531,
+ "elf_files_bytes": 127174048,
+ "elf_bytes_share_pct": 86.51,
+ "elf_machine_counts": {
+  "183": 531
+ },
+ "elf_bits_endian_type_counts": {
+  "64/le/0x3": 531
+ },
+ "parent_dirs": 307,
+ "direct_bytes_share_pct": 68.24,
+ "direct_entries": 616,
+ "direct_files": 245,
+ "direct_links": 371,
+ "direct_bytes": 100314816,
+ "direct_elf_count": 241,
+ "direct_elf_dynsym_total": 110160,
+ "direct_elf_dynsym_named": 109437,
+ "direct_elf_dynsym_def_named": 83255,
+ "direct_elf_dynsym_undef_named": 26182,
+ "direct_elf_missing_soname": [
+  "usr/lib/libwpa_client.so"
+ ],
+ "soname_expected_mismatch": [
+  {
+   "path": "usr/lib/libmbedcrypto.so.2.16.11",
+   "soname": "libmbedcrypto.so.3",
+   "kind": "major_version_conflict"
+  },
+  {
+   "path": "usr/lib/libmbedtls.so.2.16.11",
+   "soname": "libmbedtls.so.12",
+   "kind": "major_version_conflict"
+  },
+  {
+   "path": "usr/lib/libmbedx509.so.2.16.11",
+   "soname": "libmbedx509.so.0",
+   "kind": "major_version_conflict"
+  },
+  {
+   "path": "usr/lib/librockchip_mpp.so.0",
+   "soname": "librockchip_mpp.so.1",
+   "kind": "major_version_conflict"
+  },
+  {
+   "path": "usr/lib/librockchip_vpu.so.0",
+   "soname": "librockchip_vpu.so.1",
+   "kind": "major_version_conflict"
+  }
+ ],
+ "direct_elf_rpath_count": 4,
+ "direct_elf_runpath_count": 51,
+ "all_elf_rpath_count": 4,
+ "all_elf_runpath_count": 176,
+ "so_like_entries": 611,
+ "so_like_files": 242,
+ "so_like_links": 369,
+ "so_families": 253,
+ "so_family_real_files": 241,
+ "so_family_links": 369,
+ "so_family_pattern_files_links": {
+  "0/1": 13,
+  "1/0": 49,
+  "1/1": 24,
+  "1/2": 166,
+  "2/0": 1
+ },
+ "so_families_multi_real_file": [
+  [
+   "libgcc_s.so",
+   [
+    "libgcc_s.so",
+    "libgcc_s.so.1"
+   ]
+  ]
+ ],
+ "so_families_link_only": [
+  "libcurses.so",
+  "libevent.so",
+  "libevent_core.so",
+  "libevent_extra.so",
+  "libevent_openssl.so",
+  "libevent_pthreads.so",
+  "liblavfile.so",
+  "liblavjpeg.so",
+  "libmjpegutils.so",
+  "libmpeg2encpp.so",
+  "libmplex2.so",
+  "libpng.so",
+  "librknn_api.so"
+ ],
+ "prefix6_groups": 150,
+ "prefix6_top": [
+  {
+   "prefix": "libgst",
+   "entries": 92,
+   "files": 31,
+   "links": 61,
+   "bytes": 4922136,
+   "families": 31
+  },
+  {
+   "prefix": "libnl-",
+   "entries": 18,
+   "files": 6,
+   "links": 12,
+   "bytes": 879160,
+   "families": 6
+  },
+  {
+   "prefix": "libope",
+   "entries": 18,
+   "files": 6,
+   "links": 12,
+   "bytes": 5530488,
+   "families": 6
+  },
+  {
+   "prefix": "libboo",
+   "entries": 16,
+   "files": 8,
+   "links": 8,
+   "bytes": 785296,
+   "families": 8
+  },
+  {
+   "prefix": "libeve",
+   "entries": 15,
+   "files": 5,
+   "links": 10,
+   "bytes": 685352,
+   "families": 10
+  },
+  {
+   "prefix": "libdbu",
+   "entries": 12,
+   "files": 4,
+   "links": 8,
+   "bytes": 683736,
+   "families": 4
+  },
+  {
+   "prefix": "libv4l",
+   "entries": 12,
+   "files": 4,
+   "links": 8,
+   "bytes": 241528,
+   "families": 4
+  },
+  {
+   "prefix": "libmbe",
+   "entries": 9,
+   "files": 3,
+   "links": 6,
+   "bytes": 694824,
+   "families": 3
+  },
+  {
+   "prefix": "libmpe",
+   "entries": 9,
+   "files": 3,
+   "links": 6,
+   "bytes": 271880,
+   "families": 4
+  },
+  {
+   "prefix": "libpcr",
+   "entries": 9,
+   "files": 3,
+   "links": 6,
+   "bytes": 271592,
+   "families": 3
+  },
+  {
+   "prefix": "libpul",
+   "entries": 9,
+   "files": 3,
+   "links": 6,
+   "bytes": 329944,
+   "families": 3
+  },
+  {
+   "prefix": "libthe",
+   "entries": 9,
+   "files": 3,
+   "links": 6,
+   "bytes": 353632,
+   "families": 3
+  }
+ ],
+ "top30_bytes": 81638066,
+ "top30_share_pct": 55.54,
+ "dup_sha_groups_within": 3,
+ "dup_sha_extra_files": 3,
+ "dup_sha_wasted_bytes": 9112,
+ "dup_sha_all_inside_perl_locale": true,
+ "cross_dir_same_sha_files": 6,
+ "dup_basename_groups": 123,
+ "dup_basename_extra_files": 209,
+ "dup_so_basename_groups": [
+  [
+   "Util.so",
+   [
+    "usr/lib/perl5/5.32.1/aarch64-linux/auto/Hash/Util/Util.so",
+    "usr/lib/perl5/5.32.1/aarch64-linux/auto/List/Util/Util.so"
+   ]
+  ]
+ ],
+ "nested_dirs_with_entries": 15,
+ "second_level_groups": [
+  {
+   "group": "usr/lib (direct)",
+   "entries": 616,
+   "files": 245,
+   "links": 371,
+   "bytes": 100314816
+  },
+  {
+   "group": "usr/lib/perl5",
+   "entries": 1340,
+   "files": 1340,
+   "links": 0,
+   "bytes": 32029021
+  },
+  {
+   "group": "usr/lib/gstreamer-1.0",
+   "entries": 83,
+   "files": 83,
+   "links": 0,
+   "bytes": 8523904
+  },
+  {
+   "group": "usr/lib/pulse-14.2",
+   "entries": 85,
+   "files": 85,
+   "links": 0,
+   "bytes": 2431608
+  },
+  {
+   "group": "usr/lib/pulseaudio",
+   "entries": 3,
+   "files": 3,
+   "links": 0,
+   "bytes": 1050488
+  },
+  {
+   "group": "usr/lib/firmware",
+   "entries": 9,
+   "files": 9,
+   "links": 0,
+   "bytes": 842804
+  },
+  {
+   "group": "usr/lib/udev",
+   "entries": 184,
+   "files": 184,
+   "links": 0,
+   "bytes": 659319
+  },
+  {
+   "group": "usr/lib/alsa-lib",
+   "entries": 20,
+   "files": 14,
+   "links": 6,
+   "bytes": 276624
+  },
+  {
+   "group": "usr/lib/gio",
+   "entries": 2,
+   "files": 2,
+   "links": 0,
+   "bytes": 237144
+  },
+  {
+   "group": "usr/lib/gdk-pixbuf-2.0",
+   "entries": 13,
+   "files": 13,
+   "links": 0,
+   "bytes": 224733
+  },
+  {
+   "group": "usr/lib/ts",
+   "entries": 14,
+   "files": 14,
+   "links": 0,
+   "bytes": 135056
+  },
+  {
+   "group": "usr/lib/traceevent",
+   "entries": 12,
+   "files": 12,
+   "links": 0,
+   "bytes": 95096
+  },
+  {
+   "group": "usr/lib/libv4l",
+   "entries": 5,
+   "files": 5,
+   "links": 0,
+   "bytes": 65992
+  },
+  {
+   "group": "usr/lib/pm-utils",
+   "entries": 24,
+   "files": 24,
+   "links": 0,
+   "bytes": 63043
+  },
+  {
+   "group": "usr/lib/mpg123",
+   "entries": 3,
+   "files": 3,
+   "links": 0,
+   "bytes": 29712
+  },
+  {
+   "group": "usr/lib/dhcpcd",
+   "entries": 4,
+   "files": 4,
+   "links": 0,
+   "bytes": 18778
+  }
+ ],
+ "outside_elf_scanned": 492,
+ "outside_dependents_top": [
+  [
+   "libc.so.6",
+   490
+  ],
+  [
+   "ld-linux-aarch64.so.1",
+   446
+  ],
+  [
+   "libm.so.6",
+   211
+  ],
+  [
+   "libgcc_s.so.1",
+   76
+  ],
+  [
+   "libstdc++.so.6",
+   74
+  ],
+  [
+   "libz.so.1",
+   47
+  ],
+  [
+   "libcrypto.so.1.1",
+   46
+  ],
+  [
+   "libmjpegutils-2.2.so.0",
+   46
+  ],
+  [
+   "libydubus_sender.so",
+   43
+  ],
+  [
+   "libtirpc.so.3",
+   42
+  ],
+  [
+   "libydhal_devices.so",
+   41
+  ],
+  [
+   "libssl.so.1.1",
+   38
+  ],
+  [
+   "libydubus_center.so",
+   38
+  ],
+  [
+   "libydhal_base.so",
+   36
+  ],
+  [
+   "libiconv.so.2",
+   33
+  ],
+  [
+   "libglib-2.0.so.0",
+   31
+  ],
+  [
+   "libydhal_logging.so",
+   27
+  ],
+  [
+   "libcurl.so.4",
+   26
+  ],
+  [
+   "libuuid.so.1",
+   25
+  ],
+  [
+   "libcjson.so.1",
+   22
+  ]
+ ],
+ "direct_libs_with_zero_outside_dependents": 88,
+ "within_usrlib_indegree_top": [
+  [
+   "libc.so.6",
+   522
+  ],
+  [
+   "ld-linux-aarch64.so.1",
+   463
+  ],
+  [
+   "libm.so.6",
+   205
+  ],
+  [
+   "libglib-2.0.so.0",
+   138
+  ],
+  [
+   "libgobject-2.0.so.0",
+   127
+  ],
+  [
+   "libgstreamer-1.0.so.0",
+   113
+  ],
+  [
+   "libpulse.so.0",
+   94
+  ],
+  [
+   "libgstbase-1.0.so.0",
+   73
+  ],
+  [
+   "libgcc_s.so.1",
+   47
+  ],
+  [
+   "libstdc++.so.6",
+   46
+  ],
+  [
+   "libgstvideo-1.0.so.0",
+   44
+  ],
+  [
+   "libgstaudio-1.0.so.0",
+   32
+  ],
+  [
+   "libasound.so.2",
+   29
+  ],
+  [
+   "libgsttag-1.0.so.0",
+   25
+  ],
+  [
+   "libgstpbutils-1.0.so.0",
+   25
+  ],
+  [
+   "libz.so.1",
+   23
+  ],
+  [
+   "libdbus-1.so.3",
+   22
+  ],
+  [
+   "libgio-2.0.so.0",
+   19
+  ],
+  [
+   "libiconv.so.2",
+   17
+  ],
+  [
+   "libogg.so.0",
+   13
+  ]
+ ],
+ "link_resolution": {
+  "total": 377,
+  "resolved_to_file": 377,
+  "resolved_to_link_chain": 0,
+  "dangling": 0,
+  "resolves_outside_usr_lib": 0,
+  "loop": 0,
+  "dangling_examples": []
+ },
+ "elf_by_second_level": {
+  "usr/lib (direct)": 241,
+  "usr/lib/alsa-lib": 14,
+  "usr/lib/gdk-pixbuf-2.0": 12,
+  "usr/lib/gio": 2,
+  "usr/lib/gstreamer-1.0": 83,
+  "usr/lib/libv4l": 5,
+  "usr/lib/mpg123": 3,
+  "usr/lib/perl5": 49,
+  "usr/lib/pm-utils": 2,
+  "usr/lib/pulse-14.2": 85,
+  "usr/lib/pulseaudio": 3,
+  "usr/lib/traceevent": 12,
+  "usr/lib/ts": 14,
+  "usr/lib/udev": 6
+ },
+ "candidate_clues": {
+  "ffmpeg_libav": {
+   "files": 8,
+   "bytes": 18373864,
+   "paths": [
+    "usr/lib/libavcodec.so.58.134.100",
+    "usr/lib/libavdevice.so.58.13.100",
+    "usr/lib/libavfilter.so.7.110.100",
+    "usr/lib/libavformat.so.58.76.100",
+    "usr/lib/libavresample.so.4.0.0",
+    "usr/lib/libavutil.so.56.70.100",
+    "usr/lib/libswresample.so.3.9.100",
+    "usr/lib/libswscale.so.5.9.100"
+   ]
+  },
+  "aac_libMobileAPI_SHARED": {
+   "files": 1,
+   "bytes": 5252664,
+   "paths": [
+    "usr/lib/libMobileAPI_SHARED.so"
+   ]
+  },
+  "rockchip_vision": {
+   "files": 6,
+   "bytes": 8805168,
+   "paths": [
+    "usr/lib/librga.so.2.1.0",
+    "usr/lib/librkaiq.so",
+    "usr/lib/librkcam.so.1.0",
+    "usr/lib/librknnrt.so",
+    "usr/lib/librockchip_mpp.so.0",
+    "usr/lib/librockchip_vpu.so.0"
+   ]
+  },
+  "lvgl": {
+   "files": 2,
+   "bytes": 4864680,
+   "paths": [
+    "usr/lib/liblvgl.so",
+    "usr/lib/liblvgl_demos.so"
+   ]
+  },
+  "dmgr": {
+   "files": 1,
+   "bytes": 2880784,
+   "paths": [
+    "usr/lib/libdmgr.so.1"
+   ]
+  },
+  "perl5_subtree": {
+   "entries": 1340,
+   "files": 1340,
+   "elf": 49,
+   "bytes": 32029021
+  }
+ }
+}

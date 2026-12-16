@@ -1,0 +1,551 @@
+{
+ "classes": {
+  "JSTextbookProxy": [
+   {
+    "method": "OnGCCollect",
+    "js_modules": []
+   },
+   {
+    "method": "addLastListen",
+    "js_modules": [
+     "blockList.js.bin"
+    ]
+   },
+   {
+    "method": "addScore",
+    "js_modules": [
+     "followList.js.bin"
+    ]
+   },
+   {
+    "method": "checkNeedDataMigration",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "checkNeedImportBooks",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "clearSearchCache",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "bookScan.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "getAllBlockIdListByUnit",
+    "js_modules": []
+   },
+   {
+    "method": "getBlockInfoByid",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "getBlockListByUnit",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "blockList.js.bin",
+     "followList.js.bin",
+     "selectUnitMixin-42c0e21f.js.bin"
+    ]
+   },
+   {
+    "method": "getBookInfo",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "detail.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "getBookList",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "RequestNetwork-757bed1a.js.bin",
+     "addBookMixin-974ef00e.js.bin",
+     "addBookY06.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "getBookPayInfo",
+    "js_modules": []
+   },
+   {
+    "method": "getEntranceExamSprintInfo",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "getFirstBlockInfo",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "getGradeList",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "addBookMixin-974ef00e.js.bin",
+     "addBookY06.js.bin"
+    ]
+   },
+   {
+    "method": "getLastListen",
+    "js_modules": [
+     "blockList.js.bin"
+    ]
+   },
+   {
+    "method": "getLrcSentences",
+    "js_modules": [
+     "followList.js.bin"
+    ]
+   },
+   {
+    "method": "getOnlineJsonInfo",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "getPayCode",
+    "js_modules": [
+     "bookPrice.js.bin"
+    ]
+   },
+   {
+    "method": "getPayStatus",
+    "js_modules": [
+     "bookPay.js.bin"
+    ]
+   },
+   {
+    "method": "getPriceInfo",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "getScores",
+    "js_modules": [
+     "followList.js.bin"
+    ]
+   },
+   {
+    "method": "getTextbookInitState",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "index-2fff80c1.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "getUnitOrderList",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "selectUnitMixin-42c0e21f.js.bin"
+    ]
+   },
+   {
+    "method": "getWordInfoByKey",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "explainKeypoints.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "learnWords-2dba445b.js.bin",
+     "practiceWords.js.bin",
+     "tabdictation.js.bin"
+    ]
+   },
+   {
+    "method": "httpGetBookDownloadInfo",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "initObserver",
+    "js_modules": []
+   },
+   {
+    "method": "launchImportBooks",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "modifyDataMigrationTag",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onDownloadBookFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onDownloadProgress",
+    "js_modules": []
+   },
+   {
+    "method": "onGetAllBlockIdListByUnitFinished",
+    "js_modules": []
+   },
+   {
+    "method": "onGetBlockInfoByidFinished",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "onGetBlockListByUnitFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "blockList.js.bin",
+     "followList.js.bin",
+     "selectUnitMixin-42c0e21f.js.bin"
+    ]
+   },
+   {
+    "method": "onGetBookInfoFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "onGetBookListFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "RequestNetwork-757bed1a.js.bin",
+     "addBookMixin-974ef00e.js.bin",
+     "addBookY06.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onGetBookPayInfoFinished",
+    "js_modules": []
+   },
+   {
+    "method": "onGetEntranceExamSprintInfo",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onGetFirstBlockInfoFinished",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onGetGradeListFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "addBookMixin-974ef00e.js.bin",
+     "addBookY06.js.bin"
+    ]
+   },
+   {
+    "method": "onGetLastListenFinished",
+    "js_modules": [
+     "blockList.js.bin"
+    ]
+   },
+   {
+    "method": "onGetLrcSentencesFinished",
+    "js_modules": [
+     "followList.js.bin"
+    ]
+   },
+   {
+    "method": "onGetPayCodeFinished",
+    "js_modules": [
+     "bookPrice.js.bin"
+    ]
+   },
+   {
+    "method": "onGetPayStatusFinished",
+    "js_modules": [
+     "bookPay.js.bin"
+    ]
+   },
+   {
+    "method": "onGetScoreListByUnitFinished",
+    "js_modules": [
+     "followList.js.bin"
+    ]
+   },
+   {
+    "method": "onGetTextbookInitStateFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "onGetUnitOrderListFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "selectUnitMixin-42c0e21f.js.bin"
+    ]
+   },
+   {
+    "method": "onGetWordInfoByKeyFinished",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "explainKeypoints.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "learnWords-2dba445b.js.bin",
+     "practiceWords.js.bin",
+     "tabdictation.js.bin"
+    ]
+   },
+   {
+    "method": "onHttpGetBookDownloadInfoFinished",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onLaunchImportBooksFinished",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onPayFinished",
+    "js_modules": []
+   },
+   {
+    "method": "onPrinceInfoFinished",
+    "js_modules": []
+   },
+   {
+    "method": "onRemoveAllBooksFinished",
+    "js_modules": [
+     "cleanUp.js.bin"
+    ]
+   },
+   {
+    "method": "onRemoveBookFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onSearchFinished",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "onUpdateBookInfoFinished",
+    "js_modules": [
+     "lookupJumpPage.js.bin"
+    ]
+   },
+   {
+    "method": "pauseAllDownloadBook",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "pauseDownload",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "pay",
+    "js_modules": []
+   },
+   {
+    "method": "removeAllBooks",
+    "js_modules": [
+     "cleanUp.js.bin"
+    ]
+   },
+   {
+    "method": "removeBook",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "resetStatus",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "resumeUnzip",
+    "js_modules": [
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "search",
+    "js_modules": [
+     "RequestNetwork-757bed1a.js.bin",
+     "bookScan.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "selectBookFinished",
+    "js_modules": []
+   },
+   {
+    "method": "selectUnitFinished",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "RequestNetwork-757bed1a.js.bin",
+     "indexY06-5639b05c.js.bin",
+     "selectUnitMixin-42c0e21f.js.bin"
+    ]
+   },
+   {
+    "method": "startDownload",
+    "js_modules": [
+     "ApolloSelectUnit-5a8810f2.js.bin",
+     "apolloDictationHome.js.bin",
+     "apolloLearnWordHome.js.bin",
+     "apolloListenReadHome.js.bin",
+     "apolloPracticeHome.js.bin",
+     "detail.js.bin",
+     "indexY03-bf359da8.js.bin",
+     "indexY06-5639b05c.js.bin"
+    ]
+   },
+   {
+    "method": "updateBook",
+    "js_modules": [
+     "lookupJumpPage.js.bin"
+    ]
+   }
+  ]
+ },
+ "init_exports": [
+  {
+   "name": "custom_init_jsapis",
+   "type": "FUNC",
+   "bind": "GLOBAL",
+   "size": 32,
+   "shndx": 11
+  },
+  {
+   "name": "_textbook_proxys",
+   "type": "OBJECT",
+   "bind": "GLOBAL",
+   "size": 24,
+   "shndx": 23
+  },
+  {
+   "name": "textbook_medialist_module_init_jsapis",
+   "type": "FUNC",
+   "bind": "GLOBAL",
+   "size": 20,
+   "shndx": 11
+  },
+  {
+   "name": "textbook_module_init_jsapis",
+   "type": "FUNC",
+   "bind": "GLOBAL",
+   "size": 20,
+   "shndx": 11
+  }
+ ]
+}

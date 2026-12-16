@@ -1,0 +1,92 @@
+{
+ "libbusiness_cloudmusic_601418936.so": {
+  "urls": [
+   "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"%s\"><voice name=\"%s\"><prosody rate=\"%s\">%s</prosody></voice></speak>",
+   "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang=\"%s\"><voice xml:lang='%s' xml:gender='Female' name=\"%s\"><prosody rate=\"%s\">%s</prosody></voice></speak>",
+   "https://hardware-cloud-disk-test.youdao.com",
+   "https://hardware-cloud-disk.youdao.com"
+  ],
+  "api_paths": [
+   "/music/yun/album/song/list/v3",
+   "/music/yun/checkLogin",
+   "/music/yun/config/modelHome",
+   "/music/yun/config/musicRecommendClassification",
+   "/music/yun/config/primaryModule/get",
+   "/music/yun/config/recommendClassification",
+   "/music/yun/control/getControlBlackWord",
+   "/music/yun/control/timeRules",
+   "/music/yun/data/listenMusic/submit",
+   "/music/yun/data/playDataRecord",
+   "/music/yun/data/useReport",
+   "/music/yun/data/useReport/submit",
+   "/music/yun/getProfileV2",
+   "/music/yun/getQrcode",
+   "/music/yun/logOut",
+   "/music/yun/musicList/collect",
+   "/music/yun/musicList/collect/cancel",
+   "/music/yun/musicList/collect/like",
+   "/music/yun/musicList/star",
+   "/music/yun/musicList/tag/get",
+   "/music/yun/playlist/tag/get",
+   "/music/yun/playlistDetail/get",
+   "/music/yun/search/albumByArtistNameAndAlbumName",
+   "/music/yun/search/songByArtistNameAndSongName",
+   "/music/yun/song/like",
+   "/music/yun/songDetail/get",
+   "/music/yun/songDownloadUrl/get",
+   "/music/yun/songList/playlist/get",
+   "/music/yun/songList/radio",
+   "/music/yun/songList/recommend",
+   "/music/yun/songLyric/get",
+   "/music/yun/songPlayUrl/get",
+   "/music/yun/voice/category/second",
+   "/music/yun/voice/category/top",
+   "/music/yun/voice/category/voice",
+   "/music/yun/voice/categoryRcmdProgram",
+   "/music/yun/voice/categoryRcmdVoice",
+   "/music/yun/voice/fallspage/my/collect",
+   "/music/yun/voice/list",
+   "/music/yun/voice/playUrl",
+   "/music/yun/voice/podcast/subscribe",
+   "/music/yun/voice/podcast/unSubscribe"
+  ],
+  "userdisk_paths": [
+   "/userdisk/database/cloudmusic.db",
+   "/userdisk/resource/cloudMusic/",
+   "/userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a/libs/"
+  ],
+  "ws_strings": [
+   " websocket_module handleLogOutControl",
+   "websocket_module blackWordControl",
+   "websocket_module cloudmusic control msg : ",
+   "websocket_module functionId : ",
+   "websocket_module handleModelHomeControl",
+   "websocket_module musicTagControl",
+   "websocket_module primaryModuleControl",
+   "websocket_module timeControl",
+   "websocket_module voiceClassificationControl",
+   "websocket_module ws json parse error :"
+  ],
+  "protocol_keys": [
+   "appVersion",
+   "deviceSn",
+   "imei",
+   "key=",
+   "keyid",
+   "sign",
+   "signature"
+  ]
+ },
+ "libjsapi_cloudmusic_601418936.so": {
+  "urls": [
+   "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"%s\"><voice name=\"%s\"><prosody rate=\"%s\">%s</prosody></voice></speak>",
+   "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang=\"%s\"><voice xml:lang='%s' xml:gender='Female' name=\"%s\"><prosody rate=\"%s\">%s</prosody></voice></speak>"
+  ],
+  "api_paths": [],
+  "userdisk_paths": [
+   "/userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a/libs/"
+  ],
+  "ws_strings": [],
+  "protocol_keys": []
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "file": "manifest.xml",
+ "bytes": 43700,
+ "sha256": "9d79d040afdb95def1b8f25844680e111c99b7df92bda3ef300a3b9b3d39a479",
+ "projects_total": 196,
+ "projects_by_name_prefix": {
+  "App": 121,
+  "RK3562-SDK": 42,
+  "Dal": 16,
+  "services": 16,
+  "RK3566-SDK": 1
+ },
+ "app_path_subtrees": {
+  "app/yd-smarthardware-app": 113,
+  "app/dal": 16,
+  "app/yd-dictpen-thirdparty-sdk": 1,
+  "app/yd-dictpen-tools": 1,
+  "app/yd-dictpen-haasui": 1,
+  "app/yd-dictpen-recovery": 1,
+  "app/yd-gui-core": 1,
+  "app/yd-miniapp": 1,
+  "app/yd-os-ide": 1,
+  "app/yd-unittest": 1
+ },
+ "upstream_hist": {
+  "dictpen_release_4.8.6": 136,
+  "master": 27,
+  "os_services_develop": 7,
+  "yd_bringup": 6,
+  "rk3562_fastboot": 4,
+  "rv1106_develop": 4,
+  "orange_4_8_7_popcorn_4_9_8": 3,
+  "develop": 2,
+  "dictpen_release_4.8.7": 1,
+  "next": 1,
+  "dev_beta": 1,
+  "release_for_buildroot": 1,
+  "develop-next": 1,
+  "yd_bringup_bate": 1,
+  "yd_bringup_sync_coco": 1
+ },
+ "revision": {
+  "len40": 196,
+  "distinct": 195,
+  "duplicates": [
+   {
+    "rev_prefix": "e0fbc3e05234",
+    "projects": [
+     "Dal/yd-dal-thirdparty/libcpr",
+     "Dal/yd-dal-thirdparty/libopencc"
+    ]
+   }
+  ]
+ },
+ "path_attr_present": 141,
+ "remotes": [
+  {
+   "name": "smart-hw",
+   "fetch_kind": "relative-dot"
+  }
+ ],
+ "defaults": [
+  {
+   "remote": "smart-hw",
+   "sync_j": "8"
+  }
+ ],
+ "tag_counts": {
+  "extend-project": 0,
+  "remove-project": 0,
+  "include": 0,
+  "project": 196
+ },
+ "samples": [
+  {
+   "name": "App/yd-dictpen-thirdparty-sdk",
+   "upstream": "dictpen_release_4.8.6",
+   "rev_prefix": "b7ccc49dbb25",
+   "has_path_attr": true
+  },
+  {
+   "name": "App/yd-gui-core",
+   "upstream": "dictpen_release_4.8.6",
+   "rev_prefix": "0c585ee2f25c",
+   "has_path_attr": true
+  },
+  {
+   "name": "App/yd-miniapp",
+   "upstream": "dictpen_release_4.8.6",
+   "rev_prefix": "8d2fdb7e1591",
+   "has_path_attr": true
+  },
+  {
+   "name": "RK3562-SDK/kernel",
+   "upstream": "rk3562_fastboot",
+   "rev_prefix": "0e9472bd8088",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/u-boot",
+   "upstream": "rk3562_fastboot",
+   "rev_prefix": "113c9197c12d",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/buildroot",
+   "upstream": "orange_4_8_7_popcorn_4_9_8",
+   "rev_prefix": "ab3d153740b0",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/rkbin",
+   "upstream": "rk3562_fastboot",
+   "rev_prefix": "64a1ee8e3ae3",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/external/rknpu2",
+   "upstream": "master",
+   "rev_prefix": "e8a2d18f3a28",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/external/mpp",
+   "upstream": "yd_bringup",
+   "rev_prefix": "7d6c39741db4",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/prebuilts/gcc-arm-10.3-2021.07-x86_64-aarch64-none-linux-gnu",
+   "upstream": "master",
+   "rev_prefix": "adbb295a970c",
+   "has_path_attr": true
+  },
+  {
+   "name": "services/youdao-ota-manager",
+   "upstream": "rv1106_develop",
+   "rev_prefix": "00e0ba0c9155",
+   "has_path_attr": false
+  },
+  {
+   "name": "services/youdao-yd-update-engine",
+   "upstream": "rv1106_develop",
+   "rev_prefix": "a581898b0bf4",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3562-SDK/app/lvgl_demo",
+   "upstream": "master",
+   "rev_prefix": "008e7cc96c89",
+   "has_path_attr": false
+  },
+  {
+   "name": "RK3566-SDK/externals/Yd_tools",
+   "upstream": "yd_bringup_sync_coco",
+   "rev_prefix": "a9f95bbfa27f",
+   "has_path_attr": true
+  }
+ ]
+}

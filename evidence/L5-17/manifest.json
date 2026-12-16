@@ -1,0 +1,230 @@
+{
+ "bucket": "L5-17",
+ "title": "53中高考",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "installed_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001689142645268/a（只读）",
+  "amr": null,
+  "note": "rootfs_x 39 个预设 .amr 无此 appid（仅设备已安装，dump-only）；原料为已安装树只读导出"
+ },
+ "redaction": [
+  "疑似凭据/口令形态字面量只登记长度/字符集，不抄值",
+  "已剔除构建机绝对路径与本机绝对路径",
+  "无完整设备 SN/用户标识/密钥；未读取用户数据内容",
+  "设备路径仅保留 /userdisk 公开结构路径"
+ ],
+ "entries": [
+  {
+   "alias": "L5-17#1",
+   "eid": "E-1336c67177c3",
+   "file": "evidence/L5-17/stats.json",
+   "bytes": 1164,
+   "sha256": "1336c67177c389a6291720634c6129023889e2b00b5e923eb7703fdb1a33e616",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数与哈希：59 文件/11 js.bin/2436 atom/27 宽字符/11 节点 19 边/2 so ELF 计数"
+  },
+  {
+   "alias": "L5-17#2",
+   "eid": "E-53cf5e5c7734",
+   "file": "evidence/L5-17/app_audit.txt",
+   "bytes": 6125,
+   "sha256": "53cf5e5c7734f7a5179a3a5a55187ca72b9847462f62d991e5e5ec56cd5b651f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest 8 键、props、cert 57 条对账（55/55 一致，2 条 .so 安装期改名）、全部文件 sha256、44 张 png 清单"
+  },
+  {
+   "alias": "L5-17#3",
+   "eid": "E-3fa846125d5b",
+   "file": "evidence/L5-17/app_audit.py",
+   "bytes": 3482,
+   "sha256": "3fa846125d5b1e52b90276bca95cc7a364847ccc71f1a05821628f49d4269d4c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/文件清单对账脚本"
+  },
+  {
+   "alias": "L5-17#4",
+   "eid": "E-0da5bf4e8821",
+   "file": "evidence/L5-17/atom_tables.json",
+   "bytes": 101261,
+   "sha256": "0da5bf4e8821118409727cab3e9885c1070e4d9c7bb34ffda14460785b949b38",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "11 个 js.bin 的 QuickJS atom 表（2436 atom，宽字符 27，已脱敏检查）"
+  },
+  {
+   "alias": "L5-17#5",
+   "eid": "E-1734730b91d6",
+   "file": "evidence/L5-17/atom_tables.py",
+   "bytes": 2458,
+   "sha256": "1734730b91d68728e66e6a15858f31af85ca7911087851520e08ea17e1000bc6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS atom 表解析脚本（不反编译对象区）"
+  },
+  {
+   "alias": "L5-17#6",
+   "eid": "E-88307b3a6f7c",
+   "file": "evidence/L5-17/depgraph.json",
+   "bytes": 5261,
+   "sha256": "88307b3a6f7c58195723f8e2d44a69690f25a64286651210f032a692c3905783",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS 模块依赖图：11 节点 / 19 条 require 边 / 6 根 / 13 条未解析串"
+  },
+  {
+   "alias": "L5-17#7",
+   "eid": "E-5152242467e5",
+   "file": "evidence/L5-17/depgraph.py",
+   "bytes": 2059,
+   "sha256": "5152242467e586a0c07f1ea9917825c47939ff16387d79ebdb91d7788d3c5429",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图重建脚本"
+  },
+  {
+   "alias": "L5-17#8",
+   "eid": "E-abb77a68d674",
+   "file": "evidence/L5-17/elf_report.json",
+   "bytes": 29423,
+   "sha256": "abb77a68d6746f6c3c089ef3c46a18152a1b82f4a0dc0115bb447ef4a428e90a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "2 个已安装 .so 的 ELF64 解析：节/section/DT_NEEDED/SONAME/RUNPATH/dynsym 计数/JSEntranceExamSprintProxy 22 成员分类/YDALAPI 成员/QuickJS 导入"
+  },
+  {
+   "alias": "L5-17#9",
+   "eid": "E-0cd989b9c9a6",
+   "file": "evidence/L5-17/elf_dump.py",
+   "bytes": 6969,
+   "sha256": "0cd989b9c9a6cdf7e69b84f92b83d99f0042bb7a9bff9977ef83de497221de2c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "纯标准库 ELF64 解析脚本"
+  },
+  {
+   "alias": "L5-17#10",
+   "eid": "E-88965069ac97",
+   "file": "evidence/L5-17/so_strings_evidence.txt",
+   "bytes": 6395,
+   "sha256": "88965069ac9733ffeab533f8eefaad81aea03d3bd581fbfbbe231e9851cde8a2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".rodata 脱敏摘录：3 端点+2 主机+1 CDN、5 USE_* 开关、5 表 SQL、路径、错误串；凭据形态串只记长度/字符集"
+  },
+  {
+   "alias": "L5-17#11",
+   "eid": "E-6d93370ae8d6",
+   "file": "evidence/L5-17/strings_extract.py",
+   "bytes": 4332,
+   "sha256": "6d93370ae8d6d5b6fb46c44c9d3ed2812dbe1c0d628916773f546361ec5cb088",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".so .rodata 字符串抽取与脱敏脚本"
+  },
+  {
+   "alias": "L5-17#12",
+   "eid": "E-4286b2b237a4",
+   "file": "evidence/L5-17/jsapi_usage.txt",
+   "bytes": 4580,
+   "sha256": "4286b2b237a4994f64184f177bda9e3733e746b361c3a119ad0a5228e2a425d8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS 侧 JSAPI 词法使用面：模块字面量、唯一驼峰成员、原始下界、框架 atom"
+  },
+  {
+   "alias": "L5-17#13",
+   "eid": "E-e3f1158bf720",
+   "file": "evidence/L5-17/jsapi_usage.py",
+   "bytes": 4011,
+   "sha256": "e3f1158bf720f8e58bf8d505f2933d86b40fea465bdba02a89995bfb059ff1f0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSAPI 词法命中脚本（词表来自 L4-01/L4-02/L5-00 证据）"
+  },
+  {
+   "alias": "L5-17#14",
+   "eid": "E-3153ddb55092",
+   "file": "evidence/L5-17/matrix.txt",
+   "bytes": 12150,
+   "sha256": "3153ddb55092b57ec78d2e9d520c9627a9ceeb4250ccbda429a60468068454f5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "钩子矩阵、per-module scopeId/.vue、27 条宽字符 UI 串、图片引用 44/44、原生桥方法矩阵、跨应用 atom"
+  },
+  {
+   "alias": "L5-17#15",
+   "eid": "E-1e2e66832fab",
+   "file": "evidence/L5-17/matrix.py",
+   "bytes": 3515,
+   "sha256": "1e2e66832fabff1a1bcfddb20fffe3a65b985b200c2afa3d76ab79935a5fb34a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "钩子/资源/native 桥矩阵脚本"
+  },
+  {
+   "alias": "L5-17#16",
+   "eid": "E-2d131cf4329e",
+   "file": "evidence/L5-17/finalize.py",
+   "bytes": 2646,
+   "sha256": "2d131cf4329e2cf067d38e501d730f823d64a5aee428672a656ea3099b26a291",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "stats.json 汇总脚本"
+  },
+  {
+   "alias": "L5-17#17",
+   "eid": "E-7e27e2398e58",
+   "file": "evidence/L5-17/device_probe.txt",
+   "bytes": 5660,
+   "sha256": "7e27e2398e58bd70d75628003c1aa036da07b673dd43b3289dce48bd7069d30a",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "笔上只读探针：安装树 15 项、libs/images/data 计数、md5、data 文件 1925 个、6 个 unzip 目录、DB 5 表 schema、miniapp 进程"
+  },
+  {
+   "alias": "L5-17#18",
+   "eid": "E-c1a65c2b6d6f",
+   "file": "evidence/L5-17/device_probe.sh",
+   "bytes": 1435,
+   "sha256": "c1a65c2b6d6f562276b0b2af6eb0990ea7557f90f34480f42e9fee9b034f645a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "笔上只读探针脚本（ssh stdin 执行；不含主机地址）"
+  },
+  {
+   "alias": "L5-17#19",
+   "eid": "E-189207245f72",
+   "file": "evidence/L5-17/snapshot_probe.txt",
+   "bytes": 714,
+   "sha256": "189207245f72492236042a54c5ccc0cd601027b291a60fb25b1ac1936939d20f",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "服务器快照侧只读探测：39 个预设 .amr（2+37）无本 appid；PackageList 3 文件 0 命中"
+  },
+  {
+   "alias": "L5-17#20",
+   "eid": "E-1c29018507b8",
+   "file": "evidence/L5-17/README.md",
+   "bytes": 6938,
+   "sha256": "1c29018507b80dc897f5280411970883d55eb9c0caee7590d15dcf88e7f96512",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据说明、方法、复现命令、限制、脱敏与原料口径"
+  },
+  {
+   "alias": "L5-17#21",
+   "eid": "E-fae139de4841",
+   "file": "evidence/L5-17/make_manifest.py",
+   "bytes": 4512,
+   "sha256": "fae139de48416f73497df725ae10a7f600532b701b407efca20ecfb3cb44b86e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本清单生成脚本"
+  }
+ ]
+}

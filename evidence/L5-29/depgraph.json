@@ -1,0 +1,84 @@
+{
+ "nodes": [
+  "History-9d5b5aa0.js.bin",
+  "app.js.bin",
+  "globalManager-842ef7f6.js.bin",
+  "history.js.bin",
+  "index.js.bin",
+  "page.js.bin"
+ ],
+ "edges": [
+  [
+   "app.js.bin",
+   "globalManager-842ef7f6.js.bin"
+  ],
+  [
+   "history.js.bin",
+   "History-9d5b5aa0.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "History-9d5b5aa0.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "globalManager-842ef7f6.js.bin"
+  ]
+ ],
+ "edge_count": 4,
+ "roots": [
+  "app.js.bin",
+  "history.js.bin",
+  "index.js.bin",
+  "page.js.bin"
+ ],
+ "dangling": [],
+ "outdeg": {
+  "History-9d5b5aa0.js.bin": 0,
+  "app.js.bin": 1,
+  "globalManager-842ef7f6.js.bin": 0,
+  "history.js.bin": 1,
+  "index.js.bin": 2,
+  "page.js.bin": 0
+ },
+ "indeg": {
+  "History-9d5b5aa0.js.bin": 2,
+  "app.js.bin": 0,
+  "globalManager-842ef7f6.js.bin": 2,
+  "history.js.bin": 0,
+  "index.js.bin": 0,
+  "page.js.bin": 0
+ },
+ "per_module": {
+  "History-9d5b5aa0.js.bin": {
+   "bytes": 271290,
+   "atoms": 1440,
+   "wide": 43
+  },
+  "app.js.bin": {
+   "bytes": 47007,
+   "atoms": 577,
+   "wide": 8
+  },
+  "globalManager-842ef7f6.js.bin": {
+   "bytes": 159,
+   "atoms": 7,
+   "wide": 0
+  },
+  "history.js.bin": {
+   "bytes": 617,
+   "atoms": 17,
+   "wide": 0
+  },
+  "index.js.bin": {
+   "bytes": 211383,
+   "atoms": 1393,
+   "wide": 32
+  },
+  "page.js.bin": {
+   "bytes": 345,
+   "atoms": 17,
+   "wide": 0
+  }
+ }
+}

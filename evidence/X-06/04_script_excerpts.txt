@@ -1,0 +1,3599 @@
+# X-06 04 — 自动化关键脚本原文摘录（SNAP-2026-12-15 rootfs_x，root 只读；无凭据值）
+# 说明：adbd_auth.sh（含口令验证哈希）不在本摘录中，见 L1-05 E-333553a44e59（已脱敏）；
+#       S98usbdevice 中硬编码的默认 SN 占位已替换为 <default-sn-placeholder>；所有 raw 输出中的服务器路径前缀已去除。
+#
+## A. S99 钩子 / 定时 / OTA 检查 / input-event 配置生成 / 频率 / swap / 日志辅助
+===== FILE: etc/init.d/S99-auto-reboot =====
+-rwxr-xr-x 1 root root 546 Apr 22  2026 etc/init.d/S99-auto-reboot
+#!/bin/bash
+
+case "$1" in
+	start)
+		if [ -e "/userdata/rockchip-test/power_lost_test.sh" ]; then
+			echo "start test flash power lost"
+			source /userdata/rockchip-test/power_lost_test.sh &
+		fi
+		if [ -e "/userdata/rockchip-test/auto_reboot.sh" ]; then
+			echo "start auto-reboot"
+			source /userdata/rockchip-test/auto_reboot.sh `cat /userdata/rockchip-test/reboot_total_cnt`&
+		fi
+
+		;;
+	stop)
+		echo "stop auto-reboot finished"
+		;;
+	restart|reload)
+		$0 stop
+		$0 start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac
+
+exit 0
+===== FILE: etc/init.d/S99_run_test_scripts =====
+-rwxr-xr-x 1 root root 478 Apr 22  2026 etc/init.d/S99_run_test_scripts
+#! /bin/sh
+
+[ -f /userdisk/skip_re/skip_login.sh ] || exit 0
+
+start() {
+	printf "Starting test script: skip_login.sh "
+    /userdisk/skip_re/skip_login.sh &
+	echo "done"
+}
+
+
+stop() {
+	printf "Stopping test script: skip_login.sh "
+	killall skip_login.sh
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+===== FILE: etc/init.d/S99collect_panic =====
+-rwxr-xr-x 1 root root 905 Apr 22  2026 etc/init.d/S99collect_panic
+#!/bin/sh
+
+case "$1" in
+    start)
+        printf "Starting collect_panic"
+        # copy last log at kernel panic
+        is_crash=`cat /sys/fs/pstore/console-ramoops-0 |grep "Call trace"`
+        is_panic=`cat /sys/fs/pstore/console-ramoops-0 |grep "panic"`
+        if [ "" != "$is_crash" ] || [ "" != "$is_panic" ] ; then
+            panic_dir=kernel_panic_`date +%Y%m%d_%H%M%S`
+            if [ ! -d /userdata/syslog/$panic_dir ]; then
+                mkdir -p /userdata/syslog/$panic_dir
+            fi
+            cp /sys/fs/pstore/* /userdata/syslog/$panic_dir
+        fi
+        if [ -f "/userdisk/corefile" ];then
+            rm -rf /userdisk/corefile
+        fi
+        mkdir -p /userdisk/corefile
+        cp /tmp/mountall* /userdisk/corefile
+    ;;
+  stop)
+        printf "Stopping collect_panic"
+        echo "OK"
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit $?
+===== FILE: etc/init.d/S99crond =====
+-rwxr-xr-x 1 root root 579 Apr 22  2026 etc/init.d/S99crond
+#!/bin/sh
+
+case "$1" in
+    start)
+        printf "Starting crond: "
+        mkdir -p /var/spool/cron/crontabs
+        echo "*/2 * * * *  /usr/bin/check_user_space.sh > /dev/null 2>&1" >> /tmp/crontab_file
+        echo "*/1 * * * *  /sbin/hwclock -w > /dev/null 2>&1" >> /tmp/crontab_file
+        crontab /tmp/crontab_file
+        crond &
+    ;;
+  stop)
+        printf "Stopping crond: "
+        killall -9 crond
+        rm -rf /tmp/crontab_file
+        rm -rf /var/spool/cron/crontabs
+    echo "OK"
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit $?
+===== FILE: etc/init.d/S49ntp =====
+-rwxr-xr-x 1 root root 763 Apr 22  2026 etc/init.d/S49ntp
+#! /bin/sh
+
+NTPD_NAME=ntpd
+NAME=watch_ntpd.sh
+DAEMON=/usr/bin/$NAME
+
+# Gracefully exit if the package has been removed.
+test -x $DAEMON || exit 0
+
+# Read config file if it is present.
+if [ -r /etc/default/$NAME ]
+then
+  . /etc/default/$NAME
+fi
+
+case "$1" in
+  start)
+    printf "Starting $NAME: "
+    start-stop-daemon -S -q -x $DAEMON &
+    [ $? = 0 ] && echo "OK" || echo "FAIL"
+    ;;
+  stop)
+    printf "Stopping $NTPD_NAME and $NAME: "
+    start-stop-daemon -K -q -n $NTPD_NAME
+    sleep 1
+    start-stop-daemon -K -q -n $NAME
+    [ $? = 0 ] && echo "OK" || echo "FAIL"
+    ;;
+  restart|reload)
+    echo "Restarting $NAME: "
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart|reload}" >&2
+    exit 1
+    ;;
+esac
+
+exit 0
+===== FILE: etc/init.d/S22-app-launcher =====
+-rwxr-xr-x 1 root root 284 Apr 22  2026 etc/init.d/S22-app-launcher
+case "$1" in
+  start)
+	freq_adj high
+    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+    ;;
+  stop)
+    killall guardian_run
+    killall SoundPlayer
+    killall SoundRecord
+    killall CaptureFrame
+    ;;
+  *)
+    echo "Usage: $0 {start|stop}"
+    exit 1
+    ;;
+esac
+exit 0
+===== FILE: usr/bin/watch_ntpd.sh =====
+-rwxr-xr-x 1 root root 799 Apr 22  2026 usr/bin/watch_ntpd.sh
+#!/bin/sh
+
+NTPD_NAME=ntpd
+let WATCH_SECONDS=480  # Check ntpd in one min in background
+# ping NTP
+NTP_SERVER="0.pool.ntp.org"
+check_network() {
+    ping -c 1 -W 2 $NTP_SERVER > /dev/null 2>&1
+    return $?
+}
+
+check_wlan0_ip() {
+    ip_output=$(ip addr show wlan0)
+    if echo "$ip_output" | grep -q "inet "; then
+        return 1
+    else
+        return 0
+    fi
+}
+
+while [ true ]
+do
+	COUNT=`ps | grep -ws $NTPD_NAME | grep -v "grep" | wc -l`
+	if [ $COUNT == 0 ]; then
+		if check_network || check_wlan0_ip; then
+			echo "run ntpd once and watch it every $WATCH_SECONDS seconds"
+
+			# If network works, ntpd will find a suitable ntp server, adjust time, and quit.
+			ntpd -gq &
+		fi
+	else
+		echo "$NTPD_NAME has been run and check it in $WATCH_SECONDS seconds"
+	fi
+
+        sleep $WATCH_SECONDS
+done
+===== FILE: usr/bin/check_user_space.sh =====
+-rwxr-xr-x 1 root root 1275 Apr 22  2026 usr/bin/check_user_space.sh
+#!/bin/sh
+
+clear_corefile()
+{
+	if [ "$1" == "all" ] ;then
+		core_file_list=`ls -rt /userdata/corefile`
+	else
+		core_file_list=`ls -rt /userdata/corefile | head -n -1`
+	fi
+	for file in $core_file_list; do
+		rm_free.sh /userdata/corefile/$file
+	done
+}
+
+clear_syslog()
+{
+	if [ "$1" == "all" ] ;then
+		rm_free.sh /userdata/syslog
+	else
+		rm_free.sh /userdata/syslog/kernel_panic*
+	fi
+}
+
+clear_applog()
+{
+	if [ "$1" == "all" ] ;then
+		app_file_list=`ls -rt /userdata/applog`
+	else
+		app_file_list=`ls -rt /userdata/applog | head -n -1`
+	fi
+	for file in $app_file_list; do
+		echo "" > /userdata/applog/$file
+	done
+}
+
+clear_capdata()
+{
+	rm_free.sh /userdata/DictPenData/CapData
+}
+
+user_space_persent=`df -h | grep "userdata" | awk '{print int($5)}'`
+
+if [ `get_pcba_version` == "Dictpen2.0_V0" ] || [ `get_pcba_version` == "Dictpen2.0_V4" ] ; then
+	threshold=50
+else
+	threshold=90
+fi
+
+if [ $user_space_persent -gt $threshold ]; then
+	#rm core_file
+	clear_corefile
+	#rm syslog
+	clear_syslog
+	#rm applog
+	clear_applog
+	#rm debug cap data
+	clear_capdata
+fi
+
+# recheck
+user_space_persent=`df -h | grep "userdata" | awk '{print int($5)}'`
+if [ $user_space_persent -gt $threshold ]; then
+	#rm core_file
+	clear_corefile all
+	#rm syslog
+	clear_syslog all
+	#rm applog
+	clear_applog all
+fi
+
+
+===== FILE: usr/bin/check_ota_version =====
+-rwxr-xr-x 1 root root 3092 Apr 22  2026 usr/bin/check_ota_version
+#!/bin/sh
+ota_package=$1
+output_file=/userdata/update_rst.txt
+
+#check version
+if [ "" == "$ota_package" ]; then
+	echo "use: $0 ota_file"
+	echo "OTA package does not exist, failed." > $output_file
+	cat $output_file
+	exit
+fi
+if [ ! -f $ota_package ]; then
+	echo "OTA package does not exist, failed." > $output_file
+	cat $output_file
+	exit
+fi
+
+is_pkg_valid=`get_img_info $ota_package | grep failed`           
+if [ "" != "$is_pkg_valid" ];then                                
+	echo "OTA package check failed." > $output_file          
+	cat $output_file                                         
+	exit                                                     
+fi 
+
+is_full_ota_pkg=`get_img_info $ota_package | grep "full update pkg"`
+if [ "" != "$is_full_ota_pkg" ]; then
+	#is full ota pkg
+	echo "OTA package version check passed, success!" > $output_file
+	cat $output_file
+	exit
+else
+	ota_base_version=`get_img_info $ota_package | grep pre_version | awk -F= '{print $2}'`
+	system_version=`cat /Version | grep Version | awk '{print $2}'`
+
+	echo "system version is $system_version , OTA package base version is $ota_base_version"
+	if [ "$ota_base_version" == "$system_version" ]; then
+		err=0
+		user_space=`df | grep /userdata | awk '{print $4*1024}'`
+		if [ -f /userdata/swap/swap.file ]; then
+			swap_size=`du /userdata/swap/swap.file | awk '{print $1*1024}'`
+			user_space=`expr $user_space + $swap_size`
+		fi
+		oem_img_size=`get_img_info $ota_package | grep "name:oem" | awk -F= '{print $2}'`
+		echo "oem size:"$oem_img_size" user space:"$user_space
+		if [ "$oem_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+		rootfs_img_size=`get_img_info $ota_package | grep "name:rootfs" | awk -F= '{print $2}'`
+		echo "rootfs size:"$rootfs_img_size" user space:"$user_space
+		if [ "$rootfs_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+
+		if [ $err -eq 1  ];then
+			#free userdata space
+			rm /userdata/applog/* -rf
+			rm /userdata/syslog/* -rf
+			rm /userdata/corefile/* -rf
+			rm /userdata/DictPenData/CapData/* -rf
+			ls /userdata/*.img | grep -v $ota_package | xargs rm -f
+		fi
+
+		err=0
+		#check space
+		user_space=`df | grep /userdata | awk '{print $4*1024}'`
+		if [ -f /userdata/swap/swap.file ]; then
+			swap_size=`du /userdata/swap/swap.file | awk '{print $1*1024}'`
+			user_space=`expr $user_space + $swap_size`
+		fi
+		oem_img_size=`get_img_info $ota_package | grep "name:oem" | awk -F= '{print $2}'`
+		echo "oem size:"$oem_img_size" user space:"$user_space
+		if [ "$oem_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+		rootfs_img_size=`get_img_info $ota_package | grep "name:rootfs" | awk -F= '{print $2}'`
+		echo "rootfs size:"$rootfs_img_size" user space:"$user_space
+		if [ "$rootfs_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+
+		if [ $err -eq 0  ];then
+			echo "OTA package version check passed, success!" > $output_file
+			cat $output_file
+			exit
+		else
+			echo "No space for unpack OTA package, check failed." > $output_file
+			cat $output_file
+			exit
+		fi
+	else
+		echo "OTA package base version does not match, check failed." > $output_file
+		cat $output_file
+		exit
+	fi
+
+fi
+===== FILE: usr/bin/check_ota_space =====
+-rwxr-xr-x 1 root root 1522 Apr 22  2026 usr/bin/check_ota_space
+#!/bin/sh
+OTA_FILE_SIZE=$1
+OTA_FILE_PATH=$2
+need_del=0
+
+del_file_userdata()
+{
+	del_list=`ls /userdata/ | grep -v DictPenData | grep -v cfg | grep -v bin | grep -v recovery | grep -v version_ota | grep -v update_ota.img`
+	for file in $del_list ; do
+		echo $file
+		rm -rf /userdata/$file
+	done
+	rm -rf /userdata/DictPenData/CapData/*
+}
+
+del_file_backup()
+{
+	mount -o remount,rw /backup
+	rm -rf /backup/*.img
+	mount -o remount,ro /backup
+}
+
+check_space()
+{
+	userdata_remain_space=`df | grep "$OTA_FILE_PATH" | awk '{print $4*1024}'`
+    ota_img_space=`du -c /userdisk/update_ota.img*|grep total|awk '{print $1*1024}'`
+    userdata_remain_space=$(($userdata_remain_space+$ota_img_space))
+	require_space=`awk 'BEGIN{print "'"${OTA_FILE_SIZE}"'"+23*1024*1024}'`
+	if [ $userdata_remain_space -gt $require_space ]; then
+		need_del=0
+	else
+		if [ "$OTA_FILE_PATH" == "/userdata" ]; then
+			need_del=1
+		elif [ "$OTA_FILE_PATH" == "/backup" ];then
+			need_del=2
+		elif [ "$OTA_FILE_PATH" == "/userdisk" ];then
+			need_del=4
+		else
+			need_del=3
+		fi
+		echo "userdata_remain_space="$userdata_remain_space" OTA_FILE_SIZE="$OTA_FILE_SIZE" require_space="$require_space 
+	fi
+}
+
+if [ "$OTA_FILE_SIZE" == "" ]; then
+	echo "please input valid ota_file size. eg. $0 16384"
+	exit
+fi
+
+check_space
+if [ $need_del -eq 1 ];then
+	del_file_userdata
+elif [ $need_del -eq 2 ];then
+	del_file_backup
+fi
+
+check_space
+if [ $need_del -eq 0 ];then
+	echo "The space meets the requirements , successful"
+else
+	echo "The space is insufficient , failed"
+fi
+
+
+===== FILE: usr/bin/check_updata_result =====
+-rwxr-xr-x 1 root root 508 Apr 22  2026 usr/bin/check_updata_result
+#!/bin/sh
+
+updata_result=`cat /userdata/update_rst.txt | grep "update images failed"`
+full_pkg_download_success=`cat /userdata/version_ota | grep "full pkg download success"`
+diff_pkg_download=`cat /userdata/version_ota | grep "diff pkg"`
+if [ "" != "$updata_result" ];then
+	rm /userdata/update_*.img
+	echo `date`":"`cat /userdata/update_rst.txt` >> /userdata/updata_failed.log
+	if [ ! -f "/userdata/version_ota" -o "" != "$ota_download_success" -o "" != "$diff_pkg_download" ];then
+		reboot recovery
+	fi
+fi
+===== FILE: usr/bin/check_stop_input_deamon_times.sh =====
+-rwxr-xr-x 1 root root 658 Apr 22  2026 usr/bin/check_stop_input_deamon_times.sh
+#!/bin/sh
+
+stop_auto_screen_onoff="/tmp/stop_input_event_daemon"
+if [ -f /tmp/stop_input_event_daemon ];then
+	logger -t [DictPenAction] -p local1.notice "/tmp/stop_input_event_daemon file exist"
+	file_modify_time=`stat -c %Y "$stop_auto_screen_onoff"`
+	current_time=`date +%s`
+	delta_time=`expr $current_time - $file_modify_time`
+	logger -t [DictPenAction] -p local1.notice "file times: $delta_time"
+	if [ $delta_time -gt 1200 ];then
+		rm /tmp/stop_input_event_daemon
+		check_run=`ps | grep input-event-daemon | grep -v grep`
+		if [ "$check_run" == "" ];then
+			/etc/init.d/S99input-event-daemon start
+		else
+			killall -USR2 input-event-daemon
+		fi	
+	fi
+fi
+===== FILE: usr/bin/check_lost_found_dir.sh =====
+-rwxr-xr-x 1 root root 2098 Apr 22  2026 usr/bin/check_lost_found_dir.sh
+#!/bin/sh
+
+#lost_found_dir_size=`du -shk /uresource/lost\+found/ | awk -F " " {'print $1'}`
+
+#if [ $lost_found_dir_size -gt 20 ];then
+cd /uresource/lost\+found
+lost_found_dir_name_list=`ls /uresource/lost\+found`
+for lost_found_dir_name in $lost_found_dir_name_list
+do
+    lost_found_dir_name_size=`du -shk $lost_found_dir_name | awk -F " " {'print $1'}`
+    if [ $lost_found_dir_name_size -gt 20 ];then
+        cd $lost_found_dir_name
+        mount -o remount,rw /uresource
+        find ./ -name "*" -type f | sort > /tmp/lost_found_file_list
+        cat /tmp/lost_found_file_list | while read line;do
+            lost_found_file_md5=`md5sum $line | awk '{print $1}'`
+            file_real_list=`cat /uresource_all_file_md5.txt | grep $line`
+            echo "$file_real_list" | while read real_file_name;do
+                file_name=`echo $real_file_name | awk '{print $1}'`
+                file_md5=`echo $real_file_name | awk -F " " '{print $2}'`
+                if [ "$file_name" == "$line" ];then
+                    file_real_md5=$file_md5
+                    if [ "$file_real_md5" != "" ];then
+                        if [ "$lost_found_file_md5" != "$file_real_md5" ];then
+                            rm -rf $line
+                            echo "not equal $line $lost_found_file_md5 $file_real_md5"
+                            echo "$line $file_real_md5" >> /tmp/check_md5_log
+                        else
+                            echo "equal $line $lost_found_file_md5 $file_real_md5"
+                            echo "$line $file_real_md5" >> /tmp/check_md5_log
+                            rm -rf /uresource/resource/$line
+                            if [ ! -d `dirname /uresource/resource/$line` ];then
+                                mkdir -p `dirname /uresource/resource/$line`
+                            fi
+                            mv $line /uresource/resource/$line
+                        fi
+                    fi
+                fi
+            done
+        done
+        cd /uresource/lost\+found
+        rm -rf ./*
+        mount -o remount,ro /uresource
+    fi
+done
+#fi
+
+===== FILE: usr/bin/input-event-handle =====
+-rwxr-xr-x 1 root root 3675 Apr 22  2026 usr/bin/input-event-handle
+#!/bin/sh
+
+action=$1
+
+default_config="/etc/input-event-daemon.conf"
+save_config="/data/cfg/sys_config.conf"
+tmp_config="/tmp/input-event-daemon.conf"
+board=`get_pcba_version`
+
+do_input_init()
+{
+	local save_bright_time=`sys_config bright_time`
+	local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+	if [ "${save_bright_time}" != "${real_bright_time}" ];then
+		do_input_set ${save_bright_time}
+	fi
+}
+
+input_config_check()
+{
+	local def_config=$1
+
+	line1=`cat ${def_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+	line2=`cat ${def_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+	if [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+		[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+		line3=`cat ${def_config} | grep -n "system_sleep_wakeup" | awk -F ":" '{print $1}'`
+	else
+		line3=`cat ${def_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+	fi
+	if [ "" != "$line1" -a "" != "$line2" -a "" != "$line3" ]; then
+		return
+	fi
+	echo "-1"
+	exit 0
+}
+
+
+do_input_set()
+{
+	local screen_down_time=`expr $1 - 30`
+	local screen_off_time=$1
+	if [ "${board}" == "RK3562_Y07_V0" ];then
+		local system_sleep_time=`expr $1 + 3`
+	else
+		local system_sleep_time=`expr $1 + 600`
+	fi
+	local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+
+	if [ "$screen_off_time" != "${real_bright_time}" ];then
+			logger -t [DictPenAction] -p user.info "screen_down_time:"${screen_down_time}
+			logger -t [DictPenAction] -p user.info "screen_off_time:"${screen_off_time}
+			logger -t [DictPenAction] -p user.info "system_sleep_time:"${system_sleep_time}
+
+			#1.check config
+			input_config_check ${default_config}
+
+			#2.write flash
+			sys_config bright_time ${screen_off_time}
+
+			#3.update config
+			cat ${default_config} > ${tmp_config}
+
+			line=`cat ${tmp_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+			contents=`cat ${tmp_config} | grep "hal-screen down" | awk -F= '{print $2}'`
+			contents=${screen_down_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			line=`cat ${tmp_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+			contents=`cat ${tmp_config} | grep "hal-screen off" | awk -F= '{print $2}'`
+			contents=${screen_off_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			if [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+				[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+				line=`cat ${tmp_config} | grep -n "system_sleep_wakeup" | awk -F ":" '{print $1}'`
+				contents=`cat ${tmp_config} | grep "system_sleep_wakeup" | awk -F= '{print $2}'`
+			else
+				line=`cat ${tmp_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+				contents=`cat ${tmp_config} | grep "system_power_off" | awk -F= '{print $2}'`
+			fi
+			contents=${system_sleep_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			cat ${tmp_config} > ${default_config}
+			rm -rf ${tmp_config}
+			sync
+
+			pid=`ps | grep -v "S99input-event-daemon" | grep "input-event-daemon" | grep -v grep| awk '{print $1}'`
+			if [ -n "$pid" ]; then
+				kill -SIGUSR1 ${pid}
+			fi
+	fi
+
+	echo "0"
+}
+
+if [ "init" == "${action}" ] ;then
+	do_input_init
+	exit 0
+elif [ "set" == "$1" ] ;then
+	do_input_set ${2}
+	exit 0
+else
+	echo "-1"
+	exit 0
+fi
+===== FILE: usr/bin/reset_input-event =====
+-rwxr-xr-x 1 root root 195 Apr 22  2026 usr/bin/reset_input-event
+#!/bin/sh
+
+# if screen switch screen to on ,reactive input-event-deamon
+if [ ! -f /tmp/screen_status ];then
+	system_sleep_wakeup resume
+	send_event touch press -1 -1
+	send_event touch release
+fi
+===== FILE: usr/bin/input_rule.sh =====
+-rwxr-xr-x 1 root root 302 Apr 22  2026 usr/bin/input_rule.sh
+#!/bin/sh
+
+filename=$MDEV
+num=$(basename "$filename" | grep -oE '[0-9]+$')
+
+if [ ! -d /dev/input/by-path ];then
+        mkdir /dev/input/by-path
+fi
+
+linkname=`cat /sys/class/input/event$num/device/name`
+linkname=$(echo $linkname | sed 's/ /-/g')
+ln -s /dev/input/event$num /dev/input/by-path/$linkname
+===== FILE: usr/bin/camera_rule.sh =====
+-rwxr-xr-x 1 root root 201 Apr 22  2026 usr/bin/camera_rule.sh
+#!/bin/sh
+
+name=`cat /sys/class/video4linux/$1/name`
+if [ $name == rkisp_mainpath ];then
+	ln -s /dev/$1 /dev/video-camera0
+fi
+
+if [ $name == rkisp_selfpath ];then
+	ln -s /dev/$1 /dev/video-camera1
+fi
+
+===== FILE: usr/bin/freq_adj =====
+-rwxr-xr-x 1 root root 2946 Apr 22  2026 usr/bin/freq_adj
+#!/bin/sh
+
+action=$1
+board=`get_pcba_version`
+
+dmc_governor=`cat /sys/devices/platform/dmc/devfreq/dmc/governor`
+dmc_freq=`cat /sys/kernel/debug/clk/scmi_clk_ddr/clk_rate`
+
+cpu_governor=`cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor`
+cpu_freq=`cat /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq`
+
+npu_freq=`cat /sys/kernel/debug/rknpu/freq`
+
+if [ "low" == "${action}" ] ;then
+	if [ "${board}" == "RK3562_Melon_V0" ] || [ "${board}" == "RK3562_Olive_V0" ] || [ "${board}" == "RK3562_Orange_V0" ] || \
+        [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || [ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ]; then
+		#DDR
+		if [ "$dmc_governor" != "userspace" ]; then
+			echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+		fi
+		if [ "$dmc_freq" != 324000000 ]; then
+			echo 324000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+		fi
+		#CPU
+		if [ "$cpu_governor" != "userspace" ]; then
+			echo userspace > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+		fi
+		if [ "$cpu_freq" != 408000 ]; then
+			echo 408000 > /sys/devices/system/cpu/cpufreq/policy0/scaling_setspeed
+		fi
+		#NPU
+		if [ "$npu_freq" != 300000000 ]; then
+			echo 300000000 > /sys/kernel/debug/rknpu/freq
+		fi
+	fi
+	exit 0
+elif [ "high" == "${action}" ] ;then
+	if [ "${board}" == "RK3562_Melon_V0" ] || [ "${board}" == "RK3562_Olive_V0" ] || [ "${board}" == "RK3562_Orange_V0" ] || \
+        [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3562_Y07_V0" ]; then
+		#DDR
+		if [ "$dmc_governor" != "performance" ]; then
+			echo performance > /sys/devices/platform/dmc/devfreq/dmc/governor
+		fi
+		#CPU
+		if [ "$cpu_governor" != "performance" ]; then
+			echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+		fi
+		#NPU
+		if [ "$npu_freq" != 800000000 ]; then
+			echo 800000000 > /sys/kernel/debug/rknpu/freq
+		fi
+	fi
+	exit 0
+elif [ "ondemand" == "${action}" ] ;then
+	if [ "${board}" == "RK3562_Melon_V0" ] || [ "${board}" == "RK3562_Olive_V0" ] || [ "${board}" == "RK3562_Orange_V0" ] || \
+        [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || [ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ]; then
+		#DDR
+		#CPU
+		if [ "$cpu_governor" != "ondemand" ]; then
+			echo ondemand > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+		fi
+		#NPU
+		if [ "$npu_freq" != 300000000 ]; then
+			echo 300000000 > /sys/kernel/debug/rknpu/freq
+		fi
+	fi
+	exit 0
+elif [ "show" == "${action}" ] ;then
+	echo "ddr:"
+	cat /sys/devices/platform/dmc/devfreq/dmc/governor;
+	cat /sys/kernel/debug/clk/scmi_clk_ddr/clk_rate;
+	echo "cpu:"
+	cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor;
+	cat /sys/devices/system/cpu/cpufreq/policy0/scaling_cur_freq;
+	echo "npu:"
+	cat /sys/kernel/debug/rknpu/freq;
+else
+	echo "-1"
+	exit 0
+fi
+===== FILE: usr/bin/en_swap.sh =====
+-rwxr-xr-x 1 root root 869 Apr 22  2026 usr/bin/en_swap.sh
+	# enable swap
+	SWAP_PARTITION=/userdisk/swap/
+	if [ ! -d $SWAP_PARTITION ];then
+		mkdir -p $SWAP_PARTITION
+	fi
+	if [ ! -f "$SWAP_PARTITION/swap.file" ];then
+		echo "create swap file"
+		dd if=/dev/zero of=$SWAP_PARTITION/swap.file bs=1024 count=524288
+	fi
+	swap_file_size=`du -m $SWAP_PARTITION/swap.file | awk '{print $1}' | tr -cd "[0-9]"`;
+	if [ $swap_file_size -lt 500 ];then
+		rm $SWAP_PARTITION/swap.file
+		echo "create swap file"
+		dd if=/dev/zero of=$SWAP_PARTITION/swap.file bs=1024 count=524288
+	fi
+	mkswap $SWAP_PARTITION/swap.file
+	swap_state=`swapon $SWAP_PARTITION/swap.file`
+	if [ "" != $swap_state ];then
+		rm $SWAP_PARTITION/swap.file
+		echo "create swap file"
+		dd if=/dev/zero of=$SWAP_PARTITION/swap.file bs=1024 count=524288
+		mkswap $SWAP_PARTITION/swap.file
+		swap_state=`swapon $SWAP_PARTITION/swap.file`
+	fi
+	echo 60 > /proc/sys/vm/swappiness
+
+===== FILE: usr/bin/tar_syslog =====
+-rwxr-xr-x 1 root root 201 Apr 22  2026 usr/bin/tar_syslog
+#!/bin/sh
+
+SN=`vendor_storage -r VENDOR_SN_ID | grep VENDOR_SN_ID | awk  '{print $2}'`
+tar_pkg_name="/data/save_syslog_$SN.tar"
+tar cvf $tar_pkg_name /data/syslog/*
+echo "create $tar_pkg_name success"
+===== FILE: usr/bin/start_logging =====
+-rwxr-xr-x 1 root root 891 Apr 22  2026 usr/bin/start_logging
+#!/bin/sh
+#
+# Start logging
+#
+
+SYSLOGD_ARGS=-n
+KLOGD_ARGS=-n
+[ -r /etc/default/logging ] && . /etc/default/logging
+
+start() {
+	printf "Starting logging: "
+	echo 1 > /sys/module/snd_soc_rk817/parameters/dbg_level
+#	echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+#	echo 666000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+	start-stop-daemon -b -S -q -m -p /var/run/syslogd.pid --exec /sbin/syslogd -- $SYSLOGD_ARGS -s 1200 -b 10 -O /userdata/syslog/messages
+	start-stop-daemon -b -S -q -m -p /var/run/klogd.pid --exec /sbin/klogd -- $KLOGD_ARGS
+	echo "OK"
+}
+
+stop() {
+	printf "Stopping logging: "
+	start-stop-daemon -K -q -p /var/run/syslogd.pid
+	start-stop-daemon -K -q -p /var/run/klogd.pid
+	echo "OK"
+}
+
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	stop
+	start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+
+## B. 电源 / 工厂清除 / 配置读写 / USB / SSH 辅助
+===== FILE: usr/bin/system_power_off =====
+-rwxr-xr-x 1 root root 4574 Apr 22  2026 usr/bin/system_power_off
+#!/bin/sh
+
+mode=$1
+
+OTA_download=""
+check_ota_status()
+{
+	state_file="/data/cfg/ota_shm_data"
+	if [ -f $state_file ]; then
+		ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+		if [ "0" == "$ota_flag" ] ;then
+			OTA_download=""
+		else
+			OTA_download="working"
+		fi
+	else
+		OTA_download=""
+	fi
+}
+
+USB_ONLINE=""
+check_usb_status()
+{
+	board=`get_pcba_version`
+	if [ "${board}" == "Peach_RV1106_V0" ] || [ "${board}" == "Hermes_V0" ] || [ "${board}" == "Hermes_V1" ] || \
+        [ "${board}" == "Y11_RV1106_V0" ] || [ "${board}" == "Y06_RV1106_V0" ] || [ "${board}" == "Y24_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/charger/online`
+		if [ "1" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "0" == "$charging" ]; then
+			USB_ONLINE=""
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Pear_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Y09_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Y09P_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Y08_CV1813_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	else
+		USB_ONLINE=""
+	fi
+}
+
+PRINT_MP3_STATE=""
+check_mp3_status()
+{
+	mp3_state_file=/tmp/mp3playing
+	for i in 1 2 3;do
+		if [ -f $mp3_state_file ];then
+			if [ "" == $PRINT_MP3_STATE ];then
+				logger -t [DictPenAction] -p local1.notice "mp3 playing"
+				PRINT_MP3_STATE="allready print"
+			fi
+			MP3_PLAYING="playing"
+			break
+		else
+			logger -t [DictPenAction] -p local1.notice "mp3 not playing"
+			MP3_PLAYING=""
+		fi
+		sleep 2
+	done
+}
+
+
+script_name=`basename $0`
+self_pid=$$
+
+ps -w > /dev/null 2>&1
+if [ $? -eq 0 ]; then
+	already_run=`ps -w | grep $script_name | grep -v grep | awk '{if($1!="'$self_pid'")print $1}'`
+	for kill_pid in $already_run ;do
+		kill -9 $kill_pid
+	done
+else
+	already_run=`ps | grep $script_name | grep -v grep | awk '{if($1!="'$self_pid'")print $1}'`
+	for kill_pid in $already_run ;do
+		kill -9 $kill_pid
+	done
+fi
+
+echo "0" > /tmp/wait_for_poweroff_flag
+check_ota_status
+check_mp3_status
+check_usb_status
+pmu_wakeup=0x00005DC0
+pmu_wakeup_1=0x00000000
+if [ "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" ]; then
+	if [ "${board}" == "Hermes_V0" ] || [ "${board}" == "Hermes_V1" ] || [ "${board}" == "Y06_RV1106_V0" ]; then
+		hal-rtc clear_alarm
+        #等待app设置休眠时间
+        hal-rtc request_sleep
+        start_time=$(date +%s)
+        seconds=0
+        # echo "wait app set alarm..."
+        while [ $seconds -lt 10 ]
+        do
+            alarm=$(devmem 0xFF300048)
+			echo $alarm
+            echo "save_0xff300048_reg_value:$alarm" >> /userdata/applog/rtc_wake.log
+            sleep 0.5
+            sync
+            sleep 0.5
+            if [[ $alarm != $pmu_wakeup && $alarm != $pmu_wakeup_1 ]]; then
+                echo "app set $alarm done."
+                break
+            fi
+
+            end_time=$(date +%s)
+            seconds=$((end_time-start_time))
+        done
+        if [[ $alarm != $pmu_wakeup && $alarm != $pmu_wakeup_1 ]]; then
+			echo "mem"
+			echo "mem" > /sys/power/state
+		else
+			#clear rtc, poweroff
+			echo "Poweroff"
+			hal-rtc clear_alarm
+			echo `date`": Poweroff" >> /userdata/syslog/poweroff.log
+			poweroff
+		fi
+	else
+		echo `date`": Poweroff" >> /userdata/syslog/poweroff.log
+		poweroff
+	fi
+else
+	#start deamon mode ,check OTA status on idle
+	while true;do
+		check_ota_status
+		check_mp3_status
+		check_usb_status
+		if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" ]; then
+			echo `date`": reset input-event-daemon idle time" >> /userdata/syslog/poweroff.log
+            pid=`ps | grep -v "S99input-event-daemon" | grep "input-event-daemon" | grep -v grep| awk '{print $1}'`
+            if [ -n "$pid" ]; then
+                kill -SIGUSR1 ${pid}
+                exit
+            fi
+		else
+			sleep 60
+		fi
+	done
+fi
+===== FILE: usr/bin/safe_powerdown =====
+-rwxr-xr-x 1 root root 933 Apr 22  2026 usr/bin/safe_powerdown
+#!/bin/sh
+
+self_pid=$$
+
+if [ "$1" != "nodelay" ] ;then
+	if [ "" == "$1" ] ; then
+		delay=2
+	else
+		delay=$1
+	fi
+	sleep $delay
+fi
+
+#temp for debug
+is_voltameter_reset=`dmesg | grep "is_first_power_on = 1"`
+if [ "" != "$is_voltameter_reset" ] ;then
+	bug_dir=meter_reset_`date +%Y%m%d_%H%M%S`
+	if [ ! -d /userdata/syslog/$bug_dir ]; then
+		mkdir -p /userdata/syslog/$bug_dir
+	fi
+	dmesg >/userdata/syslog/$bug_dir/dmesg_log
+fi
+
+#kill guardian deamon
+killall -9 guardian_run
+
+#kill process who use /userdata/
+pid_list=`fuser -m /userdata/`
+for pid in $pid_list ;do
+	if [ "$pid" != "$self_pid" ] ;then
+		kill -9 $pid
+	fi
+done
+
+sync
+
+ac_online=`cat /sys/class/power_supply/ac/online`
+usb_online=`cat /sys/class/power_supply/usb/online`
+if [ "$ac_online" == "1" -o "$usb_online" == "1" ]; then
+	logger -t $(basename $0) "[$$]: Prepare to charge ..."
+	reboot charge
+else
+	logger -t $(basename $0) "[$$]: Prepare to power off..."
+	poweroff
+fi
+===== FILE: usr/bin/on_ac_power =====
+-rwxr-xr-x 1 root root 1506 Apr 22  2026 usr/bin/on_ac_power
+#!/bin/sh
+#
+# Test if the computer is running on line power
+# Exit status:
+# - 0 (true)  System is on AC power
+# - 1 (false) System is not on AC power
+#
+# NOTE: Batteries are not good indicators unless we also check their type,
+#       as some peripherals have batteries.
+#
+# Copyright 2006 Red Hat, Inc.
+# Copyright 2006 Richard Hughes
+#
+# Based on work from:
+#    Richard Hughes <hughsient@gmail.com>
+#    Peter Jones <pjones@redhat.com>
+#    Stefan Seyfried <seife@suse.de>
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of version 2 of the GNU General Public License as
+# published by the Free Software Foundation.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+#
+
+# If we do not have any power supplies, assume we are on AC
+ret=0
+
+# Iterate through power supplies sysfs knows about.  
+for ps in /sys/class/power_supply/*; do
+    [ -r "$ps/online" ] || continue
+    # OK, we know we have an AC adaptor. 
+    # Our default return changes to failed.
+    ret=1
+    read -r ps_status < "$ps/online"
+    [ 1 -eq "$ps_status" ] && exit 0
+done
+
+exit "$ret"
+===== FILE: usr/bin/factory_reset =====
+-rwxr-xr-x 1 root root 1126 Apr 22  2026 usr/bin/factory_reset
+#!/bin/sh
+
+LOGFILE="/userdisk/factory_and_clear.log"
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOGFILE"
+}
+
+log "factory_reset"
+
+# 删除指定的配置文件
+delete_file() {
+    if [ -e "$1" ]; then
+        log "删除: $1"
+        rm -rf "$1"
+        log "已删除: $1"
+    else
+        log "不存在: $1"
+    fi
+}
+
+# 1. 测试选项配置 - 开发测试选项开关
+delete_file "/userdata/.testOptionsOn"
+
+# 2. 模拟登录文件 - 听力宝模拟登录
+delete_file "/userdisk/miniapp/resources/mockLogin"
+delete_file "/userdata/miniapp/resources/mockLogin"
+
+# 3. 修改激活变量为false, (如果删除preferences配置文件，这样所有app都会重新安装，我们目前恢复出厂设置，不会有这个步骤）
+# delete_file "/userdisk/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+sed -i 's/"device_provisioned": *"[^"]*"/"device_provisioned": "false"/g' /userdata/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json
+
+# 4. 环境变量配置
+delete_file "/userdata/miniapp/resources/env.json"
+delete_file "/userdisk/miniapp/resources/env.json"
+
+
+sync
+===== FILE: usr/bin/factory_clear =====
+-rwxr-xr-x 1 root root 169 Apr 22  2026 usr/bin/factory_clear
+#!/bin/sh
+rm -rf /userdisk/Favorite
+echo -n '--wipe_all' > /userdata/recovery/command
+sync
+echo "reset to factory config ,wait 2 sec for reboot"
+sleep 2
+reboot recovery
+===== FILE: usr/bin/factory_and_clear =====
+-rwxr-xr-x 1 root root 2561 Apr 22  2026 usr/bin/factory_and_clear
+#!/bin/sh
+
+LOGFILE="/userdisk/factory_and_clear.log"
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOGFILE"
+}
+
+log "factory_and_clear"
+
+miniapp_dir_list=`find /userdisk/miniapp/* -type d -print | grep -v data| grep -v userdata`
+for miniapp_dir in $miniapp_dir_list
+do
+    rm -rf $miniapp_dir
+    log "已删除: $miniapp_dir"
+done
+
+data_dir_list=`find /userdisk/miniapp/data/mini_app/pkg/ -name data -type d -print`
+for data_dir_list in $data_dir_list
+do
+    rm -rf $data_dir_list/*
+done
+
+miniapp_dir_list=`find /userdisk/secondary/miniapp/* -type d -print | grep -v data| grep -v userdata`
+for miniapp_dir in $miniapp_dir_list
+do
+    rm -rf $miniapp_dir
+    log "已删除: $miniapp_dir"
+done
+
+# 删除所有APP目录的data文件夹
+data_dir_list=`find /userdisk/secondary/miniapp/data/mini_app/pkg/ -name data -type d -print`
+for data_dir_list in $data_dir_list
+do
+    rm -rf $data_dir_list/*
+done
+
+# 删除userdisk下面，除了下面指定文件的所有数据
+userdisk_dir_list=`find /userdisk/* -type d -print | grep -v lost+found | grep -v uresource| grep -v miniapp| grep -v secondary`
+for userdisk_dir in $userdisk_dir_list
+do
+    rm -rf $userdisk_dir
+    log "已删除: $userdisk_dir"
+done
+
+
+# 删除指定的配置文件
+delete_file() {
+    if [ -e "$1" ]; then
+        log "删除: $1"
+        rm -rf "$1"
+        log "已删除: $1"
+    else
+        log "不存在: $1"
+    fi
+}
+
+# 1. Home配置文件 - 存放首页app排序信息
+delete_file "/userdata/miniapp/data/mini_app/pkg/8080222437664451/data/sharedpreferences/preferences.json"
+
+# 2. 测试选项配置 - 开发测试选项开关
+delete_file "/userdata/.testOptionsOn"
+
+# 3. 模拟登录文件 - 听力宝模拟登录
+delete_file "/userdisk/miniapp/resources/mockLogin"
+delete_file "/userdata/miniapp/resources/mockLogin"
+
+# 4. 修改激活变量为false, (如果删除preferences配置文件，这样所有app都会重新安装，我们目前恢复出厂设置，不会有这个步骤）
+# delete_file "/userdisk/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+sed -i 's/"device_provisioned": *"[^"]*"/"device_provisioned": "false"/g' /userdata/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json
+
+# 5. 环境变量配置
+delete_file "/userdata/miniapp/resources/env.json"
+delete_file "/userdisk/miniapp/resources/env.json"
+
+# 6. 一阶段的app目录，在之前同步给工厂的记录中，我们手动UI执行清除数据，没这个操作，目前拉齐，不带上。
+# delete_file "/userdata/miniapp/data/mini_app/pkg"
+
+
+sync
+===== FILE: usr/bin/save_sys_cfg =====
+-rwxr-xr-x 1 root root 601 Apr 22  2026 usr/bin/save_sys_cfg
+#!/bin/sh
+
+cfg_item=$1
+shift 1
+cfg_value=$@
+
+cfg_file=/data/cfg/sys_config.conf
+dir_name=`dirname ${cfg_file}`
+
+if [ "" == "$cfg_item" ] || [ "" == "$cfg_value" ] ; then
+	echo "use: $0 cfg_item cfg_value"
+	exit
+fi
+
+if [ ! -d ${dir_name} ];then
+	mkdir -p ${dir_name}
+fi
+
+if [ ! -f $cfg_file ]; then
+	echo "$cfg_item=$cfg_value" > $cfg_file
+else
+	is_exist=`cat $cfg_file | grep "$cfg_item" | awk -F= '{if($1=="'$cfg_item'")print $2}'`
+	if [ "" == "$is_exist" ];then
+		echo "$cfg_item=$cfg_value" >> $cfg_file
+	else
+		sed -i "s/${cfg_item}=.*/${cfg_item}=${cfg_value}/" $cfg_file
+	fi
+fi
+sync ${cfg_file}
+===== FILE: usr/bin/load_sys_cfg =====
+-rwxr-xr-x 1 root root 294 Apr 22  2026 usr/bin/load_sys_cfg
+#!/bin/sh
+
+cfg_item=$1
+
+cfg_file=/data/cfg/sys_config.conf
+
+if [ "" == "$cfg_item" ] ; then
+	echo "use: $0 cfg_item "
+	exit
+fi
+
+if [ ! -f $cfg_file ]; then
+	echo "cfg_file not found,error"
+	exit
+fi
+
+value=`cat $cfg_file | grep $cfg_item | awk -F= '{if($1=="'$cfg_item'")print $2}'`
+echo $value
+===== FILE: usr/bin/dropbear_service =====
+-rwxr-xr-x 1 root root 1354 Apr 22  2026 usr/bin/dropbear_service
+#!/bin/sh
+#
+# Starts dropbear sshd.
+#
+
+# Allow a few customizations from a config file
+test -r /etc/default/dropbear && . /etc/default/dropbear
+
+start() {
+	DROPBEAR_ARGS="$DROPBEAR_ARGS -R"
+
+	# If /etc/dropbear is a symlink to /var/run/dropbear, and
+	#   - the filesystem is RO (i.e. we can not rm the symlink),
+	#     create the directory pointed to by the symlink.
+	#   - the filesystem is RW (i.e. we can rm the symlink),
+	#     replace the symlink with an actual directory
+	if [ -L /etc/dropbear \
+	     -a "$(readlink /etc/dropbear)" = "/var/run/dropbear" ]
+	then
+		if rm -f /etc/dropbear >/dev/null 2>&1; then
+			mkdir -p /etc/dropbear
+		else
+			echo "No persistent location to store SSH host keys. New keys will be"
+			echo "generated at each boot. Are you sure this is what you want to do?"
+			mkdir -p "$(readlink /etc/dropbear)"
+		fi
+	fi
+
+	printf "Starting dropbear sshd: "
+	umask 077
+
+	start-stop-daemon -S -q -p /var/run/dropbear.pid \
+		--exec /usr/sbin/dropbear -- $DROPBEAR_ARGS
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+}
+stop() {
+	printf "Stopping dropbear sshd: "
+	start-stop-daemon -K -q -p /var/run/dropbear.pid
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+}
+restart() {
+	stop
+	start
+}
+
+case "$1" in
+  start)
+  	start
+	;;
+  stop)
+  	stop
+	;;
+  restart|reload)
+  	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+===== FILE: usr/bin/sshd_sevice =====
+-rwxr-xr-x 1 root root 1126 Apr 22  2026 usr/bin/sshd_sevice
+#!/bin/sh
+#
+# sshd        Starts sshd.
+#
+
+pcba=`get_pcba_version`
+if [ "" != "`echo $pcba | grep 3566`" ] || [ `get_pcba_version` == "Kiwi-3566_V0" ] ;then
+	[ -f /usr/bin/dropbear_service ] || exit 0
+	[ -f /usr/sbin/dropbear ] || exit 0
+else
+	# Make sure the ssh-keygen progam exists
+	[ -f /usr/bin/ssh-keygen ] || exit 0
+	[ -f /usr/sbin/sshd ] || exit 0
+fi
+
+umask 077
+
+start() {
+	if [ "" != "`echo $pcba | grep 3566`" ] || [ `get_pcba_version` == "Kiwi-3566_V0" ] ;then
+			/usr/bin/dropbear_service start
+	else
+		if [ ! -d /var/empty ];then
+		mkdir /var/empty
+		chmod 711 /var/empty
+		fi
+		# Create any missing keys
+		/usr/bin/ssh-keygen -A
+
+		printf "Starting sshd: "
+		/usr/sbin/sshd
+		touch /var/lock/sshd
+		echo "OK"
+	fi
+}
+stop() {
+	if [ "" != "`echo $pcba | grep 3566`" ] || [ `get_pcba_version` == "Kiwi-3566_V0" ] ;then
+		/usr/bin/dropbear_service stop
+	else
+		printf "Stopping sshd: "
+		killall sshd
+		rm -f /var/lock/sshd
+		echo "OK"
+	fi
+}
+restart() {
+	stop
+	start
+}
+
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+===== FILE: usr/bin/usbconfig =====
+-rwxr-xr-x 1 root root 431 Apr 22  2026 usr/bin/usbconfig
+#!/bin/sh
+
+case "$ACTION" in
+    add)
+        if [ ${ROLE} == "DEV" ] && [ ${PLUG} == "HUB" ]; then
+            # bind udc
+            if [ -e /tmp/.usb_config ]; then
+                /etc/init.d/S98usbdevice restart
+            fi
+        fi
+        ;;
+    remove)
+        if [ ${ROLE} == "DEV" ] && [ ${PLUG} == "HUB" ]; then
+            # unbind udc
+            /etc/init.d/S98usbdevice stop
+        fi
+        ;;
+esac
+
+exit 0
+
+===== FILE: usr/bin/usbdevice_action.sh =====
+-rwxr-xr-x 1 root root 130 Apr 22  2026 usr/bin/usbdevice_action.sh
+#! /bin/sh
+
+case "${ACTION}" in
+add|"")
+    /usr/bin/S98usbdevice start
+    ;;
+remove)
+    /usr/bin/S98usbdevice stop
+    ;;
+esac
+===== FILE: usr/bin/usbenable =====
+-rwxr-xr-x 1 root root 267 Apr 22  2026 usr/bin/usbenable
+#!/bin/sh
+
+if [ -f /sys/kernel/config/usb_gadget/rockchip/UDC ]; then
+  STR=$(cat /sys/kernel/config/usb_gadget/rockchip/UDC)
+  if [ -z "$STR" ]; then
+    UDC=$(ls /sys/class/udc/ | awk '{print $1}')
+    echo $UDC > /sys/kernel/config/usb_gadget/rockchip/UDC
+  fi
+fi
+===== FILE: usr/bin/get_usb_status =====
+-rwxr-xr-x 1 root root 443 Apr 22  2026 usr/bin/get_usb_status
+#!/bin/sh
+STR=$(cat /sys/class/extcon/extcon0/state)
+
+SDP=$(expr "$STR" : ".*SDP=\(\S*\)")
+CDP=$(expr "$STR" : ".*CDP=\(\S*\)")
+DCP=$(expr "$STR" : ".*DCP=\(\S*\)")
+
+if [ $DCP = "0" -a $CDP = "0" -a $SDP = "0" ]; then
+  echo "NoInsert"
+elif [ $DCP = "1" ]; then
+  echo "ChargeOnly"
+else
+  STR=$(cat /sys/devices/virtual/android_usb/android0/state)
+
+  if [ $STR = "DISCONNECTED" ]; then
+    echo "ChargeOnly"
+  else
+    echo "DataLink"
+  fi
+fi
+===== FILE: usr/bin/S10udev =====
+-rwxr-xr-x 1 root root 1594 Apr 22  2026 usr/bin/S10udev
+#!/bin/sh
+#
+# udev	This is a minimal non-LSB version of a UDEV startup script.  It
+#	was derived by stripping down the udev-058 LSB version for use
+#	with buildroot on embedded hardware using Linux 2.6.34+ kernels.
+#
+#	You may need to customize this for your system's resource limits
+#	(including startup time!) and administration.  For example, if
+#	your early userspace has a custom initramfs or initrd you might
+#	need /dev much earlier; or without hotpluggable busses (like USB,
+#	PCMCIA, MMC/SD, and so on) your /dev might be static after boot.
+#
+#	This script assumes your system boots right into the eventual root
+#	filesystem, and that init runs this udev script before any programs
+#	needing more device nodes than the bare-bones set -- /dev/console,
+#	/dev/zero, /dev/null -- that's needed to boot and run this script.
+#
+
+# Check for config file and read it
+UDEV_CONFIG=/etc/udev/udev.conf
+test -r $UDEV_CONFIG || exit 6
+. $UDEV_CONFIG
+
+case "$1" in
+    start)
+        printf "Populating %s using udev: " "${udev_root:-/dev}"
+        [ -e /proc/sys/kernel/hotplug ] && printf '\000\000\000\000' > /proc/sys/kernel/hotplug
+        /sbin/udevd -d || { echo "FAIL"; exit 1; }
+        udevadm trigger --type=subsystems --action=add
+        udevadm trigger --type=devices --action=add
+        udevadm settle --timeout=30 || echo "udevadm settle failed"
+        echo "done"
+        ;;
+    stop)
+        # Stop execution of events
+        udevadm control --stop-exec-queue
+        killall udevd
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+
+
+exit 0
+===== FILE: usr/bin/remount_diskpart =====
+-rwxr-xr-x 1 root root 297 Apr 22  2026 usr/bin/remount_diskpart
+#!/bin/sh
+mode=$1
+if [ "ro" != "$mode" ] && [ "rw" != "$mode" ] ;then
+	echo "used: $0 mode "
+	echo "mode : rw/ro"
+	exit
+fi
+
+remount_rw=`cat /data/cfg/debug.cfg | grep "remount_rw=" | awk -F= '{print $2}'`
+if [ "1" == "$remount_rw" ] ;then
+	mount -o remount,$mode /
+	mount -o remount,$mode /oem
+fi
+===== FILE: usr/bin/get_pcba_version =====
+-rwxr-xr-x 1 root root 6560 Apr 22  2026 usr/bin/get_pcba_version
+#!/bin/sh
+get_pcba_info_by_gpio_adc()
+{
+	if [ ! -d /sys/class/gpio/gpio111/ ];then
+		echo 111 > /sys/class/gpio/export
+		echo in > /sys/class/gpio/gpio111/direction
+	fi
+	if [ ! -d /sys/class/gpio/gpio112/ ];then
+		echo 112 > /sys/class/gpio/export
+		echo in > /sys/class/gpio/gpio112/direction
+	fi
+	Hardware_type=`cat /etc/hostname`
+	GPIO3_B7=`cat /sys/class/gpio/gpio111/value`
+	GPIO3_C0=`cat /sys/class/gpio/gpio112/value`
+	ADC_IN0=`cat /sys/devices/platform/ff288000.saradc/iio:device0/in_voltage0_raw`
+
+	if [ "$Hardware_type" == "Dictpen2.0" ]; then
+		if [ "$GPIO3_B7" == "0" ] && [ "$GPIO3_C0" == "1" ] && [ $ADC_IN0 -gt 1000 ] && [ $ADC_IN0 -lt 1050 ] ;then
+			PCB_version="V4"
+		elif [ "$GPIO3_B7" == "0" ] && [ "$GPIO3_C0" == "1" ] && [ $ADC_IN0 -gt 485 ] && [ $ADC_IN0 -lt 535 ] ;then
+			PCB_version="V5"
+		else
+			PCB_version="V0"
+		fi
+	elif [ "$Hardware_type" == "Cherry" ]; then
+		if [ "$GPIO3_B7" == "1" ] && [ "$GPIO3_C0" == "0" ] && [ $ADC_IN0 -gt 485 ] && [ $ADC_IN0 -lt 535 ] ;then
+			PCB_version="V0"
+		else
+			PCB_version="V?"
+		fi
+	else
+		PCB_version="V?"
+	fi
+	echo ${Hardware_type}_${PCB_version}
+}
+get_pcba_info_by_dts()
+{
+	dts_model=`cat /proc/device-tree/model`
+	if [ "$dts_model" == "Rockchip rk3326 evb lpddr3 v10 board for linux" ] ;then
+		Hardware_type="Dictpen2.0"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip rk3326 for Youdao v5 version" ];then
+		Hardware_type="Dictpen2.0"
+		PCB_version="V4"
+	elif [ "$dts_model" == "Rockchip rk3326 for Youdao Cherry V0 version" ];then
+		Hardware_type="Cherry"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3566 Youdao CHERRY Board" ] ||
+         [ "$dts_model" == "Rockchip RK3566 Youdao CHERRY LP4 Board" ] ||
+         [ "$dts_model" == "Rockchip RK3566 Youdao CHERRY LP4 HUSB311 Board" ] ||
+         [ "$dts_model" == "Rockchip RK3566 Youdao CHERRY LPDDR3 Husb311 Board" ];then
+		Hardware_type="Cherry-3566"
+		PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip RK3566 Youdao Almond Board" ] ||
+         [ "$dts_model" == "Rockchip RK3566 Youdao Almond V2 Board" ];then
+		Hardware_type="Almond"
+		PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip RK3562 MELON LP4 V10 Board" ];then
+		Hardware_type="RK3562_Melon"
+		PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip RK3562 OLIVE LP4 V10 Board" ];then
+		Hardware_type="RK3562_Olive"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3566 Youdao CHERRY Mobiiot V10" ];then
+		Hardware_type="Cherry-3566-mobiiot"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip rk3566 for Youdao Kiwi V0 version" ];then
+		Hardware_type="Kiwi-3566"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip rk3326 for mango version" ];then
+		Hardware_type="Mango"
+		PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip rk3326 for apollo version" ];then
+        Hardware_type="Apollo"
+        PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip rk3326 for apollo Husb311 version" ];then
+        Hardware_type="Apollo"
+        PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip rk3326 for apollo pro version" ];then
+        Hardware_type="Apollo_Pro"
+        PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip rk3326 for apollo Husb311 pro version" ];then
+        Hardware_type="Apollo_Pro"
+        PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip RK3326S Y05 LP4 V10 Board" ];then
+        Hardware_type="RK3326S_Y05"
+        PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip rk3326 for hermes version" ];then
+        Hardware_type="Hermes"
+        PCB_version="V0"
+    elif [ "$dts_model" == "Rockchip rk3326 for hermes Husb311 version" ];then
+        Hardware_type="Hermes"
+        PCB_version="V0"
+	elif [ "$dts_model" == "Cvitek Cv1826 for Youdao Cherry V0 version" ];then
+		Hardware_type="Cherry_Cvitek_1826"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Cvitek Cv1826 for Youdao Cherry V1 5G version" ];then
+		Hardware_type="Cherry_Cvitek_1826"
+		PCB_version="V1_5G"
+	elif [ "$dts_model" == "Cvitek Cv1826 for Youdao Melon V0 version" ];then
+		Hardware_type="CV1826_Melon"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Cvitek Cv1826 for Youdao Plum V0 version" ];then
+		Hardware_type="Plum"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Peach V10 Board" ];then
+		Hardware_type="Peach_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Peach Demo V10 Board" ];then
+		Hardware_type="Peach_Demo_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Pear V10 Board" ];then
+		Hardware_type="Pear_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Y09 V10 Board" ];then
+		Hardware_type="Y09_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Y09P V10 Board" ];then
+		Hardware_type="Y09P_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Y11 Board" ];then
+		Hardware_type="Y11_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Hermes V10 Board" ];then
+		Hardware_type="Hermes"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106G Y06 Board" ];then
+		Hardware_type="Y06_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RV1106 for Hermes V1 Board" ];then
+		Hardware_type="Hermes"
+		PCB_version="V1"
+	elif [ "$dts_model" == "Rockchip RV1106 for Y24 V0 Board" ];then
+		Hardware_type="Y24_RV1106"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip rk3326 for exam version" ] ||
+		[ "$dts_model" == "Rockchip rk3326 for exam husb311 version" ];then
+		Hardware_type="Exam"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Cvitek Cv1826 for Youdao PineApple V0 version" ];then
+		Hardware_type="PineApple"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Cvitek Cv1826 for Youdao Y08 V0 version" ];then
+		Hardware_type="Y08_CV1813"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3562 ORANGE LP4 V10 Board" ];then
+		Hardware_type="RK3562_Orange"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3562 Y02 LP4 V10 Board" ];then
+		Hardware_type="RK3562_Y02"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3562 Y02-1 LP4 V10 Board" ];then
+		Hardware_type="RK3562_Y02-1"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3562 Y03 LP4 V10 Board" ];then
+		Hardware_type="RK3562_Y03"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3562 Y07 LP4 V10 Board" ];then
+		Hardware_type="RK3562_Y07"
+		PCB_version="V0"
+	elif [ "$dts_model" == "Rockchip RK3562 POPCORN LP4 V10 Board" ];then
+		Hardware_type="RK3562_Popcorn"
+		PCB_version="V0"
+	else
+		Hardware_type="unkown"
+		PCB_version="V?"
+	fi
+	echo ${Hardware_type}_${PCB_version}
+}
+
+get_pcba_info_by_dts
+
+## C. 网络与蓝牙脚本 + pm-utils 休眠钩子
+===== FILE: usr/bin/S40network =====
+-rwxr-xr-x 1 root root 2316 Apr 22  2026 usr/bin/S40network
+#!/bin/sh
+#
+# Start the network....
+#
+
+mkdir -p /run/network
+
+bes2600_dpd_time_file="/data/cfg/bes2600_dpd_time"
+bes2600_dpd_flag_file="/data/cfg/bes2600_dpd_flag"
+
+insmod_bes2600_dpd()
+{
+	echo "insmod bes2600.ko with dpd" > /dev/kmsg
+	echo "insmod bes2600.ko with dpd"
+	echo `date +%s` > $bes2600_dpd_time_file
+	echo 1 > $bes2600_dpd_flag_file
+	insmod /system/lib/modules/bes2600.ko &
+}
+
+insmod_bes2600_no_dpd()
+{
+	echo "insmod bes2600.ko with no_dpd=1" > /dev/kmsg
+	echo "insmod bes2600.ko with no_dpd=1"
+	insmod /vendor/lib/modules/bes2600.ko no_dpd=1&
+}
+
+case "$1" in
+	start)
+		insmod /system/lib/modules/rfkill.ko
+		insmod /system/lib/modules/rfkill-rk.ko
+		insmod /system/lib/modules/cfg80211.ko
+		insmod /system/lib/modules/libarc4.ko
+		insmod /system/lib/modules/mac80211.ko
+		printf "Starting network: "
+		low_power_supply=5
+		cur_power_supply=$(cat /sys/class/power_supply/battery/capacity)
+		cur_charge_state=$(cat /sys/class/power_supply/battery/status)
+		/bin/rm -rf /data/cfg/bes2600_factory.txt
+		/bin/dd if=/dev/mmcblk0p3 of=/data/cfg/bes2600_factory.txt bs=1 skip=20000 count=600
+		if [ "$low_power_supply" -gt "$cur_power_supply" ] && [ "Charging" != "${cur_charge_state}" ] && [ "Full" != "$cur_charge_state" ]; then
+			insmod /system/lib/modules/bes2600.ko no_dpd=1&
+		else
+			if [ -e $bes2600_dpd_time_file ]; then
+				time_bes2600_dpd=$(cat $bes2600_dpd_time_file)
+				time_now=`date +%s`
+				echo time_bes2600_dpd:$time_bes2600_dpd
+				echo time_now:$time_now
+				if [ $time_now -gt $time_bes2600_dpd ]; then
+					time_duration=$(expr $time_now - $time_bes2600_dpd)
+					echo time_duration:$time_duration
+					echo time_duration:$time_duration > /dev/kmsg
+					if [ $time_duration -gt 604800 ];then
+						insmod_bes2600_dpd
+					else
+						insmod_bes2600_no_dpd
+					fi
+				else
+					insmod_bes2600_dpd
+				fi
+			else
+				echo "no dpd time file"
+				insmod_bes2600_dpd
+			fi
+		fi
+		/sbin/ifup -a
+        ;;
+    stop)
+        printf "Stopping network: "
+        /sbin/ifdown -a
+        if [[ "`lsmod | grep bes2600`" != "" ]]; then
+            /sbin/rmmod bes2600
+        fi
+        [ $? = 0 ] && echo "OK" || echo "FAIL"
+        ;;
+    restart|reload)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit $?
+===== FILE: usr/bin/wifi_start.sh =====
+-rwxr-xr-x 1 root root 293 Apr 22  2026 usr/bin/wifi_start.sh
+#!/bin/sh
+WIFISSID=$1
+WIFIPWD=$2
+CONF=/tmp/wpa_supplicant.conf
+
+cp /etc/wpa_supplicant.conf /tmp/
+echo "connect to WiFi ssid: $WIFISSID, Passwd: $WIFIPWD"
+sed -i "s/SSID/$WIFISSID/g" $CONF
+sed -i "s/PASSWORD/$WIFIPWD/g" $CONF
+killall wpa_supplicant
+sleep 1
+wpa_supplicant -B -i wlan0 -c $CONF
+===== FILE: usr/bin/bt_init.sh =====
+-rwxr-xr-x 1 root root 7329 Apr 22  2026 usr/bin/bt_init.sh
+#!/bin/sh
+
+function bes_hciattach_start()
+{
+	bt_open_state=`cat /dev/bes2600 | grep bt_opened:1`
+	hci_open_state=`hciconfig | grep hci0`
+	if [ -n "${hci_open_state}" ] && [ -n "${bt_open_state}" ] ; then
+		echo "hciattach already running"
+		return
+	fi
+
+	# kill hciattach
+	/usr/bin/killall -9 hciattach
+	echo ifname:none cmd:BT_ON > /dev/bes2600
+	sleep 1
+	#hciattach -s 1500000 /dev/ttyS1 any 1500000 flow nosleep
+	hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+	echo ifname:none cmd:BT_SLEEP > /dev/bes2600
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "hciattach running"
+	fi
+}
+
+function bes_hciattach_stop()
+{
+	/usr/bin/killall -9 hciattach
+	echo ifname:none cmd:BT_WAKEUP > /dev/bes2600
+	for i in $(seq 1 10)
+	do
+		if [ "0" == `hciconfig | grep hci0 | wc -l` ] ; then
+			break
+		fi
+		sleep 0.1
+	done
+	echo ifname:none cmd:BT_OFF > /dev/bes2600
+}
+
+function rtl_hciattach_start()
+{
+	# check hciconfig
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach already running"
+		return
+	fi
+
+	# check hci_uart
+	if [ `lsmod | grep hci_uart | wc -l` == 0 ] ; then
+		insmod /usr/lib/modules/hci_uart.ko
+	fi
+
+	# kill rtk_hciattach
+	if [ `ps | grep rtk_hciattach | grep -v grep | wc -l` == 1 ] ;then
+		/usr/bin/killall -9 rtk_hciattach
+		echo "kill rtk_hciattach"
+	fi
+
+	echo 0 > /sys/class/rfkill/rfkill0/state
+	sleep 0.2
+	echo 1 > /sys/class/rfkill/rfkill0/state
+	sleep 0.1
+	rtk_hciattach -s 115200 ttyS1 rtk_h5
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach running"
+	fi
+}
+
+function rtl_hciattach_stop()
+{
+	# kill rtk_hciattach
+	if [ `ps | grep rtk_hciattach | grep -v grep | wc -l` == 1 ] ;then
+		/usr/bin/killall -9 rtk_hciattach
+		echo "kill rtk_hciattach"
+	fi
+	for i in $(seq 1 10)
+	do
+		if [ `hciconfig | grep hci0 | wc -l` == 0 ] ; then
+			break
+		fi
+		sleep 0.1
+	done
+
+	echo 0 > /sys/class/rfkill/rfkill0/state
+	# check hci_uart
+	if [ `lsmod | grep hci_uart | wc -l` == 1 ] ; then
+		rmmod hci_uart
+	fi
+}
+
+function rtl_hciattach_start_on_coco()
+{
+	# bt enable gpio request
+	if [ ! -d "/sys/class/gpio/gpio489/" ] ; then
+		echo 489 > /sys/class/gpio/export
+		echo out > /sys/class/gpio/gpio489/direction
+	fi
+	# check hciconfig
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach already running"
+		return
+	fi
+	# kill rtk_hciattach
+	if [ `ps | grep rtk_hciattach | grep -v grep | wc -l` == 1 ] ;then
+		/usr/bin/killall -9 rtk_hciattach
+		echo "kill rtk_hciattach"
+	fi
+	rtk_hciattach -s 115200 ttyS1 rtk_h5
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach running"
+	fi
+}
+
+function rtl_hciattach_stop_on_coco()
+{
+	if [ `ps | grep rtk_hciattach | grep -v grep | wc -l` == 1 ] ;then
+		/usr/bin/killall -9 rtk_hciattach
+		echo "kill rtk_hciattach"
+	fi
+	sleep 0.1
+	for i in $(seq 1 10)
+	do
+		if [ `hciconfig | grep hci0 | wc -l` == 0 ] ; then
+			break
+		fi
+		sleep 0.1
+	done
+}
+
+function rtl_hciattach_start_on_hermes()
+{
+	# check hciconfig
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach already running"
+		return
+	fi
+
+	# check hci_uart
+	if [ `lsmod | grep hci_uart | wc -l` == 0 ] ; then
+		#insmod /lib/modules/hci_uart.ko
+		insmod /usr/bin/hci_uart.ko
+	fi
+
+	# kill rtk_hciattach
+	if [ `ps | grep rtk_hciattach | grep -v grep | wc -l` == 1 ] ;then
+		/usr/bin/killall -9 rtk_hciattach
+		echo "kill rtk_hciattach"
+	fi
+
+	echo 0 > /sys/class/rfkill/rfkill0/state
+	sleep 0.2
+	echo 1 > /sys/class/rfkill/rfkill0/state
+	sleep 0.1
+	rtk_hciattach -n -s 115200 /dev/ttyS0 rtk_h5 &
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach running"
+	fi
+
+}
+
+function rtl_hciattach_start_on_hermesV1()
+{
+	# check hciconfig
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach already running"
+		return
+	fi
+
+	# check hci_uart
+	if [ `lsmod | grep hci_uart | wc -l` == 0 ] ; then
+		#insmod /lib/modules/hci_uart.ko
+		insmod /usr/bin/hci_uart.ko
+	fi
+
+	# kill rtk_hciattach
+	if [ `ps | grep rtk_hciattach | grep -v grep | wc -l` == 1 ] ;then
+		/usr/bin/killall -9 rtk_hciattach
+		echo "kill rtk_hciattach"
+	fi
+
+	echo 0 > /sys/class/rfkill/rfkill0/state
+	echo 0 > /proc/bluetooth/sleep/btwrite
+	sleep 1
+	echo 1 > /sys/class/rfkill/rfkill0/state
+	echo 1 > /proc/bluetooth/sleep/btwrite
+	sleep 0.5
+	rtk_hciattach -n -s 115200 /dev/ttyS5 rtk_h5 &
+	if [ `hciconfig | grep hci0 | wc -l` == 1 ] ; then
+		echo "rtk_hciattach running"
+	fi
+
+}
+
+function hciattach_start()
+{
+	board=`get_pcba_version`
+	if [ "${board}" == "Almond_V0" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "RK3562_Melon_V0" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+		[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "RK3562_Popcorn_V0" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "RK3562_Olive_V0" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "Cherry_Cvitek_1826_V0" ]; then
+		rtl_hciattach_start_on_coco
+	elif [ "${board}" == "Cherry_Cvitek_1826_V1_5G" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "CV1826_Melon_V0" ]; then
+		bes_hciattach_start
+    elif [ "${board}" == "Plum_V0" ] || [ "${board}" == "PineApple_V0" ] || [ "${board}" == "PineApple_V0" ]; then
+		bes_hciattach_start
+	elif [ "${board}" == "Apollo_Pro_V0" ]; then
+		# check hci_uart
+		if [ `lsmod | grep hci_uart | wc -l` == 0 ] ; then
+			insmod /system/lib/modules/hci_uart.ko
+		fi
+		bes_hciattach_start
+	elif [ "${board}" == "Hermes_V0" ]; then
+		rtl_hciattach_start_on_hermes
+	elif [ "${board}" == "Hermes_V1" ]; then
+		rtl_hciattach_start_on_hermesV1
+	elif [ "${board}" == "Y09_RV1106_V0" ]; then
+		rtl_hciattach_start_on_hermes
+	elif [ "${board}" == "Y09P_RV1106_V0" ]; then
+		rtl_hciattach_start_on_hermesV1
+	else
+		rtl_hciattach_start
+	fi
+	sleep 0.1
+	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"1\"}
+}
+
+function hciattach_stop()
+{
+	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"0\"}
+	board=`get_pcba_version`
+	if [ "${board}" == "Almond_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "RK3562_Melon_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+		[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "RK3562_Popcorn_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "RK3562_Olive_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "Cherry_Cvitek_1826_V0" ]; then
+		rtl_hciattach_stop_on_coco
+	elif [ "${board}" == "Cherry_Cvitek_1826_V1_5G" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "CV1826_Melon_V0" ]; then
+		bes_hciattach_stop
+    elif [ "${board}" == "Plum_V0" ] || [ "${board}" == "PineApple_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "Apollo_Pro_V0" ]; then
+		bes_hciattach_stop
+	elif [ "${board}" == "Hermes_V0" ]; then
+		rtl_hciattach_stop
+	elif [ "${board}" == "Hermes_V1" ]; then
+		rtl_hciattach_stop
+	else
+		rtl_hciattach_stop
+	fi
+	sleep 0.1
+}
+
+case "$1" in
+	start)
+		# check hciconfig
+		hciattach_start
+	;;
+	stop)
+		# kill rtk_hciattach
+		hciattach_stop
+	;;
+	*)
+		echo "Usage: $0 {start|stop}"
+		exit 1
+;;
+esac
+exit 0
+===== FILE: usr/bin/reconnect_saved_bt.sh =====
+-rwxr-xr-x 1 root root 498 Apr 22  2026 usr/bin/reconnect_saved_bt.sh
+#/bin/sh
+
+ble=`cat /data/cfg/sys_config.conf | grep "ble"| awk -F= '{print $2}'`
+if [ "client" != "$ble" ]; then
+	echo "BLE is not client"
+	exit
+fi
+
+bt_dev=`cat /data/cfg/sys_config.conf | grep bt_addr | awk -F= '{if($1=="bt_addr")print $2}'`
+if [ "" != "$bt_dev" ] && [ "null" != "$bt_dev" ] ; then
+	sleep 12
+	scan_result=`rkbtsource scan | grep '[RK_BT_SCAN]'`
+	found=`echo $scan_result | grep "$bt_dev"`
+	if [ "$found" != "" ] ; then
+		rkbtsource connect $bt_dev
+		sleep 2
+		hcitool con
+	fi
+fi
+
+===== FILE: usr/bin/recovery_wifi_bt =====
+-rwxr-xr-x 1 root root 934 Apr 22  2026 usr/bin/recovery_wifi_bt
+#!/bin/sh
+
+if [ "${ACTION}" != "change" ]; then
+	echo "name=${MDEV} action=${ACTION} do not match bes2600 change return" > /dev/kmsg
+	exit 0
+fi
+
+echo "name=${MDEV} action=${ACTION} match, do wifi recovery" > /dev/kmsg
+
+recovery_times=0
+recovery_times_record_file="/userdata/syslog/recovery_wifi_bt.log"
+pcba_ver=`get_pcba_version`
+
+if [ -e "${recovery_times_record_file}" ]; then
+	recovery_times=`/bin/cat ${recovery_times_record_file}`
+else
+	recovery_times=0
+fi
+recovery_times=`/usr/bin/expr ${recovery_times} + 1`
+/bin/echo "${recovery_times}" > ${recovery_times_record_file}
+
+if [ "Almond_V0" == "$pcba_ver" ] || [ "RK3562_Melon_V0" == "$pcba_ver" ] || [ "RK3562_Orange_V0" == "$pcba_ver" ] || \
+    [ "RK3562_Y02_V0" == "$pcba_ver" ] || [ "RK3562_Y03_V0" == "$pcba_ver" ] || [ "RK3562_Y07_V0" == "$pcba_ver" ]; then
+	/usr/bin/killall -9 bes_recovery
+	start-stop-daemon --start --quiet --background --exec /usr/bin/bes_recovery
+fi
+===== FILE: usr/bin/bes_recovery =====
+-rwxr-xr-x 1 root root 398 Apr 22  2026 usr/bin/bes_recovery
+#!/bin/sh
+
+if [ -e "/dev/bes2600" ]; then
+	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"0\"}
+	/bin/echo ifname:none cmd:WIFI_OFF > /dev/bes2600
+	/bin/echo ifname:none cmd:BT_OFF > /dev/bes2600
+	/bin/echo ifname:none cmd:WIFI_ON > /dev/bes2600
+	/bin/echo ifname:none cmd:BT_ON > /dev/bes2600
+	sleep 2
+	/usr/bin/bt_init.sh stop
+	/usr/bin/bt_init.sh start
+fi
+===== FILE: usr/lib/pm-utils/sleep.d/03wifibt =====
+-rwxr-xr-x 1 root root 404 Apr 22  2026 usr/lib/pm-utils/sleep.d/03wifibt
+#!/bin/sh
+# Log some extra information at the beginning of a suspend/resume cycle.
+# TODO: Make this hook only run when PM_DEBUG is true?
+
+. "${PM_FUNCTIONS}"
+
+case "$1" in
+       hibernate|suspend)
+		hciconfig hci0 down
+		ifconfig wlan0 down
+               ;;
+       thaw|resume)
+		kilall brcm_patchram_plus1
+		ifconfig wlan0 up
+		bt_init.sh&
+               ;;
+       *) exit $NA
+               ;;
+esac
+
+## D. system_sleep_wakeup / system_post_wakeup 结构索引 + S98usbdevice 全文 + 工厂压力/老化脚本
+===== STRUCT: usr/bin/system_sleep_wakeup =====
+719 usr/bin/system_sleep_wakeup
+7:WAKEUP_REASON_FILE="/sys/kernel/wakeup_reasons/last_resume_reason"
+11:check_ota_status()
+13:	state_file="/data/cfg/ota_shm_data"
+15:		ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+16:		if [ "0" == "$ota_flag" ] ;then
+27:check_usb_status()
+29:	charging=`cat /sys/class/power_supply/battery/status`
+41:check_device_provisioned()
+53:idle_poweroff_mode=0
+54:get_idle_poweroff_config() {
+56:        local val=$(grep '^idle_poweroff_time=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+60:        local mode=$(grep '^idle_poweroff_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+62:            idle_poweroff_mode="$mode"
+67:get_bag_mode_config() {
+77:check_mp3_status()
+79:	mp3_state_file=/tmp/mp3playing
+81:		if [ -f $mp3_state_file ];then
+83:				logger -t [DictPenAction] -p local1.notice "mp3 playing"
+89:			logger -t [DictPenAction] -p local1.notice "mp3 not playing"
+97:check_miniapp_downloading_status()
+117:check_call_status()
+137:voltage_is_lower()
+140:	voltage_now=`cat /sys/class/power_supply/battery/voltage_now`
+143:		voltage_now=`cat /sys/class/power_supply/battery/voltage_now`
+155:get_sleep_current_fromvendor()
+170:get_sleep_seconds_bysoc()
+183:get_sleep_seconds_bysoc_with_capacity()
+187:	total_capacity=$3
+190:		sleep_seconds=$(( (($local_current_soc-3)*($total_capacity)*10*3600)/(local_sleep_current+20) ))
+192:		sleep_seconds=$(( (($local_current_soc*($total_capacity)*10*3600)/(local_sleep_current+20)) ))
+198:system_sleep()
+201:	echo "suspend_mem" > /tmp/system_status
+203:	echo 0 > /sys/class/rtc/rtc0/wakealarm
+204:	# set rtc clock 8h(28800s)
+206:        echo +10800 > /sys/class/rtc/rtc0/wakealarm
+209:		hal-rtc clear_alarm
+211:		hal-rtc request_sleep
+217:			alarm=$(cat /sys/class/rtc/rtc0/last_alarm)
+227:        local battery_capacity=`cat /sys/class/power_supply/battery/capacity`
+228:        if [ ${battery_capacity} -le ${limit_capacity} ];then
+229:            #echo +3600 > /sys/class/rtc/rtc0/wakealarm
+230:			hal-rtc set_alarm limit_alarm 3600
+234:				#echo +10800 > /sys/class/rtc/rtc0/wakealarm
+235:				hal-rtc set_alarm default_alarm 108000
+242:		hal-rtc get_alarm
+244:   		current_soc=`cat /sys/class/power_supply/battery/capacity`
+247:			echo `date`: 'melon pro susper sleep: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+258:		echo $melon_pro_sleep > /sys/class/rtc/rtc0/wakealarm
+263:            echo +10800 > /sys/class/rtc/rtc0/wakealarm
+264:            rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+265:            if [ "" != "$rtc_stat" ]; then
+268:                echo `date`": rtc_error" >> /userdata/syslog/sleep.log
+272:		rm -rf /userdata/syslog/rtc_msg_before_sleep.log
+273:		cat /proc/driver/rtc > /userdata/syslog/rtc_msg_before_sleep.log
+275:		current_soc=`cat /sys/class/power_supply/battery/capacity`
+278:			echo `date`: 'Y07 keep sleep: soc:'$current_soc'%  poweroff now' > /dev/kmsg
+288:			get_idle_poweroff_config
+296:			if [ "$idle_value" -gt 0 ] && [ "$idle_poweroff_mode" -gt 0 ]; then
+298:				echo "+$idle_sleep_seconds" > /sys/class/rtc/rtc0/wakealarm
+300:				echo "$(date): Y07 idle_poweroff_time: $idle_sleep_seconds" > /dev/kmsg
+303:				total_capacity_value=2350
+305:				keep_sleep_seconds=$(get_sleep_seconds_bysoc_with_capacity "$current_soc" "$sleep_current" "$total_capacity_value")
+312:				echo "$keep_sleep_seconds" > /sys/class/rtc/rtc0/wakealarm
+318:			echo "+$WAKE_AFTER_SECONDS" > /sys/class/rtc/rtc0/wakealarm
+323:            echo +28800 > /sys/class/rtc/rtc0/wakealarm
+324:            rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+325:            if [ "" != "$rtc_stat" ]; then
+328:                echo `date`": rtc_error" >> /userdata/syslog/sleep.log
+333:	#system suspend
+335:	    echo `date`: 'echo "mem" > /sys/power/state' > /dev/kmsg
+337:	    echo `date`: 'echo "mem" > /sys/power/state' >> /userdata/syslog/sleep.log
+340:	echo `date`: 'echo "mem" > /sys/power/state' > /tmp/capframe_sleep.log
+359:	echo "mem" > /sys/power/state
+361:	wake_up_source=`cat /sys/power/pm_wakeup_irq`
+376:			echo "mem" > /sys/power/state
+387:				if [ -f /tmp/mp3playing ]; then
+389:					echo "Y07 skw resume with mp3playing cnt:$skw_cnt" > /dev/kmsg
+398:			echo "Y07 skw resume without mp3playing resleep" > /dev/kmsg
+404:		#处理rtc唤醒超级待机
+405:		rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+406:		if [ "no" == "$rtc_status" ]; then
+408:			current_soc=`cat /sys/class/power_supply/battery/capacity`
+409:			echo `date`: 'melon pro susper sleep resume soc:'$current_soc'%' >> /userdata/syslog/sleep.log
+414:				echo `date`: 'melon pro susper sleep resume: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+428:		#处理rtc唤醒超级待机
+429:		rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+430:		if [ "no" == "$rtc_status" ]; then
+433:			get_idle_poweroff_config
+436:				echo "Y07 not active wait poweroff" > /dev/kmsg
+438:				if [ "$idle_value" -gt 0 ] && [ "$idle_poweroff_mode" -gt 0 ]; then
+439:					echo "Y07 set idle_poweroff_time wait poweroff" > /dev/kmsg
+442:					current_soc=`cat /sys/class/power_supply/battery/capacity`
+443:					echo `date`: 'y07 keep sleep resume soc:'$current_soc'%' > /dev/kmsg
+448:						echo `date`: 'y07 keep sleep resume: soc:'$current_soc'%  low voltage poweroff now' > /dev/kmsg
+467:		# apollo/apollp_pro do not poweroff, do nothing
+469:			rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+470:			if [ "no" == "$rtc_status" ]; then
+471:				hal-rtc request_wakeup
+477:			hal-rtc request_wakeup
+485:	#if awake up , check rtc
+487:		rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+488:		if [ "" == "$rtc_stat" ]; then
+489:			rtc_wakeup=1
+491:			rtc_wakeup=0
+494:		rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+495:		if [ "no" == "$rtc_status" ]; then
+496:			rtc_wakeup=1
+498:			rtc_wakeup=0
+504:	if [ 0 -eq $rtc_wakeup ] ; then
+505:		# maybe press powerkey or insert USB cable ,script kill failed , do system suspend
+506:		echo `date`: 'suspend interrupt ,do suspend ,echo "mem" > /sys/power/state' >> /userdata/syslog/sleep.log
+507:		logger -t [DictPenAction] -p local1.notice "suspend interrupt ,do suspend"
+510:		#if rtc awakened, do poweroff
+531:bes_dev_suspend()
+543:		wlan0_state=`ifconfig|grep wlan0`
+547:		ifconfig wlan0 down
+552:bes_dev_suspend_on_cv1826()
+558:	bt_init.sh stop
+566:		wlan0_state=`ifconfig|grep wlan0`
+570:		ifconfig wlan0 down
+577:skw_dev_suspend()
+589:		wlan0_state=`ifconfig|grep wlan0`
+593:		ifconfig wlan0 down
+599:skw_sleep_keepalive_dev_suspend()
+606:rtl_dev_suspend()
+611:	bt_init.sh stop
+618:		wlan0_state=`ifconfig|grep wlan0`
+622:		ifconfig wlan0 down
+629:dev_suspend()
+636:		bes_dev_suspend
+638:		bes_dev_suspend_on_cv1826
+641:		bes_dev_suspend_on_cv1826
+643:		bes_dev_suspend_on_cv1826
+645:		bes_dev_suspend_on_cv1826
+649:		rtl_dev_suspend
+653:		bes_dev_suspend_on_cv1826
+657:		bes_dev_suspend_on_cv1826
+661:		bes_dev_suspend_on_cv1826
+663:		bes_dev_suspend_on_cv1826
+665:		bes_dev_suspend_on_cv1826
+===== STRUCT: usr/bin/system_post_wakeup =====
+486 usr/bin/system_post_wakeup
+3:rtl_wifi_bt_resume()
+34:		bt_init.sh start
+46:rtl_wifi_bt_resume_on_coco()
+71:		bt_init.sh start
+83:rtl_wifi_bt_resume_on_apollo()
+108:		bt_init.sh start
+120:rtl_wifi_bt_resume_on_cherry()
+145:		bt_init.sh start
+157:bes_wifi_bt_resume()
+186:bes_wifi_bt_resume_on_cv1826()
+207:		bt_init.sh start
+219:skw_wifi_bt_resume()
+250:bes_wifi_bt_resume_on_rk3562_fast()
+273:		bt_init.sh start
+304:	rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+305:	if [ "" != "$rtc_stat" ]; then
+306:		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+309:		echo 0 > /sys/class/rtc/rtc0/wakealarm
+312:		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+314:		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+317:			bes_wifi_bt_resume_on_cv1826
+324:	rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+325:	if [ "" != "$rtc_stat" ]; then
+326:		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+329:		echo 0 > /sys/class/rtc/rtc0/wakealarm
+332:		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+334:		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+337:			skw_wifi_bt_resume
+344:	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+345:	if [ "yes" == "$rtc_status" ]; then
+346:		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+349:		echo 0 > /sys/class/rtc/rtc0/wakealarm
+352:		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+354:		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+357:			bes_wifi_bt_resume_on_cv1826
+365:	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+366:	if [ "yes" == "$rtc_status" ]; then
+367:		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+370:		echo 0 > /sys/class/rtc/rtc0/wakealarm
+379:		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+381:		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+385:				skw_wifi_bt_resume
+387:				bes_wifi_bt_resume_on_rk3562_fast
+402:	# apollo/apollo_pro do not clear rtc
+406:	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+407:	if [ "yes" == "$rtc_status" ]; then
+408:		# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+412:			hal-rtc request_wakeup	# interrupt
+417:		# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+419:		# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+423:				skw_wifi_bt_resume
+425:				bes_wifi_bt_resume_on_cv1826
+428:		hal-rtc request_wakeup	# interrupt
+436:	# 清空rtc闹钟
+437:	rtc_status=`cat /proc/driver/rtc | grep alarm_IRQ | awk '{print $NF}'`
+438:	if [ "yes" == "$rtc_status" ]; then
+439:		echo 0 > /sys/class/rtc/rtc0/wakealarm
+444:	bes_wifi_bt_resume
+446:	rtl_wifi_bt_resume_on_coco
+448:	bes_wifi_bt_resume_on_cv1826
+450:	bes_wifi_bt_resume_on_cv1826
+452:	bes_wifi_bt_resume_on_cv1826
+455:	bes_wifi_bt_resume_on_rk3562_fast
+457:	bes_wifi_bt_resume_on_cv1826
+459:	bes_wifi_bt_resume_on_cv1826
+461:	bes_wifi_bt_resume_on_cv1826
+463:	rtl_wifi_bt_resume_on_apollo
+465:	bes_wifi_bt_resume_on_cv1826
+467:	bes_wifi_bt_resume_on_cv1826
+469:	bes_wifi_bt_resume_on_cv1826
+471:	skw_wifi_bt_resume
+473:	skw_wifi_bt_resume
+475:	skw_wifi_bt_resume
+477:	skw_wifi_bt_resume
+479:	skw_wifi_bt_resume
+481:	rtl_wifi_bt_resume_on_cherry
+483:	rtl_wifi_bt_resume
+===== STRUCT: usr/bin/S98usbdevice =====
+447 usr/bin/S98usbdevice
+47:test_write()
+52:function_init()
+71:configfs_init()
+101:make_config_string()
+111:parse_parameter()
+144:parameter_init()
+222:use_os_desc()
+230:pre_run_binary()
+247:configure_uvc_resolution_yuyv()
+262:configure_uvc_resolution_mjpeg()
+277:configure_uvc_resolution_h264()
+292:syslink_function()
+298:bind_functions()
+376:run_binary()
+383:program_kill()
+389:usb_device_stop()
+397:case "$1" in
+398:start)
+427:stop)
+===== S98usbdevice FULL =====
+#!/bin/sh
+# author:dzg
+# setup configfs for adbd, usb mass storage and MTP....
+# For kernel v4.4 usb configfs
+#
+# Load default env variables from profiles
+. /etc/profile
+export SN=`vendor_storage -r VENDOR_SN_ID|awk '{print $2}'`
+
+UMS_EN=off
+ADB_EN=off
+MTP_EN=off
+NTB_EN=off
+ACM_EN=off
+UAC1_EN=off
+UAC2_EN=off
+UVC_EN=off
+RNDIS_EN=off
+HID_EN=off
+
+USB_ATTRIBUTE=0x409
+USB_GROUP=rockchip
+USB_SKELETON=b.1
+
+export MTP_READ_ONLY=FALSE
+CONFIGFS_DIR=/sys/kernel/config
+USB_CONFIGFS_DIR=${CONFIGFS_DIR}/usb_gadget/${USB_GROUP}
+USB_STRINGS_DIR=${USB_CONFIGFS_DIR}/strings/${USB_ATTRIBUTE}
+USB_FUNCTIONS_DIR=${USB_CONFIGFS_DIR}/functions
+USB_CONFIGS_DIR=${USB_CONFIGFS_DIR}/configs/${USB_SKELETON}
+
+# For VBUS_ALWAYS_ON usb otg is not support ums
+# Since the block to ums is always occupated by USB due to no disconneted state
+UMS_BLOCK=/userdata/ums_shared.img
+UMS_BLOCK_SIZE=0	#unit M
+UMS_BLOCK_TYPE=fat
+UMS_BLOCK_AUTO_MOUNT=off
+UMS_RO=0
+
+UVC_DIR=${USB_FUNCTIONS_DIR}/uvc.gs6/
+UVC_STREAMING_DIR=${UVC_DIR}/streaming/
+UVC_CONTROL_DIR=${UVC_DIR}/control/
+UVC_U_DIR=${UVC_STREAMING_DIR}/uncompressed/u/
+UVC_M_DIR=${UVC_STREAMING_DIR}/mjpeg/m/
+UVC_F_DIR=${UVC_STREAMING_DIR}/framebased/f/
+
+test_write()
+{
+	test -e $2 && echo $1 > $2
+}
+
+function_init()
+{
+	mkdir ${USB_FUNCTIONS_DIR}/uac1.gs0
+	test_write 1 ${USB_FUNCTIONS_DIR}/uac1.gs0/c_feature_unit
+	test_write 1 ${USB_FUNCTIONS_DIR}/uac1.gs0/p_feature_unit
+	mkdir ${USB_FUNCTIONS_DIR}/uac2.gs0
+	test_write 1 ${USB_FUNCTIONS_DIR}/uac2.gs0/c_feature_unit
+	test_write 1 ${USB_FUNCTIONS_DIR}/uac2.gs0/p_feature_unit
+	mkdir ${USB_FUNCTIONS_DIR}/ffs.adb
+	mkdir ${USB_FUNCTIONS_DIR}/ffs.ntb
+	mkdir ${USB_FUNCTIONS_DIR}/mtp.gs0
+	mkdir ${USB_FUNCTIONS_DIR}/rndis.gs0
+	#write /config/usb_gadget/g1/functions/rndis.gs0/wceis 1
+	mkdir ${USB_FUNCTIONS_DIR}/acm.gs6
+	mkdir ${USB_FUNCTIONS_DIR}/mass_storage.0
+	mkdir ${USB_FUNCTIONS_DIR}/uvc.gs6
+	mkdir ${USB_FUNCTIONS_DIR}/hid.usb0
+}
+
+configfs_init()
+{
+	echo "Debug: configfs_init"
+	mkdir /dev/usb-ffs
+
+	mount -t configfs none ${CONFIGFS_DIR}
+	mkdir ${USB_CONFIGFS_DIR} -m 0770
+	echo 0x2207 > ${USB_CONFIGFS_DIR}/idVendor
+	echo 0x0310 > ${USB_CONFIGFS_DIR}/bcdDevice
+	echo 0x0200 > ${USB_CONFIGFS_DIR}/bcdUSB
+	mkdir ${USB_STRINGS_DIR}   -m 0770
+	export SN=$(vendor_storage -r VENDOR_SN_ID | awk '{print $2}')
+	if [ -z $SN ];then
+		SN=<default-sn-placeholder>
+	fi
+	echo $SN > ${USB_STRINGS_DIR}/serialnumber
+	echo "Netease"  > ${USB_STRINGS_DIR}/manufacturer
+	echo "DictPen"  > ${USB_STRINGS_DIR}/product
+
+	function_init
+
+	mkdir ${USB_CONFIGS_DIR}  -m 0770
+	mkdir ${USB_CONFIGS_DIR}/strings/${USB_ATTRIBUTE}  -m 0770
+
+	echo 0x1 > ${USB_CONFIGFS_DIR}/os_desc/b_vendor_code
+	echo "MSFT100" > ${USB_CONFIGFS_DIR}/os_desc/qw_sign
+	echo 500 > ${USB_CONFIGS_DIR}/MaxPower
+	ln -s ${USB_CONFIGS_DIR} ${USB_CONFIGFS_DIR}/os_desc/b.1
+}
+
+make_config_string()
+{
+	tmp=$CONFIG_STRING
+	if [ -n "$CONFIG_STRING" ]; then
+		CONFIG_STRING=${tmp}_${1}
+	else
+		CONFIG_STRING=$1
+	fi
+}
+
+parse_parameter()
+{
+	# find name and var
+	NAME=`echo $1 | awk -F "=" '{print $1}'`
+	VAR=`echo $1 | awk -F "=" '{print $2}'`
+
+	case "$NAME" in
+		ums_block)
+			UMS_BLOCK=${VAR}
+			;;
+		ums_block_size)
+			if [ ! "$VAR" -gt 0 ] 2>/dev/null ;then
+				echo "$VAR is not a number"
+				exit 1
+			fi
+			UMS_BLOCK_SIZE=${VAR}
+			;;
+		ums_block_type)
+			UMS_BLOCK_TYPE=${VAR}
+			;;
+		ums_block_auto_mount)
+			UMS_BLOCK_AUTO_MOUNT=${VAR}
+			;;
+		ums_ro)
+			if [ "$VAR" != "off" ]; then
+				echo "Set UMS read-only"
+				UMS_RO=1
+			fi
+				UMS_RO=0
+			;;
+	esac
+}
+
+parameter_init()
+{
+	while read line
+	do
+		case "$line" in
+			usb_mtp_en)
+				MTP_EN=on
+				make_config_string mtp
+				;;
+			usb_adb_en)
+				ADB_EN=on
+				make_config_string adb
+				;;
+			usb_ums_en)
+				UMS_EN=on
+				make_config_string ums
+				;;
+			usb_ntb_en)
+				NTB_EN=on
+				make_config_string ntb
+				;;
+			usb_acm_en)
+				ACM_EN=on
+				make_config_string acm
+				;;
+			usb_uac1_en)
+				UAC1_EN=on
+				make_config_string uac1
+				;;
+			usb_uac2_en)
+				UAC2_EN=on
+				make_config_string uac2
+				;;
+			usb_uvc_en)
+				UVC_EN=on
+				make_config_string uvc
+				;;
+			usb_rndis_en)
+				RNDIS_EN=on
+				make_config_string rndis
+				;;
+			usb_hid_en)
+				HID_EN=on
+				make_config_string hid
+				;;
+			usb_mtp_readonly_en)
+				export MTP_READ_ONLY=TRUE
+				;;
+			*)
+				parse_parameter ${line}
+				;;
+		esac
+	done < $USB_CONFIG_FILE
+
+	case "$CONFIG_STRING" in
+		ums)
+			PID=0x0000
+			;;
+		mtp)
+			PID=0x0001
+			;;
+		adb)
+			PID=0x0006
+			;;
+		mtp_adb | adb_mtp)
+			PID=0x0011
+			;;
+		ums_adb | adb_ums)
+			PID=0x0018
+			;;
+		acm)
+			PID=0x1005
+			;;
+		*)
+			PID=0x0019
+	esac
+}
+
+use_os_desc()
+{
+	if [ $MTP_EN = on ];then
+		echo "MTP" > ${USB_FUNCTIONS_DIR}/mtp.gs0/os_desc/interface.MTP/compatible_id
+		echo 1 > ${USB_CONFIGFS_DIR}/os_desc/use
+	fi
+}
+
+pre_run_binary()
+{
+	if [ $ADB_EN = on ];then
+		mkdir /dev/usb-ffs/adb -m 0770
+		mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+		start-stop-daemon --start --quiet --background --exec /usr/bin/adbd
+	fi
+
+	if [ $NTB_EN = on ];then
+		mkdir /dev/usb-ffs/ntb -m 0770
+		mount -o uid=2000,gid=2000 -t functionfs ntb /dev/usb-ffs/ntb
+		# Not start app here
+	fi
+
+	# Add uvc app here with start-stop-daemon
+}
+
+configure_uvc_resolution_yuyv()
+{
+	W=$1
+	H=$2
+	DIR=${UVC_U_DIR}/${H}p/
+	mkdir ${DIR}
+	echo $W > ${DIR}/wWidth
+	echo $H > ${DIR}/wHeight
+	echo 333333 > ${DIR}/dwDefaultFrameInterval
+	echo $((W*H*20)) > ${DIR}/dwMinBitRate
+	echo $((W*H*20)) > ${DIR}/dwMaxBitRate
+	echo $((W*H*2)) > ${DIR}/dwMaxVideoFrameBufferSize
+	echo -e "333333\n666666\n1000000\n2000000" > ${DIR}/dwFrameInterval
+}
+
+configure_uvc_resolution_mjpeg()
+{
+	W=$1
+	H=$2
+	DIR=${UVC_M_DIR}/${H}p/
+	mkdir ${DIR}
+	echo $W > ${DIR}/wWidth
+	echo $H > ${DIR}/wHeight
+	echo 333333 > ${DIR}/dwDefaultFrameInterval
+	echo $((W*H*20)) > ${DIR}/dwMinBitRate
+	echo $((W*H*20)) > ${DIR}/dwMaxBitRate
+	echo $((W*H*2)) > ${DIR}/dwMaxVideoFrameBufferSize
+	echo -e "333333\n666666\n1000000\n2000000" > ${DIR}/dwFrameInterval
+}
+
+configure_uvc_resolution_h264()
+{
+	W=$1
+	H=$2
+	DIR=${UVC_F_DIR}/${H}p/
+	mkdir ${DIR}
+	echo $W > ${DIR}/wWidth
+	echo $H > ${DIR}/wHeight
+	echo 333333 > ${DIR}/dwDefaultFrameInterval
+	echo $((W*H*10)) > ${DIR}/dwMinBitRate
+	echo $((W*H*10)) > ${DIR}/dwMaxBitRate
+	#echo $((W*H*2)) > ${DIR}/dwMaxVideoFrameBufferSize
+	echo -e "333333\n666666\n1000000\n2000000" > ${DIR}/dwFrameInterval
+}
+
+syslink_function()
+{
+	ln -s ${USB_FUNCTIONS_DIR}/$1 ${USB_CONFIGS_DIR}/f${USB_FUNCTIONS_CNT}
+	let USB_FUNCTIONS_CNT=USB_FUNCTIONS_CNT+1
+}
+
+bind_functions()
+{
+	USB_FUNCTIONS_CNT=1
+
+	test $UAC1_EN = on && syslink_function uac1.gs0
+	test $UAC2_EN = on && syslink_function uac2.gs0
+
+	if [ $UVC_EN = on ];then
+		#echo 3072 > ${UVC_DIR}/streaming_maxpacket
+		#echo 1 > ${UVC_DIR}/streaming_bulk
+
+		mkdir ${UVC_CONTROL_DIR}/header/h
+		ln -s ${UVC_CONTROL_DIR}/header/h ${UVC_CONTROL_DIR}/class/fs/h
+		ln -s ${UVC_CONTROL_DIR}/header/h ${UVC_CONTROL_DIR}/class/ss/h
+
+		##YUYV support config
+		mkdir ${UVC_U_DIR}
+		configure_uvc_resolution_yuyv 640 480
+		configure_uvc_resolution_yuyv 1280 720
+
+		##mjpeg support config
+		mkdir ${UVC_M_DIR}
+		configure_uvc_resolution_mjpeg 640 480
+		configure_uvc_resolution_mjpeg 1280 720
+		configure_uvc_resolution_mjpeg 1920 1080
+		configure_uvc_resolution_mjpeg 2560 1440
+		configure_uvc_resolution_mjpeg 2592 1944
+
+		## h.264 support config
+		mkdir ${UVC_F_DIR}
+		configure_uvc_resolution_h264 640 480
+		configure_uvc_resolution_h264 1280 720
+		configure_uvc_resolution_h264 1920 1080
+
+		mkdir ${UVC_STREAMING_DIR}/header/h
+		ln -s ${UVC_U_DIR} ${UVC_STREAMING_DIR}/header/h/u
+		ln -s ${UVC_M_DIR} ${UVC_STREAMING_DIR}/header/h/m
+		ln -s ${UVC_F_DIR} ${UVC_STREAMING_DIR}/header/h/f
+		ln -s ${UVC_STREAMING_DIR}/header/h ${UVC_STREAMING_DIR}/class/fs/h
+		ln -s ${UVC_STREAMING_DIR}/header/h ${UVC_STREAMING_DIR}/class/hs/h
+		ln -s ${UVC_STREAMING_DIR}/header/h ${UVC_STREAMING_DIR}/class/ss/h
+
+		syslink_function uvc.gs6
+	fi
+
+	test $MTP_EN = on && syslink_function mtp.gs0
+	test $NTB_EN = on && syslink_function ffs.ntb
+	test $ADB_EN = on && syslink_function ffs.adb
+	test $ACM_EN = on && syslink_function acm.gs6
+	test $RNDIS_EN = on && syslink_function rndis.gs0
+
+	if [ $HID_EN = on ]; then
+		echo 1 > /sys/kernel/config/usb_gadget/rockchip/functions/hid.usb0/protocol
+		echo 1 > /sys/kernel/config/usb_gadget/rockchip/functions/hid.usb0/subclass
+		echo 8 > /sys/kernel/config/usb_gadget/rockchip/functions/hid.usb0/report_length
+		echo -ne \\x05\\x01\\x09\\x06\\xa1\\x01\\x05\\x07\\x19\\xe0\\x29\\xe7\\x15\\x00\\x25\\x01\\x75\\x01\\x95\\x08\\x81\\x02\\x95\\x01\\x75\\x08\\x81\\x03\\x95\\x05\\x75\\x01\\x05\\x08\\x19\\x01\\x29\\x05\\x91\\x02\\x95\\x01\\x75\\x03\\x91\\x03\\x95\\x06\\x75\\x08\\x15\\x00\\x25\\x65\\x05\\x07\\x19\\x00\\x29\\x65\\x81\\x00\\xc0 > /sys/kernel/config/usb_gadget/rockchip/functions/hid.usb0/report_desc
+		syslink_function hid.usb0
+	fi
+
+	if [ $UMS_EN = on ];then
+		echo ${UMS_RO} > ${USB_FUNCTIONS_DIR}/mass_storage.0/lun.0/ro
+		if [ "$UMS_BLOCK_SIZE" != "0" -a ! -e ${UMS_BLOCK} ]; then
+			dd if=/dev/zero of=${UMS_BLOCK} bs=1M count=${UMS_BLOCK_SIZE}
+			mkfs.${UMS_BLOCK_TYPE} ${UMS_BLOCK}
+			test $? && echo "Warning: failed to mkfs.${UMS_BLOCK_TYPE} ${UMS_BLOCK}"
+		fi
+		mkdir /mnt/ums -p
+		if [ $UMS_BLOCK_AUTO_MOUNT = on ];then
+			mount ${UMS_BLOCK} /mnt/ums
+		else
+			echo ${UMS_BLOCK} > ${USB_FUNCTIONS_DIR}/mass_storage.0/lun.0/file
+		fi
+		syslink_function mass_storage.0
+	fi
+
+	echo ${CONFIG_STRING} > ${USB_CONFIGS_DIR}/strings/${USB_ATTRIBUTE}/configuration
+}
+
+run_binary()
+{
+	if [ $MTP_EN = on ];then
+		start-stop-daemon --start --quiet --background --startas /bin/bash -- -c "exec /usr/bin/mtp-server > /tmp/mtp.log 2>&1"
+	fi
+}
+
+program_kill()
+{
+	P_PID=`ps | grep $1 | grep -v grep | awk '{print $1}'`
+	test -z ${P_PID} || kill -9 ${P_PID}
+}
+
+usb_device_stop()
+{
+	echo "none" > ${USB_CONFIGFS_DIR}/UDC
+	program_kill adbd
+	program_kill mtp-server
+	ls ${USB_CONFIGS_DIR} | grep f[0-9] | xargs -I {} rm ${USB_CONFIGS_DIR}/{}
+}
+
+case "$1" in
+start)
+        sleep 0.6
+	if [ ! -e "/etc/init.d/.usb_config" ]; then
+		echo "$0: Cannot find .usb_config"
+		exit 0
+	fi
+
+	if [ -e /tmp/.usb_config ]; then
+		USB_CONFIG_FILE=/tmp/.usb_config
+	else
+		USB_CONFIG_FILE=/tmp/.usb_config
+		cp /etc/init.d/.usb_config /tmp/.usb_config
+	fi
+
+	parameter_init
+	if [ -z $CONFIG_STRING ]; then
+		echo "$0: no function be selected"
+		exit 0
+	fi
+	test -d ${USB_CONFIGFS_DIR} || configfs_init
+	use_os_desc
+	echo $PID > ${USB_CONFIGFS_DIR}/idProduct
+	bind_functions
+	pre_run_binary
+	sleep 0.6
+	UDC=`ls /sys/class/udc/| awk '{print $1}'`
+	echo $UDC > ${USB_CONFIGFS_DIR}/UDC
+	run_binary
+	;;
+stop)
+	usb_device_stop
+	;;
+restart|reload)
+	# Do restart usb by udev
+	if [ ! -e /tmp/.usb_config ]; then
+		cp /etc/init.d/.usb_config /tmp/.usb_config
+	fi
+	echo "USB_FORCE_CHANGED" >> /tmp/.usb_config
+	usb_device_stop
+	sleep 0.6
+	$0 start
+	# Don't forget to clear "USB_FORCE_CHANGED"
+	sed -i "/USB_FORCE_CHANGED/d" /tmp/.usb_config
+	;;
+*)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit 0
+===== FILE: usr/bin/len_onoff.sh =====
+#!/bin/sh
+
+if [ $# != 1 ] && [ $# != 2 ]; then
+    echo "use: $0 on/off [IR]"
+    exit
+fi
+
+switch=$1
+mode=$2
+
+pcba=$(get_pcba_version)
+if [ "" != "$(echo $pcba | grep Cherry-3566-mobiiot)" ]; then
+    led_gpio=5
+    led_IR_gpio=15
+elif [ "" != "$(echo $pcba | grep Cherry-3566)" ] || [ $(get_pcba_version) == "Kiwi-3566_V0" ]; then
+    led_gpio=85
+    led_IR_gpio=84
+elif [ "$pcba" == "Almond_V0" ]; then
+    led_gpio=61
+    led_IR_gpio=62
+elif [ "$pcba" == "RK3562_Melon_V0" ] || [ "$pcba" == "RK3562_Olive_V0" ] || [ "$pcba" == "RK3562_Orange_V0" ] || \
+    [ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ]; then
+    led_gpio=43
+    led_IR_gpio=44
+elif [ "$pcba" == "Cherry_Cvitek_1826_V0" ] || [ "$pcba" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba}" == "CV1826_Melon_V0" ] || [ "${pcba}" == "Plum_V0" ]; then
+    led_gpio=492
+    led_IR_gpio=491
+else
+    led_gpio=0
+    led_IR_gpio=15
+fi
+
+if [ ! -d "/sys/class/gpio/gpio${led_gpio}/" ] && [ "$pcba" != "Pear_RV1106_V0" ] && [ "$pcba" != "Y09_RV1106_V0" ] && [ "$pcba" != "Y09P_RV1106_V0" ] && [ "$pcba" != "Peach_RV1106_V0" ] && [ "$pcba" != "Peach_Demo_RV1106_V0" ] && [ "$pcba" != "Y11_RV1106_V0" ] && [ "$pcba" != "RK3562_Y07_V0" ]; then
+    echo ${led_gpio} >/sys/class/gpio/export
+    echo out >/sys/class/gpio/gpio${led_gpio}/direction
+fi
+
+if [ ! -d "/sys/class/gpio/gpio${led_IR_gpio}/" -a "$pcba" != "Almond_V0" ] && [ "$pcba" != "Pear_RV1106_V0" ] && [ "$pcba" != "Y09_RV1106_V0" ] && [ "$pcba" != "Y09P_RV1106_V0" ] && [ "$pcba" != "Peach_RV1106_V0" ] && [ "$pcba" != "Peach_Demo_RV1106_V0" ] && [ "$pcba" != "Y11_RV1106_V0" ] && [ "$pcba" != "RK3562_Y07_V0" ]; then
+    echo ${led_IR_gpio} >/sys/class/gpio/export
+    echo out >/sys/class/gpio/gpio${led_IR_gpio}/direction
+fi
+
+if [ $switch == "on" ]; then
+    if [ "$mode" == "IR" ]; then
+        if [ "$pcba" == "Almond_V0" ];then
+            echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+            echo 1 >/sys/class/gpio/gpio${led_IR_gpio}/value
+        elif [ "$pcba" == "RK3562_Y07_V0" ];then
+            echo 127 > /sys/class/leds/flash-led-gpio/brightness
+        else
+            echo 1 > /sys/class/gpio/gpio${led_IR_gpio}/value
+        fi
+    else
+        if [ "$pcba" == "Almond_V0" ];then
+            echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            echo 1 >/sys/class/gpio/gpio${led_gpio}/value
+        elif [ "$pcba" == "Peach_RV1106_V0" ] || [ "$pcba" == "Peach_Demo_RV1106_V0" ] || [ "$pcba" == "Pear_RV1106_V0" ] || [ "$pcba" == "Y09_RV1106_V0" ] || [ "$pcba" == "Y09P_RV1106_V0" ] || [ "$pcba" == "Y11_RV1106_V0" ]; then
+            echo 1 > /sys/devices/platform/leds/leds/white/brightness
+        elif [ "$pcba" == "RK3562_Y07_V0" ];then
+            echo 1 > /sys/class/leds/flash-led-gpio/brightness
+        else
+            echo 1 > /sys/class/gpio/gpio${led_gpio}/value
+        fi
+    fi
+else
+    if [ $switch == "off" ]; then
+        if [ "$mode" == "IR" ] ;then
+            if [ "$pcba" == "Almond_V0" ];then
+                echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+                echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            elif [ "$pcba" == "RK3562_Y07_V0" ];then
+                echo 0 > /sys/class/leds/flash-led-gpio/brightness
+            else
+                echo 0 > /sys/class/gpio/gpio${led_IR_gpio}/value
+            fi
+        else
+            if [ "$pcba" == "Almond_V0" ];then
+                echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+                #echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            elif [ "$pcba" == "Peach_RV1106_V0" ] || [ "$pcba" == "Peach_Demo_RV1106_V0" ] || [ "$pcba" == "Pear_RV1106_V0" ] || [ "$pcba" == "Y09_RV1106_V0" ] || [ "$pcba" == "Y09P_RV1106_V0" ] || [ "$pcba" == "Y11_RV1106_V0" ]; then
+                echo 0 > /sys/devices/platform/leds/leds/white/brightness
+            elif [ "$pcba" == "RK3562_Y07_V0" ];then
+                echo 0 > /sys/class/leds/flash-led-gpio/brightness
+            else
+                echo 0 > /sys/class/gpio/gpio${led_gpio}/value
+            fi
+        fi
+    else
+        echo "unkown action"
+    fi
+fi
+===== FILE: usr/bin/screen_onoff =====
+#!/bin/sh
+
+do_screen_on()
+{
+	#echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+	#echo 332000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+	screen_switch on
+	send_event screen_off release
+}
+
+do_screen_off()
+{
+	screen_switch off
+	send_event screen_off press
+	#echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+	#echo 194000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+}
+
+do_brightness_down()
+{
+	if [ ! -f /tmp/screen_status ] && [ ! -f /tmp/audio_key_active ]; then 
+		echo `cat /sys/class/backlight/backlight/brightness` >/tmp/brightness
+		echo 5 > /sys/class/backlight/backlight/brightness
+	fi
+	logger -t [DictPenAction] -p local1.notice "Reduce screen brightness"
+}
+if [ "switch" == "$1" ] ;then
+	if [ ! -f /tmp/screen_status ];then #screen is on
+		echo switch_off > /tmp/screen_status
+		do_screen_off
+	else	#screen is off
+		if [ -f /tmp/brightness ]; then
+			echo `cat /tmp/brightness` > /sys/class/backlight/backlight/brightness
+		fi
+		do_screen_on
+		rm /tmp/screen_status -f
+	fi
+fi
+if [ "off" == "$1" ] ;then
+	if [ ! -f /tmp/screen_status ] && [ ! -f /tmp/audio_key_active ] ;then
+		echo off > /tmp/screen_status 
+		do_screen_off
+	fi
+fi
+
+if [ "on" == "$1" ] ;then
+	if [ -f /tmp/brightness ]; then
+		echo `cat /tmp/brightness` > /sys/class/backlight/backlight/brightness
+	fi
+	if [ -f /tmp/screen_status ] ;then
+		#change flag
+		if [ "switch_off" == "`cat /tmp/screen_status`" ]; then
+			echo off > /tmp/screen_status
+		fi
+		if [ "off" == `cat /tmp/screen_status` ]; then
+			do_screen_on
+			rm /tmp/screen_status -f
+		fi
+	fi
+fi
+
+if [ "backlight_down" == "$1" ] ; then
+	do_brightness_down
+fi
+===== FILE: usr/bin/auto_aging_test.sh =====
+TIME=$(date "+%Y%m%d-%H%M")
+PROC_MEMINFO=/rk/$TIME/proc_meminfo.txt
+DUMP_MEMINFO=/rk/$TIME/dump_meminfo.txt
+PS=/rk/$TIME/inter.txt
+COUNT=1
+SLAB=/rk/$TIME/slabinfo.txt
+
+mkdir -p /rk/$TIME
+mkdir -p /rk/$TIME
+
+while [ true ]
+do
+
+NOW=`date`
+echo $NOW
+echo $COUNT
+echo "$NOW $COUNT" >> test_log.log 
+
+sleep 2
+len_onoff.sh on
+send_event camera press
+sleep 2
+send_event camera release
+len_onoff.sh off
+sleep 2
+#./usr/bin/send_event touch press 60 200
+#./usr/bin/send_event touch slip 60 220
+#./usr/bin/send_event touch release
+
+send_event asr press
+sleep 5
+send_event asr release
+sleep 2
+
+TIME_LABEL="\n$NOW:--------------------------------------------------:$COUNT"
+echo -e  $TIME_LABEL >> $PS
+`cat /proc/interrupts |grep isp >> $PS`
+COUNT=$(expr $COUNT + 1 )
+sync
+
+done
+===== FILE: usr/bin/reboot_test.sh =====
+#!/bin/sh
+pass_key_info=$1
+check_ocr_sccess=1
+
+do_ocr()
+{
+	sleep 2
+	len_onoff.sh on
+	send_event camera press
+	sleep 2
+	send_event camera release
+	len_onoff.sh off	
+	sleep 2
+	sync	
+}
+
+do_check_ocr()
+{
+	last_log=`ls -rt /data/applog/Dict* | tail -n 1`
+	echo $last_log
+	ocr_result=`cat $last_log | grep ocr | tail -n 1 | awk '{print $4}' | grep $pass_key_info`
+	if [ "$ocr_result" == "" ];then
+		check_ocr_sccess=0;
+	fi
+	ocr_line=`cat $last_log | grep ocr | tail -n 1`
+	echo $ocr_line
+}
+
+do_reboot()
+{
+	sleep 30
+	sync 
+	reboot	
+}
+
+do_test(){
+	NOW=`date`
+	echo $NOW
+	echo $COUNT
+
+	while true;do	
+		do_ocr
+		do_check_ocr
+	
+		#check error
+		if [ $check_ocr_sccess -eq 1 ]; then
+			echo "ocr success, reboot"
+			echo "$NOW $COUNT check $last_log : $ocr_line" >> /data/reboot_test_log.log 
+			do_reboot
+			break
+		fi
+	done
+}
+
+if [ "$pass_key_info" == "" ];then
+	echo "used: $0 pass_key_info"
+	echo "please set pass_key_info str!"
+	exit
+fi
+do_test
+
+===== FILE: usr/bin/stressapptest_test.sh =====
+#!/bin/sh
+
+set_freq=$1
+if [ "" != "$set_freq" ] ;then
+	cd /sys/devices/platform/dmc/devfreq/dmc/device/devfreq/dmc/
+	echo userspace > governor
+	echo $set_freq > userspace/set_freq
+	now_freq=`cat /sys/kernel/debug/clk/clk_summary |grep sclk_ddrc | awk '{print $4}'`
+	if [ "$now_freq" != "$set_freq" ] ; then
+		echo "set freq failed now_freq=$now_freq set_freq=$set_freq"
+	else
+		echo "set freq to $now_freq"
+	fi
+fi
+
+DDR_DIR=/rockchip_test/ddr
+RESULT_DIR=/data/rockchip_test
+RESULT_LOG=${RESULT_DIR}/stressapptest.log
+
+if [ ! -e "$RESULT_DIR" ]; then
+	echo "no $RESULT_DIR"
+	mkdir $RESULT_DIR
+fi
+
+#run stressapptest_test
+echo "**********************DDR STRESSAPPTEST TEST 48H*************************"
+echo "***run: stressapptest -s 3600 -i 4 -C 4 -W --stop_on_errors*****"
+echo "**********************DDR STRESSAPPTEST TEST****************************"
+stressapptest -s 3600 -i 4 -C 4 -W --stop_on_errors > $RESULT_LOG & 
+
+echo "******DDR STRESSAPPTEST START: you can see the log at $RESULT_LOG********"
+===== FILE: usr/bin/kill_test.sh =====
+#!/bin/sh
+
+while [ true ]
+do
+
+	NOW=`date`
+	echo $NOW
+	echo $COUNT
+	echo "$NOW $COUNT" >> kill_test_log.log 
+
+	sleep 2
+	len_onoff.sh on
+	send_event camera press
+	sleep 2
+	send_event camera release
+	len_onoff.sh off
+	sleep 2
+
+	sync
+	/usr/bin/runDictPen &
+
+	sleep 3
+	len_onoff.sh on
+	send_event camera press
+	sleep 2
+	send_event camera release
+	len_onoff.sh off
+	sleep 3
+	sync
+
+	killall -9 YoudaoDictPen 
+done
+
+===== FILE: usr/bin/wakeuptest.sh =====
+#echo powersave > /sys/devices/platform/dmc/devfreq/dmc/governor
+#echo powersave > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor
+
+echo N > /sys/module/printk/parameters/console_suspend
+echo 1 > /sys/power/pm_print_times
+
+while true;do
+	cd /sys/class/power_supply/battery/
+	info="`date`|`date +"%s"`|capacity|`cat capacity`|voltage|`cat voltage_now`|Current|`cat current_now`"
+	echo $info >> /userdata/battery_info.log
+
+	echo +1800 > /sys/class/rtc/rtc0/wakealarm
+	/usr/bin/system_sleep_wakeup suspend
+	/usr/bin/screen_onoff on
+	sleep 60
+	date >> /userdata/suspend_info.log
+	cat /sys/kernel/debug/suspend_stats >> /userdata/suspend_info.log
+done
+
+## E. system_sleep_wakeup 主流程尾部/休眠分支 + system_post_wakeup 头部/尾部 + rm_free.sh + profile + udev.conf
+=== system_sleep_wakeup tail ===
+     1	#!/bin/sh
+     2	
+     3	mode=$1
+     4	
+     5	sleep_time_Y07=14400
+     6	
+     7	WAKEUP_REASON_FILE="/sys/kernel/wakeup_reasons/last_resume_reason"
+     8	TARGET_STRING="IRQ 100"
+     9	WAKE_AFTER_SECONDS=10800    #Y07没激活时的关机时间
+    10	OTA_download=""
+    11	check_ota_status()
+    12	{
+    13		state_file="/data/cfg/ota_shm_data"
+    14		if [ -f $state_file ]; then
+    15			ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+    16			if [ "0" == "$ota_flag" ] ;then
+    17				OTA_download=""
+    18			else
+    19				OTA_download="working"
+    20			fi
+    21		else
+    22			OTA_download=""
+    23		fi
+    24	}
+    25	
+    26	USB_ONLINE=""
+    27	check_usb_status()
+    28	{
+    29		charging=`cat /sys/class/power_supply/battery/status`
+    30		if [ "Charging" == "$charging" ]; then
+    31			USB_ONLINE="online"
+    32		elif [ "Full" == "$charging" ]; then
+    33			USB_ONLINE="online"
+    34		else
+    35			USB_ONLINE=""
+    36		fi
+    37	}
+    38	
+    39	DEVICE_PROVISIONED_FILE="/data/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+    40	DEVICE_PROVISIONED=""
+    41	check_device_provisioned()
+    42	{
+    43		active=$(grep -o '"device_provisioned": *"true"' "$DEVICE_PROVISIONED_FILE" 2>/dev/null)
+    44	
+    45		if [ -n "$active" ]; then
+    46			DEVICE_PROVISIONED="true"
+    47		else
+    48			DEVICE_PROVISIONED="false"
+    49		fi
+    50	}
+    51	
+    52	idle_value=0
+    53	idle_poweroff_mode=0
+    54	get_idle_poweroff_config() {
+    55	    if [ -f "/data/cfg/sys_config.conf" ] && [ -r "/data/cfg/sys_config.conf" ]; then
+    56	        local val=$(grep '^idle_poweroff_time=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+    57	        if [ -n "$val" ]; then
+    58	            idle_value="$val"
+    59	        fi
+    60	        local mode=$(grep '^idle_poweroff_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+   690		for kill_pid in $already_run ;do
+   691			kill -9 $kill_pid
+   692		done
+   693	fi
+   694	
+   695	echo "0" > /tmp/wait_for_sleep_flag
+   696	check_ota_status
+   697	check_mp3_status
+   698	check_usb_status
+   699	check_call_status
+   700	check_miniapp_downloading_status
+   701	if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" -a "" == "$PHONE_CALLING" -a "" == "$MINIAPP_DOWNLOADING" ]; then
+   702		dev_suspend
+   703		system_sleep
+   704	else
+   705		#start deamon mode ,check OTA status on idle
+   706		while true;do
+   707			check_ota_status
+   708			check_mp3_status
+   709			check_usb_status
+   710			check_call_status
+   711	        check_miniapp_downloading_status
+   712	        if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" -a "" == "$PHONE_CALLING" -a "" == "$MINIAPP_DOWNLOADING" ]; then
+   713				dev_suspend
+   714				system_sleep
+   715			else
+   716				sleep 60
+   717			fi
+   718		done
+   719	fi
+=== system_post_wakeup head/tail ===
+     1	#!/bin/sh
+     2	
+     3	rtl_wifi_bt_resume()
+     4	{
+     5		# 加载wifi固件
+     6		if [ -f /vendor/lib/modules/8723ds.ko ];then
+     7			rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+     8			if [ "0" == "$rtl8723ds_status" ] ;then
+     9				insmod /vendor/lib/modules/8723ds.ko
+    10			fi
+    11		fi
+    12		if [ -f /system/lib/modules/8723ds.ko ];then
+    13			rtl8723ds_status="$(lsmod | grep -c 8723ds)"
+    14			if [ "0" == "$rtl8723ds_status" ] ;then
+    15				insmod /system/lib/modules/8723ds.ko
+    16			fi
+   290	if [ "1" == "${sys_post_wakeup_run}" ]; then
+   291		echo "sys_post_wakeup already run"
+   292		exit 0
+   293	fi
+   294	
+   295	echo "1" > /tmp/sys_post_wakeup
+   296	
+   297	wait_for_sleep_flag=0
+   298	if [ -e /tmp/wait_for_sleep_flag ];then
+   299		wait_for_sleep_flag=`cat /tmp/wait_for_sleep_flag`
+   300	fi
+   301	
+   302	board=`get_pcba_version`
+   303	if [ "${board}" == "Plum_V0" ] || [ "${board}" == "CV1826_Melon_V0" ]; then
+   304		rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+   305		if [ "" != "$rtc_stat" ]; then
+   306			# 如果不是rtc唤醒 则杀死system_sleep_wakeup进程 并清空rtc闹钟
+   307			/usr/bin/killall -9 system_sleep_wakeup
+   308			echo "0" > /tmp/wait_for_sleep_flag
+   309			echo 0 > /sys/class/rtc/rtc0/wakealarm
+   310		else
+   311			# 此时有三种可能性:
+   312			# 1. rtc唤醒(wait_for_sleep_flag=1)且system_sleep_wakeup正在运行
+   313			# 2. 正常使用(wait_for_sleep_flag=0)且system_sleep_wakeup不在运行
+   314			# 3. 插入usb或播放音乐或ota时间超过十分钟(wait_for_sleep_flag=0)且system_sleep_wakeup正在运行
+   315			if [ "0" == "${wait_for_sleep_flag}" ]; then
+   470	elif [ "${board}" == "Y09_RV1106_V0" ]; then
+   471		skw_wifi_bt_resume
+   472	elif [ "${board}" == "Y09P_RV1106_V0" ]; then
+   473		skw_wifi_bt_resume
+   474	elif [ "${board}" == "Y08_CV1813_V0" ]; then
+   475		skw_wifi_bt_resume
+   476	elif [ "${board}" == "RK3326S_Y05_V0" ]; then
+   477		skw_wifi_bt_resume
+   478	elif [ "${board}" == "RK3562_Y07_V0" ]; then
+   479		skw_wifi_bt_resume
+   480	elif [ "${board}" == "Cherry_V0" ]; then
+   481		rtl_wifi_bt_resume_on_cherry
+   482	else
+   483		rtl_wifi_bt_resume
+   484	fi
+   485	
+   486	echo "0" > /tmp/sys_post_wakeup
+=== rm_free.sh ===
+#!/bin/sh
+
+rm_free_func()
+{
+    del_file=$1
+    rm -rf $del_file
+    file_name=`basename $del_file`
+    master_pid_list=`lsof | grep $file_name | grep  del | awk '{print $1}' | sort | uniq `
+    for pid in ${master_pid_list};do
+        cd /proc/$pid/fd
+        fd_list=`ls -l | grep $file_name | grep  del | awk '{print $9}'`
+        for fd in $fd_list;do
+            > $fd
+        done
+    done
+}
+
+rm_free_dir()
+{
+    del_file_list=`ls $1`
+    for del_file in $del_file_list;do
+        if [ -d "$1/$del_file" ];then
+            rm_free_dir $1/$del_file
+        else
+            rm_free_func $1/$del_file
+        fi
+    done
+}
+
+real_del_file=$1
+
+if [ -d "$real_del_file" ];then
+    rm_free_dir $real_del_file;
+else
+    rm_free_func $real_del_file
+fi
+
+=== sys_config type ===
+-rwxr-xr-x 1 root root 14592 Apr 22  2026 usr/bin/sys_config
+usr/bin/sys_config: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, stripped
+0000000 177   E   L   F 002 001 001  \0  \0  \0  \0  \0  \0  \0  \0  \0
+0000020 003  \0 267  \0 001  \0  \0  \0 300  \r  \0  \0  \0  \0  \0  \0
+0000040   @  \0  \0  \0  \0  \0  \0  \0 300   2  \0  \0  \0  \0  \0  \0
+=== /etc/profile head ===
+export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+export COLUMNS=512
+alias ydps='ps -o pid -o ppid -o nice -o vsz -o args'
+
+if [ "$PS1" ]; then
+        if [ "`id -u`" -eq 0 ]; then
+                export PS1='[\u@\h:\w]# '
+        else
+                export PS1='[\u@\h:\w]$ '
+        fi
+fi
+
+export EDITOR='/bin/vi'
+
+# Source configuration files from /etc/profile.d
+for i in /etc/profile.d/*.sh ; do
+        if [ -r "$i" ]; then
+                . $i
+        fi
+done
+unset i
+=== udev.conf ===
+# see udev.conf(5) for details
+
+#udev_log="info"
+
+## F. system_sleep_wakeup mode/休眠分支补充
+=== mode usage in system_sleep_wakeup ===
+3:mode=$1
+53:idle_poweroff_mode=0
+60:        local mode=$(grep '^idle_poweroff_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+61:        if [ -n "$mode" ]; then
+62:            idle_poweroff_mode="$mode"
+66:bag_mode=0
+67:get_bag_mode_config() {
+69:        local val=$(grep '^bag_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+71:            bag_mode="$val"
+289:			get_bag_mode_config
+291:			if [ "$bag_mode" -gt 0 ]; then
+296:			if [ "$idle_value" -gt 0 ] && [ "$idle_poweroff_mode" -gt 0 ]; then
+352:            airplane_mode=`hal-lte lte_get_airplane_mode|tail -n 1 | awk -F \" '{print $12}'`
+353:            if [ "$airplane_mode" == "1" ];then
+354:                hal-lte entry_airplane_mode
+355:                touch /tmp/entry_airplane_mode
+438:				if [ "$idle_value" -gt 0 ] && [ "$idle_poweroff_mode" -gt 0 ]; then
+705:	#start deamon mode ,check OTA status on idle
+=== system_sleep_wakeup suspend branch context ===
+   195	    echo +$sleep_seconds
+   196	}
+   197	
+   198	system_sleep()
+   199	{
+   200	
+   201		echo "suspend_mem" > /tmp/system_status
+   202		# reset RTC clock
+   203		echo 0 > /sys/class/rtc/rtc0/wakealarm
+   204		# set rtc clock 8h(28800s)
+   205	    if [ `get_pcba_version` == "Dictpen2.0_V0" ] || [ `get_pcba_version` == "Dictpen2.0_V4" ] ;then
+   206	        echo +10800 > /sys/class/rtc/rtc0/wakealarm
+   207	    elif [ `get_pcba_version` == "Apollo_V0" ] || [ `get_pcba_version` == "Apollo_Pro_V0" ] || [ `get_pcba_version` == "Hermes_V0" ] \
+   208	        || [ `get_pcba_version` == "Hermes_V1" ] || [ `get_pcba_version` == "Y24_RV1106_V0" ] || [ `get_pcba_version` == "RK3326S_Y05_V0" ]; then
+   209			hal-rtc clear_alarm
+   210			#等待app设置休眠时间
+   211			hal-rtc request_sleep
+   212			start_time=$(date +%s)
+   213			seconds=0
+   214			# echo "wait app set alarm..."
+   215			while [ $seconds -lt 10 ]
+   216			do
+   217				alarm=$(cat /sys/class/rtc/rtc0/last_alarm)
+   218				if [ $alarm -ne 0 ]; then
+   219					echo "app set $alarm done."
+   220					break
+   221				fi
+   222	
+   223				end_time=$(date +%s)
+   224				seconds=$((end_time-start_time))
+   225			done
+   226	        local limit_capacity=5
+   227	        local battery_capacity=`cat /sys/class/power_supply/battery/capacity`
+   228	        if [ ${battery_capacity} -le ${limit_capacity} ];then
+   229	            #echo +3600 > /sys/class/rtc/rtc0/wakealarm
+   230				hal-rtc set_alarm limit_alarm 3600
+   231				echo "set limit alarm done!"
+   232	        else
+   233				if [ $alarm -eq 0 ]; then
+   234					#echo +10800 > /sys/class/rtc/rtc0/wakealarm
+   235					hal-rtc set_alarm default_alarm 108000
+   236					echo "set default alarm done!"
+   237				else
+   238					# do nothing
+   239					:
+   240				fi
+   241	        fi
+   242			hal-rtc get_alarm
+   243	    elif [ `get_pcba_version` == "RK3562_Melon_V0" ] || [ `get_pcba_version` == "RK3562_Olive_V0" ]; then
+   244	   		current_soc=`cat /sys/class/power_supply/battery/capacity`
+   245			if [ $current_soc -lt 1 ]; then
+   246				# 电量=0% 直接关机
+   247				echo `date`: 'melon pro susper sleep: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+   248				/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+   249				sleep 10
+   250				sync
+   251				/usr/bin/safepowerdown 0
+   252				sleep 10
+   253				exit 0
+   254			fi
+   255			sleep_current=$(get_sleep_current_fromvendor)
+   256			#根据电量和待机功耗预估超时待机时间
+   257			melon_pro_sleep=$(get_sleep_seconds_bysoc $current_soc $sleep_current)
+   258			echo $melon_pro_sleep > /sys/class/rtc/rtc0/wakealarm
+   259			echo `date`: 'melon pro susper sleep time:'$melon_pro_sleep'S (soc:'$current_soc'% sleep_current:'$sleep_current'uA)' >> /userdata/syslog/sleep.log
+   260	    elif [ `get_pcba_version` == "RK3562_Orange_V0" ] || [ `get_pcba_version` == "RK3562_Y02_V0" ] || [ `get_pcba_version` == "RK3562_Y02-1_V0" ] || [ `get_pcba_version` == "RK3562_Y03_V0" ]; then
+   261	        try_count=5
+   262	        while [ ${try_count} -gt 0 ]; do
+   263	            echo +10800 > /sys/class/rtc/rtc0/wakealarm
+   264	            rtc_stat=`cat /sys/class/rtc/rtc0/wakealarm`
+   265	            if [ "" != "$rtc_stat" ]; then
+   266	                break;
+   267	            else
+   268	                echo `date`": rtc_error" >> /userdata/syslog/sleep.log
+   269	            fi
+   270	            try_count=`expr $try_count - 1`
+=== check_miniapp_downloading_status/check_call_status/check_device_provisioned usage ===
+39:DEVICE_PROVISIONED_FILE="/data/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+40:DEVICE_PROVISIONED=""
+43:	active=$(grep -o '"device_provisioned": *"true"' "$DEVICE_PROVISIONED_FILE" 2>/dev/null)
+46:		DEVICE_PROVISIONED="true"
+48:		DEVICE_PROVISIONED="false"
+287:		if [ "$DEVICE_PROVISIONED" == "true" ]; then
+361:	wake_up_source=`cat /sys/power/pm_wakeup_irq`
+362:	echo "wake_up_source irq:$wake_up_source" > /dev/kmsg
+382:		if [[ "$LAST_RESUME_REASON_IRQNUM" == "$wake_up_source" ]]; then
+392:					echo "Y07 wait system_post_wakeup to kill" > /dev/kmsg
+435:			if [ "$DEVICE_PROVISIONED" == "false" ]; then
+716:			sleep 60

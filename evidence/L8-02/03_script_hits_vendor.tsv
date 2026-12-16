@@ -1,0 +1,178 @@
+#tag	path:line	text
+reboot	etc/init.d/S99-auto-reboot:10	echo "start auto-reboot"
+reboot	etc/init.d/S99-auto-reboot:16	echo "stop auto-reboot finished"
+eval	etc/init.d/S01systeminit:201	eval resize_$FSGROUP && return
+insmod	etc/init.d/S01systeminit:612	insmod hynitron_touch.ko &
+insmod	etc/init.d/S01systeminit:613	insmod dw9714.ko &
+insmod	etc/init.d/S01systeminit:614	insmod gc05a2.ko &
+eval	etc/init.d/S21mountall.sh:203	eval resize_$FSGROUP && return
+ubus	etc/init.d/S21mountall.sh:529	ubus send "system_boot_phase2.status" "{\"status\":\"0\"}"
+reboot	etc/init.d/S21mountall.sh:536	reboot recovery
+insmod	usr/bin/npu_init:5	printf "insmod NPU modules: "
+insmod	usr/bin/npu_init:6	insmod /lib/modules/rknpu.ko
+insmod	usr/bin/npu_init:14	rmmod /lib/modules/rknpu.ko
+adb	usr/bin/adbd_auth.sh:2	VERIFIED=/tmp/.adb_auth_verified
+eval	usr/bin/libnetcfg:2	eval 'exec /usr/bin/perl -S $0 ${1+"$@"}'
+eval	usr/bin/libnetcfg:315	elsif (eval { require Net::Config })
+insmod	usr/bin/bt_init.sh:48	insmod /usr/lib/modules/hci_uart.ko
+insmod	usr/bin/bt_init.sh:85	rmmod hci_uart
+insmod	usr/bin/bt_init.sh:139	insmod /usr/bin/hci_uart.ko
+insmod	usr/bin/bt_init.sh:170	insmod /usr/bin/hci_uart.ko
+insmod	usr/bin/bt_init.sh:217	insmod /system/lib/modules/hci_uart.ko
+ubus	usr/bin/bt_init.sh:232	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"1\"}
+ubus	usr/bin/bt_init.sh:237	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"0\"}
+reboot	usr/bin/factory_clear:5	echo "reset to factory config ,wait 2 sec for reboot"
+reboot	usr/bin/factory_clear:7	reboot recovery
+update_engine	usr/bin/switchPartition.sh:30	other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+update_engine	usr/bin/switchPartition.sh:35	other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+update_engine	usr/bin/switchPartition.sh:40	a_slot_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+update_engine	usr/bin/switchPartition.sh:41	b_slot_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+adb	usr/bin/S98usbdevice:60	mkdir ${USB_FUNCTIONS_DIR}/ffs.adb
+adb	usr/bin/S98usbdevice:153	usb_adb_en)
+adb	usr/bin/S98usbdevice:155	make_config_string adb
+adb	usr/bin/S98usbdevice:205	adb)
+adb	usr/bin/S98usbdevice:208	mtp_adb | adb_mtp)
+adb	usr/bin/S98usbdevice:211	ums_adb | adb_ums)
+adb	usr/bin/S98usbdevice:233	mkdir /dev/usb-ffs/adb -m 0770
+adb	usr/bin/S98usbdevice:234	mount -o uid=2000,gid=2000 -t functionfs adb /dev/usb-ffs/adb
+adb	usr/bin/S98usbdevice:235	start-stop-daemon --start --quiet --background --exec /usr/bin/adbd
+adb	usr/bin/S98usbdevice:345	test $ADB_EN = on && syslink_function ffs.adb
+adb	usr/bin/S98usbdevice:392	program_kill adbd
+reboot	usr/bin/system_power_off:150	echo `date`": Poweroff" >> /userdata/syslog/poweroff.log
+reboot	usr/bin/system_power_off:151	poweroff
+reboot	usr/bin/system_power_off:154	echo `date`": Poweroff" >> /userdata/syslog/poweroff.log
+reboot	usr/bin/system_power_off:155	poweroff
+reboot	usr/bin/system_power_off:164	echo `date`": reset input-event-daemon idle time" >> /userdata/syslog/poweroff.log
+reboot	usr/bin/reboot_test.sh:33	reboot
+reboot	usr/bin/reboot_test.sh:47	echo "ocr success, reboot"
+reboot	usr/bin/check_updata_result:10	reboot recovery
+adb	usr/bin/decode-dimms:191	"Zhiying Software", "Parker Vision, Inc. (former Direct2Data)", "Phonex Broadband", "Skyworks Solutions",
+adb	usr/bin/decode-dimms:250	"Bright Micron Technology", "Netxen", "NextWave Broadband Inc.", "DisplayLink", "ZMOS Technology",
+eval	usr/bin/esdcompat:94	eval "exec '/usr/bin/pulseaudio'$ARGS"
+eval	usr/bin/cap_raw_img.sh:95	eval IMG_CROP_LEFT=\$IMG_CROP_LEFT_"$pcba"
+eval	usr/bin/cap_raw_img.sh:96	eval IMG_CROP_TOP=\$IMG_CROP_TOP_"$pcba"
+eval	usr/bin/cap_raw_img.sh:97	eval IMG_CROP_WIDTH=\$IMG_CROP_WIDTH_"$pcba"
+eval	usr/bin/cap_raw_img.sh:98	eval IMG_CROP_HEIGHT=\$IMG_CROP_HEIGHT_"$pcba"
+eval	usr/bin/cap_raw_img.sh:99	eval EXPO=\$EXPO_"$pcba"
+eval	usr/bin/cap_raw_img.sh:100	eval GAIN=\$GAIN_"$pcba"
+insmod	usr/bin/system_post_wakeup:9	insmod /vendor/lib/modules/8723ds.ko
+insmod	usr/bin/system_post_wakeup:15	insmod /system/lib/modules/8723ds.ko
+insmod	usr/bin/system_post_wakeup:52	insmod /lib/modules/8723ds.ko
+insmod	usr/bin/system_post_wakeup:89	insmod /system/lib/modules/8723ds.ko
+insmod	usr/bin/system_post_wakeup:126	insmod /system/lib/modules/8723ds.ko
+update_engine	usr/bin/runDictPen:66	/usr/bin/update_engine --misc=clear
+reboot	usr/bin/runDictPen:67	reboot
+eval	usr/bin/lav2mpeg:113	eval ${step[$count]}
+eval	usr/bin/lav2mpeg:270	eval $($LAVINFO $@ | grep "=")  # grep for = to remove Warnings
+eval	usr/bin/lav2mpeg:559	eval doStep $output_noisy $detach
+insmod	usr/bin/load_module.sh:5	insmod hynitron_touch.ko
+insmod	usr/bin/load_module.sh:6	insmod rk817_battery.ko
+insmod	usr/bin/load_module.sh:7	insmod rk817_charger.ko
+insmod	usr/bin/load_module.sh:8	insmod rk_fiq_debugger.ko
+insmod	usr/bin/load_module.sh:9	insmod typec.ko
+insmod	usr/bin/load_module.sh:11	insmod rfkill.ko
+insmod	usr/bin/load_module.sh:12	insmod rfkill-rk.ko
+insmod	usr/bin/load_module.sh:13	insmod bluetooth.ko
+insmod	usr/bin/load_module.sh:14	insmod rfcomm.ko
+insmod	usr/bin/load_module.sh:15	insmod cfg80211.ko
+insmod	usr/bin/load_module.sh:16	insmod libarc4.ko
+insmod	usr/bin/load_module.sh:17	insmod mac80211.ko
+insmod	usr/bin/load_module.sh:18	insmod video_rkcif.ko
+insmod	usr/bin/load_module.sh:19	insmod video_rkisp.ko
+insmod	usr/bin/load_module.sh:21	insmod usbcore.ko
+insmod	usr/bin/load_module.sh:22	insmod udc-core.ko
+insmod	usr/bin/load_module.sh:23	insmod libcomposite.ko
+insmod	usr/bin/load_module.sh:24	insmod usb_f_fs.ko
+insmod	usr/bin/load_module.sh:25	insmod typec.ko
+insmod	usr/bin/load_module.sh:26	insmod typec_displayport.ko
+insmod	usr/bin/load_module.sh:27	insmod roles.ko
+insmod	usr/bin/load_module.sh:28	insmod tcpm.ko
+insmod	usr/bin/load_module.sh:29	insmod tcpci.ko
+insmod	usr/bin/load_module.sh:30	insmod tcpci_husb311.ko
+insmod	usr/bin/load_module.sh:31	insmod tcpci_core_cc.ko
+insmod	usr/bin/load_module.sh:32	insmod tcpc_husb320_cc.ko
+insmod	usr/bin/load_module.sh:33	insmod husb320.ko
+insmod	usr/bin/load_module.sh:34	insmod snd-hwdep.ko
+insmod	usr/bin/load_module.sh:35	insmod snd-rawmidi.ko
+insmod	usr/bin/load_module.sh:36	insmod snd-seq-midi-event.ko
+insmod	usr/bin/load_module.sh:37	insmod snd-seq-midi.ko
+insmod	usr/bin/load_module.sh:38	insmod snd-usbmidi-lib.ko
+insmod	usr/bin/load_module.sh:39	insmod snd-usb-audio.ko
+insmod	usr/bin/load_module.sh:40	insmod usb_f_mtp.ko
+insmod	usr/bin/load_module.sh:41	insmod usb_f_uvc.ko
+insmod	usr/bin/load_module.sh:42	insmod gspca_main.ko
+insmod	usr/bin/load_module.sh:43	insmod dwc3.ko
+insmod	usr/bin/load_module.sh:44	insmod dwc3-of-simple.ko
+insmod	usr/bin/load_module.sh:45	insmod usbhid.ko
+insmod	usr/bin/load_module.sh:46	insmod usbmon.ko
+insmod	usr/bin/load_module.sh:47	insmod uvcvideo.ko
+insmod	usr/bin/load_module.sh:48	insmod xhci-hcd.ko
+insmod	usr/bin/load_module.sh:49	insmod xhci-plat-hcd.ko
+insmod	usr/bin/load_module.sh:50	insmod usb_device_notify.ko
+insmod	usr/bin/load_module.sh:52	insmod hci_uart.ko
+insmod	usr/bin/load_module.sh:53	insmod rk_vcodec.ko
+insmod	usr/bin/load_module.sh:54	insmod rga3.ko
+insmod	usr/bin/load_module.sh:55	insmod dio4480.ko
+insmod	usr/bin/load_module.sh:58	insmod snd-soc-rockchip-sai.ko
+insmod	usr/bin/load_module.sh:59	insmod snd-soc-rockchip-multicodecs.ko
+insmod	usr/bin/load_module.sh:60	insmod snd-soc-aw883xx.ko
+insmod	usr/bin/load_module.sh:61	insmod rknpu.ko
+insmod	usr/bin/load_module.sh:62	insmod sc7a20_i2c.ko
+insmod	usr/bin/load_module.sh:63	insmod led_control.ko
+insmod	usr/bin/load_module.sh:64	insmod rockchip_saradc.ko
+insmod	usr/bin/load_module.sh:66	insmod gs-da267.ko
+insmod	usr/bin/load_module.sh:67	insmod fake_keys.ko
+ubus	usr/bin/bes_recovery:4	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"0\"}
+eval	usr/bin/disk-helper:261	if eval $FSRESIZE; then
+insmod	usr/bin/runBluez:34	insmod /lib/modules/rfcomm.ko
+insmod	usr/bin/runBluez:35	insmod /lib/modules/skwbt.ko
+insmod	usr/bin/runBluez:49	insmod /system/lib/modules/rfcomm.ko
+insmod	usr/bin/runBluez:50	insmod /system/lib/modules/skwbt.ko
+eval	usr/bin/lavtc.sh:255	eval set -- "$args"
+eval	usr/bin/anytovcd.sh:914	eval "${DECODER} ${FILTERS} ${FRC} ${SCALER} ${PIPE_BUFFER} ${ANALYSER}"
+eval	usr/bin/anytovcd.sh:959	eval "${DECODER} ${FILTERS} ${FRC} ${SCALER} ${PIPE_BUFFER} ${ENCODER}"
+eval	usr/bin/anytovcd.sh:966	eval "${AUDIO_DECODER} ${AUDIO_RESAMPLER} ${AUDIO_ENCODER}"
+reboot	usr/bin/system_sleep_wakeup:247	echo `date`: 'melon pro susper sleep: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+ubus	usr/bin/system_sleep_wakeup:248	/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+reboot	usr/bin/system_sleep_wakeup:278	echo `date`: 'Y07 keep sleep: soc:'$current_soc'%  poweroff now' > /dev/kmsg
+ubus	usr/bin/system_sleep_wakeup:279	/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+reboot	usr/bin/system_sleep_wakeup:414	echo `date`: 'melon pro susper sleep resume: soc:'$current_soc'%  poweroff now' >> /userdata/syslog/sleep.log
+ubus	usr/bin/system_sleep_wakeup:416	/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+reboot	usr/bin/system_sleep_wakeup:436	echo "Y07 not active wait poweroff" > /dev/kmsg
+reboot	usr/bin/system_sleep_wakeup:439	echo "Y07 set idle_poweroff_time wait poweroff" > /dev/kmsg
+reboot	usr/bin/system_sleep_wakeup:448	echo `date`: 'y07 keep sleep resume: soc:'$current_soc'%  low voltage poweroff now' > /dev/kmsg
+ubus	usr/bin/system_sleep_wakeup:450	/usr/bin/ubus send uevent.power_supply.status {\"status\":\"Discharging\",\"capacity\":0,\"temperature\":340}
+insmod	usr/bin/system_sleep_wakeup:626	rmmod 8723ds
+eval	usr/bin/ssh-copy-id:159	eval set -- "$SSH_OPTS"
+eval	usr/bin/ssh-copy-id:162	if [ -z "$(eval $GET_ID)" ] && [ -r "${PUB_ID_FILE:=$DEFAULT_PUB_ID_FILE}" ] ; then
+eval	usr/bin/ssh-copy-id:167	if [ -z "$(eval $GET_ID)" ] ; then
+eval	usr/bin/ssh-copy-id:180	eval set -- "$SSH_OPTS"
+eval	usr/bin/ssh-copy-id:216	NEW_IDS=$(eval $GET_ID)
+eval	usr/bin/ssh-copy-id:222	NEW_IDS=$(eval $GET_ID | filter_ids $1)
+sh_c	usr/bin/ssh-copy-id:265	printf "exec sh -c '%s'" "${INSTALLKEYS_SH}"
+eval	usr/bin/ssh-copy-id:272	eval set -- "$SSH_OPTS"
+eval	usr/bin/ssh-copy-id:294	eval "$L_CLEANUP" && trap "$SCRATCH_CLEANUP" EXIT TERM INT QUIT
+insmod	usr/bin/S40network:13	echo "insmod bes2600.ko with dpd" > /dev/kmsg
+insmod	usr/bin/S40network:14	echo "insmod bes2600.ko with dpd"
+insmod	usr/bin/S40network:17	insmod /system/lib/modules/bes2600.ko &
+insmod	usr/bin/S40network:22	echo "insmod bes2600.ko with no_dpd=1" > /dev/kmsg
+insmod	usr/bin/S40network:23	echo "insmod bes2600.ko with no_dpd=1"
+insmod	usr/bin/S40network:24	insmod /vendor/lib/modules/bes2600.ko no_dpd=1&
+insmod	usr/bin/S40network:29	insmod /system/lib/modules/rfkill.ko
+insmod	usr/bin/S40network:30	insmod /system/lib/modules/rfkill-rk.ko
+insmod	usr/bin/S40network:31	insmod /system/lib/modules/cfg80211.ko
+insmod	usr/bin/S40network:32	insmod /system/lib/modules/libarc4.ko
+insmod	usr/bin/S40network:33	insmod /system/lib/modules/mac80211.ko
+insmod	usr/bin/S40network:41	insmod /system/lib/modules/bes2600.ko no_dpd=1&
+insmod	usr/bin/S40network:71	/sbin/rmmod bes2600
+reboot	usr/bin/safe_powerdown:41	reboot charge
+reboot	usr/bin/safe_powerdown:44	poweroff
+eval	usr/lib/dhcpcd/dhcpcd-run-hooks:297	eval $_service_exists
+eval	usr/lib/dhcpcd/dhcpcd-run-hooks:306	eval $_service_cmd
+eval	usr/lib/dhcpcd/dhcpcd-run-hooks:316	eval $_service_status
+eval	usr/sbin/alsaconf:76	test -x $path/$prog && eval $prog=$path/$prog
+eval	usr/sbin/alsaconf:105	eval set -- "$OPTS"
+insmod	usr/sbin/alsaconf:530	/sbin/rmmod dmasound dmasound_awacs 2>/dev/null
+eval	usr/sbin/alsaconf:1326	if eval ac_try_card_$card ; then
+eval	usr/sbin/alsaconf:1351	if eval ac_try_card_$legacy_probe_card >/dev/null 2>&1; then
+insmod	usr/sbin/i2c-stub-from-dump:79	system("/sbin/rmmod", "i2c-stub");

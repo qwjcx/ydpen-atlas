@@ -1,0 +1,100 @@
+{
+ "libbusiness_littlep.so": {
+  "preset": {
+   "size": 945072,
+   "sha256": "836eadc86ff9825354995b3137883f447bac0fcffd74623fbd92473657f2ef2e",
+   "md5": "4f38afa60f428a5b27ef88b6ee2e30fd",
+   "dynsym_minus_null": 2171,
+   "exported": 1886,
+   "func": 1480,
+   "object": 397,
+   "imported": 285,
+   "needed": 66,
+   "soname": [
+    "libbusiness_littlep.so"
+   ],
+   "rpath": true,
+   "runpath": false,
+   "sections": 25
+  },
+  "installed": {
+   "size": 1323312,
+   "sha256": "27d305f162ed1ccd5305d407285c83bb39f06a1846b7fec021fa631853b1b80d",
+   "md5": "12ed928cfd4a654d5d8830c4a903cf18",
+   "dynsym_minus_null": 2171,
+   "exported": 1886,
+   "func": 1480,
+   "object": 397,
+   "imported": 285,
+   "needed": 66,
+   "soname": [
+    "libbusiness_littlep_974791622.so"
+   ],
+   "rpath": false,
+   "runpath": true,
+   "sections": 25
+  },
+  "exported_names_equal": true,
+  "imported_names_equal": true,
+  "needed_sorted_equal": true,
+  "needed_diff": {
+   "only_preset": [],
+   "only_installed": []
+  },
+  "section_order_diff": {
+   "only_preset": [],
+   "only_installed": []
+  }
+ },
+ "libjsapi_littlep.so": {
+  "preset": {
+   "size": 116632,
+   "sha256": "6bb1839284f2fcfa4129274a00a516887a3ca3c4dbf546b2dcd1472313353c43",
+   "md5": "ecb36a88d54e9a8f39ff8cdf36dd8893",
+   "dynsym_minus_null": 394,
+   "exported": 274,
+   "func": 204,
+   "object": 61,
+   "imported": 120,
+   "needed": 67,
+   "soname": [
+    "libjsapi_littlep.so"
+   ],
+   "rpath": true,
+   "runpath": false,
+   "sections": 25
+  },
+  "installed": {
+   "size": 229184,
+   "sha256": "a225ce35c1490127cae82bdc82b3305a1d48da0b1acdc0f4e7f2ae5ddaa224a9",
+   "md5": "c44c36d0ed609855958371afa9e62722",
+   "dynsym_minus_null": 394,
+   "exported": 274,
+   "func": 204,
+   "object": 61,
+   "imported": 120,
+   "needed": 67,
+   "soname": [
+    "libjsapi_littlep_974791622.so"
+   ],
+   "rpath": false,
+   "runpath": true,
+   "sections": 25
+  },
+  "exported_names_equal": true,
+  "imported_names_equal": true,
+  "needed_sorted_equal": false,
+  "needed_diff": {
+   "only_preset": [
+    "libbusiness_littlep.so"
+   ],
+   "only_installed": [
+    "libbusiness_littlep_974791622.so"
+   ]
+  },
+  "section_order_diff": {
+   "only_preset": [],
+   "only_installed": []
+  }
+ }
+}

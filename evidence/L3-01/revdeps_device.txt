@@ -1,0 +1,59 @@
+# L3-01 反向依赖 · 设备只读探测记录（recorded）
+
+采集方式：只读 SSH（ssh -i <key> -p 2222 root@<pen-ip> "<只读命令>"），未改设备状态。
+采集时设备：Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux；/usr/lib/libfalcon.so 10559696 B，Apr 22 2026。
+
+## 1. 哈希核对（确证）
+
+```
+sha256sum /usr/lib/libfalcon.so /usr/bin/miniapp /oem/YoudaoDictPen/output/libs/libyddal_business_core.so /oem/YoudaoDictPen/output/libs/libyddal_business.so
+96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5  /usr/lib/libfalcon.so
+79127860d5c0db7a7b58414cc3300773e23f347a57e3ad03c868eafbafd8961e  /usr/bin/miniapp
+c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983  /oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+ea4f9da4ece70c23d3bc8a5b49ee04399d853bf35f0378b40c9670e82dcb8de7  /oem/YoudaoDictPen/output/libs/libyddal_business.so
+```
+
+本机 libfalcon.so 的 SHA-256 = 96f5b1f9…7e5，与设备一致；本地样本 evidence/pilot/atlas_sample/E_libyddal_business_core.so 的 SHA-256 = c49e2c06…983，与设备同路径文件一致。
+
+## 2. 运行期映射（recorded，单次快照）
+
+```
+# for p in /proc/[0-9]*; do grep -qs libfalcon $p/maps && echo $p $(cat $p/comm); done
+/proc/214 miniapp
+# grep libfalcon /proc/214/maps | head -3
+7fb4b20000-7fb54f6000 r-xp 00000000 b3:09 64592760 /usr/lib/libfalcon.so
+7fb54f6000-7fb5506000 ---p 009d6000 b3:09 64592760 /usr/lib/libfalcon.so
+7fb5506000-7fb5541000 r--p 009d6000 b3:09 64592760 /usr/lib/libfalcon.so
+# readlink /proc/214/exe
+/usr/bin/miniapp
+```
+结论：探测时刻仅见 miniapp 进程映射 libfalcon.so（确证）。
+
+## 3. 静态消费者（strings/grep 定向探测）
+
+```
+# ls -l /usr/bin/miniapp
+-rwxr-xr-x 1 root root 6032 Apr 22  2026 /usr/bin/miniapp
+# strings /usr/bin/miniapp | head -40  (节选)
+/lib/ld-linux-aarch64.so.1
+falcon_entry
+libfalcon.so
+...
+# grep -ls "libfalcon.so" <定向文件集>
+/usr/bin/miniapp
+/oem/YoudaoDictPen/output/libs/libyddal_business.so
+/oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+```
+
+- `/usr/bin/miniapp`（6032 B）：字符串同时含 `falcon_entry` 与 `libfalcon.so`；运行期映射 libfalcon（确证）。是否走 DT_NEEDED 而非 dlopen：无 readelf，未定（推断为 NEEDED，依据字符串布局与运行映射）。
+- `libyddal_business_core.so`（1,716,232 B）：本地同哈希样本解析 .dynamic → DT_NEEDED 共 47 项，含 `libfalcon.so`（确证）。
+- `libyddal_business.so`（2,026,552 B）：`strings` 输出中 `libfalcon.so` 与 `libquickjs.so`、`libJQuickBase.so` 相邻（同段 NEEDED 串），未解析 ELF 动态段 → 推断。
+
+## 4. 覆盖范围（未知）
+
+- 未完成对 `/usr/lib`（2040 个文件，约 148 MB）与 `/userdisk` 小程序目录的全量 grep（设备 IO 慢，长时间 grep 会超时）。
+- 因此反向依赖清单是「定向扫描所得」，不保证穷尽；完整清单见卡片的未知项。
+
+## 5. 脱敏说明
+
+- 本文件不记录 /usr/bin/miniapp 的 DT_RPATH/RUNPATH 或 strings 中的构建绝对路径（SPEC §10 禁词），也不记录任何设备 SN/密钥。

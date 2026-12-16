@@ -1,0 +1,569 @@
+{
+ "bucket": "L5-32",
+ "appid": "8080232418330628",
+ "appName": "听力精选",
+ "version": "2.8.10",
+ "source": {
+  "tree": "vault_evidence_raw/L5-32/b (Tier-0 vault, outside public repo)",
+  "device_path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8080232418330628/b/",
+  "slot": "b",
+  "note": "device-installed tree streamed read-only via ssh stdin script + busybox tar; preset .amr not found for this appid"
+ },
+ "totals": {
+  "files": 624,
+  "bytes": 26052639,
+  "by_ext": {
+   "bin": {
+    "count": 224,
+    "bytes": 8159819
+   },
+   "png": {
+    "count": 396,
+    "bytes": 6340101
+   },
+   "gif": {
+    "count": 1,
+    "bytes": 6041651
+   },
+   "so": {
+    "count": 2,
+    "bytes": 5433304
+   },
+   "json": {
+    "count": 1,
+    "bytes": 77764
+   }
+  }
+ },
+ "manifest": {
+  "bytes": 77764,
+  "sha256": "408ba567bd6566d01aec5196e7b03a4522b5525ce5ba82399595c01d61b56419",
+  "md5": "a8e2cfcf8747f17535ab092ea3ab76bd",
+  "keys": [
+   "appName",
+   "version",
+   "appid",
+   "icon",
+   "quickjs",
+   "meta",
+   "props",
+   "cert"
+  ],
+  "appName": "听力精选",
+  "version": "2.8.10",
+  "appid": "8080232418330628",
+  "icon": "app_icon.png",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "meta": {
+   "otaVersion": "4.8.6"
+  },
+  "props_keys": [
+   "supportUnInstall",
+   "addDesktop",
+   "supportCleanUp",
+   "Icons",
+   "AppTitle"
+  ],
+  "props": {
+   "supportUnInstall": false,
+   "addDesktop": {
+    "coco_platform": false,
+    "almond_platform": false,
+    "x3s_platform": false,
+    "apollo_platform": false,
+    "hermes_platform": false,
+    "plum_platform": false,
+    "melon_platform": false,
+    "exam_platform": true,
+    "olive_platform": false,
+    "pear_platform": false,
+    "peach_platform": false,
+    "pineapple_platform": false,
+    "hermes_plus_platform": false,
+    "popcorn_platform": false,
+    "y02_1_platform": false,
+    "y03_platform": false,
+    "y09_platform": false,
+    "y09p_platform": false,
+    "y08_platform": false,
+    "y06_platform": true,
+    "y07_platform": true,
+    "y05_platform": true,
+    "y11_platform": false
+   },
+   "supportCleanUp": true,
+   "Icons": {
+    "theme-exam": "assets/images/app_icon/theme-exam/app_icon.png",
+    "theme-y06": "assets/images/app_icon/theme-y06/app_icon.png",
+    "theme-y05": "assets/images/app_icon/theme-y05/app_icon.png",
+    "theme-y07": "assets/images/app_icon/theme-y07/app_icon.png"
+   },
+   "AppTitle": {
+    "theme-y06": "USB上传",
+    "theme-y05": "USB上传",
+    "theme-y07": "有道随身听"
+   }
+  },
+  "cert_entries": 622,
+  "cert_ext": {
+   "bin": 224,
+   "png": 395,
+   "gif": 1,
+   "so": 2
+  },
+  "cert_ok": 620,
+  "cert_bad": 0,
+  "cert_bad_list": [],
+  "cert_missing": [
+   "libs/arm64-orange/libbusiness_listening.so",
+   "libs/arm64-orange/libjsapi_listening.so"
+  ],
+  "files_not_in_cert": [
+   "app_icon.png",
+   "libs/libbusiness_listening_1027747295.so",
+   "libs/libjsapi_listening_1027747295.so",
+   "manifest.json"
+  ],
+  "cert_libs_reconcile": [
+   {
+    "cert_key": "libs/arm64-orange/libbusiness_listening.so",
+    "cert_size": 2533272,
+    "cert_md5": "f857f0a46e95c9433ee2617739b76b31",
+    "installed": [
+     {
+      "rel": "libs/libbusiness_listening_1027747295.so",
+      "size": 2890112,
+      "md5": "83439971a36b3274e047251b807579c6"
+     }
+    ],
+    "size_match": false,
+    "md5_match": false
+   },
+   {
+    "cert_key": "libs/arm64-orange/libjsapi_listening.so",
+    "cert_size": 1415064,
+    "cert_md5": "6088a36548d4b5aac77901ac5361ee8b",
+    "installed": [
+     {
+      "rel": "libs/libjsapi_listening_1027747295.so",
+      "size": 2543192,
+      "md5": "67c09370fe8372558874d7c6c723d36d"
+     }
+    ],
+    "size_match": false,
+    "md5_match": false
+   }
+  ]
+ },
+ "js": {
+  "bins": 224,
+  "nested_count": 6,
+  "nested": [
+   "providers/listeningMediaListProvider.js.bin",
+   "providers/listeningThirdSourceMediaListProvider.js.bin",
+   "providers/myDownloadListeningMediaListProvider.js.bin",
+   "providers/myFavoriteListeningMediaListProvider.js.bin",
+   "providers/usbListeningMediaListProvider.js.bin",
+   "services/listeningService.js.bin"
+  ],
+  "nested_files": [
+   {
+    "rel": "providers/listeningMediaListProvider.js.bin",
+    "bytes": 4123,
+    "atoms": 97
+   },
+   {
+    "rel": "providers/listeningThirdSourceMediaListProvider.js.bin",
+    "bytes": 4178,
+    "atoms": 97
+   },
+   {
+    "rel": "providers/myDownloadListeningMediaListProvider.js.bin",
+    "bytes": 4185,
+    "atoms": 97
+   },
+   {
+    "rel": "providers/myFavoriteListeningMediaListProvider.js.bin",
+    "bytes": 4184,
+    "atoms": 97
+   },
+   {
+    "rel": "providers/usbListeningMediaListProvider.js.bin",
+    "bytes": 3343,
+    "atoms": 73
+   },
+   {
+    "rel": "services/listeningService.js.bin",
+    "bytes": 2209,
+    "atoms": 56
+   }
+  ],
+  "bins_bytes": 8159819,
+  "atoms_total": 53144,
+  "wide_total": 677,
+  "files_with_wide": 100,
+  "top_by_atoms": [
+   {
+    "rel": "view.apollo-202ca82b.js.bin",
+    "atoms": 1036,
+    "wide": 23,
+    "bytes": 529604
+   },
+   {
+    "rel": "view.y05-ac36201b.js.bin",
+    "atoms": 750,
+    "wide": 17,
+    "bytes": 63954
+   },
+   {
+    "rel": "view.dictpen-6b51dbca.js.bin",
+    "atoms": 741,
+    "wide": 20,
+    "bytes": 135192
+   },
+   {
+    "rel": "view.dictpen-20bb24e3.js.bin",
+    "atoms": 735,
+    "wide": 13,
+    "bytes": 100898
+   },
+   {
+    "rel": "view.y06-418d4b08.js.bin",
+    "atoms": 724,
+    "wide": 15,
+    "bytes": 63265
+   },
+   {
+    "rel": "app.js.bin",
+    "atoms": 707,
+    "wide": 22,
+    "bytes": 68759
+   },
+   {
+    "rel": "view.dictpen-4d6f9f4e.js.bin",
+    "atoms": 648,
+    "wide": 14,
+    "bytes": 55214
+   },
+   {
+    "rel": "view.dictpen-51304f56.js.bin",
+    "atoms": 648,
+    "wide": 11,
+    "bytes": 90031
+   },
+   {
+    "rel": "view.dictpen-c7d8786c.js.bin",
+    "atoms": 630,
+    "wide": 15,
+    "bytes": 53532
+   },
+   {
+    "rel": "view.dictpen-24438d46.js.bin",
+    "atoms": 616,
+    "wide": 14,
+    "bytes": 52149
+   },
+   {
+    "rel": "view.dictpen-a4032500.js.bin",
+    "atoms": 616,
+    "wide": 2,
+    "bytes": 77162
+   },
+   {
+    "rel": "view.dictpen-ac2f386d.js.bin",
+    "atoms": 587,
+    "wide": 10,
+    "bytes": 144011
+   },
+   {
+    "rel": "view.dictpen-ee736dd2.js.bin",
+    "atoms": 560,
+    "wide": 10,
+    "bytes": 52797
+   },
+   {
+    "rel": "view.dictpen-d068185b.js.bin",
+    "atoms": 541,
+    "wide": 3,
+    "bytes": 46371
+   },
+   {
+    "rel": "view.y03-f1850b15.js.bin",
+    "atoms": 535,
+    "wide": 7,
+    "bytes": 77921
+   },
+   {
+    "rel": "view.dictpen-47aa9133.js.bin",
+    "atoms": 534,
+    "wide": 10,
+    "bytes": 79951
+   },
+   {
+    "rel": "view.y03-b77569b0.js.bin",
+    "atoms": 492,
+    "wide": 9,
+    "bytes": 87723
+   },
+   {
+    "rel": "view.y03-75ee5683.js.bin",
+    "atoms": 490,
+    "wide": 16,
+    "bytes": 141950
+   },
+   {
+    "rel": "ColumnCardItem-cfa14e9d.js.bin",
+    "atoms": 480,
+    "wide": 3,
+    "bytes": 167097
+   },
+   {
+    "rel": "ic-options-541b5059.js.bin",
+    "atoms": 478,
+    "wide": 11,
+    "bytes": 160600
+   }
+  ],
+  "top_by_bytes": [
+   {
+    "rel": "view.apollo-202ca82b.js.bin",
+    "atoms": 1036,
+    "bytes": 529604
+   },
+   {
+    "rel": "ColumnCardItem-cfa14e9d.js.bin",
+    "atoms": 480,
+    "bytes": 167097
+   },
+   {
+    "rel": "ic-options-541b5059.js.bin",
+    "atoms": 478,
+    "bytes": 160600
+   },
+   {
+    "rel": "ic-options-f92f4b3f.js.bin",
+    "atoms": 459,
+    "bytes": 151252
+   },
+   {
+    "rel": "view.dictpen-ac2f386d.js.bin",
+    "atoms": 587,
+    "bytes": 144011
+   },
+   {
+    "rel": "view.y03-75ee5683.js.bin",
+    "atoms": 490,
+    "bytes": 141950
+   },
+   {
+    "rel": "view.dictpen-6b51dbca.js.bin",
+    "atoms": 741,
+    "bytes": 135192
+   },
+   {
+    "rel": "NoContentComponent-4cea739b.js.bin",
+    "atoms": 333,
+    "bytes": 132439
+   },
+   {
+    "rel": "view.hermes-7f8f2250.js.bin",
+    "atoms": 461,
+    "bytes": 132357
+   },
+   {
+    "rel": "NoContentComponent-b9e69e7a.js.bin",
+    "atoms": 328,
+    "bytes": 132129
+   },
+   {
+    "rel": "logic.hermes-e9b6cf3f.js.bin",
+    "atoms": 478,
+    "bytes": 130538
+   },
+   {
+    "rel": "BottomTip-8ce7449d.js.bin",
+    "atoms": 372,
+    "bytes": 120541
+   },
+   {
+    "rel": "BottomTip-6d205c4e.js.bin",
+    "atoms": 351,
+    "bytes": 116946
+   },
+   {
+    "rel": "DatabaseErrorComponent-b1411863.js.bin",
+    "atoms": 319,
+    "bytes": 104469
+   },
+   {
+    "rel": "view.dictpen-20bb24e3.js.bin",
+    "atoms": 735,
+    "bytes": 100898
+   },
+   {
+    "rel": "view.y03-ccc5d4b4.js.bin",
+    "atoms": 393,
+    "bytes": 99410
+   },
+   {
+    "rel": "DatabaseErrorComponent-53843b41.js.bin",
+    "atoms": 299,
+    "bytes": 94869
+   },
+   {
+    "rel": "view.dictpen-51304f56.js.bin",
+    "atoms": 648,
+    "bytes": 90031
+   },
+   {
+    "rel": "view.y03-b77569b0.js.bin",
+    "atoms": 492,
+    "bytes": 87723
+   },
+   {
+    "rel": "logic.hermes-eac3ae31.js.bin",
+    "atoms": 345,
+    "bytes": 85887
+   }
+  ]
+ },
+ "graph": {
+  "nodes": 224,
+  "edges_unique": 1579,
+  "edges_raw": 1579,
+  "dangling": 0,
+  "roots": 31
+ },
+ "pages": 24,
+ "vue": {
+  "modules_with_staticRenderFns": 131,
+  "modules_with_render": 132,
+  "modules_with_file_marker": 131,
+  "unique_file_markers": 209,
+  "marker_prefix_groups": {
+   "other": 2,
+   "<src>(shared)": 25,
+   "src": 182
+  },
+  "scope_ids": 207,
+  "scope_id_sample": [
+   "data-v-60b57d51",
+   "data-v-5d34e2eb",
+   "data-v-6de6d67e",
+   "data-v-aef02d2e",
+   "data-v-aab441d0",
+   "data-v-5e18688f",
+   "data-v-0b1c5c36",
+   "data-v-41c92957",
+   "data-v-2b4126a5",
+   "data-v-f89daa82"
+  ]
+ },
+ "themes": {
+  "app_js": [
+   "theme-almond",
+   "theme-apollo",
+   "theme-coco",
+   "theme-exam",
+   "theme-hermes",
+   "theme-hermes-plus",
+   "theme-melon",
+   "theme-olive",
+   "theme-peach",
+   "theme-pear",
+   "theme-pineapple",
+   "theme-plum",
+   "theme-popcorn",
+   "theme-x3s",
+   "theme-y02-1",
+   "theme-y03",
+   "theme-y05",
+   "theme-y06",
+   "theme-y07",
+   "theme-y08",
+   "theme-y09",
+   "theme-y09p",
+   "theme-y11"
+  ],
+  "all_modules_count": 27,
+  "all_modules": [
+   "theme-almond",
+   "theme-apollo",
+   "theme-coco",
+   "theme-container",
+   "theme-exam",
+   "theme-hermes",
+   "theme-hermes-plus",
+   "theme-item",
+   "theme-melon",
+   "theme-olive",
+   "theme-peach",
+   "theme-pear",
+   "theme-pineapple",
+   "theme-plum",
+   "theme-popcorn",
+   "theme-x3s",
+   "theme-y02-1",
+   "theme-y03",
+   "theme-y03-270",
+   "theme-y05",
+   "theme-y06",
+   "theme-y07",
+   "theme-y07-270",
+   "theme-y08",
+   "theme-y09",
+   "theme-y09p",
+   "theme-y11"
+  ]
+ },
+ "ui_strings": {
+  "cjk_wide_unique": 211
+ },
+ "libs": [
+  {
+   "rel": "libs/libbusiness_listening_1027747295.so",
+   "size": 2890112,
+   "sha256": "2cd387719c0dcc1f5a226f4e69ebae65176cdc07837d80532f4a471c9f8ea837",
+   "md5": "83439971a36b3274e047251b807579c6"
+  },
+  {
+   "rel": "libs/libjsapi_listening_1027747295.so",
+   "size": 2543192,
+   "sha256": "7547bd9349393c746caca412cdb3c87815f1a7223320507915e79d0bbdfed376",
+   "md5": "67c09370fe8372558874d7c6c723d36d"
+  }
+ ],
+ "hooks": {
+  "onLaunch": 1,
+  "onShow": 3,
+  "onHide": 3,
+  "onDestroy": 7,
+  "onError": 0,
+  "beforeVueInstantiate": 1,
+  "onNewOptions": 8,
+  "onLoad": 3,
+  "onUnload": 3,
+  "onChangeLocale": 1,
+  "pageShowing": 38,
+  "pageHidden": 38,
+  "created": 14,
+  "mounted": 79,
+  "beforeDestroy": 71,
+  "updated": 2,
+  "destroyed": 0,
+  "watch": 13,
+  "computed": 113,
+  "methods": 116,
+  "render": 132,
+  "staticRenderFns": 131,
+  "_scopeId": 131,
+  "__file": 131,
+  "_compiled": 131,
+  "_withStripped": 131,
+  "beforeCreate": 1,
+  "beforeMount": 1
+ }
+}

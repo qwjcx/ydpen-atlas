@@ -1,0 +1,44 @@
+== libbusiness_multidisciplinary_study_1640466614.so
+-- urls (4)
+http://www.w3.org/2001/10/synthesis
+https://fanyidan.youdao.com/fanyidanapi/jiuke/config_info
+https://fanyiegg-test.youdao.com/fanyidanapi/jiuke/config_info
+https://www.w3.org/2001/mstts
+-- sql (14)
+select %s from %s where %s
+select *  from %s where %s
+select * from %s where %s
+select DISTINCT chapter  from %s where %s
+select DISTINCT grade_name  from %s where phase='%s'
+select DISTINCT phase  from %s
+select DISTINCT publisherName  from %s where %s
+select DISTINCT section  from %s where %s
+select DISTINCT subject_name  from %s where %s ORDER BY subject_sort ASC
+select DISTINCT topic_name  from %s where %s
+select DISTINCT topic_type_name  from %s where %s
+select DISTINCT unit  from %s where %s
+select DISTINCT volume  from %s where %s
+update dat:
+-- urls-from-strings (4)
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+https://fanyidan.youdao.com/fanyidanapi/jiuke/config_info
+https://fanyiegg-test.youdao.com/fanyidanapi/jiuke/config_info
+-- paths/files (3)
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001677746544702/a/libs/
+<redacted-build-path>/YMultidisciplinaryModule.cpp
+<redacted-build-path>/YMultidisciplinaryStudyDB.cpp
+-- chinese-runs (1)
+全科知识点---API
+== libjsapi_multidisciplinary_study_1640466614.so
+-- urls (2)
+http://www.w3.org/2001/10/synthesis
+https://www.w3.org/2001/mstts
+-- sql (0)
+-- urls-from-strings (2)
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+-- paths/files (2)
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001677746544702/a/libs/
+<redacted-build-path>/jsapi_multidisciplinary_study_module.cpp
+-- chinese-runs (0)

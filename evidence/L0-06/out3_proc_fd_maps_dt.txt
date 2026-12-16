@@ -1,0 +1,342 @@
+=== PID 343 ===
+comm: main
+cmdline: /oem/YoudaoDictPen/output/SoundPlayer 
+exe: /oem/YoudaoDictPen/output/SoundPlayer
+Threads: PPid:	326 VmRSS:	   13636 kB Threads:	10 
+--- fd
+      1 /dev/null
+      1 /dev/urandom
+      1 /tmp/zlog_soundplayer.lock
+      2 /userdata/applog/SoundPlayer.log
+      2 anon_inode:[eventfd]
+      2 anon_inode:[eventpoll]
+      2 anon_inode:[timerfd]
+      1 socket:[11344]
+      1 total 0
+--- fd (full links)
+lrwx------ 1 root root 64 Dec 16 00:40 3 -> socket:[11344]
+--- maps (unique paths)
+/SYSV01090880
+/dev/shm/sem.IGUlV2
+/dev/shm/sem.IsPlaying
+/dev/shm/sem.SoundPlayerSemRead
+/dev/shm/sem.SoundPlayerSemWrite
+/dev/shm/sem.XWKquj
+/dev/shm/sem.dbCR5l
+/oem/YoudaoDictPen/output/SoundPlayer
+/oem/YoudaoDictPen/output/libs/libbf.so
+/oem/YoudaoDictPen/output/libs/libcpr.so
+/oem/YoudaoDictPen/output/libs/libfspTst_RK3326_Release.so
+/oem/YoudaoDictPen/output/libs/libfuzzy_search.so
+/oem/YoudaoDictPen/output/libs/libopencc.so
+/oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libpcre32.so.0
+/oem/YoudaoDictPen/output/libs/librknnrt.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_controls.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_log.so
+/oem/YoudaoDictPen/output/libs/libyddal_db.so
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/oem/YoudaoDictPen/output/libs/libytts.so
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libFLAC.so.8.3.0
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libavcodec.so.58.134.100
+/usr/lib/libavdevice.so.58.13.100
+/usr/lib/libavfilter.so.7.110.100
+/usr/lib/libavformat.so.58.76.100
+/usr/lib/libavresample.so.4.0.0
+/usr/lib/libavutil.so.56.70.100
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libdl.so.2
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/libev.so.4.0.0
+/usr/lib/libfreetype.so.6.17.4
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libmp3lame.so.0.0.0
+/usr/lib/libnettle.so.8.4
+--- threads
+343 531 532 533 534 535 540 541 642 643 
+=== PID 780 ===
+comm: main
+cmdline: /oem/YoudaoDictPen/output/SoundRecord 
+exe: /oem/YoudaoDictPen/output/SoundRecord
+Threads: PPid:	748 VmRSS:	  117588 kB Threads:	20 
+--- fd
+      1 /dev/null
+      6 /dev/urandom
+      1 /oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+      1 /tmp/zlog_soundrecord.lock
+      2 /userdata/applog/SoundRecord.log
+      3 anon_inode:[eventfd]
+      4 anon_inode:[eventpoll]
+      3 anon_inode:[timerfd]
+      2 pipe:[9580]
+      1 socket:[1892]
+      1 socket:[9581]
+      1 total 0
+--- fd (full links)
+lr-x------ 1 root root 64 Dec 16 00:39 13 -> pipe:[9580]
+l-wx------ 1 root root 64 Dec 16 00:39 14 -> pipe:[9580]
+lrwx------ 1 root root 64 Dec 16 00:39 15 -> socket:[9581]
+lrwx------ 1 root root 64 Dec 16 00:39 5 -> socket:[1892]
+--- maps (unique paths)
+/SYSV010b4410
+/SYSV010b4411
+/dev/shm/sem.IsPlaying
+/dev/shm/sem.Miniapp2SoundRecordSemRead
+/dev/shm/sem.Miniapp2SoundRecordSemWrite
+/dev/shm/sem.SoundRecord2MiniappSemRead
+/dev/shm/sem.SoundRecord2MiniappSemWrite
+/oem/YoudaoDictPen/output/SoundRecord
+/oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+/oem/YoudaoDictPen/output/libs/libbf.so
+/oem/YoudaoDictPen/output/libs/libcpr.so
+/oem/YoudaoDictPen/output/libs/libfuzzy_search.so
+/oem/YoudaoDictPen/output/libs/libopencc.so
+/oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+/oem/YoudaoDictPen/output/libs/libyasr2.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+/oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_controls.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+/oem/YoudaoDictPen/output/libs/libyddal_base_log.so
+/oem/YoudaoDictPen/output/libs/libyddal_db.so
+/oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so
+/oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so
+/usr/lib/alsa-lib/libasound_module_rate_speexrate.so
+/usr/lib/ld-linux-aarch64.so.1
+/usr/lib/libFLAC.so.8.3.0
+/usr/lib/libasound.so.2.0.0
+/usr/lib/libatomic.so.1.2.0
+/usr/lib/libavcodec.so.58.134.100
+/usr/lib/libavdevice.so.58.13.100
+/usr/lib/libavfilter.so.7.110.100
+/usr/lib/libavformat.so.58.76.100
+/usr/lib/libavresample.so.4.0.0
+/usr/lib/libavutil.so.56.70.100
+/usr/lib/libblobmsg_json.so
+/usr/lib/libc.so.6
+/usr/lib/libcam_media.so
+/usr/lib/libcares.so.2.5.1
+/usr/lib/libcjson.so.1.7.15
+/usr/lib/libcrypto.so.1.1
+/usr/lib/libcurl.so.4.7.0
+/usr/lib/libdl.so.2
+/usr/lib/libdrm.so.2.4.0
+/usr/lib/libev.so.4.0.0
+/usr/lib/libfreetype.so.6.17.4
+/usr/lib/libgcc_s.so.1
+/usr/lib/libgmp.so.10.4.1
+/usr/lib/libgnutls.so.30.30.0
+/usr/lib/libgomp.so.1.0.0
+/usr/lib/libhogweed.so.6.4
+/usr/lib/libiconv.so.2.6.0
+/usr/lib/libidn2.so.0.3.7
+/usr/lib/libjpeg.so.8.2.2
+/usr/lib/libjson-c.so.5.1.0
+/usr/lib/libm.so.6
+/usr/lib/libmp3lame.so.0.0.0
+/usr/lib/libnettle.so.8.4
+--- threads
+1065 1079 1080 2956 2958 2959 2960 2961 2962 2963 780 864 865 866 867 872 873 874 877 879 
+=== dmesg audio (ring now) ===
+=== debugfs asoc components ===
+ff800000.sai
+ff800000.sai
+ff830000.pdm
+ff830000.pdm
+rk817-codec
+snd-soc-dummy
+snd-soc-dummy
+=== debugfs asoc dais ===
+ff800000.sai
+ff830000.pdm
+rk817-hifi
+rk817-voice
+snd-soc-dummy-dai
+=== debugfs asoc card dir ===
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi:
+dapm
+dapm_pop_time
+dma:ff800000.sai
+dma:ff830000.pdm
+ff800000.sai
+ff830000.pdm
+rk817-codec
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/dapm:
+bias_level
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/dma:ff800000.sai:
+dapm
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/dma:ff800000.sai/dapm:
+bias_level
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/dma:ff830000.pdm:
+dapm
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/dma:ff830000.pdm/dapm:
+bias_level
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/ff800000.sai:
+dapm
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/ff800000.sai/dapm:
+Capture
+Playback
+bias_level
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/ff830000.pdm:
+dapm
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/ff830000.pdm/dapm:
+Capture
+bias_level
+
+/sys/kernel/debug/asoc/ff800000.sai-rk817-hifi/rk817-codec:
+=== debugfs asoc dais detail ===
+=== clk_summary audio ===
+ mclk_sai2_from_io                    0        0        0           0          0     0  50000
+ mclk_sai1_from_io                    0        0        0           0          0     0  50000
+ mclk_sai0_from_io                    0        0        0           0          0     0  50000
+    tmclk_emmc                        1        1        0    24000000          0     0  50000
+    tmclk_ddr_mon                     0        0        0    24000000          0     0  50000
+          mclk_pdm                    0        0        0   100000000          0     0  50000
+                mclk_spdif            0        0        0    49500000          0     0  50000
+          clk_sai2_src                0        0        0    49500000          0     0  50000
+             clk_sai2                 0        0        0    49500000          0     0  50000
+                mclk_sai2             0        0        0    49500000          0     0  50000
+                   mclk_sai2_out2io       0        0        0    49500000          0     0  50000
+                      mclk_sai2_to_io       0        0        0    49500000          0     0  50000
+             clk_sai2_frac            0        0        0    12165120          0     0  50000
+          clk_sai1_src                0        0        0    49500000          0     0  50000
+             clk_sai1                 0        0        0    49500000          0     0  50000
+                mclk_sai1             0        0        0    49500000          0     0  50000
+                   mclk_sai1_out2io       0        0        0    49500000          0     0  50000
+                      mclk_sai1_to_io       0        0        0    49500000          0     0  50000
+             clk_sai1_frac            0        0        0    12165120          0     0  50000
+          clk_sai0_src                0        0        0  1188000000          0     0  50000
+=== DT dai-link@0 ===
+codec
+cpu
+format
+name
+--- /proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/format
+i2s
+--- /proc/device-tree/rk817-sound/simple-audio-card,dai-link@0/name
+simple-audio-card,dai-link
+=== DT dai-link@1 ===
+codec
+cpu
+format
+name
+--- /proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/format
+pdm
+--- /proc/device-tree/rk817-sound/simple-audio-card,dai-link@1/name
+simple-audio-card,dai-link
+=== DT rk817 codec node ===
+#sound-dai-cells
+assigned-clock-rates
+assigned-clocks
+clock-names
+clocks
+compatible
+hp-volume
+name
+phandle
+pinctrl-0
+pinctrl-names
+spk-ctl-gpios
+spk-fs-mode-delay-us
+spk-mute-delay-ms
+spk-volume
+status
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/#sound-dai-cells
+
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/assigned-clock-rates
+��
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/assigned-clocks
+P
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/clock-names
+mclk
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/clocks
+P
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/compatible
+rockchip,rk817-codec
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/hp-volume
+
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/name
+codec
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/phandle
+�
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/pinctrl-0
+Q
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/pinctrl-names
+default
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/spk-ctl-gpios
+R
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/spk-fs-mode-delay-us
+
+
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/spk-mute-delay-ms
+
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/spk-volume
+
+--- /proc/device-tree/i2c@ff200000/pmic@20/codec/status
+okay
+=== DT pdm props ===
+--- /proc/device-tree/pdm@ff830000/#sound-dai-cells
+
+--- /proc/device-tree/pdm@ff830000/clock-names
+pdm_clkpdm_hclk
+--- /proc/device-tree/pdm@ff830000/clocks
+��
+--- /proc/device-tree/pdm@ff830000/compatible
+rockchip,rk3562-pdmrockchip,rv1126-pdm
+--- /proc/device-tree/pdm@ff830000/dma-names
+rx
+--- /proc/device-tree/pdm@ff830000/dmas
+T
+--- /proc/device-tree/pdm@ff830000/name
+pdm
+--- /proc/device-tree/pdm@ff830000/phandle
+�
+--- /proc/device-tree/pdm@ff830000/pinctrl-0
+��
+--- /proc/device-tree/pdm@ff830000/pinctrl-names
+default
+--- /proc/device-tree/pdm@ff830000/reg
+��
+--- /proc/device-tree/pdm@ff830000/rockchip,path-map
+
+--- /proc/device-tree/pdm@ff830000/status
+okay
+head: invalid trailing option -- 
+Try 'head --help' for more information.
+=== DT pmic@20 codec related props ===

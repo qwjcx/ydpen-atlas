@@ -1,0 +1,251 @@
+{
+ "pages": [
+  {
+   "n": 1,
+   "path": "pages/index/index.js",
+   "name": "index",
+   "entry": "index.js.bin",
+   "role": "应用入口页：loadRootPage 按主题选根组件并 setRootComponent",
+   "atoms": 35,
+   "bytes": 1341,
+   "wide": [],
+   "indegree": 0,
+   "outdegree": 3,
+   "imports": [
+    "globalManager-3d6cf71e.js.bin",
+    "index-1bbd5224.js.bin",
+    "vIndex-49381c8c.js.bin"
+   ]
+  },
+  {
+   "n": 2,
+   "path": "pages/page/LoginTips.js",
+   "name": "LoginTips",
+   "entry": "LoginTips.js.bin",
+   "role": "登录提示页（扫码引导 / ADB 验证）",
+   "atoms": 231,
+   "bytes": 14933,
+   "wide": [
+    "adb调试已经启用",
+    "adb调试启用失败",
+    "2. 注册登录后激活设备。"
+   ],
+   "indegree": 0,
+   "outdegree": 11,
+   "imports": [
+    "BackButton-504aa40e.js.bin",
+    "BasePage-f2fcdfd7.js.bin",
+    "CloseToolButton-3b79cf13.js.bin",
+    "Constant-f672c055.js.bin",
+    "LoginTips-1014ad4a.js.bin",
+    "SettingPage-c2697464.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "background_y05-37d881b5.js.bin",
+    "globalManager-3d6cf71e.js.bin",
+    "systemInfoManager-b7a73576.js.bin",
+    "userCenterManager-55f5b417.js.bin"
+   ]
+  },
+  {
+   "n": 3,
+   "path": "pages/page/VLoginTips.vue",
+   "name": "VLoginTips",
+   "entry": "VLoginTips.js.bin",
+   "role": "登录提示页（V 主题；扫码登录、ADB 验证）",
+   "atoms": 173,
+   "bytes": 10271,
+   "wide": [
+    "adb调试已经启用",
+    "adb调试启用失败",
+    "扫码登录，绑定设备"
+   ],
+   "indegree": 0,
+   "outdegree": 9,
+   "imports": [
+    "BackButton-504aa40e.js.bin",
+    "BasePage-f2fcdfd7.js.bin",
+    "CloseToolButton-3b79cf13.js.bin",
+    "Constant-f672c055.js.bin",
+    "SettingPage-c2697464.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "background_y05-37d881b5.js.bin",
+    "globalManager-3d6cf71e.js.bin",
+    "systemInfoManager-b7a73576.js.bin"
+   ]
+  },
+  {
+   "n": 4,
+   "path": "pages/page/SupervisionPage.js",
+   "name": "SupervisionPage",
+   "entry": "SupervisionPage.js.bin",
+   "role": "管控账号绑定页：requestBindQr + 二维码",
+   "atoms": 250,
+   "bytes": 19902,
+   "wide": [
+    "有道智慧学习App",
+    "请扫描左侧二维码，管控本账号"
+   ],
+   "indegree": 0,
+   "outdegree": 11,
+   "imports": [
+    "BackButton-504aa40e.js.bin",
+    "BasePage-f2fcdfd7.js.bin",
+    "CloseToolButton-3b79cf13.js.bin",
+    "Constant-f672c055.js.bin",
+    "HorizontalScroller-bb43ef7f.js.bin",
+    "Qrcode-b9149a72.js.bin",
+    "RequestNetwork-80fdab37.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "background_y05-37d881b5.js.bin",
+    "globalManager-3d6cf71e.js.bin",
+    "userCenterManager-55f5b417.js.bin"
+   ]
+  },
+  {
+   "n": 5,
+   "path": "pages/page/RealTimeDisplayPage.vue",
+   "name": "RealTimeDisplayPage",
+   "entry": "RealTimeDisplayPage.js.bin",
+   "role": "实时显示：蓝牙连接 APP 页",
+   "atoms": 240,
+   "bytes": 15965,
+   "wide": [
+    "扫描内容在 APP 上轻松查看 \n 更多释义和翻译详情",
+    "解除中...",
+    "解除连接",
+    "进入APP首页-【词典笔】入口点击【实时显示】开始连接",
+    "智慧学习 APP：进入首页 - 点击【实时显示】",
+    "打开蓝牙失败",
+    "关闭蓝牙失败",
+    "连接蓝牙失败",
+    "断开蓝牙连接失败",
+    "移除蓝牙设备失败",
+    "操作失败...",
+    "已与 APP 成功连接",
+    "开始连接"
+   ],
+   "indegree": 0,
+   "outdegree": 7,
+   "imports": [
+    "BackButton-504aa40e.js.bin",
+    "BasePage-f2fcdfd7.js.bin",
+    "CloseToolButton-3b79cf13.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "background_y05-37d881b5.js.bin",
+    "bluetoothManager-dca175d1.js.bin",
+    "globalManager-3d6cf71e.js.bin"
+   ]
+  },
+  {
+   "n": 6,
+   "path": "pages/page/VRealTimeDisplayPage.vue",
+   "name": "VRealTimeDisplayPage",
+   "entry": "VRealTimeDisplayPage.js.bin",
+   "role": "实时显示（V 主题）",
+   "atoms": 261,
+   "bytes": 22629,
+   "wide": [
+    "扫描内容在 APP 上轻松查看 \n 更多释义和翻译详情",
+    "解除中...",
+    "解除连接",
+    "有道智慧学习 APP：进入有道智慧学习 APP 首页，点击【实时显示】。",
+    "成功连接后即可开始体验实时显示功能。若连接失败，请尝试重新进入连接页面，或重启设备蓝牙。",
+    "进入APP首页-【词典笔】入口点击【实时显示】开始连接",
+    "智慧学习 APP：进入首页 - 点击【实时显示】",
+    "打开蓝牙失败",
+    "关闭蓝牙失败",
+    "连接蓝牙失败",
+    "断开蓝牙连接失败",
+    "移除蓝牙设备失败",
+    "操作失败...",
+    "实时显示",
+    "已与 APP 成功连接",
+    "开始连接",
+    "如何连接 APP"
+   ],
+   "indegree": 0,
+   "outdegree": 8,
+   "imports": [
+    "BackButton-504aa40e.js.bin",
+    "BasePage-f2fcdfd7.js.bin",
+    "CloseToolButton-3b79cf13.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "background_y05-37d881b5.js.bin",
+    "bg-ea4f5b17.js.bin",
+    "bluetoothManager-dca175d1.js.bin",
+    "globalManager-3d6cf71e.js.bin"
+   ]
+  },
+  {
+   "n": 7,
+   "path": "pages/page/help.vue",
+   "name": "help",
+   "entry": "help.js.bin",
+   "role": "帮助页：如何连接 APP 图文说明",
+   "atoms": 98,
+   "bytes": 7461,
+   "wide": [
+    "1. 有道词典 APP：进入有道词典 APP 首页，找到【词典笔】入口，进入词典笔页面。点击【实时显示】。",
+    "有道智慧学习 APP：进入有道智慧学习 APP 首页，点击【实时显示】。",
+    "成功连接后即可开始体验实时显示功能。若连接失败，请尝试重新进入连接页面，或重启设备蓝牙。",
+    "如何连接 APP"
+   ],
+   "indegree": 0,
+   "outdegree": 6,
+   "imports": [
+    "BackButton-504aa40e.js.bin",
+    "BasePage-f2fcdfd7.js.bin",
+    "CloseToolButton-3b79cf13.js.bin",
+    "SettingPage-c2697464.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "background_y05-37d881b5.js.bin"
+   ]
+  },
+  {
+   "n": 8,
+   "path": "pages/page/UnloggedPage.js",
+   "name": "unloggedPage",
+   "entry": "unloggedPage.js.bin",
+   "role": "未登录页壳：UnloggedPageHome 主题分派 + 低电关机",
+   "atoms": 5,
+   "bytes": 126,
+   "wide": [],
+   "indegree": 0,
+   "outdegree": 2,
+   "imports": [
+    "UnloggedPage-a276cef4.js.bin",
+    "globalManager-3d6cf71e.js.bin"
+   ]
+  }
+ ],
+ "themeDispatch": {
+  "source": "index.js.bin atoms 24-33",
+  "rule": "globalManager.getGlobalManager().themeName 字符串比较 -> root component",
+  "whenVIndex": [
+   "theme-y05",
+   "theme-y03",
+   "theme-y03-270",
+   "theme-y07"
+  ],
+  "vIndexEntry": "vIndex-49381c8c.js.bin",
+  "defaultEntry": "index-1bbd5224.js.bin",
+  "confidence": "推断（atom 邻接顺序；未反编译分支）",
+  "unloggedDispatch": {
+   "dispatcher": "UnloggedPage-a276cef4.js.bin (UnloggedPageHome)",
+   "variants": [
+    "UnloggedPage-5b190418.js.bin (带 apollo 共享组件/ADB 验证/wsign 日志)",
+    "VUnloggedPage-ddc10f35.js.bin (显式邻近 theme-y03-270)",
+    "UnloggedPage-0c7e9224.js.bin (index-1bbd5224 直接导入)"
+   ],
+   "note": "三个变体的分支条件未反编译，仅 theme-y03-270→VUnloggedPage 由 atom 邻接推断"
+  }
+ },
+ "appJsPagesCount": 8,
+ "serviceEntries": [
+  {
+   "path": "services/userCenter.js",
+   "entry": "services/userCenter.js.bin",
+   "name": "userCenter"
+  }
+ ]
+}

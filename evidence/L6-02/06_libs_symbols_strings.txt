@@ -1,0 +1,140 @@
+## 06_libs (SNAP-2026-12-15, relative paths; read-only)
+
+=== sizes and sha256
+<rootfs_x>/oem/YoudaoDictPen/output/libs/libmini-nmt.so 2981024 644
+33c1b9e0afed40a0800b9ce907ada69fc264dd1528b07183e8678c55af165984  <rootfs_x>/oem/YoudaoDictPen/output/libs/libmini-nmt.so
+<rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so 153512 755
+9bbc147ccc7f11d99e2d0d28871d4794c4d16b6c439649f839c057f57993c9b3  <rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+
+=== libmini-nmt.so dynamic NEEDED/SONAME
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+ 0x000000000000000e (SONAME)             Library soname: [libmini-nmt.so]
+--- defined dynsym FUNC/OBJECT names (14 expected)
+FUNC updatePatch()
+FUNC updatePatch(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FUNC interrupt()
+FUNC TranslatorParas(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::allocator<std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >&)
+FUNC Init(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int)
+FUNC CheckData(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FUNC Destroy()
+FUNC TranslatorParas(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FUNC saveChannelStats(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FUNC TranslatorParas(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)
+FUNC TranslatorParas(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+FUNC TryCombineResult(std::vector<std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::allocator<std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > > > >&)
+FUNC getPatchVersion()
+FUNC TranslatorParas(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+
+=== libyddal_base_nmt.so dynamic NEEDED/SONAME (28 NEEDED incl. ld-linux)
+ 0x0000000000000001 (NEEDED)             Shared library: [libmini-nmt.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libmini-llm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libqwen2translate.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_common_resourcemanager.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_core.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.1.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcpr.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libopencc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_controls.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libiconv.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libFLAC.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libspeex.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_ipc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libev.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_log.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_logging.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydubus_center.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydubus_sender.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libuuid.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.1.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_devices.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+ 0x000000000000000e (SONAME)             Library soname: [libyddal_base_nmt.so]
+--- dynsym counts
+named_total=474 defined=344 undef=130
+--- defined non-std exported names containing Translator/nmt (demangled)
+YAsyncLocalTranslator::clearLocalNmtQueue()
+YAsyncLocalTranslator::Instance()
+YAsyncLocalTranslatorPrivate::clearLocalNmtQueue()
+YAsyncLocalTranslatorPrivate::getCancleAppInputMark[abi:cxx11]()
+YAsyncLocalTranslatorPrivate::loadNmtPatch()
+YAsyncLocalTranslatorPrivate::localTransThreadFunc()
+YAsyncLocalTranslatorPrivate::~YAsyncLocalTranslatorPrivate()
+YAsyncLocalTranslatorPrivate::YAsyncLocalTranslatorPrivate(YAsyncLocalTranslator*)
+YAsyncLocalTranslator::setIsHaveProcessNewScan(bool const&)
+YAsyncLocalTranslator::~YAsyncLocalTranslator()
+YAsyncLocalTranslator::YAsyncLocalTranslator()
+
+=== selected strings libmini-nmt.so (no build path)
+but current ynmt lib is 
+/default_postfix
+/default_prefix.de
+/default_prefix.en
+/default_prefix.id
+/default_prefix.pt
+/default_prefix.ru
+/default_prefix.sp
+/default_url_domainName_suffix
+/default_url_prefix
+/Dic/jieba.dict.utf8
+invalid header of footer
+invalid model used
+libmini-nmt.so
+/model.npz
+model.npz
+no such parameter in Model
+not valid dict folder
+NPU model implementation required
+NPU model not initialized
+npz file invalid for global header
+Oops........This is YNMT.
+patchs size = 
+quanto
+_quantscale_
+trans.codec
+version = 
+YBBENCI
+YNMT offline by An Yang and Chong Ruan.
+Youdao offline NMT iOS version, released on 2017-10-17.
+
+=== selected strings libyddal_base_nmt.so (sanitized; build path line omitted)
+libmini-nmt.so
+libyddal_base_nmt.so
+/llmModel/
+loadNmtPatch
+=localAiTrans=init=after
+=localAiTrans=init=before=
+=localAiTrans=qwen=run before=newScan=prompt=
+#### local nmt result: 
+localTransThreadFunc
+=nmt=onResourceAdded=
+=nmt=onResourceUpdated=
+=nmt=updatePatch=
+=nmt=updatePatch=after=
+/oem/YoudaoDictPen/output/localdict/patch.bin
+/oem/YoudaoDictPen/output/localdict/patchV2.bin
+/oem/YoudaoDictPen/output/nmt/
+
+=== consumers mentioning libyddal_base_nmt.so (byte scan + NEEDED confirm)
+<rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+<rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+<rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_business.so
+<rootfs_x>/etc/miniapp/jsapis/libjsapi_export_core.so
+<rootfs_x>/oem/secondary/etc/miniapp/jsapis/libjsapi_export.so
+NEEDED <rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+NEEDED <rootfs_x>/oem/YoudaoDictPen/output/libs/libyddal_business.so
+NEEDED <rootfs_x>/etc/miniapp/jsapis/libjsapi_export_core.so
+NEEDED <rootfs_x>/oem/secondary/etc/miniapp/jsapis/libjsapi_export.so
+
+=== sanity: grep -l transformer_c2e inside nmt dir
+
+# 注：dynsym counts 行为 readelf 原始计数（含 SECTION），与 L3-04 libs_identify.json 的 named_def=342 / named_undef=130 / def_func=258 / def_obj=84 口径相差 SECTION 项；导出 API 见本文件 demangled 列表。

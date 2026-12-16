@@ -1,0 +1,27 @@
+path	bytes	sha256	referenced_by	note
+oem/YoudaoDictPen/output/ocr/rk3562.cfg	1030	d5e42df54b7e76de83b9b7696ebddafc0179fd84e49f3a4da1865b4688525f47	libyocr.so; libYoudaoStitch.so	OCR 路由：7 键 12 个互异 .rknn 名 = 在盘 10 + 不在盘 2（ocr_model_standard）
+oem/YoudaoDictPen/output/asr/conf.json	2302	1e210e300889329ae3b009cc1aaadc2bcfe8ecb44fbdde0b3c7573bea71ddaa0	libyasr2.so; SoundRecord 日志 Start LoadConf	ASR：system.am_thread_num=3；models[0]=wenet-quant-12elayers/pipeline；options 38 项
+oem/YoudaoDictPen/output/tts/Fontsyd/model/conf.json	8647	a45577518f005eedd979d759d3ce5e087abae99868e98242960f586ecdb5fffb	libytts.so; SoundPlayer 串 /oem/.../tts/Fontsyd/model	TTS：system.model_description=v1.0.11_3562；models[] 6 音色 × 5 路径 = 30 rknn；options 20 项
+oem/YoudaoDictPen/output/vhuman/conf.json	2294	b11df4bb854040beb38043c78598b2ba27605380fb39e12637217863007f44d6	libvhumanoffline.so; libjsapi_export.so 串 /oem/.../vhuman	vhuman：models[0]（ASR 同构，22 options）+ video_stage 10 + rtmp_stage 6
+oem/YoudaoDictPen/output/nmt/transformer_c2e/model.cfg	341	555e58a823191c5226d00cdeba3797f0e236abd8ac27c8b41f60dbe896f8d86c	无 ELF 字面命中 transformer_c2e；libyddal_base_nmt.so 串 /oem/.../nmt/（目录名推断拼接）	Transformer NMT c2e：14 键（model-path/beam-width=1/version=20220322 等）
+oem/YoudaoDictPen/output/nmt/transformer_c2e/checklist	1307	36ad937f276e8b878c7c4b349074e85e3f737789a6e1eaed839c985c2292f16a	—	c2e md5 完整性清单（20 条，L6-02）
+oem/YoudaoDictPen/output/nmt/transformer_e2c/	no-cfg	-	—	e2c 仅 model.bin/model.dat/checklist，无 model.cfg（L6-02）
+oem/YoudaoDictPen/output/nmt/llmModel/model.cfg	64	72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1	libmini-llm.so（/model.cfg；SimpleConfig::loadFile 见 L3-04）	LLM：model-path=model.npz；tokenizer-path=tokenizer.txt；num-threads=8
+oem/YoudaoDictPen/output/nmt/llmModel/tokenizer.txt	2029087	b709b23575b3ade39f7cd9e5b02c9d45ccd79882495ac1a3b555e2adec9598f1	libmini-llm.so（tokenizer-path 推断）	216,730 行 = 4 头 + 108,968 词表 + 107,758 merges（L6-01）
+oem/YoudaoDictPen/output/configs/zlog_miniapp.conf	394	9762bdd59ae8972f1f2b420b70cd92d6047ad59b18ebba80f7b5576891a536b8	libfalcon.so; libyddal_business_core.so	zlog：kernel-format 文本，strict init=true；WARN→syslog+stdout
+oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf	398	234c2dea2b26e0085d7669a980a0c3db9355cafdc6c1d207bdff59af6d89c2fb	SoundPlayer	zlog（SoundPlayer）
+oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf	398	b52abbaeff26be947cf9354ef6970f65e7d0f7f5322ed851bd66447bfbbdcabd	SoundRecord	zlog（SoundRecord）
+oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf	402	aa26561cd5465db946b6804dddb6927bf3d2d6712b20d2812e474e18fa41b378	ResourceManager	zlog（ResourceManager）
+oem/YoudaoDictPen/output/configs/yd_dbus_session.conf	645	54861d0dfa32847fcad882237caba57b64cfe2008f7bd0ab02e0aa81beeec6c0	未在扫描的 670 ELF 或 etc/usr 脚本串中命中引用	D-Bus session bus 配置（listen unix:tmpdir=/tmp；宽松 policy）；使用方未知
+oem/YoudaoDictPen/output/configs/poemrecite/poemrecite.json	87	98cec8c5a72c6bc5e67deb7f8b252aa01899216a22ca6e2e88620808caedab5a	SoundRecord	仅 appKey/appSecret 两键；值已 [REDACTED]
+oem/YoudaoDictPen/output/configs/speechasr/speechasr.json	79	1eb60e3bb7204e8fae416e44c9d42fcac6381f5ceab4e6b395d34b9747fe4b6a	SoundRecord	仅 appKey/appSecret 两键；值已 [REDACTED]
+oem/YoudaoDictPen/output/configs/bf.bin	192	706fbccc5de8377feede9d0cf9eadddc279f148960d96e4082814148327588d7	libyddal_adapter.so（精确路径串）	192 B 混淆二进制；单字节 XOR 明文未解
+oem/YoudaoDictPen/output/configs/youdao_afe_lim.bin	160	8451e483b2f096b80f4dd6c7b7fa4dfbe5bf338a101c4b4bd1bd252016860368	libyddal_adapter.so（精确路径串）	160 B 混淆二进制；AFE 限幅配置（语义推断）
+oem/YoudaoDictPen/output/configs/audiogain/youdao_player_lim.bin	115	f6a5f4f22492c011866f81d9b49451d6fe37d9023bea2781cdd69789976329e1	SoundPlayer（精确路径串）	115 B 混淆二进制；播放增益限幅配置（语义推断）
+etc/miniapp/resources/cfg.json	734	ab2a55442e73a8a237eb43bb262772d7804a36cde37a1b58091fe58e9ccbeb22	libfalcon.so（精确路径串）	miniapp 运行配置：screen 960x266/direction 270、fb0、debugger/crash_report enable、cache 容量
+etc/miniapp/resources/env.json	4	d914176fd50bd7f565700006a31aa97b79d3ad17cee20c8e5ff2061d5cb74817	未命中	内容为 {}
+etc/miniapp/resources/local_packages.json	567	3f92fd415e5ae1e109ce8e37169eab408a9d6c0f5727d84ec929b4e7d14ad8c2	libfalcon.so（精确路径串）	version 4.8.7；PackageList 2 项（桌面/查词翻译）
+oem/secondary/etc/miniapp/resources/local_packages.json	8594	df95109dd22dde5a9562c7d25d82c4e9805159302801256f777b992ede7987c0	libfalcon.so（精确路径串）	secondary 预设包清单（8,594 B；与 primary 分域）
+etc/miniapp/resources/local_deviceinfo.json	92	fc8dafb84305b178862d2998168a0d344b7dbf756973809d6465a76786cdb3ac	未命中	4 键 product_key/product_secret/device_name/device_secret 均为空串
+oem/YoudaoDictPen/output/localdict（→/userdisk/uresource/localdict）	n/a	n/a	libyddal_base_dict.so（路径由调用方传入）; libytts.so 串 .../localdict/tts.bin	无 conf 文件；117 项词典数据 + tts.bin（127 B，live sha 759608…）；patchV2.bin 由 libyddal_base_nmt.so 串命
+(missing) oem/YoudaoDictPen/output/configs/soundeffect/se_speaker_mode.conf	absent	-	SoundPlayer 字符串精确路径	快照与 inventory 无 soundeffect/（0 命中）；运行期是否存在未知

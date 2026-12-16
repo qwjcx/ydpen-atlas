@@ -1,0 +1,244 @@
+# X-05 snapshot dmesg excerpt (SNAP-2026-12-15, fw_dump/meta/dmesg.txt)
+# filter: timestamp <= 30 s, peripheral/firmware keywords, noisy bes2600 async/bat lines dropped
+# redaction: MAC-like tokens -> <mac>; total source lines = 3574; kept lines = 241
+[    0.158459] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.199862] psci: PSCIv1.1 detected in firmware.
+[    0.362792] arm-scmi firmware:scmi: SCMI Notifications - Core Enabled.
+[    0.362839] arm-scmi firmware:scmi: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    0.416899] arm-scmi firmware:scmi: Failed. SCMI protocol 22 not active.
+[    0.419704] panel-simple-dsi ffb10000.dsi.0: cannot get panel-exit-reset value
+[    0.419761] panel-simple-dsi ffb10000.dsi.0: failed to get power regulator: -517
+[    0.467109] input: rk805 pwrkey as /devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+[    0.486205] arm-scmi firmware:scmi: Failed. SCMI protocol 17 not active.
+[    0.492959] rk817-codec rk817-codec: DMA mask not set
+[    0.495504] sc2356 5-0030: driver version: 00.01.01
+[    0.495519] sc2356 5-0030: Find sc2356 9 modes
+[    0.495531] sc2356 5-0030: No HDR, use default mode 496x360
+[    0.501477] mmc_host mmc1: Bus speed (slot 0) = 400000Hz (slot req 400000Hz, actual 400000HZ div = 0)
+[    0.644712] sc2356 5-0030: window map virt_rect: [360x496@48,120]
+[    0.644721] sc2356 5-0030: window map phys_rect: [360x496@50,240]
+[    0.644728] sc2356 5-0030: window overflow!
+[    0.644758] sc2356 5-0030: Failed to get reset-gpios
+[    0.644812] sc2356 5-0030: could not get default pinstate
+[    0.644818] sc2356 5-0030: could not get sleep pinstate
+[    0.645033] sc2356 5-0030: --- __sc2356_power_on 1110
+[    0.675052] sc2356 5-0030: Detected SC2356 sensor id=0XEB15
+[    0.675073] sc2356 5-0030: Set link freq=648000000
+[    0.675080] sc2356 5-0030: Set pclk 81000000/121500000
+[    0.675132] rockchip-csi2-dphy csi2-dphy0: dphy0 matches m00_f_sc2356 5-0030:bus type 5
+[    0.675813] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    0.675820] sc2356 5-0030: --- __sc2356_power_off 1174
+[    0.700501] panel-simple-dsi ffb10000.dsi.0: cannot get panel-exit-reset value
+[    0.700755] panel-simple-dsi ffb10000.dsi.0: panel->disable_esd = 0,esd-type = 0
+[    0.700877] input: lcd_gamma as /devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+[    0.701494] input: adc-keys as /devices/platform/adc-keys/input/input2
+[    0.710158] rk817-codec rk817-codec: rk817_probe: chip_name:0x81, chip_ver:0x75
+[    0.714075] input: led_control as /devices/platform/led_control/input/input3
+[    0.923707] dw9714 2-000c: probing...
+[    0.923743] dw9714 2-000c: could not get module rockchip,vcm-dlc-enable from dts!
+[    0.923751] dw9714 2-000c: could not get module rockchip,vcm-mclk from dts!
+[    0.923758] dw9714 2-000c: could not get module rockchip,vcm-t-src from dts!
+[    0.923766] dw9714 2-000c: could not get module rockchip,vcm-adcanced-mode from dts!
+[    0.923774] dw9714 2-000c: could not get module rockchip,vcm-sac-mode from dts!
+[    0.923779] gc05a2 2-0037: driver version: 00.01.01
+[    0.923788] dw9714 2-000c: could not get module rockchip,vcm-sac-time from dts!
+[    0.923796] dw9714 2-000c: could not get module rockchip,vcm-prescl from dts!
+[    0.923803] dw9714 2-000c: could not get module rockchip,vcm-nrc-en from dts!
+[    0.923811] dw9714 2-000c: could not get module rockchip,vcm-nrc-mode from dts!
+[    0.923818] dw9714 2-000c: could not get module rockchip,vcm-nrc-preset from dts!
+[    0.923820] gc05a2 2-0037: Failed to get reset-gpios
+[    0.923831] dw9714 2-000c: could not get module rockchip,vcm-nrc-infl from dts!
+[    0.923838] dw9714 2-000c: could not get module rockchip,vcm-nrc-time from dts!
+[    0.923858] dw9714 2-000c: Failed to get xsd-gpios
+[    0.924208] dw9714 2-000c: dw9714_set_power(1060) on(1)
+[    0.924437] gc05a2 2-0037: lane_num(2)  pixel_rate(180400000)
+[    0.924473] gc05a2 2-0037: could not get default pinstate
+[    0.924481] gc05a2 2-0037: could not get sleep pinstate
+[    0.926201] [HYN]hynitron_driver_init: Enter
+[    0.926226] [HYN][Info]Driver version: Hynitron TouchScreen Rockchip Driver V2.1 20201222
+[    0.926318] [HYN]hyn_probe: Enter
+[    0.926325] [HYN]hyn_platform_data_init: Enter
+[    0.926331] [HYN]hyn_parse_dt: Enter
+[    0.926339] [HYN][Info]display x(480 ) y(960 )
+[    0.926352] [HYN][Error]DTS Unable to get pwr_gpio
+[    0.931583] [HYN]DTS max touch number:2, irq gpio:13, reset gpio:14
+[    0.931607] [HYN]hyn_parse_dt: Exit(1580)
+[    0.931612] [HYN]hyn_gpio_configure: Enter
+[    0.941336] dw9714 2-000c: check dw9714 connection OK!
+[    0.941397] dw9714 2-000c: probing successful
+[    0.972682] [HYN]hyn_gpio_configure: Exit(1423)
+[    0.972723] [HYN]hyn_ts_data_init: Enter
+[    0.972731] [HYN]config [hyn] scan_id = 20,config_chip_type:0x3240.
+[    0.972739] [HYN]config_chip_type:0x3240,main_addr:0x1a,x_overturn=0,y_overturn=1,xy_exchange=0,.
+[    0.972744] [HYN]hyn_ts_data_init: Exit(1622)
+[    0.989949] [BT_RFKILL]: Enter rfkill_rk_init
+[    0.989974] [WLAN_RFKILL]: Enter rfkill_wlan_init
+[    0.990614] [WLAN_RFKILL]: Enter rfkill_wlan_probe
+[    0.990783] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi_chip_type = bes2600
+[    0.990794] [WLAN_RFKILL]: wlan_platdata_parse_dt: enable wifi power control.
+[    0.990801] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi power controled by gpio.
+[    0.990825] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,poweren_gpio = 116 flags = 0.
+[    0.990945] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,host_wake_irq = 65, flags = 0.
+[    0.990957] [WLAN_RFKILL]: wlan_platdata_parse_dt: The ref_wifi_clk not found !
+[    0.990963] [WLAN_RFKILL]: rfkill_wlan_probe: init gpio
+[    0.990971] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: 1
+[    0.990976] [WLAN_RFKILL]: Exit rfkill_wlan_probe
+[    0.991927] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: uart_rts_gpios = 59.
+[    0.991964] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: BT,reset_gpio = 62.
+[    0.997242] [BT_RFKILL]: bt_default device registered.
+[    1.010836] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    1.018065] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    1.018093] cfg80211: failed to load regulatory.db
+[    1.032878] [HYN]hyn_firmware_info: Enter
+[    1.032903] [HYN]cst3xx_firmware_info: Enter
+[    1.044881] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+[    1.055692] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+[    1.058153] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+[    1.058654] [HYN][Info]chip_ic_module_id:0xa5.
+[    1.063812] [HYN]cst3xx_firmware_info: Exit(3370)
+[    1.063833] [HYN]hyn_firmware_info: Exit(3472)
+[    1.063839] [HYN][Info]hyn_firmware_info success.
+[    1.063845] [HYN]hyn_input_dev_int: Enter
+[    1.064149] input: hyn_ts as /devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+[    1.064530] [HYN]hyn_input_dev_int: Exit(1315)
+[    1.064691] [HYN][Info]irq in ts_data:95 irq in client:0
+[    1.064701] [HYN]hyn_irq_registration: Enter
+[    1.064929] [HYN][Info]IRQs are inconsistent, please check <interrupts> & <hynitron,irq-gpio> in DTS
+[    1.070469] [HYN][Info]IRQ request succussfully, irq=95 ,trigger_rising:1 .
+[    1.070490] [HYN]hyn_irq_registration: Exit(612)
+[    1.070503] [HYN]hyn_update_firmware_init: Enter
+[    1.070509] [HYN]hyn_firmware_info: Enter
+[    1.070515] [HYN]cst3xx_firmware_info: Enter
+[    1.077095] insmod bes2600.ko with no_dpd=1
+[    1.081305] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+[    1.091231] ------Driver: bes2600.ko version :bes2600_0.3.4_2025.0102
+[    1.091672] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+[    1.092701] bes2600_chrdev_init done
+[    1.092723] bes2600_sdio_on enter
+[    1.092729] [WLAN_RFKILL]: rockchip_wifi_power: 0
+[    1.092736] [WLAN_RFKILL]: rockchip_wifi_power: toggle = false
+[    1.094138] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+[    1.094385] [HYN][Info]chip_ic_module_id:0xa5.
+[    1.098410] gc05a2 2-0037: detected gc05a2 sensor
+[    1.099564] [HYN]cst3xx_firmware_info: Exit(3370)
+[    1.099588] [HYN]hyn_firmware_info: Exit(3472)
+[    1.099595] [HYN]config [hyn] hyn_ts_data->config_chip_type = 12864
+[    1.099600] [HYN]config [hyn] scan_id = 20
+[    1.099605] [HYN]hyn_boot_update_fw: Enter
+[    1.099611] [HYN]hyn_find_fw_idx: Enter
+[    1.099617] [HYN][Info]hyn_find_fw_idx check_project_id:1,chip_ic_type :0x3240,chip_ic_project_id:0x530c,config_chip_type :0x3240.
+[    1.099623] [HYN][Info]hyn_find_fw_idx: proj_id:4.
+[    1.099628] [HYN][Info]find matched TP firmware(capacitive_hynitron_cst3240_update)!
+[    1.099633] [HYN]hyn_esd_suspend: Enter
+[    1.099638] [HYN]hyn_esd_suspend: Exit(154)
+[    1.099643] [HYN]cst3240_boot_update_fw: Enter
+[    1.099660] [HYN][Info]the updating firmware:project_id:0x530c,ic type:0x3240,fw_version:0x1000007,checksum:0xdb326876
+[    1.099667] [HYN][Error]fw checksum(0xdb326876), ic checksum(0xdb326876).
+[    1.099671] [HYN][Error] update_judge fail,no need to update firmware.
+[    1.099682] [HYN]hyn_esd_resume: Enter
+[    1.099687] [HYN]hyn_esd_resume: Exit(162)
+[    1.099692] [HYN]hyn_boot_update_fw: Exit(3609)
+[    1.099697] [HYN]hyn_update_firmware_init: Exit(1223)
+[    1.099702] [HYN]hyn_esd_init: Enter
+[    1.099707] [HYN]hyn_esd_get_status: Enter
+[    1.100099] [HYN]hyn_esd_get_status: Exit(293)
+[    1.100227] [HYN]hyn_init_esd_protect: Enter
+[    1.100235] [HYN] Clock ticks for an esd cycle: 1000
+[    1.100240] [HYN]hyn_init_esd_protect: Exit(323)
+[    1.100246] [HYN]hyn_esd_switch: Enter
+[    1.100251] [HYN] Esd protector started!
+[    1.100258] [HYN]hyn_esd_switch: Exit(191)
+[    1.100264] [HYN]hyn_create_esd_sysfs: Enter
+[    1.100269] [HYN]hyn_esd_init: Exit(313)
+[    1.106899] name=bes2600 action=add do not match bes2600 change return
+[    1.111167] gc05a2 2-0037: vendor flag :40
+[    1.112047] gc05a2 2-0037: show opt flag info: 1, addr 0x2000
+[    1.112863] gc05a2 2-0037: show block id 0, addr 0x2048
+[    1.140158] gc05a2 2-0037: fasic info: supplier_id(0x1) lens(0x1) time(24_11_2) module id 0
+[    1.140944] gc05a2 2-0037: show block id 1, addr 0x2188
+[    1.160317] [HYN]Touch Panel Device Probe PASS!
+[    1.160334] [HYN]hyn_probe: Exit(1952)
+[    1.161033] [HYN]hynitron_driver_init: Exit(2106)
+[    1.173455] gc05a2 2-0037: awb version:0x109
+[    1.173475] gc05a2 2-0037: awb cur:(r 0x231, b 0x272, g 0x3fc)
+[    1.173482] gc05a2 2-0037: awb gol:(r 0x233, b 0x266, g 0x400),
+[    1.174290] gc05a2 2-0037: show block id 2, addr 0x2308
+[    1.198094] [WLAN_RFKILL]: wifi shut off power [GPIO116-0]
+[    1.198115] [WLAN_RFKILL]: rockchip_wifi_power: 1
+[    1.198121] [WLAN_RFKILL]: rockchip_wifi_power: toggle = false
+[    1.304684] [WLAN_RFKILL]: wifi turn on power [GPIO116-1]
+[    1.304714] mmc1:mmc host rescan start!
+[    1.311238] name=bes2600 action=add do not match bes2600 change return
+[    1.440438] mmc_host mmc1: Bus speed (slot 0) = 50000000Hz (slot req 50000000Hz, actual 50000000HZ div = 0)
+[    1.600768] gc05a2 2-0037: lsc info:(version 0x10b, checksum 0xc6)
+[    1.601604] gc05a2 2-0037: show block id 3, addr 0x6c88
+[    1.622911] gc05a2 2-0037: af info:(version 0x109, checksum 0xa)
+[    1.622929] gc05a2 2-0037: rkotp read successful!
+[    1.623300] rockchip-csi2-dphy csi2-dphy3: dphy3 matches m01_b_gc05a2 2-0037:bus type 5
+[    1.821359] mmc1: new ultra high speed SDR50 SDIO card at address 0001
+[    1.928079] reading /data/cfg/bes2600_factory.txt 
+[    1.928169] open wifi factory section success
+[    1.958396] bes2600_load_firmware_sdio fw_type:0.
+[    1.959999] read dpd data from /data/cfg/bes2600_dpd_golden.bin
+[    1.960007] bes2600 download firmware with dpd.
+[    1.990106] ------Firmware: best2002_fw_sdio.bin version :Dec 30 2024 17:09:41 e333c3675:best2002_fw
+[    2.194861] firmware is downloaded successfully and is already running
+[    2.523148] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    2.523259] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    2.524773] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.524798] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.556479] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.558422] sc2356 5-0030: sc2356_runtime_suspend 1215
+[    2.558451] sc2356 5-0030: --- __sc2356_power_off 1174
+[    2.578059] sc2356 5-0030: --- sc2356_s_power 1063
+[    2.578156] sc2356 5-0030: --- __sc2356_power_on 1110
+[    2.721487] [WLAN_RFKILL]: rockchip_wifi_mac_addr: enter.
+[    2.721501] [WLAN_RFKILL]: get_wifi_addr_vendor: rk_vendor_read wifi mac address: <mac>
+[    2.721512] [WLAN_RFKILL]: falsh wifi_custom_mac_addr=[<mac>]
+[    2.835889] dw9714 2-000c: dw9714_set_power(1060) on(1)
+[    2.899099] bes2600_start
+[    2.954511] sc2356 5-0030: IOCTL window command 0xc01456e9 received, ret=20
+[    2.954567] sc2356 5-0030: window map virt_rect: [496x360@184,192]
+[    2.954576] sc2356 5-0030: window map phys_rect: [496x360@186,384]
+[    2.954586] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    2.954623] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    2.954631] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    2.956089] sc2356 5-0030: window 496x360@184,192
+[    3.213499] sc2356 5-0030: sc2356_ioctl: RKMODULE_SET_QUICK_STREAM_ONLY 1
+[    3.214583] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    3.214633] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    3.238453] sc2356 5-0030: --- sc2356_s_stream 1024
+[    3.250060] sc2356 5-0030: Streaming mode [496x360]
+[    3.250091] sc2356 5-0030: Window unmap phys_rect: [496x360@186,384]
+[    3.250101] sc2356 5-0030: Window unmap virt_rect: [496x360@184,192]
+[    3.250109] sc2356 5-0030: Sync window mode[496x360@184,192]
+[    3.251361] sc2356 5-0030: Set vblank: val=35, cur_mode->height=360
+[    3.251389] sc2356 5-0030: Set vblank: modify exposure range[1,389]
+[    3.251402] sc2356 5-0030: Set vblank val={35, 0x23}
+[    3.251544] sc2356 5-0030: Set VTS_H: 0x1
+[    3.251677] sc2356 5-0030: Set VTS_L: 0x8b
+[    3.251688] sc2356 5-0030: cur_vts=0x18b
+[    3.253372] sc2356 5-0030: QUICK_STREAM_ONLY mode , wait QUICK_STREAM cmd to stream on
+[    3.469174] bes2600_start <mac>.
+[    3.484711]  !!! bes2600_add_interface: type 2 p2p 0 addr <mac>
+[    3.484754] bes2600_vif_setup: enabling priv
+[    3.608436] bes2600_pwr_set_busy_event lock device by event:1
+[    4.524530] Bluetooth: Core ver 2.22
+[    4.524786] Bluetooth: HCI device and connection manager initialized
+[    4.524867] Bluetooth: HCI socket layer initialized
+[    4.524877] Bluetooth: L2CAP socket layer initialized
+[    4.524894] Bluetooth: SCO socket layer initialized
+[    4.533967] Bluetooth: RFCOMM TTY layer initialized
+[    4.533996] Bluetooth: RFCOMM socket layer initialized
+[    4.534021] Bluetooth: RFCOMM ver 1.11
+[    4.618194] input: Typec_Headphone as /devices/platform/ff200000.i2c/i2c-0/0-0021/input/input5
+[    4.825684] Bluetooth: HCI UART driver ver 2.3
+[    4.825705] Bluetooth: HCI UART protocol H4 registered
+[    4.870695] input: gsensor_wakeup as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+[    4.870881] input: gsensor_xyz as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+[    4.871072] input: gsensor_orient as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+[    4.894770] input: fake-keys as /devices/virtual/input/input9
+[    5.225626] bes2600_chrdev_write cmd=ifname:none cmd:BT_ON
+[    5.225666] bes2600 activate bt.
+[    7.090861] bes2600_chrdev_write cmd=ifname:none cmd:BT_SLEEP
+[    7.090896] bes2600 allow bt sleep.

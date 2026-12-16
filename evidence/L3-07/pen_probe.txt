@@ -1,0 +1,104 @@
+== uname ==
+Linux <pen-host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+== sha256 (snapshot cross-check) ==
+da164e83805dcc819ab25792bafd8154ed87fff6f071cbfcd029dcf83f6fbc51  /usr/lib/libcurl.so.4.7.0
+sha256sum: /usr/lib/libcpr.so: No such file or directory
+6d82b81b9edd47b167ba1dc90debd6510f14a3e4dc9ecd8e5eacdcc70a62318b  /usr/lib/libssl.so.1.1
+09c047743ed259ce8a9f502d3ef1cf271635772537a07c555cb556ee6e56295d  /usr/lib/libcrypto.so.1.1
+b4dea70418bfb4e975489ade94a623c5987d021753482ad90fce1729c6d34645  /usr/lib/libmbedtls.so.2.16.11
+ff4a34d525af573d1c5b8c498c8961667db8d477e9fba411a0c1b37ce61eb094  /usr/lib/libmbedcrypto.so.2.16.11
+65dc6459735e777b4b338c93fa1b832da6cee1152cb97f1d31d541ca4f2b0315  /usr/lib/libmbedx509.so.2.16.11
+e1744d16409933c066edb551ecf9cfd4a79b562057fccc9310055c6438b05349  /usr/lib/libcares.so.2.5.1
+0663cb54f3ec684bd3f88ff64a7a21fdf4e7fd08c778df34291e3ee143e26330  /usr/lib/libevent-2.1.so.7.0.1
+9113a5ea096e30dd0a3a72217dd948c8934e2c1d07adc37dd95bc72467a9a9f8  /usr/lib/libev.so.4.0.0
+e4d2c2345ac521a8eccdd794d8103ebc27466b936a5925d9c685bc984bed72a1  /usr/lib/libgnutls.so.30.30.0
+b7c2f2f89ed30de602ec427279b4e9f5dad649349200fba71885f8a636702f3d  /usr/lib/libuwsc.so.3.3.5
+97a574e2bc4a032b4670a5fad71978abf75ca758338dcd857653c98546bd31bd  /usr/lib/libsoup-2.4.so.1.11.1
+a7e01bfa8c8df6b703d7014fcc983598a0f2476253ca96e13ac259f1b3a42c04  /usr/lib/librtmp.so.1
+eb749d5f71663a65cf59e5bf3cc9b31eace93ba2e5844dc7c6d3c8fd4d10116c  /usr/lib/libnanomsg.so.5.1.0
+359a7d1d9cf599bf12ef8da1109e5c49a290ce70c0b57747afdde1981c8d1125  /oem/YoudaoDictPen/output/libs/libcpr.so
+== resolved symlinks ==
+/usr/lib/libcurl.so -> /usr/lib/libcurl.so.4.7.0
+/usr/lib/libcurl.so.4 -> /usr/lib/libcurl.so.4.7.0
+/usr/lib/libssl.so -> /usr/lib/libssl.so.1.1
+/usr/lib/libcrypto.so -> /usr/lib/libcrypto.so.1.1
+/usr/lib/libmbedtls.so -> /usr/lib/libmbedtls.so.2.16.11
+/usr/lib/libmbedtls.so.12 -> /usr/lib/libmbedtls.so.2.16.11
+/usr/lib/libmbedcrypto.so -> /usr/lib/libmbedcrypto.so.2.16.11
+/usr/lib/libmbedcrypto.so.3 -> /usr/lib/libmbedcrypto.so.2.16.11
+/usr/lib/libmbedx509.so -> /usr/lib/libmbedx509.so.2.16.11
+/usr/lib/libmbedx509.so.0 -> /usr/lib/libmbedx509.so.2.16.11
+/usr/lib/libcares.so.2 -> /usr/lib/libcares.so.2.5.1
+/usr/lib/libevent.so -> /usr/lib/libevent-2.1.so.7.0.1
+/usr/lib/libevent-2.1.so.7 -> /usr/lib/libevent-2.1.so.7.0.1
+/usr/lib/libev.so.4 -> /usr/lib/libev.so.4.0.0
+/usr/lib/libuwsc.so -> /usr/lib/libuwsc.so.3.3.5
+/usr/lib/libgnutls.so.30 -> /usr/lib/libgnutls.so.30.30.0
+== processes mapping network libs ==
+1070|input_subsytem_|/usr/lib/libcrypto.so.1.1,/usr/lib/libssl.so.1.1,
+1144|ota_mgr|/usr/lib/libcares.so.2.5.1,/usr/lib/libcrypto.so.1.1,/usr/lib/libcurl.so.4.7.0,/usr/lib/libgnutls.so.30.30.0,/usr/lib/librtmp.so.1,/usr/lib/libssl.so.1.1,
+1267|sshd|/usr/lib/libcrypto.so.1.1,/usr/lib/libssl.so.1.1,
+222|miniapp|/oem/YoudaoDictPen/output/libs/libcpr.so,/usr/lib/libcares.so.2.5.1,/usr/lib/libcrypto.so.1.1,/usr/lib/libcurl.so.4.7.0,/usr/lib/libev.so.4.0.0,/usr/lib/libgnutls.so.30.30.0,/usr/lib/librtmp.so.1,/usr/lib/libssl.so.1.1,
+2290|sleep|/usr/lib/libcrypto.so.1.1,
+2435|sleep|/usr/lib/libcrypto.so.1.1,
+2466|sleep|/usr/lib/libcrypto.so.1.1,
+2467|sleep|/usr/lib/libcrypto.so.1.1,
+2481|sleep|/usr/lib/libcrypto.so.1.1,
+2482|sshd|/usr/lib/libcrypto.so.1.1,/usr/lib/libssl.so.1.1,
+343|main|/oem/YoudaoDictPen/output/libs/libcpr.so,/usr/lib/libcares.so.2.5.1,/usr/lib/libcrypto.so.1.1,/usr/lib/libcurl.so.4.7.0,/usr/lib/libev.so.4.0.0,/usr/lib/libgnutls.so.30.30.0,/usr/lib/librtmp.so.1,/usr/lib/libssl.so.1.1,
+3867|cat|/usr/lib/libcrypto.so.1.1,
+483|CaptureFrame|/usr/lib/libcares.so.2.5.1,/usr/lib/libcrypto.so.1.1,/usr/lib/libcurl.so.4.7.0,/usr/lib/libgnutls.so.30.30.0,/usr/lib/librtmp.so.1,/usr/lib/libssl.so.1.1,
+545|wpa_supplicant|/usr/lib/libcrypto.so.1.1,/usr/lib/libssl.so.1.1,
+618|wifi-manager|/usr/lib/libcrypto.so.1.1,/usr/lib/libssl.so.1.1,
+780|main|/oem/YoudaoDictPen/output/libs/libcpr.so,/usr/lib/libcares.so.2.5.1,/usr/lib/libcrypto.so.1.1,/usr/lib/libcurl.so.4.7.0,/usr/lib/libev.so.4.0.0,/usr/lib/libgnutls.so.30.30.0,/usr/lib/librtmp.so.1,/usr/lib/libssl.so.1.1,
+== socket table summary ==
+/proc/net/tcp total=7 states=      2 01       5 0A 
+/proc/net/tcp6 total=0 states=
+/proc/net/udp total=3 states=      3 07 
+/proc/net/udp6 total=0 states=
+== ssl store ==
+certs_entries=297
+ls: cannot access '/etc/ssl/cert.pem': No such file or directory
+-rw-r--r-- 1 root root 234550 Dec 15 22:22 /etc/ssl/certs/ca-certificates.crt
+-rw-r--r-- 1 root root  10909 Apr 22  2026 /etc/ssl/openssl.cnf
+== openssl.cnf head ==
+#
+# OpenSSL example configuration file.
+# This is mostly being used for generation of certificate requests.
+#
+
+# Note that you can include other files from the main configuration
+# file using the .include directive.
+#.include filename
+
+# This definition stops the following lines choking if HOME isn't
+# defined.
+HOME			= .
+
+# Extra OBJECT IDENTIFIER info:
+#oid_file		= $ENV::HOME/.oid
+oid_section		= new_oids
+
+# To use this configuration file with the "-extfile" option of the
+# "openssl x509" utility, name here the section containing the
+# X.509v3 extensions to use:
+# extensions		=
+# (Alternatively, use a configuration file that has only
+# X.509v3 extensions in its main [= default] section.)
+
+[ new_oids ]
+
+# We can add new OIDs in here for use by 'ca', 'req' and 'ts'.
+# Add a simple OID like this:
+# testoid1=1.2.3.4
+# Or use config file substitution like this:
+# testoid2=${testoid1}.5.6
+
+# Policies used by the TSA examples.
+tsa_policy1 = 1.2.3.4.1
+tsa_policy2 = 1.2.3.4.5.6
+tsa_policy3 = 1.2.3.4.5.7
+
+####################################################################
+[ ca ]
+default_ca	= CA_default		# The default ca section

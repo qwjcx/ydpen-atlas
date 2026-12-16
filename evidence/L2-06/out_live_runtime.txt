@@ -1,0 +1,796 @@
+# L2-06 live read-only runtime collection (v2)
+== time ==
+2026-12-16 02:10:03 CST
+uptime_s=13634
+boot_id=6ded27c1-5a1e-4cc0-81e1-8652c475111d
+kernel=5.10.160
+== id ==
+uid=0(root) gid=0(root) groups=0(root),10(wheel)
+== /etc/passwd ==
+root:x:0:0:root:/root:/bin/sh
+daemon:x:1:1:daemon:/usr/sbin:/bin/false
+bin:x:2:2:bin:/bin:/bin/false
+sys:x:3:3:sys:/dev:/bin/false
+sync:x:4:100:sync:/bin:/bin/sync
+mail:x:8:8:mail:/var/spool/mail:/bin/false
+www-data:x:33:33:www-data:/var/www:/bin/false
+operator:x:37:37:Operator:/var:/bin/false
+nobody:x:65534:65534:nobody:/home:/bin/false
+dbus:x:1000:1000:DBus messagebus user:/var/run/dbus:/bin/false
+dhcpcd:x:1001:1001:dhcpcd user:/:/bin/false
+sshd:x:1002:1002:SSH drop priv user:/var/empty:/bin/false
+== /etc/group ==
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+kmem:x:9:
+wheel:x:10:root
+cdrom:x:11:
+dialout:x:18:
+floppy:x:19:
+video:x:28:
+audio:x:29:
+tape:x:32:
+www-data:x:33:
+operator:x:37:
+utmp:x:43:
+plugdev:x:46:
+staff:x:50:
+lock:x:54:
+netdev:x:82:
+users:x:100:
+nobody:x:65534:
+dhcpcd:x:1001:
+sshd:x:1002:
+input:x:1003:
+render:x:1004:
+kvm:x:1005:
+dbus:x:1000:dbus
+== /etc/shadow (masked: no hash material) ==
+root:<HASH_SHA256CRYPT_58chars>:::::::
+daemon:<LOCKED>:::::::
+bin:<LOCKED>:::::::
+sys:<LOCKED>:::::::
+sync:<LOCKED>:::::::
+mail:<LOCKED>:::::::
+www-data:<LOCKED>:::::::
+operator:<LOCKED>:::::::
+nobody:<LOCKED>:::::::
+dbus:<LOCKED>:::::::
+dhcpcd:<LOCKED>:::::::
+sshd:<LOCKED>:::::::
+== key paths stat (mode uid gid A size type name) ==
+755 0 0 drwxr-xr-x 663 directory /
+755 0 0 drwxr-xr-x 3629 directory /etc
+644 0 0 -rw-r--r-- 505 regular file /etc/passwd
+644 0 0 -rw-r--r-- 392 regular file /etc/group
+600 0 0 -rw------- 237 regular file /etc/shadow
+755 0 0 drwxr-xr-x 601 directory /etc/init.d
+755 0 0 -rwxr-xr-x 428 regular file /etc/init.d/rcS
+644 0 0 -rw-r--r-- 469 regular file /etc/profile
+755 0 0 drwxr-xr-x 94 directory /etc/dbus-1
+644 0 0 -rw-r--r-- 5696 regular file /usr/share/dbus-1/system.conf
+775 0 0 drwxrwxr-x 16183 directory /usr/bin
+4755 0 0 -rwsr-xr-x 833992 regular file /usr/bin/busybox
+4755 0 0 -rwsr-xr-x 833992 regular file /bin/busybox
+777 0 0 lrwxrwxrwx 7 symbolic link /usr/bin/su
+777 0 0 lrwxrwxrwx 17 symbolic link /usr/bin/passwd
+777 0 0 lrwxrwxrwx 7 symbolic link /usr/bin/login
+777 0 0 lrwxrwxrwx 7 symbolic link /usr/bin/setpriv
+4755 0 0 -rwsr-xr-x 55152 regular file /usr/bin/mount
+4755 0 0 -rwsr-xr-x 30576 regular file /usr/bin/umount
+4755 0 0 -rwsr-xr-x 59904 regular file /usr/bin/ping
+700 0 0 drwx------ 27 directory /root
+ABSENT /home
+1777 0 0 drwxrwxrwt 880 directory /tmp
+755 0 0 drwxr-xr-x 183 directory /var
+755 0 0 drwxr-xr-x 320 directory /run
+755 0 0 drwxr-xr-x 3000 directory /dev
+666 0 0 srw-rw-rw- 0 socket /dev/log
+755 0 0 drwxr-xr-x 60 directory /var/run/ubus
+666 0 0 srw-rw-rw- 0 socket /var/run/ubus/ubus.sock
+755 0 0 drwxr-xr-x 60 directory /var/run/dbus
+777 0 0 srwxrwxrwx 0 socket /var/run/dbus/system_bus_socket
+777 0 0 srwxrwxrwx 0 socket /run/dbus/system_bus_socket
+755 0 0 srwxr-xr-x 0 socket /var/run/miniapp-dbg.socket
+755 0 0 srwxr-xr-x 0 socket /run/miniapp-dbg.socket
+755 0 0 drwxr-xr-x 120 directory /var/run/dhcpcd
+660 0 0 srw-rw---- 0 socket /run/dhcpcd/sock
+666 0 0 srw-rw-rw- 0 socket /run/dhcpcd/unpriv.sock
+750 0 0 drwxr-x--- 60 directory /run/wpa_supplicant
+770 0 0 srwxrwx--- 0 socket /run/wpa_supplicant/wlan0
+660 0 0 srw-rw---- 0 socket /run/sdp
+755 0 0 drwxr-xr-x 4096 directory /userdisk
+755 0 0 drwxr-xr-x 1024 directory /userdata
+755 0 0 drwxr-xr-x 73 directory /oem
+777 0 0 lrwxrwxrwx 8 symbolic link /data
+== mounts (selected) ==
+/dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=442032k,nr_inodes=110508,mode=755)
+tmpfs on /tmp type tmpfs (rw,relatime)
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+== busybox mode and applets ==
+-rwsr-xr-x 1 root root 833992 Apr 22  2026 /usr/bin/busybox
+lrwxrwxrwx 1 root root      7 Apr 22  2026 /usr/bin/login -> busybox
+lrwxrwxrwx 1 root root     17 Apr 22  2026 /usr/bin/passwd -> ../../bin/busybox
+lrwxrwxrwx 1 root root      7 Apr 22  2026 /usr/bin/setpriv -> busybox
+lrwxrwxrwx 1 root root      7 Apr 22  2026 /usr/bin/su -> busybox
+lrwxrwxrwx 1 root root     17 Apr 22  2026 /usr/bin/vlock -> ../../bin/busybox
+BusyBox v1.34.1 (2025-04-03 18:42:59 CST) multi-call binary.
+crond login mdev passwd setpriv su sulogin vlock 
+== SUID/SGID on root fs (find / -xdev) ==
+4755 0 0 -rwsr-xr-x /usr/bin/busybox
+4755 0 0 -rwsr-xr-x /usr/bin/clockdiff
+4755 0 0 -rwsr-xr-x /usr/bin/mount
+4755 0 0 -rwsr-xr-x /usr/bin/ping
+4755 0 0 -rwsr-xr-x /usr/bin/traceroute6
+4755 0 0 -rwsr-xr-x /usr/bin/umount
+4755 0 0 -rwsr-xr-x /usr/libexec/dbus-daemon-launch-helper
+4755 0 0 -rwsr-xr-x /usr/libexec/gstreamer-1.0/gst-ptp-helper
+4711 0 0 -rws--x--x /usr/libexec/ssh-keysign
+== SUID/SGID on rw mounts (/userdisk /userdata /oem /run), head ==
+== world-writable files/dirs on root fs (excluding symlinks) ==
+666 0 0 -rw-rw-rw- regular file /etc/mdev.conf
+1777 0 0 drwxrwxrwt directory /tmp
+== process table ps -eo pid,ppid,user,args ==
+PID   PPID  USER     COMMAND
+    1     0 root     init
+    2     0 root     [kthreadd]
+    3     2 root     [rcu_gp]
+    4     2 root     [rcu_par_gp]
+    8     2 root     [mm_percpu_wq]
+    9     2 root     [ksoftirqd/0]
+   10     2 root     [rcu_sched]
+   11     2 root     [migration/0]
+   12     2 root     [cpuhp/0]
+   13     2 root     [cpuhp/1]
+   14     2 root     [migration/1]
+   15     2 root     [ksoftirqd/1]
+   18     2 root     [cpuhp/2]
+   19     2 root     [migration/2]
+   20     2 root     [ksoftirqd/2]
+   23     2 root     [cpuhp/3]
+   24     2 root     [migration/3]
+   25     2 root     [ksoftirqd/3]
+   28     2 root     [kdevtmpfs]
+   33     2 root     [oom_reaper]
+   34     2 root     [writeback]
+   63     2 root     [kblockd]
+   64     2 root     [kconsole]
+   65     2 root     [devfreq_wq]
+   66     2 root     [watchdogd]
+   69     2 root     [irq/55-rockchip]
+   70     2 root     [kswapd0]
+   71     2 root     [kworker/u9:0-hu]
+   73     2 root     [hwrng]
+   76     2 root     [irq/64-rk817]
+   80     2 root     [sdhci]
+   81     2 root     [irq/45-mmc0]
+   83     2 root     [mmc_complete]
+   86     2 root     [kworker/u8:3-be]
+   87     2 root     [irq/39-rga2]
+   88     2 root     [irq/89-rockchip]
+   89     2 root     [irq/90-rockchip]
+   90     2 root     [irq/91-rockchip]
+   91     2 root     [irq/92-rockchip]
+   92     2 root     [card0-crtc0]
+   93     2 root     [rk817-dc-wq]
+   94     2 root     [rk817-usb-wq]
+   95     2 root     [irq/93-left_inp]
+   96     2 root     [irq/94-right_in]
+   97     2 root     [rk817-bat-monit]
+   98     2 root     [rknpu_power_off]
+   99     2 root     [kworker/2:1H+be]
+  105     2 root     [jbd2/mmcblk0p11]
+  106     2 root     [ext4-rsv-conver]
+  137     1 root     /usr/bin/guardian_run ubusd
+  146   137 root     ubusd
+  159     1 root     /usr/bin/guardian_run /usr/bin/runDictPen
+  162   159 root     {runDictPen} /bin/sh /usr/bin/runDictPen
+  202     2 root     [cfg80211]
+  222   162 root     /usr/bin/miniapp
+  233     2 root     [hyn_wq]
+  235     2 root     [irq/95-Hynitron]
+  255     2 root     [hyn_esd_workque]
+  322     1 root     /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  323     1 root     /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  325   322 root     {runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+  326   323 root     {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  343   326 root     {main} /oem/YoudaoDictPen/output/SoundPlayer
+  351   325 root     /usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO
+  362     2 root     [kworker/0:2-eve]
+  373     1 root     /usr/bin/guardian_run /usr/bin/runCapFrame
+  379   373 root     {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  407     1 root     /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  411   407 root     /usr/bin/rkaiq_3A_server
+  413   407 root     logger -t rkaiq_3A
+  414     1 dbus     dbus-daemon --system
+  423     1 root     /usr/bin/guardian_run /usr/bin/runWpas
+  424     1 root     /usr/bin/guardian_run /usr/bin/runWifiMgr
+  427   424 root     {runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+  428   423 root     {runWpas} /bin/sh /usr/bin/runWpas
+  483   379 root     /usr/bin/CaptureFrame
+  486     2 root     [kworker/1:0H]
+  503     2 root     [bes2600_wq]
+  504     2 root     [bes2600_bh]
+== per-process credential summary from /proc ==
+pid	ppid	uid	gid	capeff	capbnd	nnp	comm
+1	0	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	init
+10	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rcu_sched
+1012	1	1001:1001:1001:1001	1001:1001:1001:1001	0000000000000000	000001ffffffffff	1	dhcpcd
+1013	1012	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	dhcpcd
+1014	1012	1001:1001:1001:1001	1001:1001:1001:1001	0000000000000000	000001ffffffffff	1	dhcpcd
+1016	1012	1001:1001:1001:1001	1001:1001:1001:1001	0000000000000000	000001ffffffffff	1	dhcpcd
+1033	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	watch_ntpd.sh
+1036	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1041	1036	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	run_uevent_moni
+105	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	jbd2/mmcblk0p11
+1050	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1052	1050	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	run_input_event
+1057	1041	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ueventmon
+1059	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+106	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ext4-rsv-conver
+1061	1059	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runBluez
+1070	1052	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	input_subsytem_
+1072	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1075	1072	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runBlueAlsa
+1085	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1088	1085	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runBtMgr
+11	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	migration/0
+1100	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1106	1100	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runOtaMgr
+1144	1106	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ota_mgr
+1147	1075	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	bluealsa
+1158	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	dnsmasq
+12	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	cpuhp/0
+1205	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+1221	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+1228	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+1247	1221	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	node
+1267	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sshd
+1273	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	crond
+13	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	cpuhp/1
+137	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1391	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	input-event-dae
+14	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	migration/1
+146	137	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ubusd
+15	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ksoftirqd/1
+1547	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/3:0-mm_percpu_wq
+1562	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/2:0-events
+1589	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/u9:1-hci0
+159	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+1591	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	hciattach
+1605	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/0:0-events
+1612	1391	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	system_sleep_wa
+162	159	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runDictPen
+1623	1061	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	bluetoothd
+1641	1088	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	bt-manager
+18	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	cpuhp/2
+1880	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/1:2H-kblockd
+19	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	migration/2
+2	0	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kthreadd
+20	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ksoftirqd/2
+202	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	cfg80211
+2046	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/3:2-events
+222	162	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	miniapp
+23	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	cpuhp/3
+233	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	hyn_wq
+235	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/95-Hynitron
+24	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	migration/3
+25	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ksoftirqd/3
+255	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	hyn_esd_workque
+2573	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/0:0H-kblockd
+2741	1033	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sleep
+2760	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/0:2H-kblockd
+2762	1267	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sshd
+2765	2762	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+2777	2765	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+2778	2765	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runDictPen
+2779	2765	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	grep
+2780	2777	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ubusd
+2788	2778	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	miniapp
+28	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kdevtmpfs
+2848	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/3:1-events
+2953	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/u8:2-bes_sdio
+2968	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/1:2-events_freezable
+2992	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/3:2H-kblockd
+3	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rcu_gp
+3039	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/3:1H
+3178	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/1:0-events
+322	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+323	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+3245	1612	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sleep
+325	322	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runSysconfigMgr
+326	323	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runSoundPlayer
+33	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	oom_reaper
+3303	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/2:1-events
+3362	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/u8:1-bes_sdio
+34	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	writeback
+343	326	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	main
+3442	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/u8:4-bes_sdio
+3464	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/0:1-events_freezable
+3471	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+3504	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	login
+351	325	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sysconfig-manag
+3571	1228	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sleep
+3572	1205	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sleep
+3573	1267	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sshd
+3580	3573	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+362	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/0:2-events
+3661	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/3:0H-kblockd
+3667	1221	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sleep
+3668	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/2:2H-kblockd
+3702	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/2:0H
+373	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+379	373	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runCapFrame
+3867	3471	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	cat
+4	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rcu_par_gp
+407	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sh
+411	407	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rkaiq_3A_server
+413	407	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	logger
+414	1	1000:1000:1000:1000	1000:1000:1000:1000	0000000000000000	000001ffffffffff	0	dbus-daemon
+423	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+424	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+427	424	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runWifiMgr
+428	423	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runWpas
+483	379	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	CaptureFrame
+486	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/1:0H
+503	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	bes2600_wq
+504	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	bes2600_bh
+508	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	bes_sdio
+545	428	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	wpa_supplicant
+571	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	f_mtp
+618	427	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	wifi-manager
+628	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/1:1-mm_percpu_wq
+63	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kblockd
+64	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kconsole
+65	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	devfreq_wq
+66	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	watchdogd
+666	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/99-dwc3
+670	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	mtp-server
+69	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/55-rockchip
+692	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	jbd2/mmcblk0p12
+693	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ext4-rsv-conver
+70	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kswapd0
+71	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/u9:0-husb320-wq
+73	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	hwrng
+746	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	guardian_run
+748	746	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	runSoundRecord
+751	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	syslogd
+76	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/64-rk817
+760	1	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	klogd
+780	748	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	main
+785	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/2:3H-kblockd
+794	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	krfcommd
+8	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	mm_percpu_wq
+80	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	sdhci
+81	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/45-mmc0
+83	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	mmc_complete
+845	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	tcpc_timer_type
+86	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/u8:3-bes_sdio
+87	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/39-rga2
+88	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/89-rockchip
+89	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/90-rockchip
+9	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	ksoftirqd/0
+90	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/91-rockchip
+91	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/92-rockchip
+92	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	card0-crtc0
+93	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rk817-dc-wq
+932	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	queue_work0
+934	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	queue_work1
+935	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	queue_work2
+94	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rk817-usb-wq
+940	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/40-ff450000
+95	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/93-left_inp
+96	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/94-right_in
+97	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rk817-bat-monit
+98	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	rknpu_power_off
+983	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	irq/100-gsensor
+99	2	0:0:0:0	0:0:0:0	000001ffffffffff	000001ffffffffff	0	kworker/2:1H+bes2600_bh
+== CapEff/CapBnd/NoNewPrivs value counts ==
+    177 CapInh:	0000000000000000
+    177 CapBnd:	000001ffffffffff
+    177 CapAmb:	0000000000000000
+    174 NoNewPrivs:	0
+    173 CapPrm:	000001ffffffffff
+    173 CapEff:	000001ffffffffff
+      4 CapPrm:	0000000000000000
+      4 CapEff:	0000000000000000
+      3 NoNewPrivs:	1
+== non-kernel processes: pid ppid uid capeff argv ==
+1 0 0 000001ffffffffff init       
+1012 1 1001 0000000000000000 dhcpcd: [manager] [ip4]          
+1013 1012 0 000001ffffffffff dhcpcd: [privileged proxy]       
+1014 1012 1001 0000000000000000 dhcpcd: [network proxy]          
+1016 1012 1001 0000000000000000 dhcpcd: [control proxy]          
+1033 1 0 000001ffffffffff /bin/sh /usr/bin/watch_ntpd.sh 
+1036 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/run_uevent_monitor 
+1041 1036 0 000001ffffffffff /bin/sh /usr/bin/run_uevent_monitor 
+1050 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/run_input_event_monitor 
+1052 1050 0 000001ffffffffff /bin/sh /usr/bin/run_input_event_monitor 
+1057 1041 0 000001ffffffffff /usr/bin/ueventmon 
+1059 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runBluez 
+1061 1059 0 000001ffffffffff /bin/sh /usr/bin/runBluez 
+1070 1052 0 000001ffffffffff /usr/bin/input_subsytem_monitor 
+1072 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runBlueAlsa 
+1075 1072 0 000001ffffffffff /bin/sh /usr/bin/runBlueAlsa 
+1085 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runBtMgr 
+1088 1085 0 000001ffffffffff /bin/sh /usr/bin/runBtMgr 
+1100 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runOtaMgr 
+1106 1100 0 000001ffffffffff /bin/sh /usr/bin/runOtaMgr 
+1144 1106 0 000001ffffffffff /usr/bin/ota_mgr 
+1147 1075 0 000001ffffffffff /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0 
+1158 1 0 000001ffffffffff /usr/sbin/dnsmasq 
+1205 1 0 000001ffffffffff sh /userdisk/antishutdown.sh 
+1221 1 0 000001ffffffffff sh /userdisk/mitm_watchdog.sh 
+1228 1 0 000001ffffffffff sh /userdisk/antishutdown.sh 
+1247 1221 0 000001ffffffffff /userdisk/node /userdisk/mitm_server.js 
+1267 1 0 000001ffffffffff sshd: /usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log [listener] 0 of 10-100 startups 
+1273 1 0 000001ffffffffff crond 
+137 1 0 000001ffffffffff /usr/bin/guardian_run ubusd 
+1391 1 0 000001ffffffffff input-event-daemon -v 
+146 137 0 000001ffffffffff ubusd 
+159 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runDictPen 
+1591 1 0 000001ffffffffff hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep 
+1612 1391 0 000001ffffffffff /bin/sh /bin/system_sleep_wakeup 
+162 159 0 000001ffffffffff /bin/sh /usr/bin/runDictPen 
+1623 1061 0 000001ffffffffff /usr/libexec/bluetooth/bluetoothd -C -n -d -E 
+1641 1088 0 000001ffffffffff /usr/bin/bt-manager 0 
+222 162 0 000001ffffffffff /usr/bin/miniapp 
+2741 1033 0 000001ffffffffff sleep 480 
+2762 1267 0 000001ffffffffff sshd: root@notty                                                         
+2765 2762 0 000001ffffffffff sh -c echo ==UPTIME==; cat /proc/uptime; grep btime /proc/stat; echo ==PS==; ps -eo pid,ppid,etime,args | grep -E mitm|ssh_boot|sshd|antishutdown|skip_login|power_lost|input-event|miniapp|guardian_run ubusd|runDictPen | grep -v grep; echo ==INITD_SHA==; sha256sum /etc/init.d/S??* 2>/dev/null; echo ==USERDISK==; ls -la /userdisk | head -40 
+2777 2765 0 000001ffffffffff guardian_run ubusd 
+2778 2765 0 000001ffffffffff /bin/sh /usr/bin/runDictPen 
+2779 2765 0 000001ffffffffff grep -v grep 
+2780 2777 0 000001ffffffffff ubusd 
+2788 2778 0 000001ffffffffff /usr/bin/miniapp 
+322 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runSysconfigMgr 
+323 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runSoundPlayer start 
+325 322 0 000001ffffffffff /bin/sh /usr/bin/runSysconfigMgr 
+326 323 0 000001ffffffffff /bin/sh /usr/bin/runSoundPlayer start 
+343 326 0 000001ffffffffff /oem/YoudaoDictPen/output/SoundPlayer 
+3471 1 0 000001ffffffffff sh -s 
+3504 1 0 000001ffffffffff -/bin/login 
+351 325 0 000001ffffffffff /usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO 
+3571 1228 0 000001ffffffffff sleep 30 
+3572 1205 0 000001ffffffffff sleep 30 
+3573 1267 0 000001ffffffffff sshd: root@notty                                                         
+3580 3573 0 000001ffffffffff sh -s 
+373 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runCapFrame 
+379 373 0 000001ffffffffff /bin/sh /usr/bin/runCapFrame 
+3867 3471 0 000001ffffffffff cat /sys/power/wakeup_count 
+4007 1221 0 000001ffffffffff sleep 5 
+407 1 0 000001ffffffffff /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A 
+411 407 0 000001ffffffffff /usr/bin/rkaiq_3A_server 
+413 407 0 000001ffffffffff logger -t rkaiq_3A 
+414 1 1000 0000000000000000 dbus-daemon --system 
+423 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runWpas 
+424 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runWifiMgr 
+427 424 0 000001ffffffffff /bin/sh /usr/bin/runWifiMgr 
+428 423 0 000001ffffffffff /bin/sh /usr/bin/runWpas 
+483 379 0 000001ffffffffff /usr/bin/CaptureFrame 
+545 428 0 000001ffffffffff /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf 
+618 427 0 000001ffffffffff /usr/bin/wifi-manager 1 
+670 1 0 000001ffffffffff /usr/bin/mtp-server 
+746 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runSoundRecord start 
+748 746 0 000001ffffffffff /bin/sh /usr/bin/runSoundRecord start 
+751 1 0 000001ffffffffff /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages 
+760 1 0 000001ffffffffff /sbin/klogd -n 
+780 748 0 000001ffffffffff /oem/YoudaoDictPen/output/SoundRecord 
+== /proc/<pid>/environ observations (names only + safe USER/HOME/PATH/PWD/SHELL values) ==
+mode=400 uid=0 gid=0 -r-------- /proc/1/environ
+PID 1267 environ_mode=[400 0 0] n_vars=2
+    names=,d.log [listener] 0 of 10-100 startups,i,
+    safe_values=
+    cmd=sshd: /usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log [listener] 0 o
+PID 1273 environ_mode=[400 0 0] n_vars=30
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=crond 
+PID 137 environ_mode=[400 0 0] n_vars=31
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,OLDPWD,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=/usr/bin/guardian_run ubusd 
+PID 159 environ_mode=[400 0 0] n_vars=32
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,LC_ALL,OLDPWD,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=/usr/bin/guardian_run /usr/bin/runDictPen 
+PID 222 environ_mode=[400 0 0] n_vars=33
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,LC_ALL,LD_LIBRARY_PATH,OLDPWD,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/oem/YoudaoDictPen/output 
+    cmd=/usr/bin/miniapp 
+PID 2765 environ_mode=[400 0 0] n_vars=8
+    names=HOME,LOGNAME,MAIL,PATH,SHELL,SSH_CLIENT,SSH_CONNECTION,USER,
+    safe_values=USER=root LOGNAME=root HOME=/root PATH=/usr/bin:/usr/sbin SHELL=/bin/sh 
+    cmd=sh -c echo ==UPTIME==; cat /proc/uptime; grep btime /proc/stat; echo ==PS==; ps -eo pid,pp
+PID 2777 environ_mode=[400 0 0] n_vars=10
+    names=HOME,LOGNAME,MAIL,PATH,PWD,SHELL,SHLVL,SSH_CLIENT,SSH_CONNECTION,USER,
+    safe_values=USER=root HOME=/root LOGNAME=root PATH=/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/root 
+    cmd=guardian_run ubusd 
+PID 2788 environ_mode=[400 0 0] n_vars=12
+    names=HOME,LD_LIBRARY_PATH,LOGNAME,MAIL,OLDPWD,PATH,PWD,SHELL,SHLVL,SSH_CLIENT,SSH_CONNECTION,USER,
+    safe_values=USER=root HOME=/root LOGNAME=root PATH=/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/oem/YoudaoDictPen/output 
+    cmd=/usr/bin/miniapp 
+PID 351 environ_mode=[400 0 0] n_vars=32
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,LC_ALL,OLDPWD,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=/usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO 
+PID 414 environ_mode=[400 0 0] n_vars=32
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,LC_ALL,OLDPWD,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=dbus-daemon --system 
+PID 545 environ_mode=[400 0 0] n_vars=32
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,LC_ALL,OLDPWD,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf 
+ 
+PID 751 environ_mode=[400 0 0] n_vars=30
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=/sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages 
+PID 760 environ_mode=[400 0 0] n_vars=30
+    names=ADBD_SHELL,ADB_TCP_PORT,ALSA_LIB_ADD_GAIN,ALSA_LIB_IS_DMIC,AUTOAUDIOSINK_PREFERRED,COLUMNS,EDITOR,GST_DEBUG_NO_COLOR,GST_INSPECT_NO_COLORS,GST_V4L2SRC_DEFAULT_DEVICE,GST_V4L2SRC_MAX_RESOLUTION,GST_V4L2SRC_RK_DEVICES,GST_V4L2_PREFERRED_FOURCC,GST_V4L2_USE_LIBV4L2,GST_VIDEO_CONVERT_PREFERRED_FORMAT,GST_VIDEO_CONVERT_USE_RGA,GST_VIDEO_FLIP_USE_RGA,HOME,LANG,PATH,PLAYBIN2_PREFERRED_AUDIOSINK,PS1,PWD,SHELL,SHLVL,SLOT,SN,TERM,USER,XDG_RUNTIME_DIR,
+    safe_values=USER=root HOME=/ PATH=/bin:/sbin:/usr/bin:/usr/sbin SHELL=/bin/sh PWD=/ 
+    cmd=/sbin/klogd -n 
+== /proc/net/unix (all) ==
+Num       RefCount Protocol Flags    Type St Inode Path
+000000008659a395: 00000002 00000000 00010000 0001 01  2281 /var/run/ubus/ubus.sock
+000000001b8a88ae: 00000002 00000000 00010000 0001 01  1550 /var/run/dbus/system_bus_socket
+0000000022ff35a7: 00000004 00000000 00000000 0002 01  3304 /var/run/wpa_supplicant/wlan0
+0000000052e59856: 00000002 00000000 00010000 0001 01  1648 /tmp/UNIX.domain0
+000000009658d99b: 00000002 00000000 00010000 0001 01  1884 /var/run/miniapp-dbg.socket
+00000000d679bfb9: 00000002 00000000 00010000 0001 01  9446 /tmp/UNIX.domain1
+00000000b9fc7d53: 00000002 00000000 00010000 0001 01  3403 /var/run/dhcpcd/sock
+0000000032518e7d: 00000002 00000000 00010000 0001 01  3404 /var/run/dhcpcd/unpriv.sock
+00000000189ae898: 00000002 00000000 00010000 0001 01 10546 /var/run/sdp
+000000001e6d5ec8: 00000002 00000000 00010000 0001 01 551656 /var/run/ubus/ubus.sock
+00000000b73170ea: 00000002 00000000 00010000 0001 01 556383 /var/run/miniapp-dbg.socket
+000000004012431a: 00000002 00000000 00000000 0002 01  2977 /tmp/wpa_ctrl_618-2
+00000000cf9357e1: 00000002 00000000 00000000 0002 01  2978 /tmp/wpa_ctrl_618-3
+00000000cd7a3257: 00000010 00000000 00000000 0002 01  3326 /dev/log
+00000000d66ac18a: 00000003 00000000 00000000 0002 01  3387
+00000000d92c5a60: 00000002 00000000 00000000 0002 01 11344
+0000000029aa1afc: 00000003 00000000 00000000 0001 03  3392
+00000000af299eb7: 00000003 00000000 00000000 0001 03  9581
+00000000535c122f: 00000003 00000000 00000000 0001 03  9321
+000000000271d3c1: 00000002 00000000 00000000 0002 01  3807
+0000000019284518: 00000003 00000000 00000000 0001 03 551675
+000000009ffbe16d: 00000002 00000000 00000000 0002 01  9552
+00000000e84fbcb6: 00000003 00000000 00000000 0001 03  9291
+00000000357d2037: 00000003 00000000 00000000 0001 03 10334 /var/run/dbus/system_bus_socket
+00000000ce84c4f6: 00000003 00000000 00000000 0001 03  3422
+0000000073a21021: 00000002 00000000 00000000 0002 01  3592
+00000000896c64f5: 00000003 00000000 00000000 0001 03 10541 /var/run/dbus/system_bus_socket
+000000006732d317: 00000003 00000000 00000000 0002 01  3384
+000000002e6c4e5f: 00000003 00000000 00000000 0001 03  2894
+000000000dc3a824: 00000003 00000000 00000000 0001 03  3459 /var/run/ubus/ubus.sock
+00000000fb8148a0: 00000003 00000000 00000000 0002 01  3396
+000000000c0dd9db: 00000003 00000000 00000000 0001 03  9322
+0000000075686291: 00000003 00000000 00000000 0001 03  3813
+000000008b24a70d: 00000003 00000000 00000000 0001 03  9850 /var/run/ubus/ubus.sock
+0000000034d9522e: 00000003 00000000 00000000 0001 03  2895 /var/run/ubus/ubus.sock
+00000000581e3324: 00000002 00000000 00000000 0002 01 10308
+00000000731cbf4b: 00000003 00000000 00000000 0002 01  3389
+00000000eb710451: 00000002 00000000 00000000 0002 01  3420
+000000006bc4aa2e: 00000002 00000000 00000000 0002 01 10312
+00000000d707724b: 00000003 00000000 00000000 0001 03  3395
+0000000018581f2f: 00000003 00000000 00000000 0001 03  3394
+000000000a5b1295: 00000002 00000000 00000000 0002 01 10368
+00000000dc3c2907: 00000003 00000000 00000000 0001 03  2543 /var/run/ubus/ubus.sock
+00000000e654e225: 00000003 00000000 00000000 0001 03  3803
+00000000b258ffe9: 00000003 00000000 00000000 0001 03  1527 /var/run/ubus/ubus.sock
+00000000a1cb37f1: 00000003 00000000 00000000 0001 03 10083 /var/run/dbus/system_bus_socket
+00000000317816f7: 00000003 00000000 00000000 0001 03 10574 /var/run/ubus/ubus.sock
+00000000d832038e: 00000002 00000000 00000000 0002 01  1892
+0000000032a89e22: 00000003 00000000 00000000 0002 01  3391
+0000000057bc1d3c: 00000003 00000000 00000000 0001 03  9300
+0000000043520614: 00000003 00000000 00000000 0002 01  3388
+00000000b70f53ff: 00000002 00000000 00000000 0002 01 10342
+0000000075506304: 00000003 00000000 00000000 0001 03  3423 /var/run/ubus/ubus.sock
+0000000003be09ba: 00000002 00000000 00000000 0002 01  9708
+000000006aad3ab3: 00000003 00000000 00000000 0002 01  3386
+0000000069b0df9d: 00000003 00000000 00000000 0001 03  3393
+000000009b0865d8: 00000003 00000000 00000000 0001 03 554083 /var/run/ubus/ubus.sock
+0000000020a72edf: 00000002 00000000 00000000 0002 01 550873
+000000007d07ea3f: 00000003 00000000 00000000 0002 01  3390
+00000000ad765be0: 00000002 00000000 00000000 0002 01  3802
+000000009430ef64: 00000002 00000000 00000000 0001 03 558767
+00000000c21ef0e8: 00000003 00000000 00000000 0001 03 11318
+00000000576140aa: 00000003 00000000 00000000 0001 03  3594
+00000000f419d4ca: 00000002 00000000 00000000 0002 01 16135
+00000000b5946537: 00000003 00000000 00000000 0001 03  2310 /var/run/ubus/ubus.sock
+00000000de20d466: 00000003 00000000 00000000 0001 03  9710
+00000000fde4f31b: 00000002 00000000 00000000 0002 01  9553
+00000000dc940121: 00000003 00000000 00000000 0002 01  3397
+000000006b10a65e: 00000002 00000000 00000000 0001 03 552738
+0000000007adb11b: 00000003 00000000 00000000 0001 03 10333
+0000000007fcce26: 00000003 00000000 00000000 0002 01  3385
+== socket inode -> owning pid/comm (from /proc/<pid>/fd) ==
+10083 414 dbus-daemon
+10308 1012 dhcpcd
+10308 1013 dhcpcd
+10308 1014 dhcpcd
+10308 1016 dhcpcd
+10312 1012 dhcpcd
+10312 1013 dhcpcd
+10312 1014 dhcpcd
+10312 1016 dhcpcd
+10313 1013 dhcpcd
+10314 1014 dhcpcd
+10333 1147 bluealsa
+10334 414 dbus-daemon
+10342 1158 dnsmasq
+10368 1273 crond
+10541 414 dbus-daemon
+10544 1623 bluetoothd
+10545 1623 bluetoothd
+10546 1623 bluetoothd
+10550 1623 bluetoothd
+10551 1623 bluetoothd
+10552 1623 bluetoothd
+10553 1623 bluetoothd
+10554 1623 bluetoothd
+10555 1623 bluetoothd
+10556 1623 bluetoothd
+10557 1623 bluetoothd
+10560 1623 bluetoothd
+10574 146 ubusd
+11318 1641 bt-manager
+11344 343 main
+1527 146 ubusd
+1550 414 dbus-daemon
+16135 413 logger
+1648 411 rkaiq_3A_server
+1688 545 wpa_supplicant
+1689 545 wpa_supplicant
+1690 545 wpa_supplicant
+1691 545 wpa_supplicant
+1693 545 wpa_supplicant
+1880 222 miniapp
+1884 222 miniapp
+1892 780 main
+2281 146 ubusd
+2310 146 ubusd
+2487 545 wpa_supplicant
+2488 545 wpa_supplicant
+2543 146 ubusd
+2796 1158 dnsmasq
+2797 1158 dnsmasq
+2799 1158 dnsmasq
+2800 1158 dnsmasq
+2894 1144 ota_mgr
+2895 146 ubusd
+2977 618 wifi-manager
+2978 618 wifi-manager
+3304 545 wpa_supplicant
+3326 751 syslogd
+3384 1012 dhcpcd
+3384 1014 dhcpcd
+3384 1016 dhcpcd
+3385 1013 dhcpcd
+3386 1012 dhcpcd
+3386 1016 dhcpcd
+3387 1013 dhcpcd
+3388 1012 dhcpcd
+3389 1013 dhcpcd
+3390 1012 dhcpcd
+3391 1014 dhcpcd
+3392 1016 dhcpcd
+3393 1012 dhcpcd
+3394 1016 dhcpcd
+3395 1012 dhcpcd
+3396 1012 dhcpcd
+3397 1016 dhcpcd
+3398 1012 dhcpcd
+3399 1012 dhcpcd
+3400 1012 dhcpcd
+3401 1012 dhcpcd
+3403 1016 dhcpcd
+3404 1016 dhcpcd
+3420 1057 ueventmon
+3422 1057 ueventmon
+3423 146 ubusd
+3425 1057 ueventmon
+3459 146 ubusd
+3592 618 wifi-manager
+3594 618 wifi-manager
+3801 1623 bluetoothd
+3802 1623 bluetoothd
+3803 1623 bluetoothd
+3807 1641 bt-manager
+3813 1641 bt-manager
+457084 222 miniapp
+550866 2762 sshd
+550873 2788 miniapp
+551656 2780 ubusd
+551675 2788 miniapp
+552738 2762 sshd
+554083 2780 ubusd
+554121 2788 miniapp
+554350 3573 sshd
+556383 2788 miniapp
+558767 3573 sshd
+9291 222 miniapp
+9300 351 sysconfig-manag
+9321 414 dbus-daemon
+9322 414 dbus-daemon
+9446 411 rkaiq_3A_server
+9552 760 klogd
+9553 222 miniapp
+9581 780 main
+9708 1070 input_subsytem_
+9710 1070 input_subsytem_
+9797 1267 sshd
+9847 1247 node
+9848 1247 node
+9850 146 ubusd
+== dbus config directives ==
+18:  <user>dbus</user>
+30:  <pidfile>/var/run/messagebus.pid</pidfile>
+36:  <auth>EXTERNAL</auth>
+42:  <listen>unix:path=/var/run/dbus/system_bus_socket</listen>
+== root/home listing ==
+ls: cannot access '/home': No such file or directory
+drwx------ 2 root root 27 Apr 22  2026 /root
+total 8
+drwx------  2 root root  27 Apr 22  2026 .
+drwxr-xr-x 24 root root 663 Apr 22  2026 ..
+ls: cannot access '/home': No such file or directory
+== socket dirs listing ==
+srw-rw-rw- 1 root root 0 Dec 15 22:22 /dev/log
+/run:
+total 24
+drwxr-xr-x  8 root root 320 Dec 16 02:07 .
+drwxr-xr-x 24 root root 663 Apr 22  2026 ..
+drwxr-xr-x  2 root root  60 Dec 15 22:22 dbus
+drwxr-xr-x  3 root root 120 Dec 15 22:22 dhcpcd
+-rw-r--r--  1 root root   5 Dec 15 22:22 dnsmasq.pid
+-rw-r--r--  1 root root   6 Dec 15 22:22 ifstate
+-rw-r--r--  1 root root   4 Dec 15 22:22 klogd.pid
+-rw-r--r--  1 root root   4 Dec 15 22:22 messagebus.pid
+srwxr-xr-x  1 root root   0 Dec 16 02:07 miniapp-dbg.socket
+drwxr-xr-x  2 root root  40 Dec 15 22:22 mount
+drwxr-xr-x  2 root root  40 Dec 15 22:22 network
+srw-rw----  1 root root   0 Dec 15 22:22 sdp
+-rw-r--r--  1 root root   4 Dec 15 22:22 syslogd.pid
+drwxr-xr-x  2 root root  60 Dec 16 02:07 ubus
+-rw-r--r--  1 root root   0 Dec 15 22:22 utmp
+drwxr-x---  2 root root  60 Dec 15 22:22 wpa_supplicant
+
+/run/dbus:
+total 0
+drwxr-xr-x 2 root root  60 Dec 15 22:22 .
+drwxr-xr-x 8 root root 320 Dec 16 02:07 ..
+srwxrwxrwx 1 root root   0 Dec 15 22:22 system_bus_socket
+
+/run/dhcpcd:
+total 4
+drwxr-xr-x 3 root root 120 Dec 15 22:22 .
+drwxr-xr-x 8 root root 320 Dec 16 02:07 ..
+drwxr-xr-x 3 root root  60 Dec 16 01:22 hook-state
+-rw-r--r-- 1 root root   5 Dec 15 22:22 pid
+srw-rw---- 1 root root   0 Dec 15 22:22 sock
+srw-rw-rw- 1 root root   0 Dec 15 22:22 unpriv.sock
+
+/run/ubus:
+total 0
+drwxr-xr-x 2 root root  60 Dec 16 02:07 .
+drwxr-xr-x 8 root root 320 Dec 16 02:07 ..
+srw-rw-rw- 1 root root   0 Dec 16 02:07 ubus.sock
+
+/run/wpa_supplicant:
+total 0
+drwxr-x--- 2 root root  60 Dec 15 22:22 .
+drwxr-xr-x 8 root root 320 Dec 16 02:07 ..
+srwxrwx--- 1 root root   0 Dec 15 22:22 wlan0
+# END
+sh: 
+: not found

@@ -1,0 +1,9 @@
+# L5-17 服务器快照侧只读探测 (recorded)
+# 对象: rootfs_x 预设 .amr 目录与 PackageList（只读）
+rootfs_x/etc/miniapp/resources/presetpkgs : 2 个 .amr
+rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs : 37 个 .amr
+合计 39 个预设 .amr（L4-06 同口径）
+find rootfs_x -name 8001689142645268.amr : 0 个
+local_packages.json / local_packages.json(oem secondary) / local_packages_thirdparty.json 中 8001689142645268 命中 : 0 个文件
+结论: 53中高考(8001689142645268) 没有随 rootfs_x 的 39 个预设 .amr 分发；
+      与 L4-06 "仅 dump 有" 一致 —— 本卡原料只能取设备已安装树（/userdisk/secondary/miniapp/data/mini_app/pkg/8001689142645268/a）。

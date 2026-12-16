@@ -1,0 +1,10 @@
+==== ps audio-ish
+  323     1 guardian_run     /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  326   323 runSoundPlayer   {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  343   326 main             {main} /oem/YoudaoDictPen/output/SoundPlayer
+  746     1 guardian_run     /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  748   746 runSoundRecord   {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  780   748 main             {main} /oem/YoudaoDictPen/output/SoundRecord
+==== comm list
+326 runSoundPlayer
+748 runSoundRecord

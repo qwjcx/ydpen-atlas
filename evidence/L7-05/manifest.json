@@ -1,0 +1,367 @@
+{
+  "bucket": "L7-05",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "L7-05 manifest v1",
+  "note": "E-<sha256[:12]> 指向 evidence/L7-05/ 下公开脱敏产物；未脱敏原始扫描输出属 Tier 0，不入公开仓库。",
+  "updated_at": "2026-12-16",
+  "artifacts": [
+    {
+      "alias": "L7-05#1",
+      "id": "E-b74a53541d02",
+      "path": "evidence/L7-05/01_inputs.txt",
+      "sha256": "b74a53541d026e7c05f8adc985fb2d1193f31bc301426a128d544db7548d3f65",
+      "bytes": 1772,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "input inventory: 15 targets (rootfs-relative path, bytes, sha256)"
+    },
+    {
+      "alias": "L7-05#2",
+      "id": "E-ae6390de4866",
+      "path": "evidence/L7-05/02_scan_hits.txt",
+      "sha256": "ae6390de486681bfcc90b28633b70764603467e13dbf8cebcd4b8f8576c86708",
+      "bytes": 4346,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "keyword scan hits over rootfs_x (non-apm rows; file, bytes, per-keyword counts)"
+    },
+    {
+      "alias": "L7-05#3",
+      "id": "E-f9077c5ca2a8",
+      "path": "evidence/L7-05/03_zlog_configs.txt",
+      "sha256": "f9077c5ca2a894074da8f30bb8587a292b37a750596b6be535a615db7654cfb1",
+      "bytes": 8158,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "15 zlog configs full text + sha256 (usr/configs 11 + oem/YoudaoDictPen/output/configs 4)"
+    },
+    {
+      "alias": "L7-05#4",
+      "id": "E-26281d52e32e",
+      "path": "evidence/L7-05/04_zlog_users.txt",
+      "sha256": "26281d52e32e4742b51f20964fd0bfe841a7b39fb3baf224cbb5d71887815c3f",
+      "bytes": 1155,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "binary -> zlog config literal mapping (10 pairs) + 6 configs without direct referencing binary"
+    },
+    {
+      "alias": "L7-05#5",
+      "id": "E-535ac04037de",
+      "path": "evidence/L7-05/05_strings_base_core_logspy.txt",
+      "sha256": "535ac04037de18348ce83e5f8ad286966b7e21fa760361fb18e22961d194e3df",
+      "bytes": 53026,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libyddal_base_core.so filtered strings (310): YLogSpy/YLogSpyEntity/YLogSpyGzipEntity, sdk-log URL, error messages"
+    },
+    {
+      "alias": "L7-05#6",
+      "id": "E-51fd20f8f2ec",
+      "path": "evidence/L7-05/06_strings_business_core_logmanager.txt",
+      "sha256": "51fd20f8f2ec858b5bfa898bd90710a6c70de3831209a9ebe9bc6b85755fc018",
+      "bytes": 24195,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libyddal_business_core.so filtered strings (307): YLogManagerModule, YLogSpy use, rlogs/ziplog URLs, initLogSpy property keys"
+    },
+    {
+      "alias": "L7-05#7",
+      "id": "E-da424cafbffa",
+      "path": "evidence/L7-05/07_strings_business_uploadapplog.txt",
+      "sha256": "da424cafbffacc0078f2d9af7d501891b32fbf2200b4b24813107de6f5eb9f20",
+      "bytes": 25287,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libyddal_business.so filtered strings (364): YUploadAppLogModule, YCteiReporter, YAppUpdater, applog paths, luna-nos"
+    },
+    {
+      "alias": "L7-05#8",
+      "id": "E-5afda0d9736a",
+      "path": "evidence/L7-05/08_strings_jsapi_export_core_logmanager.txt",
+      "sha256": "5afda0d9736a5e85753f16cfa05b1cac7036856ab05d3e00a27e074abb85fa54",
+      "bytes": 6995,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libjsapi_export_core.so filtered strings (128): logmanager module, JSLogManagerProxy, method names"
+    },
+    {
+      "alias": "L7-05#9",
+      "id": "E-db00aede2cb7",
+      "path": "evidence/L7-05/09a_strings_hal_logging.txt",
+      "sha256": "db00aede2cb773d5c948073e8bcfed3b58da29f235659e811315e27f7379de40",
+      "bytes": 1158,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libydhal_logging.so strings: hal_logger_init/print, zlog_init/zlog_get_category/vzlog"
+    },
+    {
+      "alias": "L7-05#10",
+      "id": "E-534cda7ea7dc",
+      "path": "evidence/L7-05/09b_strings_hal_log.txt",
+      "sha256": "534cda7ea7dcd02c767136e4f56f4278961c66509a19b59883ab3983460d3df1",
+      "bytes": 909,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "usr/bin/hal-log strings: hal_log_test, /usr/configs/zlog_hal_log_test.conf"
+    },
+    {
+      "alias": "L7-05#11",
+      "id": "E-f2cfa309e027",
+      "path": "evidence/L7-05/10_disasm_logmanager_initlogspy.txt",
+      "sha256": "f2cfa309e027608df62a719fc3860843a4e9cae71f6cca22c42e51894284ec2a",
+      "bytes": 192140,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "annotated AArch64 disasm (business_core): YLogManagerModulePrivate.*, YUploadFileManagerPrivate.*, YStartupModulePrivate::initLogSpy/initLogSpyForLearningTrack"
+    },
+    {
+      "alias": "L7-05#12",
+      "id": "E-e1798ee5bd0f",
+      "path": "evidence/L7-05/11_disasm_logspy_engine.txt",
+      "sha256": "e1798ee5bd0fddc0dd7a7fd840b94f7867625110c16ae3d632b26f79a4d9f56b",
+      "bytes": 269515,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "annotated AArch64 disasm (base_core): YLogSpy builder/engine, ILogSpyEntity, YLogSpyEntity, YLogSpyGzipEntity"
+    },
+    {
+      "alias": "L7-05#13",
+      "id": "E-53898e9bb61b",
+      "path": "evidence/L7-05/12_disasm_uploadapplog.txt",
+      "sha256": "53898e9bb61bf32c954e18df3f40dc230cd60f52b44b7d52d1b94b311f964901",
+      "bytes": 326156,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "annotated AArch64 disasm (business.so): YUploadAppLogModulePrivate.* incl. uploadApplog, init_auto_upload, upload_crash_dmp, upload_crash_api_monitor"
+    },
+    {
+      "alias": "L7-05#14",
+      "id": "E-8f3dc243670e",
+      "path": "evidence/L7-05/13_disasm_ctei.txt",
+      "sha256": "8f3dc243670e4010fcf9dfcbbf62a002ca58fbc66d3bb54bb46b86cf9dda1e60",
+      "bytes": 91704,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "annotated AArch64 disasm (business.so): YCteiReporter / YCteiReporterPrivate"
+    },
+    {
+      "alias": "L7-05#15",
+      "id": "E-3a08edfe7563",
+      "path": "evidence/L7-05/14_syms_log_report.tsv",
+      "sha256": "3a08edfe7563d02bb73f1e86232b81543429c5c987fe80dba414e2e3772b8689",
+      "bytes": 65286,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "ELF symbols (.dynsym/.symtab) filtered by LogSpy|LogManager|UploadAppLog|CteiReport|AppUpdater across 5 libs"
+    },
+    {
+      "alias": "L7-05#16",
+      "id": "E-9d38e91d2441",
+      "path": "evidence/L7-05/15_endpoints_report.tsv",
+      "sha256": "9d38e91d2441d6b9b3246fcce945eddd11db6799ed21ef20301b3112a5f8b8a6",
+      "bytes": 6095,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "compiled reporting endpoint table (17 rows): URL, test counterpart, trigger, fields, confidence, source"
+    },
+    {
+      "alias": "L7-05#17",
+      "id": "E-cc8e2405808f",
+      "path": "evidence/L7-05/16_jsapi_logmanager.txt",
+      "sha256": "cc8e2405808f9f1c1fed3c115abb50cbc38cd7546b468638f17e55d8bcd66db6",
+      "bytes": 2362,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "JS-side logging surface: JSLogManagerProxy (9 methods) + JSUploadAppLogProxy (13 members) + app usage stats"
+    },
+    {
+      "alias": "L7-05#18",
+      "id": "E-bdacd30710dc",
+      "path": "evidence/L7-05/17_applog_paths.txt",
+      "sha256": "bdacd30710dc4fb3569fca74d022a93325d1ef88bc02fba3efc10a21f7f65dd6",
+      "bytes": 4807,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "/etc/syslog.conf + run* stdout/stderr redirect lines -> /userdata/applog/*"
+    },
+    {
+      "alias": "L7-05#19",
+      "id": "E-13b19a5ecfe3",
+      "path": "evidence/L7-05/18_urls_scan.txt",
+      "sha256": "13b19a5ecfe3f8e52402261c17097e9195b9bdfd70915a76c25829f03dc27a38",
+      "bytes": 2464,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "reporting/log URL scan rows (youdao/adups/tydevice only)"
+    },
+    {
+      "alias": "L7-05#20",
+      "id": "E-200d84b3ef24",
+      "path": "evidence/L7-05/README.md",
+      "sha256": "200d84b3ef24d8ebeb09803e583aabdb45c034ef41d6fe6e78e82054d6fffac8",
+      "bytes": 2001,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "bucket README: snapshot, methods, tools, redaction, limitations"
+    },
+    {
+      "alias": "L7-05#21",
+      "id": "E-b56ab97e4039",
+      "path": "evidence/L7-05/scripts/build_evidence.py",
+      "sha256": "b56ab97e403953ae0b60ff9861d7bdfb8fb156bd52453aca40746c3f13e52990",
+      "bytes": 7735,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "builds sanitized 01-18 files from raw scan outputs; redaction list supplied via REDACT_FILE env"
+    },
+    {
+      "alias": "L7-05#22",
+      "id": "E-29ee611813c2",
+      "path": "evidence/L7-05/scripts/disasm_annot.py",
+      "sha256": "29ee611813c2342a3ae508ebea2b35b831e71b8fe7b62ddd99003538573ef3f0",
+      "bytes": 3816,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "generic annotated AArch64 disassembler (PLT/GOT BL targets + ADRP/ADD string literals)"
+    },
+    {
+      "alias": "L7-05#23",
+      "id": "E-e6b5521d9608",
+      "path": "evidence/L7-05/scripts/disasm_log.py",
+      "sha256": "e6b5521d96086546aedace9bb9ad716bf4df080c8730f5383c75f0c2b67774b4",
+      "bytes": 5451,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "batch annotated disassembler for business_core + base_core (YLogSpy/LogManager functions)"
+    },
+    {
+      "alias": "L7-05#24",
+      "id": "E-c80f77686e51",
+      "path": "evidence/L7-05/scripts/dump_filtered.py",
+      "sha256": "c80f77686e510b71b126a27320cec563abbf561d2da5daf18ce42d10451b1c8b",
+      "bytes": 1681,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "filtered printable-string dump for 6 key libraries"
+    },
+    {
+      "alias": "L7-05#25",
+      "id": "E-ff685500d0db",
+      "path": "evidence/L7-05/scripts/scan_report_urls.py",
+      "sha256": "ff685500d0db1d719fbf4eb13a8bcddd14f41d98513dc89957ae30f0f07fab2f",
+      "bytes": 825,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "rootfs-wide URL scan filtered by reporting/log/upload/record keywords"
+    },
+    {
+      "alias": "L7-05#26",
+      "id": "E-561c854b9b32",
+      "path": "evidence/L7-05/scripts/scan_strings.py",
+      "sha256": "561c854b9b3298af0d02afaa5ba8d5e88b24d0ac192e1d90b33b557b75f963aa",
+      "bytes": 2137,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "rootfs-wide keyword scan (log/report/upload/ziplog/LogManager/...) with context samples"
+    },
+    {
+      "alias": "L7-05#27",
+      "id": "E-24aaa6fc428c",
+      "path": "evidence/L7-05/scripts/syms_log.py",
+      "sha256": "24aaa6fc428c678e8d9ee66b449992cbe010f6a1881550a35fec00c7b3b5758a",
+      "bytes": 1802,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "script"
+      ],
+      "description": "ELF symbol filter for log/report classes (pyelftools)"
+    }
+  ]
+}

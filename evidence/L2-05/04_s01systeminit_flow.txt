@@ -1,0 +1,173 @@
+# L2-05 证据 04 · S01systeminit 启动主流程（节选，行号=原文件行号）
+# snapshot: SNAP-2026-12-15
+# full file: /etc/init.d/S01systeminit bytes=20590 sha256=1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778 lines=695
+
+   1: #!/bin/sh
+   2: 
+   3: BUSYBOX_MOUNT_OPTS="loop (a|)sync (no|)atime (no|)diratime (no|)relatime (no|)dev (no|)exec (no|)suid (r|)shared (r|)slave (r|)private (un|)bindable (r|)bind move remount ro"
+   4: NTFS_3G_MOUNT_OPTS="ro uid=[0-9]* gid=[0-9]* umask=[0-9]* fmask=[0-9]* dmask=[0-9]*"
+   5: 
+   6: # Create needed directories.
+   7: [ -d /var/run/dbus ] || mkdir -p /var/run/dbus
+  ...
+ 512:                 do_part $LINE
+ 513:         done < /etc/fstab
+ 514: }
+ 515: 
+ 516: MINIAPP_WAIT_DELAY=9000000
+ 517: # Load default env variables from profiles(e.g. /etc/profile.d/weston.sh)
+ 518: 
+ 519: kill_services()
+ 520: {
+ 521:     service_name=$1
+ 522:     service_state=`ps | grep $service_name | grep -v grep`
+ 523:     if [ "" != "$service_state" ] ;then
+ 524:         killall -9 $service_name
+ 525:     fi
+ 526: }
+ 527: 
+ 528: function wait_miniapp_finish()
+ 529: {
+ 530:     flag="Start"
+ 531:     pcba_version=`/usr/bin/get_pcba_version`
+ 532: 
+ 533:     if [ "${MINIAPP_WAIT_DELAY}" -a ! -e "/tmp/MiniappCreateFinishFlag" ]; then
+ 534:         printf "Waiting for /tmp/MiniappCreateFinishFlag to appear"
+ 535:         while [ ${MINIAPP_WAIT_DELAY} -gt 0 ]; do
+ 536:             if [ -e "/tmp/MiniappCreateFinishFlag" ]; then
+ 537:                 flag=$(cat /tmp/MiniappCreateFinishFlag)
+ 538:                 if [ -n "$flag" ] && [ "$flag" == "Finish" ];then
+ 539:                     printf "Waiting miniapp start finished \n"
+ 540:                     break
+ 541:                 fi
+ 542:             fi
+ 543:             usleep 200000
+ 544:             printf "."
+ 545:             : $((MINIAPP_WAIT_DELAY -= 100000))
+ 546:         done
+ 547:         if [ "$flag" != "Finish" ];then
+ 548:             printf "Waiting miniapp start timeout!\n"
+ 549:         fi
+ 550:     fi
+ 551: }
+ 552: 
+ 553: function audio_params_init_on_orange()
+ 554: {
+ 555: 	spk_id=0
+ 556: 
+ 557:         {
+ 558:                 while true
+ 559:                 do
+ 560:                         if [ "`pidof sysconfig-manager`" == "" ]; then
+ 561:                                 sleep 1
+ 562:                                 continue
+ 563:                         fi
+ 564:                         spk_volume=`sys_config spk_volume`
+ 565:                         if [ `amixer -c 0 contents | grep -c numid` -ge 48 ]; then
+ 566:                                 break
+ 567:                         fi
+ 568:                         sleep 0.2
+ 569:                 done
+ 570:                 alsactl restore -f /etc/asound.state.orange
+ 571:                 mount --bind /etc/asound.conf.VOrange-dvt /etc/asound.conf
+ 572:                 hal-audio -D ${spk_id} -s ${spk_volume}
+ 573:         }&
+ 574: }
+ 575: 
+ 576: function application_init_with_fb()
+ 577: {
+ 578:     /usr/bin/guardian_run /usr/bin/runDictPen &
+ 579:     wait_miniapp_finish
+ 580:     echo "S01systeminit start miniapp over" >/dev/kmsg
+ 581:     sleep 0.3
+ 582:     /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+ 583:     #sleep 0.1
+ 584:     /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+ 585:     sleep 0.1
+ 586: }
+ 587: 
+ 588: echo_console() {
+ 589: 	echo "$1" | tee /dev/console
+ 590: }
+ 591: 
+ 592: capture_frame_start() {
+ 593: 	echo_console "Starting front camera capture frame service: " | tee /dev/console
+ 594: 	touch /tmp/.3A_not_init
+ 595: 	/usr/bin/guardian_run /usr/bin/runCapFrame &
+ 596: 	/usr/bin/load_3A_server.sh &
+ 597: 	echo_console "done" | tee /dev/console
+ 598: }
+ 599: 
+ 600: capture_frame_stop() {
+ 601:     echo_console "Stopping front camera capture frame service: " | tee /dev/console
+ 602:     echo >/tmp/guard_list
+ 603:     kill_services runCapFrame
+ 604:     umount /userdata
+ 605:     echo_console "done" | tee /dev/console
+ 606: }
+  ...
+ 608: case "$1" in
+ 609:     start)
+ 610:         # insmod early driver
+ 611:         cd /system/lib/modules
+ 612: 		insmod hynitron_touch.ko &
+ 613: 		insmod dw9714.ko &
+ 614: 		insmod gc05a2.ko &
+ 615:         cd -
+ 616:         # close watchdog
+ 617:         echo "stop" > /sys/class/misc/watchdog/control
+ 618:         /sbin/ifup -a &
+ 619:         # start udev
+ 620:         echo "S10udev" >/dev/kmsg
+ 621: 		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+ 622: 		/sbin/mdev -s &
+ 623:         echo "S10udev end" >/dev/kmsg
+ 624:         # mount data
+ 625:         echo "mount data.." >/dev/kmsg
+ 626:         if [ "$(ls -A /userdata/lost+found)" ]; then
+ 627:             rm -rf /userdata/miniapp/*
+ 628:             rm -rf /userdata/lost+found/*
+ 629:         fi
+ 630: 
+ 631:         if ! mountpoint -q /userdata || [ -e  /sys/kernel/userdata/need_fsck ]; then
+ 632:             umount /userdata
+ 633:             LOGFILE=/tmp/mountall_userdata_$(date +%Y%m%d_%H%M%S).log
+ 634:             mountall 2>&1 | tee $LOGFILE
+ 635:             if [ "$(ls -A /userdata/lost+found)" ]; then
+ 636:                 rm -rf /userdata/miniapp/*
+ 637:                 rm -rf /userdata/lost+found/*
+ 638:             fi
+ 639:         fi
+ 640:         # run ubusd
+ 641:         /usr/bin/guardian_run ubusd &
+ 642:         export LC_ALL='zh_CN.utf8'
+ 643:         mkdir -p /data/cfg
+ 644:         mkdir -p /data/applog
+ 645:         # insmod wifi
+ 646:         /usr/bin/S40network start &
+ 647:         if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+ 648:                 cp /etc/dnsmasq.conf /userdata/bin/
+ 649:         fi
+ 650:         # copy debug cfg
+ 651:         if [ ! -f /data/cfg/debug.cfg ];then
+ 652:                 cp /etc/debug.cfg /data/cfg/debug.cfg
+ 653:         fi
+ 654:         # configure system audio cards
+ 655:         audio_params_init_on_orange
+ 656:         # start miniapp
+ 657:         echo "S01systeminit start miniapp" >/dev/kmsg
+ 658:         application_init_with_fb
+ 659:         echo "S01systeminit start early app over" >/dev/kmsg
+ 660:         capture_frame_start
+ 661:         reg=`i2cget -f -y 0 0x20 0xec`
+ 662:         if [ $((reg & 8)) -ne 0 ]; then
+ 663:             i2cset  -f -y 0 0x20 0xec 0x02
+ 664:         fi
+ 665:         # io -4 0xff080000 0x00f00000
+ 666:         # io -4 0xff010108 0xffff0003
+ 667:         # io -4 0xff01010c 0xffff0000
+ 668:         # io -4 0xff010110 0xffff0000
+ 669:         /usr/bin/runDbus start
+ 670:         /usr/bin/guardian_run /usr/bin/runWpas &
+ 671:         /usr/bin/guardian_run /usr/bin/runWifiMgr &
+ 672:         ;;

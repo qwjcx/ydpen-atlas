@@ -1,0 +1,82 @@
+# 06 分区映射、挂载、/etc/init.d 目录实测
+
+## by-name -> /dev 节点（fw_dump/by_name.txt）
+total 0
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_a -> /dev/mmcblk0p6
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 boot_b -> /dev/mmcblk0p7
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 misc -> /dev/mmcblk0p5
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 recovery -> /dev/mmcblk0p8
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 system_a -> /dev/mmcblk0p9
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 system_b -> /dev/mmcblk0p10
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_a -> /dev/mmcblk0p3
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 trust_b -> /dev/mmcblk0p4
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_a -> /dev/mmcblk0p1
+lrwxrwxrwx 1 root root 14 Dec 15 22:22 uboot_b -> /dev/mmcblk0p2
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdata -> /dev/mmcblk0p11
+lrwxrwxrwx 1 root root 15 Dec 15 22:22 userdisk -> /dev/mmcblk0p12
+
+## /proc/partitions（fw_dump/proc_partitions.txt；#blocks 为 1KiB 块）
+major minor  #blocks  name
+
+ 179        0   30539776 mmcblk0
+ 179        1       4096 mmcblk0p1
+ 179        2       4096 mmcblk0p2
+ 179        3       4096 mmcblk0p3
+ 179        4       4096 mmcblk0p4
+ 179        5       4096 mmcblk0p5
+ 179        6      32768 mmcblk0p6
+ 179        7      32768 mmcblk0p7
+ 179        8      65536 mmcblk0p8
+ 179        9    2621440 mmcblk0p9
+ 179       10    2621440 mmcblk0p10
+ 179       11     262144 mmcblk0p11
+ 179       12   24874991 mmcblk0p12
+
+## /proc/mounts（meta/mounts.txt）
+/dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=442032k,nr_inodes=110508,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /dev/shm type tmpfs (rw,relatime,mode=777)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p9 on /etc/asound.conf type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)
+
+## /etc/init.d ls -l（meta/initd_ls.txt）
+total 136
+drwxr-xr-x  2 root root   601 Apr 22  2026 .
+drwxr-xr-x 23 root root  3629 Apr 22  2026 ..
+-rw-r--r--  1 root root    11 Apr 22  2026 .usb_config
+-rwxr-xr-x  1 root root   349 Apr 22  2026 S01DisableDebugUart
+-rwxr-xr-x  1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x  1 root root   428 Apr 22  2026 S10async_commit.sh
+-rwxr-xr-x  1 root root   626 Apr 22  2026 S20blocklink
+-rwxr-xr-x  1 root root  1684 Apr 22  2026 S20urandom
+-rwxr-xr-x  1 root root 11894 Apr 22  2026 S21mountall.sh
+-rwxr-xr-x  1 root root   284 Apr 22  2026 S22-app-launcher
+-rwxr-xr-x  1 root root  1128 Apr 22  2026 S22syslogd
+-rwxr-xr-x  1 root root  1004 Apr 22  2026 S23klogd
+-rwxr-xr-x  1 root root  2804 Apr 22  2026 S23sysctl
+-rwxr-xr-x  1 root root   413 Apr 22  2026 S40load_modules
+-rwxr-xr-x  1 root root   617 Apr 22  2026 S41dhcpcd
+-rwxr-xr-x  1 root root   763 Apr 22  2026 S49ntp
+-rwxr-xr-x  1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x  1 root root   427 Apr 22  2026 S80dnsmasq
+-rwxr-xr-x  1 root root   546 Apr 22  2026 S99-auto-reboot
+-rwxr-xr-x  1 root root   478 Apr 22  2026 S99_run_test_scripts
+-rwxr-xr-x  1 root root   905 Apr 22  2026 S99collect_panic
+-rwxr-xr-x  1 root root   579 Apr 22  2026 S99crond
+-rwxr-xr-x  1 root root  5585 Apr 22  2026 S99input-event-daemon
+-rw-r--r--  1 root root   471 Apr 22  2026 ninfod.sh
+-rwxr-xr-x  1 root root   423 Apr 22  2026 rcK
+-rwxr-xr-x  1 root root   428 Apr 22  2026 rcS

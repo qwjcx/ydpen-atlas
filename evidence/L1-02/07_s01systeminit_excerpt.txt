@@ -1,0 +1,45 @@
+}
+
+case "$1" in
+    start)
+        # insmod early driver
+        cd /system/lib/modules
+		insmod hynitron_touch.ko &
+		insmod dw9714.ko &
+		insmod gc05a2.ko &
+        cd -
+        # close watchdog
+        echo "stop" > /sys/class/misc/watchdog/control
+        /sbin/ifup -a &
+        # start udev
+        echo "S10udev" >/dev/kmsg
+		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+		/sbin/mdev -s &
+        echo "S10udev end" >/dev/kmsg
+        # mount data
+        echo "mount data.." >/dev/kmsg
+        if [ "$(ls -A /userdata/lost+found)" ]; then
+            rm -rf /userdata/miniapp/*
+            rm -rf /userdata/lost+found/*
+        fi
+
+        if ! mountpoint -q /userdata || [ -e  /sys/kernel/userdata/need_fsck ]; then
+            umount /userdata
+            LOGFILE=/tmp/mountall_userdata_$(date +%Y%m%d_%H%M%S).log
+            mountall 2>&1 | tee $LOGFILE
+            if [ "$(ls -A /userdata/lost+found)" ]; then
+                rm -rf /userdata/miniapp/*
+                rm -rf /userdata/lost+found/*
+            fi
+        fi
+        # run ubusd
+        /usr/bin/guardian_run ubusd &
+        export LC_ALL='zh_CN.utf8'
+        mkdir -p /data/cfg
+        mkdir -p /data/applog
+        # insmod wifi
+        /usr/bin/S40network start &
+        if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+                cp /etc/dnsmasq.conf /userdata/bin/
+        fi
+        # copy debug cfg

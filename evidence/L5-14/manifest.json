@@ -1,0 +1,205 @@
+{
+ "bucket": "L5-14",
+ "title": "背诵",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001678699362882",
+  "app_name": "背诵",
+  "version": "2.8.10",
+  "internal_name": "text-memory",
+  "preset_amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8001678699362882.amr",
+  "amr_sha256": "1f294c443ba9c4e02ad161f2195469525931b80884104286c086257e19f79755",
+  "amr_bytes": 13514822,
+  "unpacked_dir_hint": "rootfs_x 预设包（分析在本地/服务器临时工作区解包，未复制进公开仓库）",
+  "device_installed": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001678699362882/"
+ },
+ "redaction": [
+  "JS atom 脱敏钩子：24+ hex / 20+ 混合字母数字 atom 掩码；appkey/appSecret 相邻 atom 一律掩码（命中 3 条元数据）",
+  "无 .so，故无 RPATH/构建路径",
+  "无设备 SN/主机名、无私钥、无凭据值、无本机绝对路径（地址统一 <pen-ip>）"
+ ],
+ "entries": [
+  {
+   "alias": "L5-14#1",
+   "eid": "E-b22238cf8822",
+   "file": "evidence/L5-14/amr_audit.txt",
+   "bytes": 1344,
+   "sha256": "b22238cf882222162225950ff5829db5eca3fa2084270bbfddc15ce1b77fce13",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".amr 容器审计：313 成员、解压 14,289,655 B、sha256、cert 312/312 一致"
+  },
+  {
+   "alias": "L5-14#2",
+   "eid": "E-4b6f8276a00f",
+   "file": "evidence/L5-14/app_audit.txt",
+   "bytes": 1232,
+   "sha256": "4b6f8276a00f330009d6be031aff187eb2f8221a69c31fd8d512a741ab6865cf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/文件清单对账输出（312/312 一致；manifest.json 不在 cert）"
+  },
+  {
+   "alias": "L5-14#3",
+   "eid": "E-a1f7fa995523",
+   "file": "evidence/L5-14/atom_tables.json",
+   "bytes": 86928,
+   "sha256": "a1f7fa9955233b453ce9dedee9f28aa577d2a337ab52d45934008e3a340efa27",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "12 个 js.bin 的 QuickJS atom 表（4,599 atom；UTF-16LE/CJK 82 条/去重 60；凭据 atom 已掩码）"
+  },
+  {
+   "alias": "L5-14#4",
+   "eid": "E-eaa963a4acfa",
+   "file": "evidence/L5-14/depgraph.json",
+   "bytes": 2443,
+   "sha256": "eaa963a4acfaec3ce512eedc29a2023bd96959c9ca7bd9721b6d2b27d6192e62",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图：12 节点 / 14 条 ./X.js 边（0 悬空），入度/出度/根"
+  },
+  {
+   "alias": "L5-14#5",
+   "eid": "E-a4677cc0a94e",
+   "file": "evidence/L5-14/pages.json",
+   "bytes": 1277,
+   "sha256": "a4677cc0a94e234762118d1fefd3ea79ede8ac98ee32d9bf7d8516e91868f66b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "app.js.bin pages 表 6 项与入口文件映射"
+  },
+  {
+   "alias": "L5-14#6",
+   "eid": "E-44ac89329331",
+   "file": "evidence/L5-14/ui_strings.json",
+   "bytes": 8483,
+   "sha256": "44ac89329331933d6106880fb6768e03a57750b815dad1be85ff3d4ff2208cb6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "82 条 UTF-16LE 宽 atom（去重 60）按模块"
+  },
+  {
+   "alias": "L5-14#7",
+   "eid": "E-13ca2d10a575",
+   "file": "evidence/L5-14/img_audit.json",
+   "bytes": 16385,
+   "sha256": "13ca2d10a575421bd3b9f0fbe8e35600d9d71878d2eb751e35e926f648d94ebe",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "298 images + 2 assets 与 atom 引用对账"
+  },
+  {
+   "alias": "L5-14#8",
+   "eid": "E-3c012f5377a0",
+   "file": "evidence/L5-14/kw_matrix.txt",
+   "bytes": 6400,
+   "sha256": "3c012f5377a048399239065f6d2b65112fe8314671bd63177fef8f69861d71d8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "70 个关键词→模块矩阵"
+  },
+  {
+   "alias": "L5-14#9",
+   "eid": "E-547d9ddd5714",
+   "file": "evidence/L5-14/hooks_matrix.txt",
+   "bytes": 2629,
+   "sha256": "547d9ddd571498655ac73aa6e27f7030871f99ce04665718303834545a2144ad",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生命周期钩子→模块矩阵"
+  },
+  {
+   "alias": "L5-14#10",
+   "eid": "E-af224fc037a0",
+   "file": "evidence/L5-14/proxy_api.json",
+   "bytes": 4516,
+   "sha256": "af224fc037a0d11a6b8aa63004ae3e9208ad26b7c346b43a65704a52fd09ddc1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "index.js.bin 内 record-service 客户端 75 名 / mediaPlayerService 客户端 55 名序列"
+  },
+  {
+   "alias": "L5-14#11",
+   "eid": "E-7c45eee47ad9",
+   "file": "evidence/L5-14/cred_scan.txt",
+   "bytes": 597,
+   "sha256": "7c45eee47ad910fcc3c7224a5bac5f3b47f3cdf88526b15ae57bf2432c66de43",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "凭据扫描：appkey/appSecret 相邻 atom 掩码（只记元数据，不落值）"
+  },
+  {
+   "alias": "L5-14#12",
+   "eid": "E-178a2e7fb337",
+   "file": "evidence/L5-14/stats.json",
+   "bytes": 1452,
+   "sha256": "178a2e7fb337f92344e945313a9e7184d2e395eb1cb4118faac206f04cf571b0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数与哈希"
+  },
+  {
+   "alias": "L5-14#13",
+   "eid": "E-9df7f870b8bd",
+   "file": "evidence/L5-14/analyze_app.py",
+   "bytes": 16065,
+   "sha256": "9df7f870b8bdcc801c5f179a1ee44f4fdda19efbce9f636dd5f9be1c8a739182",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "静态解剖脚本（manifest/atom/依赖图/页面/资源/矩阵/钩子/凭据）"
+  },
+  {
+   "alias": "L5-14#14",
+   "eid": "E-f49024826fea",
+   "file": "evidence/L5-14/amr_audit.py",
+   "bytes": 2620,
+   "sha256": "f49024826feabeb1bee71e4f156427be99083572dc703baa8fdf3dd8cd3ff103",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".amr ZIP 容器审计脚本"
+  },
+  {
+   "alias": "L5-14#15",
+   "eid": "E-154a21de9474",
+   "file": "evidence/L5-14/device_probe.sh",
+   "bytes": 1851,
+   "sha256": "154a21de9474b29eb81f207a0dc320ebb89f69b09f0e6a72044ead1cbeb8b116",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针脚本（ssh sh -s stdin；不写设备）"
+  },
+  {
+   "alias": "L5-14#16",
+   "eid": "E-9209fbff92f3",
+   "file": "evidence/L5-14/device_probe.txt",
+   "bytes": 1799,
+   "sha256": "9209fbff92f391232f51824d5020f81a5d68cad7bfec1a4af716a219c85c55ca",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针记录（安装树 313 文件、聚合 md5、进程 maps）"
+  },
+  {
+   "alias": "L5-14#17",
+   "eid": "E-0854fb7e27d0",
+   "file": "evidence/L5-14/README.md",
+   "bytes": 11383,
+   "sha256": "0854fb7e27d06ce56e120bef23050c339527d551a63b985fefe479a7a8d21867",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-14#18",
+   "eid": "E-0c567fcb9d08",
+   "file": "evidence/L5-14/make_manifest.js",
+   "bytes": 3222,
+   "sha256": "0c567fcb9d08c272e6eff93ea00b0ed87d038249f57d275360e476a0f3d93697",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest（E 编号 = sha256[:12]；目录用 __dirname）"
+  }
+ ]
+}

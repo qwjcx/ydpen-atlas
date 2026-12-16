@@ -1,0 +1,50 @@
+﻿=== date ===
+2026-12-15T16:55:13Z
+DT /proc/device-tree/i2c@ff200000/pmic@20/battery
+  compatible hex=[ 72 6b 38 31 37 2c 62 61 74 74 65 72 79 00] str=[rk817,battery]
+  io-channels hex=[ 00 00 00 4f 00 00 00 04] str=[O.]
+  name hex=[ 62 61 74 74 65 72 79 00] str=[battery]
+  type_res_diff hex=[ 00 00 00 1e] str=[.]
+DT /proc/device-tree/i2c@ff200000/pmic@20/charger
+  chrg_finish_cur hex=[ 00 00 00 32] str=[2]
+  chrg_term_mode hex=[ 00 00 00 00] str=[]
+  compatible hex=[ 72 6b 38 31 37 2c 63 68 61 72 67 65 72 00] str=[rk817,charger]
+  dc_det_adc hex=[ 00 00 00 00] str=[]
+  extcon hex=[ 00 00 00 41] str=[A]
+  max_chrg_current hex=[ 00 00 05 dc] str=[..]
+  max_chrg_voltage hex=[ 00 00 11 30] str=[.0]
+  max_input_current hex=[ 00 00 05 dc] str=[..]
+  min_input_voltage hex=[ 00 00 11 94] str=[..]
+  name hex=[ 63 68 61 72 67 65 72 00] str=[charger]
+  otg5v_suspend_enable hex=[ 00 00 00 00] str=[]
+  sample_res hex=[ 00 00 00 19] str=[.]
+  status hex=[ 6f 6b 61 79 00] str=[okay]
+  virtual_power hex=[ 00 00 00 00] str=[]
+  vsys_can_sd hex=[ 00 00 00 01] str=[.]
+pmic/compatible hex=[ 72 6f 63 6b 63 68 69 70 2c 72 6b 38 31 37 00]
+pmic/name hex=[ 70 6d 69 63 00]
+pmic/reg hex=[ 00 00 00 20]
+pmic/rockchip,system-power-controller hex=[]
+pmic/wakeup-source hex=[]
+pmic/pmic-reset-func hex=[ 00 00 00 00]
+DT /proc/device-tree/i2c@ff200000/pmic@20/rk808-rtc
+=== charge-animation DT ===
+  compatible hex=[ 72 6f 63 6b 63 68 69 70 2c 75 62 6f 6f 74 2d 63 68 61 72 67 65 00] str=[rockchip,uboot-charge]
+  name hex=[ 63 68 61 72 67 65 2d 61 6e 69 6d 61 74 69 6f 6e 00] str=[charge-animation]
+  rockchip,android-charge-on hex=[ 00 00 00 00] str=[]
+  rockchip,auto-wakeup-interval hex=[ 00 00 00 0a] str=[.]
+  rockchip,screen-on-voltage hex=[ 00 00 0d 48] str=[.H]
+  rockchip,uboot-charge-on hex=[ 00 00 00 00] str=[]
+  rockchip,uboot-low-power-voltage hex=[ 00 00 0c e4] str=[..]
+  status hex=[ 6f 6b 61 79 00] str=[okay]
+=== tsadc key props ===
+  compatible hex=[ 72 6f 63 6b 63 68 69 70 2c 72 6b 33 35 36 32 2d 74 73 61 64 63 00]
+  status hex=[ 6f 6b 61 79 00]
+  rockchip,hw-tshut-temp hex=[ 00 01 d4 c0]
+  rockchip,hw-tshut-mode hex=[ 00 00 00 00]
+  rockchip,hw-tshut-polarity hex=[ 00 00 00 00]
+=== cpu idle/cpufreq ===
+cpuidle_driver=psci_idle governor=menu
+cpufreq_gov=userspace avail=ondemand userspace performance 
+=== charge-animation sysfs ===
+driver_override modalias of_node power subsystem uevent waiting_for_supplier 

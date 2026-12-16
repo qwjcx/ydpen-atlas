@@ -1,0 +1,291 @@
+{
+ "bucket": "L0-09",
+ "title": "电源与电池",
+ "rubric": "C",
+ "snapshot": "SNAP-2026-12-15",
+ "captured_at": "2026-12-16T00:37+08:00 (live read-only) / SNAP-2026-12-15 (static)",
+ "capture_condition": "静态：fw_dump/rootfs.tar + fw_dump/meta (Linux 5.10.160 #6, RK3562_Orange_V0)。运行态：root 只读 SSH(2222) 采集，充电中(ac online=1, battery status=Charging)，项目期 antishutdown.sh 在运行；未写设备、未做休眠实验。",
+ "replay_command": "ssh -i <key> -p 2222 root@<pen-ip> \"sh -s\" < evidence/L0-09/probe_live_power.sh  (cwd=evidence/L0-09); 静态脚本副本用 tar -xOf fw_dump/rootfs.tar ./<path> 复核",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+ "redaction": "无完整 SN、无密钥/私钥、无本机绝对路径、无设备 IP（以 <pen-ip> 表示）；rootfs 副本只含固件脚本文本与 ELF（不含用户数据）。",
+ "entries": [
+  {
+   "id": "E-44a984fd2668",
+   "sha256": "44a984fd266803c218eadc6eca1562051de6157d7e124e5e79cd920247ad49e5",
+   "path": "evidence/L0-09/EVIDENCE.md",
+   "kind": "doc",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "本桶证据说明：采集条件、复现命令、文件-结论映射、局限",
+   "bytes": 4881
+  },
+  {
+   "id": "E-f3773555c8c0",
+   "sha256": "f3773555c8c0697d911888827ba960ef58085e916212fa333aebaa647f3c78ee",
+   "path": "evidence/L0-09/analyze_strings.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "ELF 元数据/字符串抽取脚本（相对路径）",
+   "bytes": 1434
+  },
+  {
+   "id": "E-b07d0ec19c43",
+   "sha256": "b07d0ec19c4348b044d5bd6c86ae2b3f33a0e50d10a3f5024c1d95d08fc59bfa",
+   "path": "evidence/L0-09/out_binaries_meta_strings.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "关键 ELF 元数据、sha256 与关键字字符串",
+   "bytes": 3207
+  },
+  {
+   "id": "E-cf7a98f843ea",
+   "sha256": "cf7a98f843ea94f7cd32d9aa5bc810bfaad124d64ec4fc47c1c26302499df62c",
+   "path": "evidence/L0-09/out_dmesg_boot_rk817.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "SNAP dmesg 摘录：rk817 电池/充电器/温控/RTC/rockchip-suspend 行（带原行号）",
+   "bytes": 7962
+  },
+  {
+   "id": "E-2dbfd210c4e5",
+   "sha256": "2dbfd210c4e56adb7cd66e7864675b4c8253dacf6119385100b14e4e0eb3bec6",
+   "path": "evidence/L0-09/out_dt_power.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "battery/charger/pmic/charge-animation/tsadc DT 属性 hex 与 cpuidle/cpufreq",
+   "bytes": 2479
+  },
+  {
+   "id": "E-fa65e003ab4c",
+   "sha256": "fa65e003ab4c5ebcf933628bfada56362bbc3fa71e89799ee8f5b115c3bcbb76",
+   "path": "evidence/L0-09/out_libydhal_devices_strings.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "libydhal_devices.so battery/rtc 相关字符串（battery sysfs 读取、yd_alarm.rtc.status 等）",
+   "bytes": 1618
+  },
+  {
+   "id": "E-23e61508525f",
+   "sha256": "23e61508525f2fb8e75de335fdc1a4f165ed36220e452a06de3aa38ed33cadcb",
+   "path": "evidence/L0-09/out_live_power.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "2026-12-16 00:53:48 CST 运行态只读输出（capacity=89, charging 385mA）",
+   "bytes": 14441
+  },
+  {
+   "id": "E-5f51ca51262d",
+   "sha256": "5f51ca51262d626dd781a0019793aefbb0e32a6acbb9acc66dbd3fc6d469a9ac",
+   "path": "evidence/L0-09/out_power_supply_0037.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "2026-12-16 00:37:30 CST 首次采样：power_supply 属性全表、thermal、rtc、wakeup_sources、suspend_stats",
+   "bytes": 12683
+  },
+  {
+   "id": "E-9e39ac51fb2b",
+   "sha256": "9e39ac51fb2b602452f12d0a6caa18d7d3ddd21e43f8b4ef5790f8e3410ad5d6",
+   "path": "evidence/L0-09/out_rootfs_refs.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "rootfs 内 power/sleep/wake 引用 grep、rcK、runGsorChger、len_onoff.sh、HAL 引用",
+   "bytes": 18771
+  },
+  {
+   "id": "E-aaa1bbc5abb3",
+   "sha256": "aaa1bbc5abb3249399a3a57c2b854e9b02f8cc429c7e567b76108484999c5ccb",
+   "path": "evidence/L0-09/out_snapshot_meta.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "SNAP meta 摘录：cmdline/version/devices/modules/mounts/init.d/DT 顶层",
+   "bytes": 2601
+  },
+  {
+   "id": "E-2d37f68d097c",
+   "sha256": "2d37f68d097cd0d1e5f5deeec47b939518a9c7c2cba11fa384cbbbb7a01921c0",
+   "path": "evidence/L0-09/probe_dt_power.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "设备树电源/温控节点只读探针",
+   "bytes": 1749
+  },
+  {
+   "id": "E-3735aef9d5a3",
+   "sha256": "3735aef9d5a3d208a9b044bf31d3565d8540950573751703ec5dea4072a0d7ff",
+   "path": "evidence/L0-09/probe_live_power.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "运行态只读探针：power_supply/rk817/thermal/rtc/config/ps/HAL/dmesg",
+   "bytes": 4812
+  },
+  {
+   "id": "E-d85093772603",
+   "sha256": "d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e",
+   "path": "evidence/L0-09/rootfs/etc__init.d__S99input-event-daemon",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "启动脚本：按 pcba 复制配置到 /data/cfg 并 bind-mount 到 /etc；启动 daemon",
+   "bytes": 5585
+  },
+  {
+   "id": "E-42f65293015d",
+   "sha256": "42f65293015da4b272922d07fe37a36ccb16721d002c51f613a91e9739983607",
+   "path": "evidence/L0-09/rootfs/etc__input-event-daemon.conf",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "rootfs 通用默认 input-event-daemon 配置（30s/60s/600s）",
+   "bytes": 675
+  },
+  {
+   "id": "E-980fcee259fe",
+   "sha256": "980fcee259fe60ca60167750cd173f7973c36edc0aee8cde016742cb1bf30d0a",
+   "path": "evidence/L0-09/rootfs/etc__input-event-daemon_Orange.conf",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "RK3562_Orange_V0 出厂配置（30s/60s/600s，含 [Extend]/[InputSh]）",
+   "bytes": 761
+  },
+  {
+   "id": "E-dcb0477d041d",
+   "sha256": "dcb0477d041d7871c26e20d492ddb1fa9569d28a8d703253692d831771d97f2a",
+   "path": "",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "ELF：yd_hal_battery_module_new；输出 capacity/voltage_now/charger_insert/health",
+   "bytes": 5920,
+   "vault_path": "vault_evidence_raw/L0-09/rootfs/usr__bin__hal-battery",
+   "note": "Tier0 ELF 可执行本体，2026-12-16 W7 G6 Q-2 移出仓库至私有 vault；path 置空，sha256/E-ID 保留"
+  },
+  {
+   "id": "E-751e843b6cbe",
+   "sha256": "751e843b6cbedc3ed7ddaf5211f59b888d1c4228a22c903971844424a442aa8f",
+   "path": "",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "ELF：yd_hal_rtc_*；子命令 rtc_sup/request_sleep/get_alarm/set_alarm/clear_alarm/set_sleep/get_avatime/request_wakeup",
+   "bytes": 14408,
+   "vault_path": "vault_evidence_raw/L0-09/rootfs/usr__bin__hal-rtc",
+   "note": "Tier0 ELF 可执行本体，2026-12-16 W7 G6 Q-2 移出仓库至私有 vault；path 置空，sha256/E-ID 保留"
+  },
+  {
+   "id": "E-e17211dfa92e",
+   "sha256": "e17211dfa92eef2ced09e740c2a609c5861185e877baa32f6cb2a511ff395dd0",
+   "path": "",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "ELF：input-event-daemon（Idle 定时执行命令）",
+   "bytes": 46960,
+   "vault_path": "vault_evidence_raw/L0-09/rootfs/usr__bin__input-event-daemon",
+   "note": "Tier0 ELF 可执行本体，2026-12-16 W7 G6 Q-2 移出仓库至私有 vault；path 置空，sha256/E-ID 保留"
+  },
+  {
+   "id": "E-1136b3415a98",
+   "sha256": "1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1",
+   "path": "evidence/L0-09/rootfs/usr__bin__input-event-handle",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "空闲配置生成：由 sys_config bright_time 计算 down/off/sleep 三段并 SIGUSR1 通知 daemon",
+   "bytes": 3675
+  },
+  {
+   "id": "E-129cb35e5f39",
+   "sha256": "129cb35e5f398f4a59ccb154b034439f55e54506f2487ce4167f95e8aaa9b590",
+   "path": "evidence/L0-09/rootfs/usr__bin__print_battery_info.sh",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "测试脚本：周期记录 capacity/voltage_now/current_now 与 thermal_zone1 温度到 /userdata/battery_info.log",
+   "bytes": 395
+  },
+  {
+   "id": "E-6747cf2557e1",
+   "sha256": "6747cf2557e16730da6abec8b2c3dbb340afef6f0c5c907ceac1c58c786a7b61",
+   "path": "evidence/L0-09/rootfs/usr__bin__runGsorChger",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "按屏幕状态写 /sys/kernel/rk817_cur/charge_cur=6(灭屏)或 1(亮屏)",
+   "bytes": 500
+  },
+  {
+   "id": "E-7764e119b65b",
+   "sha256": "7764e119b65ba5cd29c33b830eda5e910a02b07abf7fcc72e16cc344710581b4",
+   "path": "evidence/L0-09/rootfs/usr__bin__safe_powerdown",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "脚本：kill guardian/占用 /userdata 进程，sync 后按 ac/usb online 选择 reboot charge 或 poweroff",
+   "bytes": 933
+  },
+  {
+   "id": "E-4527096684a6",
+   "sha256": "4527096684a6fcdd396fbbeb9b597cc198f8cc2a4d112a4ea5a628369f2df8bd",
+   "path": "",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "ELF：读 battery/status 与 ac/online；Charging 走 reboot charge，否则 poweroff",
+   "bytes": 10016,
+   "vault_path": "vault_evidence_raw/L0-09/rootfs/usr__bin__safepowerdown",
+   "note": "Tier0 ELF 可执行本体，2026-12-16 W7 G6 Q-2 移出仓库至私有 vault；path 置空，sha256/E-ID 保留"
+  },
+  {
+   "id": "E-032ed2718445",
+   "sha256": "032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8",
+   "path": "evidence/L0-09/rootfs/usr__bin__system_post_wakeup",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "唤醒后脚本：清理 wakealarm、杀 system_sleep_wakeup、恢复 wifi/bt",
+   "bytes": 14349
+  },
+  {
+   "id": "E-0d983cb81c0d",
+   "sha256": "0d983cb81c0d24af8bcab596827e5fc3aab9bcd9e573078aeb47a7cb42fdb6c0",
+   "path": "evidence/L0-09/rootfs/usr__bin__system_power_off",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "关机主脚本（174 行）：前置检查、休眠/关机分支",
+   "bytes": 4574
+  },
+  {
+   "id": "E-80faafd749b8",
+   "sha256": "80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059",
+   "path": "evidence/L0-09/rootfs/usr__bin__system_sleep_wakeup",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "休眠/唤醒主脚本（719 行）：前置检查、RTC wakealarm、echo mem、唤醒后处理",
+   "bytes": 21518
+  },
+  {
+   "id": "E-ea56dd091a45",
+   "sha256": "ea56dd091a45cb12e40b0cd57f0bdac0d38847058c642743459de7ad19ef372f",
+   "path": "evidence/L0-09/rootfs/usr__bin__wakeuptest.sh",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "测试脚本：写 wakealarm +1800s 后调用 system_sleep_wakeup suspend",
+   "bytes": 653
+  }
+ ]
+}

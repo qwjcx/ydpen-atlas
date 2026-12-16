@@ -1,0 +1,49 @@
+# guardian coverage split from PS_FULL (evidence/L2-04/01_ps.txt)
+ps_rows=156
+rows_under_guardian_chain=41
+guardian_rows=14
+
+## SERVICE DAEMONS WITHOUT guardian_run IN ANCESTOR CHAIN
+rkaiq_3A_server        pid=410   ppid=1     guarded=False  chain: 410 /bin/sh <- 1 init
+rkaiq_3A_server        pid=411   ppid=410   guarded=False  chain: 411 /usr/bin/rkaiq_3A_server <- 410 /bin/sh <- 1 init
+dbus-daemon            pid=414   ppid=1     guarded=False  chain: 414 dbus-daemon <- 1 init
+syslogd                pid=766   ppid=1     guarded=False  chain: 766 /sbin/syslogd <- 1 init
+klogd                  pid=771   ppid=1     guarded=False  chain: 771 /sbin/klogd <- 1 init
+dhcpcd (all 4 procs)   pid=1025  ppid=1     guarded=False  chain: 1025 dhcpcd: <- 1 init
+dhcpcd (all 4 procs)   pid=1026  ppid=1025  guarded=False  chain: 1026 dhcpcd: <- 1025 dhcpcd: <- 1 init
+dhcpcd (all 4 procs)   pid=1027  ppid=1025  guarded=False  chain: 1027 dhcpcd: <- 1025 dhcpcd: <- 1 init
+dhcpcd (all 4 procs)   pid=1028  ppid=1025  guarded=False  chain: 1028 dhcpcd: <- 1025 dhcpcd: <- 1 init
+watch_ntpd.sh          pid=1046  ppid=1     guarded=False  chain: 1046 {watch_ntpd.sh} <- 1 init
+dnsmasq                pid=1172  ppid=1     guarded=False  chain: 1172 /usr/sbin/dnsmasq <- 1 init
+crond                  pid=1285  ppid=1     guarded=False  chain: 1285 crond <- 1 init
+input-event-daemon     pid=1403  ppid=1     guarded=False  chain: 1403 input-event-daemon <- 1 init
+hciattach              pid=1619  ppid=1     guarded=False  chain: 1619 hciattach <- 1 init
+
+## CHILDREN-OF-GUARDIAN-CHAIN (for contrast, all guarded non-guardian rows)
+  pid=146   ppid=136   ubusd
+  pid=159   ppid=156   {runDictPen} /bin/sh /usr/bin/runDictPen
+  pid=214   ppid=159   /usr/bin/miniapp
+  pid=324   ppid=321   {runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+  pid=325   ppid=322   {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  pid=342   ppid=325   {main} /oem/YoudaoDictPen/output/SoundPlayer
+  pid=350   ppid=324   /usr/bin/sysconfig-manager MEB0… OVERHEAD_Y01_SKU_CHN_PRO
+  pid=375   ppid=371   {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  pid=422   ppid=417   {runWpas} /bin/sh /usr/bin/runWpas
+  pid=425   ppid=418   {runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+  pid=483   ppid=375   /usr/bin/CaptureFrame
+  pid=545   ppid=422   /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  pid=609   ppid=425   /usr/bin/wifi-manager 1
+  pid=759   ppid=757   {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  pid=798   ppid=759   {main} /oem/YoudaoDictPen/output/SoundRecord
+  pid=1052  ppid=1049  {run_uevent_moni} /bin/sh /usr/bin/run_uevent_monitor
+  pid=1064  ppid=1052  /usr/bin/ueventmon
+  pid=1065  ppid=1061  {run_input_event} /bin/sh /usr/bin/run_input_event_monitor
+  pid=1080  ppid=1076  {runBluez} /bin/sh /usr/bin/runBluez
+  pid=1087  ppid=1065  /usr/bin/input_subsytem_monitor
+  pid=1092  ppid=1090  {runBlueAlsa} /bin/sh /usr/bin/runBlueAlsa
+  pid=1108  ppid=1105  {runBtMgr} /bin/sh /usr/bin/runBtMgr
+  pid=1129  ppid=1126  {runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+  pid=1158  ppid=1129  /usr/bin/ota_mgr
+  pid=1165  ppid=1092  /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+  pid=1658  ppid=1080  /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+  pid=1688  ppid=1108  /usr/bin/bt-manager 0

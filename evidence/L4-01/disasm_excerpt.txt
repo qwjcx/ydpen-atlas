@@ -1,0 +1,192 @@
+# capstone 5.0.7; calls exact; ADRP+ADD string refs approximate (heuristic pairing)
+## _ZN16JSystemInfoProxy12setAdbEnableER22JQFunctionCallbackInfo | 0xd3054 | size=240
+  insns=60 calls=10
+  0xd30a4: bl -> _ZN8JQNumber8getInt32Ev@plt
+  0xd30cc: bl -> YLog_print@plt
+  0xd30d0: bl -> _ZN7YDALAPI17YSystemInfoModule8InstanceEv@plt
+  0xd30dc: bl -> _ZN8JQNumber8getInt32Ev@plt
+  0xd30e8: bl -> _ZN7YDALAPI17YSystemInfoModule12setAdbEnableEi@plt
+  0xd30f4: bl -> _ZN13JQReturnValue3SetEi@plt
+  0xd30fc: bl -> _ZN7JQValueD2Ev@plt
+  0xd311c: bl -> __stack_chk_fail@plt
+  0xd3128: bl -> _ZN7JQValueD2Ev@plt
+  0xd3130: bl -> _Unwind_Resume@plt
+## _ZN16JSystemInfoProxy12getAdbEnableER22JQFunctionCallbackInfo | 0xd2de8 | size=44
+  insns=11 calls=3
+  0xd2df8: bl -> _ZN7YDALAPI17YSystemInfoModule8InstanceEv@plt
+  0xd2dfc: bl -> _ZN7YDALAPI17YSystemInfoModule12getAdbEnableEv@plt
+  0xd2e10: b  -> _ZN13JQReturnValue3SetEb@plt
+## _ZN17JSBrightnessProxy13setBrightnessER22JQFunctionCallbackInfo | 0xc02a0 | size=256
+  insns=64 calls=10
+  0xc02f8: bl -> _ZN8JQNumber8getInt32Ev@plt
+  0xc0320: bl -> YLog_print@plt
+  0xc0334: bl -> _ZN13JQReturnValue14ThrowTypeErrorEPKcz@plt
+  0xc033c: bl -> _ZN7YDALAPI17YBrightnessModule8InstanceEv@plt
+  0xc0348: bl -> _ZN8JQNumber8getInt32Ev@plt
+  0xc0354: bl -> _ZN7YDALAPI17YBrightnessModule13setBrightnessEi@plt
+  0xc035c: bl -> _ZN7JQValueD2Ev@plt
+  0xc037c: bl -> __stack_chk_fail@plt
+  0xc0388: bl -> _ZN7JQValueD2Ev@plt
+  0xc0390: bl -> _Unwind_Resume@plt
+  0xc032c: str 'mac should be number'
+## _ZN18JSSoundPlayerProxy4playER22JQFunctionCallbackInfo | 0xb1fc8 | size=648
+  insns=162 calls=36
+  0xb2010: bl -> _ZNK22JQFunctionCallbackInfoixEi@plt
+  0xb2028: bl -> _ZN8JQStringC1EP9JSContext7JSValue@plt
+  0xb2034: bl -> _ZNK22JQFunctionCallbackInfoixEi@plt
+  0xb2048: bl -> _ZN8JQStringC1EP9JSContext7JSValue@plt
+  0xb2054: bl -> _ZNK22JQFunctionCallbackInfoixEi@plt
+  0xb2068: bl -> _ZN8JQStringC1EP9JSContext7JSValue@plt
+  0xb209c: bl -> _ZN13JQReturnValue14ThrowTypeErrorEPKcz@plt
+  0xb20ac: bl -> _ZNK22JQFunctionCallbackInfoixEi@plt
+  0xb20d8: bl -> _ZN13JQReturnValue14ThrowTypeErrorEPKcz@plt
+  0xb20e0: bl -> _ZN7YDALAPI18YSoundPlayerModule8InstanceEv@plt
+  0xb20ec: bl -> _ZN8JQString8_convertEv@plt
+  0xb20fc: bl -> 0xb1648
+  0xb2104: bl -> _ZN8JQString8_convertEv@plt
+  0xb2114: bl -> 0xb1648
+  0xb211c: bl -> _ZN8JQString8_convertEv@plt
+  0xb212c: bl -> 0xb1648
+  0xb2134: bl -> _ZN8JQNumber8getInt32Ev@plt
+  0xb2154: bl -> _ZN7YDALAPI18YSoundPlayerModule4playERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_i@plt
+  0xb215c: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb2164: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb216c: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb2178: bl -> _ZN13JQReturnValue3SetERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@plt
+  0xb2180: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb2188: bl -> _ZN7JQValueD2Ev@plt
+  0xb2190: bl -> _ZN8JQStringD1Ev@plt
+  0xb2198: bl -> _ZN8JQStringD1Ev@plt
+  0xb21a0: bl -> _ZN8JQStringD1Ev@plt
+  0xb21c0: bl -> __stack_chk_fail@plt
+  0xb21cc: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb21d4: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb21dc: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb21e4: bl -> _ZN7JQValueD2Ev@plt
+  0xb21ec: bl -> _ZN8JQStringD1Ev@plt
+  0xb21f4: bl -> _ZN8JQStringD1Ev@plt
+  0xb21fc: bl -> _ZN8JQStringD1Ev@plt
+  0xb2204: bl -> _Unwind_Resume@plt
+  0xb2094: str 'qsWord  qsLang qsPhonetic should be string'
+  0xb20d0: str 'type should be number'
+## _ZN13JSGlobalProxy11getPlatformER22JQFunctionCallbackInfo | 0x8879c | size=292
+  insns=73 calls=14
+  0x887dc: bl -> 0x84094
+  0x887e8: bl -> 0x84328
+  0x887ec: bl -> _ZN7YLogger8InstanceEv@plt
+  0x88824: bl -> _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv@plt
+  0x88834: bl -> _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt
+  0x8883c: bl -> _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE@plt
+  0x88848: bl -> 0x84250
+  0x88850: bl -> _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev@plt
+  0x8885c: bl -> _ZN13JQReturnValue3SetERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@plt
+  0x88864: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0x88884: bl -> __stack_chk_fail@plt
+  0x88890: bl -> _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev@plt
+  0x88898: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0x888a0: bl -> _Unwind_Resume@plt
+  0x887c0: str 'unknown'
+  0x887fc: str 'getPlatform'
+  0x8880c: str 'JSGlobalProxy'
+  0x88830: str 'JSGlobalProxy::getPlatform=='
+## _ZN11JSWifiProxy4openER22JQFunctionCallbackInfo | 0xe08f0 | size=204
+  insns=51 calls=10
+  0xe0918: bl -> _ZN7YLogger8InstanceEv@plt
+  0xe094c: bl -> _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv@plt
+  0xe095c: bl -> _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@plt
+  0xe0968: bl -> 0xe0430
+  0xe0970: bl -> _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev@plt
+  0xe0974: bl -> _ZN7YDALAPI11YWifiModule8InstanceEv@plt
+  0xe0994: bl -> __stack_chk_fail@plt
+  0xe09a4: b  -> _ZN7YDALAPI11YWifiModule4openEv@plt
+  0xe09b0: bl -> _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev@plt
+  0xe09b8: bl -> _Unwind_Resume@plt
+  0xe0930: str 'open'
+  0xe0948: str 'JSWifiProxy'
+  0xe0958: str '@@@@ JSWifiProxy::open'
+## _ZN11JSWifiProxy4scanER22JQFunctionCallbackInfo | 0xe028c | size=36
+  insns=9 calls=3
+  0xe02a0: bl -> YLog_print@plt
+  0xe02a4: bl -> _ZN7YDALAPI11YWifiModule8InstanceEv@plt
+  0xe02ac: b  -> _ZN7YDALAPI11YWifiModule4scanEv@plt
+## _ZN15JSStrUtilsProxy17guessTextLanguageER22JQFunctionCallbackInfo | 0xe8918 | size=308
+  insns=77 calls=11
+  0xe8980: bl -> _ZN13JQReturnValue14ThrowTypeErrorEPKcz@plt
+  0xe899c: bl -> _ZN8JQString8_convertEv@plt
+  0xe89b0: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_@plt
+  0xe89b8: bl -> _ZN11YDALBASEAPI8StrUtils13guessTextLangERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@plt
+  0xe89c4: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xe89ec: bl -> 0xe85d4
+  0xe89f4: bl -> _ZN8JQStringD1Ev@plt
+  0xe8a14: bl -> __stack_chk_fail@plt
+  0xe8a20: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xe8a28: bl -> _ZN8JQStringD1Ev@plt
+  0xe8a30: bl -> _Unwind_Resume@plt
+  0xe8978: str 'guess text should be string'
+## custom_init_jsapis | 0xb080c | size=4
+  insns=1 calls=1
+  0xb080c: b  -> custom_init_jsapi_core@plt
+## custom_init_jsapi_core | 0xb0534 | size=728
+  insns=182 calls=45
+  0xb0594: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_@plt
+  0xb059c: bl -> _ZN11YDALBASEAPI9FileUtils10deleteFileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@plt
+  0xb05a4: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb05a8: bl -> _ZN7YLogger8InstanceEv@plt
+  0xb05dc: bl -> _ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv@plt
+  0xb05f0: bl -> _ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@plt
+  0xb05f8: bl -> _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev@plt
+  0xb0604: bl -> _ZN13BootTimeTrack8InstanceEv@plt
+  0xb0620: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1IS3_EEPKcRKS3_@plt
+  0xb0634: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc@plt
+  0xb0694: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmRKS4_@plt
+  0xb06a4: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_@plt
+  0xb06b0: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_@plt
+  0xb06c0: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc@plt
+  0xb06cc: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_@plt
+  0xb06d8: bl -> _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE@plt
+  0xb06e0: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb06e8: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb06f0: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb06f8: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb06fc: bl -> _ZN7YDALAPI14YStartupModule8InstanceEv@plt
+  0xb0700: bl -> wifi_module_init_jsapis@plt
+  0xb0704: bl -> lte_module_init_jsapis@plt
+  0xb0708: bl -> tel_module_init_jsapis@plt
+  0xb070c: bl -> bluetooth_module_init_jsapis@plt
+  0xb0710: bl -> brightness_module_init_jsapis@plt
+  0xb0714: bl -> volume_module_init_jsapis@plt
+  0xb0718: bl -> buttonEvent_module_init_jsapis@plt
+  0xb071c: bl -> systemInfo_module_init_jsapis@plt
+  0xb0720: bl -> global_module_init_jsapis@plt
+  0xb0724: bl -> sound_player_module_init_jsapis@plt
+  0xb0728: bl -> headSetInfo_module_init_jsapis@plt
+  0xb072c: bl -> logmanager_module_init_jsapis@plt
+  0xb0730: bl -> gsensor_module_init_jsapis@plt
+  0xb0734: bl -> userCenterCommon_module_init_jsapis@plt
+  0xb0738: bl -> str_utils_module_init_jsapis@plt
+  0xb073c: bl -> httpbridge_module_init_jsapis@plt
+  0xb0758: bl -> __stack_chk_fail@plt
+  0xb0774: b  -> headCamera_module_init_jsapis@plt
+  0xb0780: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb0790: bl -> _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIFvPS5_EEED1Ev@plt
+  0xb0798: bl -> _Unwind_Resume@plt
+  0xb07a4: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb07ac: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb07b4: bl -> _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@plt
+  0xb05c4: str 'custom_init_jsapi_core'
+  0xb05d8: str 'jsapi'
+  0xb05e8: str 'custom_init_jsapis: core'
+## global_module_init_jsapis | 0x861d0 | size=36
+  insns=9 calls=2
+  0x861d8: bl -> _ZN2FT11InitFeatureEv@plt
+  0x861f0: b  -> registerCModuleLoader@plt
+  0x861ec: str 'global'
+## headCamera_module_init_jsapis | 0xab434 | size=20
+  insns=5 calls=1
+  0xab444: b  -> registerCModuleLoader@plt
+  0xab440: str 'headCamera'
+## systemInfo_module_init_jsapis | 0xd3144 | size=48
+  insns=12 calls=2
+  0xd3158: bl -> YLog_print@plt
+  0xd3170: b  -> registerCModuleLoader@plt
+  0xd316c: str 'systemInfo'

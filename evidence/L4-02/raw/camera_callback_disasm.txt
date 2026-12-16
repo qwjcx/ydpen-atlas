@@ -1,0 +1,265 @@
+==== @0x44434:0x420 @0x44434 size=1056
+44434: stp      x29, x30, [sp, #-0x1d0]!                 
+44438: mov      x29, sp                                  
+4443c: str      x1, [sp, #0x68]                          
+44440: adrp     x1, #0x9b000                             
+44444: stp      x19, x20, [sp, #0x10]                    
+44448: add      x20, sp, #0x80                           
+4444c: add      x19, sp, #0xa8                           
+44450: ldr      x1, [x1, #0xd88]                         GOT-> __stack_chk_guard
+44454: stp      x21, x22, [sp, #0x20]                    
+44458: mov      x22, x0                                  
+4445c: stp      x23, x24, [sp, #0x30]                    
+44460: stp      x25, x26, [sp, #0x40]                    
+44464: adrp     x26, #0x6f000                            
+44468: stp      x27, x28, [sp, #0x50]                    
+4446c: ldr      x2, [x1]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+44470: str      x2, [sp, #0x1c8]                         
+44474: mov      x2, #0                                   
+44478: bl       #0x41720                                 
+4447c: mov      x24, x0                                  
+44480: mov      x2, x20                                  
+44484: mov      x0, x19                                  
+44488: mov      x23, x1                                  
+4448c: add      x1, x26, #0x42e                          STR@6f42e 'Camera'
+44490: bl       #0x40c70                                 
+44494: add      x8, sp, #0x78                            
+44498: mov      x1, x19                                  
+4449c: mov      x0, x22                                  
+444a0: bl       #0x40cb0                                 
+444a4: mov      x0, x19                                  
+444a8: bl       #0x415e0                                 
+444ac: ldr      x0, [sp, #0x78]                          
+444b0: mov      x8, x20                                  
+444b4: bl       #0x41820                                 
+444b8: ldr      x0, [sp, #0x80]                          
+444bc: adrp     x1, #0x44000                             
+444c0: add      x1, x1, #0x848                           
+444c4: adrp     x2, #0x43000                             
+444c8: add      x2, x2, #0xfbc                           
+444cc: stp      xzr, xzr, [sp, #0x88]                    
+444d0: add      x21, sp, #0x88                           
+444d4: stp      x2, x1, [sp, #0x98]                      
+444d8: stp      xzr, xzr, [sp, #0xa8]                    
+444dc: str      xzr, [sp, #0xb8]                         
+444e0: ldp      x4, x5, [x0, #0x110]                     
+444e4: stp      x4, x5, [sp, #0xa8]                      
+444e8: stp      xzr, xzr, [x0, #0x110]                   
+444ec: ldr      x3, [x0, #0x120]                         
+444f0: str      x3, [sp, #0xb8]                          
+444f4: str      x2, [x0, #0x120]                         
+444f8: ldr      x2, [x0, #0x128]                         
+444fc: str      x2, [sp, #0xc0]                          
+44500: str      x1, [x0, #0x128]                         
+44504: mov      x0, x19                                  
+44508: bl       #0x40b00                                 
+4450c: mov      x0, x21                                  
+44510: bl       #0x40b00                                 
+44514: mov      x0, x20                                  
+44518: bl       #0x41b00                                 
+4451c: adrp     x2, #0x9b000                             
+44520: adrp     x1, #0x6f000                             
+44524: add      x1, x1, #0x435                           STR@6f435 'getCameraList'
+44528: mov      w4, #7                                   
+4452c: ldr      x2, [x2, #0x130]                         GOT-> _ZN13JSCameraProxy13getCameraListER22JQFunctionCallbackInfo
+44530: mov      x3, #0                                   
+44534: ldr      x0, [sp, #0x78]                          
+44538: bl       #0x40d10                                 
+4453c: adrp     x2, #0x9b000                             
+44540: adrp     x1, #0x6f000                             
+44544: add      x1, x1, #0x443                           STR@6f443 'setTakepictureRusult'
+44548: mov      w4, #7                                   
+4454c: ldr      x2, [x2, #0xce0]                         GOT-> _ZN13JSCameraProxy20setTakepictureRusultER22JQFunctionCallbackInfo
+44550: mov      x3, #0                                   
+44554: ldr      x0, [sp, #0x78]                          
+44558: bl       #0x40d10                                 
+4455c: adrp     x2, #0x9b000                             
+44560: adrp     x1, #0x6f000                             
+44564: add      x1, x1, #0x33d                           STR@6f33d 'getTakepictureRusult'
+44568: mov      w4, #7                                   
+4456c: ldr      x2, [x2, #0x848]                         GOT-> _ZN13JSCameraProxy20getTakepictureRusultER22JQFunctionCallbackInfo
+44570: mov      x3, #0                                   
+44574: ldr      x0, [sp, #0x78]                          
+44578: bl       #0x40d10                                 
+4457c: ldr      x0, [sp, #0x78]                          
+44580: mov      x8, x20                                  
+44584: bl       #0x41820                                 
+44588: ldr      x28, [sp, #0x80]                         
+4458c: adrp     x1, #0x6f000                             
+44590: add      x1, x1, #0x458                           STR@6f458 'onCameraChange'
+44594: ldr      x0, [x28, #0xd0]                         
+44598: bl       #0x41330                                 
+4459c: mov      w25, w0                                  
+445a0: mov      x0, #0xd0                                
+445a4: stp      x0, xzr, [sp, #0x88]                     
+445a8: adrp     x0, #0x9b000                             
+445ac: ldr      x0, [x0, #0x5c0]                         GOT-> _ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj
+445b0: str      x0, [sp, #0xa0]                          
+445b4: adrp     x0, #0x9b000                             
+445b8: ldr      x0, [x0, #0xc70]                         GOT-> _ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation
+445bc: str      x0, [sp, #0x98]                          
+445c0: mov      x0, x19                                  
+445c4: bl       #0x419f0                                 
+445c8: mov      w0, #0xd                                 
+445cc: add      x27, sp, #0x148                          
+445d0: mov      x1, x21                                  
+445d4: str      w0, [sp, #0xa8]                          
+445d8: mov      x0, x27                                  
+445dc: bl       #0x440c4                                 
+445e0: mov      w0, #7                                   
+445e4: mov      x2, x19                                  
+445e8: mov      w1, w25                                  
+445ec: str      w0, [sp, #0x110]                         
+445f0: mov      x0, x28                                  
+445f4: bl       #0x40950                                 
+445f8: ldr      x0, [x28, #0xd0]                         
+445fc: mov      w1, w25                                  
+44600: bl       #0x40020                                 
+44604: mov      x0, x19                                  
+44608: bl       #0x41fd0                                 
+4460c: mov      x0, x21                                  
+44610: bl       #0x40b00                                 
+44614: mov      x0, x20                                  
+44618: bl       #0x41b00                                 
+4461c: ldr      x0, [sp, #0x78]                          
+44620: mov      x8, x20                                  
+44624: bl       #0x41820                                 
+44628: b        #0x44668                                 
+4462c: mov      x22, x0                                  
+44630: mov      x0, x19                                  
+44634: mov      x19, x22                                 
+44638: bl       #0x41fd0                                 
+4463c: mov      x0, x21                                  
+44640: bl       #0x40b00                                 
+44644: mov      x0, x20                                  
+44648: bl       #0x41b00                                 
+4464c: ldr      x0, [sp, #0x78]                          
+44650: cbz      x0, #0x44658                             
+44654: bl       #0x3fa30                                 
+44658: mov      x0, x19                                  
+4465c: b        #0x44780                                 
+44660: mov      x19, x0                                  
+44664: b        #0x4463c                                 
+44668: ldr      x28, [sp, #0x80]                         
+4466c: adrp     x1, #0x6f000                             
+44670: add      x1, x1, #0x467                           STR@6f467 'onTakepictureFinish'
+44674: ldr      x0, [x28, #0xd0]                         
+44678: bl       #0x41330                                 
+4467c: mov      w25, w0                                  
+44680: mov      x0, #0x148                               
+44684: stp      x0, xzr, [sp, #0x88]                     
+44688: adrp     x0, #0x9b000                             
+4468c: ldr      x0, [x0, #0x238]                         GOT-> _ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj
+44690: str      x0, [sp, #0xa0]                          
+44694: adrp     x0, #0x9b000                             
+44698: ldr      x0, [x0, #0xd58]                         GOT-> _ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI13JSCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation
+4469c: str      x0, [sp, #0x98]                          
+446a0: mov      x0, x19                                  
+446a4: bl       #0x419f0                                 
+446a8: mov      w0, #0xd                                 
+446ac: mov      x1, x21                                  
+446b0: str      w0, [sp, #0xa8]                          
+446b4: mov      x0, x27                                  
+446b8: bl       #0x440c4                                 
+446bc: mov      w0, #7                                   
+446c0: mov      x2, x19                                  
+446c4: mov      w1, w25                                  
+446c8: str      w0, [sp, #0x110]                         
+446cc: mov      x0, x28                                  
+446d0: bl       #0x40950                                 
+446d4: ldr      x0, [x28, #0xd0]                         
+446d8: mov      w1, w25                                  
+446dc: bl       #0x40020                                 
+446e0: mov      x0, x19                                  
+446e4: bl       #0x41fd0                                 
+446e8: mov      x0, x21                                  
+446ec: bl       #0x40b00                                 
+446f0: mov      x0, x20                                  
+446f4: bl       #0x41b00                                 
+446f8: ldr      x0, [sp, #0x78]                          
+446fc: bl       #0x421c0                                 
+44700: mov      x4, x0                                   
+44704: mov      x5, x1                                   
+44708: add      x3, x26, #0x42e                          STR@6f42e 'Camera'
+4470c: mov      x1, x24                                  
+44710: mov      x2, x23                                  
+44714: mov      x0, x22                                  
+44718: bl       #0x41650                                 
+4471c: b        #0x44728                                 
+44720: b        #0x4462c                                 
+44724: b        #0x44660                                 
+44728: ldr      x1, [sp, #0x68]                          
+4472c: adrp     x2, #0x6f000                             
+44730: add      x2, x2, #0x30f                           STR@6f30f 'default'
+44734: mov      x3, x24                                  
+44738: mov      x4, x23                                  
+4473c: mov      x0, x22                                  
+44740: bl       #0x41030                                 
+44744: ldr      x0, [sp, #0x78]                          
+44748: cbz      x0, #0x44750                             
+4474c: bl       #0x3fa30                                 
+44750: adrp     x0, #0x9b000                             
+44754: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+44758: ldr      x2, [sp, #0x1c8]                         
+4475c: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+44760: subs     x2, x2, x1                               
+44764: mov      x1, #0                                   
+44768: b.eq     #0x44798                                 
+4476c: bl       #0x420b0                                 
+44770: mov      x20, x0                                  
+44774: mov      x0, x19                                  
+44778: bl       #0x415e0                                 
+4477c: mov      x0, x20                                  
+44780: bl       #0x40fd0                                 
+44784: mov      x19, x0                                  
+44788: b        #0x44644                                 
+4478c: b        #0x44784                                 
+44790: mov      x19, x0                                  
+44794: b        #0x4464c                                 
+44798: mov      w0, #0                                   
+4479c: ldp      x19, x20, [sp, #0x10]                    
+447a0: ldp      x21, x22, [sp, #0x20]                    
+447a4: ldp      x23, x24, [sp, #0x30]                    
+447a8: ldp      x25, x26, [sp, #0x40]                    
+447ac: ldp      x27, x28, [sp, #0x50]                    
+447b0: ldp      x29, x30, [sp], #0x1d0                   
+447b4: ret                                               
+447b8: stp      x29, x30, [sp, #-0x20]!                  
+447bc: mov      x29, sp                                  
+447c0: stp      x19, x20, [sp, #0x10]                    
+447c4: mov      x19, x0                                  
+447c8: cbnz     x19, #0x447d8                            
+447cc: ldp      x19, x20, [sp, #0x10]                    
+447d0: ldp      x29, x30, [sp], #0x20                    
+447d4: ret                                               
+447d8: ldr      x0, [x19, #0x18]                         
+447dc: bl       #0x447b8                                 
+447e0: ldr      x20, [x19, #0x10]                        
+447e4: add      x0, x19, #0x28                           
+447e8: bl       #0x42200                                 
+447ec: mov      x0, x19                                  
+447f0: mov      x1, #0x60                                
+447f4: mov      x19, x20                                 
+447f8: bl       #0x3fc20                                 
+447fc: b        #0x447c8                                 
+44800: stp      x29, x30, [sp, #-0x20]!                  
+44804: mov      x29, sp                                  
+44808: stp      x19, x20, [sp, #0x10]                    
+4480c: mov      x19, x0                                  
+44810: cbnz     x19, #0x44820                            
+44814: ldp      x19, x20, [sp, #0x10]                    
+44818: ldp      x29, x30, [sp], #0x20                    
+4481c: ret                                               
+44820: ldr      x0, [x19, #0x18]                         
+44824: bl       #0x44800                                 
+44828: ldr      x20, [x19, #0x10]                        
+4482c: add      x0, x19, #0x28                           
+44830: bl       #0x403f0                                 
+44834: mov      x0, x19                                  
+44838: mov      x1, #0x60                                
+4483c: mov      x19, x20                                 
+44840: bl       #0x3fc20                                 
+44844: b        #0x44810                                 
+44848: stp      x29, x30, [sp, #-0x40]!                  
+4484c: adrp     x0, #0x9b000                             
+44850: mov      x29, sp                                  

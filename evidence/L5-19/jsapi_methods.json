@@ -1,0 +1,461 @@
+{
+ "lib": "libjsapi_littlep.so",
+ "classes": {
+  "typeinfo for std": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "typeinfo name for JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "std": {
+   "total_func": 101,
+   "js_facing_count": 2,
+   "other_count": 99,
+   "js_facing": {
+    "_Function_handler<void ": "(JQFunctionCallbackInfo&), JQFunctionTemplate::SetProtoMethod<JSLittlePProxy>(char const*, void (JSLittlePProxy::*)(JQFunctionCallbackInfo&), int)::{lambda(JQFunctionCallbackInfo&)#1}>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation"
+   },
+   "other": {
+    "function<void ": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>::function(std::function<void (int, std::__cxx11::basic_string<char, std::char_traits<char>,",
+    "_Function_handler<void ": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >), std::_Bind<void (JSLittlePProxy::*(JSLittlePProxy*, std::_Placeholder<1>, std::_Placeholder",
+    "_Tuple_impl<0ul, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_Tuple_impl": "(std::_Tuple_impl<0ul, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&)",
+    "__shared_count<": "(__gnu_cxx::_Lock_policy)2>::~__shared_count()",
+    "_Tuple_impl<1ul, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::_Tuple_impl<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, void>": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)",
+    "__weak_count<": "(__gnu_cxx::_Lock_policy)2>::~__weak_count()",
+    "_Vector_base<JSValue, std::allocator<JSValue> >::~_Vector_base": "()",
+    "_Sp_counted_base<": "(__gnu_cxx::_Lock_policy)2>::_M_add_ref_lock_nothrow()",
+    "_Rb_tree<int, std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection>, std::_Select1st<std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >, std::less<int>, std::allocator<std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> > >::~_Rb_tree": "()",
+    "unique_lock<std::mutex>::unique_lock": "(std::mutex&)",
+    "pair<std::_Rb_tree_iterator<std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >, bool> std::_Rb_tree<int, std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection>, std::_Select1st<std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >, std::less<int>, std::allocator<std::pair<int const, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> > >::_M_emplace_unique<std::pair<int, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >": "(std::pair<int, JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection>&&)",
+    "_Sp_counted_ptr_inplace<YDALAPI::YUploadFileManager, std::allocator<YDALAPI::YUploadFileManager>, ": "(__gnu_cxx::_Lock_policy)2>::_M_dispose()",
+    "unique_lock<std::mutex>::~unique_lock": "()",
+    "pair<std::_Rb_tree_iterator<std::pair<unsigned int const, std::pair<std::function<void ": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)>, std::shared_pt",
+    "__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string<std::allocator<char> >": "(char const*, std::allocator<char> const&)",
+    "_Function_base::~_Function_base": "()",
+    "pair<std::_Rb_tree_iterator<std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >, bool> std::_Rb_tree<int, std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection>, std::_Select1st<std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >, std::less<int>, std::allocator<std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> > >::_M_emplace_unique<std::pair<int, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >": "(std::pair<int, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection>&&)",
+    "unique_ptr<std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >, std::function<void ": "(std::__cxx11::basic_ostringstream<char, std::char_traits<char>, std::allocator<char> >*)> >::~unique_ptr()",
+    "_Rb_tree<unsigned int, std::pair<unsigned int const, std::vector<std::pair<int, JSValue>, std::allocator<std::pair<int, JSValue> > > >, std::_Select1st<std::pair<unsigned int const, std::vector<std::pair<int, JSValue>, std::allocator<std::pair<int, JSValue> > > > >, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::vector<std::pair<int, JSValue>, std::allocator<std::pair<int, JSValue> > > > > >::find": "(unsigned int const&)",
+    "_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_get_insert_hint_unique_pos": "(std::_Rb_tree_const_iterator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::__cxx11::basic_string<char, std::char_trait",
+    "lock_guard<std::mutex>::~lock_guard": "()",
+    "_Rb_tree_header::_Rb_tree_header": "()",
+    "_Tuple_impl<1ul, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::~_Tuple_impl": "()",
+    "__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<YDALAPI::YUploadFileManager, std::allocator<YDALAPI::YUploadFileManager>, ": "(__gnu_cxx::_Lock_policy)2> > >::~__allocated_ptr()",
+    "_Rb_tree<int, std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection>, std::_Select1st<std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> >, std::less<int>, std::allocator<std::pair<int const, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection> > >::~_Rb_tree": "()",
+    "vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector": "()",
+    "_Rb_tree<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::_Select1st<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >, std::less<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::_M_get_insert_unique_pos": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "mutex::lock": "()"
+   }
+  },
+  "JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": {
+   "total_func": 13,
+   "js_facing_count": 0,
+   "other_count": 13,
+   "js_facing": {},
+   "other": {
+    "Connection::Connection": "(JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection&&)",
+    "~JQSignal": "()",
+    "Connection::~Connection": "()",
+    "emit": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "JQSignal": "()",
+    "_call": "(JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, ",
+    "connect_member_magic<JSLittlePProxy>": "(JSLittlePProxy*, void (JSLittlePProxy::*)(long, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >), JQSignalConnType, long) const::{lambda(int,"
+   }
+  },
+  "typeinfo for JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "JQuick": {
+   "total_func": 25,
+   "js_facing_count": 0,
+   "other_count": 25,
+   "js_facing": {},
+   "other": {
+    "sp<JQuick::Handler>::~sp": "()",
+    "wp<JSLittlePProxy>::~wp": "()",
+    "sp<JQuick::Handler>::sp": "(JQuick::sp<JQuick::Handler> const&)",
+    "weakref_impl::attempt_refStrong": "()",
+    "REF_BASE::UNREF": "()",
+    "wp<JSLittlePProxy>::wp": "(JQuick::wp<JSLittlePProxy> const&)",
+    "wp<JSLittlePProxy>::promote": "() const",
+    "Task::tryCleanup": "()",
+    "sp<JQBaseRef>::~sp": "()",
+    "sp<JSLittlePProxy>::~sp": "()",
+    "sp<JQuick::Looper>::~sp": "()",
+    "wp<JQBaseRef>::wp": "(JQuick::wp<JQBaseRef> const&)",
+    "weakref_impl::deref_weak": "()",
+    "Mutex::~Mutex": "()",
+    "wp<JQBaseRef>::promote": "() const",
+    "REF_BASE::REF": "()"
+   }
+  },
+  "JQString": {
+   "total_func": 3,
+   "js_facing_count": 0,
+   "other_count": 3,
+   "js_facing": {},
+   "other": {
+    "_convert": "()",
+    "~JQString": "()"
+   }
+  },
+  "typeinfo name for JQSignal<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "typeinfo name for std": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "JSLittlePProxy": {
+   "total_func": 15,
+   "js_facing_count": 4,
+   "other_count": 11,
+   "js_facing": {
+    "uploadImageFile": "(JQFunctionCallbackInfo&)",
+    "requestData": "(JQFunctionCallbackInfo&)",
+    "createMessageId": "(JQFunctionCallbackInfo&)",
+    "baseUrl": "(JQFunctionCallbackInfo&)"
+   },
+   "other": {
+    "~JSLittlePProxy": "()",
+    "initObserver": "()",
+    "onUploadFailed": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > con",
+    "JSLittlePProxy": "()",
+    "OnScanStatusResult": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "OnRequestDataResult": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+    "OnGCCollect": "()",
+    "onUploadSuccess": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > con"
+   }
+  },
+  "JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": {
+   "total_func": 13,
+   "js_facing_count": 0,
+   "other_count": 13,
+   "js_facing": {},
+   "other": {
+    "Connection::Connection": "(JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection const&)",
+    "_call": "(JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::Connection const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "emit": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "Connection::~Connection": "()",
+    "connect_member_magic<JSLittlePProxy>": "(JSLittlePProxy*, void (JSLittlePProxy::*)(long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >), JQSignalConnType, long) const::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)#1}::opera",
+    "~JQSignal": "()",
+    "JQSignal": "()"
+   }
+  },
+  "JQBaseObject": {
+   "total_func": 3,
+   "js_facing_count": 1,
+   "other_count": 2,
+   "js_facing": {
+    "OnCtor": "(JQFunctionCallbackInfo&)"
+   },
+   "other": {
+    "OnGCMark": "(JSRuntime*, JSValue, void (*)(JSRuntime*, JSGCObjectHeader*))",
+    "OnInit": "()"
+   }
+  },
+  "decltype (apply_helper((forward<std::function<void (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)> const&>)({parm#1}), (forward<std::tuple<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&>)({parm#2}), JQuick::make_index_sequence<std::tuple_size<std::decay<std::tuple<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&>::type>::value>{})) JQuick": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "apply_cxx11<std::function<void ": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)> const&, std::tuple<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&>(std::function<void (std::__cxx11::basic_string<char, std::char_trait"
+   }
+  },
+  "C11FuncTask": {
+   "total_func": 6,
+   "js_facing_count": 0,
+   "other_count": 6,
+   "js_facing": {},
+   "other": {
+    "~C11FuncTask": "()",
+    "C11FuncTask": "(std::function<void ()>)",
+    "run": "()"
+   }
+  },
+  "JQReturnValue": {
+   "total_func": 3,
+   "js_facing_count": 0,
+   "other_count": 3,
+   "js_facing": {},
+   "other": {
+    "Set": "(char const*)",
+    "ThrowTypeError": "(char const*, ...)"
+   }
+  },
+  "void JQBaseObject": {
+   "total_func": 2,
+   "js_facing_count": 0,
+   "other_count": 2,
+   "js_facing": {},
+   "other": {
+    "_OnSignalMagic<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": "(long, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)",
+    "_OnSignalMagic<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": "(long, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)"
+   }
+  },
+  "typeinfo for JQFunctionTemplate": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "typeinfo name for JQObjectTemplate": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "typeinfo for JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "JQValue": {
+   "total_func": 2,
+   "js_facing_count": 0,
+   "other_count": 2,
+   "js_facing": {},
+   "other": {
+    "~JQValue": "()"
+   }
+  },
+  "JQFunctionCallbackInfo": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "operator[]": "(int) const"
+   }
+  },
+  "typeinfo for JQObjectTemplate": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "bool std": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "operator< <char, std::char_traits<char>, std::allocator<char> >": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)"
+   }
+  },
+  "typeinfo name for JQFunctionTemplate": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "void JQFunctionTemplate": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "SetProtoMethod<JSLittlePProxy>": "(char const*, void (JSLittlePProxy::*)(JQFunctionCallbackInfo&), int)"
+   }
+  },
+  "decltype (apply_helper((forward<std::function<void (int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)> const&>)({parm#1}), (forward<std::tuple<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&>)({parm#2}), JQuick::make_index_sequence<std::tuple_size<std::decay<std::tuple<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > const&>::type>::value>{})) JQuick": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "apply_cxx11<std::function<void ": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >)> const&, std::tuple<int, std::__cxx11::basic_string<char, std::char_traits<char>, std::alloc"
+   }
+  },
+  "void std": {
+   "total_func": 3,
+   "js_facing_count": 0,
+   "other_count": 3,
+   "js_facing": {},
+   "other": {
+    "vector<JSValue, std::allocator<JSValue> >::_M_realloc_insert<JSValue>": "(__gnu_cxx::__normal_iterator<JSValue*, std::vector<JSValue, std::allocator<JSValue> > >, JSValue&&)",
+    "vector<YDALBASEAPI::observer::detail::Disposable, std::allocator<YDALBASEAPI::observer::detail::Disposable> >::_M_realloc_insert<YDALBASEAPI::observer::detail::Disposable>": "(__gnu_cxx::__normal_iterator<YDALBASEAPI::observer::detail::Disposable*, std::vector<YDALBASEAPI::observer::detail::Disposable, std::allocator<YDALBASEAPI::observer::detail::Disposable> > >, YDALBASEAPI::observer::detail::Disposable&&)",
+    "vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": "(__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::ch"
+   }
+  },
+  "typeinfo name for JQuick": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "JQArray": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "toStringVector": "(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >&)"
+   }
+  },
+  "typeinfo for JQuick": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "YDALBASEAPI": {
+   "total_func": 3,
+   "js_facing_count": 0,
+   "other_count": 3,
+   "js_facing": {},
+   "other": {
+    "observer::Dispose::dispose": "()",
+    "observer::detail::ObserverImpl<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::connect": "(std::function<void (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>",
+    "Reference<YLITTLEP::YLittlePManager>::operator->": "()"
+   }
+  },
+  "JQObjectRef<JQObjectTemplate>": {
+   "total_func": 2,
+   "js_facing_count": 0,
+   "other_count": 2,
+   "js_facing": {},
+   "other": {
+    "~JQObjectRef": "()"
+   }
+  },
+  "vtable for std": {
+   "total_func": 0,
+   "js_facing_count": 0,
+   "other_count": 0,
+   "js_facing": {},
+   "other": {}
+  },
+  "void JQObjectTemplate": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "Set<JSLittlePProxy, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >": "(char const*, JQSignal<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > JSLittlePProxy::*, int)"
+   }
+  },
+  "void YDALBASEAPI": {
+   "total_func": 1,
+   "js_facing_count": 0,
+   "other_count": 1,
+   "js_facing": {},
+   "other": {
+    "observer::detail::Disposable::addTo<YDALBASEAPI::observer::Dispose>": "(YDALBASEAPI::observer::Dispose&) const"
+   }
+  }
+ },
+ "plain_exports": [
+  {
+   "name": ".init",
+   "size": 0,
+   "type": "SECTION"
+  },
+  {
+   "name": ".data",
+   "size": 0,
+   "type": "SECTION"
+  },
+  {
+   "demangled": "typeinfo name for JSLittlePProxy",
+   "size": 17,
+   "type": "OBJECT"
+  },
+  {
+   "demangled": "void JQSerializeEach<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >(JSContext*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&, std::vector<JSValue, std::allocator<JSValue> >&)",
+   "size": 192,
+   "type": "FUNC"
+  },
+  {
+   "name": "_end",
+   "size": 0,
+   "type": "NOTYPE"
+  },
+  {
+   "demangled": "typeinfo name for C11FuncTask",
+   "size": 14,
+   "type": "OBJECT"
+  },
+  {
+   "name": "__end__",
+   "size": 0,
+   "type": "NOTYPE"
+  },
+  {
+   "name": "_edata",
+   "size": 0,
+   "type": "NOTYPE"
+  },
+  {
+   "demangled": "vtable for C11FuncTask",
+   "size": 48,
+   "type": "OBJECT"
+  },
+  {
+   "name": "__bss_start__",
+   "size": 0,
+   "type": "NOTYPE"
+  },
+  {
+   "name": "_bss_end__",
+   "size": 0,
+   "type": "NOTYPE"
+  },
+  {
+   "name": "__bss_start",
+   "size": 0,
+   "type": "NOTYPE"
+  },
+  {
+   "demangled": "typeinfo for JSLittlePProxy",
+   "size": 24,
+   "type": "OBJECT"
+  },
+  {
+   "name": "custom_init_jsapis",
+   "size": 56,
+   "type": "FUNC"
+  },
+  {
+   "demangled": "typeinfo for C11FuncTask",
+   "size": 24,
+   "type": "OBJECT"
+  },
+  {
+   "demangled": "vtable for JSLittlePProxy",
+   "size": 64,
+   "type": "OBJECT"
+  },
+  {
+   "name": "__bss_end__",
+   "size": 0,
+   "type": "NOTYPE"
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+{
+ "bucket": "L3-02",
+ "title": "libquickjs（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "libquickjs.so",
+  "device_path": "/usr/lib/libquickjs.so",
+  "rootfs_rel": "usr/lib/libquickjs.so",
+  "sha256": "17629d248379edc992dcc6e3a06071186f20b0e244c282ca1fbe9452856d2d01",
+  "bytes": 952192,
+  "in_repo": false,
+  "note": "第三方固件库；公开仓库不收录二进制本体；复现时从快照解包树或设备只读取"
+ },
+ "upstream": {
+  "repo": "https://github.com/bellard/quickjs",
+  "commit": "89007660998db0ee55f0ab3b34bb1a84f86fd3c4",
+  "release": "2020-07-05"
+ },
+ "toolchain": {
+  "python_local": "3.14.6",
+  "pyelftools": "PyPI (temp --target, removed before packaging)",
+  "capstone": "5.0.7",
+  "server_python": "python3 with pyelftools/capstone"
+ },
+ "entries": [
+  {
+   "id": "E-96bc904483ca",
+   "sha256": "96bc904483cad955487829baf46dcde2497410126197b1531ca3513aef94aab9",
+   "path": "evidence/L3-02/README.md",
+   "bytes": 6809,
+   "description": "证据包说明（复现命令、摘录、限制、脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6b7c6eccefa9",
+   "sha256": "6b7c6eccefa98468995223534176f33c152c5070430cb9243e890379f0a23e0e",
+   "path": "evidence/L3-02/analyze_libquickjs.py",
+   "bytes": 14623,
+   "description": "主分析脚本：ELF + dynsym + 分组 + 调用图/字符串引用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9201df22950e",
+   "sha256": "9201df22950e9425d2afca9c5caa294a524d8535a139bc3dfac4ef887f440ddc",
+   "path": "evidence/L3-02/build_manifest.py",
+   "bytes": 4540,
+   "description": "本 manifest 生成脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1f957f40c26a",
+   "sha256": "1f957f40c26ab6e1e4804c6a23d5333830c953dff072f70484ae7ae9d4893cb9",
+   "path": "evidence/L3-02/callgraph_keyfuncs.txt",
+   "bytes": 4069,
+   "description": "29 个关键函数直接 BL/B 目标（PLT 已解析）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-91fd9de35403",
+   "sha256": "91fd9de354030256d938cdfc20c793b76edf60ec573e8c4c247482f89ee1830f",
+   "path": "evidence/L3-02/compare_upstream.py",
+   "bytes": 3407,
+   "description": "上游对比脚本（固定提交；需网络或缓存）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c7792d7c1c50",
+   "sha256": "c7792d7c1c50212a69f948db9877185432fc15022c2b8dc57c3f4eb07c0610bd",
+   "path": "evidence/L3-02/consumer_imports.json",
+   "bytes": 6170,
+   "description": "消费者 UNDEF ∩ libquickjs 导出（libfalcon 90、libjsapi_proxy 73、export_core 18、export 20 等）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-96d58a9fd384",
+   "sha256": "96d58a9fd3846d5f7ee3fd548b4afa2c4b20cd701f656883b42f31a7b420ce63",
+   "path": "evidence/L3-02/consumer_imports_scan.py",
+   "bytes": 1219,
+   "description": "服务器端消费者导入符号扫描脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2796051f76ad",
+   "sha256": "2796051f76ade8879f3721f44560afd4a877e521c9b487e863c6a1e2d899ddc6",
+   "path": "evidence/L3-02/device_probe.sh",
+   "bytes": 473,
+   "description": "设备只读探测脚本（经 stdin 送入 ssh）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-adfba5ed26e9",
+   "sha256": "adfba5ed26e9ba5e9235726fb2aa8fe62846e181a632da75dc4e4200278e7e8b",
+   "path": "evidence/L3-02/device_probe.txt",
+   "bytes": 659,
+   "description": "设备只读探测记录（sha256sum/find/maps/内核版本）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-cba1eccc0d90",
+   "sha256": "cba1eccc0d907cc6947f4ebee3c7c7d1cec50bddb2a3ad886c2aae8c4461fe0b",
+   "path": "evidence/L3-02/disasm_excerpts.py",
+   "bytes": 2197,
+   "description": "反汇编摘录生成脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f590b7139960",
+   "sha256": "f590b7139960a5c15f26c54d2780511fc45085cbc12d1ae4606d576ba39cded2",
+   "path": "evidence/L3-02/disasm_excerpts.txt",
+   "bytes": 18189,
+   "description": "关键函数 AArch64 反汇编摘录（JS_ReadObject/JS_Eval/QJS_CompileScript/QJS_ImportModule/JS_NewRuntime）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3e97839c5066",
+   "sha256": "3e97839c5066cfdf990b01995611ac4ca26112bcfb58104849ce6d5f51182c07",
+   "path": "evidence/L3-02/dynsym_named.tsv",
+   "bytes": 25983,
+   "description": ".dynsym 全量有名符号 479 行",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e65d3c6a9708",
+   "sha256": "e65d3c6a97080837e4ebd13d24e1cfa99db75e32c8e6faaddc97964a26f36025",
+   "path": "evidence/L3-02/elf_meta.json",
+   "bytes": 4517,
+   "description": "ELF 头/段/节/dynamic/verneed/.comment/dynsym 计数（RPATH 脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-07a6ddaa50a5",
+   "sha256": "07a6ddaa50a58bb811f049d479d2b04ec3a204cf4e06666ca21f57eff6397e1c",
+   "path": "evidence/L3-02/exports_defined.tsv",
+   "bytes": 22063,
+   "description": "已定义导出 401 行（按 value 排序）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e4d7873163a6",
+   "sha256": "e4d7873163a68ac02e79b70bec5ae322289cd41982122d7130c693f823d7c8ea",
+   "path": "evidence/L3-02/exports_grouped.tsv",
+   "bytes": 6582,
+   "description": "已定义导出分组全表（14 组）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d17138306777",
+   "sha256": "d17138306777de9d237d5ac12973f6d8c18359b2129c941316e85844f97de18a",
+   "path": "evidence/L3-02/imports.tsv",
+   "bytes": 3957,
+   "description": "未定义导入 78 行",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-eb95e0530d6f",
+   "sha256": "eb95e0530d6fe90a5ea9d286f31bd961260e04f8a78e68e45c53935c7dfc09fd",
+   "path": "evidence/L3-02/inventory_extract.py",
+   "bytes": 957,
+   "description": "inventory.json 摘录脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-766bfeceeb08",
+   "sha256": "766bfeceeb08ee17bc00804ebfe196954007094f0ae96e3c40168282f38b0b75",
+   "path": "evidence/L3-02/inventory_keys.json",
+   "bytes": 2241,
+   "description": "inventory.json 相关条目（大小/hash）摘录",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-003c81595b3e",
+   "sha256": "003c81595b3e8a2e74a1b922303cd676ac3d39259aeb1127cdd690a728907d09",
+   "path": "evidence/L3-02/jquickbase_check.json",
+   "bytes": 873,
+   "description": "9 个 jquick_* 导入在 libJQuickBase.so 的解析检查",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e5509abbb0b9",
+   "sha256": "e5509abbb0b9fe43fe18ac5b9937a388849c005f949f709b107b3571ae41c511",
+   "path": "evidence/L3-02/jquickbase_scan.py",
+   "bytes": 1247,
+   "description": "服务器端 jquick_* 解析检查脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1520b7c6d0e1",
+   "sha256": "1520b7c6d0e1e2f02e44768833a57fb98a4fa78ccb2fc0f349b7326b1af6bdce",
+   "path": "evidence/L3-02/jsbin_parse.json",
+   "bytes": 3420,
+   "description": "5 个框架 .js.bin 字节码头解析（version/atom_count/对象区/hash）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f7fd6968b022",
+   "sha256": "f7fd6968b022eb8baea03579f3ab8ad4d4836156184e8e67ffdb65c25912f856",
+   "path": "evidence/L3-02/key_strings.json",
+   "bytes": 3859,
+   "description": ".rodata 关键字符串（版本/字节码/模块/快照/MVVM）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-395cccf14515",
+   "sha256": "395cccf14515752a9413b5e63769864af1935c39e0fd0563a13311de4849423e",
+   "path": "evidence/L3-02/parse_jsbin.py",
+   "bytes": 1795,
+   "description": "js.bin 头解析脚本（需先把 5 个文件放到 _bin/）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a2924a418130",
+   "sha256": "a2924a418130e6f930b1b4e7408c17860a8bef76de40384c6d4831fc50010bf7",
+   "path": "evidence/L3-02/refs_keyfuncs.json",
+   "bytes": 9856,
+   "description": "关键函数 .rodata 字符串引用（ADRP+ADD 解码）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ec2e22cbdfcf",
+   "sha256": "ec2e22cbdfcf0fa0a6425ad0a1c7eb7b42e61b825ea873ffb2d50b7dcfebd42d",
+   "path": "evidence/L3-02/revdeps_rootfs.json",
+   "bytes": 2084,
+   "description": "rootfs_x 全量 ELF 扫描：1069 ELF；DT_NEEDED 消费者 7 个",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e9c9b47e465e",
+   "sha256": "e9c9b47e465e8a79f1bd115c7614695a0cac5b07853bab0543766228a0dec66d",
+   "path": "evidence/L3-02/revdeps_scan.py",
+   "bytes": 1702,
+   "description": "服务器端 rootfs_x DT_NEEDED 扫描脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-451673727459",
+   "sha256": "451673727459ebf0ca7f8662066f39c0ed8d6fbc70ecc42b98de30567eafae37",
+   "path": "evidence/L3-02/strings_rodata_all.txt",
+   "bytes": 42379,
+   "description": ".rodata 全部 >=4 字节可打印串 1788 条",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f08f4590e5a9",
+   "sha256": "f08f4590e5a9963effe5746df52893459e729ec14c5a2dd6180fb9194f12673e",
+   "path": "evidence/L3-02/upstream_diff.json",
+   "bytes": 10030,
+   "description": "对比上游 Bellard QuickJS 固定提交 8900766（2020-07-05）源码标识符：401 导出中 319 存在 / 82 不存在",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-cffb0d02ff51",
+   "sha256": "cffb0d02ff51675cadff0f450018942459063ec6e70614f9d5b5f23e728f8d45",
+   "path": "evidence/L3-02/verify_report.json",
+   "bytes": 1190,
+   "description": "复算总表（dynsym/导出/分组/NEEDED）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ],
+ "missing_described": []
+}

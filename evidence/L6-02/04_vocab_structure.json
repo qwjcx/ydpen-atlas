@@ -1,0 +1,188 @@
+{
+ "en.vocab.bin": {
+  "file": "en.vocab.bin",
+  "size": 1859622,
+  "sha256": "e4dc58cd466e2fd1955e30274b4c92d5c4a506e0495deb69064e54104a325a6d",
+  "header16_hex": "88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00",
+  "tags_in_header": [
+   "vocab.id2word",
+   "vocab.word2id",
+   "map<str, pair<int,int>>",
+   "vec<str>",
+   "vec< pair<int,int>>"
+  ],
+  "offsets_array": {
+   "start": 262,
+   "entries": 76296,
+   "first8": [
+    0,
+    5,
+    10,
+    15,
+    18,
+    19,
+    22,
+    25
+   ],
+   "last8": [
+    471708,
+    471725,
+    471742,
+    471759,
+    471776,
+    471793,
+    471810,
+    471827
+   ],
+   "strictly_nondecreasing": true,
+   "violations": 0
+  },
+  "id2word_blob": {
+   "start": 305446,
+   "end": 777273,
+   "length": 471827
+  },
+  "first_tokens": [
+   "",
+   "<BOS>",
+   "<pad>",
+   "<EOS>",
+   "UNK",
+   ",",
+   "的",
+   "the",
+   ".",
+   "。",
+   "of",
+   "and",
+   "to",
+   "a"
+  ],
+  "last_tokens": [
+   "",
+   "[unused_word0120]",
+   "[unused_word0121]",
+   "[unused_word0122]",
+   "[unused_word0123]",
+   "[unused_word0124]",
+   "[unused_word0125]",
+   "[unused_word0126]"
+  ]
+ },
+ "truecase.vocab.bin": {
+  "file": "truecase.vocab.bin",
+  "size": 6714,
+  "sha256": "8f08820984a128dccea16387b710a557486417eade895bc24db37a9ba6e97c7d",
+  "header16_hex": "88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00",
+  "tags_in_header": [
+   "vocab.id2word",
+   "vocab.word2id",
+   "map<str, pair<int,int>>",
+   "vec<str>",
+   "vec< pair<int,int>>"
+  ],
+  "offsets_array": {
+   "start": 262,
+   "entries": 144,
+   "first8": [
+    0,
+    5,
+    10,
+    15,
+    18,
+    20,
+    22,
+    24
+   ],
+   "last8": [
+    2166,
+    2183,
+    2200,
+    2217,
+    2234,
+    2251,
+    2268,
+    2285
+   ],
+   "strictly_nondecreasing": true,
+   "violations": 0
+  },
+  "id2word_blob": {
+   "start": 838,
+   "end": 3123,
+   "length": 2285
+  },
+  "first_tokens": [
+   "",
+   "<BOS>",
+   "<pad>",
+   "<EOS>",
+   "UNK",
+   "AL",
+   "PU",
+   "FU",
+   "AU",
+   "OT",
+   "madeupword0000",
+   "madeupword0001",
+   "madeupword0002",
+   "madeupword0003"
+  ],
+  "last_tokens": [
+   "",
+   "[unused_word0120]",
+   "[unused_word0121]",
+   "[unused_word0122]",
+   "[unused_word0123]",
+   "[unused_word0124]",
+   "[unused_word0125]",
+   "[unused_word0126]"
+  ]
+ },
+ "cnen.codec.bin": {
+  "file": "cnen.codec.bin",
+  "size": 1195957,
+  "sha256": "e340e583ea9aea0959eb056aaa4ad5ee4d4cd94a825c18367755b53904edccb8",
+  "header16_hex": "88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00",
+  "tags_in_header": [
+   "bpe_codecs",
+   "meta_map",
+   "map<str, pair<int,int>>",
+   "map<str,int>",
+   "vec<str>",
+   "vec< pair<int,int>>"
+  ],
+  "u32_at_298": 64000,
+  "offsets_array": {
+   "start": 302,
+   "entries": 64000,
+   "first8": [
+    0,
+    3,
+    10,
+    17,
+    24,
+    31,
+    38,
+    46
+   ],
+   "last8": [
+    683387,
+    683398,
+    683405,
+    683416,
+    683427,
+    683438,
+    683449,
+    683460
+   ],
+   "strictly_nondecreasing": true,
+   "violations": 0
+  },
+  "first_ascii_blob": {
+   "start": 256302,
+   "end": 634349
+  },
+  "scope_note": "偏移表覆盖范围大于首个 ASCII 串区，第二段用途未解码"
+ }
+}

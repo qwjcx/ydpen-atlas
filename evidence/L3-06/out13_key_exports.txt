@@ -1,0 +1,33 @@
+==== libsndfile.so.1.0.31 defined 41
+  ^sf_wchar                                  0  
+==== libmad.so.0.2.1 defined 46
+  ^mad_version                               1  mad_version
+==== libmpg123.so.0.44.12 defined 115
+  ^mpg123_strerror$                          1  mpg123_strerror
+==== libmp3lame.so.0.0.0 defined 233
+  ^lame_get_version$                         1  lame_get_version
+==== libspeex.so.1.5.1 defined 57
+  ^speex_uwb_mode$                           1  speex_uwb_mode
+==== libopus.so.0.8.0 defined 67
+  ^opus_get_version_string$                  1  opus_get_version_string
+==== libFLAC.so.8.3.0 defined 291
+  ^FLAC__format_                            10  FLAC__format_blocksize_is_subset FLAC__format_cuesheet_is_legal FLAC__format_picture_is_legal FLAC__format_sample_rate_is_subset FLAC__format_sample_rate_is_valid FLAC__format_seektable_is_legal FLAC__format_seektable_sort FLAC__format_vorbiscomment_entry_is_legal FLAC__format_vorbiscomment_entry_name_is_legal FLAC__format_vorbiscomment_entry_value_is_legal
+==== libvorbisfile.so.3.3.8 defined 36
+  ^ov_                                      36  ov_bitrate ov_bitrate_instant ov_clear ov_comment ov_crosslap ov_fopen ov_halfrate ov_halfrate_p ov_info ov_open ov_open_callbacks ov_pcm_seek ov_pcm_seek_lap ov_pcm_seek_page ov_pcm_seek_page_lap ov_pcm_tell ov_pcm_total ov_raw_seek ov_raw_seek_lap ov_raw_tell ov_raw_total ov_read ov_read_filter ov_read_float ov_seekable ov_serialnumber ov_streams ov_test ov_test_callbacks ov_test_open
+==== libfaad.so.2.0.0 defined 13
+  ^NeAACDec                                 13  NeAACDecAudioSpecificConfig NeAACDecClose NeAACDecDecode NeAACDecDecode2 NeAACDecGetCapabilities NeAACDecGetCurrentConfiguration NeAACDecGetErrorMessage NeAACDecGetVersion NeAACDecInit NeAACDecInit2 NeAACDecOpen NeAACDecPostSeekReset NeAACDecSetConfiguration
+==== libsbc.so.1.3.0 defined 18
+  ^sbc_                                     14  sbc_decode sbc_encode sbc_finish sbc_get_codesize sbc_get_frame_duration sbc_get_frame_length sbc_get_implementation_info sbc_init sbc_init_a2dp sbc_init_msbc sbc_parse sbc_reinit sbc_reinit_a2dp sbc_reinit_msbc
+==== libsox.so.3.0.0 defined 96
+  ^sox_                                     51  sox_add_effect sox_append_comment sox_append_comments sox_basename sox_close sox_copy_comments sox_create_effect sox_create_effects_chain sox_delete_comments sox_delete_effect sox_delete_effect_last sox_delete_effects sox_delete_effects_chain sox_effect_options sox_effects_clips sox_find_comment sox_find_effect sox_find_format sox_flow_effects sox_format_init sox_format_quit sox_format_supports_encoding sox_get_effect_fns sox_get_effects_globals sox_get_encodings_info sox_get_format_fns sox_get_globals sox_init sox_init_encodinginfo sox_is_playlist
+==== libavcodec.so.58.134.100 defined 241
+  ^av_                                     127  av_ac3_parse_header av_adts_header_parse av_bitstream_filter_close av_bitstream_filter_filter av_bitstream_filter_init av_bitstream_filter_next av_bsf_alloc av_bsf_flush av_bsf_free av_bsf_get_by_name av_bsf_get_class av_bsf_get_null_filter av_bsf_init av_bsf_iterate av_bsf_list_alloc av_bsf_list_append av_bsf_list_append2 av_bsf_list_finalize av_bsf_list_free av_bsf_list_parse_str av_bsf_next av_bsf_receive_packet av_bsf_send_packet av_codec_ffversion av_codec_get_chroma_intra_matrix av_codec_get_codec_descriptor av_codec_get_codec_properties av_codec_get_lowres av_codec_get_max_lowres av_codec_get_pkt_timebase
+==== libavformat.so.58.76.100 defined 177
+  ^av_                                      83  av_add_index_entry av_append_packet av_apply_bitstream_filters av_codec_get_id av_codec_get_tag av_codec_get_tag2 av_demuxer_iterate av_demuxer_open av_dump_format av_filename_number_test av_find_best_stream av_find_default_stream_index av_find_input_format av_find_program_from_stream av_fmt_ctx_get_duration_estimation_method av_format_ffversion av_format_get_audio_codec av_format_get_control_message_cb av_format_get_data_codec av_format_get_metadata_header_padding av_format_get_opaque av_format_get_open_cb av_format_get_probe_score av_format_get_subtitle_codec av_format_get_video_codec av_format_inject_global_side_data av_format_set_audio_codec av_format_set_control_message_cb av_format_set_data_codec av_format_set_metadata_header_padding
+==== libswresample.so.3.9.100 defined 24
+  ^swr_                                     20  swr_alloc swr_alloc_set_opts swr_build_matrix swr_close swr_config_frame swr_convert swr_convert_frame swr_drop_output swr_ffversion swr_free swr_get_class swr_get_delay swr_get_out_samples swr_init swr_inject_silence swr_is_initialized swr_next_pts swr_set_channel_mapping swr_set_compensation swr_set_matrix
+==== libavutil.so.56.70.100 defined 553
+  ^av_                                     531  av_add_i av_add_q av_add_stable av_adler32_update av_aes_alloc av_aes_crypt av_aes_ctr_alloc av_aes_ctr_crypt av_aes_ctr_free av_aes_ctr_get_iv av_aes_ctr_increment_iv av_aes_ctr_init av_aes_ctr_set_full_iv av_aes_ctr_set_iv av_aes_ctr_set_random_iv av_aes_init av_aes_size av_append_path_component av_asprintf av_assert0_fpu av_audio_fifo_alloc av_audio_fifo_drain av_audio_fifo_free av_audio_fifo_peek av_audio_fifo_peek_at av_audio_fifo_read av_audio_fifo_realloc av_audio_fifo_reset av_audio_fifo_size av_audio_fifo_space
+==== librockaa.so defined 149
+  ^snd_                                      6  snd_utils_close_dev_node snd_utils_get_int snd_utils_get_node_type snd_utils_get_str snd_utils_open_mixer snd_utils_open_pcm
+=== soundplayer YDALCOMMONAPI symbols (count 32)

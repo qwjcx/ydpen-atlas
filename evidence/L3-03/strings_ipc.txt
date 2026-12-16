@@ -1,0 +1,115 @@
+## libyddal_adapter.so (1 unique matches)
+sem_open
+## libyddal_base_ipc.so (60 unique matches)
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivate10semaphorePEi
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivate10semaphoreVEi
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivate5writeEPKv
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivate4readEPv
+_ZN11YDALBASEAPI9YShmAsync5writeEPKv
+_ZN11YDALBASEAPI9YShmAsync4readEPv
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivateD2Ev
+shmdt
+shmctl
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivateD1Ev
+_ZN11YDALBASEAPI9YShmAsyncD2Ev
+_ZN11YDALBASEAPI9YShmAsyncD1Ev
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivateC2Eii
+shmget
+shmat
+_ZN11YDALBASEAPI8Internal16YShmAsyncPrivateC1Eii
+_ZN11YDALBASEAPI9YShmAsyncC2Eii
+_ZN11YDALBASEAPI9YShmAsyncC1Eii
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivate10semaphorePEP5sem_ti
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivate13cdcMonoTimeUsEv
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivate12semTimedWaitEP5sem_tl
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivate10semaphoreVEP5sem_t
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivateD2Ev
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivateD1Ev
+_ZN11YDALBASEAPI8YShmSyncD2Ev
+_ZN11YDALBASEAPI8YShmSyncD1Ev
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivateC2EPKcii
+sem_open
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivateC1EPKcii
+_ZN11YDALBASEAPI8YShmSyncC2EPKcii
+_ZN11YDALBASEAPI8YShmSyncC1EPKcii
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivate4readEPv
+_ZN11YDALBASEAPI8YShmSync4readEPv
+_ZN11YDALBASEAPI8Internal15YShmSyncPrivate5writeEPKv
+_ZN11YDALBASEAPI8YShmSync5writeEPKv
+~YShmAsyncPrivate
+<build-path-redacted>
+DALShmSync
+YShmAsyncPrivate::~YShmAsyncPrivate()
+~YShmAsync
+YShmAsync::~YShmAsync()
+"YShmAsyncPrivate create begin"
+YShmAsyncPrivate::YShmAsyncPrivate shmid : 
+YShmAsyncPrivate::YShmAsyncPrivate create len : 
+<build-path-redacted>
+YShmSyncPrivate::semaphoreV sem value : 
+~YShmSyncPrivate
+YShmSyncPrivate::~YShmSyncPrivate()
+~YShmSync
+YShmSync::~YShmSync()
+YShmSyncPrivate::YShmSyncPrivate shmid : 
+YShmSyncPrivate::YShmSyncPrivate create len : 
+m_shm->semWrite == SEM_FAILED
+YShmSyncPrivate::YShmSyncPrivate semWrite value : 
+m_shm->semRead == SEM_FAILED
+YShmSyncPrivate::YShmSyncPrivate semRead value : 
+YShmSyncPrivate::read lock begin
+YShmSyncPrivate::read : 
+YShmSyncPrivate::write lock begin
+YShmSyncPrivate::write : 
+## libyddal_business_core.so (4 unique matches)
+sem_open
+sem_open failed
+run===end===sem_close==sem_open==before
+run===end===sem_close==sem_open==after
+## libyddal_common_soundplayer.so (16 unique matches)
+_ZN13YDALCOMMONAPI12WriteShmTaskD2Ev
+_ZTVN13YDALCOMMONAPI12WriteShmTaskE
+_ZN13YDALCOMMONAPI12WriteShmTaskD1Ev
+_ZN13YDALCOMMONAPI12WriteShmTaskD0Ev
+_ZN11YDALBASEAPI8YShmSyncC1EPKcii
+_ZN13YDALCOMMONAPI12WriteShmTaskC2ERKNS0_7MsgTypeEPKcmPci
+_ZN13YDALCOMMONAPI12WriteShmTaskC1ERKNS0_7MsgTypeEPKcmPci
+_ZN11YDALBASEAPI8YShmSync5writeEPKv
+_ZN13YDALCOMMONAPI12WriteShmTask3runEv
+_ZTSN13YDALCOMMONAPI12WriteShmTaskE
+_ZTIN13YDALCOMMONAPI12WriteShmTaskE
+WriteShmTask
+@@@ === WriteShmTask, invalid len:
+@@@ === WriteShmTask, invalid paramLen:
+WriteShmTask::run() MsgType_Tts : 
+N13YDALCOMMONAPI12WriteShmTaskE
+## libyddal_common_soundrecord.so (11 unique matches)
+_ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate8writeShmEPcmb
+_ZN11YDALBASEAPI8YShmSync5writeEPKv
+_ZN11YDALBASEAPI8YShmSync4readEPv
+_ZN11YDALBASEAPI8YShmSyncC1EPKcii
+writeShm
+@@@ YSoundRecordInterfacePrivate::writeShm len 
+YSoundRecordInterfacePrivate::writeShm  start
+YSoundRecordInterfacePrivate::writeShm  failed
+YSoundRecordInterfacePrivate::writeShm  end
+/userdata/shm/SoundRecord2Miniapp
+/userdata/shm/Miniapp2SoundRecord
+## libydhal_base.so (8 unique matches)
+shmget
+shmat
+shmdt
+shm not init
+shmat error[%s]
+shmget error[%s]
+shm_handle is NULL
+ shmdt detach error
+## libydhal_comm.so (5 unique matches)
+sem_open
+shmget
+shmat
+shmdt
+shmget error[%s]
+## libydhal_devices.so (2 unique matches)
+sem_open
+sem_open camera_reinit failed

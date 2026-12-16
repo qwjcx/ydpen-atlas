@@ -1,0 +1,102 @@
+{
+  "bucket": "L8-04",
+  "title": "攻击面矩阵",
+  "rubric": "F",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "L8-04 manifest v1",
+  "note": "E-<sha256[:12]> 指向 evidence/L8-04/ 下的公开脱敏加工产物；矩阵为既有 Tier 1 证据的综合派生，不含 Tier 0 原始物，不含可用凭据与利用步骤。",
+  "updated_at": "2026-12-16",
+  "artifacts": [
+    {
+      "alias": "L8-04#1",
+      "id": "E-d782b3b4171d",
+      "path": "evidence/L8-04/matrix_rows.json",
+      "sha256": "d782b3b4171d6a9c1482d36320a233aa0aa8177a12399d115e3a64120e540a3a",
+      "bytes": 28355,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "curated 32-row attack-surface matrix (entry/prereq/auth/CIA/evidence/mitigation/confidence); no exploitation steps."
+    },
+    {
+      "alias": "L8-04#2",
+      "id": "E-5ca8515d4b9e",
+      "path": "evidence/L8-04/build_matrix.mjs",
+      "sha256": "5ca8515d4b9e4ea384b266242b8e62ba0294167cba91f08798e7a1e11b3540bb",
+      "bytes": 8804,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "builder: validates rows, crosschecks 41 numbers.json keys, parses L2-04 listening sockets, aggregates L5-00 JSAPI usage; writes TSV/summary/listeners."
+    },
+    {
+      "alias": "L8-04#3",
+      "id": "E-ff7e7f0126cd",
+      "path": "evidence/L8-04/attack_surface_matrix.tsv",
+      "sha256": "ff7e7f0126cdc7eeb0101d4dec4bc633ca76a3478de4f896751e74ca411e6468",
+      "bytes": 20780,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "32-row matrix TSV (id, layer, entry, prereq, auth, impact_cia, impact, evidence, mitigation, confidence)."
+    },
+    {
+      "alias": "L8-04#4",
+      "id": "E-0c4ca0cdaba0",
+      "path": "evidence/L8-04/matrix_summary.json",
+      "sha256": "0c4ca0cdaba0957a4a62a217a84d256c235e3192adb0cbc3180d7a1191b0186c",
+      "bytes": 8511,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "derived summary: row counts by layer/confidence, listener stats, numbers.json crosscheck, sensitive JSAPI usage, switch and amr metadata."
+    },
+    {
+      "alias": "L8-04#5",
+      "id": "E-718adb4b59b6",
+      "path": "evidence/L8-04/listeners_proc_net.txt",
+      "sha256": "718adb4b59b6dc3045d0ea9ee1cc589cb0c4bcf04693669cbc0a61bda7197182",
+      "bytes": 1135,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "decoded listening sockets from L2-04 sockets capture (5 TCP + 3 UDP) with inode, uid, origin and owner; no peer addresses."
+    },
+    {
+      "alias": "L8-04#6",
+      "id": "E-f930a180a288",
+      "path": "evidence/L8-04/notes.md",
+      "sha256": "f930a180a288e97d1029f9b59952c617fdc067b7fa0f3e49bd47967b6253e75a",
+      "bytes": 6891,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "method, sources, replay commands, redaction, limitations, boundary with L8-01/02/03/05, summary numbers."
+    },
+    {
+      "alias": "L8-04#7",
+      "id": "E-edae1c3f2e8e",
+      "path": "evidence/L8-04/make_manifest.mjs",
+      "sha256": "edae1c3f2e8e8b9e426f682a0ec04913a332330d1fc931bbb7291278a9bf8c4b",
+      "bytes": 2547,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "manifest generator: sha256/E-id for evidence/L8-04 artifacts (manifest.json itself not listed)."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+# L1-05 / 07 miniapp-dbg.socket（recorded，SNAP-2026-12-15）
+
+[1] 运行态（L2-04/10_probe.txt SOCKET_MODES 摘录）
+  srwxr-xr-x 1 root root  0 Dec 15 21:15 /var/run/miniapp-dbg.socket
+
+[2] L2-04/02_sockets.txt（/proc/net/unix 与 socket 列表）
+  000000008897d246: 00000002 00000000 00010000 0001 01  2671 /var/run/miniapp-dbg.socket
+  srwxr-xr-x  1 root root   0 Dec 15 21:15 miniapp-dbg.socket
+
+[3] L2-04/09_timeline_sockets.txt 66–72（持有进程：PID 214 /usr/bin/miniapp）
+PID 214 /usr/bin/miniapp
+    sock inode 13905 fds 75
+    sock tcp-listen:00000000:245B fds 61
+    sock unix:(anon) fds 10,62
+    sock unix:/var/run/miniapp-dbg.socket fds 73
+    dev ['/dev/dri/card0', '/dev/dri/card1', '/dev/input/event0', '/dev/input/event2', '/dev/input/event3', '/dev/input/event4', '/dev/null', '/dev/urandom']
+    file ['/dmabuf:', '/tmp/zlog_miniapp.lock', '/userdata/applog/DictPen_20261215_211552.log', '/userdisk/database/parentcontrol.db', '/userdisk/database/studytimespan.db']
+
+[4] 客户端：/usr/bin/miniapp_cli 字符串（AF_LOCAL/SOCK_STREAM → /var/run/miniapp-dbg.socket）
+771 GLIBC_2.34
+   10c4 `B@9@
+   23a0 Error socket(AF_LOCAL, SOCK_STREAM, 0)
+   23c8 /var/run/miniapp-dbg.socket
+   23e8 Error connect
+   23f8 Error send -1
+   2408 Error resp NULL
+   2420 %s%s
+   2428 Error strlen(response) <= 0
+   2448 HTTP/1.1
+
+[5] 服务端：/usr/lib/libfalcon.so 字符串（socket/bind/listen + HTTP 请求解析）
+8b7c38 parse json failed, param: 
+ 8b7c58 , error: 
+ 8b7c70 *ZN9UrlRouter5routeEP11HttpRequestEUlvE_
+ 8b7ca0 socket failed %s
+ 8b7cb8 /var/run/miniapp-dbg.socket
+ 8b7cd8 socket exists %d, %s
+ 8b7cf0 bind failed %d
+ 8b7d00 listen() error %d
+ 8b7d18 prot: %s
+ 8b7d28 method: %s
+ 8b7d38 uri: %s
+ 8b7d48 qs: %s
+ 8b7d58 %s : %s
+
+[6] miniapp_cli 用法（strings 摘录）
+Usage:
+	miniapp_cli memoryApp
+		-- show process memory usage.
+	miniapp_cli trimImageCache
+		-- trim image memory cache.
+	miniapp_cli debugApp {appid}
+		-- set debug app (for memoryUsage/memoryUsageGC/dumpMemory & devtool).
+	miniapp_cli debugService {appid}
+		-- set debug app (for memoryUsage/memoryUsageGC/dumpMemory & devtool).
+	miniapp_cli memoryUsage
+		-- show QuickJS memory usage.
+	miniapp_cli memoryUsageGC
+		-- show QuickJS memory usage after GC.
+	miniapp_cli dumpMemory
+		-- dump QuickJS memory to /tmp/httpdump.snapshot.
+	miniapp_cli install {amrPath}
+		-- install the amr.
+	miniapp_cli uninstall {appid}
+		-- uninstall the amr.
+	miniapp_cli start {appId} --{page}
+		-- start the app.
+	miniapp_cli startService {appId} {service}
+		-- start app service.
+	miniapp_cli capture {path}
+		-- capture the screen.
+	miniapp_cli captureFB {path}
+		-- capture the fbdev.
+	miniapp_cli beginMonkey
+		-- begin monkey test if enabled.
+	miniapp_cli stopMonkey
+		-- stop monkey test.
+	miniapp_cli injectKey {keyCode}
+		-- inject key event.
+	miniapp_cli setRenderConfig {key} {value}
+		-- setRenderConfig.
+memoryApp
+MemoryApp:
+trimImageCache
+trimImageCache:
+{"appID":""}
+
+[7] 备注
+- miniapp 进程（PID 214）fd 73 绑定 /var/run/miniapp-dbg.socket，权限 0755，root:root。
+- libfalcon.so 内含 bind/listen 及 HTTP 解析字符串，miniapp_cli 内含 connect/send；据此推断该 socket 为 falcon 托管的本地调试/管理接口（未验证握手协议与鉴权）。

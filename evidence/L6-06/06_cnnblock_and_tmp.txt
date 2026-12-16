@@ -1,0 +1,29 @@
+L6-06 · cnnblock（ncnn 额外 CNN）与 scaling_frequency.sh.tmp
+
+一、cnnblock/model.param（401 B，sha256 1e7b818d87ec1ebce130f03c104277c83af326598747434beccbfc803588678b）
+原文：
+7767517
+5 5
+Input            input                    0 1 input
+Convolution      Conv_0                   1 1 input 5 0=256 1=3 11=3 2=1 12=1 3=2 13=2 4=0 14=0 15=0 16=0 5=1 6=2304
+ReLU             Relu_1                   1 1 5 6
+Convolution      Conv_2                   1 1 6 7 0=256 1=3 11=3 2=1 12=1 3=2 13=2 4=0 14=0 15=0 16=0 5=1 6=589824
+ReLU             Relu_3                   1 1 7 output
+
+- ncnn param 头：magic 7767517；layer_count=5，blob_count=5。
+- 图结构：Input(input) → Convolution Conv_0（0=256 out ch；1/11=3×3 kernel；3/13=2,2 stride；2/12=1,1 dilation；4/14=0 pad；5=1 bias；6=2304 weight_data_size）→ ReLU(5→6) → Convolution Conv_2（同理，6=589824）→ ReLU(7→output)。
+- 两段卷积的 weight_data_size 2304=256×1×3×3、589824=256×256×3×3，故该块把 1 通道输入逐级 256 通道卷积，两次 stride=2。
+
+二、cnnblock/model.model（2,370,568 B，sha256 2bd6bbb1f2215fb0ca25ba21ea3346dffdd287497fbe8b7f320a3b5aa9f6c048）
+- 首 16 字节 hex：00000000 b596ecbb 5149fcbb 546957bb（offset 0 为 4 B 0x00000000）。
+- 与 oem/YoudaoDictPen/output/asr/cnnblock/model.model 字节级相同（sha256/md5 52a4f2f9e1ef81287024803a00beccbe 全等）；model.param 亦与 asr/cnnblock 相同（md5 7dded648b39066a0c2d79c9bdf66deb4）。
+- 依 L6-03 §6（同哈希文件、已与 asr/cnn.onnx initializer 逐字节比对）：文件 = 4 B flags(0) + Conv_0 权重 9,216 B + bias 1,024 B + 4 B 零填充 + Conv_2 权重 2,359,296 B + bias 1,024 B = 592,640 个 f32（2,370,560 B）+ 8 B = 2,370,568 B。本卡只复核哈希/大小，不重复解包。
+- conf.json encoder_extra_cnn_model_rootdir = cnnblock，encoder_use_extra_cnn_model=true；libvhumanoffline.so 含字符串 model.model / model.param / LoadNcnnModel: load {} / load_ncnn_model.status = {} / success load model。
+
+三、scaling_frequency.sh.tmp（9,286 B，sha256 a2fc3226d2e7db8f26f1ea3a04c42fa257c4d445ea035a35eb1a4c5c81cb3cd3）
+- 282 行 shell 脚本；文件模式 0644；首行空行，随后 chip_name=0 / freq_set_status=0。
+- 函数 usage() 打印 "USAGE: ./fixed_frequency.sh -c {chip_name} [-h]"。
+- 支持分支（行号）：rv1126(61)、rv1109(66)、rk1808(71)、rk3399pro(77)、rk3562(82)、rk3566(90)、rk3568(95)、rk3588(100)、rv1106(105)、rv1103(110)；含 rk3562 2 处（第 82、251 行）。
+- 作用：按芯片设置 CPU/NPU/DDR 频率（字面读出的脚本意图）。
+- conf.json 未引用 scaling_frequency / scaling_frequency.sh.tmp；libvhumanoffline.so 字符串出现 "scaling_frequency.sh" 1 次，未出现 ".tmp" 形式；另见 "sh %s -c rk3562"。
+- 推断：.tmp 为打包/部署遗留物；库所引用的 scaling_frequency.sh 与本目录现存文件名不一致，其运行期是否被调用/改名【未知】。

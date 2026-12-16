@@ -1,0 +1,261 @@
+{
+ "libyocr.so": {
+  "soname": "libyocr.so",
+  "defined_symbols_total": 1728,
+  "needed_by": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "mentions": [
+   [
+    "etc/miniapp/jsapis/libjsapi_export_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyocr.so",
+    "string-only"
+   ]
+  ],
+  "needed_consumer_count": 4
+ },
+ "libytts.so": {
+  "soname": "libytts.so",
+  "defined_symbols_total": 10,
+  "needed_by": [
+   "oem/YoudaoDictPen/output/SoundPlayer"
+  ],
+  "mentions": [
+   [
+    "oem/YoudaoDictPen/output/SoundPlayer",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libytts.so",
+    "string-only"
+   ]
+  ],
+  "needed_consumer_count": 1
+ },
+ "libyasr2.so": {
+  "soname": "libyasr2.so",
+  "defined_symbols_total": 13414,
+  "needed_by": [
+   "oem/YoudaoDictPen/output/SoundRecord"
+  ],
+  "mentions": [
+   [
+    "oem/YoudaoDictPen/output/SoundRecord",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyasr2.so",
+    "string-only"
+   ]
+  ],
+  "needed_consumer_count": 1
+ },
+ "libmini-nmt.so": {
+  "soname": "libmini-nmt.so",
+  "defined_symbols_total": 14,
+  "needed_by": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "mentions": [
+   [
+    "etc/miniapp/jsapis/libjsapi_export_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libmini-nmt.so",
+    "string-only"
+   ]
+  ],
+  "needed_consumer_count": 5
+ },
+ "libqwen2translate.so": {
+  "soname": "libqwen2translate.so",
+  "defined_symbols_total": 427,
+  "needed_by": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "mentions": [
+   [
+    "etc/miniapp/jsapis/libjsapi_export_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+    "string-only"
+   ]
+  ],
+  "needed_consumer_count": 5
+ },
+ "libmini-llm.so": {
+  "soname": "libmini-llm.so",
+  "defined_symbols_total": 891,
+  "needed_by": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "mentions": [
+   [
+    "etc/miniapp/jsapis/libjsapi_export_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libmini-llm.so",
+    "string-only"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+    "NEEDED"
+   ]
+  ],
+  "needed_consumer_count": 6
+ },
+ "libvhumanoffline.so": {
+  "soname": "libvhumanoffline.so",
+  "defined_symbols_total": 16,
+  "needed_by": [
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "mentions": [
+   [
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "string-only"
+   ]
+  ],
+  "needed_consumer_count": 1
+ },
+ "libfuzzy_search.so": {
+  "soname": "libfuzzy_search.so",
+  "defined_symbols_total": 120,
+  "needed_by": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/YoudaoDictPen/output/libs/libyddal_adapter.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_base_dict.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "mentions": [
+   [
+    "etc/miniapp/jsapis/libjsapi_export_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/SoundPlayer",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/SoundRecord",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_base_dict.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libfuzzy_search.so",
+    "string-only"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_adapter.so",
+    "NEEDED"
+   ],
+   [
+    "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "NEEDED"
+   ]
+  ],
+  "needed_consumer_count": 8
+ }
+}

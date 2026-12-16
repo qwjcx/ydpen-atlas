@@ -1,0 +1,942 @@
+===== usr/lib/libydubus_sender.so
+--- strings(>=4) ---
+  "EH8%
+  __gmon_start__
+  _ITM_deregisterTMCloneTable
+  _ITM_registerTMCloneTable
+  __cxa_finalize
+  isRunning
+  char_map_flag
+  ydubus_sender_init
+  ydubus_sender_deinit
+  malloc
+  strlen
+  free
+  sprintf
+  youdao_console_run
+  ydubus_sender_send_event
+  ydubus_sender_test
+  queue_create
+  pthread_mutex_init
+  sem_init
+  queue_push
+  pthread_mutex_lock
+  sem_post
+  pthread_mutex_unlock
+  queue_pop
+  __stack_chk_guard
+  clock_gettime
+  sem_timedwait
+  __errno_location
+  __stack_chk_fail
+  queue_destory
+  pthread_mutex_destroy
+  sem_destroy
+  libblobmsg_json.so
+  libubus.so
+  libubox.so
+  libydhal_base.so
+  libcjson.so.1
+  libc.so.6
+  ld-linux-aarch64.so.1
+  libydubus_sender.so
+  GLIBC_2.17
+  GLIBC_2.34
+  `"D9@
+   h`8
+   h`8
+  eq_drc_process.output.control
+  yd_bt_mgr.bt_device.list
+  yd_bt_mgr.bt_device.event
+  yd_bt_mgr.bt_device.status
+  yd_bt_mgr.bt_device.control
+  yd_net_mgr.network.control
+  yd_net_mgr.network.status
+  yd_net_mgr.network.list
+  yd_sender_event.test
+  yd_ota_mgr.control
+  yd_ota_mgr.status
+  yd_ota_dl.control
+  yd_dal_common.soundrecord.control
+  yd_dal_common.soundrecord.status
+  yd_dal_common.soundplayer.control
+  yd_dal_common.soundplayer.status
+  yd_screen_mgr.screen.status
+  yd_gsensor_mgr.gsensor_device.status
+  yd_capture_frame.status
+  yd_lps_mgr.control
+  yd_lps_mgr.notify
+  yd_lps_mgr.status
+  yd_alarm.rtc.status
+  yd_dal_common.control
+  yd_dal_common.status
+  yd_lte_mgr.control
+  yd_lte_mgr.status
+  yd_quectel_mgr.control
+  yd_quectel_mgr.status
+  yd_quectel_mgr.notify
+  yd_camera_3a.control
+  yd_camera_3a.status
+  malloc %s failed!
+  ubus send %s %s%c
+  cmd len over %d, ubus_cmd:%s
+  cmd len over %d, ubus_cmd_len:%d
+  .shstrtab
+  .gnu.hash
+  .dynsym
+  .dynstr
+  .gnu.version
+  .gnu.version_r
+  .rela.dyn
+  .rela.plt
+  .init
+  .text
+  .fini
+  .rodata
+  .eh_frame_hdr
+  .eh_frame
+  .init_array
+  .fini_array
+  .data.rel.ro
+  .dynamic
+  .got
+  .data
+  .bss
+--- func ydubus_sender_init @0x1170 size=20 (.dynsym)
+  1170: sub sp, sp, #0x10
+  1174: str x0, [sp, #8]
+  1178: mov w0, #0
+  117c: add sp, sp, #0x10
+  1180: ret 
+  1184: nop 
+  1188: ret 
+  118c: sub sp, sp, #0x20
+  1190: str x0, [sp, #0x18]
+  1194: str w1, [sp, #0x14]
+  1198: str x2, [sp, #8]
+  119c: nop 
+  11a0: add sp, sp, #0x20
+  11a4: ret 
+  11a8: sub sp, sp, #0x20
+  11ac: str x0, [sp, #8]
+--- func ydubus_sender_deinit @0x1184 size=8 (.dynsym)
+  1184: nop 
+  1188: ret 
+  118c: sub sp, sp, #0x20
+  1190: str x0, [sp, #0x18]
+  1194: str w1, [sp, #0x14]
+  1198: str x2, [sp, #8]
+  119c: nop 
+  11a0: add sp, sp, #0x20
+  11a4: ret 
+  11a8: sub sp, sp, #0x20
+  11ac: str x0, [sp, #8]
+  11b0: str w1, [sp, #4]
+  11b4: str wzr, [sp, #0x18]
+  11b8: mov w0, #1
+  11bc: str w0, [sp, #0x1c]
+  11c0: str wzr, [sp, #0x18]
+--- func ydubus_sender_send_event @0x14ac size=1320 (.dynsym)
+  14ac: stp x29, x30, [sp, #-0x30]!
+  14b0: mov x29, sp
+  14b4: str w0, [sp, #0x1c]
+  14b8: str x1, [sp, #0x10]
+  14bc: str xzr, [sp, #0x28]
+  14c0: ldr w0, [sp, #0x1c]
+  14c4: cmp w0, #0x3e8
+  14c8: b.eq #0x18fc
+  14cc: ldr w0, [sp, #0x1c]
+  14d0: cmp w0, #0x3e8
+  14d4: b.gt #0x19ac
+  14d8: ldr w0, [sp, #0x1c]
+  14dc: cmp w0, #0x10f
+  14e0: b.eq #0x199c
+  14e4: ldr w0, [sp, #0x1c]
+  14e8: cmp w0, #0x10f
+  14ec: b.gt #0x19ac
+  14f0: ldr w0, [sp, #0x1c]
+  14f4: cmp w0, #0x10e
+  14f8: b.eq #0x198c
+  14fc: ldr w0, [sp, #0x1c]
+  1500: cmp w0, #0x10e
+  1504: b.gt #0x19ac
+  1508: ldr w0, [sp, #0x1c]
+  150c: cmp w0, #0x106
+  1510: b.eq #0x197c
+  1514: ldr w0, [sp, #0x1c]
+  1518: cmp w0, #0x106
+  151c: b.gt #0x19ac
+  1520: ldr w0, [sp, #0x1c]
+  1524: cmp w0, #0x105
+  1528: b.eq #0x196c
+  152c: ldr w0, [sp, #0x1c]
+  1530: cmp w0, #0x105
+  1534: b.gt #0x19ac
+  1538: ldr w0, [sp, #0x1c]
+  153c: cmp w0, #0x104
+  1540: b.eq #0x195c
+  1544: ldr w0, [sp, #0x1c]
+  1548: cmp w0, #0x104
+  154c: b.gt #0x19ac
+  1550: ldr w0, [sp, #0x1c]
+  1554: cmp w0, #0xf1
+  1558: b.eq #0x194c
+  155c: ldr w0, [sp, #0x1c]
+  1560: cmp w0, #0xf1
+  1564: b.gt #0x19ac
+  1568: ldr w0, [sp, #0x1c]
+  156c: cmp w0, #0xf0
+  1570: b.eq #0x193c
+  1574: ldr w0, [sp, #0x1c]
+  1578: cmp w0, #0xf0
+  157c: b.gt #0x19ac
+  1580: ldr w0, [sp, #0x1c]
+  1584: cmp w0, #0xdd
+  1588: b.eq #0x192c
+  158c: ldr w0, [sp, #0x1c]
+  1590: cmp w0, #0xdd
+  1594: b.gt #0x19ac
+  1598: ldr w0, [sp, #0x1c]
+  159c: cmp w0, #0xdc
+  15a0: b.eq #0x191c
+  15a4: ldr w0, [sp, #0x1c]
+  15a8: cmp w0, #0xdc
+  15ac: b.gt #0x19ac
+  15b0: ldr w0, [sp, #0x1c]
+  15b4: cmp w0, #0xc8
+  15b8: b.eq #0x190c
+  15bc: ldr w0, [sp, #0x1c]
+  15c0: cmp w0, #0xc8
+  15c4: b.gt #0x19ac
+  15c8: ldr w0, [sp, #0x1c]
+  15cc: cmp w0, #0xb6
+  15d0: b.eq #0x18ec
+  15d4: ldr w0, [sp, #0x1c]
+  15d8: cmp w0, #0xb6
+  15dc: b.gt #0x19ac
+  15e0: ldr w0, [sp, #0x1c]
+  15e4: cmp w0, #0xb5
+  15e8: b.eq #0x18dc
+  15ec: ldr w0, [sp, #0x1c]
+  15f0: cmp w0, #0xb5
+  15f4: b.gt #0x19ac
+  15f8: ldr w0, [sp, #0x1c]
+  15fc: cmp w0, #0xb4
+  1600: b.eq #0x18cc
+  1604: ldr w0, [sp, #0x1c]
+  1608: cmp w0, #0xb4
+  160c: b.gt #0x19ac
+  1610: ldr w0, [sp, #0x1c]
+  1614: cmp w0, #0xa0
+  1618: b.eq #0x18bc
+  161c: ldr w0, [sp, #0x1c]
+  1620: cmp w0, #0xa0
+  1624: b.gt #0x19ac
+  1628: ldr w0, [sp, #0x1c]
+  162c: cmp w0, #0x8c
+  1630: b.eq #0x18ac
+  1634: ldr w0, [sp, #0x1c]
+  1638: cmp w0, #0x8c
+  163c: b.gt #0x19ac
+  1640: ldr w0, [sp, #0x1c]
+  1644: cmp w0, #0x78
+  1648: b.eq #0x189c
+  164c: ldr w0, [sp, #0x1c]
+  1650: cmp w0, #0x78
+  1654: b.gt #0x19ac
+  1658: ldr w0, [sp, #0x1c]
+  165c: cmp w0, #0x65
+  1660: b.eq #0x188c
+  1664: ldr w0, [sp, #0x1c]
+  1668: cmp w0, #0x65
+  166c: b.gt #0x19ac
+  1670: ldr w0, [sp, #0x1c]
+  1674: cmp w0, #0x64
+  1678: b.eq #0x187c
+  167c: ldr w0, [sp, #0x1c]
+  1680: cmp w0, #0x64
+  1684: b.gt #0x19ac
+  1688: ldr w0, [sp, #0x1c]
+  168c: cmp w0, #0x51
+  1690: b.eq #0x186c
+  1694: ldr w0, [sp, #0x1c]
+  1698: cmp w0, #0x51
+  169c: b.gt #0x19ac
+  16a0: ldr w0, [sp, #0x1c]
+  16a4: cmp w0, #0x50
+  16a8: b.eq #0x185c
+  16ac: ldr w0, [sp, #0x1c]
+  16b0: cmp w0, #0x50
+  16b4: b.gt #0x19ac
+  16b8: ldr w0, [sp, #0x1c]
+  16bc: cmp w0, #0x3e
+  16c0: b.eq #0x184c
+  16c4: ldr w0, [sp, #0x1c]
+  16c8: cmp w0, #0x3e
+  16cc: b.gt #0x19ac
+  16d0: ldr w0, [sp, #0x1c]
+  16d4: cmp w0, #0x3d
+  16d8: b.eq #0x183c
+  16dc: ldr w0, [sp, #0x1c]
+  16e0: cmp w0, #0x3d
+  16e4: b.gt #0x19ac
+  16e8: ldr w0, [sp, #0x1c]
+  16ec: cmp w0, #0x3c
+  16f0: b.eq #0x182c
+  16f4: ldr w0, [sp, #0x1c]
+  16f8: cmp w0, #0x3c
+  16fc: b.gt #0x19ac
+  1700: ldr w0, [sp, #0x1c]
+  1704: cmp w0, #0x2a
+  1708: b.eq #0x181c
+  170c: ldr w0, [sp, #0x1c]
+  1710: cmp w0, #0x2a
+  1714: b.gt #0x19ac
+  1718: ldr w0, [sp, #0x1c]
+  171c: cmp w0, #0x29
+  1720: b.eq #0x180c
+  1724: ldr w0, [sp, #0x1c]
+  1728: cmp w0, #0x29
+  172c: b.gt #0x19ac
+  1730: ldr w0, [sp, #0x1c]
+  1734: cmp w0, #0x28
+  1738: b.eq #0x17fc
+  173c: ldr w0, [sp, #0x1c]
+  1740: cmp w0, #0x28
+  1744: b.gt #0x19ac
+  1748: ldr w0, [sp, #0x1c]
+  174c: cmp w0, #0x17
+  1750: b.eq #0x17ec
+  1754: ldr w0, [sp, #0x1c]
+  1758: cmp w0, #0x17
+  175c: b.gt #0x19ac
+  1760: ldr w0, [sp, #0x1c]
+  1764: cmp w0, #0x16
+  1768: b.eq #0x17dc
+  176c: ldr w0, [sp, #0x1c]
+  1770: cmp w0, #0x16
+  1774: b.gt #0x19ac
+  1778: ldr w0, [sp, #0x1c]
+  177c: cmp w0, #0x15
+  1780: b.eq #0x17cc
+  1784: ldr w0, [sp, #0x1c]
+  1788: cmp w0, #0x15
+  178c: b.gt #0x19ac
+  1790: ldr w0, [sp, #0x1c]
+  1794: cmp w0, #0
+  1798: b.eq #0x17ac
+  179c: ldr w0, [sp, #0x1c]
+  17a0: cmp w0, #0x14
+  17a4: b.eq #0x17bc
+  17a8: b #0x19ac
+  17ac: adrp x0, #0x1000
+  17b0: add x0, x0, #0xe48
+  17b4: str x0, [sp, #0x28]
+  17b8: b #0x19b4
+  17bc: adrp x0, #0x1000
+  17c0: add x0, x0, #0xea8
+  17c4: str x0, [sp, #0x28]
+  17c8: b #0x19b4
+  17cc: adrp x0, #0x1000
+  17d0: add x0, x0, #0xe68
+  17d4: str x0, [sp, #0x28]
+  17d8: b #0x19b4
+  17dc: adrp x0, #0x1000
+  17e0: add x0, x0, #0xe88
+  17e4: str x0, [sp, #0x28]
+  17e8: b #0x19b4
+  17ec: adrp x0, #0x1000
+  17f0: add x0, x0, #0xec8
+  17f4: str x0, [sp, #0x28]
+  17f8: b #0x19b4
+  17fc: adrp x0, #0x1000
+  1800: add x0, x0, #0xee8
+  1804: str x0, [sp, #0x28]
+  1808: b #0x19b4
+  180c: adrp x0, #0x1000
+  1810: add x0, x0, #0xf08
+  1814: str x0, [sp, #0x28]
+  1818: b #0x19b4
+  181c: adrp x0, #0x1000
+  1820: add x0, x0, #0xf28
+  1824: str x0, [sp, #0x28]
+  1828: b #0x19b4
+  182c: adrp x0, #0x1000
+  1830: add x0, x0, #0xf58
+  1834: str x0, [sp, #0x28]
+  1838: b #0x19b4
+  183c: adrp x0, #0x1000
+  1840: add x0, x0, #0xf70
+  1844: str x0, [sp, #0x28]
+  1848: b #0x19b4
+  184c: adrp x0, #0x1000
+  1850: add x0, x0, #0xf88
+  1854: str x0, [sp, #0x28]
+  1858: b #0x19b4
+  185c: adrp x0, #0x1000
+  1860: add x0, x0, #0xfa0
+  1864: str x0, [sp, #0x28]
+  1868: b #0x19b4
+  186c: adrp x0, #0x1000
+  1870: add x0, x0, #0xfc8
+  1874: str x0, [sp, #0x28]
+  1878: b #0x19b4
+  187c: adrp x0, #0x1000
+  1880: add x0, x0, #0xff0
+  1884: str x0, [sp, #0x28]
+  1888: b #0x19b4
+  188c: adrp x0, #0x2000
+  1890: add x0, x0, #0x18
+  1894: str x0, [sp, #0x28]
+  1898: b #0x19b4
+  189c: adrp x0, #0x2000
+  18a0: add x0, x0, #0x40
+  18a4: str x0, [sp, #0x28]
+  18a8: b #0x19b4
+  18ac: adrp x0, #0x2000
+  18b0: add x0, x0, #0x60
+  18b4: str x0, [sp, #0x28]
+  18b8: b #0x19b4
+  18bc: adrp x0, #0x2000
+  18c0: add x0, x0, #0x88
+  18c4: str x0, [sp, #0x28]
+  18c8: b #0x19b4
+  18cc: adrp x0, #0x2000
+  18d0: add x0, x0, #0xa0
+  18d4: str x0, [sp, #0x28]
+  18d8: b #0x19b4
+  18dc: adrp x0, #0x2000
+  18e0: add x0, x0, #0xb8
+  18e4: str x0, [sp, #0x28]
+  18e8: b #0x19b4
+  18ec: adrp x0, #0x2000
+  18f0: add x0, x0, #0xd0
+  18f4: str x0, [sp, #0x28]
+  18f8: b #0x19b4
+  18fc: adrp x0, #0x1000
+  1900: add x0, x0, #0xf40
+  1904: str x0, [sp, #0x28]
+  1908: b #0x19b4
+  190c: adrp x0, #0x2000
+  1910: add x0, x0, #0xe8
+  1914: str x0, [sp, #0x28]
+  1918: b #0x19b4
+  191c: adrp x0, #0x2000
+  1920: add x0, x0, #0x100
+  1924: str x0, [sp, #0x28]
+  1928: b #0x19b4
+  192c: adrp x0, #0x2000
+  1930: add x0, x0, #0x118
+  1934: str x0, [sp, #0x28]
+  1938: b #0x19b4
+  193c: adrp x0, #0x2000
+  1940: add x0, x0, #0x130
+  1944: str x0, [sp, #0x28]
+  1948: b #0x19b4
+  194c: adrp x0, #0x2000
+  1950: add x0, x0, #0x148
+  1954: str x0, [sp, #0x28]
+  1958: b #0x19b4
+  195c: adrp x0, #0x2000
+  1960: add x0, x0, #0x160
+  1964: str x0, [sp, #0x28]
+  1968: b #0x19b4
+  196c: adrp x0, #0x2000
+  1970: add x0, x0, #0x178
+  1974: str x0, [sp, #0x28]
+  1978: b #0x19b4
+  197c: adrp x0, #0x2000
+  1980: add x0, x0, #0x190
+  1984: str x0, [sp, #0x28]
+  1988: b #0x19b4
+  198c: adrp x0, #0x2000
+  1990: add x0, x0, #0x1a8
+  1994: str x0, [sp, #0x28]
+  1998: b #0x19b4
+  199c: adrp x0, #0x2000
+  19a0: add x0, x0, #0x1c0
+  19a4: str x0, [sp, #0x28]
+  19a8: b #0x19b4
+  19ac: mov w0, #-1
+  19b0: b #0x19cc
+  19b4: ldr x0, [sp, #0x10]
+  19b8: bl #0xf10 ; -> PLT strlen
+  19bc: mov w2, w0
+  19c0: ldr x1, [sp, #0x10]
+  19c4: ldr x0, [sp, #0x28]
+  19c8: bl #0x1344
+  19cc: ldp x29, x30, [sp], #0x30
+  19d0: ret 
+--- func ydubus_sender_test @0x19d4 size=48 (.dynsym)
+  19d4: stp x29, x30, [sp, #-0x20]!
+  19d8: mov x29, sp
+  19dc: str x0, [sp, #0x18]
+  19e0: ldr x0, [sp, #0x18]
+  19e4: cmp x0, #0
+  19e8: b.eq #0x19f8
+  19ec: ldr x1, [sp, #0x18]
+  19f0: mov w0, #0x3e8
+  19f4: bl #0xfe0 ; -> PLT ydubus_sender_send_event
+  19f8: nop 
+  19fc: ldp x29, x30, [sp], #0x20
+  1a00: ret 
+  1a04: sub sp, sp, #0x10
+  1a08: str x0, [sp, #8]
+  1a0c: ldr x0, [sp, #8]
+  1a10: cmp x0, #0
+--- func queue_create @0x1a98 size=124 (.dynsym)
+  1a98: stp x29, x30, [sp, #-0x20]!
+  1a9c: mov x29, sp
+  1aa0: str xzr, [sp, #0x18]
+  1aa4: mov x0, #0x2088
+  1aa8: bl #0xf70 ; -> PLT malloc
+  1aac: str x0, [sp, #0x18]
+  1ab0: ldr x0, [sp, #0x18]
+  1ab4: cmp x0, #0
+  1ab8: b.ne #0x1ac4
+  1abc: mov x0, #0
+  1ac0: b #0x1b0c
+  1ac4: ldr x0, [sp, #0x18]
+  1ac8: str wzr, [x0]
+  1acc: ldr x0, [sp, #0x18]
+  1ad0: str wzr, [x0, #4]
+  1ad4: ldr x0, [sp, #0x18]
+  1ad8: add x0, x0, #8
+  1adc: mov x1, #0
+  1ae0: bl #0xfa0 ; -> PLT pthread_mutex_init
+  1ae4: ldr x0, [sp, #0x18]
+  1ae8: add x0, x0, #0x38
+  1aec: mov x1, #0
+  1af0: bl #0xfa0 ; -> PLT pthread_mutex_init
+  1af4: ldr x0, [sp, #0x18]
+  1af8: add x0, x0, #0x68
+  1afc: mov w2, #0
+  1b00: mov w1, #0
+  1b04: bl #0xff0 ; -> PLT sem_init
+  1b08: ldr x0, [sp, #0x18]
+  1b0c: ldp x29, x30, [sp], #0x20
+  1b10: ret 
+--- func queue_push @0x1b14 size=204 (.dynsym)
+  1b14: stp x29, x30, [sp, #-0x20]!
+  1b18: mov x29, sp
+  1b1c: str x0, [sp, #0x18]
+  1b20: str x1, [sp, #0x10]
+  1b24: ldr x0, [sp, #0x18]
+  1b28: cmp x0, #0
+  1b2c: b.eq #0x1b3c
+  1b30: ldr x0, [sp, #0x10]
+  1b34: cmp x0, #0
+  1b38: b.ne #0x1b44
+  1b3c: mov w0, #-1
+  1b40: b #0x1bd8
+  1b44: ldr x0, [sp, #0x18]
+  1b48: bl #0x1a04
+  1b4c: and w0, w0, #0xff
+  1b50: cmp w0, #0
+  1b54: b.eq #0x1b60
+  1b58: mov w0, #-2
+  1b5c: b #0x1bd8
+  1b60: ldr x0, [sp, #0x18]
+  1b64: add x0, x0, #8
+  1b68: bl #0x1030 ; -> PLT pthread_mutex_lock
+  1b6c: ldr x0, [sp, #0x18]
+  1b70: ldr w0, [x0]
+  1b74: ldr x1, [sp, #0x18]
+  1b78: sxtw x0, w0
+  1b7c: add x0, x0, #0x10
+  1b80: lsl x0, x0, #3
+  1b84: add x0, x1, x0
+  1b88: ldr x1, [sp, #0x10]
+  1b8c: str x1, [x0, #8]
+  1b90: ldr x0, [sp, #0x18]
+  1b94: ldr w0, [x0]
+  1b98: cmp w0, #0x3ff
+  1b9c: b.eq #0x1bb0
+  1ba0: ldr x0, [sp, #0x18]
+  1ba4: ldr w0, [x0]
+  1ba8: add w0, w0, #1
+  1bac: b #0x1bb4
+  1bb0: mov w0, #0
+  1bb4: ldr x1, [sp, #0x18]
+  1bb8: str w0, [x1]
+  1bbc: ldr x0, [sp, #0x18]
+  1bc0: add x0, x0, #0x68
+  1bc4: bl #0xf80 ; -> PLT sem_post
+  1bc8: ldr x0, [sp, #0x18]
+  1bcc: add x0, x0, #8
+  1bd0: bl #0x1040 ; -> PLT pthread_mutex_unlock
+  1bd4: mov w0, #0
+  1bd8: ldp x29, x30, [sp], #0x20
+  1bdc: ret 
+--- func queue_pop @0x1be0 size=364 (.dynsym)
+  1be0: stp x29, x30, [sp, #-0x50]!
+  1be4: mov x29, sp
+  1be8: str x0, [sp, #0x18]
+  1bec: adrp x0, #0x12000
+  1bf0: ldr x0, [x0, #0xff0]
+  1bf4: ldr x1, [x0]
+  1bf8: str x1, [sp, #0x48]
+  1bfc: mov x1, #0
+  1c00: add x0, sp, #0x38
+  1c04: mov x1, x0
+  1c08: mov w0, #0
+  1c0c: bl #0xf50 ; -> PLT clock_gettime
+  1c10: cmp w0, #0
+  1c14: b.ge #0x1c20
+  1c18: mov x0, #0
+  1c1c: b #0x1d1c
+  1c20: ldr x0, [sp, #0x38]
+  1c24: add x0, x0, #2
+  1c28: str x0, [sp, #0x38]
+  1c2c: b #0x1c34
+  1c30: nop 
+  1c34: ldr x0, [sp, #0x18]
+  1c38: add x0, x0, #0x68
+  1c3c: add x1, sp, #0x38
+  1c40: bl #0xf60 ; -> PLT sem_timedwait
+  1c44: str w0, [sp, #0x2c]
+  1c48: ldr w0, [sp, #0x2c]
+  1c4c: cmn w0, #1
+  1c50: b.ne #0x1c64
+  1c54: bl #0x1020 ; -> PLT __errno_location
+  1c58: ldr w0, [x0]
+  1c5c: cmp w0, #4
+  1c60: b.eq #0x1c30
+  1c64: ldr w0, [sp, #0x2c]
+  1c68: cmn w0, #1
+  1c6c: b.ne #0x1c7c
+  1c70: bl #0x1020 ; -> PLT __errno_location
+  1c74: mov x0, #0
+  1c78: b #0x1d1c
+  1c7c: ldr x0, [sp, #0x18]
+  1c80: cmp x0, #0
+  1c84: b.ne #0x1c90
+  1c88: mov x0, #0
+  1c8c: b #0x1d1c
+  1c90: ldr x0, [sp, #0x18]
+  1c94: bl #0x1a58
+  1c98: and w0, w0, #0xff
+  1c9c: cmp w0, #0
+  1ca0: b.eq #0x1cac
+  1ca4: mov x0, #0
+  1ca8: b #0x1d1c
+  1cac: str xzr, [sp, #0x30]
+  1cb0: ldr x0, [sp, #0x18]
+  1cb4: add x0, x0, #0x38
+  1cb8: bl #0x1030 ; -> PLT pthread_mutex_lock
+  1cbc: ldr x0, [sp, #0x18]
+  1cc0: ldr w0, [x0, #4]
+  1cc4: ldr x1, [sp, #0x18]
+  1cc8: sxtw x0, w0
+  1ccc: add x0, x0, #0x10
+  1cd0: lsl x0, x0, #3
+  1cd4: add x0, x1, x0
+  1cd8: ldr x0, [x0, #8]
+  1cdc: str x0, [sp, #0x30]
+  1ce0: ldr x0, [sp, #0x18]
+  1ce4: ldr w0, [x0, #4]
+  1ce8: cmp w0, #0x3ff
+  1cec: b.eq #0x1d00
+  1cf0: ldr x0, [sp, #0x18]
+  1cf4: ldr w0, [x0, #4]
+  1cf8: add w0, w0, #1
+  1cfc: b #0x1d04
+  1d00: mov w0, #0
+  1d04: ldr x1, [sp, #0x18]
+  1d08: str w0, [x1, #4]
+  1d0c: ldr x0, [sp, #0x18]
+  1d10: add x0, x0, #0x38
+  1d14: bl #0x1040 ; -> PLT pthread_mutex_unlock
+  1d18: ldr x0, [sp, #0x30]
+  1d1c: mov x1, x0
+  1d20: adrp x0, #0x12000
+  1d24: ldr x0, [x0, #0xff0]
+  1d28: ldr x3, [sp, #0x48]
+  1d2c: ldr x2, [x0]
+  1d30: subs x3, x3, x2
+  1d34: mov x2, #0
+  1d38: b.eq #0x1d40
+  1d3c: bl #0xf90 ; -> PLT __stack_chk_fail
+  1d40: mov x0, x1
+  1d44: ldp x29, x30, [sp], #0x50
+  1d48: ret 
+--- func queue_destory @0x1d4c size=228 (.dynsym)
+  1d4c: stp x29, x30, [sp, #-0x30]!
+  1d50: mov x29, sp
+  1d54: str x0, [sp, #0x18]
+  1d58: str x1, [sp, #0x10]
+  1d5c: ldr x0, [sp, #0x18]
+  1d60: cmp x0, #0
+  1d64: b.eq #0x1e24
+  1d68: str xzr, [sp, #0x28]
+  1d6c: b #0x1dcc
+  1d70: ldr x0, [sp, #0x18]
+  1d74: bl #0xfc0 ; -> PLT queue_pop
+  1d78: str x0, [sp, #0x28]
+  1d7c: ldr x0, [sp, #0x10]
+  1d80: cmp x0, #0
+  1d84: b.eq #0x1d9c
+  1d88: ldr x0, [sp, #0x28]
+  1d8c: ldr x0, [x0]
+  1d90: ldr x1, [sp, #0x10]
+  1d94: blr x1
+  1d98: b #0x1db8
+  1d9c: ldr x0, [sp, #0x28]
+  1da0: ldr x0, [x0]
+  1da4: cmp x0, #0
+  1da8: b.eq #0x1db8
+  1dac: ldr x0, [sp, #0x28]
+  1db0: ldr x0, [x0]
+  1db4: bl #0xfd0 ; -> PLT free
+  1db8: ldr x0, [sp, #0x28]
+  1dbc: cmp x0, #0
+  1dc0: b.eq #0x1dcc
+  1dc4: ldr x0, [sp, #0x28]
+  1dc8: bl #0xfd0 ; -> PLT free
+  1dcc: ldr x0, [sp, #0x18]
+  1dd0: bl #0x1a58
+  1dd4: and w0, w0, #0xff
+  1dd8: eor w0, w0, #1
+  1ddc: and w0, w0, #0xff
+  1de0: cmp w0, #0
+  1de4: b.ne #0x1d70
+  1de8: ldr x0, [sp, #0x18]
+  1dec: add x0, x0, #8
+  1df0: bl #0x1000 ; -> PLT pthread_mutex_destroy
+  1df4: ldr x0, [sp, #0x18]
+  1df8: add x0, x0, #0x38
+  1dfc: bl #0x1000 ; -> PLT pthread_mutex_destroy
+  1e00: ldr x0, [sp, #0x18]
+  1e04: add x0, x0, #0x68
+  1e08: bl #0x1050 ; -> PLT sem_destroy
+  1e0c: ldr x0, [sp, #0x18]
+  1e10: cmp x0, #0
+  1e14: b.eq #0x1e28
+  1e18: ldr x0, [sp, #0x18]
+  1e1c: bl #0xfd0 ; -> PLT free
+  1e20: b #0x1e28
+  1e24: nop 
+  1e28: ldp x29, x30, [sp], #0x30
+  1e2c: ret 
+  MISSING isRunning
+===== usr/lib/libydhal_base.so
+--- func youdao_console_run @0x1f00 size=456 (.dynsym)
+  1f00: mov x12, #0x1050
+  1f04: sub sp, sp, x12
+  1f08: mov x2, #0xff0
+  1f0c: stp x29, x30, [sp]
+  1f10: mov x29, sp
+  1f14: stp x19, x20, [sp, #0x10]
+  1f18: mov x20, x0
+  1f1c: adrp x0, #0x15000
+  1f20: stp x21, x22, [sp, #0x20]
+  1f24: mov x19, x1
+  1f28: ldr x0, [x0, #0xff0]
+  1f2c: str x23, [sp, #0x30]
+  1f30: ldr x1, [x0]
+  1f34: str x1, [sp, #0x1048]
+  1f38: mov x1, #0
+  1f3c: add x0, sp, #0x58
+  1f40: stp xzr, xzr, [sp, #0x48]
+  1f44: bl #0x1a80 ; -> PLT memset
+  1f48: cbnz x20, #0x1f54
+  1f4c: mov w0, #-1
+  1f50: b #0x1fb4
+  1f54: ldrb w0, [x20]
+  1f58: cbz w0, #0x1f4c
+  1f5c: mov x0, #0
+  1f60: bl #0x1a30 ; -> PLT time
+  1f64: mov x0, x20
+  1f68: bl #0x1900 ; -> PLT strlen
+  1f6c: add x0, x20, x0
+  1f70: ldurb w0, [x0, #-1]
+  1f74: cmp w0, #0x26
+  1f78: b.ne #0x1fd4
+  1f7c: mov x0, x20
+  1f80: bl #0x1ae0 ; -> PLT system
+  1f84: mov w20, w0
+  1f88: cbz x19, #0x1f9c
+  1f8c: adrp x1, #0x4000
+  1f90: add x1, x1, #0xc68
+  1f94: mov x0, x19
+  1f98: bl #0x1bf0 ; -> PLT strcpy
+  1f9c: cmn w20, #1
+  1fa0: b.eq #0x1f4c
+  1fa4: tst x20, #0x7f
+  1fa8: b.ne #0x1f4c
+  1fac: tst x20, #0xff00
+  1fb0: csetm w0, ne
+  1fb4: adrp x1, #0x15000
+  1fb8: ldr x1, [x1, #0xff0]
+  1fbc: ldr x3, [sp, #0x1048]
+  1fc0: ldr x2, [x1]
+  1fc4: subs x3, x3, x2
+  1fc8: mov x2, #0
+  1fcc: b.eq #0x20ac
+  1fd0: bl #0x1b00 ; -> PLT __stack_chk_fail
+  1fd4: mov x0, x20
+  1fd8: add x1, sp, #0x40
+  1fdc: bl #0x1d8c
+  1fe0: mov x20, x0
+  1fe4: cbz x0, #0x2094
+  1fe8: add x21, sp, #0x48
+  1fec: mov x3, x0
+  1ff0: mov x2, #0xfff
+  1ff4: mov x0, x21
+  1ff8: mov x1, #1
+  1ffc: bl #0x1b80 ; -> PLT fread
+  2000: mov x22, x0
+  2004: cmp w0, #0
+  2008: b.le #0x2024
+  200c: sub w0, w0, #1
+  2010: sxtw x1, w0
+  2014: ldrb w0, [x21, w0, sxtw]
+  2018: cmp w0, #0xa
+  201c: b.ne #0x2024
+  2020: strb wzr, [x21, x1]
+  2024: mov x0, x20
+  2028: bl #0x19e0 ; -> PLT fileno
+  202c: ldr w23, [sp, #0x40]
+  2030: cbnz w23, #0x2044
+  2034: strb wzr, [x21, w22, sxtw]
+  2038: cbnz x19, #0x2084
+  203c: mov w0, #0
+  2040: b #0x1fb4
+  2044: mov x0, x20
+  2048: str wzr, [sp, #0x40]
+  204c: bl #0x1a00 ; -> PLT fclose
+  2050: cmn w0, #1
+  2054: b.eq #0x2034
+  2058: add x20, sp, #0x44
+  205c: mov x1, x20
+  2060: mov w0, w23
+  2064: mov w2, #0
+  2068: bl #0x1c90 ; -> PLT waitpid
+  206c: tbz w0, #0x1f, #0x2034
+  2070: bl #0x1c80 ; -> PLT __errno_location
+  2074: ldr w0, [x0]
+  2078: cmp w0, #4
+  207c: b.eq #0x205c
+  2080: b #0x2034
+  2084: mov x1, x21
+  2088: mov x0, x19
+  208c: bl #0x1bf0 ; -> PLT strcpy
+  2090: b #0x203c
+  2094: cbz x19, #0x1f4c
+  2098: mov x0, x19
+  209c: adrp x1, #0x4000
+  20a0: add x1, x1, #0xc68
+  20a4: bl #0x1bf0 ; -> PLT strcpy
+  20a8: b #0x1f4c
+  20ac: mov x12, #0x1050
+  20b0: ldp x29, x30, [sp]
+  20b4: ldp x19, x20, [sp, #0x10]
+  20b8: ldp x21, x22, [sp, #0x20]
+  20bc: ldr x23, [sp, #0x30]
+  20c0: add sp, sp, x12
+  20c4: ret 
+===== usr/lib/libydubus_center.so
+--- func ydubus_center_init @0x1354 size=276 (.dynsym)
+  1354: stp x29, x30, [sp, #-0x30]!
+  1358: mov x29, sp
+  135c: str x0, [sp, #0x28]
+  1360: str x1, [sp, #0x20]
+  1364: str x2, [sp, #0x18]
+  1368: adrp x0, #0x12000
+  136c: add x0, x0, #0xf0
+  1370: ldr x0, [x0]
+  1374: cmp x0, #0
+  1378: b.eq #0x1384
+  137c: mov w0, #-1
+  1380: b #0x1460
+  1384: ldr x0, [sp, #0x28]
+  1388: cmp x0, #0
+  138c: b.eq #0x13a0
+  1390: ldr x0, [sp, #0x28]
+  1394: ldr w0, [x0]
+  1398: cmp w0, #0
+  139c: b.ne #0x13a8
+  13a0: mov w0, #-1
+  13a4: b #0x1460
+  13a8: ldr x0, [sp, #0x20]
+  13ac: cmp x0, #0
+  13b0: b.eq #0x13c4
+  13b4: adrp x0, #0x12000
+  13b8: add x0, x0, #0x180
+  13bc: ldr x1, [sp, #0x20]
+  13c0: str x1, [x0]
+  13c4: ldr x0, [sp, #0x28]
+  13c8: bl #0xfbc
+  13cc: cmp w0, #0
+  13d0: b.ge #0x13dc
+  13d4: mov w0, #-1
+  13d8: b #0x1460
+  13dc: bl #0xc40 ; -> PLT uloop_init
+  13e0: ldr x0, [sp, #0x18]
+  13e4: bl #0xc80 ; -> PLT ubus_connect
+  13e8: mov x1, x0
+  13ec: adrp x0, #0x12000
+  13f0: add x0, x0, #0xf0
+  13f4: str x1, [x0]
+  13f8: adrp x0, #0x12000
+  13fc: add x0, x0, #0xf0
+  1400: ldr x0, [x0]
+  1404: cmp x0, #0
+  1408: b.ne #0x1414
+  140c: mov w0, #-1
+  1410: b #0x1460
+  1414: adrp x0, #0x12000
+  1418: add x0, x0, #0xf8
+  141c: ldr x1, [sp, #0x18]
+  1420: str x1, [x0]
+  1424: adrp x0, #0x12000
+  1428: add x0, x0, #0xf0
+  142c: ldr x0, [x0]
+  1430: adrp x1, #0x1000
+  1434: add x1, x1, #0x334
+  1438: str x1, [x0, #0xa0]
+  143c: bl #0x1260
+  1440: ldr x0, [sp, #0x28]
+  1444: bl #0x1134
+  1448: cmp w0, #0
+  144c: b.ge #0x1458
+  1450: mov w0, #-1
+  1454: b #0x1460
+  1458: bl #0xe08
+  145c: mov w0, #0
+  1460: ldp x29, x30, [sp], #0x30
+  1464: ret 
+--- func ydubus_center_deinit @0x1468 size=72 (.dynsym)
+  1468: stp x29, x30, [sp, #-0x10]!
+  146c: mov x29, sp
+  1470: bl #0xca0 ; -> PLT uloop_done
+  1474: adrp x0, #0x12000
+  1478: add x0, x0, #0xf0
+  147c: ldr x0, [x0]
+  1480: cmp x0, #0
+  1484: b.eq #0x1498
+  1488: adrp x0, #0x12000
+  148c: add x0, x0, #0xf0
+  1490: ldr x0, [x0]
+  1494: bl #0xbd0 ; -> PLT ubus_free
+  1498: adrp x0, #0x12000
+  149c: add x0, x0, #0xf0
+  14a0: str xzr, [x0]
+  14a4: nop 
+  14a8: ldp x29, x30, [sp], #0x10
+  14ac: ret 
+--- func ydubus_center_exit @0x14b0 size=24 (.dynsym)
+  14b0: stp x29, x30, [sp, #-0x10]!
+  14b4: mov x29, sp
+  14b8: bl #0xdf0
+  14bc: nop 
+  14c0: ldp x29, x30, [sp], #0x10
+  14c4: ret 
+  14c8: nop 
+  14cc: stp x29, x30, [sp, #-0x10]!
+  14d0: mov x29, sp
+  14d4: ldp x29, x30, [sp], #0x10
+  14d8: ret 
+  14dc: udf #0
+  14e0: fnmls z21.h, p1/m, z11.h, z22.h
+=== DONE ===

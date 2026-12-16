@@ -1,0 +1,196 @@
+{
+ "method": "atom ./ ../ ref -> posixpath.normpath + .bin; hit only if same-package .js.bin",
+ "nodes": [
+  "CloseToolButton-d170a059.js.bin",
+  "VerticalScroller-cbd4c1fc.js.bin",
+  "app.js.bin",
+  "cleanUp.js.bin",
+  "content.js.bin",
+  "detail.js.bin",
+  "entranceExamSprintModule-d41f4f11.js.bin",
+  "img.js.bin",
+  "index-3244a59e.js.bin",
+  "index.js.bin",
+  "wifiManager-fd6582f3.js.bin"
+ ],
+ "node_count": 11,
+ "edges": [
+  [
+   "VerticalScroller-cbd4c1fc.js.bin",
+   "CloseToolButton-d170a059.js.bin"
+  ],
+  [
+   "cleanUp.js.bin",
+   "CloseToolButton-d170a059.js.bin"
+  ],
+  [
+   "cleanUp.js.bin",
+   "entranceExamSprintModule-d41f4f11.js.bin"
+  ],
+  [
+   "content.js.bin",
+   "VerticalScroller-cbd4c1fc.js.bin"
+  ],
+  [
+   "content.js.bin",
+   "wifiManager-fd6582f3.js.bin"
+  ],
+  [
+   "content.js.bin",
+   "CloseToolButton-d170a059.js.bin"
+  ],
+  [
+   "content.js.bin",
+   "index-3244a59e.js.bin"
+  ],
+  [
+   "detail.js.bin",
+   "index-3244a59e.js.bin"
+  ],
+  [
+   "detail.js.bin",
+   "VerticalScroller-cbd4c1fc.js.bin"
+  ],
+  [
+   "detail.js.bin",
+   "CloseToolButton-d170a059.js.bin"
+  ],
+  [
+   "img.js.bin",
+   "VerticalScroller-cbd4c1fc.js.bin"
+  ],
+  [
+   "img.js.bin",
+   "CloseToolButton-d170a059.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "entranceExamSprintModule-d41f4f11.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "VerticalScroller-cbd4c1fc.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "wifiManager-fd6582f3.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "CloseToolButton-d170a059.js.bin"
+  ],
+  [
+   "index.js.bin",
+   "index-3244a59e.js.bin"
+  ],
+  [
+   "wifiManager-fd6582f3.js.bin",
+   "VerticalScroller-cbd4c1fc.js.bin"
+  ],
+  [
+   "wifiManager-fd6582f3.js.bin",
+   "index-3244a59e.js.bin"
+  ]
+ ],
+ "edge_count": 19,
+ "outdegree": {
+  "VerticalScroller-cbd4c1fc.js.bin": 1,
+  "cleanUp.js.bin": 2,
+  "content.js.bin": 4,
+  "detail.js.bin": 3,
+  "img.js.bin": 2,
+  "index.js.bin": 5,
+  "wifiManager-fd6582f3.js.bin": 2
+ },
+ "indegree": {
+  "CloseToolButton-d170a059.js.bin": 6,
+  "entranceExamSprintModule-d41f4f11.js.bin": 2,
+  "VerticalScroller-cbd4c1fc.js.bin": 5,
+  "wifiManager-fd6582f3.js.bin": 2,
+  "index-3244a59e.js.bin": 4
+ },
+ "roots": [
+  "app.js.bin",
+  "cleanUp.js.bin",
+  "content.js.bin",
+  "detail.js.bin",
+  "img.js.bin",
+  "index.js.bin"
+ ],
+ "unresolved_count": 13,
+ "unresolved": [
+  {
+   "source": "CloseToolButton-d170a059.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/ToolButton.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/ToolButton.vue"
+  },
+  {
+   "source": "CloseToolButton-d170a059.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BaseToolIcon.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BaseToolIcon.vue"
+  },
+  {
+   "source": "CloseToolButton-d170a059.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/CloseToolButton.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/CloseToolButton.vue"
+  },
+  {
+   "source": "VerticalScroller-cbd4c1fc.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BackToolButton.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BackToolButton.vue"
+  },
+  {
+   "source": "VerticalScroller-cbd4c1fc.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/BackButton.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/BackButton.vue"
+  },
+  {
+   "source": "VerticalScroller-cbd4c1fc.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/BasePage.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/BasePage.vue"
+  },
+  {
+   "source": "VerticalScroller-cbd4c1fc.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/VerticalScroller.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/VerticalScroller.vue"
+  },
+  {
+   "source": "app.js.bin",
+   "ref": "./",
+   "resolved": "."
+  },
+  {
+   "source": "cleanUp.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/Button.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/Button.vue"
+  },
+  {
+   "source": "detail.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/SoundPlayIcon.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/SoundPlayIcon.vue"
+  },
+  {
+   "source": "wifiManager-fd6582f3.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/LoadingIcon.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/LoadingIcon.vue"
+  },
+  {
+   "source": "wifiManager-fd6582f3.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/LoadingDataTips.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/LoadingDataTips.vue"
+  },
+  {
+   "source": "wifiManager-fd6582f3.js.bin",
+   "ref": "../../../../yd-dictpen-haasui/ui/commons/HorizontalScroller.vue",
+   "resolved": "../../../../yd-dictpen-haasui/ui/commons/HorizontalScroller.vue"
+  }
+ ],
+ "unresolved_by_source": {
+  "CloseToolButton-d170a059.js.bin": 3,
+  "VerticalScroller-cbd4c1fc.js.bin": 4,
+  "app.js.bin": 1,
+  "cleanUp.js.bin": 1,
+  "detail.js.bin": 1,
+  "wifiManager-fd6582f3.js.bin": 3
+ }
+}

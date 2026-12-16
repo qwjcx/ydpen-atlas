@@ -1,0 +1,69 @@
+### SYSLOG_CONF
+#; /etc/syslog.conf
+#; Recommended syslog configuration.
+
+cron.info	/userdata/syslog/cron.log
+local1.*	/userdata/applog/UserAction.log
+local2.*        /userdata/applog/OfflineRM.log
+local7.*	/userdata/applog/YD_PEN_APP.log
+user.alert	/userdata/syslog/rk817_battery.log
+kern.alert	/userdata/syslog/rk817_battery.log
+### USERS
+root:x:0:0:root:/root:/bin/sh
+nobody:x:65534:65534:nobody:/home:/bin/false
+dbus:x:1000:1000:DBus messagebus user:/var/run/dbus:/bin/false
+dhcpcd:x:1001:1001:dhcpcd user:/:/bin/false
+### GROUPS
+root:x:0:
+dhcpcd:x:1001:
+dbus:x:1000:dbus
+### DHCPCD_CONF_NO_SECRET
+hostname
+duid
+persistent
+option rapid_commit
+option domain_name_servers, domain_name, domain_search, host_name
+option classless_static_routes
+option interface_mtu
+require dhcp_server_identifier
+slaac private
+noarp
+### DNSMASQ_CONF
+user=root
+listen-address=10.201.126.1
+dhcp-range=10.201.126.50,10.201.126.150
+server=/google/8.8.8.8
+### WPAS_CONF_KEYS_ONLY
+ctrl_interface=/var/run/wpa_supplicant
+update_config=1
+network={
+---user copy keys
+ctrl_interface=/var/run/wpa_supplicant
+update_config=1
+### APP_CRASH_STATE
+ls: cannot access '/tmp/app_crash_time': No such file or directory
+ls: cannot access '/tmp/app_crash_count': No such file or directory
+cat: /tmp/app_crash_time: No such file or directory
+
+cat: /tmp/app_crash_count: No such file or directory
+### RUN_TMP_FLAGS
+-rw-r--r-- 1 root root 4 Dec 15 21:15 /tmp/.rkaiq_3A
+-rw-r--r-- 1 root root 6 Dec 15 21:15 /tmp/MiniappCreateFinishFlag
+-rw-r--r-- 1 root root 0 Dec 15 21:15 /tmp/SecondaryStartupFlag
+-rw-r--r-- 1 root root 0 Dec 15 21:15 /tmp/SecondaryStartupReady
+-rw-r--r-- 1 root root 0 Dec 15 21:15 /tmp/aiq0.lock
+-rw-r--r-- 1 root root 0 Dec 15 21:15 /tmp/aiq1.lock
+### GREP_RESPAWN_MESSAGES
+0
+0
+### GREP_CONSOLE_LOGS
+crw-rw---- 1 root root 5, 1 Dec 15 21:15 /dev/console
+lrwxrwxrwx 1 root root    6 Apr 22  2026 /var/log -> ../tmp
+### GUARDIAN_ENV
+HOME=/
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+PWD=/
+### SHELL
+lrwxrwxrwx 1 root root 7 Apr 22  2026 /bin/sh -> busybox
+-rwxr-xr-x 1 root root 6032 Apr 22  2026 /usr/bin/miniapp
+### END

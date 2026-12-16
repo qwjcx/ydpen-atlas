@@ -1,0 +1,196 @@
+# X-01 布局与文件清单（摘要，脱敏）
+# 设备只读 live 2026-12-16；完整数值见 layout_inventory.json / db_inventory.json / wav_records.json
+
+## 挂载
+- /userdata: /dev/mmcblk0p11 ext4 rw,relatime total=252063 KiB used=155194 avail=87477
+- /userdisk: /dev/mmcblk0p12 ext4 rw,relatime total=24410532 KiB used=13896900 avail=9464280
+- /data: (symlink) -> userdata 相对符号链接 total= KiB used= avail=
+
+## /userdata 顶层目录（files, du -sb bytes）
+- /userdata/DictPenData            96  2993373
+- /userdata/applog                 24  16662849
+- /userdata/cfg                    14  45310
+- /userdata/lib                     1  3130
+- /userdata/local                  55  50814
+- /userdata/miniapp              1973  108819131
+- /userdata/recovery                1  1041
+- /userdata/rockchip-test           1  1772
+- /userdata/shm                     2  1024
+- /userdata/syslog                 30  29587455
+
+## /userdisk 顶层目录（files, du -sb bytes）
+- /userdisk/Music                   0  4096
+- /userdisk/mitm_state              1  4208
+- /userdisk/skip_re                 1  4529
+- /userdisk/Favorite                1  8728
+- /userdisk/lost+found              0  16384
+- /userdisk/ssh                     6  162798
+- /userdisk/corefile                6  215484
+- /userdisk/mitm_ca                 5  244470
+- /userdisk/database                5  401408
+- /userdisk/record                  2  519812
+- /userdisk/miniapp               250  1569360
+- /userdisk/mitm                  194  3036430
+- /userdisk/atlas_sample           10  6707710
+- /userdisk/jsapi_dump             36  23235640
+- /userdisk/swap                    1  536875008
+- /userdisk/secondary           19829  1341879617
+- /userdisk/uresource             288  3907307843
+- /userdisk/fw_dump                27  7893578889
+
+## /userdisk 顶层文件（name size mtime）
+- 8001788800000010.amr                  3237143  Aug 6 23:51
+- IMG_20261011_212510_014_CHATY.amr     8526216  Oct 11 21:36
+- a.tar                               137365805  Aug 20 10:13
+- antishutdown.enabled                        0  Dec 15 22:22
+- antishutdown.log                          265  Dec 16 08:08
+- antishutdown.sh                           235  Dec 15 22:22
+- antishutdown_off.sh                       350  Dec 15 22:22
+- applog.tar.gz                         7559492  Nov 11 07:40
+- apps.txt                                 1384  Dec 15 18:07
+- atlas_sample.tar                      6713344  Dec 15 21:26
+- check_fb.sh                               544  Aug 8 22:24
+- deploy_boot.sh                           1469  Aug 8 21:45
+- deploy_node_proxy.sh                      930  Aug 8 22:01
+- dump_jsapi.sh                             548  Dec 15 18:11
+- dump_manifest.sh                          300  Dec 15 18:22
+- engine_tree.txt                          6932  Dec 15 18:21
+- factory_and_clear.log                   25104  Nov 27 19:33
+- find_main_pkg.sh                          401  Aug 8 21:24
+- hello.sh                                   21  Aug 6 21:08
+- hist_cap.log                           507979  Nov 15 01:46
+- home_key_router                         10368  Oct 13 21:25
+- install_antishutdown.sh                  1609  Dec 15 22:22
+- install_config_app.sh                     321  Aug 8 21:59
+- list_apps.sh                              422  Dec 15 18:07
+- list_manifests.sh                         268  Aug 8 21:28
+- list_oem_pkgs.sh                          425  Aug 8 21:35
+- list_pkgs.sh                              301  Aug 8 21:27
+- littlep_all.tar.gz                   88940032  Aug 7 19:03
+- m1_snapshot.sh                           1408  Dec 15 22:46
+- manifests.txt                         2050104  Dec 15 18:22
+- mitm_boot.log                           18010  Dec 16 08:08
+- mitm_boot.sh                              888  Nov 15 16:02
+- mitm_boot.sh.hidden                       888  Nov 15 15:38
+- mitm_conf.json                            251  Dec 16 08:38
+- mitm_conf.json.hidden                      91  Nov 15 14:05
+- mitm_off.sh                               325  Nov 15 16:02
+- mitm_off.sh.hidden                        325  Nov 15 15:38
+- mitm_on.sh                                596  Nov 15 16:02
+- mitm_on.sh.hidden                         596  Nov 15 15:38
+- mitm_out.log                             6755  Dec 16 10:58
+- mitm_run.log                           187796  Dec 16 10:58
+- mitm_server.js                          21857  Dec 15 10:20
+- mitm_server.js.hidden                   14375  Nov 15 15:38
+- mitm_sn.txt                                16  Dec 16 10:53
+- mitm_upstream.txt                          16  Nov 15 15:20
+- mitm_watchdog.sh                          316  Nov 15 16:02
+- mitm_watchdog.sh.hidden                   316  Nov 15 15:38
+- myconfig_8001788800000010.amr         3179737  Aug 7 19:47
+- myhosts                                   112  Nov 15 16:02
+- netctl.sh                                1787  Dec 15 10:15
+- netctl.sh.hidden                         1214  Nov 15 15:38
+- node                                 97909952  Nov 15 16:02
+- node.hidden                          97909952  Nov 15 15:38
+- patch_autostart.sh                        380  Nov 15 16:02
+- patch_autostart.sh.hidden                 380  Nov 15 15:38
+- preflight.sh                             1129  Dec 15 21:23
+- probe3.sh                                 643  Dec 15 22:17
+- probe_sleep.sh                           1004  Dec 15 22:06
+- probe_sleep2.sh                           909  Dec 15 22:11
+- pstore_perf.log                         42731  Nov 26 13:36
+- randompic_cfg_8001793430496591.json        112  Nov 16 21:05
+- redeploy.sh                              1308  Aug 8 22:03
+- redeploy2.sh                              697  Aug 8 22:13
+- redeploy3.sh                              598  Aug 8 22:40
+- restore_xiaop.sh                          428  Nov 15 13:36
+- sample.sh                                2384  Dec 15 21:26
+- set_native.sh                             187  Aug 9 00:24
+- setup_ssh.sh                              835  Dec 15 21:12
+- switch_native.sh                          598  Aug 8 21:52
+- test_bin.sh                                 5  Aug 6 21:08
+- test_ctx.sh                              1058  Aug 8 23:21
+- test_custom.sh                            954  Aug 8 22:05
+- test_custom2.sh                          1220  Aug 8 22:05
+- test_detail2.sh                           909  Aug 8 22:07
+- test_history.sh                          1199  Aug 8 22:06
+- test_mode.sh                              472  Aug 9 00:22
+- test_photo.sh                             672  Aug 8 23:56
+- test_slide.sh                             296  Aug 8 22:36
+- test_utf8.sh                              710  Aug 8 22:09
+- unpatch_autostart.sh                      246  Nov 15 02:39
+- xiaop_cap_req.json                       2341  Nov 15 01:17
+- xiaop_cap_resp.sse                       6405  Nov 15 01:17
+- xiaop_panel_v3.amr                    3311037  Nov 15 17:42
+- xiaop_panel_v31.amr                   3312211  Dec 15 10:29
+- xiaop_panel_v32.amr                   3312131  Dec 15 10:43
+- xiaop_proxy.log                       1025612  Nov 15 02:47
+- yd_toolbox_helper.amr                  758567  Aug 30 22:43
+- yd_toolbox_helper.conf                     10  Aug 30 22:56
+
+## /userdata/cfg（敏感项仅列名/大小/模式，不读值）
+- .alarm                       size=36     mode=0644 class=系统状态 sha256=a35b4c7a2a1df242341e24a248b3a82ff83bba25ef9d2fd41fd9975464298555
+- bes2600_dpd.bin              size=16384  mode=0400 class=射频校准 sha256=withheld
+- bes2600_dpd_golden.bin       size=16384  mode=0400 class=射频校准 sha256=withheld
+- bes2600_dpd_time             size=11     mode=0644 class=射频校准 sha256=6761070d3cf8e274aa35ff2d6438207f5aa2293a312c79ecfcd57c8d824d9ab7
+- bes2600_factory.txt          size=600    mode=0644 class=工厂校准 sha256=72bd88cd32646b93322ae04d6643ef2fb09a6ae78b7406dfd30ecd38a9fd038a
+- debug.cfg                    size=112    mode=0644 class=调试配置 sha256=07be96c72d87a33f786f74f3441bd3604e83c34eefafca8f40438d693b6c9053
+- input-event-daemon.conf      size=764    mode=0644 class=输入配置 sha256=bb2491cd77d6c4041c932a0f9fc09028cddc959a2038cb942a5a4a10e6dc12fd
+- license                      size=174    mode=0640 class=凭据类（未读） sha256=withheld
+- loginCookie                  size=140    mode=0644 class=凭据类（未读值） sha256=withheld
+- ota_shm_data                 size=8192   mode=0644 class=OTA 共享状态 sha256=9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47
+- sys_config.conf              size=231    mode=0644 class=含设备标识（未列哈希） sha256=withheld
+- system_info.bin              size=400    mode=0644 class=含 SN 固定记录（未读） sha256=withheld
+- wpa_supplicant.conf          size=429    mode=0644 class=无线凭据（未读） sha256=withheld
+- wpa_supplicant.conf.bak      size=429    mode=0644 class=无线凭据（未读） sha256=withheld
+- loginCookie 结构: 2 行，长度 27/111，无 = 无 ;，值 [REDACTED-CRED]
+
+## 记录 WAV
+- /userdisk/record/audioResultOutData.wav size=259628 RIFF/WAVE fmt=fmt  ch=1 rate=16000 bits=16 data_decl=115200000 actual_data=259584 dur_actual=8.112s header_consistent=False sha256=14bded20196c6f0c7ba77d2ed1b6aa8332bc6169be0c7b1844eb7999be42123f
+- /userdisk/record/fromHiEchoRecordContentStop.wav size=256088 RIFF/WAVE fmt=fmt  ch=1 rate=16000 bits=16 data_decl=115200000 actual_data=256044 dur_actual=8.001s header_consistent=False sha256=06e2b648ff9a0abde21c21e465ed8bac90644f53b812c22ca150e4dc40f510da
+
+## 日志当前文件（lines bytes path）
+-    131     7743 /userdata/applog/Capframe_20261216_080834.log
+-  20442  2423344 /userdata/applog/DictPen_20261216_080833.log
+-     52     2756 /userdata/applog/ResourceManager.log
+-    390    35441 /userdata/applog/SoundPlayer.log
+-    165    13135 /userdata/applog/SoundRecord.log
+-   1385   129496 /userdata/applog/UserAction.log
+-   1146   250974 /userdata/applog/YD_PEN_APP.log
+-     31     2973 /userdata/applog/input_subsytem_monitor.log
+-    170     7113 /userdata/applog/ota.log
+-      3      323 /userdata/applog/ueventmon.log
+-      3       96 /userdata/applog/wpa.log
+-   3458   428053 /userdata/syslog/cron.log
+-  10554  1155941 /userdata/syslog/messages
+-   5849   686743 /userdata/syslog/rk817_battery.log
+- applog 合计 24 文件 16662849 B；syslog 合计 30 文件 29587455 B；.0–.9 轮转副本已观测（策略未知）；当前文件行数为另一次只读探针，日志持续增长
+
+## 共享内存/信号量
+- /userdata/shm: Miniapp2SoundRecord、SoundRecord2Miniapp（普通文件 0 B）
+- /dev/shm: 14 × sem.*（32 B，0644）: sem.AudioOutputSemMutex, sem.AudioOutputSemRead, sem.AudioOutputSemWrite, sem.IsPlaying, sem.Miniapp2SoundRecordSemRead, sem.Miniapp2SoundRecordSemWrite, sem.ShareRing_434f4352, sem.ShareRing_434f4944, sem.SoundPlayerSemRead, sem.SoundPlayerSemWrite, sem.SoundRecord2MiniappSemRead, sem.SoundRecord2MiniappSemWrite, sem.camera_mode, sem.camera_reinit
+- SysV: 0x01090880 shmid=0 perms=644 bytes=33816 nattch=2; 0x74747474 shmid=1 perms=640 bytes=80 nattch=1; 0x010b4410 shmid=2 perms=644 bytes=16416 nattch=2; 0x010b4411 shmid=3 perms=644 bytes=16416 nattch=2; 0x4373654d shmid=4 perms=640 bytes=4096 nattch=2; 0x434f4944 shmid=5 perms=640 bytes=4285984 nattch=2; 0x434f4352 shmid=6 perms=640 bytes=6201376 nattch=2
+
+## 资源目录（快照外资源；仅计数/字节/扩展名）
+- /userdisk/uresource/localdict: files=117 du_bytes=1928252922 ext={"dat": 100, "verify": 6, "bin": 3, "txt": 1, "no_ext": 7}
+- /userdisk/uresource/localsound: files=171 du_bytes=1979050825 ext={"mp3": 150, "dat": 19, "pcm": 1, "json": 1}
+
+## 非空 app data 目录（路径 files du_bytes）
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/data                                53 1448839
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/data                                 3 50534
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001657101235091/data                                 1 4429
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001660789649766/data                                 1 65536
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001667273038889/data                                 1 253952
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001673244388308/data                                 1 421888
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001677746544702/data                                 5 270983177
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data                                 1 368640
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001689142645268/data                              1925 96376792
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776/data                                 3 410824
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001707294117702/data                               731 80895264
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8001732611320145/data                              1105 194143752
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8080212335092787/data                                 1 303104
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8080232418330628/data                                 7 677721
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438/data                                 1 20480
+- /userdisk/secondary/miniapp/data/mini_app/pkg/8080292001695606/data                                 1 10483
+- /userdisk/miniapp/data/mini_app/pkg/8001654057944134/data                                           1 36864
+- /userdisk/miniapp/data/mini_app/pkg/8080292001695606/data                                           3 58865

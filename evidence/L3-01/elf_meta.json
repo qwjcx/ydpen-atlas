@@ -1,0 +1,504 @@
+{
+ "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+ "size": 10559696,
+ "elf": {
+  "e_type": 3,
+  "e_machine": 183,
+  "e_entry": "0x0",
+  "e_flags": 0,
+  "phnum": 7,
+  "shnum": 27
+ },
+ "phdrs": [
+  {
+   "type": 1,
+   "flags": 5,
+   "offset": "0x0",
+   "vaddr": "0x0",
+   "filesz": 10313054,
+   "memsz": 10313054
+  },
+  {
+   "type": 1,
+   "flags": 6,
+   "offset": "0x9d6330",
+   "vaddr": "0x9e6330",
+   "filesz": 243152,
+   "memsz": 286504
+  },
+  {
+   "type": 2,
+   "flags": 6,
+   "offset": "0x9fd340",
+   "vaddr": "0xa0d340",
+   "filesz": 944,
+   "memsz": 944
+  },
+  {
+   "type": 7,
+   "flags": 4,
+   "offset": "0x9d6330",
+   "vaddr": "0x9e6330",
+   "filesz": 0,
+   "memsz": 56
+  },
+  {
+   "type": 1685382480,
+   "flags": 4,
+   "offset": "0x8c17f0",
+   "vaddr": "0x8c17f0",
+   "filesz": 128012,
+   "memsz": 128012
+  },
+  {
+   "type": 1685382481,
+   "flags": 6,
+   "offset": "0x0",
+   "vaddr": "0x0",
+   "filesz": 0,
+   "memsz": 0
+  },
+  {
+   "type": 1685382482,
+   "flags": 4,
+   "offset": "0x9d6330",
+   "vaddr": "0x9e6330",
+   "filesz": 240848,
+   "memsz": 240848
+  }
+ ],
+ "sections": [
+  {
+   "name": "",
+   "type": 0,
+   "addr": "0x0",
+   "offset": "0x0",
+   "size": 0,
+   "entsize": 0
+  },
+  {
+   "name": ".hash",
+   "type": 5,
+   "addr": "0x1c8",
+   "offset": "0x1c8",
+   "size": 144976,
+   "entsize": 4
+  },
+  {
+   "name": ".gnu.hash",
+   "type": 1879048182,
+   "addr": "0x23818",
+   "offset": "0x23818",
+   "size": 157324,
+   "entsize": 0
+  },
+  {
+   "name": ".dynsym",
+   "type": 11,
+   "addr": "0x49ea8",
+   "offset": "0x49ea8",
+   "size": 475944,
+   "entsize": 24
+  },
+  {
+   "name": ".dynstr",
+   "type": 3,
+   "addr": "0xbe1d0",
+   "offset": "0xbe1d0",
+   "size": 1093589,
+   "entsize": 0
+  },
+  {
+   "name": ".gnu.version",
+   "type": 1879048191,
+   "addr": "0x1c91a6",
+   "offset": "0x1c91a6",
+   "size": 39662,
+   "entsize": 2
+  },
+  {
+   "name": ".gnu.version_r",
+   "type": 1879048190,
+   "addr": "0x1d2c98",
+   "offset": "0x1d2c98",
+   "size": 592,
+   "entsize": 0
+  },
+  {
+   "name": ".rela.dyn",
+   "type": 4,
+   "addr": "0x1d2ee8",
+   "offset": "0x1d2ee8",
+   "size": 476280,
+   "entsize": 24
+  },
+  {
+   "name": ".rela.plt",
+   "type": 4,
+   "addr": "0x247360",
+   "offset": "0x247360",
+   "size": 169632,
+   "entsize": 24
+  },
+  {
+   "name": ".init",
+   "type": 1,
+   "addr": "0x270a00",
+   "offset": "0x270a00",
+   "size": 24,
+   "entsize": 0
+  },
+  {
+   "name": ".plt",
+   "type": 1,
+   "addr": "0x270a20",
+   "offset": "0x270a20",
+   "size": 113104,
+   "entsize": 0
+  },
+  {
+   "name": ".text",
+   "type": 1,
+   "addr": "0x28c3f0",
+   "offset": "0x28c3f0",
+   "size": 6069316,
+   "entsize": 0
+  },
+  {
+   "name": ".fini",
+   "type": 1,
+   "addr": "0x856034",
+   "offset": "0x856034",
+   "size": 20,
+   "entsize": 0
+  },
+  {
+   "name": ".rodata",
+   "type": 1,
+   "addr": "0x856050",
+   "offset": "0x856050",
+   "size": 440224,
+   "entsize": 0
+  },
+  {
+   "name": ".eh_frame_hdr",
+   "type": 1,
+   "addr": "0x8c17f0",
+   "offset": "0x8c17f0",
+   "size": 128012,
+   "entsize": 0
+  },
+  {
+   "name": ".eh_frame",
+   "type": 1,
+   "addr": "0x8e0c00",
+   "offset": "0x8e0c00",
+   "size": 817976,
+   "entsize": 0
+  },
+  {
+   "name": ".gcc_except_table",
+   "type": 1,
+   "addr": "0x9a8738",
+   "offset": "0x9a8738",
+   "size": 185894,
+   "entsize": 0
+  },
+  {
+   "name": ".tbss",
+   "type": 8,
+   "addr": "0x9e6330",
+   "offset": "0x9d6330",
+   "size": 56,
+   "entsize": 0
+  },
+  {
+   "name": ".init_array",
+   "type": 14,
+   "addr": "0x9e6330",
+   "offset": "0x9d6330",
+   "size": 2568,
+   "entsize": 8
+  },
+  {
+   "name": ".fini_array",
+   "type": 15,
+   "addr": "0x9e6d38",
+   "offset": "0x9d6d38",
+   "size": 8,
+   "entsize": 8
+  },
+  {
+   "name": ".data.rel.ro",
+   "type": 1,
+   "addr": "0x9e6d40",
+   "offset": "0x9d6d40",
+   "size": 157184,
+   "entsize": 0
+  },
+  {
+   "name": ".dynamic",
+   "type": 6,
+   "addr": "0xa0d340",
+   "offset": "0x9fd340",
+   "size": 944,
+   "entsize": 16
+  },
+  {
+   "name": ".got",
+   "type": 1,
+   "addr": "0xa0d6f0",
+   "offset": "0x9fd6f0",
+   "size": 80144,
+   "entsize": 8
+  },
+  {
+   "name": ".data",
+   "type": 1,
+   "addr": "0xa21000",
+   "offset": "0xa11000",
+   "size": 2304,
+   "entsize": 0
+  },
+  {
+   "name": ".bss",
+   "type": 8,
+   "addr": "0xa21900",
+   "offset": "0xa11900",
+   "size": 43352,
+   "entsize": 0
+  },
+  {
+   "name": ".comment",
+   "type": 1,
+   "addr": "0x0",
+   "offset": "0xa11900",
+   "size": 37,
+   "entsize": 1
+  },
+  {
+   "name": ".shstrtab",
+   "type": 3,
+   "addr": "0x0",
+   "offset": "0xa11925",
+   "size": 230,
+   "entsize": 0
+  }
+ ],
+ "dynamic": {
+  "needed": [
+   "libdrm.so.2",
+   "libcurl.so.4",
+   "libgstsdp-1.0.so.0",
+   "libgstapp-1.0.so.0",
+   "libgstvideo-1.0.so.0",
+   "libgstbase-1.0.so.0",
+   "libgstreamer-1.0.so.0",
+   "libgobject-2.0.so.0",
+   "libglib-2.0.so.0",
+   "libexpat.so.1",
+   "libpng16.so.16",
+   "libjpeg.so.8",
+   "libqrencode.so.4",
+   "libz.so.1",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libjsapi_proxy.so",
+   "libsqlite3.so.0",
+   "libcpr.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "soname": "libfalcon.so",
+  "rpath": "<redacted:build-rpath; 272 chars; sha256[:8]=84ef1162>",
+  "runpath": null,
+  "other": [
+   [
+    "INIT",
+    2558464
+   ],
+   [
+    "FINI",
+    8740916
+   ],
+   [
+    "INIT_ARRAY",
+    10380080
+   ],
+   [
+    "0x1b",
+    2568
+   ],
+   [
+    "FINI_ARRAY",
+    10382648
+   ],
+   [
+    "0x1c",
+    8
+   ],
+   [
+    "0x4",
+    456
+   ],
+   [
+    "0x6ffffef5",
+    145432
+   ],
+   [
+    "0x5",
+    778704
+   ],
+   [
+    "0x6",
+    302760
+   ],
+   [
+    "0xa",
+    1093589
+   ],
+   [
+    "0xb",
+    24
+   ],
+   [
+    "0x3",
+    10540784
+   ],
+   [
+    "0x2",
+    169632
+   ],
+   [
+    "0x14",
+    7
+   ],
+   [
+    "0x17",
+    2388832
+   ],
+   [
+    "0x7",
+    1912552
+   ],
+   [
+    "0x8",
+    476280
+   ],
+   [
+    "0x9",
+    24
+   ],
+   [
+    "BIND_NOW",
+    0
+   ],
+   [
+    "FLAGS_1",
+    1
+   ],
+   [
+    "0x6ffffffe",
+    1911960
+   ],
+   [
+    "0x6fffffff",
+    7
+   ],
+   [
+    "0x6ffffff0",
+    1872294
+   ],
+   [
+    "0x6ffffff9",
+    2695
+   ]
+  ]
+ },
+ "verneed": [
+  {
+   "lib": "ld-linux-aarch64.so.1",
+   "versions": [
+    "GLIBC_2.17"
+   ]
+  },
+  {
+   "lib": "libgcc_s.so.1",
+   "versions": [
+    "GCC_3.0"
+   ]
+  },
+  {
+   "lib": "libm.so.6",
+   "versions": [
+    "GLIBC_2.27",
+    "GLIBC_2.17",
+    "GLIBC_2.29",
+    "GLIBC_2.35"
+   ]
+  },
+  {
+   "lib": "libjpeg.so.8",
+   "versions": [
+    "LIBJPEG_8.0"
+   ]
+  },
+  {
+   "lib": "libpng16.so.16",
+   "versions": [
+    "PNG16_0"
+   ]
+  },
+  {
+   "lib": "libstdc++.so.6",
+   "versions": [
+    "GLIBCXX_3.4.14",
+    "GLIBCXX_3.4.26",
+    "CXXABI_1.3.8",
+    "GLIBCXX_3.4.18",
+    "GLIBCXX_3.4.19",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.29",
+    "GLIBCXX_3.4.22",
+    "CXXABI_1.3.7",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.15",
+    "CXXABI_1.3.9",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4",
+    "GLIBCXX_3.4.21",
+    "GLIBCXX_3.4.9"
+   ]
+  },
+  {
+   "lib": "libc.so.6",
+   "versions": [
+    "GLIBC_2.33",
+    "GLIBC_2.32",
+    "GLIBC_2.34",
+    "GLIBC_2.28",
+    "GLIBC_2.17"
+   ]
+  }
+ ],
+ "dynsym": {
+  "entries": 19831,
+  "named": 19828,
+  "defined": 18820,
+  "undefined": 1008,
+  "mangled": 17865,
+  "defined_global": 10330,
+  "defined_weak": 8464,
+  "funcs_defined": 14941,
+  "objects_defined": 3879,
+  "has_symtab": false,
+  "has_debug": false
+ }
+}

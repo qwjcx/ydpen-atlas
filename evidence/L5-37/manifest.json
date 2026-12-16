@@ -1,0 +1,254 @@
+{
+ "bucket": "L5-37",
+ "title": "喜马拉雅少儿",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-15",
+ "appid": "8080292001695606",
+ "version": "5.1.10",
+ "source": {
+  "installed_slot": "/userdisk/secondary/miniapp/data/mini_app/pkg/8080292001695606/a/",
+  "preset_amr_in_rootfs_x": null,
+  "note": "rootfs_x 中未找到该 appid 的 .amr（find 0 命中）；原料为设备已安装槽 a/ 的只读 tar 导出，解包到仓库外 scratch，原始树未入库",
+  "manifest_md5": "f84ee7376f6ca2b591d6c1910bc1fd75",
+  "app_js_bin_md5": "005e0ec5aeb920b9c3be6eeabd3177c5"
+ },
+ "redaction": [
+  "credential-like atom 按模式掩码（>=24 hex、>=20 大小写+数字混合、>=32 alnum token、appSN 形态、>=24 小写+数字）；共 102 条，只记数量",
+  "atom 内 IPv4 掩码为 <ip>，盘符/家目录绝对路径掩码为 <abs-path>（本快照均未命中）",
+  "原生库只收录过滤后的 API/模块名/端点路径串；不含密钥、构建路径与网络凭据",
+  "无完整设备 SN、无密钥/凭据值、无原始 .so/.amr/js.bin/解包树入库；设备路径均为运行态路径"
+ ],
+ "entries": [
+  {
+   "alias": "L5-37#1",
+   "eid": "E-2c352e633052",
+   "file": "evidence/L5-37/README.md",
+   "bytes": 6490,
+   "sha256": "2c352e6330520fa36182d826e8709b5f134d909b27205969ba17e38d035d6174",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明与复现（replay）"
+  },
+  {
+   "alias": "L5-37#2",
+   "eid": "E-28c38f69101b",
+   "file": "evidence/L5-37/analyze_app.mjs",
+   "bytes": 23815,
+   "sha256": "28c38f69101be7e91e2162f866135a16307e206b7b28b34ceaec39c8e49374af",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "静态解剖脚本：manifest/cert 对账、QuickJS atom 表、require 图、pages、hooks、UI 串、图片、JSAPI 词法命中、端点、导航、内嵌 appid"
+  },
+  {
+   "alias": "L5-37#3",
+   "eid": "E-5ff283048683",
+   "file": "evidence/L5-37/api_candidates.json",
+   "bytes": 2370,
+   "sha256": "5ff283048683853d0b204ec84d8e4443a3b7d4983d01fc004ac8642f57324d68",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "URL 15 / host 字面量 9 / 域 1 / $ 与 proxy|provider 字面量（词法候选）"
+  },
+  {
+   "alias": "L5-37#4",
+   "eid": "E-4a1e353aae2d",
+   "file": "evidence/L5-37/app_audit.txt",
+   "bytes": 39306,
+   "sha256": "4a1e353aae2ddff75f7f23b3d1349624159010807ac1463a50329e957b9ac83e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/磁盘对账与逐文件 sha256/md5（非图片）"
+  },
+  {
+   "alias": "L5-37#5",
+   "eid": "E-f64e800bf0a3",
+   "file": "evidence/L5-37/atom_tables.json",
+   "bytes": 705335,
+   "sha256": "f64e800bf0a34e89ccaa4763a0a7845ed28ad40d02397af074f409ff1e4a8e5d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "234 个 js.bin 的 QuickJS atom 表（48,108 atom；凭据样 atom 已掩码 102 条）"
+  },
+  {
+   "alias": "L5-37#6",
+   "eid": "E-8cf371c33411",
+   "file": "evidence/L5-37/depgraph.json",
+   "bytes": 87140,
+   "sha256": "8cf371c33411b74144e48def7d7a454b33631325883fa72d7dc26ff1e3aeddce",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：234 节点 / 1,681 边 / 0 悬空 / 111 个入度 0 根"
+  },
+  {
+   "alias": "L5-37#7",
+   "eid": "E-24cc0a84f18a",
+   "file": "evidence/L5-37/device_probe.sh",
+   "bytes": 1195,
+   "sha256": "24cc0a84f18a1f5e88723a26812a9aecf0e24e6f0e3042d190c3455bc14c757c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针脚本（stdin 交给 sh -s；占位符 <pen-ip> <key>）"
+  },
+  {
+   "alias": "L5-37#8",
+   "eid": "E-1035f8cd727c",
+   "file": "evidence/L5-37/device_probe.txt",
+   "bytes": 1687,
+   "sha256": "1035f8cd727ce7901a818786c6126ac5080bdc3945e0d2ce2ab73637cfe599f5",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针输出（pkg 目录数、槽位 a、文件计数、du、libs、md5、data 计数、miniapp pid/maps 命中 0）"
+  },
+  {
+   "alias": "L5-37#9",
+   "eid": "E-cdbd49477d9f",
+   "file": "evidence/L5-37/elf_scan.mjs",
+   "bytes": 8871,
+   "sha256": "cdbd49477d9fa9cb428e4d84c398c55a2e90b39dd473b97b77cfc80b1d1365e7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "原生库 ELF64 扫描：dynsym/dynamic/代理类/模块 init/导出 C 函数/过滤串"
+  },
+  {
+   "alias": "L5-37#10",
+   "eid": "E-551ed3af0fea",
+   "file": "evidence/L5-37/embedded_appids.json",
+   "bytes": 3497,
+   "sha256": "551ed3af0fea06f2c3d1c9db8231cfc291c77bedd5ef014d501f7cfa8d37f7a4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "23 个 16 位 appid 常量（22 个在 baseInfo 与名称成对）；13 个与 coverage.json 对应"
+  },
+  {
+   "alias": "L5-37#11",
+   "eid": "E-77c63673e7c4",
+   "file": "evidence/L5-37/endpoints.json",
+   "bytes": 33273,
+   "sha256": "77c63673e7c42d095bfe974eda5d2fbc0ea445b9f6fd1b0c28822af16473a36f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "端点表：24 个模块中 219 条路径 atom、205 个唯一路径；httpRequest 55 条；按前缀计数"
+  },
+  {
+   "alias": "L5-37#12",
+   "eid": "E-2202165c3bfe",
+   "file": "evidence/L5-37/hooks.json",
+   "bytes": 68799,
+   "sha256": "2202165c3bfe8f444c35533a8ef5ff5e23a2130da16c6f9ae40b339386c52a61",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生命周期钩子/渲染标记：app 钩子、各钩子模块数、205 个 data-v scope id、315 个 .vue 标记"
+  },
+  {
+   "alias": "L5-37#13",
+   "eid": "E-e82dedb7b25a",
+   "file": "evidence/L5-37/img_audit.json",
+   "bytes": 34851,
+   "sha256": "e82dedb7b25a2d2bf9c394059fcded83175eab47e2e81a63c756018d081894ce",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "423 张图片与 JS 引用审计（382 张被引用；未引用 41）"
+  },
+  {
+   "alias": "L5-37#14",
+   "eid": "E-a88b1bdc8816",
+   "file": "evidence/L5-37/jsapi_usage.json",
+   "bytes": 8756,
+   "sha256": "a88b1bdc88163757406afaf22b32f98d450159da539bd4b0f5f19a9b8c3407c4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSAPI 词法下界：core 17 模块/16 类、secondary 10 类；模块字面量命中与唯一成员名命中"
+  },
+  {
+   "alias": "L5-37#15",
+   "eid": "E-e14a5b0693bc",
+   "file": "evidence/L5-37/make_manifest.mjs",
+   "bytes": 5253,
+   "sha256": "e14a5b0693bce2e980a2dcb82fc263b74dba0d1fc4ab1ba4b6f12bd2da0f46ba",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest 生成脚本"
+  },
+  {
+   "alias": "L5-37#16",
+   "eid": "E-84746f8a0ddd",
+   "file": "evidence/L5-37/nav.json",
+   "bytes": 2333,
+   "sha256": "84746f8a0ddde9c292e3ff3944f247714f13b28f7f032757caf66d2d3c3ba2e9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "导航词法：navTo 74 模块 / switchTab 5 / unloadPage 3；候选目标；falcon:// 目标 1；内嵌 16 位 ID 23 个"
+  },
+  {
+   "alias": "L5-37#17",
+   "eid": "E-ab6c41ea2901",
+   "file": "evidence/L5-37/pages.json",
+   "bytes": 32046,
+   "sha256": "ab6c41ea29010ccf8e94a59fa338d7299b9bcd7dc130328c5e388ad866bc5faf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "app.js.bin pages 段：109 个路由 + 13 个 app 主题 + 105 个 name atom + 路由→入口模块映射（109/109）"
+  },
+  {
+   "alias": "L5-37#18",
+   "eid": "E-031e177c569f",
+   "file": "evidence/L5-37/preset_lookup.txt",
+   "bytes": 404,
+   "sha256": "031e177c569fd94658711ca0d2c89f9c559597f9992d1db5ed476b704f5b3c1f",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "服务器 rootfs_x 只读查找：本 appid 0 命中（无预设 .amr）；oem presetpkgs 37 个条目"
+  },
+  {
+   "alias": "L5-37#19",
+   "eid": "E-a7e5953b46e5",
+   "file": "evidence/L5-37/so_api.json",
+   "bytes": 11844,
+   "sha256": "a7e5953b46e55e824cf55c3ecf1360ef9e4607b0135effcc11ead4d1ad46f249",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "原生 API 表：3 个模块 init + custom_init_jsapis、64 个 C 导出函数、2 个 Xm*Proxy 类（7+22 成员）、关键类方法数、模块名与 12 个 nativeSDK 方法"
+  },
+  {
+   "alias": "L5-37#20",
+   "eid": "E-82276bef3e6a",
+   "file": "evidence/L5-37/so_elf.json",
+   "bytes": 378791,
+   "sha256": "82276bef3e6a71fd6925a431aaf007d954d621108da1b5ff35835f07e21576be",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "原生库 ELF 全量：1,831,448 B、sha256、dynsym 2,183（已定义 1,944 / 未定义 239）、needed 14、代理类成员"
+  },
+  {
+   "alias": "L5-37#21",
+   "eid": "E-71b6aaae6119",
+   "file": "evidence/L5-37/so_strings_filtered.txt",
+   "bytes": 2578,
+   "sha256": "71b6aaae611975ee7031ea32f6e530af2c781ee32562ee58f8da772e162cdcc7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "原生库过滤串（仅 API/模块名/端点路径，不含密钥与构建路径）"
+  },
+  {
+   "alias": "L5-37#22",
+   "eid": "E-bd5c73881291",
+   "file": "evidence/L5-37/stats.json",
+   "bytes": 1844,
+   "sha256": "bd5c73881291830bd6639237ce628332df3ae9c896bdcc773f49e4b238a1300e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本桶统计汇总（文件/字节/atom/图/页面/钩子/端点/JSAPI）"
+  },
+  {
+   "alias": "L5-37#23",
+   "eid": "E-6babfaa10d6c",
+   "file": "evidence/L5-37/ui_strings.json",
+   "bytes": 63089,
+   "sha256": "6babfaa10d6c9285f984e710a8663e118e854ff693a4a12e8ecfc9817693ee59",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "非 ASCII（中文）UI 串：按模块与去重表（1,257 宽 atom / 983 去重宽串）"
+  }
+ ]
+}

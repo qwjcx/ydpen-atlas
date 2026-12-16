@@ -1,0 +1,596 @@
+{
+ "scope": "rootfs_x ELF build-metadata census (all regular files with \\x7fELF magic; symlinks skipped)",
+ "source": "01_elf_census.tsv",
+ "rows": 1069,
+ "class": {
+  "32": 5,
+  "64": 1064
+ },
+ "etype": {
+  "ET_DYN": 1016,
+  "ET_EXEC": 11,
+  "ET_REL": 42
+ },
+ "machine": {
+  "EM_AARCH64": 1064,
+  "EM_ARM": 5
+ },
+ "comment_present": 110,
+ "comment_absent": 959,
+ "comment_families": [
+  {
+   "comment": "(none)",
+   "files": 959,
+   "examples": [
+    "opt/unixbench/pgms/arithoh",
+    "opt/unixbench/pgms/context1",
+    "opt/unixbench/pgms/dhry2"
+   ]
+  },
+  {
+   "comment": "GCC: (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621",
+   "files": 44,
+   "examples": [
+    "usr/bin/besphy",
+    "usr/bin/btrf",
+    "system/lib/modules/bes2600.ko"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -g2da3584d01) 11.3.0",
+   "files": 29,
+   "examples": [
+    "etc/miniapp/jsapis/libjsapi_export_core.so",
+    "etc/miniapp/messageknife/libgetdevicename.so",
+    "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Ubuntu/Linaro 7.3.0-27ubuntu1~18.04) 7.3.0",
+   "files": 6,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3",
+    "oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.3",
+    "oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3"
+   ]
+  },
+  {
+   "comment": "GCC: (Ubuntu/Linaro 7.5.0-3ubuntu1~18.04) 7.5.0",
+   "files": 4,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libYoudaoStitch.so",
+    "oem/YoudaoDictPen/output/libs/libfuzzy_search.so",
+    "oem/YoudaoDictPen/output/libs/libyocr.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Linaro GCC 7.5-2019.12) 7.5.0",
+   "files": 4,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libbf.so",
+    "oem/YoudaoDictPen/output/libs/libpcre32.so",
+    "oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Linaro GCC 6.3-2017.05) 6.3.1 20170404",
+   "files": 3,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libfspTst_RK3326_Release.so",
+    "oem/YoudaoDictPen/output/libs/librknnrt.so",
+    "usr/bin/rtlbtmp"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -gbf9bdb1caa-dirty) 11.3.0",
+   "files": 2,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libmini-llm.so",
+    "oem/YoudaoDictPen/output/libs/libqwen2translate.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot 2018.02-rc3-gc3fdf5ff66) 9.3.0",
+   "files": 2,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libpcre32.so.0",
+    "oem/YoudaoDictPen/output/libs/libpcre32.so.0.0.12"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -g59ae5e1184-dirty) 11.3.0 ; GCC: (Buildroot -g2e283064e9-dirty) 11.3.0",
+   "files": 2,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "oem/YoudaoDictPen/output/libs/libyasr2.so"
+   ]
+  },
+  {
+   "comment": "GCC: (GNU) 4.8 ; clang version 3.5",
+   "files": 2,
+   "examples": [
+    "usr/bin/dhd",
+    "usr/bin/wl"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -gaa40c48fff-dirty) 11.3.0",
+   "files": 1,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libmini-nmt.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -g2da3584d01) 11.3.0 ; GCC: (Buildroot 2018.02-rc3-gf7d5d60ace) 9.3.0",
+   "files": 1,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -g33a240657e-dirty) 11.3.0 ; GCC: (Buildroot 2018.02-rc3-gc3fdf5ff66) 9.3.0 ; Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074e9238af8b4106c30add4418f6)",
+   "files": 1,
+   "examples": [
+    "oem/YoudaoDictPen/output/libs/libytts.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot 2018.02-rc3-g93d7c47-dirty) 6.4.0",
+   "files": 1,
+   "examples": [
+    "usr/share/alsa/Equalizer_3326.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot 2018.02-rc3-02999-g9e331f5b70) 9.3.0 ; GCC: (Buildroot 2018.02-rc3-g93d7c47-dirty) 6.4.0",
+   "files": 1,
+   "examples": [
+    "usr/share/alsa/Equalizer_3566.so"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot 2018.02-rc3-g3d55b10acb-dirty) 6.4.0",
+   "files": 1,
+   "examples": [
+    "usr/bin/TouchTest"
+   ]
+  },
+  {
+   "comment": "GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+   "files": 1,
+   "examples": [
+    "usr/bin/cpu_monitor"
+   ]
+  },
+  {
+   "comment": "GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0",
+   "files": 1,
+   "examples": [
+    "usr/bin/event"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot 2018.02-rc3-g21561fc0ff) 9.3.0",
+   "files": 1,
+   "examples": [
+    "usr/bin/get_img_info"
+   ]
+  },
+  {
+   "comment": "GCC: (GNU) 4.9.x 20150123 (prerelease) ; GCC: (GNU) 4.8 ; clang version 3.5",
+   "files": 1,
+   "examples": [
+    "usr/bin/rtwpriv"
+   ]
+  },
+  {
+   "comment": "GCC: (Buildroot -gdc0d9ef2a9) 11.3.0",
+   "files": 1,
+   "examples": [
+    "usr/bin/spp_tool"
+   ]
+  },
+  {
+   "comment": "GCC: (Arm GNU Toolchain 11.3.Rel1) 11.3.1 20220712",
+   "files": 1,
+   "examples": [
+    "usr/lib/libMobileAPI_SHARED.so"
+   ]
+  }
+ ],
+ "no_comment_top_areas": [
+  [
+   "usr/lib/pulse-14.2",
+   85
+  ],
+  [
+   "usr/lib/gstreamer-1.0",
+   83
+  ],
+  [
+   "usr/lib/perl5",
+   49
+  ],
+  [
+   "opt/unixbench/pgms",
+   18
+  ],
+  [
+   "usr/lib/ts",
+   14
+  ],
+  [
+   "usr/lib/alsa-lib",
+   14
+  ],
+  [
+   "usr/lib/traceevent",
+   12
+  ],
+  [
+   "usr/lib/gdk-pixbuf-2.0",
+   12
+  ],
+  [
+   "usr/lib/udev",
+   6
+  ],
+  [
+   "usr/lib/libv4l",
+   5
+  ],
+  [
+   "usr/lib/mpg123",
+   3
+  ],
+  [
+   "usr/lib/pulseaudio",
+   3
+  ]
+ ],
+ "build_id": {
+  "present": 64,
+  "absent": 1005,
+  "distinct": 63,
+  "desc_bytes": {
+   "20": 64
+  },
+  "by_area3": [
+   [
+    "system/lib/modules",
+    42
+   ],
+   [
+    "oem/YoudaoDictPen/output",
+    13
+   ],
+   [
+    "usr/bin/cpu_monitor",
+    1
+   ],
+   [
+    "usr/bin/event",
+    1
+   ],
+   [
+    "usr/bin/rknn_server",
+    1
+   ],
+   [
+    "usr/bin/rtlbtmp",
+    1
+   ],
+   [
+    "usr/bin/screen_switch_nodrm",
+    1
+   ],
+   [
+    "usr/bin/ssid_change",
+    1
+   ],
+   [
+    "usr/bin/yuyv2bmp",
+    1
+   ],
+   [
+    "usr/lib/librknnrt.so",
+    1
+   ],
+   [
+    "usr/lib/libyscreen_class.so",
+    1
+   ]
+  ],
+  "non_module_files": [
+   "oem/YoudaoDictPen/output/libs/libYoudaoStitch.so a4cdae58d515",
+   "oem/YoudaoDictPen/output/libs/libbf.so 98b21589ec0f",
+   "oem/YoudaoDictPen/output/libs/libfspTst_RK3326_Release.so 7f5c462e0efb",
+   "oem/YoudaoDictPen/output/libs/libfuzzy_search.so 7fd472874a69",
+   "oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3 b1a6fb4e2ce2",
+   "oem/YoudaoDictPen/output/libs/libopencv_imgcodecs.so.3.4.3 d71b665ae2a8",
+   "oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3 05a63e1bd6b1",
+   "oem/YoudaoDictPen/output/libs/libopencv_objdetect.so.3.4.3 ebd103169acd",
+   "oem/YoudaoDictPen/output/libs/libpcre32.so 649134e7d5ff",
+   "oem/YoudaoDictPen/output/libs/librknnrt.so 7a71567a4cfb",
+   "oem/YoudaoDictPen/output/libs/libyocr.so fa08b60fe505",
+   "oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so 9c89ceb29a4f",
+   "oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so 9ed2b8b713ed",
+   "usr/bin/cpu_monitor 21fad28c7d4c",
+   "usr/bin/event 55485ab39e70",
+   "usr/bin/rknn_server a90a89b41677",
+   "usr/bin/rtlbtmp 5cfbc236f51b",
+   "usr/bin/screen_switch_nodrm d5e0762cd44d",
+   "usr/bin/ssid_change bd69b0467f97",
+   "usr/bin/yuyv2bmp 46e7bc7e4ad2",
+   "usr/lib/librknnrt.so 7a71567a4cfb",
+   "usr/lib/libyscreen_class.so 98effafd73ca"
+  ],
+  "duplicates": [
+   {
+    "build_id": "7a71567a4cfb2cdc9a30183128177665525be603",
+    "paths": [
+     "oem/YoudaoDictPen/output/libs/librknnrt.so",
+     "usr/lib/librknnrt.so"
+    ]
+   }
+  ]
+ },
+ "symtab": {
+  "present": 57,
+  "files": [
+   "usr/share/alsa/Equalizer_3326.so",
+   "usr/share/alsa/Equalizer_3566.so",
+   "usr/bin/TouchTest",
+   "usr/bin/besphy",
+   "usr/bin/btrf",
+   "usr/bin/event",
+   "usr/bin/get_img_info",
+   "usr/bin/rtlbtmp",
+   "usr/bin/rtwpriv",
+   "usr/bin/screen_switch_nodrm",
+   "usr/bin/spp_tool",
+   "usr/bin/ssid_change",
+   "usr/bin/yuyv2bmp",
+   "usr/lib/ld-linux-aarch64.so.1",
+   "usr/lib/libpthread.so.0",
+   "system/lib/modules/bes2600.ko",
+   "system/lib/modules/bluetooth.ko",
+   "system/lib/modules/cfg80211.ko",
+   "system/lib/modules/dio4480.ko",
+   "system/lib/modules/dw9714.ko",
+   "system/lib/modules/dwc3-of-simple.ko",
+   "system/lib/modules/dwc3.ko",
+   "system/lib/modules/fake_keys.ko",
+   "system/lib/modules/gc05a2.ko",
+   "system/lib/modules/gs-da267.ko",
+   "system/lib/modules/gspca_main.ko",
+   "system/lib/modules/hci_uart.ko",
+   "system/lib/modules/hynitron_touch.ko",
+   "system/lib/modules/libarc4.ko",
+   "system/lib/modules/libcomposite.ko",
+   "system/lib/modules/mac80211.ko",
+   "system/lib/modules/rfcomm.ko",
+   "system/lib/modules/rfkill-rk.ko",
+   "system/lib/modules/rfkill.ko",
+   "system/lib/modules/rk_vcodec.ko",
+   "system/lib/modules/roles.ko",
+   "system/lib/modules/snd-hwdep.ko",
+   "system/lib/modules/snd-rawmidi.ko",
+   "system/lib/modules/snd-seq-midi-event.ko",
+   "system/lib/modules/snd-seq-midi.ko",
+   "system/lib/modules/snd-usb-audio.ko",
+   "system/lib/modules/snd-usbmidi-lib.ko",
+   "system/lib/modules/tcpc_husb320_cc.ko",
+   "system/lib/modules/tcpci_core_cc.ko",
+   "system/lib/modules/typec.ko",
+   "system/lib/modules/typec_displayport.ko",
+   "system/lib/modules/udc-core.ko",
+   "system/lib/modules/usb_device_notify.ko",
+   "system/lib/modules/usb_f_fs.ko",
+   "system/lib/modules/usb_f_mtp.ko",
+   "system/lib/modules/usb_f_uvc.ko",
+   "system/lib/modules/usbcore.ko",
+   "system/lib/modules/usbhid.ko",
+   "system/lib/modules/usbmon.ko",
+   "system/lib/modules/uvcvideo.ko",
+   "system/lib/modules/xhci-hcd.ko",
+   "system/lib/modules/xhci-plat-hcd.ko"
+  ]
+ },
+ "debug": {
+  "present": 6,
+  "files": [
+   "usr/bin/besphy",
+   "usr/bin/btrf",
+   "usr/bin/get_img_info",
+   "usr/bin/rtlbtmp",
+   "usr/bin/rtwpriv",
+   "usr/bin/yuyv2bmp"
+  ]
+ },
+ "rpath": {
+  "marker_condition": "DT_RPATH/DT_RUNPATH value contains build-related tokens (data root, /home/, workspace, /build, hardware, out/target, jenkins)",
+  "none": 752,
+  "by_kind": {
+   "none": 752,
+   "RUNPATH": 309,
+   "RPATH": 8
+  },
+  "marker_files": [
+   {
+    "path": "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+    "kind": "RPATH"
+   },
+   {
+    "path": "usr/bin/miniapp",
+    "kind": "RPATH"
+   },
+   {
+    "path": "usr/bin/yuyv2bmp",
+    "kind": "RUNPATH"
+   },
+   {
+    "path": "usr/lib/libJQuickBase.so",
+    "kind": "RPATH"
+   },
+   {
+    "path": "usr/lib/libfalcon.so",
+    "kind": "RPATH"
+   },
+   {
+    "path": "usr/lib/libjsapi_proxy.so",
+    "kind": "RPATH"
+   },
+   {
+    "path": "usr/lib/libquickjs.so",
+    "kind": "RPATH"
+   }
+  ],
+  "rpath_files": [
+   "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+   "oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+   "oem/YoudaoDictPen/output/libs/libytts.so",
+   "usr/bin/miniapp",
+   "usr/lib/libJQuickBase.so",
+   "usr/lib/libfalcon.so",
+   "usr/lib/libjsapi_proxy.so",
+   "usr/lib/libquickjs.so"
+  ],
+  "runpath_top_areas": [
+   [
+    "usr/lib/pulse-14.2",
+    85
+   ],
+   [
+    "usr/lib/alsa-lib",
+    14
+   ],
+   [
+    "usr/lib/ts",
+    13
+   ],
+   [
+    "usr/lib/udev",
+    5
+   ],
+   [
+    "usr/lib/mpg123",
+    3
+   ],
+   [
+    "usr/lib/pulseaudio",
+    3
+   ],
+   [
+    "oem/YoudaoDictPen/output",
+    2
+   ],
+   [
+    "usr/lib/libv4l",
+    2
+   ],
+   [
+    "usr/libexec/dbus-daemon-launch-helper",
+    1
+   ],
+   [
+    "usr/libexec/bluetooth",
+    1
+   ],
+   [
+    "usr/libexec/pulse",
+    1
+   ],
+   [
+    "usr/bin/aserver",
+    1
+   ]
+  ]
+ },
+ "special": {
+  "elf32": [
+   "usr/bin/cpu_monitor",
+   "usr/bin/dhd",
+   "usr/bin/rtlbtmp",
+   "usr/bin/rtwpriv",
+   "usr/bin/wl"
+  ],
+  "ET_EXEC": [
+   "usr/bin/TouchTest",
+   "usr/bin/besphy",
+   "usr/bin/btrf",
+   "usr/bin/cpu_monitor",
+   "usr/bin/dhd",
+   "usr/bin/get_img_info",
+   "usr/bin/rknn_common_test",
+   "usr/bin/rknn_server",
+   "usr/bin/rtlbtmp",
+   "usr/bin/rtwpriv",
+   "usr/bin/wl"
+  ],
+  "ET_REL": 42
+ },
+ "by_top": [
+  {
+   "top": "usr",
+   "n": 964,
+   "with_comment": 23,
+   "with_build_id": 9,
+   "symtab": 15,
+   "debug": 6,
+   "RPATH": 5,
+   "RUNPATH": 307,
+   "rpath_marker": 6
+  },
+  {
+   "top": "oem",
+   "n": 43,
+   "with_comment": 43,
+   "with_build_id": 13,
+   "symtab": 0,
+   "debug": 0,
+   "RPATH": 3,
+   "RUNPATH": 2,
+   "rpath_marker": 1
+  },
+  {
+   "top": "system",
+   "n": 42,
+   "with_comment": 42,
+   "with_build_id": 42,
+   "symtab": 42,
+   "debug": 0,
+   "RPATH": 0,
+   "RUNPATH": 0,
+   "rpath_marker": 0
+  },
+  {
+   "top": "opt",
+   "n": 18,
+   "with_comment": 0,
+   "with_build_id": 0,
+   "symtab": 0,
+   "debug": 0,
+   "RPATH": 0,
+   "RUNPATH": 0,
+   "rpath_marker": 0
+  },
+  {
+   "top": "etc",
+   "n": 2,
+   "with_comment": 2,
+   "with_build_id": 0,
+   "symtab": 0,
+   "debug": 0,
+   "RPATH": 0,
+   "RUNPATH": 0,
+   "rpath_marker": 0
+  }
+ ],
+ "shares_pct": {
+  "with_comment": 10.29,
+  "build_id": 5.99,
+  "symtab": 5.33,
+  "rpath": 29.65
+ }
+}

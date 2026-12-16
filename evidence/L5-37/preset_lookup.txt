@@ -1,0 +1,8 @@
+# L5-37 preset lookup (recorded, read-only server) SNAP-2026-12-15
+cmd: find <rootfs_x> -iname <appid> -> files
+appid_hits=0
+cmd: ls <rootfs_x>/oem/secondary/etc/miniapp/resources/presetpkgs | grep 808029
+8080292157485624.amr
+presetpkgs_total=37
+conclusion: no .amr for 8080292001695606 in rootfs_x; source is device installed tree only
+# note: transport stderr (local path) stripped during sanitization

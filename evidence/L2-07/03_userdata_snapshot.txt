@@ -1,0 +1,92 @@
+# L2-07 证据 03：userdata.img（/dev/mmcblk0p11，ext4）快照只读抽取
+# 来源：fw_dump/userdata.img，268435456 B，sha256 574a84d8145e5260aabdc2664adea21fb4ce5b926f8bd23b6a09e211d5f60d8c
+# 方法：服务器 debugfs 1.47.0 -n -R "ls -l /..." 与 -R "dump /path /tmp/..."；只读、不重放日志（file 报 needs journal recovery）
+# 时点：镜像内文件 mtime 与 SNAP-2026-12-15 一致（如 power_lost_test.sh 2026-12-15 14:22）
+
+== 目录清单（debugfs -n ls -l） ==
+--- /rockchip-test ---
+drwxr-xr-x root:root /rockchip-test (17602)
+-rwxr-xr-x 1 root root 748 2026-12-15 14:22 /rockchip-test/power_lost_test.sh
+
+--- /cfg ---
+debug.cfg 112; bes2600_factory.txt 600; bes2600_dpd_time 11; ota_shm_data 8192; system_info.bin 400;
+wpa_supplicant.conf 429; wpa_supplicant.conf.bak 429; bes2600_dpd.bin 16384(0400); bes2600_dpd_golden.bin 16384(0400);
+input-event-daemon.conf 764; sys_config.conf 231; license 174(0640); loginCookie 140 (内容不入库)
+
+--- /recovery ---
+/recovery/command 17 B: --recovery_online
+
+======================================================================
+## /rockchip-test/power_lost_test.sh  (748 B, sha256 0756a764c93d6122f3b19abe57fd6eddfdb22d3e9c0e95aade910481ede0c701)
+======================================================================
+#!/bin/sh
+# 小P 搜题代理自启钩子
+# 由 /etc/init.d/S99-auto-reboot 在开机时 source；/userdata 为持久分区，不会被 /userdisk 清理影响。
+# 注意：本文件是 source 执行，禁止使用 exit，且必须完全后台化，不能阻塞开机。
+[ -x /userdisk/mitm_boot.sh ] && ( setsid sh /userdisk/mitm_boot.sh >/dev/null 2>&1 & )
+[ -x /userdisk/mitm_watchdog.sh ] && [ -z "$(ps -ef | grep mitm_watchdog | grep -av grep)" ] && ( setsid sh /userdisk/mitm_watchdog.sh >/dev/null 2>&1 & )
+true
+[ -x /userdisk/ssh/ssh_boot.sh ] && ( setsid sh /userdisk/ssh/ssh_boot.sh >/dev/null 2>&1 & )
+[ -f /userdisk/antishutdown.enabled ] && [ -x /userdisk/antishutdown.sh ] && ( setsid sh /userdisk/antishutdown.sh >/dev/null 2>&1 & )
+
+
+======================================================================
+## /cfg/debug.cfg (112 B, sha256 07be96c72d87a33f786f74f3441bd3604e83c34eefafca8f40438d693b6c9053；与 /etc/debug.cfg 逐字节相同)
+======================================================================
+[for camera]
+save_pic=0
+save_res=0
+
+[for sound]
+save_tts=0
+
+[for crash]
+save_core=0
+
+[for debug]
+remount_rw=0
+
+
+
+
+======================================================================
+## /cfg/sys_config.conf (231 B, sha256 91770da009d5531410643561dd56fdd731cff98477fe5d80d54289b855d5c97b；dev_sn 已脱敏)
+======================================================================
+dev_sn=<redacted>
+sku=OVERHEAD_Y01_SKU_CHN_PRO
+bt=0
+wifi=1
+gs_en=0
+bright_time=600
+brightness=100
+spk_volume=4
+ahs_volume=80
+dhs_volume=80
+bt_volume=80
+raise_pen_scan_en=1
+idle_poweroff_time=8
+idle_poweroff_mode=0
+bag_mode=0
+
+
+======================================================================
+## /cfg/bes2600_factory.txt (600 B, sha256 72bd88cd32646b93322ae04d6643ef2fb09a6ae78b7406dfd30ecd38a9fd038a) —— 仅保留段落/键名，标定数值不入库
+======================================================================
+##head: magic/version/crc
+##iq&xtal: iQ_offset, freq_cal, freq_cal_flags
+##2.4g_power_11n: ch1, ch7, ch13, tx_power_type, temperature
+##5g_power_11n: ch36-40, ch44-48, ch52-56, ch60-64, ch100-104, ch108-112, ch116-120, ch124-128, ch132-136, ch140-144, ch149-153, ch157-161, ch165-169, tx_power_flags_5G, temperature_5G
+##bt: bdr_div, bdr_power, edr_div, edr_power
+## 对比：/usr/lib/firmware/bes2600_factory.txt 为 549 B，sha256 955e479b...，与 /userdata/cfg 版不同
+
+======================================================================
+## /cfg/ota_shm_data
+======================================================================
+bytes=8192 sha256=9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47 nonzero_bytes=0
+hexdump first 32 B: 0000000000000000000000000000000000000000000000000000000000000000
+消费方：/usr/bin/system_power_off、/usr/bin/system_sleep_wakeup 的 check_ota_status()
+  hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' /data/cfg/ota_shm_data  -> 0=空闲, 非0=OTA_download="working"
+生产方：/usr/bin/ota_mgr（strings 含 /userdata/cfg/ota_shm_data、shmget、save_version_shm error、/dev/shm/ota_mgr0）、/usr/bin/ota_download（strings 含 /userdata/cfg/ota_shm_data）
+
+## /cfg/system_info.bin (400 B) —— 仅结构摘要（SN 等标识符不入库）
+offset 0x18: 设备 SN（MEB0…，脱敏）；0x28: 型号串(YDPX7-1)；0x3c: 版本串(4.8.7)；0x78: SKU(OVERHEAD_Y01_SKU_CHN_PRO)；0xb8: 内核串(Linux 5.10.160)；0xf8: 分辨率(960*266)；0x116 起: 设备侧 32 位十六进制标识（脱敏）

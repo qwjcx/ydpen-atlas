@@ -1,0 +1,124 @@
+================ libjsapi_entrance_exam_sprint_1041982827.so (section .rodata)
+rodata_strings=72
+credential_shaped_literals: n=0 shapes=[] (values withheld)
+-- endpoints (http/https) --
+-- api paths --
+-- flags/env --
+-- config / sign-related names --
+-- SQL / schema --
+-- db / table names --
+-- log / status literals (selected) --
+  bookConfig === config.length=
+  readBookContent === conent.length=
+  Reference lifecycle error
+================ libbusiness_entrance_exam_sprint_1041982827.so (section .rodata)
+rodata_strings=313
+credential_shaped_literals: n=2 shapes=[(11, 'lower+digit'), (14, 'mixed+symbol')] (values withheld)
+-- endpoints (http/https) --
+  https://ai-bookcenter-test.youdao.com
+  https://ai-bookcenter.youdao.com
+  https://ydlunacommon-cdn.nosdn.127.net/3919328a4bab0ca4d99a9fb2eeabcf1f.zip
+-- api paths --
+  /database/entrance-exam-sprint.db
+  /zip/
+  /unzip/
+  /front/dictpen/53app/53bookConfig
+  /output.json
+  /front/dictpen/53app/bookSubject
+  /front/dictpen/53app/newBookList
+-- flags/env --
+  USE_TEST_URL
+  USE_ENTRANCE_EXAM_SPRINT_TEST_URL
+  USE_ENTRANCE_EXAM_SPRINT_MIXED_ONLINE_OFFINE_DATA
+  USE_ENTRANCE_EXAM_SPRINT_OFFLINE_DATA
+  USE_ENTRANCE_EXAM_SPRINT_PACAKGE_TEST_DATA
+-- config / sign-related names --
+  USE_TEST_URL
+  USE_ENTRANCE_EXAM_SPRINT_TEST_URL
+  apollo_keyid
+  file_url
+  file_pwd_type
+  file_pwd
+  download_state
+  relative_file_path
+  book_conetnt_dir
+  online_status
+  need_encrypt_zipkey
+  encrypt_zipkey_type
+  encrypt_public_key
+  package_status
+  encrypt_zip_key
+  text_book_version
+  book_cover_url
+  package_zip_url
+-- SQL / schema --
+  (id TEXT PRIMARY KEY,info TEXT)
+  CREATE TABLE IF NOT EXISTS %s %s
+  (book_key TEXT PRIMARY KEY ,book_name TEXT ,book_version TEXT ,book_cover TEXT ,introduction TEXT ,subject TEXT ,subject_name TEXT ,school_section TEXT ,school_section_name TEXT ,grade TEXT ,grade_name TEXT ,book_type TEXT ,book_type_name TEXT ,file_url TEXT ,file_md5 TEXT ,file_size INTEGER DEFAULT 0 ,file_pwd_type TEXT ,file_pwd TEXT ,book_order INTEGER DEFAULT 0 ,volume TEXT ,sync_state INTEGER DEFAULT 0 )
+  (book_key TEXT PRIMARY KEY ,download_file_url TEXT ,download_file_md5 TEXT ,download_file_size INTEGER DEFAULT 0 ,download_file_pwd_type TEXT ,download_file_pwd TEXT ,download_state INTEGER DEFAULT 0 ,download_time INTEGER DEFAULT 0 )
+  (book_key TEXT ,subject TEXT PRIMARY KEY )
+  (book_key TEXT PRIMARY KEY ,study_record TEXT )
+  REPLACE INTO table_db_info (id, info) VALUES ('current_db_version', '%s')
+  UPDATE %s SET download_state='0' WHERE download_state='2' OR download_state='-1'
+  ALTER TABLE table_book ADD COLUMN volume TEXT DEFAULT ''
+  DELETE FROM table_book_download
+  DELETE FROM table_last_used_book
+  SELECT book_key, study_record FROM table_study_record WHERE book_key=:book_key
+  REPLACE INTO
+  SELECT t1.*, (SELECT download_file_url FROM table_book_download WHERE book_key=t1.book_key) AS download_file_url, (SELECT download_file_md5 FROM table_book_download WHERE book_key=t1.book_key) AS download_file_md5, (SELECT download_file_size FROM table_book_download WHERE book_key=t1.book_key) AS download_file_size, (SELECT download_file_pwd_type FROM table_book_download WHERE book_key=t1.book_key) AS download_file_pwd_type, (SELECT download_file_pwd FROM table_book_download WHERE book_key=t1.book_key) AS download_file_pwd, (SELECT download_state FROM table_book_download WHERE book_key=t1.book_key) AS download_state, (SELECT download_time FROM table_book_download WHERE book_key=t1.book_key) AS download_time FROM table_book t1, table_last_used_book t2 where t1.book_key=t2.book_key and t2.subject=:subject and t1.subject=t2.subject and t1.sync_state=1 order by t1.book_order desc limit 1
+  SELECT t1.*, (SELECT download_file_url FROM table_book_download WHERE book_key=t1.book_key) AS download_file_url, (SELECT download_file_md5 FROM table_book_download WHERE book_key=t1.book_key) AS download_file_md5, (SELECT download_file_size FROM table_book_download WHERE book_key=t1.book_key) AS download_file_size, (SELECT download_file_pwd_type FROM table_book_download WHERE book_key=t1.book_key) AS download_file_pwd_type, (SELECT download_file_pwd FROM table_book_download WHERE book_key=t1.book_key) AS download_file_pwd, (SELECT download_state FROM table_book_download WHERE book_key=t1.book_key) AS download_state, (SELECT download_time FROM table_book_download WHERE book_key=t1.book_key) AS download_time FROM table_book t1 where book_key=:book_key and sync_state=1
+  SELECT book_key, book_name, book_version, book_cover, book_order FROM table_book where subject=:subject and school_section=:school_section and book_type=:book_type and sync_state=1 order by book_order asc
+  SELECT DISTINCT book_type, book_type_name FROM table_book where sync_state=1
+  SELECT DISTINCT school_section, school_section_name FROM table_book where sync_state=1
+  SELECT DISTINCT subject, subject_name FROM table_book where sync_state=1
+  UPDATE table_book SET sync_state = 0 WHERE sync_state = 1
+-- db / table names --
+  /database/entrance-exam-sprint.db
+  table_db_info
+  table_book
+  table_study_record
+  /zip/
+  /unzip/
+  /output.json
+-- log / status literals (selected) --
+  [test_53_memory_leak] ~YEntranceExamSprintDbPrivate === delete m_pDb start.
+  ++++ create entrance-exam-sprint database ++++
+  failed
+  ++++reset some status table:
+  ++++create table:
+  [test_53_memory_leak] ~YEntranceExamSprintDbPrivate === delete m_pDb finished.
+  UPDATE %s SET download_state='0' WHERE download_state='2' OR download_state='-1' 
+  ++++open 
+  ~YEntranceExamSprintModulePrivate === cancel download task = 
+   available space: 
+  Statfs error:
+  Out of space
+  enough space
+  r.errorCode()
+  :openfile error:
+  has error
+  db_is_full
+  progress
+  unzipping
+  downloading
+  finished
+  cleanUp === cleanUpAllDownloadInfo start
+  download_state
+  startDownloadBook === book=
+   is downloading.
+  space_not_avaliable
+  cleanUp === cleanUpAllDownloadInfo end
+  cleanUp === deleteFile zip_dir=
+  cleanUp === deleteFile unzip_dir=
+  no_error
+  not_found_file
+  load_error
+  doReadBookContent === response.length=
+  request error
+  request result parse error, text:
+  document===json:
+  db error
+  db result parse error, text:
+  checkDbResponse===json:
+  mockBooksData parse error, text:
+  +\0I

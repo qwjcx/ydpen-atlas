@@ -1,0 +1,68 @@
+=== libydubus_center strings ===
+  __gmon_start__
+  _ITM_deregisterTMCloneTable
+  _ITM_registerTMCloneTable
+  __cxa_finalize
+  blobmsg_format_json_with_cb
+  uloop_cancelled
+  uloop_run_timeout
+  uloop_fd_add
+  ubus_remove_object
+  strcmp
+  strlen
+  memset
+  ubus_register_event_handler
+  fcntl64
+  ubus_reconnect
+  uloop_timeout_set
+  ydubus_center_init
+  uloop_init
+  ubus_connect
+  ydubus_center_deinit
+  uloop_done
+  ubus_free
+  ydubus_center_exit
+  libblobmsg_json.so
+  libubus.so
+  libubox.so
+  libc.so.6
+  libydubus_center.so
+  GLIBC_2.28
+  GLIBC_2.17
+  uevent.digital_audio_device.status
+  receive
+  Register digital_audio_device status's events receiver to ubusd, and then could receive from ubusd.
+  uevent.input_subsystem.status
+  Register input_subsystem status's events receiver to ubusd, and then could receive from ubusd.
+  uevent.power_supply.status
+  Register power_supply status's events receiver to ubusd, and then could receive from ubusd.
+  invoke
+  Invoke get from uevent.power_supply.status by id, and the id of RPC method could look up from ubusd.
+  uevent.mtp.status
+  Register mtp status's events receiver to ubusd, and then could receive from ubusd.
+  .shstrtab
+  .gnu.hash
+  .dynsym
+  .dynstr
+  .gnu.version
+  .gnu.version_r
+  .rela.dyn
+  .rela.plt
+  .init
+  .text
+  .fini
+  .rodata
+  .eh_frame_hdr
+  .eh_frame
+  .init_array
+  .fini_array
+  .dynamic
+  .data
+=== sender rodata strings at refs ===
+ 0x21d8: malloc %s failed!
+
+ 0x21f0: ubus send %s %s%c
+ 0x2208: cmd len over %d, ubus_cmd:%s
+
+ 0x2228: cmd len over %d, ubus_cmd_len:%d
+

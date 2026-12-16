@@ -1,0 +1,94 @@
+{
+ "note": "自建/改包 .amr 样本的结构对照；仅记录计数与摘要，不记录私钥/证书文件名与内容",
+ "samples": [
+  {
+   "label": "panel.amr",
+   "appid": "8001788800000012",
+   "appName": "小P控制台",
+   "version": "1.0.0",
+   "manifest_keys": [
+    "appName",
+    "version",
+    "appid",
+    "icon",
+    "quickjs",
+    "cert"
+   ],
+   "icon": "app_icon.png",
+   "has_meta": false,
+   "has_props": false,
+   "members": 10,
+   "cert_count": 8,
+   "cert_exts": {
+    "js": 1,
+    "crt": 2,
+    "so": 1,
+    "key": 2,
+    "sh": 1,
+    "arm64": 1
+   },
+   "cert_missing_in_zip": 0,
+   "zip_not_in_cert": [
+    "app_icon.png"
+   ],
+   "appid_len": 16
+  },
+  {
+   "label": "config_app.amr",
+   "appid": "8001788800000010",
+   "appName": "配置",
+   "version": "1.0.0",
+   "manifest_keys": [
+    "appName",
+    "version",
+    "appid",
+    "icon",
+    "quickjs",
+    "cert"
+   ],
+   "icon": "app_icon.png",
+   "has_meta": false,
+   "has_props": false,
+   "members": 10,
+   "cert_count": 8,
+   "cert_exts": {
+    "js": 1,
+    "crt": 2,
+    "so": 1,
+    "key": 2,
+    "sh": 1,
+    "arm64": 1
+   },
+   "cert_missing_in_zip": 0,
+   "zip_not_in_cert": [
+    "app_icon.png"
+   ],
+   "appid_len": 16
+  },
+  {
+   "label": "ref_app.amr",
+   "appid": "8001792669600001",
+   "appName": "CloudBrowser",
+   "version": "0.2.38",
+   "manifest_keys": [
+    "appName",
+    "version",
+    "appid",
+    "quickjs",
+    "cert"
+   ],
+   "icon": null,
+   "has_meta": false,
+   "has_props": false,
+   "members": 3,
+   "cert_count": 2,
+   "cert_exts": {
+    "bin": 1,
+    "so": 1
+   },
+   "cert_missing_in_zip": 0,
+   "zip_not_in_cert": [],
+   "appid_len": 16
+  }
+ ]
+}

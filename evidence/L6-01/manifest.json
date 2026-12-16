@@ -1,0 +1,146 @@
+{
+  "bucket": "L6-01",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读静态采集；不含模型权重本体/原始固件/密钥；词表只摘首尾样本；构建绝对路径、主机与密钥路径已脱敏。evidence/store 由整合流程统一归档。",
+  "capture_method": "只读 ssh：服务器 rootfs_x 上 sha256sum/stat/readelf/strings + Python3 标准库 zipfile/struct/array；笔上 <pen-ip> /oem 与 /userdata 只读；inventory.json/numbers.json 交叉",
+  "items": [
+    {
+      "id": "E-4f06a8d3e07c",
+      "sha256": "4f06a8d3e07ccb6335899c65b765b0160cb1303a1807e13def15da5f01d3cbe5",
+      "size_bytes": 2264,
+      "path": "evidence/L6-01/01_inventory.json",
+      "description": "目录 3 文件大小/sha256、inventory.json 与笔上哈希交叉、nmt 目录 27 文件分布、相关库哈希",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-6a2f8d3bb979",
+      "sha256": "6a2f8d3bb979f172ae0cf3b3d3841d9114a0cf1379d5a5432e03af4ca26541ec",
+      "size_bytes": 588,
+      "path": "evidence/L6-01/02_model_cfg.txt",
+      "description": "model.cfg 逐字全文（64 B）、键值表、缺失字段说明",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-bc5065619db6",
+      "sha256": "bc5065619db69ff0ab7cd67f9a216f42a917d06a6629936ab52e4c58669ce801",
+      "size_bytes": 62508,
+      "path": "evidence/L6-01/03_npz_entries.tsv",
+      "description": "NPZ 628 项 TSV 展开（name/shape/dtype/elems/payload/zip 大小/crc32）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-af5e5720f746",
+      "sha256": "af5e5720f7468ca660348a571060933302467e783c72bb4ee0bde21002587e24",
+      "size_bytes": 175970,
+      "path": "evidence/L6-01/03_probe_result.json",
+      "description": "probe_llm_model.py 全量结果：文件 hashes、cfg、tokenizer 头、NPZ 628 项头解析与汇总",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-2298b9a77df2",
+      "sha256": "2298b9a77df2b9e15f27d37c7c41adc7525b06bfb65664243adac25192747dd1",
+      "size_bytes": 4397,
+      "path": "evidence/L6-01/04_tokenizer_structure.json",
+      "description": "tokenizer.txt 行数、4 行头、词表块 108,968 与合并块 107,758 的分块统计、边界行、重复计数",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-281bdcae94cb",
+      "sha256": "281bdcae94cbd1cd3bcf0dd55ce81c98598e5c695399dc5633d2f928a1cda921",
+      "size_bytes": 4950,
+      "path": "evidence/L6-01/05_npz_container_and_quant.json",
+      "description": "ZIP 头 hex、NPY v1.0 头样本、u16/i32 定标样本、按类别聚合数组数/字节/元素/指数范围",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-9d1be2bbbd1d",
+      "sha256": "9d1be2bbbd1d5e8dbb5751b4f4a5977213a8cd75c2355ccdbffcf33605ccddc5",
+      "size_bytes": 2748,
+      "path": "evidence/L6-01/06_callchain_strings.txt",
+      "description": "base_nmt/qwen2translate/mini-llm 的大小 sha、NEEDED、路径与 prompt 字符串摘录（构建路径已过滤）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-870b6cd45ac8",
+      "sha256": "870b6cd45ac8f767392585eab192eacc6c3237e02b512f0e39a4ba59243bb79e",
+      "size_bytes": 1198,
+      "path": "evidence/L6-01/07_pen_probe.txt",
+      "description": "笔上 /userdata 搜索 0 命中、/oem/.../llmModel 文件与 sha256、/proc/222 映射 libmini-llm",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-0d1e37067e13",
+      "sha256": "0d1e37067e1392bca024ccb4cd120a0f58b5344d891fc6cdcb1ee0f19e5c88ef",
+      "size_bytes": 74,
+      "path": "evidence/L6-01/08_npy_header_uniformity.txt",
+      "description": "628 个 NPZ 成员的 NPY 魔数/version/header_len 全量复核（628/628 v1.0 hlen=118）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-32aca60ecf26",
+      "sha256": "32aca60ecf263606befa2d5073260b21187a234b16e46cfedb4ca9c99633db63",
+      "size_bytes": 3300,
+      "path": "evidence/L6-01/probe_llm_model.py",
+      "description": "复算脚本：3 文件 sha256/cfg/tokenizer 头/NPZ 628 项解析",
+      "replay": "replay"
+    },
+    {
+      "id": "E-519c9241d0dd",
+      "sha256": "519c9241d0ddb35edc3f2b982b9b79df5c7f2a612e3a86d29c82c81c5c741c78",
+      "size_bytes": 553,
+      "path": "evidence/L6-01/probe_npy_uniformity.py",
+      "description": "复算脚本：628 个 NPY 成员版本/头长一致性复核",
+      "replay": "replay"
+    },
+    {
+      "id": "E-8be399752a86",
+      "sha256": "8be399752a86d6e38e9c4d11d6c2334c4bb54568e894bdfa969be9859efbb96e",
+      "size_bytes": 4508,
+      "path": "evidence/L6-01/probe_npz_headers_cats.py",
+      "description": "复算脚本：ZIP/NPY 头、定标样本、类别聚合",
+      "replay": "replay"
+    },
+    {
+      "id": "E-5739c20f80b8",
+      "sha256": "5739c20f80b80051d4514678758f0f857dc5c968e4395c6319fe97132eec7ccc",
+      "size_bytes": 81,
+      "path": "evidence/L6-01/probe_pen_hashnpz.sh",
+      "description": "笔上只读：sha256sum model.npz",
+      "replay": "replay"
+    },
+    {
+      "id": "E-a5e8c6c1d9a2",
+      "sha256": "a5e8c6c1d9a237248b3740ee8f4d540ce04b4ce902157c31e0e6e1bb55f428fc",
+      "size_bytes": 457,
+      "path": "evidence/L6-01/probe_pen_llmmodel.sh",
+      "description": "笔上只读：ls llmModel、cat cfg、sha256sum cfg/tokenizer、mount",
+      "replay": "replay"
+    },
+    {
+      "id": "E-200ddde0c3e7",
+      "sha256": "200ddde0c3e7b19ca59e08195a3940101b0437fa4354281f4cf1085cbfd66a81",
+      "size_bytes": 865,
+      "path": "evidence/L6-01/probe_pen_userdata.sh",
+      "description": "笔上只读：/userdata 列表与 find、/proc maps 与 fd 检查",
+      "replay": "replay"
+    },
+    {
+      "id": "E-95f1b57518ce",
+      "sha256": "95f1b57518ce94155bc928ae63a7525d3de6b054540dec98db8d8e66714bd9f6",
+      "size_bytes": 4329,
+      "path": "evidence/L6-01/probe_tokenizer_quant.py",
+      "description": "复算脚本：tokenizer 分块、量化样本、层号连续性与 ZIP CRC 校验",
+      "replay": "replay"
+    },
+    {
+      "id": "E-26aa9899b274",
+      "sha256": "26aa9899b274c53cc1a37c34bbfca05fb46863a6ff43404c6d557bcbb01a7c57",
+      "size_bytes": 3894,
+      "path": "evidence/L6-01/README.md",
+      "description": "证据包说明：方法、脚本复算、脱敏与深度边界",
+      "replay": "recorded"
+    }
+  ]
+}

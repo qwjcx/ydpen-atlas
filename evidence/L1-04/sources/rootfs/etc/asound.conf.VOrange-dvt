@@ -1,0 +1,163 @@
+# Sync from coco v1.0
+# FIXME, RK eq_drc has been disabled now
+defaults.pcm.rate_converter "speexrate_medium"
+pcm.!default
+{
+    type asym
+    playback.pcm "speaker" 
+    capture.pcm "softvol_cap"
+}
+
+# start for speaker playback >>>
+# start for test resample >>>
+pcm.soft_resample_spk {
+    type rate
+    slave {
+        pcm "rockaa"
+        rate 48000
+    }
+    # converter "samplerate" # or converter "speexrate" higher cpu loading
+    converter "speexrate" # or converter "speexrate" lower cpu loading
+}
+# end for test resample <<<
+
+pcm.speaker {
+    type plug
+    slave.pcm "hook_speaker_ctrl"
+}
+
+pcm.spk_softvol {
+    type softvol
+    slave {
+		pcm "hw:0,0" 
+	}
+    control {
+        name "Master Playback Volume"
+        card 0
+    }
+    min_dB -46.08
+    max_dB -0.18
+    resolution 256
+}
+
+pcm.hook_speaker_ctrl {
+    type hooks
+    #slave.pcm "spk_softvol"
+    slave.pcm "soft_resample_spk"
+    hooks.0 {
+        type ctl_elems
+        hook_args [{
+            name "Playback Path"
+            preserve true
+            value "HP"
+            lock false
+        }]
+    }
+}
+
+pcm.rockaa {
+    type rockaa
+    #slave.pcm "hw:0,0"
+    slave.pcm "spk_softvol"
+#    slave.pcm "hook_speaker_ctrl"
+#    capt_ch_far 1
+    conf_play_name /usr/vqefiles/rkaudio_effect_eqdrc_48000hz_2ch.bin
+#    conf_capt_name /userdata/cfg/rockaa_conf/config_aivqe.json
+#    debug_mode 1
+#    play_in /tmp/dump_playin.pcm
+#    play_out /tmp/dump_playout.pcm
+}
+# end for speaker playback <<<
+
+# start for digital headset >>>
+pcm.dhs_mono2stereo {
+    type route
+    slave {
+        pcm "hw:1,0"
+        channels 2
+    }
+    ttable {
+        0.0 1
+        0.1 1
+    }
+}
+
+pcm.dhs_other2stereo {
+    type route
+    slave {
+        pcm "hw:1,0"
+        channels 2
+    }
+    ttable {
+        0.0 1
+        1.1 1
+    }
+}
+
+pcm.dhs_hwplug {
+    type plug
+    slave.pcm "plughw:1,0"
+}
+
+pcm.tc_digital {
+    type plug
+    slave.pcm "plughw:1,0"
+}
+
+# end for digital headset <<<
+
+# start fot soft capture >>>
+pcm.softvol_cap {
+    type plug
+    slave.pcm "hw:0,1"
+}
+
+pcm.hook_capture_ctrl {
+    type hooks
+    slave.pcm "hw:0,0"
+    #slave.pcm "refmic"
+    hooks.0 {
+        type ctl_elems
+        hook_args [{
+            name "Capture MIC Path"
+            preserve true
+            value "Main Mic"
+            lock false
+        }]
+    }
+}
+
+pcm_slave.ref_rate {
+    pcm "hw:0,0"
+    rate 48000
+}
+
+pcm.ref {
+    type plug
+    slave ref_rate
+}
+
+pcm_slave.adc_rate_plug {
+    #pcm "hw:0,0"
+    pcm "hook_capture_ctrl"
+    rate 48000
+}
+
+pcm.adc_rate {
+    type plug
+    slave adc_rate_plug
+}
+pcm.mic_and_ref {
+    type multi
+    #slaves.a.pcm "hook_capture_ctrl"
+    slaves.a.pcm "plughw:0,1"
+    slaves.a.channels 2
+    slaves.b.pcm "adc_rate"
+    slaves.b.channels 2
+    bindings.0.slave a
+    bindings.0.channel 0
+    bindings.1.slave b
+    bindings.1.channel 0
+}
+# end for soft capture <<<
+

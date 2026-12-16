@@ -1,0 +1,1929 @@
+{
+ "meta": {
+  "schema": "L7-03 switch scan v1",
+  "source": "rootfs_x (server, read-only)",
+  "elf_scanned": 1068,
+  "amr_scanned": 39,
+  "amr_so_members": 67,
+  "amr_bin_members": 2020,
+  "env_names": 167,
+  "test_urls": 47,
+  "plain_http_urls": 8,
+  "corp_strings": 3,
+  "cap_sources_per_key": 60
+ },
+ "amr_packages": [
+  {
+   "appid": "8001650599023931",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001650599023931.amr",
+   "members": 388,
+   "so": 2,
+   "bin": 18
+  },
+  {
+   "appid": "8001654057944134",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001654057944134.amr",
+   "members": 282,
+   "so": 2,
+   "bin": 90
+  },
+  {
+   "appid": "8001657101235091",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001657101235091.amr",
+   "members": 147,
+   "so": 2,
+   "bin": 17
+  },
+  {
+   "appid": "8001657592345846",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001657592345846.amr",
+   "members": 135,
+   "so": 2,
+   "bin": 37
+  },
+  {
+   "appid": "8001660789649766",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001660789649766.amr",
+   "members": 590,
+   "so": 2,
+   "bin": 88
+  },
+  {
+   "appid": "8001661999525016",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001661999525016.amr",
+   "members": 85,
+   "so": 1,
+   "bin": 8
+  },
+  {
+   "appid": "8001666679481944",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001666679481944.amr",
+   "members": 314,
+   "so": 0,
+   "bin": 55
+  },
+  {
+   "appid": "8001667273038889",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001667273038889.amr",
+   "members": 647,
+   "so": 2,
+   "bin": 124
+  },
+  {
+   "appid": "8001670668055425",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001670668055425.amr",
+   "members": 7,
+   "so": 2,
+   "bin": 4
+  },
+  {
+   "appid": "8001671616562847",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001671616562847.amr",
+   "members": 7,
+   "so": 2,
+   "bin": 4
+  },
+  {
+   "appid": "8001673244388308",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001673244388308.amr",
+   "members": 813,
+   "so": 2,
+   "bin": 97
+  },
+  {
+   "appid": "8001678699362882",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001678699362882.amr",
+   "members": 313,
+   "so": 0,
+   "bin": 12
+  },
+  {
+   "appid": "8001679380845889",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001679380845889.amr",
+   "members": 396,
+   "so": 2,
+   "bin": 79
+  },
+  {
+   "appid": "8001680085293935",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001680085293935.amr",
+   "members": 101,
+   "so": 2,
+   "bin": 4
+  },
+  {
+   "appid": "8001680774523517",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001680774523517.amr",
+   "members": 103,
+   "so": 2,
+   "bin": 13
+  },
+  {
+   "appid": "8001684209830578",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001684209830578.amr",
+   "members": 45,
+   "so": 2,
+   "bin": 12
+  },
+  {
+   "appid": "8001699004677776",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001699004677776.amr",
+   "members": 212,
+   "so": 2,
+   "bin": 34
+  },
+  {
+   "appid": "8001707294117702",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001707294117702.amr",
+   "members": 2627,
+   "so": 2,
+   "bin": 168
+  },
+  {
+   "appid": "8001712908385557",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001712908385557.amr",
+   "members": 809,
+   "so": 2,
+   "bin": 57
+  },
+  {
+   "appid": "8001730445555047",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001730445555047.amr",
+   "members": 202,
+   "so": 2,
+   "bin": 13
+  },
+  {
+   "appid": "8001732611320145",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001732611320145.amr",
+   "members": 839,
+   "so": 2,
+   "bin": 115
+  },
+  {
+   "appid": "8001733817189797",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001733817189797.amr",
+   "members": 222,
+   "so": 2,
+   "bin": 30
+  },
+  {
+   "appid": "8001735023580768",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001735023580768.amr",
+   "members": 168,
+   "so": 2,
+   "bin": 39
+  },
+  {
+   "appid": "8001736586947101",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8001736586947101.amr",
+   "members": 316,
+   "so": 2,
+   "bin": 5
+  },
+  {
+   "appid": "8080212246010681",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212246010681.amr",
+   "members": 172,
+   "so": 2,
+   "bin": 55
+  },
+  {
+   "appid": "8080212335092787",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212335092787.amr",
+   "members": 808,
+   "so": 2,
+   "bin": 113
+  },
+  {
+   "appid": "8080212483527402",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212483527402.amr",
+   "members": 100,
+   "so": 2,
+   "bin": 5
+  },
+  {
+   "appid": "8080212680903142",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212680903142.amr",
+   "members": 158,
+   "so": 2,
+   "bin": 6
+  },
+  {
+   "appid": "8080212693101341",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080212693101341.amr",
+   "members": 394,
+   "so": 0,
+   "bin": 20
+  },
+  {
+   "appid": "8080222437664451",
+   "relpath": "etc/miniapp/resources/presetpkgs/8080222437664451.amr",
+   "members": 1079,
+   "so": 2,
+   "bin": 70
+  },
+  {
+   "appid": "8080222501178405",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080222501178405.amr",
+   "members": 257,
+   "so": 0,
+   "bin": 10
+  },
+  {
+   "appid": "8080232418330628",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080232418330628.amr",
+   "members": 624,
+   "so": 2,
+   "bin": 224
+  },
+  {
+   "appid": "8080252464522508",
+   "relpath": "etc/miniapp/resources/presetpkgs/8080252464522508.amr",
+   "members": 873,
+   "so": 2,
+   "bin": 150
+  },
+  {
+   "appid": "8080262605498742",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080262605498742.amr",
+   "members": 43,
+   "so": 2,
+   "bin": 12
+  },
+  {
+   "appid": "8080272425914438",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080272425914438.amr",
+   "members": 490,
+   "so": 2,
+   "bin": 162
+  },
+  {
+   "appid": "8080272808953200",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080272808953200.amr",
+   "members": 285,
+   "so": 0,
+   "bin": 5
+  },
+  {
+   "appid": "8080282263329158",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080282263329158.amr",
+   "members": 160,
+   "so": 2,
+   "bin": 36
+  },
+  {
+   "appid": "8080282888534774",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080282888534774.amr",
+   "members": 1944,
+   "so": 2,
+   "bin": 16
+  },
+  {
+   "appid": "8080292157485624",
+   "relpath": "oem/secondary/etc/miniapp/resources/presetpkgs/8080292157485624.amr",
+   "members": 83,
+   "so": 2,
+   "bin": 13
+  }
+ ],
+ "env_switches": {
+  "USE_TEST_URL": {
+   "count": 10,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so",
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so",
+    "amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so",
+    "rootfs:oem/YoudaoDictPen/output/SoundRecord",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "USE_ERR": {
+   "count": 6,
+   "sources": [
+    "rootfs:usr/bin/btrf",
+    "rootfs:usr/bin/besphy"
+   ]
+  },
+  "USE_NETWORK_BROKEN": {
+   "count": 6,
+   "sources": [
+    "amr:8001657592345846!Card-adf8bc74.js.bin",
+    "amr:8001657592345846!DownloadNetworkErrorTip-5b943389.js.bin",
+    "amr:8001657592345846!apolloAppDetailPage.js.bin",
+    "amr:8001657592345846!appDetailPage.js.bin",
+    "amr:8001657592345846!appManager.js.bin",
+    "rootfs:usr/lib/libfalcon.so"
+   ]
+  },
+  "USE_RECORD": {
+   "count": 6,
+   "sources": [
+    "rootfs:usr/bin/evtest",
+    "rootfs:usr/bin/ir-keytable",
+    "rootfs:usr/bin/udevadm",
+    "rootfs:usr/bin/strace",
+    "rootfs:usr/lib/libevdev.so.2.3.0",
+    "rootfs:usr/sbin/udevd"
+   ]
+  },
+  "USE_INSUFFICIENT_SPACE6": {
+   "count": 5,
+   "sources": [
+    "amr:8001657592345846!Card-adf8bc74.js.bin",
+    "amr:8001657592345846!DownloadNetworkErrorTip-5b943389.js.bin",
+    "amr:8001657592345846!apolloAppDetailPage.js.bin",
+    "amr:8001657592345846!appDetailPage.js.bin",
+    "amr:8001657592345846!appManager.js.bin"
+   ]
+  },
+  "USE_4OPT": {
+   "count": 4,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3"
+   ]
+  },
+  "USE_HOST_PTR": {
+   "count": 4,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3"
+   ]
+  },
+  "USE_LIMIT": {
+   "count": 4,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3",
+    "rootfs:usr/bin/rknn_common_test",
+    "rootfs:usr/lib/libopencv_core.so.3.4.15"
+   ]
+  },
+  "USE_OFFLINE_BOOK": {
+   "count": 4,
+   "sources": [
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8080212335092787!libs/arm64-orange/libbusiness_textbook.so",
+    "amr:8001732611320145!libs/arm64-orange/libbusiness_newtextbook.so",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "USE_OPTIMIZED_LOAD": {
+   "count": 4,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3"
+   ]
+  },
+  "USE_SAMPLER": {
+   "count": 4,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3"
+   ]
+  },
+  "USE_INTUIT_ML": {
+   "count": 3,
+   "sources": [
+    "rootfs:usr/bin/perl",
+    "rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so"
+   ]
+  },
+  "USE_INTUIT_NOML": {
+   "count": 3,
+   "sources": [
+    "rootfs:usr/bin/perl",
+    "rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so"
+   ]
+  },
+  "USE_PLAYBIN3": {
+   "count": 3,
+   "sources": [
+    "rootfs:usr/bin/gst-play-1.0",
+    "rootfs:usr/lib/libgstplay-1.0.so.0.2200.0",
+    "rootfs:usr/lib/gstreamer-1.0/libgstplayback.so"
+   ]
+  },
+  "USE_PROXY": {
+   "count": 3,
+   "sources": [
+    "rootfs:usr/lib/libsoup-2.4.so.1.11.1",
+    "rootfs:usr/lib/libgstrtsp-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_RE_EVAL": {
+   "count": 3,
+   "sources": [
+    "rootfs:usr/bin/perl",
+    "rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so"
+   ]
+  },
+  "USE_AI_BOOKCENTER_TEST_URL": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_BUF": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/lib/libglib-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_CALIED": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/bin/btrf",
+    "rootfs:usr/bin/besphy"
+   ]
+  },
+  "USE_CHANGELIST": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/lib/libevent-2.1.so.7.0.1",
+    "rootfs:usr/lib/libevent_core-2.1.so.7.0.1"
+   ]
+  },
+  "USE_EF_UT_TIME": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/bin/zip",
+    "rootfs:usr/bin/unzip"
+   ]
+  },
+  "USE_HARDWARE_CLOUDDISK_TEST_URL": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_HARDWARE_LISTEN_TEST_URL": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_LOCAL_DATA": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_MFP": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/bin/besphy",
+    "rootfs:usr/sbin/iw"
+   ]
+  },
+  "USE_MNN": {
+   "count": 2,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so"
+   ]
+  },
+  "USE_NOT_ONLINE_DATA_OF_ALBUM_LIST": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_NOT_ONLINE_DATA_OF_FIRST_CAT": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_HAOBABA_TEXTBOOK": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_READBOOK": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_TEXTBOOK": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_NOT_ONLINE_DATA_OF_SECOND_CAT": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_NO_CACHE_MEDIAPLAYER": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so"
+   ]
+  },
+  "USE_NV_STATELESS_CODEC": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/lib/gstreamer-1.0/libgstnvcodec.so"
+   ]
+  },
+  "USE_RGA": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0",
+    "rootfs:usr/lib/gstreamer-1.0/libgstvideofilter.so"
+   ]
+  },
+  "USE_RKNPU": {
+   "count": 2,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so"
+   ]
+  },
+  "USE_STD3_ASCII_RULES": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/Socket/Socket.so"
+   ]
+  },
+  "USE_SVOP": {
+   "count": 2,
+   "sources": [
+    "rootfs:usr/bin/perl",
+    "rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so"
+   ]
+  },
+  "USE_TEST_URL_CHINESE_BOOK": {
+   "count": 2,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "USE_AI_BOOKCENTER_ONLINE_TEST_DATA": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_AI_BOOKCENTER_PUBLISH_TEST_DATA": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_ALT_STACK": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libboost_unit_test_framework.so.1.77.0"
+   ]
+  },
+  "USE_AOPS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_ASYNC_KERNEL": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so"
+   ]
+  },
+  "USE_AS_FAKE_CAM": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/librkaiq.so"
+   ]
+  },
+  "USE_AUTH_CACHE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libsoup-2.4.so.1.11.1"
+   ]
+  },
+  "USE_BUTTON_PRESS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_BUTTON_RELEASE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_COUNT": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libmtpserver.so.1.0.0"
+   ]
+  },
+  "USE_CTL_SUPER_MAGIC": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_DEFLATE64": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/unzip"
+   ]
+  },
+  "USE_DEV_IOC_CLONE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_DEV_URL": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "USE_DEV_URL_": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "USE_DPI": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/mouse-dpi-tool"
+   ]
+  },
+  "USE_ENC_REQ": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/btmon"
+   ]
+  },
+  "USE_ENC_RSP": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/btmon"
+   ]
+  },
+  "USE_ENTRANCE_EXAM_SPRINT_MIXED_ONLINE_OFFINE_DATA": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_ENTRANCE_EXAM_SPRINT_OFFLINE_DATA": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_ENTRANCE_EXAM_SPRINT_PACAKGE_TEST_DATA": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_ENTRANCE_EXAM_SPRINT_TEST_URL": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_EPRT": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libcurl.so.4.7.0"
+   ]
+  },
+  "USE_EPSV": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libcurl.so.4.7.0"
+   ]
+  },
+  "USE_EXTRINSIC_GUESS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libopencv_calib3d.so.3.4.15"
+   ]
+  },
+  "USE_FILE_MONITOR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_FLAG": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/besphy"
+   ]
+  },
+  "USE_FLAG_ERR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/besphy"
+   ]
+  },
+  "USE_GLOBAL_CACHE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libcurl.so.4.7.0"
+   ]
+  },
+  "USE_HARDWARE_LISTEN_ONLINE_TEST_DATA": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_HARDWARE_LISTEN_TEST_FAVORITE_URL": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_HARDWARE_LISTEN_TEST_RECOMMEND_URL": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_HARDWARE_LISTEN_TEST_URL_TMP": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_HARDWARE_ORDER_TEST_URL": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_HCI_EXTN": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/hcidump"
+   ]
+  },
+  "USE_IFADDR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_INBOUND_IFADDR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_INSTRUCTION": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/traceevent/plugins/plugin_kvm.so"
+   ]
+  },
+  "USE_INSUFFICIENT_SPACE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libfalcon.so"
+   ]
+  },
+  "USE_INTRINSIC_GUESS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libopencv_calib3d.so.3.4.15"
+   ]
+  },
+  "USE_IO_EXCEPTION": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libfalcon.so"
+   ]
+  },
+  "USE_LARGE_FILES": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_LIBV4L2": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/gstreamer-1.0/libgstvideo4linux2.so"
+   ]
+  },
+  "USE_LISTENING_TEST_URL": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "USE_LOAD_BIAS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/cpu_monitor"
+   ]
+  },
+  "USE_LOCALE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_LOCALE_COLLATE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_LOCALE_CTYPE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_LOCALE_NUMERIC": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_LOCALE_TIME": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_LTR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/librockchip_vpu.so.0"
+   ]
+  },
+  "USE_LTR_FRAMES": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_MATH_BOOK_TEST_URL": {
+   "count": 1,
+   "sources": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "USE_MEMORY_MONITOR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_MOVE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_MSEC": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/busybox"
+   ]
+  },
+  "USE_NETWORK_MONITOR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_NODELETE": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libcrypto.so.1.1"
+   ]
+  },
+  "USE_OIF_ADDRS_ONLY": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_OPTIMISTIC": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_OUTPUT": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_OVER": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_PERLIO": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_PERL_ATOF": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_PLAYBIN": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/gst-play-1.0"
+   ]
+  },
+  "USE_PLUGIN_SCANNER": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgstreamer-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_PORT": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_PORTAL": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_PRET": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libcurl.so.4.7.0"
+   ]
+  },
+  "USE_PREVIEW": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_PROXY_RESOLVER": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_REQ": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_SCROLL": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0"
+   ]
+  },
+  "USE_SSL": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libcurl.so.4.7.0"
+   ]
+  },
+  "USE_STATUS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/librockchip_vpu.so.0"
+   ]
+  },
+  "USE_SUPER_MAGIC": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_TEMPADDR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_TEST_TRANS_URL": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/SoundRecord"
+   ]
+  },
+  "USE_TEST_URL_": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "USE_TEST_URL_AITUTOR": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_AI_CAMERA": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_AI_CAMERA_USING_ARTICLE": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_AI_MISTAKEBOOK": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_AI_SPEAKING": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_APPSTORE": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_BAIDUDISK": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_CLOUDDISK": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_COPY_PICUTE_TO_MTP_MUSIC_DIR": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_DICTATION": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_ECHOTEACHER": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_FENJI_LESSON": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_FENJI_LISTENING": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_GRADINGTEST": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_HIECHO": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_HOMESCHOOLCOM": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_LEARNINGCENTER": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_LEFTLEARN": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_LISTENING_TEST": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_LITTLEP": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_LOGSPY": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_MEDIAPLAYER": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_MULTIDISCIPLINARY": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_NO_PUBLISH_GRADINGTEST": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_OCR_INNER_UPLOAD": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_PHONE": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_PHOTOGRAPHREADING": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_POINTSSERVICE": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_PRONCORRECTION": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_READING": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_RECITER_PLUS_EASY_OPTION": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_RM": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_SETTINGS": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_STREAM_TTS": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_STUDYGROUP": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_STUDYGROUP_SHOWALL": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_TAKE_PHOTO_WITH_MAX_SIZE": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_UNIVERSALSCAN": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_USERCENTER": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_YDIOT": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_URL_ZANZAN": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TEST_UVC_SCREEN_CAST": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin"
+   ]
+  },
+  "USE_TLS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_UNKNOWN": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libfalcon.so"
+   ]
+  },
+  "USE_UNSAFE_INC": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/perl"
+   ]
+  },
+  "USE_UNSHRINK": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/unzip"
+   ]
+  },
+  "USE_VFS": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  },
+  "USE_VM": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/bin/strace"
+   ]
+  },
+  "USE_VOLUME_MONITOR": {
+   "count": 1,
+   "sources": [
+    "rootfs:usr/lib/libgio-2.0.so.0.6800.4"
+   ]
+  }
+ },
+ "tokens": {
+  "TestUrl": {
+   "count": 38,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so",
+    "amr:8080282888534774!libs/arm64-orange/libbusiness_verify.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so",
+    "amr:8080212335092787!libs/arm64-orange/libbusiness_textbook.so",
+    "amr:8080292157485624!libs/arm64-orange/libbusiness_history.so",
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so",
+    "amr:8001667273038889!libs/arm64-orange/libbusiness_clouddisk.so",
+    "amr:8001707294117702!libs/arm64-orange/libbusiness_littlep.so",
+    "amr:8001707294117702!libs/arm64-orange/libjsapi_littlep.so",
+    "amr:8080212246010681!libs/arm64-orange/libbusiness_wordbook.so",
+    "amr:8001673244388308!libs/arm64-orange/libbusiness_studygroup.so",
+    "amr:8001712908385557!libs/arm64-orange/libbusiness_hiecho.so",
+    "amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so",
+    "amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so",
+    "amr:8001732611320145!libs/arm64-orange/libbusiness_newtextbook.so",
+    "amr:8001670668055425!libs/arm64-orange/libbusiness_record.so",
+    "amr:8001735023580768!libs/arm64-orange/libjsapi_photograph_reading.so",
+    "amr:8001657101235091!libs/arm64-orange/libbusiness_translator.so",
+    "amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so",
+    "amr:8080212680903142!libs/arm64-orange/libbusiness_article.so",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so",
+    "amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so",
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so",
+    "rootfs:oem/YoudaoDictPen/output/ResourceManager",
+    "rootfs:oem/YoudaoDictPen/output/SoundPlayer",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "usingTestUrl": {
+   "count": 37,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so",
+    "amr:8080282888534774!libs/arm64-orange/libbusiness_verify.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so",
+    "amr:8080212335092787!libs/arm64-orange/libbusiness_textbook.so",
+    "amr:8080292157485624!libs/arm64-orange/libbusiness_history.so",
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8001667273038889!libs/arm64-orange/libbusiness_clouddisk.so",
+    "amr:8001707294117702!libs/arm64-orange/libbusiness_littlep.so",
+    "amr:8001707294117702!libs/arm64-orange/libjsapi_littlep.so",
+    "amr:8080212246010681!libs/arm64-orange/libbusiness_wordbook.so",
+    "amr:8001673244388308!libs/arm64-orange/libbusiness_studygroup.so",
+    "amr:8001712908385557!libs/arm64-orange/libbusiness_hiecho.so",
+    "amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so",
+    "amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so",
+    "amr:8001732611320145!libs/arm64-orange/libbusiness_newtextbook.so",
+    "amr:8001670668055425!libs/arm64-orange/libbusiness_record.so",
+    "amr:8001735023580768!libs/arm64-orange/libjsapi_photograph_reading.so",
+    "amr:8001657101235091!libs/arm64-orange/libbusiness_translator.so",
+    "amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so",
+    "amr:8080212680903142!libs/arm64-orange/libbusiness_article.so",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so",
+    "amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so",
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so",
+    "rootfs:oem/YoudaoDictPen/output/ResourceManager",
+    "rootfs:oem/YoudaoDictPen/output/SoundPlayer",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "usingDevUrl": {
+   "count": 26,
+   "sources": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8001667273038889!libs/arm64-orange/libbusiness_clouddisk.so",
+    "amr:8001707294117702!libs/arm64-orange/libbusiness_littlep.so",
+    "amr:8001707294117702!libs/arm64-orange/libjsapi_littlep.so",
+    "amr:8001673244388308!libs/arm64-orange/libbusiness_studygroup.so",
+    "amr:8001712908385557!libs/arm64-orange/libbusiness_hiecho.so",
+    "amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so",
+    "amr:8001735023580768!libs/arm64-orange/libjsapi_photograph_reading.so",
+    "amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so",
+    "amr:8080212680903142!libs/arm64-orange/libbusiness_article.so",
+    "amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so",
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so",
+    "rootfs:oem/YoudaoDictPen/output/ResourceManager",
+    "rootfs:oem/YoudaoDictPen/output/SoundPlayer",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "TestMode": {
+   "count": 9,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8001699004677776!builtinFeature-8f22f873.js.bin",
+    "amr:8001699004677776!index.js.bin",
+    "amr:8001673244388308!ApolloHome-42fbf09e.js.bin",
+    "amr:8001673244388308!Y06Home-6a232181.js.bin",
+    "amr:8001673244388308!index-d083075b.js.bin",
+    "amr:8001735023580768!detailMixin-9250948c.js.bin",
+    "amr:8001650599023931!index.js.bin",
+    "rootfs:usr/bin/rtlbtmp"
+   ]
+  },
+  "USE_TEST": {
+   "count": 9,
+   "sources": [
+    "amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin",
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so",
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so",
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so",
+    "amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so",
+    "rootfs:oem/YoudaoDictPen/output/SoundRecord",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  },
+  "isUsingTestMode": {
+   "count": 8,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8001699004677776!builtinFeature-8f22f873.js.bin",
+    "amr:8001699004677776!index.js.bin",
+    "amr:8001673244388308!ApolloHome-42fbf09e.js.bin",
+    "amr:8001673244388308!Y06Home-6a232181.js.bin",
+    "amr:8001673244388308!index-d083075b.js.bin",
+    "amr:8001735023580768!detailMixin-9250948c.js.bin",
+    "amr:8001650599023931!index.js.bin"
+   ]
+  },
+  "isCheckSign": {
+   "count": 3,
+   "sources": [
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so",
+    "amr:8001684209830578!StartQuestion-6893d0da.js.bin",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "TestServer": {
+   "count": 1,
+   "sources": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "getMathBookTestUrl": {
+   "count": 1,
+   "sources": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "interfaceTestServerMap": {
+   "count": 1,
+   "sources": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "shouldUseTestServer": {
+   "count": 1,
+   "sources": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "testUrl": {
+   "count": 1,
+   "sources": [
+    "amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so"
+   ]
+  }
+ },
+ "test_urls": {
+  "https://dictpen-server-test.youdao.com": {
+   "count": 11,
+   "sources": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001707294117702!libs/arm64-orange/libbusiness_littlep.so",
+    "amr:8001707294117702!libs/arm64-orange/libjsapi_littlep.so",
+    "amr:8001712908385557!libs/arm64-orange/libbusiness_hiecho.so",
+    "amr:8001735023580768!libs/arm64-orange/libjsapi_photograph_reading.so",
+    "amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so",
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so",
+    "rootfs:oem/YoudaoDictPen/output/SoundPlayer"
+   ]
+  },
+  "https://hardware-os-server-test.youdao.com": {
+   "count": 7,
+   "sources": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so",
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so"
+   ]
+  },
+  "https://hardware-cloud-disk-test.youdao.com": {
+   "count": 3,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so",
+    "amr:8001667273038889!libs/arm64-orange/libbusiness_clouddisk.so",
+    "amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so"
+   ]
+  },
+  "https://writingai-test.inner.youdao.com": {
+   "count": 3,
+   "sources": [
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8080212680903142!libs/arm64-orange/libbusiness_article.so"
+   ]
+  },
+  "http://hardware-app-test2.youdao.com": {
+   "count": 2,
+   "sources": [
+    "amr:8080292157485624!libs/arm64-orange/libbusiness_history.so",
+    "amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so"
+   ]
+  },
+  "http://hardware-app-test2.youdao.com/": {
+   "count": 2,
+   "sources": [
+    "amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so",
+    "amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so"
+   ]
+  },
+  "https://ai-bookcenter-test.youdao.com/": {
+   "count": 2,
+   "sources": [
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "https://hardware-app-test2.youdao.com/": {
+   "count": 2,
+   "sources": [
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so"
+   ]
+  },
+  "https://hardware-listen-test.youdao.com": {
+   "count": 2,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so",
+    "amr:8001673244388308!libs/arm64-orange/libbusiness_studygroup.so"
+   ]
+  },
+  "https://lunafeedback-test.inner.youdao.com/feedback/add": {
+   "count": 2,
+   "sources": [
+    "amr:8001670668055425!libs/arm64-orange/libbusiness_record.so",
+    "amr:8001657101235091!libs/arm64-orange/libbusiness_translator.so"
+   ]
+  },
+  "https://textbook-server-test.youdao.com/": {
+   "count": 2,
+   "sources": [
+    "amr:8080212335092787!libs/arm64-orange/libbusiness_textbook.so",
+    "amr:8001732611320145!libs/arm64-orange/libbusiness_newtextbook.so"
+   ]
+  },
+  "https://writingai-dev.inner.youdao.com": {
+   "count": 2,
+   "sources": [
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8080212680903142!libs/arm64-orange/libbusiness_article.so"
+   ]
+  },
+  "http://dict-voice-test.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so"
+   ]
+  },
+  "http://wordbook-test.inner.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8080212246010681!libs/arm64-orange/libbusiness_wordbook.so"
+   ]
+  },
+  "http://wordbook-test.youdao.com/dictpen/client/pdf": {
+   "count": 1,
+   "sources": [
+    "amr:8080212246010681!libs/arm64-orange/libbusiness_wordbook.so"
+   ]
+  },
+  "http://zj180x.corp.youdao.com:23959": {
+   "count": 1,
+   "sources": [
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so"
+   ]
+  },
+  "http://zj181x.corp.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8001684209830578!StartQuestion-6893d0da.js.bin"
+   ]
+  },
+  "http://zj181x.corp.youdao.com:15937/universalScan/first/scan/": {
+   "count": 1,
+   "sources": [
+    "amr:8001684209830578!StartQuestion-6893d0da.js.bin"
+   ]
+  },
+  "http://zj181x.corp.youdao.com:15937/universalScan/subsequent/scan/": {
+   "count": 1,
+   "sources": [
+    "amr:8001684209830578!StartQuestion-6893d0da.js.bin"
+   ]
+  },
+  "http://zj181x.corp.youdao.com:15937/universalScan/type?isCheckSign=0": {
+   "count": 1,
+   "sources": [
+    "amr:8001684209830578!StartQuestion-6893d0da.js.bin"
+   ]
+  },
+  "http://zj184x.corp.youdao.com:10030": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://ai-bookcenter-edit-test.corp.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so"
+   ]
+  },
+  "https://ai-bookcenter-test.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://dictpen-appstore.inner.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so"
+   ]
+  },
+  "https://dictpen-appstore.inner.youdao.com/front/control_page_s": {
+   "count": 1,
+   "sources": [
+    "amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so"
+   ]
+  },
+  "https://dictpen-server-test.youdao.com/aibookcenter": {
+   "count": 1,
+   "sources": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so"
+   ]
+  },
+  "https://echo-test.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so"
+   ]
+  },
+  "https://fanyiegg-test.youdao.com/fanyidanapi": {
+   "count": 1,
+   "sources": [
+    "amr:8001657101235091!libs/arm64-orange/libbusiness_translator.so"
+   ]
+  },
+  "https://fanyiegg-test.youdao.com/fanyidanapi/activation/v2/verify": {
+   "count": 1,
+   "sources": [
+    "amr:8080282888534774!libs/arm64-orange/libbusiness_verify.so"
+   ]
+  },
+  "https://fanyiegg-test.youdao.com/fanyidanapi/report/ziplog4DictPen": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so"
+   ]
+  },
+  "https://hardware-common-test.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so"
+   ]
+  },
+  "https://hardware-iot-test.youdao.com/app/store/log/report": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so"
+   ]
+  },
+  "https://hardware-iot-test.youdao.com/app/store/version/info/batch": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so"
+   ]
+  },
+  "https://hardware-listen-test.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "https://hardware-listen-test.youdao.com/listenResource/book/list/page": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://hardware-listen-test.youdao.com/listenResource/book/list/pages": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://hardware-listen-test.youdao.com/listenResource/category/first/gets": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://hardware-listen-test.youdao.com/listenResource/category/second/get": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://hardware-order-test.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  },
+  "https://hardware-os-server-test.youdao.com/mobile/network/auth/realname/status": {
+   "count": 1,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so"
+   ]
+  },
+  "https://hardware-os-server-test.youdao.com/mobile/network/auth/realname/url": {
+   "count": 1,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so"
+   ]
+  },
+  "https://hardware-os-server-test.youdao.com/mobile/network/card/details": {
+   "count": 1,
+   "sources": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so"
+   ]
+  },
+  "https://hardware-push-server-test.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so"
+   ]
+  },
+  "https://hd-learning-record-server-test.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so"
+   ]
+  },
+  "https://hw-package-manager-test.inner.youdao.com/package": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/ResourceManager"
+   ]
+  },
+  "https://stitch-demo.inner.youdao.com/upload": {
+   "count": 1,
+   "sources": [
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so"
+   ]
+  },
+  "https://video-turtor-test.inner.youdao.com/pen/generate": {
+   "count": 1,
+   "sources": [
+    "amr:8001707294117702!VideoHistroy.js.bin"
+   ]
+  }
+ },
+ "plain_http_urls": {
+  "http://ai-bookcenter.youdao.com/": {
+   "count": 1,
+   "sources": [
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "http://ai-bookcenter.youdao.com/front/dictpen/recite/getAllExamBookList?isCheckSign=false&onlineStatus=1&sn=<sn-literal>&product=dictpen": {
+   "count": 1,
+   "sources": [
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so"
+   ]
+  },
+  "http://ai-bookcenter.youdao.com/front/dictpen/recite/getAllTeachBookList?isCheckSign=false&onlineStatus=1&sn=<sn-literal>&product=dictpen": {
+   "count": 1,
+   "sources": [
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so"
+   ]
+  },
+  "http://ai-bookcenter.youdao.com/front/dictpen/teachbook/getGradeList?isCheckSign=false": {
+   "count": 1,
+   "sources": [
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so"
+   ]
+  },
+  "http://dictpen-viewer.youdao.com/upload": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libYoudaoStitch.so"
+   ]
+  },
+  "http://egg.youdao.com/fanyidanapi/report/ziplogConfig4DictPen": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so"
+   ]
+  },
+  "http://nos.netease.com/yd-searchq/164256200791549f04804-cee2-4fb0-8b85-20f6e635ba81.png": {
+   "count": 1,
+   "sources": [
+    "amr:8001730445555047!quesExercises.js.bin"
+   ]
+  },
+  "http://sdk-log.youdao.com/gz-log/dict_pen": {
+   "count": 1,
+   "sources": [
+    "rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so"
+   ]
+  }
+ },
+ "corp_strings": {
+  "ai-bookcenter-edit-test.corp.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so"
+   ]
+  },
+  "zj180x.corp.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so"
+   ]
+  },
+  "zj184x.corp.youdao.com": {
+   "count": 1,
+   "sources": [
+    "amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so"
+   ]
+  }
+ }
+}

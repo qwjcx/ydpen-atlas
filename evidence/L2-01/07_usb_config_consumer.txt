@@ -1,0 +1,43 @@
+﻿### S98USBDEVICE_USB_CONFIG_REFS
+149:			usb_mtp_en)
+400:	if [ ! -e "/etc/init.d/.usb_config" ]; then
+401:		echo "$0: Cannot find .usb_config"
+405:	if [ -e /tmp/.usb_config ]; then
+406:		USB_CONFIG_FILE=/tmp/.usb_config
+408:		USB_CONFIG_FILE=/tmp/.usb_config
+409:		cp /etc/init.d/.usb_config /tmp/.usb_config
+432:	if [ ! -e /tmp/.usb_config ]; then
+433:		cp /etc/init.d/.usb_config /tmp/.usb_config
+435:	echo "USB_FORCE_CHANGED" >> /tmp/.usb_config
+440:	sed -i "/USB_FORCE_CHANGED/d" /tmp/.usb_config
+### S98USBDEVICE_IN_INITD
+MISSING
+### USBCONFIG
+#!/bin/sh
+
+case "$ACTION" in
+    add)
+        if [ ${ROLE} == "DEV" ] && [ ${PLUG} == "HUB" ]; then
+            # bind udc
+            if [ -e /tmp/.usb_config ]; then
+                /etc/init.d/S98usbdevice restart
+            fi
+        fi
+        ;;
+    remove)
+        if [ ${ROLE} == "DEV" ] && [ ${PLUG} == "HUB" ]; then
+            # unbind udc
+            /etc/init.d/S98usbdevice stop
+        fi
+        ;;
+esac
+
+exit 0
+
+### USBCONFIG_SHA256
+0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8  rootfs_x/usr/bin/S98usbdevice
+9c06be89a79e2cb85149de1c52d5e40c4b1c5c897d6bc1c088ac196a63dc0915  rootfs_x/usr/bin/usbconfig
+27e2aa0b70fd4cb190ddc7ca484966cfc9f4f01df9e6be407aee67faa53d57d9  rootfs_x/usr/bin/usbdevice_action.sh
+### INITD_NAMES
+ninfod.sh rcK rcS S01DisableDebugUart S01systeminit S10async_commit.sh S20blocklink S20urandom S21mountall.sh S22-app-launcher S22syslogd S23klogd S23sysctl S40load_modules S41dhcpcd S49ntp S50launcher S80dnsmasq S99-auto-reboot S99collect_panic S99crond S99input-event-daemon S99_run_test_scripts .usb_config 
+### END

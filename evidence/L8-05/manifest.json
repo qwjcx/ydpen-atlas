@@ -1,0 +1,121 @@
+{
+  "bucket": "L8-05",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "L8-05 manifest v1",
+  "note": "Tier 1 public defensive pack. Derived from conflicts.md (103 rows) and published cards; no credential values, device serials, private keys, internal IPs, raw firmware or exploit steps.",
+  "updated_at": "2026-12-15",
+  "artifacts": [
+    {
+      "alias": "L8-05#1",
+      "id": "E-b0fc2f24d5f3",
+      "path": "evidence/L8-05/scripts/classify_conflicts.py",
+      "sha256": "b0fc2f24d5f328daefc1a238274a51afb319d0f2bdb677f72756a6eb37531df2",
+      "bytes": 23401,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "classify_conflicts.py: parse conflicts.md (103 C rows), classify severity/theme/recs, emit ledger + recommendations; asserts full coverage"
+    },
+    {
+      "alias": "L8-05#2",
+      "id": "E-383450bc27cc",
+      "path": "evidence/L8-05/disclosure_ledger.tsv",
+      "sha256": "383450bc27ccd3560f117ae32fd37f873aacc3cd2dafce052700ff7134055900",
+      "bytes": 19714,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "103-row conflict classification ledger (cid, severity high/medium/low/info, theme, primary bucket, recommendations, routing, disclosure timing, label)"
+    },
+    {
+      "alias": "L8-05#3",
+      "id": "E-463299ff2ca4",
+      "path": "evidence/L8-05/disclosure_ledger.json",
+      "sha256": "463299ff2ca488ec7da1e253a780a25c6b6323e571c07925eeb9670979c1d1c9",
+      "bytes": 51441,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "machine-readable ledger with severity/theme/routing counts and high-severity primary buckets"
+    },
+    {
+      "alias": "L8-05#4",
+      "id": "E-1d1838c1b08e",
+      "path": "evidence/L8-05/recommendations.tsv",
+      "sha256": "1d1838c1b08e67a45b6c5c11a341cacd3cf965b6c09e7218dc32ea4a01e90265",
+      "bytes": 5797,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "20 defensive recommendations: vendor fixes V-01..V-09, user mitigations U-01..U-06, disclosure cadence D-01..D-05, with acceptance and refs"
+    },
+    {
+      "alias": "L8-05#5",
+      "id": "E-1935b6b54c78",
+      "path": "evidence/L8-05/scripts/verify_pack.py",
+      "sha256": "1935b6b54c78ebfb7f593e2f37cb78c7ed09bc775a1eb975e64d97107ad5ba36",
+      "bytes": 6408,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "verifier: conflict coverage 103/103, count consistency, recommendation refs, redaction self-scan; writes verify_report.txt"
+    },
+    {
+      "alias": "L8-05#6",
+      "id": "E-97d3f59a71fa",
+      "path": "evidence/L8-05/verify_report.txt",
+      "sha256": "97d3f59a71fac811888f4e9baa861661ad9388c32ac9cfcdc7479a50f377a363",
+      "bytes": 309,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "deterministic verification output (counts, redaction scan, PASS/FAIL)"
+    },
+    {
+      "alias": "L8-05#7",
+      "id": "E-c18d5b96705a",
+      "path": "evidence/L8-05/README.md",
+      "sha256": "c18d5b96705abbbff0a3ef0cc779bbb9b9ee383e876d9df941b39e9fe6f39545",
+      "bytes": 3627,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "evidence pack README: scope, files, reproduction, severity criteria, defensive/redaction boundaries"
+    },
+    {
+      "alias": "L8-05#8",
+      "id": "E-4fb9344c5ee5",
+      "path": "evidence/L8-05/scripts/make_manifest.py",
+      "sha256": "4fb9344c5ee5daced813d5ee9c27484c65e683bae5e47e266b688cc78e260d53",
+      "bytes": 3207,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay",
+        "L8-05"
+      ],
+      "description": "manifest generator: hashes Tier 1 artifacts and writes evidence/L8-05/manifest.json"
+    }
+  ]
+}

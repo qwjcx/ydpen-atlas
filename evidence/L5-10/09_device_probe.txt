@@ -1,0 +1,83 @@
+== uname
+Linux <pen-host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+== find pkg dirs
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425
+== pkg dir
+total 16
+drwxr-xr-x  4 root root 4096 Jul 24 16:11 .
+drwxr-xr-x 40 root root 4096 Dec 15 10:44 ..
+drwxr-xr-x  4 root root 4096 Jul 24 16:11 a
+drwxr-xr-x  2 root root 4096 Aug  5  2017 data
+== pkg tree (depth 4)
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/services
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/services/record-service.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/index.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/app.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/page.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/manifest.json
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/data
+== a files
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/app.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/index.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/manifest.json
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/page.js.bin
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/services/record-service.js.bin
+== a file sizes
+1444 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/app.js.bin
+1632 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/index.js.bin
+249480 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+374680 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+1280 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/manifest.json
+1333 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/page.js.bin
+8291 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/services/record-service.js.bin
+== a md5/sha256
+f784214cbc0c12381f8f0a557494dd39  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/services/record-service.js.bin
+0a5044ac714f3cf1883276058221ae85  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+4493d9dd510e8de659fba2c69eb65c06  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+673d8cc5dabf4625fd74fa780a7b5827  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/index.js.bin
+9778c6d9168df00bf249046a00109474  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/app.js.bin
+d03832ec5a0976999495f2309909eb45  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/page.js.bin
+0e2fcfde6646cfbeb084236bff79a083  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/manifest.json
+053d7ab12de9c3a53e06bf8107b029dd89dbbddfee4e9f4096ca0b0417a1bea2  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+49ea7b4a865cb25d704e93a3efe5d59fef730908555acd3e6840b8645166d0bf  /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+== a manifest fields
+  "appName": "录音服务",
+  "version": "2.8.10",
+  "appid": "8001670668055425",
+    "version": "20200705",
+    "otaVersion": "4.8.6"
+    "supportUnInstall": false,
+"libs/arm64-orange/libbusiness_record.so"
+"libs/arm64-orange/libjsapi_record.so"
+== a libs dir
+total 620
+drwxr-xr-x 2 root root   4096 Jul 24 16:11 .
+drwxr-xr-x 4 root root   4096 Jul 24 16:11 ..
+-rw-r--r-- 1 root root 249480 Jul 24 16:11 libbusiness_record_683955627.so
+-rw-r--r-- 1 root root 374680 Jul 24 16:11 libjsapi_record_683955627.so
+== data tree
+total 8
+drwxr-xr-x 2 root root 4096 Aug  5  2017 .
+drwxr-xr-x 4 root root 4096 Jul 24 16:11 ..
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/data
+== du
+652	/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a
+4	/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/data
+== processes
+  222 root      5:47 /usr/bin/miniapp
+== maps record
+pid=222
+/oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+/usr/lib/libfalcon.so
+/usr/lib/libquickjs.so
+== logs mention record-service (names only)
+== done

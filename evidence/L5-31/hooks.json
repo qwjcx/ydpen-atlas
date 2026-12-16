@@ -1,0 +1,143 @@
+{
+ "app_level": [
+  "onLaunch",
+  "onShow",
+  "onHide",
+  "onDestroy",
+  "beforeVueInstantiate"
+ ],
+ "per_module": {
+  "app.js.bin": [
+   "onLaunch",
+   "onShow",
+   "onHide",
+   "onDestroy",
+   "beforeVueInstantiate"
+  ],
+  "globalManager-3d6cf71e.js.bin": [],
+  "hScreenIndex-11a01f16.js.bin": [],
+  "hvScreenBasePage-4740ddd3.js.bin": [],
+  "index-73d86c87.js.bin": [],
+  "index.js.bin": [
+   "onShow",
+   "onHide",
+   "onLoad",
+   "onUnload",
+   "onNewOptions"
+  ],
+  "indexPage-f54f401f.js.bin": [],
+  "mediaPlayerManager-b9135783.js.bin": [],
+  "nav.js.bin": [],
+  "vScreenIndex-1a6b098a.js.bin": []
+ },
+ "commands": {
+  "app.js.bin": [
+   "$falcon"
+  ],
+  "globalManager-3d6cf71e.js.bin": [],
+  "hScreenIndex-11a01f16.js.bin": [
+   "pageShowing",
+   "pageHidden"
+  ],
+  "hvScreenBasePage-4740ddd3.js.bin": [
+   "hideApp",
+   "$falcon"
+  ],
+  "index-73d86c87.js.bin": [],
+  "index.js.bin": [
+   "pageShowing",
+   "pageHidden",
+   "$falcon",
+   "setRootComponent"
+  ],
+  "indexPage-f54f401f.js.bin": [
+   "hideApp",
+   "pageShowing",
+   "pageHidden",
+   "$falcon"
+  ],
+  "mediaPlayerManager-b9135783.js.bin": [],
+  "nav.js.bin": [
+   "pageShowing",
+   "pageHidden",
+   "$falcon"
+  ],
+  "vScreenIndex-1a6b098a.js.bin": [
+   "pageShowing",
+   "pageHidden"
+  ]
+ },
+ "vue": {
+  "app.js.bin": [],
+  "globalManager-3d6cf71e.js.bin": [],
+  "hScreenIndex-11a01f16.js.bin": [
+   "render",
+   "staticRenderFns",
+   "methods",
+   "_scopeId",
+   "_compiled"
+  ],
+  "hvScreenBasePage-4740ddd3.js.bin": [
+   "render",
+   "staticRenderFns",
+   "computed",
+   "methods",
+   "_scopeId",
+   "_compiled"
+  ],
+  "index-73d86c87.js.bin": [
+   "render",
+   "staticRenderFns",
+   "computed",
+   "methods",
+   "_scopeId",
+   "_compiled"
+  ],
+  "index.js.bin": [
+   "render",
+   "created",
+   "beforeDestroy",
+   "methods"
+  ],
+  "indexPage-f54f401f.js.bin": [
+   "render",
+   "staticRenderFns",
+   "computed",
+   "watch",
+   "mounted",
+   "beforeDestroy",
+   "updated",
+   "methods",
+   "_scopeId",
+   "_compiled"
+  ],
+  "mediaPlayerManager-b9135783.js.bin": [],
+  "nav.js.bin": [
+   "render",
+   "staticRenderFns",
+   "mounted",
+   "methods",
+   "_scopeId",
+   "_compiled"
+  ],
+  "vScreenIndex-1a6b098a.js.bin": [
+   "render",
+   "staticRenderFns",
+   "methods",
+   "_scopeId",
+   "_compiled"
+  ]
+ },
+ "app_atom_presence": {
+  "App": true,
+  "Page": true,
+  "$falcon": true,
+  "isSingleJsBundle": true,
+  "otaVersion": true,
+  "supportUnInstall": true,
+  "addDesktop": true,
+  "page_rotation": true,
+  "__AppClazz": true,
+  "__loadModuleDefault": true
+ }
+}

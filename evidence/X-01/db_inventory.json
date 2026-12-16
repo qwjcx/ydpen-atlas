@@ -1,0 +1,1297 @@
+{
+  "bucket": "X-01",
+  "title": "用户数据与持久化",
+  "probe": "device read-only live 2026-12-16 (SQLite metadata + schema + row-count magnitude only)",
+  "sanitize": [
+    "user-derived table suffix _urs… -> _<user-tag>",
+    "download/u<digits> -> download/<user-id>"
+  ],
+  "db_count": 19,
+  "dbs": [
+    {
+      "path": "/userdisk/database/history.db",
+      "file": "history.db",
+      "size_bytes": 147456,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 14 22:26",
+      "md5": "2f8a4604c26e3861ef0af3554a3cd2cb",
+      "sha256": "6812181fb2b3c60332f7ab1b1354ca2fa6ac2db2bda7f216b701876b15ee927e",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 36,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 1,
+        "index": 1,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_history",
+          "rows_magnitude": "100-999"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_history(word TEXT,translate TEXT,dict_type SMALLINT,src_lang TEXT,dst_lang TEXT,wordgroup_type TINYINT,timestamp BIGINT,uploaded TINYINT DEFAULT 0,primary key (word, src_lang, dst_lang));"
+    },
+    {
+      "path": "/userdisk/database/parentcontrol.db",
+      "file": "parentcontrol.db",
+      "size_bytes": 12288,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 16 08:08",
+      "md5": "1b5b63b0e5504d4c294a437c2582c76f",
+      "sha256": "923f7d03448bfd8417f9ddb48b7385559cbf27a1b7de89cc6540945ad79fac90",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 3,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 1,
+        "index": 1,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_parent_control",
+          "rows_magnitude": "10-99"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_parent_control (user_id TEXT DEFAULT '',sceneId TEXT DEFAULT '',sceneName TEXT DEFAULT '',status INTEGER DEFAULT 0,sceneData TEXT DEFAULT '',appid TEXT DEFAULT '',CONSTRAINT user_id_sceneId PRIMARY KEY (user_id, sceneId));"
+    },
+    {
+      "path": "/userdisk/database/studytimespan.db",
+      "file": "studytimespan.db",
+      "size_bytes": 12288,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 16 12:26",
+      "md5": "8453aecb74f2402e67cb171873b6de0b",
+      "sha256": "00664f250c3535c84a403da21e077b4929df99141daf663ea118095e10800f95",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 3,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 1,
+        "index": 1,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_study_timespan",
+          "rows_magnitude": "1-9"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_study_timespan (user_id TEXT DEFAULT '',date  INTEGER DEFAULT 0,timespan INTEGER DEFAULT 0,CONSTRAINT date PRIMARY KEY (user_id));"
+    },
+    {
+      "path": "/userdisk/database/translator.db",
+      "file": "translator.db",
+      "size_bytes": 36864,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 10 18:31",
+      "md5": "c9b8f84a5bd142507f9448507eacb904",
+      "sha256": "36a97946ac9a2fe1ac3175da1f0443dd9f8f27863e574b0dbd4d8d5569fa25d6",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 9,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 4,
+        "index": 4,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_syncInfo_InvalidId",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_syncInfo_<user-tag>",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_translator_InvalidId",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_translator_<user-tag>",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_translator_InvalidId( word VARCHAR(2048),translate TEXT,src_lang VARCHAR(16),dst_lang VARCHAR(16),item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,primary key (word, src_lang, dst_lang));\nCREATE TABLE table_syncInfo_InvalidId( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);\nCREATE TABLE table_translator_<user-tag>( word VARCHAR(2048),translate TEXT,src_lang VARCHAR(16),dst_lang VARCHAR(16),item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,primary key (word, src_lang, dst_lang));\nCREATE TABLE table_syncInfo_<user-tag>( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);"
+    },
+    {
+      "path": "/userdisk/database/wordbook.db",
+      "file": "wordbook.db",
+      "size_bytes": 188416,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 11 00:04",
+      "md5": "61fe84bd40e3506802233ad202280d21",
+      "sha256": "387821188f99e2ee5831e470ec61b153a6f33850d31f9092b795e02b05c5b000",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 46,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 6,
+        "index": 6,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_scanInfo_InvalidId",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_scanInfo_<user-tag>",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_syncInfo_InvalidId",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_syncInfo_<user-tag>",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_wordbook_InvalidId",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_wordbook_<user-tag>",
+          "rows_magnitude": "1-9"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_wordbook_InvalidId( word VARCHAR(2048),translate TEXT,dict_type SMALLINT,src_lang VARCHAR(16),dst_lang VARCHAR(16),wordgroup_type TINYINT,lang_type TINYINT,item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,example TEXT,primary key (word, src_lang, dst_lang));\nCREATE TABLE table_syncInfo_InvalidId( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);\nCREATE TABLE table_scanInfo_InvalidId( date CHAR(16) PRIMARY KEY,num INTEGER DEFAULT 0,timestamp INTEGER);\nCREATE TABLE table_wordbook_<user-tag>( word VARCHAR(2048),translate TEXT,dict_type SMALLINT,src_lang VARCHAR(16),dst_lang VARCHAR(16),wordgroup_type TINYINT,lang_type TINYINT,item_state TINYINT DEFAULT 1,sync_state TINYINT DEFAULT 0,timestamp INTEGER,example TEXT,primary key (word, src_lang, dst_lang));\nCREATE TABLE table_syncInfo_<user-tag>( tagid TEXT PRIMARY KEY,tag INTEGER,timestamp INTEGER);\nCREATE TABLE table_scanInfo_<user-tag>( date CHAR(16) PRIMARY KEY,num INTEGER DEFAULT 0,timestamp INTEGER);"
+    },
+    {
+      "path": "/userdisk/miniapp/data/mini_app/pkg/8001654057944134/data/memwords.db",
+      "file": "memwords.db",
+      "size_bytes": 32768,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 8 19:13",
+      "md5": "677dc7f060c893aaa2bb910d28596489",
+      "sha256": "7a681bc25688e2a376ac762decd9f6d9bb27ead630c04ba4c1f37b4a13230be6",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 8,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 4,
+        "index": 3,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "grade",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "wordbooktable",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "wordtag_table",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "wordtag_temp_table",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE grade (str TEXT,msg TEXT,volume TEXT);\nCREATE TABLE wordbooktable (create_time INTEGER,online_status TINYINT,book_group_key TEXT,subject TEXT,book_key TEXT,book_cover_url TEXT,book_name TEXT,volume TEXT,update_time INTEGER,grade TEXT,book_full_name TEXT,introduction TEXT,completed_num INTEGER,uword_number INTEGER,wordbook_classify TEXT,word_book_type TINYINT,is_added TINYINT,is_created TINYINT,is_download TINYINT,is_default TINYINT,percent TEXT,book_url TEXT,consecutive_day INTEGER DEFAULT 0,mastered INTEGER DEFAULT 0,add_time INTEGER DEFAULT 0,unfinished INTEGER DEFAULT 0,review INTEGER DEFAULT 0,plan_num INTEGER DEFAULT 0,ext TEXT,PRIMARY KEY(book_key));\nCREATE TABLE wordtag_table (word TEXT ,paraphrase TEXT,paraphrase_type INTEGER,phonetic TEXT,example TEXT,book_key TEXT,word_book_type INTEGER,create_time long,update_time long,new_recite_status INTEGER,new_correct_times INTEGER,new_learn_time INTEGER,super_memo_n INTEGER,super_memo_interval INTEGER,super_memo_time INTEGER,super_memo_ef double,new_review_time INTEGER,new_remembered_time INTEGER,new_wrong_times INTEGER,new_recite_time INTEGER,ext TEXT,PRIMARY KEY(word,book_key));\nCREATE TABLE wordtag_temp_table (word TEXT ,paraphrase TEXT,paraphrase_type TEXT,phonetic TEXT,example TEXT,book_key TEXT,word_book_type INTEGER,create_time long,update_time long,new_recite_status INTEGER,new_correct_times INTEGER,new_learn_time INTEGER,super_memo_n INTEGER,super_memo_interval INTEGER,super_memo_time INTEGER,super_memo_ef double,new_review_time INTEGER,new_remembered_time INTEGER,new_wrong_times INTEGER,new_recite_time INTEGER,ext TEXT,is_new INTEGER,PRIMARY KEY(word));"
+    },
+    {
+      "path": "/userdisk/miniapp/data/mini_app/pkg/8080292001695606/data/download/<user-id>/XmDownload_v1.db",
+      "file": "XmDownload_v1.db",
+      "size_bytes": 24576,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 13 21:14",
+      "md5": "15df1afb53ce1137fe7f3a2083dd7a65",
+      "sha256": "d89c506b23e68ca58937e856a4090c6a149677e4987fed317939c8f8346dca68",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 6,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 4,
+        "index": 1,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "downloadAlbum",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "downloadTodo",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "downloadTrack",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE downloadTodo(id integer primary key autoincrement, albumId varchar, albumTitle varchar, albumImgUrl varchar, albumType integer, trackId varchar, trackTitle varchar, trackType integer, trackIndex integer, duration integer, fileSize integer, downloadState integer, createTime integer, downloadUrl varchar, localPath varchar);\nCREATE TABLE sqlite_sequence(name,seq);\nCREATE TABLE downloadAlbum(id integer primary key autoincrement, albumId varchar UNIQUE, albumTitle varchar, albumImgUrl varchar, albumType integer, createTime integer, updateTime integer);\nCREATE TABLE downloadTrack(id integer primary key autoincrement, trackId varchar, trackTitle varchar, trackIndex integer, trackType integer, duration integer, fileSize integer, albumRefId integer, createTime integer, localPath varchar);"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/data/database/cloudmusic.db",
+      "file": "cloudmusic.db",
+      "size_bytes": 860160,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 14 22:32",
+      "md5": "0dd253dcadac4f5ca5b49abc31cda26c",
+      "sha256": "f0f75e8b51f0f7b27f930b9e923515a254495871b9532a229a7b6cc013a142a4",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 210,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 29,
+        "index": 28,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_cloud_music_control_time_rules",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_music_home_page_config",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_cloud_music_listen_song_report",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_music_main_module_config",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_cloud_music_server_use_report",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_music_use_report",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_music_album_recently_play",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_category",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_download_task",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_fav_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_fav_heart_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_local_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_media_recently_play",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_music_online_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_online_daily_recommend_media",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_music_online_media",
+          "rows_magnitude": "100-999"
+        },
+        {
+          "name": "table_music_online_radio_recommend_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_music_online_temp_media",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_music_recommend_category",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_podcast_album_recent_play",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_category",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_podcast_fav_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_media_recent_play",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_online_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_online_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_online_recommend_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_online_recommend_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_online_temp_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_podcast_recommend_category",
+          "rows_magnitude": "1-9"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_podcast_category (user_id TEXT DEFAULT '',category_id INTEGER PRIMARY KEY,type TEXT,category_name TEXT,category_type TEXT,parent_category_id INTEGER,status TINYINT);\nCREATE TABLE table_podcast_online_album (user_id TEXT DEFAULT '',album_id INTEGER,album_name TEXT,type TEXT,cover_url TEXT,cover_file TEXT,create_time INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,creatorName TEXT,parent_category_id INTEGER DEFAULT 0,top_category_name TEXT,second_category_name TEXT,media_count INTEGER DEFAULT 0,play_count INTEGER DEFAULT 0,parent_category_type TINYINT DEFAULT 0,desc TEXT,album_total INTEGER DEFAULT 0,subscribe TINYINT DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_podcast_online_media (user_id TEXT DEFAULT '',media_id INTEGER,media_name TEXT,album_id INTEGER,parent_category_id INTEGER DEFAULT 0,parent_category_type TINYINT DEFAULT 0,trackId TEXT DEFAULT '',type TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',duration INTEGER DEFAULT 0,play_count INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,download_cover_state TINYINT DEFAULT 0,desc TEXT DEFAULT '',sync_state TINYINT DEFAULT 0,media_total INTEGER DEFAULT 0,envoice_id TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_podcast_online_temp_media (user_id TEXT DEFAULT '',media_id INTEGER,media_name TEXT,album_id INTEGER,parent_category_id INTEGER DEFAULT 0,parent_category_type TINYINT DEFAULT 0,trackId TEXT DEFAULT '',type TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',duration INTEGER DEFAULT 0,play_count INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,download_cover_state TINYINT DEFAULT 0,desc TEXT DEFAULT '',sync_state TINYINT DEFAULT 0,media_total INTEGER DEFAULT 0,envoice_id TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_podcast_online_recommend_album (user_id TEXT DEFAULT '',album_id INTEGER,album_name TEXT,type TEXT,cover_url TEXT,cover_file TEXT,create_time INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,creatorName TEXT,parent_category_id INTEGER DEFAULT 0,play_count INTEGER DEFAULT 0,program_count INTEGER DEFAULT 0,subscribe TINYINT DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_podcast_online_recommend_media (user_id TEXT DEFAULT '',media_id INTEGER,media_name TEXT,album_id INTEGER,parent_category_id INTEGER DEFAULT 0,parent_category_type TINYINT DEFAULT 0,trackId TEXT DEFAULT '',type TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',duration INTEGER DEFAULT 0,play_count INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,download_cover_state TINYINT DEFAULT 0,desc TEXT DEFAULT '',sync_state TINYINT DEFAULT 0,media_total INTEGER DEFAULT 0,envoice_id TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_podcast_fav_album (user_id TEXT DEFAULT '',album_id INTEGER,album_name TEXT,type TEXT,cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',create_time INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0,download_cover_state TINYINT DEFAULT 0,creatorName TEXT,subscribe  TINYINT DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_podcast_album_recent_play (user_id TEXT DEFAULT '',album_id INTEGER,album_name TEXT,type TEXT,cover_url TEXT,cover_file TEXT,create_time INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,creatorName TEXT,play_time INTEGER DEFAULT 0,subscribe TINYINT DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_podcast_media_recent_play (user_id TEXT DEFAULT '',media_id INTEGER,media_name TEXT,album_id INTEGER,parent_category_id INTEGER DEFAULT 0,parent_category_type TINYINT DEFAULT 0,trackId TEXT DEFAULT '',type TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',duration INTEGER DEFAULT 0,play_count INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,download_cover_state TINYINT DEFAULT 0,desc TEXT DEFAULT '',sync_state TINYINT DEFAULT 0,media_total INTEGER DEFAULT 0,play_time INTEGER DEFAULT 0,envoice_id TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_category (category_id TEXT PRIMARY KEY,type TEXT,category_name TEXT,category_type TINYINT,category_type_name TEXT DEFAULT '',status TINYINT);\nCREATE TABLE table_music_online_album (user_id TEXT DEFAULT '',album_id TEXT,album_name TEXT,category_name TEXT,type TEXT,cover_url TEXT,cover_file TEXT,creator_nick_name TEXT,tags TEXT,play_count INTEGER DEFAULT 0,track_count INTEGER DEFAULT 0,special_type INTEGER DEFAULT 0,subed INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,subscribedCount INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,desc TEXT,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_music_online_media (user_id TEXT DEFAULT '',media_id TEXT,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,category_name TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_online_daily_recommend_media (user_id TEXT DEFAULT '',media_id TEXT,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,category_name TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_online_radio_recommend_media (user_id TEXT DEFAULT '',media_id TEXT,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,category_name TEXT,album_name TEXT,artist_id TEXT,artist_name TEXT,playUrl TEXT,mv_id TEXT,album_artist_id TEXT,album_artist_name TEXT,song_size INTEGER DEFAULT 0,song_md5 TEXT,user_max_br INTEGER DEFAULT 0,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_online_temp_media (user_id TEXT DEFAULT '',media_id TEXT,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,category_name TEXT,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_fav_heart_album (user_id TEXT DEFAULT '',album_id INTEGER,album_name TEXT,category_name TEXT,type TEXT,cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',creator_nick_name TEXT DEFAULT '',tags TEXT DEFAULT '',play_count INTEGER DEFAULT 0,track_count INTEGER DEFAULT 0,special_type INTEGER DEFAULT 0,subed TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,subscribed_count INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0,download_cover_state TINYINT DEFAULT 0,desc TEXT DEFAULT '',fav_state  INTEGER DEFAULT 0,recordCount INTEGER DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_music_fav_album (user_id TEXT DEFAULT '',album_id INTEGER,album_name TEXT,category_name TEXT,type TEXT,cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',creator_nick_name TEXT DEFAULT '',tags TEXT DEFAULT '',play_count INTEGER DEFAULT 0,track_count INTEGER DEFAULT 0,special_type INTEGER DEFAULT 0,subed TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,subscribed_count INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0,download_cover_state TINYINT DEFAULT 0,desc TEXT DEFAULT '',fav_state  INTEGER DEFAULT 0,recordCount INTEGER DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_music_download_task (user_id TEXT DEFAULT '',media_id TEXT,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,download_cover_state TINYINT DEFAULT 0,download_state TINYINT DEFAULT 0 ,song_br INTEGER DEFAULT 0,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_local_media (user_id TEXT DEFAULT '',media_id TEXT PRIMARY KEY,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,download_state TINYINT DEFAULT 0 ,download_cover_state TINYINT DEFAULT 0,download_time INTEGER DEFAULT 0);\nCREATE TABLE table_music_media_recently_play (user_id TEXT DEFAULT '',media_id TEXT,media_name TEXT,album_id TEXT,type TEXT,cover_url TEXT,cover_file TEXT,audio_idkey TEXT DEFAULT '',audio_name TEXT DEFAULT '',audio_type TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,pay_play_flag INTEGER DEFAULT 0,visible INTEGER DEFAULT 0,song_max_br INTEGER DEFAULT 0,album_info TEXT,pay_download_flag INTEGER DEFAULT 0,liked INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,song_tag TEXT,artists TEXT,play_flag INTEGER DEFAULT 0,vip_play_flag INTEGER DEFAULT 0,vip_flag INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,category_name TEXT,play_time INTEGER DEFAULT 0,CONSTRAINT user_id_media PRIMARY KEY (user_id, media_id));\nCREATE TABLE table_music_album_recently_play (user_id TEXT DEFAULT '',album_id TEXT,album_name TEXT,category_name TEXT,type TEXT,cover_url TEXT,cover_file TEXT,creator_nick_name TEXT,tags TEXT,play_count INTEGER DEFAULT 0,track_count INTEGER DEFAULT 0,special_type INTEGER DEFAULT 0,subed INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,subscribedCount INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 0, download_cover_state TINYINT DEFAULT 0,desc TEXT,play_time INTEGER DEFAULT 0,CONSTRAINT user_id_album PRIMARY KEY (user_id, album_id));\nCREATE TABLE table_cloud_music_main_module_config (user_id TEXT DEFAULT '',module_id TINYINT DEFAULT 0,module_key TEXT DEFAULT '',module_name TEXT DEFAULT '',create_time TEXT DEFAULT '',update_time TEXT DEFAULT '',product TEXT DEFAULT '',by_order TINYINT DEFAULT 0,status TINYINT DEFAULT 0,operatorUserId TEXT DEFAULT '',CONSTRAINT user_id_module PRIMARY KEY (user_id, module_id, module_key));\nCREATE TABLE table_cloud_music_home_page_config (user_id TEXT DEFAULT '',function_id TINYINT DEFAULT 0,module_key TEXT DEFAULT '',config_key TEXT DEFAULT '',config_name TEXT DEFAULT '',create_time TEXT DEFAULT '',update_time TEXT DEFAULT '',product TEXT DEFAULT '',type TEXT DEFAULT '',by_order TINYINT DEFAULT 0,min_version TEXT DEFAULT '',max_version TEXT DEFAULT '',status TINYINT DEFAULT 0,operatorUserId TEXT DEFAULT '',CONSTRAINT user_id_module PRIMARY KEY (user_id, function_id, module_key));\nCREATE TABLE table_podcast_recommend_category (user_id TEXT DEFAULT '',category_id INTEGER,category_name TEXT DEFAULT '',create_time TEXT DEFAULT '',update_time TEXT DEFAULT '',product TEXT DEFAULT '',modelKey TEXT DEFAULT '',category_type TEXT DEFAULT '',parent_category_id INTEGER,status TINYINT DEFAULT 0,operatorUserId TEXT DEFAULT '',CONSTRAINT user_id_category PRIMARY KEY (user_id, category_id));\nCREATE TABLE table_music_recommend_category (user_id TEXT DEFAULT '',category_id TEXT DEFAULT '',category_name TEXT DEFAULT '',create_time TEXT DEFAULT '',update_time TEXT DEFAULT '',product TEXT DEFAULT '',modelKey TEXT DEFAULT '',category_type_id TINYINT DEFAULT 0,category_type_name TEXT DEFAULT '',status TINYINT DEFAULT 0,operatorUserId TEXT DEFAULT '',radio_recommend_status TINYINT DEFAULT 0,CONSTRAINT user_id_category PRIMARY KEY (user_id, category_id, radio_recommend_status));\nCREATE TABLE table_cloud_music_control_time_rules (user_id TEXT PRIMARY KEY,duration INTEGER DEFAULT 0,period TEXT DEFAULT '',product TEXT DEFAULT '',create_time INTEGER DEFAULT 0,update_time INTEGER DEFAULT 0,type TEXT DEFAULT '',status TINYINT DEFAULT 0);\nCREATE TABLE table_cloud_music_use_report (user_id TEXT ,date_time TEXT,use_time_length INTEGER DEFAULT 0,listen_count INTEGER DEFAULT 0,time_stamp INTEGER DEFAULT 0,CONSTRAINT user_id_data_time PRIMARY KEY (user_id, date_time));\nCREATE TABLE table_cloud_music_listen_song_report (user_id TEXT ,use_time_length INTEGER DEFAULT 0,media_id TEXT DEFAULT '',media_name TEXT DEFAULT '',media_listen_type TEXT DEFAULT '',time_stamp INTEGER DEFAULT 0,CONSTRAINT user_id_time PRIMARY KEY (user_id, media_id,time_stamp));\nCREATE TABLE table_cloud_music_server_use_report (user_id TEXT ,date_time TEXT,product TEXT,today_use_length INTEGER DEFAULT 0,this_week_use_length INTEGER DEFAULT 0,this_week_listen_count INTEGER DEFAULT 0,this_week_use_report_list TEXT,CONSTRAINT user_id_data_time PRIMARY KEY (user_id, date_time));"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/data/database/media_player.db",
+      "file": "media_player.db",
+      "size_bytes": 12288,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Nov 27 19:35",
+      "md5": "033ec2a86b9f466dbe40f1cfc1fa18e2",
+      "sha256": "7337d4280d24ce8b2efaca8f3ee35403c02208fc92e49b34f89f210e51c65066",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 3,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 1,
+        "index": 1,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "media_player_recent_play",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE media_player_recent_play (id                   TEXT PRIMARY KEY    ,album_source         TEXT                ,album_key            TEXT                ,album_unique_key     TEXT                ,album_key_play_list  TEXT                ,album_name           TEXT                ,media_source         TEXT DEFAULT ''     ,media_id_key         TEXT DEFAULT ''     ,media_unique_key     TEXT                ,media_title          TEXT                ,play_list_name       TEXT                ,audio_info           TEXT DEFAULT ''     ,option_info          TEXT DEFAULT ''     ,play_info            TEXT DEFAULT ''     ,expand_info          TEXT DEFAULT ''     ,status               INTEGER DEFAULT 0   ,play_time            INTEGER DEFAULT 0   );"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001667273038889/data/database/clouddisk.db",
+      "file": "clouddisk.db",
+      "size_bytes": 241664,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 4 23:03",
+      "md5": "faf0105f7d0c25882ffea0765bd90b65",
+      "sha256": "149ef2c1710641a630a82141a36969213e2b081735dfbc0e080c8b632b1967b0",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 59,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 23,
+        "index": 22,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_cloud_disk_community_link_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_community_link_search_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_download_task",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_dump_use_statue",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_fav_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_from_share_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_from_share_preview_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_from_share_search_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_local_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_local_multi_level",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_media_history_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_my_share_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_online_article",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_cloud_disk_online_search_article",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_parent_subscription_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_parent_subscription_search_files",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_permission_statue",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_cloud_disk_recently_play_history_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_search_history_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_subscription_statue",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_sync_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_cloud_disk_temp_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_version_info",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_cloud_disk_online_article (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_type TEXT DEFAULT '',title TEXT DEFAULT '',ext TEXT DEFAULT '',isdir TINYINT DEFAULT 0,sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',file_count INTEGER DEFAULT 0,parent_column_key TEXT DEFAULT '',deep INTEGER DEFAULT 0,contain_column_num INTEGER DEFAULT 0,version TEXT DEFAULT '',status TINYINT DEFAULT 0,lrc_status TINYINT DEFAULT 0,share_code TEXT DEFAULT '',share_key TEXT DEFAULT '',create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_dump_use_statue (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',used TINYINT DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, id_primary_key));\nCREATE TABLE table_cloud_disk_fav_files (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0,id_primary_key TEXT DEFAULT '',title TEXT DEFAULT '',type TEXT DEFAULT '',column_type TEXT DEFAULT '',column_key TEXT DEFAULT '',column_id INTEGER DEFAULT 0,column_name TEXT DEFAULT '',article_type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_id INTEGER DEFAULT 0,isdir TINYINT DEFAULT 0,cover_url TEXT DEFAULT '',remarks TEXT DEFAULT '',learn_status INTEGER DEFAULT 0,lansi_value TEXT DEFAULT '',status INTEGER DEFAULT 0,create_time TEXT DEFAULT '',data_time INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_local_files (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',title TEXT DEFAULT '',type TEXT DEFAULT '',column_type TEXT DEFAULT '',column_key TEXT DEFAULT '',column_id INTEGER DEFAULT 0,column_name TEXT DEFAULT '',article_type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_id INTEGER DEFAULT 0,isdir TINYINT DEFAULT 0,sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',parent_column_key TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,download_status INTEGER DEFAULT 0,lrc_state TINYINT DEFAULT 0,is_homepage INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_download_task (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',title TEXT DEFAULT '',type TEXT DEFAULT '',column_type TEXT DEFAULT '',column_key TEXT DEFAULT '',column_id INTEGER DEFAULT 0,column_name TEXT DEFAULT '',article_type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_id INTEGER DEFAULT 0,isdir TINYINT DEFAULT 0,sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',parent_column_key TEXT DEFAULT '',download_flag INTEGER DEFAULT 0,download_status INTEGER DEFAULT 0,multi_dir TEXT DEFAULT '',lrc_state TINYINT DEFAULT 0,is_homepage INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, column_key, article_key, multi_dir));\nCREATE TABLE table_cloud_disk_from_share_files (user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_type TEXT DEFAULT '',title TEXT DEFAULT '',ext TEXT DEFAULT '',isdir TINYINT DEFAULT 0,user_name TEXT DEFAULT '',share_key TEXT DEFAULT '',sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',file_count INTEGER DEFAULT 0,parent_column_key TEXT DEFAULT '',deep INTEGER DEFAULT 0,contain_column_num INTEGER DEFAULT 0,version TEXT DEFAULT '',status TINYINT DEFAULT 0,lrc_status TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_subscription_statue (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',used TINYINT DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, id_primary_key));\nCREATE TABLE table_cloud_disk_my_share_files (user_id TEXT DEFAULT '',category_id INTEGER PRIMARY KEY,type TEXT,category_name TEXT,category_type TEXT,parent_category_id INTEGER,status TINYINT);\nCREATE TABLE table_cloud_disk_temp_media (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',title TEXT DEFAULT '',type TEXT DEFAULT '',media_type TEXT DEFAULT '',column_type TEXT DEFAULT '',column_key TEXT DEFAULT '',column_id INTEGER DEFAULT 0,article_type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_id INTEGER DEFAULT 0,sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '', audio_lrc_url TEXT DEFAULT '', audio_lrc_file TEXT DEFAULT '', audio_duration INTEGER DEFAULT 0,cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',isfav INTEGER DEFAULT 0,download_flag INTEGER DEFAULT 0,lrc_status TINYINT DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_sync_info (user_id TEXT DEFAULT '',sync_item TEXT,sync_timestamp INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, sync_item));\nCREATE TABLE table_cloud_disk_local_multi_level (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',type TEXT DEFAULT '',column_key TEXT DEFAULT '',article_key TEXT DEFAULT '',multi_dir TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, id_primary_key, multi_dir));\nCREATE TABLE table_cloud_disk_from_share_preview_files (user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_type TEXT DEFAULT '',title TEXT DEFAULT '',ext TEXT DEFAULT '',isdir TINYINT DEFAULT 0,user_name TEXT DEFAULT '',share_code TEXT DEFAULT '',share_key TEXT DEFAULT '',sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',file_count INTEGER DEFAULT 0,parent_column_key TEXT DEFAULT '',deep INTEGER DEFAULT 0,contain_column_num INTEGER DEFAULT 0,version TEXT DEFAULT '',status TINYINT DEFAULT 0,lrc_status TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_permission_statue (user_id TEXT PRIMARY KEY DEFAULT '',global_close TINYINT DEFAULT 0,user_forbid TINYINT DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_cloud_disk_media_history_record (user_id TEXT PRIMARY KEY,content_type INTEGER DEFAULT -1,column_name TEXT DEFAULT '',column_key TEXT DEFAULT '',share_key TEXT DEFAULT '',last_media_info TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_cloud_disk_community_link_files (id TEXT DEFAULT '',user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',type TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_name TEXT DEFAULT '',user_name TEXT DEFAULT '',share_key TEXT DEFAULT '',share_column_key TEXT DEFAULT '',share_code TEXT DEFAULT '',grade_key TEXT DEFAULT '',rank TINYINT DEFAULT 0,share_authority TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,province TEXT DEFAULT '',city TEXT DEFAULT '', is_fav INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_key, share_column_key, grade_key));\nCREATE TABLE table_version_info (id TEXT PRIMARY KEY,version INTEGER DEFAULT -1,update_version INTEGER DEFAULT -1,info TEXT);\nCREATE TABLE table_cloud_disk_parent_subscription_files (id INTEGER DEFAULT 0,id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',share_key TEXT DEFAULT '',avatar TEXT DEFAULT '',title TEXT DEFAULT '',association_type TEXT DEFAULT '',association_id INTEGER DEFAULT 0,subject TEXT DEFAULT '',user_name TEXT DEFAULT '',org_name TEXT DEFAULT '',user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',org_user_id TEXT DEFAULT '',nick_name TEXT DEFAULT '',org_nick_name TEXT DEFAULT '',share_code TEXT DEFAULT '',rank INTEGER DEFAULT 0,status INTEGER DEFAULT 0,subscribe INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,update_time INTEGER DEFAULT 0,type TEXT DEFAULT '',isdir TINYINT DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_user_id, column_key));\nCREATE TABLE table_cloud_disk_online_search_article (user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_type TEXT DEFAULT '',title TEXT DEFAULT '',ext TEXT DEFAULT '',isdir TINYINT DEFAULT 0,sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',file_count INTEGER DEFAULT 0,parent_column_key TEXT DEFAULT '',deep INTEGER DEFAULT 0,contain_column_num INTEGER DEFAULT 0,version TEXT DEFAULT '',status TINYINT DEFAULT 0,lrc_status TINYINT DEFAULT 0,share_code TEXT DEFAULT '',share_key TEXT DEFAULT '',create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_from_share_search_files (user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',type TEXT DEFAULT '',article_key TEXT DEFAULT '',article_type TEXT DEFAULT '',title TEXT DEFAULT '',ext TEXT DEFAULT '',isdir TINYINT DEFAULT 0,user_name TEXT DEFAULT '',share_key TEXT DEFAULT '',sync_content TEXT DEFAULT '',encrypt_lrc_content TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',audio_url TEXT DEFAULT '',audio_file TEXT DEFAULT '',audio_lrc_type TEXT DEFAULT '',audio_lrc_url  TEXT DEFAULT '',audio_lrc_file TEXT DEFAULT '',cover_url TEXT DEFAULT '',cover_file TEXT DEFAULT '',audio_duration INTEGER DEFAULT 0,audio_size INTEGER DEFAULT 0,audio_lang TEXT DEFAULT '',desc TEXT DEFAULT '',file_count INTEGER DEFAULT 0,parent_column_key TEXT DEFAULT '',deep INTEGER DEFAULT 0,contain_column_num INTEGER DEFAULT 0,version TEXT DEFAULT '',status TINYINT DEFAULT 0,lrc_status TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_user_id, column_key, article_key));\nCREATE TABLE table_cloud_disk_parent_subscription_search_files (id INTEGER DEFAULT 0,id_primary_key TEXT DEFAULT '',column_key TEXT DEFAULT '',share_key TEXT DEFAULT '',avatar TEXT DEFAULT '',title TEXT DEFAULT '',association_type TEXT DEFAULT '',association_id INTEGER DEFAULT 0,subject TEXT DEFAULT '',user_name TEXT DEFAULT '',org_name TEXT DEFAULT '',user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',org_user_id TEXT DEFAULT '',nick_name TEXT DEFAULT '',org_nick_name TEXT DEFAULT '',share_code TEXT DEFAULT '',rank INTEGER DEFAULT 0,status INTEGER DEFAULT 0,subscribe INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,update_time INTEGER DEFAULT 0,type TEXT DEFAULT '',isdir TINYINT DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_user_id, column_key));\nCREATE TABLE table_cloud_disk_community_link_search_files (id TEXT DEFAULT '',user_id TEXT DEFAULT '',share_user_id TEXT DEFAULT '',type TEXT DEFAULT '',id_primary_key TEXT DEFAULT '',column_name TEXT DEFAULT '',user_name TEXT DEFAULT '',share_key TEXT DEFAULT '',share_column_key TEXT DEFAULT '',share_code TEXT DEFAULT '',grade_key TEXT DEFAULT '',rank TINYINT DEFAULT 0,share_authority TINYINT DEFAULT 0,create_time INTEGER DEFAULT 0,publish_time INTEGER DEFAULT 0,province TEXT DEFAULT '',city TEXT DEFAULT '', is_fav INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, share_key, share_column_key, grade_key));\nCREATE TABLE table_cloud_disk_search_history_record (user_id TEXT DEFAULT '',search_key TEXT DEFAULT '',search_time INTEGER DEFAULT 0,search_info TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT user_id_key PRIMARY KEY (user_id, search_key));\nCREATE TABLE table_cloud_disk_recently_play_history_record (user_id TEXT,id_primary_key TEXT DEFAULT '',content_type INTEGER DEFAULT -1,column_key TEXT DEFAULT '',audio_idkey TEXT DEFAULT '',media_play_pos INTEGER DEFAULT 0,play_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, id_primary_key));"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001673244388308/data/database/studygroup.db",
+      "file": "studygroup.db",
+      "size_bytes": 413696,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 5 10:03",
+      "md5": "6e44276daa2b6299ea0efcfb3f3a7a01",
+      "sha256": "35d98e545e885d659f4b28de864026e6f85fcc1e2bc0acf0b6ab8a4ef83d6409",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 101,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 47,
+        "index": 45,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_study_group_arena_pk_detail",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_arena_rules",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_arena_season_history",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_arena_task_list",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_arena_user_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_avatar",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_grade",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_ket_exercise_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_ket_exercise_local_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_ket_exercise_local_task",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_ket_exercise_task",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_module_version",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_study_group_province_city",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_publisher",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_rank",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_rank_by_group_type_user_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_rank_user_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_recommend",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_signin",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_audio_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_media_history_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_resource_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_task",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_temp_audio_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_sync_study_time_task_list",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_info1",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_info2",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_info3",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_local_info1",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_local_info2",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_local_info3",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_local_task1",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_local_task2",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_local_task3",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_task1",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_task2",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_toefl_junior_task3",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_treehole_article_available_count",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_treehole_article_content",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_treehole_article_get",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_treehole_message_count",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_treehole_message_list",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_treehole_official_article_content",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_user_group_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_study_group_user_group_list",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_study_group_sync (user_id TEXT DEFAULT '',sync_item TEXT DEFAULT '',sync_info TEXT DEFAULT '',sync_timestamp TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, sync_item));\nCREATE TABLE table_study_group_avatar (id INTEGER PRIMARY KEY,avatar_url TEXT DEFAULT '',avatar_path TEXT DEFAULT '',gender TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_province_city (province TEXT DEFAULT '',province_key TEXT PRIMARY KEY,city_list TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_grade (grade TEXT DEFAULT '',grade_key TEXT PRIMARY KEY,volume_list TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_publisher (publisher_name TEXT DEFAULT '',publisher_key TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',stage TEXT DEFAULT '',show_status INTEGER DEFAULT 0,status INTEGER DEFAULT 0,rank INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT publisher_key_item PRIMARY KEY (publisher_key, stage));\nCREATE TABLE table_study_group_recommend (user_id TEXT DEFAULT '',study_group_type TEXT DEFAULT '',title TEXT DEFAULT '',member_count INTEGER DEFAULT 0,max_member_count INTEGER DEFAULT 0,publisher_key TEXT DEFAULT '',publisher TEXT DEFAULT '',org_publisher_key TEXT DEFAULT '',avatar TEXT DEFAULT '',province TEXT DEFAULT '',city TEXT DEFAULT '',grade TEXT DEFAULT '',grade_key TEXT DEFAULT '',volume TEXT DEFAULT '',volume_key TEXT DEFAULT '',stage TEXT DEFAULT '',term_id INTEGER DEFAULT 0,user_dto_list TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT user_id_item PRIMARY KEY (user_id, study_group_type));\nCREATE TABLE table_study_group_user_group_info (user_id TEXT PRIMARY KEY ,dan_key TEXT DEFAULT '',dan_desc TEXT DEFAULT '',dan_star_num INTEGER DEFAULT 0,dan_score INTEGER DEFAULT 0,day_count INTEGER DEFAULT 0,best_rank INTEGER DEFAULT 0,user_name TEXT DEFAULT '',avatar TEXT DEFAULT '',province TEXT DEFAULT '',city TEXT DEFAULT '',grade TEXT DEFAULT '',grade_key TEXT DEFAULT '',volume TEXT DEFAULT '',volume_key TEXT DEFAULT '',publisher_key TEXT DEFAULT '',publisher_name TEXT DEFAULT '',term_id INTEGER DEFAULT 0,signin_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_user_group_list (user_id TEXT DEFAULT '',study_group_type TEXT DEFAULT '',group_type_title TEXT DEFAULT '',group_type_desc TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',grade TEXT DEFAULT '',term TEXT DEFAULT '',province TEXT DEFAULT '',city TEXT DEFAULT '',member_count INTEGER DEFAULT 0,max_member_count INTEGER DEFAULT 0,publisher_key TEXT DEFAULT '',org_publisher_key TEXT DEFAULT '',term_id INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT id_str_time_item PRIMARY KEY (user_id, group_id, study_group_type));\nCREATE TABLE table_study_group_sync_study_info (user_id TEXT PRIMARY KEY ,today_rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,current_week_id INTEGER DEFAULT 0,english_choice_week_id NTEGER DEFAULT 0,chinese_choice_week_id NTEGER DEFAULT 0,english_task_type TEXT DEFAULT '',english_task_type_name TEXT DEFAULT '',english_task_name TEXT DEFAULT '',chinese_task_type TEXT DEFAULT '',chinese_task_type_name TEXT DEFAULT '',chinese_task_name TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_sync_study_task (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,task_id INTEGER DEFAULT 0,term_id INTEGER DEFAULT 0,study_week_id INTEGER DEFAULT 0,week_name TEXT DEFAULT '',task_type TEXT DEFAULT '',task_type_name TEXT DEFAULT '',sub_task_type TEXT DEFAULT '',sub_task_type_name TEXT DEFAULT '',name TEXT DEFAULT '',sub_name TEXT DEFAULT '',org_name TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',grade TEXT DEFAULT '',volume TEXT DEFAULT '',data_source TEXT DEFAULT '',source_data_type TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',unit_key TEXT DEFAULT '',unit_name TEXT DEFAULT '',part_key TEXT DEFAULT '',part_name TEXT DEFAULT '',practice_group_key TEXT DEFAULT '',practice_group_name TEXT DEFAULT '',rank INTEGER DEFAULT 0,choice_week_flag INTEGER DEFAULT 0 ,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,finish_status INTEGER DEFAULT 0,package_key TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',package_zip_url TEXT DEFAULT '',package_json_url TEXT DEFAULT '',op_user_id TEXT DEFAULT '',package_zip_size INTEGER DEFAULT 0,package_status INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT sync_study_item PRIMARY KEY (user_id, id));\nCREATE TABLE table_study_group_sync_study_time_task_list (user_id TEXT DEFAULT '',current_week_id INTEGER DEFAULT 0 ,english_choice_week_id INTEGER DEFAULT 0 ,chinese_choice_week_id INTEGER DEFAULT 0 ,study_group_type TEXT DEFAULT '',group_id INTEGER DEFAULT 0 ,id INTEGER DEFAULT 0 ,task_id INTEGER DEFAULT 0,term_id INTEGER DEFAULT 0,study_week_id INTEGER DEFAULT 0,week_name TEXT DEFAULT '',task_type TEXT DEFAULT '',task_type_name TEXT DEFAULT '',name TEXT DEFAULT '',subject TEXT DEFAULT '',rank INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT sync_study_item PRIMARY KEY (user_id, id));\nCREATE TABLE table_study_group_rank (rank_type TEXT DEFAULT '',user_id TEXT DEFAULT '',name TEXT DEFAULT '',avatar TEXT DEFAULT '',duration INTEGER DEFAULT 0,rank INTEGER DEFAULT 0,is_ai INTEGER DEFAULT 0,dan_key TEXT DEFAULT '',dan_desc TEXT DEFAULT '',dan_star_num INTEGER DEFAULT 0,dan_score INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT study_rank_item PRIMARY KEY (rank_type, user_id));\nCREATE TABLE table_study_group_rank_user_info (user_id TEXT PRIMARY KEY,best_rank INTEGER DEFAULT 0,best_rank_type_list TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_rank_by_group_type_user_info (rank_type TEXT DEFAULT '',user_id TEXT DEFAULT '',title TEXT DEFAULT '',member_count INTEGER DEFAULT 0,user_rank INTEGER DEFAULT 0,dan_key TEXT DEFAULT '',dan_desc TEXT DEFAULT '',dan_star_num INTEGER DEFAULT 0,dan_score INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT study_rank_item PRIMARY KEY (rank_type, user_id));\nCREATE TABLE table_study_group_signin (id TEXT PRIMARY KEY,user_id TEXT DEFAULT '',data_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_arena_user_info (user_id TEXT PRIMARY KEY ,season_rank INTEGER DEFAULT 0,season_title TEXT DEFAULT '',season_id INTEGER DEFAULT 0,dan_key TEXT DEFAULT '',dan_desc TEXT DEFAULT '',dan_star_num INTEGER DEFAULT 0,dan_score INTEGER DEFAULT 0,start_time INTEGER DEFAULT 0,end_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_arena_task_list (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0,term_id INTEGER DEFAULT 0,study_week_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',name TEXT DEFAULT '',org_name TEXT DEFAULT '',sub_title TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',grade TEXT DEFAULT '',volume TEXT DEFAULT '',dataSource TEXT DEFAULT '',source_data_type TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',practice_group_key TEXT DEFAULT '',practice_group_name TEXT DEFAULT '',status INTEGER DEFAULT 0,rank INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_id_item PRIMARY KEY (user_id, id));\nCREATE TABLE table_study_group_arena_rules (user_id TEXT PRIMARY KEY ,segment_rules TEXT DEFAULT '',oral_rules TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_arena_pk_detail (user_id TEXT ,group_id INTEGER DEFAULT 0,pk_type TEXT DEFAULT '',cur_user TEXT DEFAULT '',pk_user TEXT DEFAULT '',winning_streak_times INTEGER DEFAULT 0,practice_group_list TEXT DEFAULT '',practice_key_list TEXT DEFAULT '',expand_info TEXT DEFAULT '', today_winning_streak_times INTEGER DEFAULT 0,CONSTRAINT user_id_group_iditem PRIMARY KEY (user_id, group_id));\nCREATE TABLE table_study_group_arena_season_history (user_id TEXT ,group_id INTEGER DEFAULT 0,arena_season_id INTEGER DEFAULT 0,arena_season_title TEXT DEFAULT '',arena_start_time INTEGER DEFAULT 0,arena_end_time INTEGER DEFAULT 0,arena_dan_desc TEXT DEFAULT '',arena_dan_key TEXT DEFAULT '',arena_dan_score INTEGER DEFAULT 0,score INTEGER DEFAULT 0,data_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_arena_season_id_item PRIMARY KEY (user_id, arena_season_id));\nCREATE TABLE table_study_group_sync_study_resource_info (user_id TEXT DEFAULT '',package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,task_id INTEGER DEFAULT 0,sub_task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',sub_name TEXT DEFAULT '',subject TEXT DEFAULT '',is_downloaded INTEGER DEFAULT 0,is_decompression INTEGER DEFAULT 0,is_content_parsed INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,finish_status INTEGER DEFAULT 0,sync_study_date TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',zip_local_path TEXT DEFAULT '',expand_info TEXT DEFAULT '',expand_info1 TEXT DEFAULT '',expand_info2 TEXT DEFAULT '',CONSTRAINT user_id_package PRIMARY KEY (user_id, package_key));\nCREATE TABLE table_study_group_sync_study_audio_info (media_id_key TEXT PRIMARY KEY,package_key TEXT DEFAULT '',media_title TEXT,media_duration INTEGER DEFAULT 0,media_file TEXT,media_lrc_file TEXT DEFAULT '',expand_info TEXT DEFAULT '' );\nCREATE TABLE table_study_group_sync_study_temp_audio_info (media_id_key TEXT PRIMARY KEY,package_key TEXT DEFAULT '',media_title TEXT,media_duration INTEGER DEFAULT 0,media_file TEXT,media_lrc_file TEXT DEFAULT '',expand_info TEXT DEFAULT '' );\nCREATE TABLE table_study_group_sync_study_media_history_record (user_id TEXT DEFAULT '',package_key TEXT DEFAULT '',last_media_info TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT user_id_package PRIMARY KEY (user_id, package_key));\nCREATE TABLE table_study_group_treehole_article_available_count (user_id TEXT PRIMARY KEY ,left_send_count INTEGER DEFAULT 0,send_count INTEGER DEFAULT 0,left_official_send_count INTEGER DEFAULT 0,official_send_count INTEGER DEFAULT 0,left_obtain_count INTEGER DEFAULT 0,obtain_count INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_treehole_article_get (user_id TEXT KEY ,from_user_id TEXT KEY ,message_id INTEGER DEFAULT 0,article_id INTEGER DEFAULT 0,type TEXT DEFAULT '',name TEXT DEFAULT '',avatar TEXT DEFAULT '',sn TEXT DEFAULT '',title TEXT DEFAULT '',content TEXT DEFAULT '',image TEXT DEFAULT '',touch_reach_nums INTEGER DEFAULT 3,reply_nums INTEGER DEFAULT 0,yi_dun_status INTEGER DEFAULT 0,status INTEGER DEFAULT 0,create_time INTEGER DEFAULT 0,update_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT user_id_article_id_item PRIMARY KEY (user_id, article_id));\nCREATE TABLE table_study_group_treehole_article_content (user_id TEXT DEFAULT '',from_user_id TEXT DEFAULT '',article_id INTEGER PRIMARY KEY,article_info TEXT DEFAULT '',comment_list TEXT DEFAULT '',expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_treehole_official_article_content (user_id TEXT DEFAULT '',from_user_id TEXT DEFAULT '',article_id INTEGER DEFAULT 0,article_info TEXT DEFAULT '',comment_list TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT user_id_article_id_item PRIMARY KEY (user_id, article_id));\nCREATE TABLE table_study_group_treehole_message_count (user_id TEXT PRIMARY KEY ,un_read_count INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_treehole_message_list (msg_type TEXT DEFAULT '' ,type TEXT DEFAULT '' ,message_id INTEGER DEFAULT 0,article_id INTEGER DEFAULT 0,comment_id INTEGER DEFAULT 0,user_id TEXT DEFAULT '' ,name TEXT DEFAULT '' ,avatar TEXT DEFAULT '' ,from_user_id TEXT DEFAULT '' ,from_user_name TEXT DEFAULT '' ,from_user_avatar TEXT DEFAULT '' ,org_content TEXT DEFAULT '' ,content TEXT DEFAULT '' ,status INTEGER DEFAULT 0,show_start_time INTEGER DEFAULT 0,expand_info TEXT DEFAULT '',CONSTRAINT msg_type_message_id_item PRIMARY KEY (msg_type, message_id));\nCREATE TABLE table_study_group_ket_exercise_task (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,finish_status INTEGER DEFAULT 0,origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',grade TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',source_data_type TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',package_zip_url TEXT DEFAULT '',package_json_url TEXT DEFAULT '',package_zip_size INTEGER DEFAULT 0,package_status INTEGER DEFAULT 0,op_user_id TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT ket_exercise_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_ket_exercise_local_task (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,is_downloaded INTEGER DEFAULT 0,is_decompression INTEGER DEFAULT 0,is_content_parsed INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,progress INTEGER DEFAULT 0,total_count INTEGER DEFAULT 0,finish_status INTEGER DEFAULT 0,sync_study_date TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',zip_local_path TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT ket_exercise_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_ket_exercise_info (user_id TEXT PRIMARY KEY ,today_rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_ket_exercise_local_info (user_id TEXT PRIMARY KEY ,sort_order INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_toefl_junior_task1 (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,finish_status INTEGER DEFAULT 0,origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',grade TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',source_data_type TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',package_zip_url TEXT DEFAULT '',package_json_url TEXT DEFAULT '',package_zip_size INTEGER DEFAULT 0,package_status INTEGER DEFAULT 0,op_user_id TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT toefl_junior_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_toefl_junior_task2 (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,finish_status INTEGER DEFAULT 0,origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',grade TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',source_data_type TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',package_zip_url TEXT DEFAULT '',package_json_url TEXT DEFAULT '',package_zip_size INTEGER DEFAULT 0,package_status INTEGER DEFAULT 0,op_user_id TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT toefl_junior_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_toefl_junior_task3 (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,finish_status INTEGER DEFAULT 0,origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',grade TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',source_data_type TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',package_zip_url TEXT DEFAULT '',package_json_url TEXT DEFAULT '',package_zip_size INTEGER DEFAULT 0,package_status INTEGER DEFAULT 0,op_user_id TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT toefl_junior_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_toefl_junior_local_task1 (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,is_downloaded INTEGER DEFAULT 0,is_decompression INTEGER DEFAULT 0,is_content_parsed INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,progress INTEGER DEFAULT 0,total_count INTEGER DEFAULT 0,finish_status INTEGER DEFAULT 0,sync_study_date TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',zip_local_path TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT toefl_junior_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_toefl_junior_local_task2 (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,is_downloaded INTEGER DEFAULT 0,is_decompression INTEGER DEFAULT 0,is_content_parsed INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,progress INTEGER DEFAULT 0,total_count INTEGER DEFAULT 0,finish_status INTEGER DEFAULT 0,sync_study_date TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',zip_local_path TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT toefl_junior_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_toefl_junior_local_task3 (user_id TEXT DEFAULT '',id INTEGER DEFAULT 0 ,package_key TEXT DEFAULT '',group_id INTEGER DEFAULT 0,name TEXT DEFAULT '',rank INTEGER DEFAULT 0,is_downloaded INTEGER DEFAULT 0,is_decompression INTEGER DEFAULT 0,is_content_parsed INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,accuracy DOUBLE DEFAULT 0,progress INTEGER DEFAULT 0,total_count INTEGER DEFAULT 0,finish_status INTEGER DEFAULT 0,sync_study_date TEXT DEFAULT '',origin_publisher_key TEXT DEFAULT '',book_name TEXT DEFAULT '',book_key TEXT DEFAULT '',task_id INTEGER DEFAULT 0,sub_task_type TEXT DEFAULT '',publisher_key TEXT DEFAULT '',subject TEXT DEFAULT '',stage TEXT DEFAULT '',data_source TEXT DEFAULT '',package_zip_md5 TEXT DEFAULT '',zip_local_path TEXT DEFAULT '',sync_data TEXT DEFAULT '',expand_info TEXT DEFAULT '',CONSTRAINT toefl_junior_item PRIMARY KEY (user_id, id, package_key));\nCREATE TABLE table_study_group_toefl_junior_info1 (user_id TEXT PRIMARY KEY ,today_rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_toefl_junior_info2 (user_id TEXT PRIMARY KEY ,today_rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_toefl_junior_info3 (user_id TEXT PRIMARY KEY ,today_rank INTEGER DEFAULT 0,duration INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_toefl_junior_local_info1 (user_id TEXT PRIMARY KEY ,sort_order INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_toefl_junior_local_info2 (user_id TEXT PRIMARY KEY ,sort_order INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_toefl_junior_local_info3 (user_id TEXT PRIMARY KEY ,sort_order INTEGER DEFAULT 0,expand_info TEXT DEFAULT '');\nCREATE TABLE table_study_group_module_version (module TEXT PRIMARY KEY,module_version TEXT DEFAULT '',expand_info TEXT DEFAULT '');"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001689142645268/data/database/entrance-exam-sprint.db",
+      "file": "entrance-exam-sprint.db",
+      "size_bytes": 73728,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 14 21:04",
+      "md5": "a1f57931242507e56bd03a060d50fcf3",
+      "sha256": "8f463792a94d961e0df9d74d130b74f80fa23ec12fdf153e1dba8650d4d7f000",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 18,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 5,
+        "index": 5,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_book",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_book_download",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_db_info",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_last_used_book",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_study_record",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_db_info (id TEXT PRIMARY KEY,info TEXT);\nCREATE TABLE table_book (book_key              TEXT PRIMARY KEY       ,book_name             TEXT                   ,book_version          TEXT                   ,book_cover            TEXT                   ,introduction          TEXT                   ,subject               TEXT                   ,subject_name          TEXT                   ,school_section        TEXT                   ,school_section_name   TEXT                   ,grade                 TEXT                   ,grade_name            TEXT                   ,book_type             TEXT                   ,book_type_name        TEXT                   ,file_url              TEXT                   ,file_md5              TEXT                   ,file_size             INTEGER DEFAULT 0      ,file_pwd_type         TEXT                   ,file_pwd              TEXT                   ,book_order            INTEGER DEFAULT 0      ,volume                TEXT                   ,sync_state            INTEGER DEFAULT 0       );\nCREATE TABLE table_book_download (book_key              TEXT PRIMARY KEY       ,download_file_url     TEXT                   ,download_file_md5     TEXT                   ,download_file_size    INTEGER DEFAULT 0      ,download_file_pwd_type  TEXT                 ,download_file_pwd     TEXT                   ,download_state        INTEGER DEFAULT 0      ,download_time         INTEGER DEFAULT 0       );\nCREATE TABLE table_last_used_book (book_key              TEXT                  ,subject               TEXT PRIMARY KEY       );\nCREATE TABLE table_study_record (book_key              TEXT PRIMARY KEY       ,study_record          TEXT                   );"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8080232418330628/data/database/listening.db",
+      "file": "listening.db",
+      "size_bytes": 409600,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 16 10:53",
+      "md5": "5a38503713b770f356fef380b31fbd25",
+      "sha256": "ab1052075ca8b51d324c0660a2dde8179e28837b7647c4d0138cdb60df396d0b",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 100,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 40,
+        "index": 40,
+        "view": 6,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_album_media_sort_temp",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_book_product_info_relation",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_book_product_information",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_book_product_paid_information",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_book_product_paid_relation",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_downloaded_album_media_sort_temp",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_downloaded_album_media_sort_temp_by_download_time",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_downloaded_media_list_sort_temp",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_downloaded_media_list_sort_temp_by_download_time",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_downloaded_media_sort_temp",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_downloaded_media_sort_temp_by_download_time",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_favorite_book",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_favorite_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_favorite_sync_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_grade_schoolsection",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_import_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_import_media_sort_temp",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_book_achievements",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_category",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_listen_category_albums",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_category_association",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_category_info",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_listen_data_order",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_listen_db_info",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_listen_home_module",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_home_module_card",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_module_card_category_association",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_school_section_column",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_subject",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_tag",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_listen_third_source_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_third_source_media",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_listen_yun_podcast_category_info",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_media_download_list",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_readbook",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_recently_play_history_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_recently_play_media_of_album",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_textbook_section_ex",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_listen_db_info (id TEXT PRIMARY KEY,info TEXT);\nCREATE TABLE table_listen_category (create_time         INTEGER               ,update_time         INTEGER               ,product             TEXT                  ,source              TEXT                  ,category_key        TEXT PRIMARY KEY      ,name                TEXT                  ,type                TEXT                  ,category_count      INTEGER               ,book_count          INTEGER               ,play_count          INTEGER               ,image_url           TEXT                  ,image_file          TEXT                  ,min_version         TEXT                  ,max_version         TEXT                  ,rank                INTEGER               ,status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,version             TEXT DEFAULT ''       , content_type TEXT DEFAULT '', subject TEXT DEFAULT '', subtitle TEXT DEFAULT '', pen_image TEXT DEFAULT '');\nCREATE TABLE table_listen_category_association (parent_cat_type     TEXT                  ,parent_cat_key      TEXT                  ,association_cat_key TEXT                  ,status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,CONSTRAINT parent_cat_type_cate_key_association PRIMARY KEY (parent_cat_type, parent_cat_key, association_cat_key));\nCREATE TABLE table_listen_album (create_time         INTEGER               ,update_time         INTEGER               , album_unique_key    TEXT                  ,product             TEXT                  ,source_data_type    TEXT                  ,source              TEXT                  ,grade               TEXT                  ,subject             TEXT                  ,first_cat_key       TEXT                  ,second_cat_key      TEXT                  ,name                TEXT                  ,description         TEXT                  ,level               TEXT                  ,album_key           TEXT                  ,album_media_dir     TEXT                  ,data_structure_type TEXT                  ,source_album_key    TEXT                  ,source_name         TEXT                  ,origin_cat_key      TEXT                  ,origin_cat_name     TEXT                  ,origin_cat_type     TEXT                  ,image_url           TEXT                  ,image_file          TEXT                  ,need_pay            INTEGER               ,track_count         INTEGER               ,play_count          INTEGER               ,sub_count           INTEGER               ,sub_layout          TEXT                  , status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,version             TEXT DEFAULT ''       ,official_authorization INTEGER DEFAULT 0  ,other_authorization_image TEXT DEFAULT '' , CONSTRAINT source_album_key_ PRIMARY KEY (source, album_key));\nCREATE TABLE table_listen_media (source_data_type   TEXT                ,source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_type         TEXT DEFAULT ''     ,media_title        TEXT DEFAULT ''     ,media_description  TEXT DEFAULT ''     ,media_image_url    TEXT DEFAULT ''     ,media_image_file   TEXT DEFAULT ''     ,media_url          TEXT DEFAULT ''     ,media_file_dir     TEXT DEFAULT ''     ,media_file         TEXT DEFAULT ''     ,media_lrc_type     TEXT DEFAULT ''     ,media_lrc_url      TEXT DEFAULT ''     ,media_lrc_file     TEXT DEFAULT ''     , media_duration     INTEGER DEFAULT 0   ,media_file_size    INTEGER DEFAULT 0   ,download_state     TINYINT DEFAULT 0   ,download_time      INTEGER DEFAULT 0   ,lrc_download_state TINYINT DEFAULT 0   ,lrc_download_time  INTEGER DEFAULT 0   ,sync_state         INTEGER DEFAULT 0   ,CONSTRAINT source_album_key_media_source_media_id_key PRIMARY KEY (source, album_key, media_source, media_id_key));\nCREATE TABLE table_listen_tag (create_time         INTEGER            ,update_time         INTEGER            ,tag_type            TEXT               ,tag_name            TEXT               ,tag_key             TEXT               ,origin_type         TEXT               ,origin_key          TEXT               ,status              INTEGER            ,sync_state          INTEGER DEFAULT 0  ,CONSTRAINT tag_type_tag_key_rigin_type_origin_key PRIMARY KEY (tag_type, tag_key, origin_type, origin_key));\nCREATE TABLE table_import_media (id TEXT PRIMARY KEY,type TEXT DEFAULT '',name TEXT DEFAULT '',dir_id TEXT DEFAULT '',path TEXT DEFAULT '',timestamp INTEGER DEFAULT 0,album_key TEXT DEFAULT '',media_id_key TEXT DEFAULT '',audio_name  TEXT DEFAULT '',media_source  TEXT DEFAULT '',media_type TEXT DEFAULT '',media_title TEXT DEFAULT ''     ,media_description TEXT DEFAULT '',media_image_url   TEXT DEFAULT '',media_image_file  TEXT DEFAULT '',media_url   TEXT DEFAULT '',media_file_dir    TEXT DEFAULT '',media_file  TEXT DEFAULT '',media_lrc_type TEXT DEFAULT '',media_lrc_url  TEXT DEFAULT '',media_lrc_file TEXT DEFAULT '',media_file_size INTEGER DEFAULT 0,media_duration INTEGER DEFAULT 0,download_state TINYINT DEFAULT 0,download_time    INTEGER DEFAULT 0   ,lrc_download_state TINYINT DEFAULT 0 ,lrc_download_time  INTEGER DEFAULT 0 ,album_in_medias INTEGER DEFAULT 0,tmp_int_1 INTEGER DEFAULT 0,tmp_int_2 INTEGER DEFAULT 0,tmp_int_3 INTEGER DEFAULT 0,tmp_int_4 INTEGER DEFAULT 0,tmp_str_1 TEXT DEFAULT '',tmp_str_2 TEXT DEFAULT '',tmp_str_3 TEXT DEFAULT '',tmp_str_4 TEXT DEFAULT '');\nCREATE TABLE table_grade_schoolsection (create_time         INTEGER               ,update_time         INTEGER               ,product             TEXT                  ,grade_name          TEXT                  ,grade_key           TEXT                  ,school_section      TEXT                  ,image_url           TEXT                  ,image_file          TEXT                  ,status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,CONSTRAINT grade_key_school_section PRIMARY KEY (grade_key, school_section));\nCREATE TABLE table_listen_subject (label               TEXT                  ,value               TEXT                  ,sync_state          INTEGER DEFAULT 0     ,CONSTRAINT table_listen_subject PRIMARY KEY (label, value));\nCREATE TABLE table_listen_school_section_column (first_category_source            TEXT                  ,first_category_key               TEXT                  ,label                            TEXT                  ,value                            TEXT                  ,sync_state                       INTEGER DEFAULT 0     ,CONSTRAINT table_listen_subject PRIMARY KEY (first_category_key, label, value));\nCREATE TABLE table_textbook_section_ex (source             TEXT                   ,book_key           TEXT                   ,unit_key           TEXT                   ,unit_name          TEXT                   ,unit_order         INTEGER DEFAULT 0      ,part_key           TEXT                   ,part_name          TEXT                   ,part_order         INTEGER DEFAULT 0      ,section_type       TEXT                   ,section_key        TEXT                   ,section_name       TEXT                   ,section_order      INTEGER DEFAULT 0      ,unit_part_order    INTEGER DEFAULT 0      ,unit_section_order INTEGER DEFAULT 0      ,part_section_order INTEGER DEFAULT 0      ,media_source       TEXT DEFAULT ''        ,media_id_key       TEXT DEFAULT ''        ,status             INTEGER                ,sync_state         INTEGER DEFAULT 0      ,CONSTRAINT source_book_key_section_key PRIMARY KEY (source, book_key, section_key));\nCREATE TABLE table_book_product_information (source                                      TEXT                ,book_key                                    TEXT                ,book_name                                   TEXT                ,product_key                                 TEXT                ,product_name                                TEXT                ,product_source_key                          TEXT                ,valid_time_type                             TEXT                ,update_time                                 INTEGER             ,price                                       INTEGER             ,price_msg                                   TEXT                ,has_promotion_price                         INTEGER DEFAULT 0   ,promotion_price                             INTEGER DEFAULT -1  ,promotion_price_msg                         TEXT                ,promotion_msg                               TEXT                ,promotion_start_time                        INTEGER             ,promotion_end_time                          INTEGER             ,serial                                      TEXT                ,production_line_key                         TEXT                ,level                                       TEXT                ,create_time                                 TEXT                ,publisher_name                              TEXT                ,id                                          TEXT                ,publisher_key                               TEXT                ,subject_key                                 TEXT                ,introduction                                TEXT                ,key                                         TEXT                ,book_type                                   TEXT                ,status                                      INTEGER DEFAULT 1   ,subject_name                                TEXT                ,all_level_product_key                       TEXT                ,all_level_book_key                          TEXT                ,book_key_list                               TEXT                ,syn_status                                  INTEGER             ,n_tmp_1                                     INTEGER             ,n_tmp_2                                     INTEGER             ,n_tmp_3                                     INTEGER             ,n_tmp_4                                     INTEGER             ,n_tmp_5                                     INTEGER             ,str_tmp_1                                   TEXT                ,str_tmp_2                                   TEXT                ,str_tmp_3                                   TEXT                ,str_tmp_4                                   TEXT                ,str_tmp_5                                   TEXT                ,CONSTRAINT source_book_key PRIMARY KEY (source, book_key));\nCREATE TABLE table_book_product_info_relation (source                                      TEXT                ,single_level_book_key                       TEXT                ,single_level_product_key                    TEXT                ,all_level_book_key                          TEXT                ,all_level_product_key                       TEXT                ,syn_status                                  INTEGER             ,n_tmp_1                                     INTEGER             ,n_tmp_2                                     INTEGER             ,n_tmp_3                                     INTEGER             ,n_tmp_4                                     INTEGER             ,n_tmp_5                                     INTEGER             ,str_tmp_1                                   TEXT                ,str_tmp_2                                   TEXT                ,str_tmp_3                                   TEXT                ,str_tmp_4                                   TEXT                ,str_tmp_5                                   TEXT                ,CONSTRAINT source_book_key PRIMARY KEY (source, single_level_book_key, all_level_book_key));\nCREATE TABLE table_book_product_paid_information (source                          TEXT                ,book_key                        TEXT                ,user_id                         TEXT                ,product_key                     TEXT                ,expire_time                     INTEGER             ,expire_time_str                 TEXT                ,price                           INTEGER             ,product_source_key              TEXT                ,serial                          TEXT                ,all_level_book_key              TEXT                ,all_level_product_key           TEXT                ,book_key_list                   TEXT                ,syn_status                      INTEGER             ,n_tmp_1                         INTEGER             ,n_tmp_2                         INTEGER             ,n_tmp_3                         INTEGER             ,n_tmp_4                         INTEGER             ,n_tmp_5                         INTEGER             ,str_tmp_1                       TEXT                ,str_tmp_2                       TEXT                ,str_tmp_3                       TEXT                ,str_tmp_4                       TEXT                ,str_tmp_5                       TEXT                ,CONSTRAINT source_book_key_user_id PRIMARY KEY (source, book_key, user_id));\nCREATE TABLE table_book_product_paid_relation (source                                      TEXT                ,single_level_book_key                       TEXT                ,single_level_product_key                    TEXT                ,all_level_book_key                          TEXT                ,all_level_product_key                       TEXT                ,user_id                                     TEXT                ,syn_status                                  INTEGER             ,n_tmp_1                                     INTEGER             ,n_tmp_2                                     INTEGER             ,n_tmp_3                                     INTEGER             ,n_tmp_4                                     INTEGER             ,n_tmp_5                                     INTEGER             ,str_tmp_1                                   TEXT                ,str_tmp_2                                   TEXT                ,str_tmp_3                                   TEXT                ,str_tmp_4                                   TEXT                ,str_tmp_5                                   TEXT                ,CONSTRAINT source_book_key PRIMARY KEY (source, user_id, single_level_book_key, all_level_book_key));\nCREATE TABLE table_downloaded_media_sort_temp_by_download_time (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT album_unique_key_media_unique_key_sort_way PRIMARY KEY (album_unique_key, media_unique_key, sort_way));\nCREATE TABLE table_downloaded_album_media_sort_temp_by_download_time (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT album_unique_key_media_unique_key_sort_way PRIMARY KEY (album_unique_key, media_unique_key, sort_way));\nCREATE TABLE table_downloaded_media_list_sort_temp_by_download_time (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT album_unique_key_media_unique_key_sort_way PRIMARY KEY (album_unique_key, media_unique_key, sort_way));\nCREATE TABLE table_downloaded_media_sort_temp (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT album_unique_key_media_unique_key_sort_way PRIMARY KEY (album_unique_key, media_unique_key, sort_way));\nCREATE TABLE table_downloaded_album_media_sort_temp (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT album_unique_key_media_unique_key_sort_way PRIMARY KEY (album_unique_key, media_unique_key, sort_way));\nCREATE TABLE table_downloaded_media_list_sort_temp (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT album_unique_key_media_unique_key_sort_way PRIMARY KEY (album_unique_key, media_unique_key, sort_way));\nCREATE TABLE table_album_media_sort_temp (source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT source_album_key_media_source_media_id_key_sort_way PRIMARY KEY (source, album_key, media_source, media_id_key, sort_way));\nCREATE TABLE table_import_media_sort_temp (dir_id             TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_order        INTEGER DEFAULT 0   ,sort_way           TEXT DEFAULT ''     ,CONSTRAINT dir_id_media_source_media_id_key_sort_way PRIMARY KEY (dir_id, media_source, media_id_key, sort_way));\nCREATE TABLE table_readbook (source             TEXT                   ,album_key          TEXT                   ,book_key           TEXT                   ,publisher_key      TEXT                   ,level              TEXT                   ,image_url          TEXT                   ,image_file         TEXT                   ,third_mall_url     TEXT                   ,third_mall_file    TEXT                   ,book_name          TEXT                   ,book_alias_name    TEXT                   ,intro              TEXT                   ,word_number        INTEGER DEFAULT 0      ,need_pay           INTEGER DEFAULT 0      ,book_order         INTEGER DEFAULT 0      ,version            TEXT DEFAULT ''        ,status             INTEGER                ,sync_state         INTEGER DEFAULT 0      ,CONSTRAINT source_album_key_book_key PRIMARY KEY (source, album_key, book_key));\nCREATE TABLE table_listen_category_info (category_key        TEXT PRIMARY KEY      ,source_data_type    TEXT                  ,subtitle            TEXT                  ,description         TEXT                  ,jump_category       TEXT                  ,jump_min_version    TEXT                  ,jump_max_version    TEXT                  ,jump_path           TEXT                  ,jump_params         TEXT                  ,sync_state          INTEGER DEFAULT 0     );\nCREATE TABLE table_listen_category_albums (first_cat_key       TEXT                   ,second_cat_key      TEXT                   ,album_unique_key    TEXT                   ,source              TEXT                   ,album_key           TEXT                   ,grade               TEXT                  ,sync_state          INTEGER DEFAULT 0      ,CONSTRAINT category_key_album_unique_key PRIMARY KEY (first_cat_key, second_cat_key, album_unique_key));\nCREATE TABLE table_favorite_media (user_id          TEXT ,media_unique_key TEXT ,album_unique_key TEXT ,source_data_type TEXT ,source           TEXT ,album_key        TEXT ,media_source     TEXT ,media_id_key     TEXT ,media_title      TEXT ,media_url        TEXT ,status           INTEGER DEFAULT 0 ,data_time        INTEGER DEFAULT 0 ,sync_state       TINYINT DEFAULT 0 ,CONSTRAINT user_id_media_unique_key PRIMARY KEY (user_id, media_unique_key));\nCREATE TABLE table_favorite_book (user_id          TEXT ,album_unique_key TEXT ,source_data_type TEXT ,source           TEXT ,album_key        TEXT ,name             TEXT ,image_url        TEXT ,status           INTEGER DEFAULT 0 ,data_time        INTEGER DEFAULT 0 ,sync_state       TINYINT DEFAULT 0 ,CONSTRAINT user_id_album_unique_key PRIMARY KEY (user_id, album_unique_key));\nCREATE TABLE table_favorite_sync_info ( user_id TEXT,sync_item TEXT,sync_timestamp INTEGER DEFAULT 0,CONSTRAINT user_id_item PRIMARY KEY (user_id, sync_item) );\nCREATE TABLE table_listen_home_module (id                  INTEGER               ,product             TEXT                  ,source              TEXT                  ,module_key          TEXT PRIMARY KEY      ,module_order        INTEGER DEFAULT 0     ,module_title        TEXT                  ,module_subtitle     TEXT                  ,module_type         TEXT                  ,module_image_url    TEXT                  ,module_image_file   TEXT                  ,module_rank         INTEGER               ,module_layout       TEXT                  ,module_need_jump    INTEGER DEFAULT 0     ,module_data_type    TEXT                  , jump_category       TEXT                  ,jump_min_version    TEXT                  ,jump_max_version    TEXT                  ,jump_path           TEXT                  ,jump_params         TEXT                  , category_count      INTEGER DEFAULT 0     , status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,version             TEXT DEFAULT ''       );\nCREATE TABLE table_listen_home_module_card (id                  INTEGER               ,module_key          TEXT                  ,module_order        INTEGER DEFAULT 0     ,card_key            TEXT PRIMARY KEY      ,card_order          INTEGER DEFAULT 0     ,card_type           TEXT                  ,card_title          TEXT                  ,card_subtitle       TEXT                  ,card_rank           INTEGER               ,card_image_url      TEXT                  ,card_image_file     TEXT                  ,card_data_type      TEXT                  , jump_category       TEXT                  ,jump_min_version    TEXT                  ,jump_max_version    TEXT                  ,jump_path           TEXT                  ,jump_params         TEXT                  , album_unique_key    TEXT                  ,product             TEXT                  ,source_data_type    TEXT                  ,source              TEXT                  ,grade               TEXT                  ,subject             TEXT                  ,first_cat_key       TEXT                  ,second_cat_key      TEXT                  ,name                TEXT                  ,description         TEXT                  ,level               TEXT                  ,album_key           TEXT                  ,album_media_dir     TEXT                  ,data_structure_type TEXT                  ,source_album_key    TEXT                  ,source_name         TEXT                  ,origin_cat_key      TEXT                  ,origin_cat_name     TEXT                  ,origin_cat_type     TEXT                  ,image_url           TEXT                  ,image_file          TEXT                  ,need_pay            INTEGER               ,track_count         INTEGER               ,play_count          INTEGER               ,sub_count           INTEGER               ,sub_layout          TEXT                  , status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,version             TEXT DEFAULT ''       );\nCREATE TABLE table_listen_module_card_category_association (parent_type          TEXT                    ,parent_key           TEXT                    ,association_type     TEXT                    ,association_key      TEXT                    ,grade                TEXT                    ,school_section       TEXT                    ,status               INTEGER DEFAULT 0       ,sync_state           INTEGER DEFAULT 0       ,CONSTRAINT parent_type_key_association_type_key_school_section_grade PRIMARY KEY (parent_type, parent_key, association_type, association_key, school_section, grade));\nCREATE TABLE table_media_download_list (media_unique_key   TEXT PRIMARY KEY    ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_title        TEXT DEFAULT ''     ,media_info         TEXT DEFAULT ''     ,download_state     TINYINT DEFAULT 0   ,download_time      INTEGER DEFAULT 0   ,task_id            TEXT                ,task_create_time   INTEGER             ,task_start_time    INTEGER             ,task_retry_count   INTEGER DEFAULT 0   );\nCREATE TABLE table_listen_yun_podcast_category_info (source              TEXT                  ,page_code           TEXT                  ,block_code          TEXT PRIMARY KEY      ,block_name          TEXT                  ,block_resource_num  INTEGER DEFAULT 0     ,sync_state          INTEGER DEFAULT 0     );\nCREATE VIEW table_listen_category_view AS SELECT t1.rowid AS rowid,  t1.* ,  t2.source_data_type , t2.subtitle ,  t2.description ,  t2.jump_category ,  t2.jump_min_version ,  t2.jump_max_version ,  t2.jump_path ,  t2.jump_params  FROM table_listen_category t1, table_listen_category_info t2  WHERE t1.category_key = t2.category_key\n/* table_listen_category_view(rowid,create_time,update_time,product,source,category_key,name,type,category_count,book_count,play_count,image_url,image_file,min_version,max_version,rank,status,sync_state,version,content_type,subject,subtitle,pen_image,source_data_type,\"subtitle:1\",description,jump_category,jump_min_version,jump_max_version,jump_path,jump_params) */;\nCREATE TABLE table_listen_data_order (target_unique_id    TEXT PRIMARY KEY      ,target_type         TEXT                  ,target_key          TEXT                  ,target_order        INTEGER               ,filter_parent_type         TEXT                  ,filter_parent_key          TEXT                  ,filter_subject             TEXT                  ,filter_grade_key           TEXT                  ,filter_school_section      TEXT                  ,sync_state          INTEGER DEFAULT 0      );\nCREATE TABLE table_listen_book_achievements (unique_id                TEXT PRIMARY KEY      ,album_unique_key         TEXT                  ,source                   TEXT                  ,album_key                TEXT                  ,media_unique_key         TEXT                  ,media_source             TEXT                  ,media_id_key             TEXT                  );\nCREATE TABLE table_listen_third_source_album (source_id           INTEGER               ,create_time         INTEGER               ,update_time         INTEGER               ,album_unique_key    TEXT                  ,product             TEXT                  ,source_data_type    TEXT                  ,source              TEXT                  ,grade               TEXT                  ,subject             TEXT                  ,first_cat_key       TEXT                  ,second_cat_key      TEXT                  ,name                TEXT                  ,description         TEXT                  ,level               TEXT                  ,album_key           TEXT                  ,album_media_dir     TEXT                  ,data_structure_type TEXT                  ,source_album_key    TEXT                  ,source_name         TEXT                  ,origin_cat_key      TEXT                  ,origin_cat_name     TEXT                  ,origin_cat_type     TEXT                  ,image_url           TEXT                  ,image_file          TEXT                  ,need_pay            INTEGER               ,track_count         INTEGER               ,play_count          INTEGER               ,sub_count           INTEGER               ,sub_layout          TEXT                  ,status              INTEGER               ,sync_state          INTEGER DEFAULT 0     ,version             TEXT DEFAULT ''       ,CONSTRAINT source_album_key_ PRIMARY KEY (source, album_key));\nCREATE TABLE table_listen_third_source_media (source_data_type   TEXT                ,source             TEXT                ,album_key          TEXT                ,album_unique_key   TEXT                ,media_unique_key   TEXT                ,media_source       TEXT DEFAULT ''     ,media_id_key       TEXT DEFAULT ''     ,media_type         TEXT DEFAULT ''     ,media_title        TEXT DEFAULT ''     ,media_description  TEXT DEFAULT ''     ,media_image_url    TEXT DEFAULT ''     ,media_image_file   TEXT DEFAULT ''     ,media_url          TEXT DEFAULT ''     ,media_file_dir     TEXT DEFAULT ''     ,media_file         TEXT DEFAULT ''     ,media_lrc_type     TEXT DEFAULT ''     ,media_lrc_url      TEXT DEFAULT ''     ,media_lrc_file     TEXT DEFAULT ''     , media_duration     INTEGER DEFAULT 0   ,media_file_size    INTEGER DEFAULT 0   ,download_state     TINYINT DEFAULT 0   ,download_time      INTEGER DEFAULT 0   ,lrc_download_state TINYINT DEFAULT 0   ,lrc_download_time  INTEGER DEFAULT 0   ,sync_state         INTEGER DEFAULT 0   ,CONSTRAINT source_album_key_media_source_media_id_key PRIMARY KEY (source, album_key, media_source, media_id_key));\nCREATE TABLE table_recently_play_history_record (id                         TEXT PRIMARY KEY  ,list_name                  TEXT DEFAULT ''   ,source                     TEXT DEFAULT ''   ,album_key                  TEXT DEFAULT ''   ,album_unique_key           TEXT DEFAULT ''   ,media_source               TEXT DEFAULT ''   ,media_id_key               TEXT DEFAULT ''   ,media_unique_key           TEXT DEFAULT ''   ,media_play_pos             INTEGER DEFAULT 0 ,play_time                  INTEGER DEFAULT 0 ,record_info                TEXT DEFAULT ''   ,expand_info                TEXT DEFAULT ''    );\nCREATE TABLE table_recently_play_media_of_album (id                         TEXT PRIMARY KEY  ,list_name                  TEXT DEFAULT ''   ,source                     TEXT DEFAULT ''   ,album_key                  TEXT DEFAULT ''   ,album_unique_key           TEXT DEFAULT ''   ,media_source               TEXT DEFAULT ''   ,media_id_key               TEXT DEFAULT ''   ,media_unique_key           TEXT DEFAULT ''   ,media_play_pos             INTEGER DEFAULT 0 ,play_time                  INTEGER DEFAULT 0 ,record_info                TEXT DEFAULT ''   ,expand_info                TEXT DEFAULT ''    );\nCREATE VIEW table_listen_album_view AS SELECT rowid AS rowid, *,  (SELECT COUNT(*) FROM table_listen_media WHERE source=t1.source  AND album_key=t1.album_key AND sync_state='1') AS media_cnt,  (SELECT COUNT(*) FROM table_listen_media WHERE source=t1.source  AND album_key=t1.album_key AND download_state='1' AND sync_state='1') AS media_downloaded_cnt  FROM table_listen_album t1\n/* table_listen_album_view(rowid,create_time,update_time,album_unique_key,product,source_data_type,source,grade,subject,first_cat_key,second_cat_key,name,description,level,album_key,album_media_dir,data_structure_type,source_album_key,source_name,origin_cat_key,origin_cat_name,origin_cat_type,image_url,image_file,need_pay,track_count,play_count,sub_count,sub_layout,status,sync_state,version,official_authorization,other_authorization_image,media_cnt,media_downloaded_cnt) */;\nCREATE VIEW table_textbook_section_view AS SELECT t1.rowid AS rowid,  t1.* ,  t2.source_data_type ,  t2.album_key ,  t2.media_source ,  t2.album_unique_key ,  t2.media_unique_key,  t2.media_id_key ,  t2.media_type ,  t2.media_title ,  t2.media_description ,  t2.media_image_url ,  t2.media_image_file ,  t2.media_url ,  t2.media_file_dir ,  t2.media_file ,  t2.media_lrc_type ,  t2.media_lrc_url ,  t2.media_lrc_file ,  t2.media_duration ,  t2.media_file_size ,  t2.download_state ,  t2.download_time ,  t2.lrc_download_state ,  t2.lrc_download_time     FROM table_textbook_section_ex t1 , table_listen_media t2  WHERE t1.source=t2.source  AND t1.book_key=t2.album_key  AND t1.media_source=t2.media_source  AND t1.media_id_key=t2.media_id_key\n/* table_textbook_section_view(rowid,source,book_key,unit_key,unit_name,unit_order,part_key,part_name,part_order,section_type,section_key,section_name,section_order,unit_part_order,unit_section_order,part_section_order,media_source,media_id_key,status,sync_state,source_data_type,album_key,\"media_source:1\",album_unique_key,media_unique_key,\"media_id_key:1\",media_type,media_title,media_description,media_image_url,media_image_file,media_url,media_file_dir,media_file,media_lrc_type,media_lrc_url,media_lrc_file,media_duration,media_file_size,download_state,download_time,lrc_download_state,lrc_download_time) */;\nCREATE VIEW table_listen_downloaded_album_view AS SELECT     t1.rowid AS rowid,      max_download_time.download_time AS download_time,     t1.* FROM     table_listen_album t1 INNER JOIN (     SELECT         album_unique_key,         MAX(download_time) AS download_time     FROM         table_listen_media     WHERE         download_state = '1'     GROUP BY         album_unique_key ) max_download_time ON t1.album_unique_key = max_download_time.album_unique_key\n/* table_listen_downloaded_album_view(rowid,download_time,create_time,update_time,album_unique_key,product,source_data_type,source,grade,subject,first_cat_key,second_cat_key,name,description,level,album_key,album_media_dir,data_structure_type,source_album_key,source_name,origin_cat_key,origin_cat_name,origin_cat_type,image_url,image_file,need_pay,track_count,play_count,sub_count,sub_layout,status,sync_state,version,official_authorization,other_authorization_image) */;\nCREATE VIEW table_listen_downloaded_media_view AS SELECT rowid, * FROM table_listen_media WHERE download_state='1'\n/* table_listen_downloaded_media_view(rowid,source_data_type,source,album_key,album_unique_key,media_unique_key,media_source,media_id_key,media_type,media_title,media_description,media_image_url,media_image_file,media_url,media_file_dir,media_file,media_lrc_type,media_lrc_url,media_lrc_file,media_duration,media_file_size,download_state,download_time,lrc_download_state,lrc_download_time,sync_state) */;\nCREATE VIEW table_listen_third_source_album_view AS SELECT rowid AS rowid, *,  (SELECT COUNT(*) FROM table_listen_third_source_media WHERE source=t1.source  AND album_key=t1.album_key) AS media_cnt  FROM table_listen_third_source_album t1\n/* table_listen_third_source_album_view(rowid,source_id,create_time,update_time,album_unique_key,product,source_data_type,source,grade,subject,first_cat_key,second_cat_key,name,description,level,album_key,album_media_dir,data_structure_type,source_album_key,source_name,origin_cat_key,origin_cat_name,origin_cat_type,image_url,image_file,need_pay,track_count,play_count,sub_count,sub_layout,status,sync_state,version,media_cnt) */;"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8080272425914438/data/database/dicts.db",
+      "file": "dicts.db",
+      "size_bytes": 12288,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Nov 27 19:35",
+      "md5": "126cfa24c4d854c212e3a05e8b47b72e",
+      "sha256": "36cf11e9e3f7a7b7eaa554e7b0629996fedf514b642871d746cd33c85b3db2d7",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 3,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 1,
+        "index": 1,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_dicts",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_dicts(size INT,wordNumber INT,updateTimestamp BIGINT,key TEXT,type TEXT,version TEXT,grade TEXT,path TEXT,md5 TEXT,url TEXT,coverUrl TEXT,fileName TEXT,title TEXT,subject TEXT,description TEXT,primary key (key));"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001660789649766/data/ChineseBook/database/chinese_book.db",
+      "file": "chinese_book.db",
+      "size_bytes": 53248,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 5 10:03",
+      "md5": "d63e1962db20b4805f8305846adddb59",
+      "sha256": "b19a513a8205bb50248895394a2fc38cd061c098e6b6c3a0523a4a23347de7a8",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 13,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 6,
+        "index": 6,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_block",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_book",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_grade",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_score",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_state",
+          "rows_magnitude": "1-9"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_grade(id TEXT PRIMARY KEY,grade TEXT,grade_msg TEXT,volume TEXT );\nCREATE TABLE table_block(id TEXT PRIMARY KEY,book TEXT,title TEXT,duration INTEGER,local_file TEXT,lrc_file TEXT,page INTEGER,unit_order INTEGER,unit_title TEXT,is_stored TINYINT DEFAULT 0,is_sentence TINYINT DEFAULT 0,quote_block TEXT,sync_state TINYINT DEFAULT 0,timestamp INTEGER,book_page_str TEXT,section_order INTEGER,part_key TEXT,part_order INTEGER,part_name TEXT,unit_key TEXT,audio_name TEXT, entrance_exam_sprint TEXT DEFAULT '');\nCREATE TABLE table_book(id TEXT PRIMARY KEY,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,activation_code TEXT,expiration INTEGER, bought TINYINT DEFAULT 0,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,create_timestamp INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER DEFAULT 0,rebuy_reminded TINYINT DEFAULT 0 ,price INTEGER DEFAULT 0 ,free_introduction TEXT,pay_introduction TEXT,after_pay_introduction TEXT,audio_avaliable TINYINT DEFAULT 0,update_timestamp INTEGER DEFAULT 0, pack_mdfive TEXT, book_source INTEGER);\nCREATE TABLE table_state(id TEXT PRIMARY KEY,state TINYINT DEFAULT 0,timestamp INTEGER );\nCREATE TABLE table_record(id TEXT PRIMARY KEY,title TEXT,size INTEGER DEFAULT 0,local_file TEXT,timestamp INTEGER,part_key TEXT,seq INTEGER );\nCREATE TABLE table_score(title TEXT,part TEXT,unit_id TEXT,book_id TEXT,module INTEGER,score INTEGER,result_content TEXT,create_timestamp INTEGER,update_timestamp INTEGER,primary key (title, part, unit_id, book_id, module));"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001679380845889/data/Dictation/database/dictation.db",
+      "file": "dictation.db",
+      "size_bytes": 356352,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 5 10:03",
+      "md5": "12ebc09b96da8a8997f9373603565f26",
+      "sha256": "d84894ca5364e0f0935f428cd6be3ef5374fa32f3c1f3cb19277dee02b7e4787",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 87,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 5,
+        "index": 5,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_book",
+          "rows_magnitude": "100-999"
+        },
+        {
+          "name": "table_db_info",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_exercise_history_record",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_local_book",
+          "rows_magnitude": "1-9"
+        },
+        {
+          "name": "table_unit_complete",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_db_info(id TEXT PRIMARY KEY,info TEXT);\nCREATE TABLE table_book(id TEXT PRIMARY KEY,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,book_key TEXT,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,create_timestamp INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER,audio_avaliable  TINYINT DEFAULT 0,update_timestamp INTEGER DEFAULT 0,zip_md5 TEXT,offline TINYINT DEFAULT 0);\nCREATE TABLE table_local_book(id TEXT PRIMARY KEY,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,book_key TEXT,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,create_timestamp INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER,audio_avaliable  TINYINT DEFAULT 0,update_timestamp INTEGER DEFAULT 0,zip_md5 TEXT,offline TINYINT DEFAULT 0);\nCREATE TABLE table_exercise_history_record(id TEXT PRIMARY KEY,grade TEXT,title TEXT,subject TEXT,publisher TEXT,book_key TEXT,unit_key TEXT,unit_title TEXT,part_key TEXT,pack_url TEXT ,local_result_file TEXT,local_result_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,correct_rate INTEGER DEFAULT -1,word_count INTEGER DEFAULT 0,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,create_timestamp INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER,audio_avaliable  TINYINT DEFAULT 0,update_timestamp INTEGER DEFAULT 0,zip_md5 TEXT,offline TINYINT DEFAULT 0);\nCREATE TABLE table_unit_complete(id TEXT,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,book_key TEXT,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,create_timestamp INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER,audio_avaliable  TINYINT DEFAULT 0,update_timestamp INTEGER DEFAULT 0,zip_md5 TEXT,offline TINYINT DEFAULT 0,unit_key TEXT,unit_title TEXT,part_key TEXT,CONSTRAINT id_item PRIMARY KEY (id, unit_key, part_key));"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001732611320145/data/NewTextBook/database/newtextbook.db",
+      "file": "newtextbook.db",
+      "size_bytes": 163840,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Nov 27 21:16",
+      "md5": "20bc6bb525e703d5d6d1c5b945ba3cab",
+      "sha256": "6d66969cb31c81b6ca239444f2f2bb300458ba796c1d9fcf59d100d62d1790da",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 40,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 6,
+        "index": 5,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_block",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_book",
+          "rows_magnitude": "100-999"
+        },
+        {
+          "name": "table_grade",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_last_listen",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_score",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_state",
+          "rows_magnitude": "1-9"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_grade(id TEXT PRIMARY KEY,stage TEXT,stage_msg TEXT,grade TEXT,grade_msg TEXT,volume TEXT,volume_msg TEXT,sync_state TINYINT DEFAULT 1,timestamp INTEGER );\nCREATE TABLE table_block(id TEXT PRIMARY KEY,book TEXT,title TEXT,duration INTEGER,local_file TEXT,lrc_file TEXT,page INTEGER,unit_order INTEGER,unit_title TEXT,is_stored TINYINT DEFAULT 0,is_sentence TINYINT DEFAULT 0,quote_block TEXT,sync_state TINYINT DEFAULT 0,timestamp INTEGER , entrance_exam_sprint TEXT DEFAULT '');\nCREATE TABLE table_book(id TEXT PRIMARY KEY,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,activation_code TEXT,expiration INTEGER, bought TINYINT DEFAULT 0,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,publish_time INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER,rebuy_reminded TINYINT DEFAULT 0 ,price INTEGER DEFAULT 0 ,free_introduction TEXT,pay_introduction TEXT,after_pay_introduction TEXT,audio_avaliable  TINYINT DEFAULT 0, book_copyright INTEGER DEFAULT 0, offline INTEGER DEFAULT 0, show_tag TEXT DEFAULT '');\nCREATE TABLE table_state(id TEXT PRIMARY KEY,state TINYINT DEFAULT 0,timestamp INTEGER );\nCREATE TABLE table_last_listen(block_id TEXT,unit_id TEXT,book_id TEXT,unit_order INTEGER,local_file TEXT,lrc_file TEXT, title TEXT,CONSTRAINT user_id_key PRIMARY KEY (unit_id, book_id));\nCREATE TABLE table_score(id INTEGER PRIMARY KEY,block_id TEXT,unit_id TEXT,book_id TEXT,module INTEGER,score TEXT,result_content TEXT,timestamp INTEGER);"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8080212335092787/data/TextBook/database/textbook.db",
+      "file": "textbook.db",
+      "size_bytes": 290816,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Nov 28 15:18",
+      "md5": "b6dd1917601c0021f4a12564554fb7b3",
+      "sha256": "8b91ee81467e4e71a0a9ac5c9a879412358fdb2b3de7caa567a12f4ee328f899",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 71,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 6,
+        "index": 5,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "table_block",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_book",
+          "rows_magnitude": "100-999"
+        },
+        {
+          "name": "table_grade",
+          "rows_magnitude": "10-99"
+        },
+        {
+          "name": "table_last_listen",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_score",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "table_state",
+          "rows_magnitude": "1-9"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE table_grade(id TEXT PRIMARY KEY,stage TEXT,stage_msg TEXT,grade TEXT,grade_msg TEXT,volume TEXT,volume_msg TEXT,sync_state TINYINT DEFAULT 1,timestamp INTEGER );\nCREATE TABLE table_book(id TEXT PRIMARY KEY,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,activation_code TEXT,expiration INTEGER, bought TINYINT DEFAULT 0,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,publish_time INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER,rebuy_reminded TINYINT DEFAULT 0 ,price INTEGER DEFAULT 0 ,free_introduction TEXT,pay_introduction TEXT,after_pay_introduction TEXT,audio_avaliable  TINYINT DEFAULT 0, book_copyright INTEGER DEFAULT 0, offline INTEGER DEFAULT 0, show_tag TEXT DEFAULT '');\nCREATE TABLE table_block(id TEXT PRIMARY KEY,book TEXT,title TEXT,duration INTEGER,local_file TEXT,lrc_file TEXT,page INTEGER,unit_order INTEGER,unit_title TEXT,is_stored TINYINT DEFAULT 0,is_sentence TINYINT DEFAULT 0,quote_block TEXT,sync_state TINYINT DEFAULT 0,timestamp INTEGER , entrance_exam_sprint TEXT DEFAULT '');\nCREATE TABLE table_state(id TEXT PRIMARY KEY,state TINYINT DEFAULT 0,timestamp INTEGER );\nCREATE TABLE table_last_listen(block_id TEXT,unit_id TEXT,book_id TEXT,unit_order INTEGER,local_file TEXT,lrc_file TEXT, title TEXT,CONSTRAINT user_id_key PRIMARY KEY (unit_id, book_id));\nCREATE TABLE table_score(id INTEGER PRIMARY KEY,block_id TEXT,unit_id TEXT,book_id TEXT,module INTEGER,score TEXT,result_content TEXT,timestamp INTEGER);"
+    },
+    {
+      "path": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001677746544702/data/multidisciplinary.db",
+      "file": "multidisciplinary.db",
+      "size_bytes": 13574144,
+      "mode": "-rw-r--r--",
+      "mtime_ls": "Dec 3 21:23",
+      "md5": "2e2ccb18989ebf0c892da8e65562a739",
+      "sha256": "00070be809d1645c4f32eb1d39949bb6a393d1e2ba0af994e91d40f4b3675563",
+      "header16_hex": "53 51 4c 69 74 65 20 66 6f 72 6d 61 74 20 33 00",
+      "sqlite_header_ok": true,
+      "pragmas": {
+        "user_version": 0,
+        "page_size": 4096,
+        "page_count": 3314,
+        "application_id": 0,
+        "journal_mode": "delete"
+      },
+      "objects": {
+        "table": 4,
+        "index": 0,
+        "view": 0,
+        "trigger": 0
+      },
+      "user_tables": [
+        {
+          "name": "multidisciplinaryTable",
+          "rows_magnitude": "1e4-9.9e4"
+        },
+        {
+          "name": "multidisciplinaryTeacherTable",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "multidisciplinaryTopicTable",
+          "rows_magnitude": "0"
+        },
+        {
+          "name": "multidisciplinaryVideoTable",
+          "rows_magnitude": "0"
+        }
+      ],
+      "ddl_sanitized": "CREATE TABLE multidisciplinaryTable\n(\n    type VARCHAR(512) default '',\n    volume VARCHAR(512),\n    phase VARCHAR(512),\n    book_name VARCHAR(512),\n    book_isbn INT,\n    subject_name VARCHAR(512),\n    subject_sort INT default 0,\n    grade_name VARCHAR(512),\n    publisherName VARCHAR(512),\n    chapter VARCHAR(512),\n    chapter_sort INT,\n    unit VARCHAR(512),\n    unit_sort VARCHAR(512),\n    section VARCHAR(512),\n    section_sort VARCHAR(512),\n    knowledge_id INT,\n    knowledge_name VARCHAR(512),\n    knowledge_sort INT\n);\nCREATE TABLE multidisciplinaryVideoTable\n(\n    type VARCHAR(512) default '',\n    volume VARCHAR(512),\n    publisherName VARCHAR(512),\n    subject_name VARCHAR(512),\n    grade_name VARCHAR(512),\n    last_name VARCHAR(512),\n    knowledge_id VARCHAR(512),\n    knowledge_name VARCHAR(512)\n);\nCREATE TABLE multidisciplinaryTeacherTable\n(\n    type VARCHAR(512) default '',\n    subject_name VARCHAR(512),\n    phase VARCHAR(512),\n    topic_name VARCHAR(512),\n    topic_type_name VARCHAR(512),\n    video_name VARCHAR(512),\n    video_id  VARCHAR(512)\n);\nCREATE TABLE multidisciplinaryTopicTable\n(\n    subject_name VARCHAR(512),\n    phase VARCHAR(512),\n    topic_name VARCHAR(512),\n    topic_type_name VARCHAR(512),\n    video_name VARCHAR(512),\n    video_id  VARCHAR(512)\n);"
+    }
+  ]
+}

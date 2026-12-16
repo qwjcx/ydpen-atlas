@@ -1,0 +1,12 @@
+# X-02 embedded SKU/product table in ota_mgr .rodata (counts only; values redacted)
+
+model strings (youdao-*): 60
+32-hex productSecret-shaped strings: 60 (values not printed)
+10-digit productId-shaped strings: 59
+SKU code-shaped strings (YD*): 32
+
+usage: ADUPS init function 0x3ee0 selects one record by platform/board globals, then calls
+dmgr_register_deviceinfo for oem, deviceType, platform, models, mid, productId, productSecret,
+appversion, networkType; dmgr_register_notifier registers check callback 0x33c4 and download callback 0x39cc.
+live device selected record whose productId/oem match the SKU code YDPX7-1 (productSecret redacted in live log).
+

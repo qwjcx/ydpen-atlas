@@ -1,0 +1,46 @@
+# /proc/modules @ SNAP-2026-12-15 (source: fw_dump/meta/modules.txt)
+# sha256(meta/modules.txt) = bb103dd742ddd4429070175d321500008ee4948cac7dec1ee38f9f75b2652610
+# lines: 42  (format: name size refcount deps state address)
+
+ 1: fake_keys 16384 0 - Live 0xffffffc000974000
+ 2: gs_da267 28672 0 - Live 0xffffffc00094f000
+ 3: dio4480 16384 0 - Live 0xffffffc0008bb000
+ 4: rk_vcodec 110592 0 - Live 0xffffffc000958000
+ 5: hci_uart 20480 1 - Live 0xffffffc000902000
+ 6: usb_device_notify 16384 0 - Live 0xffffffc0008d8000
+ 7: xhci_plat_hcd 16384 0 - Live 0xffffffc00087c000
+ 8: xhci_hcd 122880 1 xhci_plat_hcd, Live 0xffffffc000930000
+ 9: uvcvideo 86016 0 - Live 0xffffffc00091a000
+10: usbmon 28672 0 - Live 0xffffffc0008b3000
+11: usbhid 24576 0 - Live 0xffffffc00090e000
+12: dwc3_of_simple 16384 0 - Live 0xffffffc000909000
+13: dwc3 81920 0 - Live 0xffffffc0008ed000
+14: gspca_main 24576 0 - Live 0xffffffc0008e1000
+15: usb_f_uvc 61440 0 - Live 0xffffffc0008c8000
+16: usb_f_mtp 24576 0 - Live 0xffffffc000863000
+17: snd_usb_audio 200704 0 - Live 0xffffffc000881000
+18: snd_usbmidi_lib 24576 1 snd_usb_audio, Live 0xffffffc000875000
+19: snd_seq_midi 16384 0 - Live 0xffffffc000699000
+20: snd_seq_midi_event 16384 1 snd_seq_midi, Live 0xffffffc000870000
+21: snd_rawmidi 28672 2 snd_usbmidi_lib,snd_seq_midi, Live 0xffffffc00085b000
+22: snd_hwdep 16384 1 snd_usb_audio, Live 0xffffffc000840000
+23: tcpc_husb320_cc 32768 0 - Live 0xffffffc000852000
+24: tcpci_core_cc 45056 1 tcpc_husb320_cc, Live 0xffffffc0007a6000
+25: roles 16384 1 dwc3, Live 0xffffffc00083b000
+26: typec_displayport 16384 0 - Live 0xffffffc00086b000
+27: usb_f_fs 32768 0 - Live 0xffffffc000832000
+28: libcomposite 40960 3 usb_f_uvc,usb_f_mtp,usb_f_fs, Live 0xffffffc000847000
+29: udc_core 20480 5 dwc3,usb_f_uvc,usb_f_mtp,usb_f_fs,libcomposite, Live 0xffffffc0007a0000
+30: usbcore 176128 8 xhci_plat_hcd,xhci_hcd,uvcvideo,usbmon,usbhid,gspca_main,snd_usb_audio,snd_usbmidi_lib, Live 0xffffffc000806000
+31: rfcomm 40960 2 - Live 0xffffffc0006f7000
+32: bluetooth 327680 27 hci_uart,rfcomm, Live 0xffffffc0007b5000
+33: typec 32768 1 typec_displayport, Live 0xffffffc000703000
+34: bes2600 229376 0 - Live 0xffffffc000767000
+35: mac80211 348160 1 bes2600, Live 0xffffffc000711000
+36: libarc4 16384 1 mac80211, Live 0xffffffc00070c000
+37: cfg80211 258048 2 bes2600,mac80211, Live 0xffffffc0006b7000
+38: rfkill_rk 28672 1 bes2600, Live 0xffffffc0006aa000
+39: rfkill 20480 5 bluetooth,cfg80211,rfkill_rk, Live 0xffffffc00069f000
+40: hynitron_touch 233472 0 - Live 0xffffffc00065f000
+41: dw9714 20480 2 - Live 0xffffffc000655000
+42: gc05a2 32768 2 - Live 0xffffffc000648000

@@ -1,0 +1,174 @@
+#!/bin/sh
+
+mode=$1
+
+OTA_download=""
+check_ota_status()
+{
+	state_file="/data/cfg/ota_shm_data"
+	if [ -f $state_file ]; then
+		ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+		if [ "0" == "$ota_flag" ] ;then
+			OTA_download=""
+		else
+			OTA_download="working"
+		fi
+	else
+		OTA_download=""
+	fi
+}
+
+USB_ONLINE=""
+check_usb_status()
+{
+	board=`get_pcba_version`
+	if [ "${board}" == "Peach_RV1106_V0" ] || [ "${board}" == "Hermes_V0" ] || [ "${board}" == "Hermes_V1" ] || \
+        [ "${board}" == "Y11_RV1106_V0" ] || [ "${board}" == "Y06_RV1106_V0" ] || [ "${board}" == "Y24_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/charger/online`
+		if [ "1" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "0" == "$charging" ]; then
+			USB_ONLINE=""
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Pear_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Y09_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Y09P_RV1106_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	elif [ "${board}" == "Y08_CV1813_V0" ]; then
+		charging=`cat /sys/class/power_supply/battery/status`
+		if [ "Charging" == "$charging" ]; then
+			USB_ONLINE="online"
+		elif [ "Full" == "$charging" ]; then
+			USB_ONLINE="online"
+		else
+			USB_ONLINE=""
+		fi
+	else
+		USB_ONLINE=""
+	fi
+}
+
+PRINT_MP3_STATE=""
+check_mp3_status()
+{
+	mp3_state_file=/tmp/mp3playing
+	for i in 1 2 3;do
+		if [ -f $mp3_state_file ];then
+			if [ "" == $PRINT_MP3_STATE ];then
+				logger -t [DictPenAction] -p local1.notice "mp3 playing"
+				PRINT_MP3_STATE="allready print"
+			fi
+			MP3_PLAYING="playing"
+			break
+		else
+			logger -t [DictPenAction] -p local1.notice "mp3 not playing"
+			MP3_PLAYING=""
+		fi
+		sleep 2
+	done
+}
+
+
+script_name=`basename $0`
+self_pid=$$
+
+ps -w > /dev/null 2>&1
+if [ $? -eq 0 ]; then
+	already_run=`ps -w | grep $script_name | grep -v grep | awk '{if($1!="'$self_pid'")print $1}'`
+	for kill_pid in $already_run ;do
+		kill -9 $kill_pid
+	done
+else
+	already_run=`ps | grep $script_name | grep -v grep | awk '{if($1!="'$self_pid'")print $1}'`
+	for kill_pid in $already_run ;do
+		kill -9 $kill_pid
+	done
+fi
+
+echo "0" > /tmp/wait_for_poweroff_flag
+check_ota_status
+check_mp3_status
+check_usb_status
+pmu_wakeup=0x00005DC0
+pmu_wakeup_1=0x00000000
+if [ "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" ]; then
+	if [ "${board}" == "Hermes_V0" ] || [ "${board}" == "Hermes_V1" ] || [ "${board}" == "Y06_RV1106_V0" ]; then
+		hal-rtc clear_alarm
+        #等待app设置休眠时间
+        hal-rtc request_sleep
+        start_time=$(date +%s)
+        seconds=0
+        # echo "wait app set alarm..."
+        while [ $seconds -lt 10 ]
+        do
+            alarm=$(devmem 0xFF300048)
+			echo $alarm
+            echo "save_0xff300048_reg_value:$alarm" >> /userdata/applog/rtc_wake.log
+            sleep 0.5
+            sync
+            sleep 0.5
+            if [[ $alarm != $pmu_wakeup && $alarm != $pmu_wakeup_1 ]]; then
+                echo "app set $alarm done."
+                break
+            fi
+
+            end_time=$(date +%s)
+            seconds=$((end_time-start_time))
+        done
+        if [[ $alarm != $pmu_wakeup && $alarm != $pmu_wakeup_1 ]]; then
+			echo "mem"
+			echo "mem" > /sys/power/state
+		else
+			#clear rtc, poweroff
+			echo "Poweroff"
+			hal-rtc clear_alarm
+			echo `date`": Poweroff" >> /userdata/syslog/poweroff.log
+			poweroff
+		fi
+	else
+		echo `date`": Poweroff" >> /userdata/syslog/poweroff.log
+		poweroff
+	fi
+else
+	#start deamon mode ,check OTA status on idle
+	while true;do
+		check_ota_status
+		check_mp3_status
+		check_usb_status
+		if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" ]; then
+			echo `date`": reset input-event-daemon idle time" >> /userdata/syslog/poweroff.log
+            pid=`ps | grep -v "S99input-event-daemon" | grep "input-event-daemon" | grep -v grep| awk '{print $1}'`
+            if [ -n "$pid" ]; then
+                kill -SIGUSR1 ${pid}
+                exit
+            fi
+		else
+			sleep 60
+		fi
+	done
+fi

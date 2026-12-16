@@ -1,0 +1,68 @@
+## dev_nodes
+adb_mtp0 bes2600 block console cpu_dma_latency dri full hwrng i2c-0 i2c-1 i2c-2 i2c-5 iio:device0 input kmsg log loop-control loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 media0 media1 media2 media3 mem mir3da mmcblk0 mmcblk0boot0 mmcblk0boot1 mmcblk0p1 mmcblk0p10 mmcblk0p11 mmcblk0p12 mmcblk0p2 mmcblk0p3 mmcblk0p4 mmcblk0p5 mmcblk0p6 mmcblk0p7 mmcblk0p8 mmcblk0p9 mmcblk0rpmb mpp_service mtp_usb null null
+ ptmx pts ram0 ram1 ram10 ram11 ram12 ram13 ram14 ram15 ram2 ram3 ram4 ram5 ram6 ram7 ram8 ram9 random rfkill rga root rtc0 shm snd tty tty0 tty1 tty2 tty3 tty4 tty5 tty6 tty7 ttyFIQ0 ttyS1 uinput urandom usb-ffs usbmon0 v4l-subdev0 v4l-subdev1 v4l-subdev10 v4l-subdev2 v4l-subdev3 v4l-subdev4 v4l-subdev5 v4l-subdev6 v4l-subdev7 v4l-subdev8 v4l-subdev9 vcs vcs1 vcsa vcsa1 vcsu vcsu1 vendor_storage video0 video1 video10 video11 video12 video13 video14 video15 video16 video17 video18 video19 video2 video20 video21 video22 video23 video24 video25 video26 video27 video28 video29 video3 video30 video31 video32 video33 video34 video35 video4 video5 video6 video7 video8 video9 watchdog watchdog0 zero 
+## dev_dri_snd_input
+/dev/dri: card0 card1 renderD128 renderD129  /dev/input: by-path event0 event1 event2 event3 event4 event5 event6 event7 event8 event9  /dev/snd: controlC0 pcmC0D0c pcmC0D0p pcmC0D1c seq timer 
+## tcpc
+caps_info device info of_node pd_test pe_ready power role_def rp_lvl subsystem timer uevent wakeup12 wakeup13 wakeup14 
+## extcon
+extcon1 name=ff740000.usb2-phy
+extcon2 name=0-0021
+## udc
+fe500000.usb state=not attached
+## android_usb_files
+power state subsystem uevent 
+## misc_dev
+/sys/class/misc/rga dev=10:125
+/sys/class/misc/vendor_storage dev=10:127
+/sys/class/misc/rfkill dev=10:242
+/sys/class/misc/hw_random dev=10:183
+/sys/class/mpp_class/mpp_service dev=245:0
+/sys/class/drm/card0 dev=226:0
+/sys/class/drm/card1 dev=226:1
+/sys/class/watchdog/watchdog0 dev=249:0
+/sys/class/rtc/rtc0 dev=252:0
+## sound_cards
+ 0 [ff800000sairk81]: ff800000_sai-rk - ff800000.sai-rk817-hifi
+                      ff800000.sai-rk817-hifi
+## sound_pcm
+00-00: ff800000.sai-rk817-hifi rk817-hifi-0 : ff800000.sai-rk817-hifi rk817-hifi-0 : playback 1 : capture 1
+00-01: ff830000.pdm-rk817-hifi rk817-hifi-1 : ff830000.pdm-rk817-hifi rk817-hifi-1 : capture 1
+## partitions
+major minor  #blocks  name
+
+   1        0       4096 ram0
+   1        1       4096 ram1
+   1        2       4096 ram2
+   1        3       4096 ram3
+   1        4       4096 ram4
+   1        5       4096 ram5
+   1        6       4096 ram6
+   1        7       4096 ram7
+   1        8       4096 ram8
+   1        9       4096 ram9
+   1       10       4096 ram10
+   1       11       4096 ram11
+   1       12       4096 ram12
+   1       13       4096 ram13
+   1       14       4096 ram14
+   1       15       4096 ram15
+ 179        0   30539776 mmcblk0
+ 179        1       4096 mmcblk0p1
+ 179        2       4096 mmcblk0p2
+ 179        3       4096 mmcblk0p3
+ 179        4       4096 mmcblk0p4
+ 179        5       4096 mmcblk0p5
+ 179        6      32768 mmcblk0p6
+ 179        7      32768 mmcblk0p7
+ 179        8      65536 mmcblk0p8
+ 179        9    2621440 mmcblk0p9
+ 179       10    2621440 mmcblk0p10
+ 179       11     262144 mmcblk0p11
+ 179       12   24874991 mmcblk0p12
+## regs
+18
+## top_dt_count
+139
+## leds
+mmc0:: trigger=

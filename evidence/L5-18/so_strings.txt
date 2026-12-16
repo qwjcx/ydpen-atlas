@@ -1,0 +1,302 @@
+===== libjsapi_ai_camera.so (ascii4+ 954, filtered 123) =====
+  ai_camera_module_init_jsapis
+  registerCModuleLoader
+  ai_camera_utils_module_init_jsapis
+  libbusiness_ai_camera.so
+  libyddal_business.so
+  libyddal_business_core.so
+  libquickjs.so
+  libJQuickBase.so
+  libfalcon.so
+  libyddal_base_nmt.so
+  libmini-llm.so
+  libqwen2translate.so
+  libyddal_base_dict.so
+  libmini-nmt.so
+  libyocr.so
+  libYoudaoStitch.so
+  libgetdevicename.so
+  libblobmsg_json.so
+  libubox.so
+  libyddal_common_soundrecord.so
+  libyddal_common_soundplayer.so
+  libyddal_adapter.so
+  libyddal_base.so
+  libyddal_db.so
+  libsqlite3.so.0
+  libyoudao_player_lim.so
+  libfuzzy_search.so
+  libyoudao_afe_lim.so
+  libbf.so
+  libswresample.so.3
+  libavutil.so.56
+  libjsapi_proxy.so
+  libavdevice.so.58
+  libavformat.so.58
+  libavfilter.so.7
+  libavcodec.so.58
+  libmagic.so.1
+  libgomp.so.1
+  libwpa_client.so
+  libyddal_common_videoplayer.so
+  libubus.so
+  libydhal_comm.so
+  libyddal_adapter_core.so
+  libydhal_base.so
+  libydhal_ota.so
+  libyddal_common_resourcemanager.so
+  libyddal_base_core.so
+  libssl.so.1.1
+  libcpr.so
+  libcurl.so.4
+  libopencc.so
+  libiconv.so.2
+  libFLAC.so.8
+  libspeex.so.1
+  libyddal_base_ipc.so
+  libev.so.4
+  libydubus_center.so
+  libydubus_sender.so
+  libuuid.so.1
+  libyddal_base_log.so
+  libydhal_logging.so
+  libcrypto.so.1.1
+  libz.so.1
+  libyddal_base_controls.so
+  libydhal_devices.so
+  libstdc++.so.6
+  libm.so.6
+  libgcc_s.so.1
+  libc.so.6
+  libjsapi_ai_camera.so
+  aicamera
+  JSYAiCameraProxy::initPictureDir === create dir: %s
+  JSYAiCameraProxy::setImageDataBuffer ===== size=%zu image_buffer=%p
+  JSYAiCameraProxy::releaseImageDataBuffer =====
+  JSYAiCameraProxy::start
+  JSYAiCameraProxy::stop
+  JSYAiCameraProxy::OnGCCollect with lock ===== 
+  JSYAiCameraProxy::getCameraList
+  initPictureDir
+  selectCamera
+  getCameraList
+  setPictureFormat
+  setPreviewFormat
+  takePicture
+  setCamerarotation
+  setCameraOptions
+  getLatestPicture
+  cleanUp
+  onCameraStartFinish
+  onCurrentCameraChange
+  onCameraChange
+  onTakepictureFinish
+  cleanUpFinished
+  onFrameVideo
+  YAiCamera
+  JSYAiCameraProxy::onCurrentCameraChange %s
+  JSYAiCameraProxy::onCameraChange %s
+  JSYAiCameraProxy::setPictureFormat
+  JSYAiCameraProxy::setPreviewFormat
+  JSYAiCameraProxy::takePicture
+  setCamerarotation::
+  setCameraOptions::
+  _YAiCameraModule :: 0
+  JSYAiCameraProxy::onCameraStartFinish %s
+  JSYAiCameraProxy::onTakePictureFinish  appid %s
+  JSYAiCameraProxy::onTakePictureFinish  path %s
+  <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+  16JSYAiCameraProxy
+  *ZN16JSYAiCameraProxy12initObserverEvEUlbE_
+  *ZL21ai_camera_module_initP9JSContextP11JSModuleDefEUlvE_
+  aicamerautils
+  cropPicture
+  rotatePicture
+  submitOcr
+  baseUrl
+  https://dictpen-server-test.youdao.com
+  https://dictpen-server.youdao.com
+  https://openapi.youdao.com
+  AI_CAMERA
+  YAiCameraUtils
+  21JSYAiCameraUtilsProxy
+  *ZL27ai_camera_utils_module_initP9JSContextP11JSModuleDefEUlvE_
+  aicamera~~~~~~~~~~~~~~~~custom_init_jsapis
+===== libbusiness_ai_camera.so (ascii4+ 1667, filtered 177) =====
+  %=su
+  yd_hal_ccamera_module_new
+  yd_hal_ccamera_destroy
+  libev.so.4
+  libssl.so.1.1
+  libcrypto.so.1.1
+  libyddal_business.so
+  libyddal_business_core.so
+  libquickjs.so
+  libJQuickBase.so
+  libfalcon.so
+  libyddal_base_nmt.so
+  libmini-llm.so
+  libqwen2translate.so
+  libyddal_base_dict.so
+  libmini-nmt.so
+  libyocr.so
+  libYoudaoStitch.so
+  libgetdevicename.so
+  libblobmsg_json.so
+  libubox.so
+  libyddal_common_soundrecord.so
+  libyddal_common_soundplayer.so
+  libyddal_adapter.so
+  libyddal_base.so
+  libyddal_db.so
+  libsqlite3.so.0
+  libyoudao_player_lim.so
+  libfuzzy_search.so
+  libyoudao_afe_lim.so
+  libbf.so
+  libswresample.so.3
+  libavutil.so.56
+  libjsapi_proxy.so
+  libavdevice.so.58
+  libavformat.so.58
+  libavfilter.so.7
+  libavcodec.so.58
+  libmagic.so.1
+  libgomp.so.1
+  libwpa_client.so
+  libyddal_common_videoplayer.so
+  libubus.so
+  libydhal_comm.so
+  libyddal_adapter_core.so
+  libydhal_base.so
+  libydhal_ota.so
+  libyddal_common_resourcemanager.so
+  libyddal_base_core.so
+  libcpr.so
+  libcurl.so.4
+  libopencc.so
+  libiconv.so.2
+  libFLAC.so.8
+  libspeex.so.1
+  libyddal_base_ipc.so
+  libydubus_center.so
+  libydubus_sender.so
+  libuuid.so.1
+  libyddal_base_log.so
+  libydhal_logging.so
+  libz.so.1
+  libyddal_base_controls.so
+  libydhal_devices.so
+  libstdc++.so.6
+  libm.so.6
+  libgcc_s.so.1
+  libc.so.6
+  libbusiness_ai_camera.so
+  %Kb8G
+  %Ke8g
+  selectCamera
+  YAiCamera::selectCamera === new YCcCamera()
+  YAiCamera::selectCamera === set current camera
+  takePicture
+  thread takePicture is running
+  <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+  %s/camera/
+  YAiCamera
+   cleanUp camera dir: 
+   cleanUp camera finished: 
+  cleanUp
+  thread cleanUp is running
+  AI_CAMERA
+  https://dictpen-server-test.youdao.com
+  https://dictpen-server.youdao.com
+  https://writingai-test.inner.youdao.com
+  https://write-server.youdao.com
+  ~YAiCameraOcrManager
+  ::~YAiCameraOcrManager()
+  /zhiyun/ocr/trans
+  submitZhiYunOcr
+  dictpen_keyid
+  /writeserver/writing/correct/ocr
+  submitWritingOcr
+  appVersion=%s
+  client=%s
+  imei=%s
+  keyid=p****
+  %s.%s.%s
+  keyfrom=%s
+  stLevel=%s
+   stLevel: 
+  userId=%s
+  imageBase64=%s
+  ocrPicId=%s
+  ocrType=photo
+  appVersion
+  keyfrom
+  stLevel
+  userId
+  imageBase64
+  ocrPicId
+  ocrType
+  AI_CAMERA_USING_ARTICLE
+  submitWritingOcr response: 
+  requestId
+  submitZhiYunOcr response: 
+  unknown token
+  N7YDALAPI9YAICAMERA19YAiCameraOcrManagerE
+  IMG_%Y%m%d_%H%M%S_
+  YAiCameraUtils
+  YUsbCameraPrivate:: deletePicture
+  cropPictureJpg
+  cropPicture :input_file  
+  cropPicture :output_file:   
+  rotatePictureJpg
+  rotatePictureJpg: input_file 
+  rotatePictureJpg: output_file: 
+  ?/userdisk/Pictures
+  YCcCamera
+  YCcCameraPrivate::stop()
+  m_cameraModule->stop_stream fail. ret=
+  m_cameraModule->buffer_uninit fail. ret=
+  m_cameraModule->uninit fail. ret=
+  YCcCameraPrivate::YCcCameraPrivate()
+  m_cameraModule is  null
+  ~YCcCameraPrivate
+  YCcCameraPrivate::~YCcCameraPrivate()
+  /tmp/.3A_not_init
+  /tmp/.3A_not_init exists. it can not been opened.
+  m_cameraModule->init fail.  ret=
+  m_cameraModule->set_preview_format fail. ret=
+  m_cameraModule->buffer_init fai. ret=
+  m_cameraModule->start_stream fail. ret=
+  YCcCameraPrivate::start()
+  start camera failed, retry 
+  camera_preview_loop
+  YCcCameraPrivate::run
+  YCcCameraPrivate::run ==> test_fps =
+  YCcCameraPrivate::run ==> acquire_buffer fail. ret=
+  YCcCameraPrivate::run stop
+  setPreviewFormat
+  YCcCameraPrivate::setPreviewFormat width 
+  setPictureFormat
+  YCcCameraPrivate::setPictureFormat() width 
+  YCcCameraPrivate::takePicture() === input: 
+  YCcCameraPrivate::takePicture() === camera was not started. 
+  YCcCameraPrivate::takePicture ==>set_picture_format: 
+  m_cameraModule->set_picture_format fail. ret=
+  m_cameraModule->set_picture_rotation fail. ret=
+  m_cameraModule->take_picture fail. ret=
+  takePicture is exist
+  takePicture is not exist
+   ->call cropPictureJpg.
+   ->emit m_takepictureFinish.
+  takePicture failed. cropPictureJpg error. m_path=
+  takePicture failed. Picture size error. m_path=
+  setCamerarotation
+  YCcCameraPrivate::setCamerarotation 
+  YCcCameraPrivate::setPictureRotation 
+  YCcCameraPrivate::getCameraList
+  getCameraList front
+  getCameraList back
+  cc nocamera
+  N7YDALAPI9YAICAMERA15YAbstractCameraE
+  N7YDALAPI9YAICAMERA9YCcCameraE

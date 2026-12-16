@@ -1,0 +1,571 @@
+{
+ "file": {
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "bytes": 10559696
+ },
+ "symbols": {
+  "_ZN6falcon5JSAms15checkPermissionER22JQFunctionCallbackInfoRNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": {
+   "addr": "0x2eb090",
+   "size": 884
+  },
+  "_ZN6falcon5JSAms8closeAppER22JQFunctionCallbackInfo": {
+   "addr": "0x2ec9e0",
+   "size": 1308
+  },
+  "_ZN6falcon5JSAms10moveToBackER22JQFunctionCallbackInfo": {
+   "addr": "0x2eb410",
+   "size": 472
+  },
+  "_ZN6falcon5JSAms4hideER22JQFunctionCallbackInfo": {
+   "addr": "0x2eb5f0",
+   "size": 472
+  },
+  "_ZN2pm16JSPackageManager15checkPermissionEv": {
+   "addr": "0x62c7c0",
+   "size": 8
+  },
+  "_ZN2pm16JSPackageManager6OnCtorER22JQFunctionCallbackInfo": {
+   "addr": "0x62bfc0",
+   "size": 696
+  },
+  "_ZN2pm16JSPackageManager14installPackageER19JQAsyncCallbackInfo": {
+   "addr": "0x62e420",
+   "size": 2868
+  },
+  "_ZN2pm16JSPackageManager13removePackageER19JQAsyncCallbackInfo": {
+   "addr": "0x62d8f0",
+   "size": 2860
+  },
+  "_ZN6falcon12ServiceStack12startServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE": {
+   "addr": "0x5f8fc0",
+   "size": 2316
+  },
+  "_ZN6falcon12ServiceStack13startProviderERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE": {
+   "addr": "0x5f98d0",
+   "size": 448
+  },
+  "_ZN6falcon7JSDLink11linkToPointER22JQFunctionCallbackInfo": {
+   "addr": "0x5ec4c0",
+   "size": 1448
+  },
+  "_ZN6falcon15ServiceProvider21linkToPointAsProviderER22JQFunctionCallbackInfo": {
+   "addr": "0x5ebf10",
+   "size": 1456
+  },
+  "_ZN6falcon12ServiceStack11stopServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_": {
+   "addr": "0x5f83a0",
+   "size": 320
+  },
+  "_ZN6JQuick17IotPackageManager20executeRemovePackageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFviRKNS_11PackageInfoEEEb": {
+   "addr": "0x625f70",
+   "size": 872
+  },
+  "_ZN6JQuick17IotPackageManager21executeInstallPackageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFviRKNS_11PackageInfoEEEi": {
+   "addr": "0x6263b0",
+   "size": 3572
+  },
+  "_ZN6JQuick9getConfigERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": {
+   "addr": "0x656d80",
+   "size": 244
+  },
+  "_ZN6JQuick10loadConfigEv": {
+   "addr": "0x656a70",
+   "size": 784
+  },
+  "_ZNK6JQuick4Json10bool_valueEv": {
+   "addr": "0x65f9d0",
+   "size": 20
+  },
+  "_ZNK6JQuick9JsonValue10bool_valueEv": {
+   "addr": "0x65c8c0",
+   "size": 8
+  },
+  "_ZNK6JQuick11JsonBoolean10bool_valueEv": {
+   "addr": "0x662df0",
+   "size": 8
+  },
+  "_ZNK6falcon9FalconApp11isSystemAppEv": {
+   "addr": "0x323c20",
+   "size": 8
+  },
+  "_ZNK6falcon10ServiceApp11isSystemAppEv": {
+   "addr": "0x5e9f60",
+   "size": 12
+  }
+ },
+ "executable_segments_note": "PIE shared object, .text + .rodata strings from file",
+ "xrefs": {
+  "enable": [
+   {
+    "pc": "0x5f9404",
+    "func": "_ZN6falcon12ServiceStack12startServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE"
+   }
+  ],
+  "Permission denied.": [
+   {
+    "pc": "0x2eb550",
+    "func": "_ZN6falcon5JSAms10moveToBackER22JQFunctionCallbackInfo"
+   },
+   {
+    "pc": "0x2eb730",
+    "func": "_ZN6falcon5JSAms4hideER22JQFunctionCallbackInfo"
+   },
+   {
+    "pc": "0x2eccfc",
+    "func": "_ZN6falcon5JSAms8closeAppER22JQFunctionCallbackInfo"
+   },
+   {
+    "pc": "0x33d018",
+    "func": "_ZN6falcon18JSNavigatorHandler13wrap_closeAppEP9JSContext7JSValueiPS3_"
+   },
+   {
+    "pc": "0x62de30",
+    "func": "_ZN2pm16JSPackageManager13removePackageER19JQAsyncCallbackInfo"
+   },
+   {
+    "pc": "0x62e968",
+    "func": "_ZN2pm16JSPackageManager14installPackageER19JQAsyncCallbackInfo"
+   }
+  ],
+  "SystemApp": [
+   {
+    "pc": "0x2f22f8",
+    "func": "_ZN6falcon14PrimaryStartup18install_system_appERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN6JQuick4JsonEb"
+   },
+   {
+    "pc": "0x2f68a0",
+    "func": "_ZN6falcon29checkNeedSecondaryAppsInstallEN6JQuick4JsonE"
+   }
+  ],
+  "ForceUninstall": [
+   {
+    "pc": "0x2f2360",
+    "func": "_ZN6falcon14PrimaryStartup18install_system_appERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN6JQuick4JsonEb"
+   }
+  ],
+  "Navigator closeApp permission denied.": [
+   {
+    "pc": "0x33d008",
+    "func": "_ZN6falcon18JSNavigatorHandler13wrap_closeAppEP9JSContext7JSValueiPS3_"
+   }
+  ],
+  "Phone appid 8001729069392689": [
+   {
+    "pc": "0x5f90b0",
+    "func": "_ZN6falcon12ServiceStack12startServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE"
+   }
+  ],
+  "startService package not found": [
+   {
+    "pc": "0x5f92b0",
+    "func": "_ZN6falcon12ServiceStack12startServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE"
+   }
+  ],
+  "startService not authorized": [
+   {
+    "pc": "0x5f9574",
+    "func": "_ZN6falcon12ServiceStack12startServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE"
+   }
+  ],
+  "debug_service": [
+   {
+    "pc": "0x5f9640",
+    "func": "_ZN6falcon12ServiceStack12startServiceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEE"
+   }
+  ],
+  "remove system app not allowed": [
+   {
+    "pc": "0x626210",
+    "func": "_ZN6JQuick17IotPackageManager20executeRemovePackageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFviRKNS_11PackageInfoEEEb"
+   }
+  ],
+  "permissionIds": [
+   {
+    "pc": "0x65170c",
+    "func": "_ZN6JQuick17SharedPreferences20getSharedJsonContentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_"
+   },
+   {
+    "pc": "0x6547a0",
+    "func": "_ZN6JQuick17SharedPreferences20setSharedJsonContentENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS6_S8_"
+   },
+   {
+    "pc": "0x655138",
+    "func": "_ZN6JQuick17SharedPreferences20setSharedJsonContentENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS6_S8_"
+   },
+   {
+    "pc": "0x6554e4",
+    "func": "_ZN6JQuick17SharedPreferences20setSharedJsonContentENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS6_S8_"
+   }
+  ],
+  "permission_denied_fmt": [
+   {
+    "pc": "0x651d84",
+    "func": "_ZN6JQuick17SharedPreferences20getSharedJsonContentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_"
+   }
+  ],
+  "/etc/miniapp/resources/cfg.json": [
+   {
+    "pc": "0x656ad0",
+    "func": "_ZN6JQuick10loadConfigEv"
+   }
+  ],
+  "permissionId": [
+   {
+    "pc": "0x750268",
+    "func": "_ZN17sharedpreferences16setSharedStorageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_"
+   }
+  ]
+ },
+ "disasm": {
+  "JSPackageManager::checkPermission": [
+   "62c7c0: ldrb w0, [x0, #0x120]",
+   "62c7c4: ret "
+  ],
+  "JSPackageManager::OnCtor_guard_set": [
+   "62c08c: bl #0x2767e0 ; -> _ZN6JQuick14PackageManager8instanceEv",
+   "62c090: ldr x3, [x0]",
+   "62c094: mov x1, x28",
+   "62c098: mov x2, x23",
+   "62c09c: ldr x3, [x3, #0x38]",
+   "62c0a0: blr x3",
+   "62c0a4: ands w1, w0, #0xff",
+   "62c0a8: b.eq #0x62c0b4",
+   "62c0ac: ldr w0, [sp, #0x1a0]",
+   "62c0b0: and w1, w0, #1",
+   "62c0b4: ldr x0, [sp, #0x180]",
+   "62c0b8: strb w1, [x19, #0x120]",
+   "62c0bc: cmp x0, x27",
+   "62c0c0: b.eq #0x62c0c8"
+  ],
+  "JSPackageManager::installPackage_entry_check": [
+   "62e450: mov x1, #0",
+   "62e454: bl #0x271520 ; -> _ZN2pm16JSPackageManager15checkPermissionEv",
+   "62e458: tst w0, #0xff",
+   "62e45c: b.eq #0x62e7e4",
+   "62e460: ldr x22, [x20, #8]",
+   "62e964: adrp x1, #0x858000",
+   "62e968: add x1, x1, #0xbf0",
+   "62e96c: mov x0, x22",
+   "62e970: bl #0x27e470 ; -> _ZN6JQuick4JsonC1EPKc",
+   "62e974: mov x1, x22",
+   "62e978: add x0, x23, #0x40",
+   "62e97c: bl #0x279050 ; -> _ZN6JQuick2spINS_9JsonValueEEaSERKS2_",
+   "62e980: ldr x19, [sp, #0x70]",
+   "62e984: cbz x19, #0x62e9b4"
+  ],
+  "JSPackageManager::removePackage_entry_check": [
+   "62d920: mov x1, #0",
+   "62d924: bl #0x271520 ; -> _ZN2pm16JSPackageManager15checkPermissionEv",
+   "62d928: tst w0, #0xff",
+   "62d92c: b.eq #0x62dcb0",
+   "62d930: ldr x22, [x20, #8]",
+   "62de28: mov x23, x0",
+   "62de2c: adrp x1, #0x858000",
+   "62de30: add x1, x1, #0xbf0",
+   "62de34: mov x0, x22",
+   "62de38: bl #0x27e470 ; -> _ZN6JQuick4JsonC1EPKc",
+   "62de3c: mov x1, x22",
+   "62de40: add x0, x23, #0x40",
+   "62de44: bl #0x279050 ; -> _ZN6JQuick2spINS_9JsonValueEEaSERKS2_",
+   "62de48: ldr x19, [sp, #0x70]",
+   "62de4c: cbz x19, #0x62de7c",
+   "62de50: ldr x23, [x19, #8]"
+  ],
+  "ServiceStack::startService_authorization": [
+   "5f93c0: add x1, sp, #0x108",
+   "5f93c4: mov x2, #8",
+   "5f93c8: mov x3, x1",
+   "5f93cc: mov x1, #0x6564",
+   "5f93d0: movk x1, #0x7562, lsl #16",
+   "5f93d4: add x20, sp, #0xd0",
+   "5f93d8: movk x1, #0x6767, lsl #32",
+   "5f93dc: movk x1, #0x7265, lsl #48",
+   "5f93e0: add x0, sp, #0xf8",
+   "5f93e4: mov x8, x20",
+   "5f93e8: str x3, [sp, #0x88]",
+   "5f93ec: stp x20, x0, [sp, #0xa0]",
+   "5f93f0: stp x3, x2, [sp, #0xf8]",
+   "5f93f4: str x1, [sp, #0x108]",
+   "5f93f8: strb wzr, [sp, #0x110]",
+   "5f93fc: bl #0x28a070 ; -> _ZN6JQuick9getConfigERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "5f9400: adrp x0, #0x856000",
+   "5f9404: add x0, x0, #0x278",
+   "5f9408: add x4, sp, #0x128",
+   "5f940c: add x1, sp, #0x118",
+   "5f9410: str x4, [sp, #0x90]",
+   "5f9414: ldrh w2, [x0, #4]",
+   "5f9418: ldr w3, [x0]",
+   "5f941c: mov x0, #6",
+   "5f9420: str x1, [sp, #0xb0]",
+   "5f9424: stp x4, x0, [sp, #0x118]",
+   "5f9428: mov x0, x20",
+   "5f942c: str w3, [sp, #0x128]",
+   "5f9430: strh w2, [sp, #0x12c]",
+   "5f9434: strb wzr, [sp, #0x12e]",
+   "5f9438: bl #0x2714a0 ; -> _ZNK6JQuick4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "5f943c: ldr x20, [x0]",
+   "5f9440: str x20, [sp, #0xc8]",
+   "5f9444: cbz x20, #0x5f9460",
+   "5f9448: ldr x0, [x20, #8]",
+   "5f944c: add x0, x0, #8",
+   "5f9450: bl #0x272100 ; -> jquick_atomic_inc",
+   "5f9454: ldr x0, [x20, #8]",
+   "5f9458: add x0, x0, #0xc",
+   "5f945c: bl #0x272100 ; -> jquick_atomic_inc",
+   "5f9460: ldr x1, [sp, #0x90]",
+   "5f9464: ldr x0, [sp, #0x118]",
+   "5f9468: cmp x0, x1",
+   "5f946c: b.eq #0x5f9474",
+   "5f9470: bl #0x27b330 ; -> _ZdlPv",
+   "5f9474: ldr x20, [sp, #0xd0]",
+   "5f9478: cbz x20, #0x5f94f8",
+   "5f947c: ldr x2, [x20, #8]",
+   "5f9480: str x2, [sp, #0x98]",
+   "5f9484: add x0, x2, #8",
+   "5f9488: bl #0x288ce0 ; -> jquick_atomic_dec",
+   "5f948c: cmp w0, #1",
+   "5f9490: ldr x2, [sp, #0x98]",
+   "5f9494: str w0, [sp, #0x98]",
+   "5f9498: add x3, x2, #0xc",
+   "5f949c: b.eq #0x5f95e4",
+   "5f94a0: mov x0, x3",
+   "5f94a4: str x2, [sp, #0xb8]",
+   "5f94a8: bl #0x288ce0 ; -> jquick_atomic_dec",
+   "5f94ac: cmp w0, #1",
+   "5f94b0: ldr x2, [sp, #0xb8]",
+   "5f94b4: b.ne #0x5f94f8",
+   "5f94b8: ldr x3, [x2]",
+   "5f94bc: adrp x0, #0xa20000",
+   "5f94c0: ldr x0, [x0, #0x108]",
+   "5f94c4: ldr x3, [x3, #8]",
+   "5f94c8: cmp x3, x0",
+   "5f94cc: mov x0, x2",
+   "5f94d0: b.ne #0x5f979c",
+   "5f94d4: bl #0x27b330 ; -> _ZdlPv",
+   "5f94d8: ldr w0, [sp, #0x98]",
+   "5f94dc: cmp w0, #1",
+   "5f94e0: b.ne #0x5f94f8",
+   "5f94e4: ldr x2, [x20]",
+   "5f94e8: mov x0, x20",
+   "5f94ec: ldr x1, [x2, #8]",
+   "5f94f0: blr x1",
+   "5f94f4: nop ",
+   "5f94f8: ldr x1, [sp, #0x88]",
+   "5f94fc: ldr x0, [sp, #0xf8]",
+   "5f9500: cmp x0, x1",
+   "5f9504: b.eq #0x5f950c",
+   "5f9508: bl #0x27b330 ; -> _ZdlPv",
+   "5f950c: add x0, sp, #0xc8",
+   "5f9510: bl #0x281b40 ; -> _ZNK6JQuick4Json10bool_valueEv",
+   "5f9514: ands w0, w0, #0xff",
+   "5f9518: str w0, [sp, #0x98]",
+   "5f951c: b.ne #0x5f960c",
+   "5f9520: ldr x20, [sp, #0xc8]",
+   "5f9524: cbz x20, #0x5f956c",
+   "5f9528: ldr x2, [x20, #8]",
+   "5f952c: str x2, [sp, #0x88]",
+   "5f9530: add x0, x2, #8",
+   "5f9534: bl #0x288ce0 ; -> jquick_atomic_dec",
+   "5f9538: cmp w0, #1",
+   "5f953c: ldr x2, [sp, #0x88]",
+   "5f9540: str w0, [sp, #0x88]",
+   "5f9544: add x3, x2, #0xc",
+   "5f9548: b.eq #0x5f95b4",
+   "5f954c: mov x0, x3",
+   "5f9550: str x2, [sp, #0x90]",
+   "5f9554: bl #0x288ce0 ; -> jquick_atomic_dec",
+   "5f9558: cmp w0, #1",
+   "5f955c: ldr x2, [sp, #0x90]",
+   "5f9560: b.eq #0x5f970c",
+   "5f9564: ldr w0, [sp, #0x98]",
+   "5f9568: cbnz w0, #0x5f90c8",
+   "5f956c: ldr x0, [sp, #0x68]",
+   "5f9570: adrp x1, #0x885000",
+   "5f9574: add x1, x1, #0x320",
+   "5f9578: ldr x2, [sp, #0xd8]",
+   "5f960c: ldp x20, x0, [sp, #0xa0]",
+   "5f9610: mov x1, #0x6564",
+   "5f9614: movk x1, #0x7562, lsl #16",
+   "5f9618: mov x2, #8",
+   "5f961c: ldr x3, [sp, #0x88]",
+   "5f9620: movk x1, #0x6767, lsl #32",
+   "5f9624: movk x1, #0x7265, lsl #48",
+   "5f9628: stp x3, x2, [sp, #0xf8]",
+   "5f962c: mov x8, x20",
+   "5f9630: str x1, [sp, #0x108]",
+   "5f9634: strb wzr, [sp, #0x110]",
+   "5f9638: bl #0x28a070 ; -> _ZN6JQuick9getConfigERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "5f963c: adrp x2, #0x885000",
+   "5f9640: add x2, x2, #0x310",
+   "5f9644: mov x0, x20",
+   "5f9648: mov x3, #0xd",
+   "5f964c: ldr x20, [sp, #0x90]",
+   "5f9650: stp x20, x3, [sp, #0x118]",
+   "5f9654: ldr x4, [x2]",
+   "5f9658: str x4, [sp, #0x128]",
+   "5f965c: ldur x2, [x2, #5]",
+   "5f9660: strb wzr, [sp, #0x135]",
+   "5f9664: ldr x1, [sp, #0xb0]",
+   "5f9668: stur x2, [x20, #5]",
+   "5f966c: bl #0x2714a0 ; -> _ZNK6JQuick4JsonixERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "5f9670: bl #0x281b40 ; -> _ZNK6JQuick4Json10bool_valueEv",
+   "5f9674: ldr x1, [sp, #0x118]",
+   "5f9678: and w0, w0, #0xff",
+   "5f967c: str w0, [sp, #0x98]",
+   "5f9680: cmp x1, x20",
+   "5f9684: b.eq #0x5f9690",
+   "5f9688: mov x0, x1",
+   "5f968c: bl #0x27b330 ; -> _ZdlPv",
+   "5f9690: ldr x1, [sp, #0xd0]",
+   "5f9694: cbz x1, #0x5f96e4",
+   "5f9698: ldr x2, [x1, #8]",
+   "5f969c: str x2, [sp, #0x90]",
+   "5f96a0: str x1, [sp, #0xa0]",
+   "5f96a4: add x0, x2, #8",
+   "5f96a8: bl #0x288ce0 ; -> jquick_atomic_dec",
+   "5f96ac: mov w20, w0",
+   "5f96b0: ldr x2, [sp, #0x90]",
+   "5f96b4: cmp w0, #1",
+   "5f96b8: ldr x1, [sp, #0xa0]",
+   "5f96bc: add x3, x2, #0xc",
+   "5f96c0: b.eq #0x5f973c",
+   "5f96c4: mov x0, x3",
+   "5f96c8: str x1, [sp, #0x90]",
+   "5f96cc: str x2, [sp, #0xa0]",
+   "5f96d0: bl #0x288ce0 ; -> jquick_atomic_dec",
+   "5f96d4: cmp w0, #1",
+   "5f96d8: ldr x1, [sp, #0x90]",
+   "5f96dc: ldr x2, [sp, #0xa0]",
+   "5f96e0: b.eq #0x5f9758",
+   "5f96e4: ldr x1, [sp, #0x88]",
+   "5f96e8: ldr x0, [sp, #0xf8]",
+   "5f96ec: cmp x0, x1",
+   "5f96f0: b.eq #0x5f96f8",
+   "5f96f4: bl #0x27b330 ; -> _ZdlPv",
+   "5f96f8: ldr x20, [sp, #0xc8]",
+   "5f96fc: cbnz x20, #0x5f9528",
+   "5f9700: b #0x5f9564 ; -> 0x5f9564",
+   "5f9704: blr x1"
+  ],
+  "ServiceStack::startService_allow_entry": [
+   "5f9090: mov x1, x20",
+   "5f9094: ldr x3, [x3, #0x38]",
+   "5f9098: blr x3",
+   "5f909c: tst w0, #0xff",
+   "5f90a0: b.eq #0x5f92a8",
+   "5f90a4: ldr w2, [sp, #0x240]",
+   "5f90a8: mov x0, x20",
+   "5f90ac: adrp x1, #0x885000",
+   "5f90b0: add x1, x1, #0x2f8",
+   "5f90b4: and w20, w2, #1",
+   "5f90b8: bl #0x284230 ; -> _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc",
+   "5f90bc: cmp w0, #0",
+   "5f90c0: ccmp w20, #0, #0, ne",
+   "5f90c4: b.eq #0x5f93c0",
+   "5f90c8: ldr x0, [x19]"
+  ],
+  "Json_bool_value": [
+   "65c8c0: mov w0, #0",
+   "65c8c4: ret ",
+   "662df0: ldrb w0, [x0, #0x10]",
+   "662df4: ret "
+  ]
+ },
+ "string_refs": {
+  "JSDLink::linkToPoint": [
+   {
+    "pc": "0x5ec738",
+    "str": "falcon://"
+   },
+   {
+    "pc": "0x5ec9b4",
+    "str": "basic_string::append"
+   }
+  ],
+  "ServiceProvider::linkToPointAsProvider": [
+   {
+    "pc": "0x5ec190",
+    "str": "falcon://"
+   },
+   {
+    "pc": "0x5ec40c",
+    "str": "basic_string::append"
+   }
+  ],
+  "ServiceStack::startProvider": [
+   {
+    "pc": "0x5f9940",
+    "str": "[Tracing] enter ServiceStack::startProvider(%s)(%s) time=%lld FILE:%s LINE:%d."
+   },
+   {
+    "pc": "0x5f99c0",
+    "str": "[Tracing] leave ServiceStack::startProvider(%s)(%s) time=%lld FILE:%s LINE:%d."
+   }
+  ],
+  "JSAms::closeApp": [
+   {
+    "pc": "0x2eca58",
+    "str": "am.closeApp(%s) from %s.."
+   },
+   {
+    "pc": "0x2eccfc",
+    "str": "Permission denied."
+   }
+  ],
+  "JSAms::moveToBack": [
+   {
+    "pc": "0x2eb550",
+    "str": "Permission denied."
+   }
+  ],
+  "JSAms::hide": [
+   {
+    "pc": "0x2eb730",
+    "str": "Permission denied."
+   }
+  ]
+ },
+ "loader_strings": [
+  "/etc/miniapp/jsapis",
+  "/oem/secondary/etc/miniapp/jsapis/",
+  "custom_init_jsapis",
+  "libjsapi_",
+  "dlopen",
+  "dlsym"
+ ],
+ "cfg_json": {
+  "screen": {
+   "width": 960,
+   "height": 266,
+   "xoffset": 0,
+   "yoffset": 107,
+   "dbuffer": true,
+   "direction": 270,
+   "tp_direction": 270,
+   "tp_xoffset": 113,
+   "tp_yoffset": 0,
+   "bpp": 32
+  },
+  "device": {
+   "fb": "/dev/fb0",
+   "tp": "/dev/input/by-path/hyn_ts",
+   "mouse": "/dev/input/mouse0"
+  },
+  "debugger": {
+   "enable": true
+  },
+  "crash_report": {
+   "enable": true
+  },
+  "filemanager": {
+   "max_cache_size": 10485760,
+   "big_file_size": 524288
+  },
+  "imageloader": {
+   "image_cache_size": 12582912
+  },
+  "linksdk": {
+   "one_type_one_secret_pre_registration": true
+  }
+ }
+}

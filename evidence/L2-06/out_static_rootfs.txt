@@ -1,0 +1,396 @@
+# L2-06 static rootfs_x (from system_a.img erofs; SNAP-2026-12-15)
+== etc/passwd ==
+root:x:0:0:root:/root:/bin/sh
+daemon:x:1:1:daemon:/usr/sbin:/bin/false
+bin:x:2:2:bin:/bin:/bin/false
+sys:x:3:3:sys:/dev:/bin/false
+sync:x:4:100:sync:/bin:/bin/sync
+mail:x:8:8:mail:/var/spool/mail:/bin/false
+www-data:x:33:33:www-data:/var/www:/bin/false
+operator:x:37:37:Operator:/var:/bin/false
+nobody:x:65534:65534:nobody:/home:/bin/false
+dbus:x:1000:1000:DBus messagebus user:/var/run/dbus:/bin/false
+dhcpcd:x:1001:1001:dhcpcd user:/:/bin/false
+sshd:x:1002:1002:SSH drop priv user:/var/empty:/bin/false
+== etc/group ==
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+kmem:x:9:
+wheel:x:10:root
+cdrom:x:11:
+dialout:x:18:
+floppy:x:19:
+video:x:28:
+audio:x:29:
+tape:x:32:
+www-data:x:33:
+operator:x:37:
+utmp:x:43:
+plugdev:x:46:
+staff:x:50:
+lock:x:54:
+netdev:x:82:
+users:x:100:
+nobody:x:65534:
+dhcpcd:x:1001:
+sshd:x:1002:
+input:x:1003:
+render:x:1004:
+kvm:x:1005:
+dbus:x:1000:dbus
+== etc/shadow (masked: no hashes) ==
+root:<HASH(58 chars)>:::::::
+daemon:<LOCKED>:::::::
+bin:<LOCKED>:::::::
+sys:<LOCKED>:::::::
+sync:<LOCKED>:::::::
+mail:<LOCKED>:::::::
+www-data:<LOCKED>:::::::
+operator:<LOCKED>:::::::
+nobody:<LOCKED>:::::::
+dbus:<LOCKED>:::::::
+dhcpcd:<LOCKED>:::::::
+sshd:<LOCKED>:::::::
+== etc/gshadow (masked) ==
+== etc/shells ==
+644 0 0 27 regular file etc/shells
+/bin/bash
+/bin/ash
+/bin/sh
+== etc/nsswitch.conf ==
+644 0 0 230 regular file etc/nsswitch.conf
+# /etc/nsswitch.conf
+
+passwd:         files
+group:          files
+shadow:         files
+
+hosts:          files dns
+networks:       files dns
+
+protocols:      files
+services:       files
+ethers:         files
+rpc:            files
+== etc/securetty ==
+(absent)
+== etc/login.defs ==
+(absent)
+== etc/inittab ==
+644 0 0 1056 regular file etc/inittab
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+== etc/busybox.conf ==
+(absent)
+== etc/sudoers ==
+(absent)
+== key paths stat (mode uid gid size type name) ==
+755 0 0 4096 directory etc
+644 0 0 505 regular file etc/passwd
+644 0 0 392 regular file etc/group
+600 0 0 237 regular file etc/shadow
+755 0 0 4096 directory etc/init.d
+755 0 0 428 regular file etc/init.d/rcS
+755 0 0 20590 regular file etc/init.d/S01systeminit
+755 0 0 1683 regular file etc/init.d/S50launcher
+755 0 0 1128 regular file etc/init.d/S22syslogd
+755 0 0 617 regular file etc/init.d/S41dhcpcd
+755 0 0 427 regular file etc/init.d/S80dnsmasq
+755 0 0 579 regular file etc/init.d/S99crond
+644 0 0 469 regular file etc/profile
+755 0 0 4096 directory etc/dbus-1
+644 0 0 833 regular file etc/dbus-1/system.conf
+755 0 0 4096 directory usr
+775 0 0 20480 directory usr/bin
+755 0 0 833992 regular file usr/bin/busybox
+777 0 0 7 symbolic link usr/bin/su
+777 0 0 17 symbolic link usr/bin/passwd
+777 0 0 7 symbolic link usr/bin/login
+777 0 0 7 symbolic link usr/bin/setpriv
+755 0 0 10016 regular file usr/bin/guardian_run
+755 0 0 4096 directory usr/sbin
+755 0 0 34848 regular file usr/sbin/ubusd
+755 0 0 6032 regular file usr/bin/miniapp
+755 0 0 198912 regular file usr/bin/dbus-daemon
+755 0 0 777136 regular file usr/sbin/sshd
+755 0 0 739928 regular file usr/bin/ssh
+700 0 0 4096 directory root
+1777 0 0 4096 directory tmp
+755 0 0 4096 directory var
+777 0 0 6 symbolic link var/run
+755 0 0 4096 directory dev
+755 0 0 4096 directory userdisk
+755 0 0 4096 directory userdata
+755 0 0 4096 directory oem
+777 0 0 8 symbolic link data
+== root dir listing ==
+total 8
+drwx------  2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 24 root root 4096 Apr 22  2026 ..
+== home dir listing ==
+ls: cannot access 'home': No such file or directory
+ls: cannot access 'home': No such file or directory
+== SUID files (mode & 04000) ==
+== SGID files (mode & 02000, not SUID) ==
+== world-writable files (mode & 0002) ==
+666 0 0 190 ./etc/mdev.conf
+== world-writable dirs (mode & 0002) ==
+1777 0 0 4096 ./tmp
+== socket/fifo nodes in rootfs image ==
+== busybox / su / passwd / login / setpriv links ==
+ls: cannot access 'usr/bin/sudo': No such file or directory
+ls: cannot access 'usr/bin/chpasswd': No such file or directory
+ls: cannot access 'usr/bin/sulogin': No such file or directory
+ls: cannot access 'usr/bin/setlogcons': No such file or directory
+-rwxr-xr-x 1 root root 833992 Apr 22  2026 usr/bin/busybox
+lrwxrwxrwx 1 root root      7 Apr 22  2026 usr/bin/login -> busybox
+lrwxrwxrwx 1 root root     17 Apr 22  2026 usr/bin/passwd -> ../../bin/busybox
+lrwxrwxrwx 1 root root      7 Apr 22  2026 usr/bin/setpriv -> busybox
+lrwxrwxrwx 1 root root      7 Apr 22  2026 usr/bin/su -> busybox
+lrwxrwxrwx 1 root root     17 Apr 22  2026 usr/bin/vlock -> ../../bin/busybox
+== symlink counts ==
+all_symlinks=1139
+busybox_target_symlinks=192
+== etc/dbus-1/system.conf ==
+<!--
+This configuration file is no longer required and may be removed.
+
+In older versions of dbus, this file defined the behaviour of the well-known
+system bus. That behaviour is now determined by
+/usr/share/dbus-1/system.conf, which should not be edited.
+
+For local configuration changes, create a file
+system-local.conf or files matching system.d/*.conf in the same directory
+as this one, with a <busconfig> element containing configuration directives.
+These directives can override D-Bus or OS defaults.
+
+For upstream or distribution-wide defaults that can be overridden
+by a local sysadmin, create files matching
+/usr/share/dbus-1/system.d/*.conf instead.
+-->
+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+<busconfig></busconfig>
+== etc/dbus-1 tree ==
+etc/dbus-1:
+total 20
+drwxr-xr-x  3 root root 4096 Apr 22  2026 .
+drwxr-xr-x 23 root root 4096 Apr 22  2026 ..
+-rw-r--r--  1 root root  838 Apr 22  2026 session.conf
+-rw-r--r--  1 root root  833 Apr 22  2026 system.conf
+drwxr-xr-x  2 root root 4096 Apr 22  2026 system.d
+
+etc/dbus-1/system.d:
+total 28
+drwxr-xr-x 2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 3 root root 4096 Apr 22  2026 ..
+-rw-r--r-- 1 root root  567 Apr 22  2026 bluealsa.conf
+-rw-r--r-- 1 root root 1182 Apr 22  2026 bluetooth.conf
+-rw-r--r-- 1 root root  475 Apr 22  2026 dnsmasq.conf
+-rw-r--r-- 1 root root 1084 Apr 22  2026 pulseaudio-system.conf
+-rw-r--r-- 1 root root 1096 Apr 22  2026 wpa_supplicant.conf
+== usr/bin/runDbus ==
+#!/bin/sh
+#
+# messagebus:   The D-BUS systemwide message bus
+#
+# chkconfig: 345 97 03
+# description:  This is a daemon which broadcasts notifications of system events \
+#               and other messages. See http://www.freedesktop.org/software/dbus/
+#
+# processname: dbus-daemon
+# pidfile: /var/run/messagebus.pid
+#
+
+# Sanity checks.
+[ -x /usr/bin/dbus-daemon ] || exit 0
+
+# Create needed directories.
+[ -d /var/run/dbus ] || mkdir -p /var/run/dbus
+[ -d /var/lock/subsys ] || mkdir -p /var/lock/subsys
+[ -d /tmp/dbus ] || mkdir -p /tmp/dbus
+
+RETVAL=0
+
+start() {
+    printf "Starting system message bus: "
+
+    dbus-uuidgen --ensure
+    dbus-daemon --system
+    RETVAL=$?
+    echo "done"
+    [ $RETVAL -eq 0 ] && touch /var/lock/subsys/dbus-daemon
+}
+
+stop() {
+    printf "Stopping system message bus: "
+
+    ## we don't want to kill all the per-user $processname, we want
+    ## to use the pid file *only*; because we use the fake nonexistent 
+    ## program name "$servicename" that should be safe-ish
+    killall dbus-daemon
+    RETVAL=$?
+    echo "done"
+    if [ $RETVAL -eq 0 ]; then
+        rm -f /var/lock/subsys/dbus-daemon
+        rm -f /var/run/messagebus.pid
+    fi
+}
+
+# See how we were called.
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        stop
+        start
+        ;;
+    condrestart)
+        if [ -f /var/lock/subsys/$servicename ]; then
+            stop
+            start
+        fi
+        ;;
+    reload)
+        echo "Message bus can't reload its configuration, you have to restart it"
+        RETVAL=$?
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|condrestart|reload}"
+        ;;
+esac
+exit $RETVAL
+== usr/bin/run* modes ==
+-rwxr-xr-x 1 root root 1865 Apr 22  2026 usr/bin/runBlueAlsa
+-rwxr-xr-x 1 root root 2685 Apr 22  2026 usr/bin/runBluez
+-rwxr-xr-x 1 root root 1020 Apr 22  2026 usr/bin/runBtMgr
+-rwxr-xr-x 1 root root 3205 Apr 22  2026 usr/bin/runCapFrame
+-rwxr-xr-x 1 root root  922 Apr 22  2026 usr/bin/runCapTools
+lrwxrwxrwx 1 root root    9 Apr 22  2026 usr/bin/runcon -> coreutils
+-rwxr-xr-x 1 root root 1691 Apr 22  2026 usr/bin/runDbus
+-rwxr-xr-x 1 root root 1907 Apr 22  2026 usr/bin/runDictPen
+-rwxr-xr-x 1 root root  500 Apr 22  2026 usr/bin/runGsorChger
+-rwx------ 1 root root  302 Apr 22  2026 usr/bin/run_input_event_monitor
+-rwxr-xr-x 1 root root   46 Apr 22  2026 usr/bin/runLcdEsd
+-rwxr-xr-x 1 root root  442 Apr 22  2026 usr/bin/runOtaMgr
+lrwxrwxrwx 1 root root    7 Apr 22  2026 usr/bin/run-parts -> busybox
+-rwxr-xr-x 1 root root  932 Apr 22  2026 usr/bin/runResourceManager
+-rwxr-xr-x 1 root root  791 Apr 22  2026 usr/bin/runRkbtServer
+-rwxr-xr-x 1 root root  262 Apr 22  2026 usr/bin/run_screen_test.sh
+-rwxr-xr-x 1 root root 1055 Apr 22  2026 usr/bin/runSoundPlayer
+-rwxr-xr-x 1 root root 1344 Apr 22  2026 usr/bin/runSoundRecord
+-rwxr-xr-x 1 root root 1571 Apr 22  2026 usr/bin/runSysconfigMgr
+-rwxr-xr-x 1 root root   57 Apr 22  2026 usr/bin/runUbusd
+-rwx------ 1 root root  241 Apr 22  2026 usr/bin/run_uevent_monitor
+-rwxr-xr-x 1 root root  747 Apr 22  2026 usr/bin/runWifiMgr
+-rwxr-xr-x 1 root root 2368 Apr 22  2026 usr/bin/runWpas
+== init.d references to privilege/applet names ==
+etc/init.d/S23sysctl:3:# This script is used by busybox and procps-ng.
+etc/init.d/S23sysctl:10:# busybox does not have a "--system" option neither reports errors via syslog,
+etc/init.d/S23sysctl:12:# Testing the busybox sysctl exit code is fruitless, as at the moment, since
+etc/init.d/S23sysctl:14:# in a future busybox version.
+etc/init.d/S01systeminit:272:                        MOUNT="busybox mount"
+etc/init.d/S01systeminit:279:                        MOUNT="busybox mount"
+etc/init.d/S01systeminit:302:                        MOUNT="busybox mount"
+etc/init.d/S21mountall.sh:274:			MOUNT="busybox mount"
+etc/init.d/S21mountall.sh:281:			MOUNT="busybox mount"
+etc/init.d/S21mountall.sh:304:			MOUNT="busybox mount"
+== dbus/dhcpcd/account references in init scripts and run* ==
+etc/init.d/S01DisableDebugUart:13:		devmem  0xff080018 32 0x110000
+etc/init.d/S01systeminit:7:[ -d /var/run/dbus ] || mkdir -p /var/run/dbus
+etc/init.d/S01systeminit:545:            : $((MINIAPP_WAIT_DELAY -= 100000))
+etc/init.d/S41dhcpcd:3:# Start/stop dhcpcd
+etc/init.d/S41dhcpcd:6:DAEMON=/sbin/dhcpcd
+etc/init.d/S41dhcpcd:7:CONFIG=/etc/dhcpcd.conf
+etc/init.d/S41dhcpcd:8:PIDFILE=/var/run/dhcpcd.pid
+etc/init.d/S41dhcpcd:14:	echo "Starting dhcpcd..."
+etc/init.d/S41dhcpcd:18:	echo "Stopping dhcpcd..."
+etc/init.d/S41dhcpcd:22:	echo "Reloading dhcpcd configuration..."
+etc/init.d/S41dhcpcd:27:	sleep 1 # Prevent race condition: ensure dhcpcd stops before start.
+etc/dbus-1/system.d/bluetooth.conf:5: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+etc/dbus-1/system.d/pulseaudio-system.conf:3: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+etc/dbus-1/system.d/wpa_supplicant.conf:3: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+etc/dbus-1/system.d/bluealsa.conf:5: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+etc/dbus-1/system.d/dnsmasq.conf:3: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+etc/dbus-1/session.conf:4:In older versions of dbus, this file defined the behaviour of the well-known
+etc/dbus-1/session.conf:6:/usr/share/dbus-1/session.conf, which should not be edited.
+etc/dbus-1/session.conf:15:/usr/share/dbus-1/session.d/*.conf instead.
+etc/dbus-1/session.conf:18: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+etc/dbus-1/system.conf:4:In older versions of dbus, this file defined the behaviour of the well-known
+etc/dbus-1/system.conf:6:/usr/share/dbus-1/system.conf, which should not be edited.
+etc/dbus-1/system.conf:15:/usr/share/dbus-1/system.d/*.conf instead.
+etc/dbus-1/system.conf:18: "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
+usr/bin/runDbus:7:#               and other messages. See http://www.freedesktop.org/software/dbus/
+usr/bin/runDbus:9:# processname: dbus-daemon
+usr/bin/runDbus:14:[ -x /usr/bin/dbus-daemon ] || exit 0
+usr/bin/runDbus:17:[ -d /var/run/dbus ] || mkdir -p /var/run/dbus
+usr/bin/runDbus:19:[ -d /tmp/dbus ] || mkdir -p /tmp/dbus
+usr/bin/runDbus:26:    dbus-uuidgen --ensure
+usr/bin/runDbus:27:    dbus-daemon --system
+usr/bin/runDbus:30:    [ $RETVAL -eq 0 ] && touch /var/lock/subsys/dbus-daemon
+usr/bin/runDbus:39:    killall dbus-daemon
+usr/bin/runDbus:43:        rm -f /var/lock/subsys/dbus-daemon
+== busybox.fragment ==
+CONFIG_FEATURE_TAR_AUTODETECT=y
+CONFIG_GROUPS=y
+CONFIG_TIMEOUT=y
+CONFIG_FEATURE_BLKID_TYPE=y
+CONFIG_FEATURE_GPT_LABEL=y
+CONFIG_TASKSET=y
+CONFIG_FEATURE_TASKSET_FANCY=y
+CONFIG_PMAP=y
+CONFIG_FEATURE_PS_ADDITIONAL_COLUMNS=y
+CONFIG_FEATURE_TOP_SMP_CPU=y
+CONFIG_FEATURE_TOP_DECIMALS=y
+CONFIG_FEATURE_TOP_SMP_PROCESS=y
+CONFIG_FEATURE_TOPMEM=y
+CONFIG_FEATURE_SHOW_THREADS=y
+CONFIG_FEATURE_MOUNT_HELPERS=y
+CONFIG_FEATURE_MOUNT_LABEL=y
+ 
+: not found

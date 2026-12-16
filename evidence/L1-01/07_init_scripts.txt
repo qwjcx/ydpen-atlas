@@ -1,0 +1,153 @@
+# 07 /etc/inittab 与 init.d 引导脚本（实测从 rootfs.tar 读取）
+
+tar 成员命中: 4 / 4
+
+===== etc/inittab
+# bytes=1056 sha256=9b22c6927551b2084be1447287f8e2f8bfcaa107cb7078edb16fe50996138ee1 inventory_hash_match=True
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+
+===== etc/init.d/rcS
+# bytes=428 sha256=75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff inventory_hash_match=True
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+
+===== etc/init.d/rcK
+# bytes=423 sha256=29f26aa195e47ceaf9b505961f47227675127ce9837ff1b0139a5b49ba43e266 inventory_hash_match=True
+#!/bin/sh
+
+
+# Stop all init scripts in /etc/init.d
+# executing them in reversed numerical order.
+#
+for i in $(ls -r /etc/init.d/S??*) ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set stop
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i stop
+	    ;;
+    esac
+done
+
+===== etc/init.d/S01DisableDebugUart
+# bytes=349 sha256=9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6 inventory_hash_match=True
+#!/bin/sh
+#
+# Disabled the debug uart i/o
+#
+
+case "$1" in
+start)
+		echo "S01 run=================" > /dev/kmsg
+		single_drm &
+		# set timezone to Asia/Shanghai
+		hwclock -t
+		# disabled debug uart i/o
+		devmem  0xff080018 32 0x110000
+        ;;
+stop)
+        sleep 0.5
+        ;;
+*)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+esac
+
+exit 0
+
+## 执行顺序（按文件名字典序，来自 meta/initd_ls.txt 的 S??* 条目）
+   1. S01DisableDebugUart
+   2. S01systeminit
+   3. S10async_commit.sh
+   4. S20blocklink
+   5. S20urandom
+   6. S21mountall.sh
+   7. S22-app-launcher
+   8. S22syslogd
+   9. S23klogd
+  10. S23sysctl
+  11. S40load_modules
+  12. S41dhcpcd
+  13. S49ntp
+  14. S50launcher
+  15. S80dnsmasq
+  16. S99-auto-reboot
+  17. S99_run_test_scripts
+  18. S99collect_panic
+  19. S99crond
+  20. S99input-event-daemon
+  S 脚本数: 20
+  rcS 用 glob /etc/init.d/S??*（字典序）；*.sh 子 shell source 并 set start，其余执行 "$i start"。
+  注: meta/initd_ls.txt 列出 20 个 S 脚本；与 numbers.json inventory_etc_initd_files=24（含 rcK/rcS/ninfod.sh/.usb_config）口径不冲突。

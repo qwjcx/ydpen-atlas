@@ -1,0 +1,258 @@
+#tag	path:line	text
+sys_config	etc/init.d/S01systeminit:564	spk_volume=`sys_config spk_volume`
+debug_cfg	etc/init.d/S01systeminit:651	if [ ! -f /data/cfg/debug.cfg ];then
+debug_cfg	etc/init.d/S01systeminit:652	cp /etc/debug.cfg /data/cfg/debug.cfg
+bt_conf	etc/init.d/S50launcher:22	guardian_run_service /usr/bin/runBluez
+wpas	etc/init.d/S50launcher:51	killall wpa_supplicant
+bt_conf	etc/init.d/S50launcher:52	killall bluetoothd
+ota	etc/init.d/S50launcher:54	killall ota_mgr
+ota	etc/init.d/S50launcher:60	kill_services ota_mgr
+bt_conf	etc/init.d/S50launcher:64	kill_services bluetoothd
+wpas	etc/init.d/S50launcher:65	kill_services wpa_supplicant
+bt_conf	etc/init.d/S50launcher:67	bt_init.sh stop
+bt_conf	etc/pulse/default.pa:61	.ifexists module-bluetooth-policy.so
+bt_conf	etc/pulse/default.pa:62	load-module module-bluetooth-policy
+bt_conf	etc/pulse/default.pa:65	.ifexists module-bluetooth-discover.so
+bt_conf	etc/pulse/default.pa:66	load-module module-bluetooth-discover
+wpas	usr/bin/wifi_start.sh:4	CONF=/tmp/wpa_supplicant.conf
+wpas	usr/bin/wifi_start.sh:6	cp /etc/wpa_supplicant.conf /tmp/
+wpas	usr/bin/wifi_start.sh:10	killall wpa_supplicant
+wpas	usr/bin/wifi_start.sh:12	wpa_supplicant -B -i wlan0 -c $CONF
+sys_config	usr/bin/runBtMgr:7	bt=`sys_config bt`
+bt_conf	usr/bin/runBtMgr:12	bluez_state=`ps | grep bluetoothd | grep -v grep`
+bt_conf	usr/bin/runBtMgr:15	if [ "" != "${bluez_state}" ]; then
+bt_conf	usr/bin/runBtMgr:19	bluez_state=`ps | grep bluetoothd | grep -v grep`
+debug_cfg	usr/bin/runBtMgr:30	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+bt_conf	usr/bin/bt_init.sh:5	bt_open_state=`cat /dev/bes2600 | grep bt_opened:1`
+bt_conf	usr/bin/bt_init.sh:7	if [ -n "${hci_open_state}" ] && [ -n "${bt_open_state}" ] ; then
+bt_conf	usr/bin/bt_init.sh:14	echo ifname:none cmd:BT_ON > /dev/bes2600
+bt_conf	usr/bin/bt_init.sh:18	echo ifname:none cmd:BT_SLEEP > /dev/bes2600
+bt_conf	usr/bin/bt_init.sh:27	echo ifname:none cmd:BT_WAKEUP > /dev/bes2600
+bt_conf	usr/bin/bt_init.sh:35	echo ifname:none cmd:BT_OFF > /dev/bes2600
+bt_conf	usr/bin/bt_init.sh:180	echo 0 > /proc/bluetooth/sleep/btwrite
+bt_conf	usr/bin/bt_init.sh:183	echo 1 > /proc/bluetooth/sleep/btwrite
+bt_conf	usr/bin/bt_init.sh:232	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"1\"}
+bt_conf	usr/bin/bt_init.sh:237	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"0\"}
+ota	usr/bin/switchPartition.sh:30	other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+ota	usr/bin/switchPartition.sh:35	other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+ota	usr/bin/switchPartition.sh:40	a_slot_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+ota	usr/bin/switchPartition.sh:41	b_slot_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+usb_config	usr/bin/S98usbdevice:400	if [ ! -e "/etc/init.d/.usb_config" ]; then
+usb_config	usr/bin/S98usbdevice:401	echo "$0: Cannot find .usb_config"
+usb_config	usr/bin/S98usbdevice:405	if [ -e /tmp/.usb_config ]; then
+usb_config	usr/bin/S98usbdevice:406	USB_CONFIG_FILE=/tmp/.usb_config
+usb_config	usr/bin/S98usbdevice:408	USB_CONFIG_FILE=/tmp/.usb_config
+usb_config	usr/bin/S98usbdevice:409	cp /etc/init.d/.usb_config /tmp/.usb_config
+usb_config	usr/bin/S98usbdevice:432	if [ ! -e /tmp/.usb_config ]; then
+usb_config	usr/bin/S98usbdevice:433	cp /etc/init.d/.usb_config /tmp/.usb_config
+usb_config	usr/bin/S98usbdevice:435	echo "USB_FORCE_CHANGED" >> /tmp/.usb_config
+usb_config	usr/bin/S98usbdevice:440	sed -i "/USB_FORCE_CHANGED/d" /tmp/.usb_config
+ota	usr/bin/system_power_off:6	check_ota_status()
+ota	usr/bin/system_power_off:114	check_ota_status
+ota	usr/bin/system_power_off:160	check_ota_status
+debug_cfg	usr/bin/runSoundRecord:6	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+sys_config	usr/bin/save_sys_cfg:7	cfg_file=/data/cfg/sys_config.conf
+debug_cfg	usr/bin/runCapFrame:12	save_core=$(cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}')
+bt_conf	usr/bin/bt_load_bes2600_firmware:5	echo ifname:none cmd:BT_ON > /dev/bes2600
+sys_config	usr/bin/input-event-handle:6	save_config="/data/cfg/sys_config.conf"
+sys_config	usr/bin/input-event-handle:12	local save_bright_time=`sys_config bright_time`
+sys_config	usr/bin/input-event-handle:59	sys_config bright_time ${screen_off_time}
+ota	usr/bin/check_updata_result:9	if [ ! -f "/userdata/version_ota" -o "" != "$ota_download_success" -o "" != "$diff_pkg_download" ];then
+usb_config	usr/bin/usbconfig:7	if [ -e /tmp/.usb_config ]; then
+debug_cfg	usr/bin/remount_diskpart:9	remount_rw=`cat /data/cfg/debug.cfg | grep "remount_rw=" | awk -F= '{print $2}'`
+debug_cfg	usr/bin/runRkbtServer:12	save_core=`cat /data/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+wpas	usr/bin/wifi_ap6xxx_rftest.sh:2	killall ipc-daemon netserver connmand wpa_supplicant
+bt_conf	usr/bin/wifi_ap6xxx_rftest.sh:3	echo "Pull BT_REG_ON to Low"
+bt_conf	usr/bin/system_post_wakeup:3	rtl_wifi_bt_resume()
+sys_config	usr/bin/system_post_wakeup:21	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:33	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:34	bt_init.sh start
+bt_conf	usr/bin/system_post_wakeup:35	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:36	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:37	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:38	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:42	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:46	rtl_wifi_bt_resume_on_coco()
+sys_config	usr/bin/system_post_wakeup:58	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:70	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:71	bt_init.sh start
+bt_conf	usr/bin/system_post_wakeup:72	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:73	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:74	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:75	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:79	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:83	rtl_wifi_bt_resume_on_apollo()
+sys_config	usr/bin/system_post_wakeup:95	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:107	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:108	bt_init.sh start
+bt_conf	usr/bin/system_post_wakeup:109	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:110	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:111	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:112	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:116	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:120	rtl_wifi_bt_resume_on_cherry()
+sys_config	usr/bin/system_post_wakeup:132	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:144	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:145	bt_init.sh start
+bt_conf	usr/bin/system_post_wakeup:146	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:147	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:148	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:149	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:153	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:157	bes_wifi_bt_resume()
+sys_config	usr/bin/system_post_wakeup:162	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:174	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:175	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:176	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:177	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:178	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:182	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:186	bes_wifi_bt_resume_on_cv1826()
+sys_config	usr/bin/system_post_wakeup:192	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:204	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:205	echo "ifname:none cmd:BT_ON" > /dev/bes2600
+bt_conf	usr/bin/system_post_wakeup:207	bt_init.sh start
+bt_conf	usr/bin/system_post_wakeup:208	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:209	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:210	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:211	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:215	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:219	skw_wifi_bt_resume()
+sys_config	usr/bin/system_post_wakeup:224	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:237	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:239	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:240	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:241	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:242	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:246	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:250	bes_wifi_bt_resume_on_rk3562_fast()
+sys_config	usr/bin/system_post_wakeup:256	sys_wifi_state=`sys_config wifi`
+bt_conf	usr/bin/system_post_wakeup:270	if [ -f /tmp/bt_status ];then
+bt_conf	usr/bin/system_post_wakeup:271	echo "ifname:none cmd:BT_ON" > /dev/bes2600
+bt_conf	usr/bin/system_post_wakeup:273	bt_init.sh start
+bt_conf	usr/bin/system_post_wakeup:274	tmp_bt_state=`cat /tmp/bt_status`
+sys_config	usr/bin/system_post_wakeup:275	sys_bt_state=`sys_config bt`
+bt_conf	usr/bin/system_post_wakeup:276	if [ "$tmp_bt_state" != "$sys_bt_state" ]; then
+bt_conf	usr/bin/system_post_wakeup:277	if [ "$tmp_bt_state" == "1" ] ;then
+bt_conf	usr/bin/system_post_wakeup:281	rm  -f /tmp/bt_status
+bt_conf	usr/bin/system_post_wakeup:317	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:337	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:357	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:385	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:387	bes_wifi_bt_resume_on_rk3562_fast
+bt_conf	usr/bin/system_post_wakeup:423	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:425	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:444	bes_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:446	rtl_wifi_bt_resume_on_coco
+bt_conf	usr/bin/system_post_wakeup:448	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:450	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:452	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:455	bes_wifi_bt_resume_on_rk3562_fast
+bt_conf	usr/bin/system_post_wakeup:457	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:459	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:461	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:463	rtl_wifi_bt_resume_on_apollo
+bt_conf	usr/bin/system_post_wakeup:465	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:467	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:469	bes_wifi_bt_resume_on_cv1826
+bt_conf	usr/bin/system_post_wakeup:471	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:473	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:475	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:477	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:479	skw_wifi_bt_resume
+bt_conf	usr/bin/system_post_wakeup:481	rtl_wifi_bt_resume_on_cherry
+bt_conf	usr/bin/system_post_wakeup:483	rtl_wifi_bt_resume
+debug_cfg	usr/bin/runDictPen:15	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+ota	usr/bin/runDictPen:44	/usr/bin/switchPartition > /dev/null 2>&1
+ota	usr/bin/runDictPen:66	/usr/bin/update_engine --misc=clear
+sys_config	usr/bin/load_sys_cfg:5	cfg_file=/data/cfg/sys_config.conf
+sys_config	usr/bin/runSysconfigMgr:7	sys_config_state=`cat /data/cfg/sys_config.conf | grep sku=`
+sys_config	usr/bin/runSysconfigMgr:8	if [ -z "${sys_config_state}" ]; then
+sys_config	usr/bin/runSysconfigMgr:9	rm -f /data/cfg/sys_config.conf
+debug_cfg	usr/bin/runSysconfigMgr:30	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+bt_conf	usr/bin/load_module.sh:13	insmod bluetooth.ko
+debug_cfg	usr/bin/runBlueAlsa:6	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+bt_conf	usr/bin/bes_recovery:4	/usr/bin/ubus send yd_bt_mgr.bt_device.control {\"method\":\"attach\",\"attach_run\":\"0\"}
+bt_conf	usr/bin/bes_recovery:6	/bin/echo ifname:none cmd:BT_OFF > /dev/bes2600
+bt_conf	usr/bin/bes_recovery:8	/bin/echo ifname:none cmd:BT_ON > /dev/bes2600
+bt_conf	usr/bin/bes_recovery:10	/usr/bin/bt_init.sh stop
+bt_conf	usr/bin/bes_recovery:11	/usr/bin/bt_init.sh start
+ota	usr/bin/runOtaMgr:3	/usr/bin/killall -9 ota_mgr
+debug_cfg	usr/bin/runOtaMgr:5	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+ota	usr/bin/runOtaMgr:17	/usr/bin/ota_mgr >> $LOG_FILE 2>&1
+wpas	usr/bin/runWifiMgr:6	wpa_state=`ps | grep wpa_supplicant | grep -v grep`
+wpas	usr/bin/runWifiMgr:13	wpa_state=`ps | grep wpa_supplicant | grep -v grep`
+sys_config	usr/bin/runWifiMgr:18	wifi=`sys_config wifi`
+debug_cfg	usr/bin/runWifiMgr:23	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+wpas	usr/bin/revert_dhcpcd:3	is_wpa_supplicant_run=`ps | grep wpa_supplicant | grep -v grep`
+wpas	usr/bin/revert_dhcpcd:7	if [ "" != "$is_wpa_supplicant_run" ]; then
+usb_config	usr/bin/export_udisk:19	echo usb_ums_en > /tmp/.usb_config
+bt_conf	usr/bin/runBluez:5	bt_init.sh start
+bt_conf	usr/bin/runBluez:19	bt_open_state=`cat /dev/bes2600 | grep bt_opened`
+bt_conf	usr/bin/runBluez:22	if [ -n "${bt_open_state}" ]; then
+bt_conf	usr/bin/runBluez:26	bt_open_state=`cat /dev/bes2600 | grep bt_opened`
+bt_conf	usr/bin/runBluez:29	bt_init.sh start
+bt_conf	usr/bin/runBluez:84	btmgmt le off
+bt_conf	usr/bin/runBluez:101	/usr/bin/killall -9 bluetoothd
+debug_cfg	usr/bin/runBluez:103	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+bt_conf	usr/bin/runBluez:114	/usr/libexec/bluetooth/bluetoothd -C -n -d -E > /dev/null 2>&1
+debug_cfg	usr/bin/runSoundPlayer:5	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+bt_conf	usr/bin/bt_pcba_test:5	echo ifname:none cmd:BT_ON > /dev/bes2600
+debug_cfg	usr/bin/runResourceManager:5	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+wpas	usr/bin/runWpas:7	echo "wpa_supplicant start ..." > /data/applog/wpa.log
+wpas	usr/bin/runWpas:8	if [ -f "/userdata/cfg/wpa_supplicant.conf" ]; then
+wpas	usr/bin/runWpas:9	echo "check wpas.conf content format" >> /data/applog/wpa.log
+wpas	usr/bin/runWpas:10	if [ `grep -c "ctrl_interface=/var/run/wpa_supplicant" /userdata/cfg/wpa_supplicant.conf` -eq 1 ] \
+wpas	usr/bin/runWpas:11	&& [ `grep -c "update_config=1" /userdata/cfg/wpa_supplicant.conf` -eq 1 ]; then
+wpas	usr/bin/runWpas:12	echo "check wpa_supplicant.conf successfully!" >> /data/applog/wpa.log
+wpas	usr/bin/runWpas:13	elif [ `grep -c "ctrl_interface=/var/run/wpa_supplicant" /userdata/cfg/wpa_supplicant.conf.bak` -eq 1 ] \
+wpas	usr/bin/runWpas:14	&& [ `grep -c "update_config=1" /userdata/cfg/wpa_supplicant.conf.bak` -eq 1 ]; then
+wpas	usr/bin/runWpas:15	cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf
+wpas	usr/bin/runWpas:16	echo "cp /userdata/cfg/wpa_supplicant.conf.bak /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+wpas	usr/bin/runWpas:18	cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf
+wpas	usr/bin/runWpas:19	echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+wpas	usr/bin/runWpas:22	cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf
+wpas	usr/bin/runWpas:23	echo "cp /etc/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf" >> /data/applog/wpa.log
+wpas	usr/bin/runWpas:25	cp /userdata/cfg/wpa_supplicant.conf /userdata/cfg/wpa_supplicant.conf.bak
+wpas	usr/bin/runWpas:29	/usr/bin/killall -9 wpa_supplicant
+wpas	usr/bin/runWpas:32	if [ -f /var/run/wpa_supplicant/wlan0 ] ;then
+wpas	usr/bin/runWpas:33	/bin/rm /var/run/wpa_supplicant/wlan0
+wpas	usr/bin/runWpas:34	echo "/bin/rm /var/run/wpa_supplicant/wlan0" >> /data/applog/wpa.log
+debug_cfg	usr/bin/runWpas:37	save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+wpas	usr/bin/runWpas:66	/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+ota	usr/bin/system_sleep_wakeup:11	check_ota_status()
+sys_config	usr/bin/system_sleep_wakeup:55	if [ -f "/data/cfg/sys_config.conf" ] && [ -r "/data/cfg/sys_config.conf" ]; then
+sys_config	usr/bin/system_sleep_wakeup:56	local val=$(grep '^idle_poweroff_time=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+sys_config	usr/bin/system_sleep_wakeup:60	local mode=$(grep '^idle_poweroff_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+sys_config	usr/bin/system_sleep_wakeup:68	if [ -f "/data/cfg/sys_config.conf" ] && [ -r "/data/cfg/sys_config.conf" ]; then
+sys_config	usr/bin/system_sleep_wakeup:69	local val=$(grep '^bag_mode=' "/data/cfg/sys_config.conf" | cut -d'=' -f2)
+sys_config	usr/bin/system_sleep_wakeup:515	sys_config wifi 1
+sys_config	usr/bin/system_sleep_wakeup:517	sys_config wifi 0
+bt_conf	usr/bin/system_sleep_wakeup:519	bt_state=`cat /tmp/bt_status`
+bt_conf	usr/bin/system_sleep_wakeup:520	if [ "1" == "$bt_status" ]; then
+sys_config	usr/bin/system_sleep_wakeup:521	sys_config bt 1
+sys_config	usr/bin/system_sleep_wakeup:523	sys_config bt 0
+sys_config	usr/bin/system_sleep_wakeup:534	bt_state=`sys_config bt`
+bt_conf	usr/bin/system_sleep_wakeup:535	echo $bt_state > /tmp/bt_status
+sys_config	usr/bin/system_sleep_wakeup:538	wifi_state=`sys_config wifi`
+sys_config	usr/bin/system_sleep_wakeup:555	bt_state=`sys_config bt`
+bt_conf	usr/bin/system_sleep_wakeup:556	echo $bt_state > /tmp/bt_status
+bt_conf	usr/bin/system_sleep_wakeup:558	bt_init.sh stop
+bt_conf	usr/bin/system_sleep_wakeup:559	echo "ifname:none cmd:BT_OFF" > /dev/bes2600
+sys_config	usr/bin/system_sleep_wakeup:561	wifi_state=`sys_config wifi`
+sys_config	usr/bin/system_sleep_wakeup:580	bt_state=`sys_config bt`
+bt_conf	usr/bin/system_sleep_wakeup:581	echo $bt_state > /tmp/bt_status
+sys_config	usr/bin/system_sleep_wakeup:584	wifi_state=`sys_config wifi`
+sys_config	usr/bin/system_sleep_wakeup:609	bt_state=`sys_config bt`
+bt_conf	usr/bin/system_sleep_wakeup:610	echo $bt_state > /tmp/bt_status
+bt_conf	usr/bin/system_sleep_wakeup:611	bt_init.sh stop
+sys_config	usr/bin/system_sleep_wakeup:613	wifi_state=`sys_config wifi`
+ota	usr/bin/system_sleep_wakeup:696	check_ota_status
+ota	usr/bin/system_sleep_wakeup:707	check_ota_status
+bt_conf	usr/lib/pm-utils/sleep.d/03wifibt:15	bt_init.sh&
+bt_conf	rockchip-test/rockchip_test.sh:38	echo "bluetooth test:       13 (bluetooth on off test)"
+bt_conf	rockchip-test/rockchip_test.sh:86	bluetooth_test()
+bt_conf	rockchip-test/rockchip_test.sh:88	bash ${CURRENT_DIR}/wifibt/bt_onoff.sh &
+bt_conf	rockchip-test/rockchip_test.sh:174	bluetooth_test
+bt_conf	rockchip-test/wifibt/bt_onoff.sh:4	bt_pcba_test
+bt_conf	rockchip-test/wifibt/bt_onoff.sh:9	dmesg > /userdata/rockchip-test/bt_dmesg.txt

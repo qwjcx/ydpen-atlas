@@ -1,0 +1,64 @@
+# guardian_run instances from PS_FULL (snapshot capture: evidence/L2-04/01_ps.txt)
+total_ps_rows=156
+guardian_run_rows=14
+distinct_managed_entries=14
+all_ppid_eq_1=True
+all_state_S=True
+
+## INSTANCES
+PID	PPID	STAT	ELAPSED	ARGS
+136	1	S	24:37	/usr/bin/guardian_run ubusd
+156	1	S	24:37	/usr/bin/guardian_run /usr/bin/runDictPen
+321	1	S	24:35	/usr/bin/guardian_run /usr/bin/runSysconfigMgr
+322	1	S	24:35	/usr/bin/guardian_run /usr/bin/runSoundPlayer start
+371	1	S	24:35	/usr/bin/guardian_run /usr/bin/runCapFrame
+417	1	S	24:35	/usr/bin/guardian_run /usr/bin/runWpas
+418	1	S	24:35	/usr/bin/guardian_run /usr/bin/runWifiMgr
+757	1	S	24:33	/usr/bin/guardian_run /usr/bin/runSoundRecord start
+1049	1	S	24:33	/usr/bin/guardian_run /usr/bin/run_uevent_monitor
+1061	1	S	24:33	/usr/bin/guardian_run /usr/bin/run_input_event_monitor
+1076	1	S	24:33	/usr/bin/guardian_run /usr/bin/runBluez
+1090	1	S	24:32	/usr/bin/guardian_run /usr/bin/runBlueAlsa
+1105	1	S	24:32	/usr/bin/guardian_run /usr/bin/runBtMgr
+1126	1	S	24:32	/usr/bin/guardian_run /usr/bin/runOtaMgr
+
+## DIRECT_CHILDREN (rows whose PPID is a guardian pid)
+GUARDIAN_PID	CHILD_PID	CHILD_USER	CHILD_STAT	CHILD_CMD
+136	146	root	S	ubusd
+156	159	root	S	{runDictPen} /bin/sh /usr/bin/runDictPen
+321	324	root	S	{runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+322	325	root	S	{runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+371	375	root	S	{runCapFrame} /bin/sh /usr/bin/runCapFrame
+417	422	root	S	{runWpas} /bin/sh /usr/bin/runWpas
+418	425	root	S	{runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+757	759	root	S	{runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+1049	1052	root	S	{run_uevent_moni} /bin/sh /usr/bin/run_uevent_monitor
+1061	1065	root	S	{run_input_event} /bin/sh /usr/bin/run_input_event_monitor
+1076	1080	root	S	{runBluez} /bin/sh /usr/bin/runBluez
+1090	1092	root	S	{runBlueAlsa} /bin/sh /usr/bin/runBlueAlsa
+1105	1108	root	S	{runBtMgr} /bin/sh /usr/bin/runBtMgr
+1126	1129	root	S	{runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+
+## PROC_DETAIL (parsed for each guardian pid)
+PID	PPid	State	Uid	Gid	Threads	CapEff	NoNewPrivs	cwd	exe	fds
+136	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+156	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+321	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+322	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+371	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+417	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+418	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+757	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+1049	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+1061	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+1076	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+1090	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+1105	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+1126	1	S	0 0 0 0	0 0 0 0	1	000001ffffffffff	0	/	/usr/bin/guardian_run	0->/dev/null 1->/dev/console 2->/dev/console
+
+## COUNTS
+detail_blocks_for_guardians=14/14
+uid_all_zero=True
+capeff_all_full=True
+fds_all_devnull_console=True
+unredacted_sn_like_token_present=False

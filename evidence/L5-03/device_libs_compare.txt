@@ -1,0 +1,28 @@
+﻿== jsapi
+  amr        libjsapi_reciter.so 169880 sha256 4b53d545a570da5015a45bf6fa61a4cdc64680259a78e43849185cbeada131ac md5 50d073bf1c17ee4660eb1b6668fbbd9d
+  installed  installed_jsapi.so 306112 sha256 4ede261eec559b8c9343c5495014a7f4c2212423a0897df5d744c04959f4d6b1 md5 91e2143fad9fdf5743210bc6a7bbbe23
+  dynsym 499 vs 499 tuples_equal: True
+  needed 67 vs 67 same_set: False
+  needed only_amr: ['libbusiness_reciter.so']
+  needed only_installed: ['libbusiness_reciter_1024734147.so']
+  soname libjsapi_reciter.so -> libjsapi_reciter_1024734147.so
+  .text          equal 53696/53696
+  .rodata        equal 10858/10858
+  .data.rel.ro   equal 688/688
+  .eh_frame      equal 10588/10588
+  .hash          equal 3056/3056
+  .dynstr        DIFF 43902/43967
+== business
+  amr        libbusiness_reciter.so 493464 sha256 52ea7d2e4c561575b1331aa4e21a471def8b33c554baf8d8f2ca31213cd495c6 md5 a6ebf86f729766330753c0585efe3ff7
+  installed  installed_business.so 602136 sha256 9cc23cf3167f3eebcf5e804bbeacc3daa692f09675a884bf7852d24f1029b205 md5 da3e138275295740d4401be6a5b31e2a
+  dynsym 794 vs 794 tuples_equal: True
+  needed 66 vs 66 same_set: True
+  needed only_amr: []
+  needed only_installed: []
+  soname libbusiness_reciter.so -> libbusiness_reciter_1024734147.so
+  .text          equal 236864/236864
+  .rodata        equal 44852/44852
+  .data.rel.ro   equal 3016/3016
+  .eh_frame      equal 36420/36420
+  .hash          equal 5268/5268
+  .dynstr        DIFF 72540/72574

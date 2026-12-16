@@ -1,0 +1,29 @@
+# rootfs libfalcon/runDictPen/miniapp strings (server rootfs_x, read-only)
+# command: strings -n 4 <elf> | grep -i -E 'jsapis|libjsapi|custom_init_jsapis|PrivateJSApiEntry'
+# note: 仅摘录匹配行，排序去重
+## usr/lib/libfalcon.so
+custom_init_jsapis
+	"custom_init_jsapis after"
+	"custom_init_jsapis before"
+ERROR:%s:dlsym in custom_init_jsapis
+/etc/miniapp/jsapis
+	"Falcon __load_custom_jsapis"
+libjsapi_
+libjsapi_proxy.so
+/oem/secondary/etc/miniapp/jsapis/
+PrivateJSApiEntry::deinit do unload jsapis
+PrivateJSApiEntry::deinit ref=%d
+PrivateJSApiEntry::init do load jsapis
+PrivateJSApiEntry::init ref=%d
+_ZN6falcon17PrivateJSApiEntry4initERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+_ZN6falcon17PrivateJSApiEntry6deinitEb
+_ZN6falcon17PrivateJSApiEntryC1ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+_ZN6falcon17PrivateJSApiEntryC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+_ZN6JQuick20__load_custom_jsapisEPKc
+_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_PN6falcon17PrivateJSApiEntryEESt10_Select1stISB_ESt4lessIS5_ESaISB_EE24_M_get_insert_unique_posERS7_
+_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_PN6falcon17PrivateJSApiEntryEESt10_Select1stISB_ESt4lessIS5_ESaISB_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorISB_ERS7_
+_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_PN6falcon17PrivateJSApiEntryEESt10_Select1stISB_ESt4lessIS5_ESaISB_EE4findERS7_
+## usr/bin/runDictPen
+export LD_LIBRARY_PATH=$APP_PATH/libs:$LD_LIBRARY_PATH:/etc/miniapp/jsapis:/etc/miniapp/messageknife
+## usr/bin/miniapp
+libjsapi_proxy.so

@@ -1,0 +1,93 @@
+# read-only pen probe (stdin sh -s); pid values are this sample only
+== candidate processes ==
+  260 root      7:37 /usr/bin/miniapp
+  346 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  349 root      0:00 {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  366 root      0:05 {main} /oem/YoudaoDictPen/output/SoundPlayer
+  762 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  765 root      0:00 {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  798 root      0:06 {main} /oem/YoudaoDictPen/output/SoundRecord
+PIDS=[260 366 798 ]
+===== PID 260
+comm=miniapp
+exe=/usr/bin/miniapp
+cmdline=/usr/bin/miniapp 
+threads=47
+thread_names: miniapp AppUpdater asio_for_ws miniapp miniapp miniapp miniapp WinInputLoop miniapp miniapp miniapp miniapp miniapp miniapp miniapp UbusCenter asio_for_timer SoundPlayer_1 AppUpdater threadpool_1 threadpool_2 threadpool_3 main miniapp miniapp miniapp miniapp miniapp miniapp homeKey powerKey headKey lookupThread miniapp miniapp delay_close_au volume_ctrl miniapp miniapp miniapp miniapp asio_for_ws miniapp miniapp miniapp miniapp miniapp 
+mapped_engine_libs (maps-line counts):
+  librknnrt.so 4
+  libyocr.so 4
+  libYoudaoStitch.so 4
+  libvhumanoffline.so 4
+  libmini-llm.so 4
+  libmini-nmt.so 4
+  libqwen2translate.so 4
+  libyddal_base_nmt.so 4
+  libyddal_base_dict.so 4
+  libfuzzy_search.so 4
+  libyddal_base_ipc.so 4
+  libyddal_common_soundrecord.so 4
+  libyddal_common_soundplayer.so 4
+  libyoudao_afe_lim.so 4
+  libbf.so 4
+rknn map paths:
+/oem/YoudaoDictPen/output/libs/librknnrt.so
+fd config/model opens:
+===== PID 366
+comm=main
+exe=/oem/YoudaoDictPen/output/SoundPlayer
+cmdline=/oem/YoudaoDictPen/output/SoundPlayer 
+threads=10
+thread_names: asio_for_ws asio_for_timer main audSycThread delay_close_au volume_ctrl YAudioOutput MediaPlayer_1 sp_data_monito sp_read_shm 
+mapped_engine_libs (maps-line counts):
+  librknnrt.so 4
+  libytts.so 4
+  libfuzzy_search.so 4
+  libyddal_base_ipc.so 4
+  libyoudao_afe_lim.so 4
+  libbf.so 4
+rknn map paths:
+/oem/YoudaoDictPen/output/libs/librknnrt.so
+fd config/model opens:
+===== PID 798
+comm=main
+exe=/oem/YoudaoDictPen/output/SoundRecord
+cmdline=/oem/YoudaoDictPen/output/SoundRecord 
+threads=14
+thread_names: asio_for_ws UbusCenter UbusCenter UbusCenter main asio_for_ws asio_for_timer SoundRecord RecordAdapter_ delay_close_au volume_ctrl UbusCenter SoundRecord SoundRecord 
+mapped_engine_libs (maps-line counts):
+  libyasr2.so 4
+  libfuzzy_search.so 4
+  libyddal_base_ipc.so 4
+  libyoudao_afe_lim.so 4
+  libbf.so 4
+rknn map paths:
+fd config/model opens:
+  /oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+===== /proc/sysvipc/shm (header + rows)
+       key      shmid perms                  size  cpid  lpid nattch   uid   gid  cuid  cgid      atime      dtime      ctime                   rss                  swap
+  17369216          0   644                 33816   260   366      2     0     0     0     0 1797379715          0 1797379713                 36864                     0
+1953789044          1   640                    80   301  1363      1     0     0     0     0 1797394588 1797394588 1797379713                  4096                     0
+  17515536          2   644                 16416   260   798      2     0     0     0     0 1797379717          0 1797379714                 20480                     0
+  17515537          3   644                 16416   260   798      2     0     0     0     0 1797379717          0 1797379714                  4096                     0
+1131636045          4   640                  4096   260   521      2     0     0     0     0 1797379715          0 1797379714                  4096                     0
+1129269572          5   640               4285984   521   260      2     0     0     0     0 1797379715          0 1797379715               4288512                     0
+1129268050          6   640               6201376   521   260      2     0     0     0     0 1797379715          0 1797379715               6205440                     0
+===== /dev/shm sem entries
+total 56
+drwxrwxrwx 2 root root  320 Dec 16 08:08 .
+drwxr-xr-x 8 root root 2940 Dec 16 12:14 ..
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.AudioOutputSemMutex
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.AudioOutputSemRead
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.AudioOutputSemWrite
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.IsPlaying
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.Miniapp2SoundRecordSemRead
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.Miniapp2SoundRecordSemWrite
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.ShareRing_434f4352
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.ShareRing_434f4944
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.SoundPlayerSemRead
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.SoundPlayerSemWrite
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.SoundRecord2MiniappSemRead
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.SoundRecord2MiniappSemWrite
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.camera_mode
+-rw-r--r-- 1 root root   32 Dec 16 08:08 sem.camera_reinit

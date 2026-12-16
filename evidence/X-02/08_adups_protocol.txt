@@ -1,0 +1,47 @@
+# X-02 ADUPS client (libdmgr.so.1) endpoints and protocol literals
+
+de-duplicated http(s) URL literals in libdmgr: total=20; ADUPS/statistics=20
+  http://fota4.adups.cn/ota/open/checkVersion
+  http://fota4.adups.cn/ota/open/register
+  http://fota4.adups.cn/ota/open/reportDownResult
+  http://fota4.adups.cn/ota/open/reportUpgradeResult
+  http://rtindiast.adups.com/sale/analy/statisticsData.do
+  http://testing.adups.cn/fota-car-sdkserver/open/checkVersion/v2
+  http://testing.adups.cn/fota-car-sdkserver/open/keepAlive
+  http://testing.adups.cn/fota-car-sdkserver/open/register/v2
+  http://testing.adups.cn/fota-car-sdkserver/open/reportDownResult/v2
+  http://testing.adups.cn/fota-car-sdkserver/open/reportUpgradeResult/v2
+  https://fota4.adups.cn/ota/open/checkVersion
+  https://fota4.adups.cn/ota/open/register
+  https://fota4.adups.cn/ota/open/reportDownResult
+  https://fota4.adups.cn/ota/open/reportUpgradeResult
+  https://rtindiast.adups.com/sale/analy/statisticsData.do
+  https://testing.adups.cn/fota-car-sdkserver/open/checkVersion/v2
+  https://testing.adups.cn/fota-car-sdkserver/open/keepAlive
+  https://testing.adups.cn/fota-car-sdkserver/open/register/v2
+  https://testing.adups.cn/fota-car-sdkserver/open/reportDownResult/v2
+  https://testing.adups.cn/fota-car-sdkserver/open/reportUpgradeResult/v2
+
+v2 host literal: iotapi.abupdate.com (strings contain this host once; live HTTP request observed to it)
+URL templates: %s://%s/%s/%s  and  %s://%s/%s/%s/%s/%s/%s
+scheme literals: http, https; path/verb literals: register, checkVersion, reportDownResult, reportUpgradeResult,
+  keepAlive, ota, product, sign, token, register/v2, checkVersion/v2
+
+protocol field literals located in libdmgr bytes (45/45): appversion, cid, deltaID, deltaId, deltaUrl, delta_id, delta_url, deviceId, deviceSecret, deviceType, device_data, dl_desc, dl_end_time, dl_start_time, downEnd, downStart, downloadStatus, event_id, extStr, file_size, flags, lac, mac, mcc, md5sum, meta_data, mid, mnc, models, networkType, oem, platform, policy, productId, release_note, rxlev, sdkversion, segmentMd5, sign, timestamp, token, updateStatus, upgraded, upgraded_desc, version
+  (presence = raw byte-literal match; schema strings like 'md5sum:string' also present)
+
+verification/naming literals:
+  verify_file: present
+  verify_file_md5: present
+  create_signature_data: present
+  md5sum: present
+  segmentMd5: present
+  md5: present
+  report_result_is_ok: present
+  register_result_is_ok: present
+  really_do_download: present
+  download_work_func: present
+
+live observation (recorded, sanitized; see 11_live_ota_log_sanitized.txt):
+  libcurl verbose log -> Connected to iotapi.abupdate.com port 80; POST /register/<productId> HTTP/1.1;
+  POST /product/<productId>/<TOKEN-REDACTED>/ota/checkVersion HTTP/1.1; HTTP/1.1 200 OK (chunked).

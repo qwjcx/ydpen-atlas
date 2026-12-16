@@ -1,0 +1,112 @@
+{
+  "bucket": "L6-06",
+  "title": "vhuman 模型与数据（libvhumanoffline）",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-16",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读静态采集（服务器 rootfs_x 解包树 + inventory.json + 笔上只读探针）；不含模型权重/原始二进制/密钥/完整 SN/内网 IP/本机路径/构建路径。",
+  "capture_method": "read-only ssh（sha256sum/md5sum/ls/strings/readelf/zipfile/struct 解析）+ inventory.json 基线",
+  "items": [
+    {
+      "id": "E-37e1a8c1777b",
+      "sha256": "37e1a8c1777bbfb872fc41647994e50aa005a2b46472d6a73f0ffd5510201497",
+      "size_bytes": 2744,
+      "path": "evidence/L6-06/01_inventory.txt",
+      "description": "7 文件清单/字节/sha256/md5 交叉与 cnnblock 重复投放",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-84f91e832ea5",
+      "sha256": "84f91e832ea554d253879ffcb98c926df5121d65a1304529c1c9499a6bcdbcea",
+      "size_bytes": 3882,
+      "path": "evidence/L6-06/02_conf_json.txt",
+      "description": "conf.json 全文（2294 B）与字段口径",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-4dcda581f1c4",
+      "sha256": "4dcda581f1c4073eafb5dfdaa54bd01f877dc83af387149317277bdfa3d3ff58",
+      "size_bytes": 4227,
+      "path": "evidence/L6-06/03_rknn_specs.json",
+      "description": "vhuman_96x96_fp16.rknn 头字段、attrs/quant_tab、尾部图 JSON 字段",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-0c5c568ea5e7",
+      "sha256": "0c5c568ea5e72d9d7738d1289a1b32c37d426b3292f65352cbab8e08d6bae5f9",
+      "size_bytes": 2498,
+      "path": "evidence/L6-06/04_npz_model_weight.txt",
+      "description": "model-weight-hash.npz: 204 成员、dtype/shape 统计、与 asr NPZ payload 204/204 重叠、文件名混淆",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-fa0c290c3a8e",
+      "sha256": "fa0c290c3a8e7174e7623d50c1f196054af68077f595f7e6a5a264b21b141983",
+      "size_bytes": 1724,
+      "path": "evidence/L6-06/05_npz_frames.txt",
+      "description": "frames_weight_h256_w256.npz: 75×(coords+frames) 规格与样本统计",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-526d2b4f7d04",
+      "sha256": "526d2b4f7d04f6755e9e384ff49370b40a5c4d6aad6757066696c0641d0a21e5",
+      "size_bytes": 2988,
+      "path": "evidence/L6-06/06_cnnblock_and_tmp.txt",
+      "description": "cnnblock ncnn 图与哈希、scaling_frequency.sh.tmp 概况",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-ced50fbb618b",
+      "sha256": "ced50fbb618b686fd822c5ba9c533d114256f0acc7d47f5ace1deff4d1362119",
+      "size_bytes": 5608,
+      "path": "evidence/L6-06/07_strings_and_callchain.txt",
+      "description": "libvhumanoffline/libjsapi_export 关键字符串、JSProxyVHuman 符号、静态调用链",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-7df180bae2b0",
+      "sha256": "7df180bae2b075f00c08eef3bbe23957d9f486a39e1d8d8677fc971cd7656dea",
+      "size_bytes": 2761,
+      "path": "evidence/L6-06/08_live_probe.txt",
+      "description": "笔上只读探针：md5 6/6、/proc maps、/userdisk、日志关键字计数",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-07b92c4b9caa",
+      "sha256": "07b92c4b9caa8300645ee025e493a543c4fa7f2472778b65530313f87e51cc9c",
+      "size_bytes": 2663,
+      "path": "evidence/L6-06/README.md",
+      "description": "证据包说明、复现命令、口径与限制",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-586070914d6d",
+      "sha256": "586070914d6d97d957d18f0c69fb906a208cbfe714c39e3c469d29dd7dbe7c7d",
+      "size_bytes": 1180,
+      "path": "evidence/L6-06/scripts/remote_scan.sh",
+      "description": "服务器解包树只读采集脚本（ROOTFS_X 环境变量）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-2d934935fe0f",
+      "sha256": "2d934935fe0f18c9cd4311450c2d2755dcd3addfed8ddb792aabaeba3eff9e40",
+      "size_bytes": 980,
+      "path": "evidence/L6-06/scripts/pad_probe.sh",
+      "description": "笔上只读探针脚本（无地址字面量）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-26bc8fc3c45c",
+      "sha256": "26bc8fc3c45c255f997449d7554725c13f4d453919e513af29753e6fe4fcf04b",
+      "size_bytes": 2888,
+      "path": "evidence/L6-06/scripts/build_manifest.py",
+      "description": "本 manifest 生成脚本（__dirname 相对路径）",
+      "replay": "recorded"
+    }
+  ],
+  "scripts": [
+    "E-586070914d6d",
+    "E-2d934935fe0f",
+    "E-26bc8fc3c45c"
+  ]
+}

@@ -1,0 +1,2204 @@
+{
+ "Fontsyd/model/frontend/model_dyz_int8.npz": {
+  "arrays": 41,
+  "payload_bytes": 3318381,
+  "members": [
+   {
+    "name": "input_word_emb_quantscale_0.016492860523734505.npy",
+    "shape": [
+     21128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 2704512
+   },
+   {
+    "name": "input_pos_emb_quantscale_0.011032877944585845.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 65664
+   },
+   {
+    "name": "input_token_emb_quantscale_0.006877010262857272.npy",
+    "shape": [
+     2,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 384
+   },
+   {
+    "name": "emb_layer_norm_scale_quantscale_0.01257184359032338.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_layer_norm_bias_quantscale_0.01778135900422344.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/kernel_quantscale_0.00504462315341619.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/bias_quantscale_0.007907833640030988.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/kernel_quantscale_0.008014247173399438.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/bias_quantscale_0.00038978372385182716.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/kernel_quantscale_0.003421308722083024.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/bias_quantscale_0.0035223066806793213.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_scale_quantscale_0.003199503177732933.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_bias_quantscale_0.011169092861686165.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.010365556544206274.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.047820241432490314.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/kernel_quantscale_0.011355686375475306.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/bias_quantscale_0.010962673059598667.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/kernel_quantscale_0.02283047691104919.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/bias_quantscale_0.0020520893607552594.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.007159336345402274.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0058650003643486446.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/kernel_quantscale_0.0043131418115510715.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/bias_quantscale_0.005897966426188552.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/kernel_quantscale_0.0049584334290872405.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/bias_quantscale_0.00042087766598528765.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/kernel_quantscale_0.004472827348183459.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/bias_quantscale_0.005006992910790631.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_scale_quantscale_0.007519162076664722.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_bias_quantscale_0.012641509686868021.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.00733542348456195.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.007607032933573085.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/kernel_quantscale_0.005239111701334555.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/bias_quantscale_0.009162150968716838.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/kernel_quantscale_0.006651528707639439.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/bias_quantscale_0.0018908999801620723.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.008223177879814088.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0025070973737971987.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_pooler_scale_quantscale_0.00655247188928559.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder_pooler_bias_quantscale_0.0015294736060570543.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_classifier1_scale_quantscale_0.010307806683337594.npy",
+    "shape": [
+     1005,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 128768
+   },
+   {
+    "name": "encoder_classifier1_bias_quantscale_0.02107113740575595.npy",
+    "shape": [
+     1005
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 1133
+   }
+  ]
+ },
+ "Fontsyd/model/frontend/model_homograph_int8.npz": {
+  "arrays": 41,
+  "payload_bytes": 4396199,
+  "members": [
+   {
+    "name": "input_pos_emb_quantscale_0.005554777900065024.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 65664
+   },
+   {
+    "name": "input_word_emb_quantscale_0.0054040837475634.npy",
+    "shape": [
+     30522,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 3906944
+   },
+   {
+    "name": "input_token_emb_quantscale_0.0017569448769561887.npy",
+    "shape": [
+     2,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 384
+   },
+   {
+    "name": "emb_layer_norm_scale_quantscale_0.01198983567906177.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_layer_norm_bias_quantscale_0.013787195438475121.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/kernel_quantscale_0.0033782000147451565.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/bias_quantscale_0.003961880845347728.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/kernel_quantscale_0.0030911381789079802.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/bias_quantscale_0.0009793321800044203.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/kernel_quantscale_0.004532249424401231.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/bias_quantscale_0.0022859378593174493.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_scale_quantscale_0.004381980482987532.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_bias_quantscale_0.002291147868464312.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.016271976035410963.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.01588636120473306.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/kernel_quantscale_0.0056604071864931604.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/bias_quantscale_0.0072070378956832284.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/kernel_quantscale_0.010954671957361417.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/bias_quantscale_0.0036775352447990356.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.011044123980004018.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0056987625407421685.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/kernel_quantscale_0.0034780959914049764.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/bias_quantscale_0.004563017623631034.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/kernel_quantscale_0.002617476962682769.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/bias_quantscale_0.0006858467703729164.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/kernel_quantscale_0.0033941207908269925.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/bias_quantscale_0.0017863334867897936.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_scale_quantscale_0.009504730307211088.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_bias_quantscale_0.009739925542215663.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.012510574708773396.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.009020518130204809.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/kernel_quantscale_0.0069171678362868905.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/bias_quantscale_0.008782372699947808.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/kernel_quantscale_0.005162752050114429.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/bias_quantscale_0.002765065572393222.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.010994011961568998.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0034008455558086005.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_pooler_scale_quantscale_0.006353219663064311.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder_pooler_bias_quantscale_0.0017647202324679518.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_classifier1_scale_quantscale_0.006805526928638848.npy",
+    "shape": [
+     39,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 5120
+   },
+   {
+    "name": "encoder_classifier1_bias_quantscale_0.045860448221522056.npy",
+    "shape": [
+     39
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 167
+   }
+  ]
+ },
+ "Fontsyd/model/frontend/model_homograph_int8.uk.npz": {
+  "arrays": 41,
+  "payload_bytes": 4461477,
+  "members": [
+   {
+    "name": "input_pos_emb_quantscale_2.7750859921381718e-05.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "<i2",
+    "fortran": false,
+    "member_size": 131200
+   },
+   {
+    "name": "input_word_emb_quantscale_0.007009249972546194.npy",
+    "shape": [
+     30522,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 3906944
+   },
+   {
+    "name": "input_token_emb_quantscale_0.0015996286249536228.npy",
+    "shape": [
+     2,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 384
+   },
+   {
+    "name": "emb_layer_norm_scale_quantscale_0.01171922308253491.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_layer_norm_bias_quantscale_0.014047617987384946.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/kernel_quantscale_0.00245503130860216.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/bias_quantscale_0.004127910287361446.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/kernel_quantscale_0.0035105474351897954.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/bias_quantscale_0.0009791196917924355.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/kernel_quantscale_0.004663160466772365.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/bias_quantscale_0.0021648838764100563.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_scale_quantscale_0.004474352194568303.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_bias_quantscale_0.0022817207133676125.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.015599840269314023.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0161827154985563.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/kernel_quantscale_0.005930516663498766.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/bias_quantscale_0.007436356206578533.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/kernel_quantscale_0.010563674874193086.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/bias_quantscale_0.0036577619905546893.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.01097046578024316.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.005773333583291121.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/kernel_quantscale_0.0031971070240801713.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/bias_quantscale_0.00460939332256167.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/kernel_quantscale_0.002472572439298855.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/bias_quantscale_0.000691990507399942.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/kernel_quantscale_0.0038127739598431925.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/bias_quantscale_0.0017375232666496216.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_scale_quantscale_0.008890676686144251.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_bias_quantscale_0.010315861288956769.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.01196063597371259.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.009124238660016397.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/kernel_quantscale_0.007304429069278747.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/bias_quantscale_0.008865447494927353.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/kernel_quantscale_0.005396650062771294.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/bias_quantscale_0.001843467589438431.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.010821959165137583.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0033573602128216602.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_pooler_scale_quantscale_0.0065901368621766095.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder_pooler_bias_quantscale_0.0017017223468915683.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_classifier1_scale_quantscale_0.005732353278032438.npy",
+    "shape": [
+     37,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 4864
+   },
+   {
+    "name": "encoder_classifier1_bias_quantscale_0.04706647827869325.npy",
+    "shape": [
+     37
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 165
+   }
+  ]
+ },
+ "Fontsyd/model/frontend/model_multi_prosody_pos_int8.npz": {
+  "arrays": 29,
+  "payload_bytes": 4558117,
+  "members": [
+   {
+    "name": "input_pos_emb_quantscale_0.004674835467901755.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 65664
+   },
+   {
+    "name": "input_word_emb_quantscale_0.004773035762816902.npy",
+    "shape": [
+     21128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 2704512
+   },
+   {
+    "name": "input_token_emb_quantscale_0.002686821804271908.npy",
+    "shape": [
+     2,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 384
+   },
+   {
+    "name": "emb_layer_norm_scale_quantscale_0.0073506123437656196.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_layer_norm_bias_quantscale_0.012533044251869982.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_hidden_mapping_scale_quantscale_0.0028417171455743743.npy",
+    "shape": [
+     312,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 40064
+   },
+   {
+    "name": "emb_hidden_mapping_bias_quantscale_0.007875210656894473.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.011252543118995005.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.012390315063356415.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/kernel_quantscale_0.006483441262733279.npy",
+    "shape": [
+     312,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 97472
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/bias_quantscale_0.013582698003513607.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/kernel_quantscale_0.010530983369181474.npy",
+    "shape": [
+     312,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 97472
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/bias_quantscale_0.007862749531513124.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/kernel_quantscale_0.0031874595195289673.npy",
+    "shape": [
+     312,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 97472
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/bias_quantscale_0.0026775920015620434.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_scale_quantscale_0.004510734963604784.npy",
+    "shape": [
+     312,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 97472
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_bias_quantscale_0.015987276092289.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.009294660072627029.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.007929324165103942.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/kernel_quantscale_0.005114664242962214.npy",
+    "shape": [
+     1248,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 389504
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/bias_quantscale_0.01644155359643651.npy",
+    "shape": [
+     1248
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 1376
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/kernel_quantscale_8.307197588962126e-05.npy",
+    "shape": [
+     312,
+     1248
+    ],
+    "descr": "<i2",
+    "fortran": true,
+    "member_size": 778880
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/bias_quantscale_0.00013091765219310956.npy",
+    "shape": [
+     312
+    ],
+    "descr": "<i2",
+    "fortran": false,
+    "member_size": 752
+   },
+   {
+    "name": "encoder_pooler_scale_quantscale_0.004858668864242674.npy",
+    "shape": [
+     312,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 97472
+   },
+   {
+    "name": "encoder_pooler_bias_quantscale_0.007647107905290258.npy",
+    "shape": [
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 440
+   },
+   {
+    "name": "encoder_classifier1_scale_quantscale_0.0022890159464257907.npy",
+    "shape": [
+     6,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 2000
+   },
+   {
+    "name": "encoder_classifier1_bias_quantscale_0.001063860424860256.npy",
+    "shape": [
+     6
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 134
+   },
+   {
+    "name": "encoder_classifier2_scale_quantscale_0.00901765710725559.npy",
+    "shape": [
+     263,
+     312
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 82184
+   },
+   {
+    "name": "encoder_classifier2_bias_quantscale_0.003375148444663821.npy",
+    "shape": [
+     263
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 391
+   }
+  ]
+ },
+ "Fontsyd/model/frontend/model_prosody_en_int8.uk.npz": {
+  "arrays": 39,
+  "payload_bytes": 4374787,
+  "members": [
+   {
+    "name": "input_word_emb_quantscale_0.004763947227808434.npy",
+    "shape": [
+     30522,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 3906944
+   },
+   {
+    "name": "input_pos_emb_quantscale_0.004190709177903303.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 65664
+   },
+   {
+    "name": "input_token_emb_quantscale_0.0013432069791583564.npy",
+    "shape": [
+     2,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 384
+   },
+   {
+    "name": "emb_layer_norm_scale_quantscale_0.012097094941326951.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_layer_norm_bias_quantscale_0.012192888522711326.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/kernel_quantscale_0.0028517079634929267.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/bias_quantscale_0.004146701707614688.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/kernel_quantscale_0.0026677898534639612.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/bias_quantscale_0.000977447769773288.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/kernel_quantscale_0.0039024721449754367.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/bias_quantscale_0.0020709676066721517.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_scale_quantscale_0.004146705931565893.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_bias_quantscale_0.0024273365032015824.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.014640720810477188.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.016384695458599902.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/kernel_quantscale_0.005250743993623989.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/bias_quantscale_0.007564970358150212.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/kernel_quantscale_0.010385510489696593.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/bias_quantscale_0.0038924421381762646.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.011540213907797506.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.004828043810025913.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/kernel_quantscale_0.0038649777727802906.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/bias_quantscale_0.004649688878397304.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/kernel_quantscale_0.0026091663386878065.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/bias_quantscale_0.0006913154965310585.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/kernel_quantscale_0.0031263084392847977.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/bias_quantscale_0.0016665671050079226.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_scale_quantscale_0.009234740978150855.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_bias_quantscale_0.0099988659535806.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.013118613423324946.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.008977323066531203.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/kernel_quantscale_0.007181777259496253.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/bias_quantscale_0.008878744493319294.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/kernel_quantscale_0.004921977914224459.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/bias_quantscale_0.0019418008214845432.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.011854930186834861.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0034675558251658764.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_classifier1_scale_quantscale_0.001268286991307116.npy",
+    "shape": [
+     3,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 512
+   },
+   {
+    "name": "encoder_classifier1_bias_quantscale_0.00029667179415545123.npy",
+    "shape": [
+     3
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 131
+   }
+  ]
+ },
+ "Fontsyd/model/frontend/model_prosody_en_int8.us.npz": {
+  "arrays": 39,
+  "payload_bytes": 4374787,
+  "members": [
+   {
+    "name": "input_word_emb_quantscale_0.004763947227808434.npy",
+    "shape": [
+     30522,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 3906944
+   },
+   {
+    "name": "input_pos_emb_quantscale_0.004190709177903303.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 65664
+   },
+   {
+    "name": "input_token_emb_quantscale_0.0013432069791583564.npy",
+    "shape": [
+     2,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 384
+   },
+   {
+    "name": "emb_layer_norm_scale_quantscale_0.012097094941326951.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "emb_layer_norm_bias_quantscale_0.012192888522711326.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/kernel_quantscale_0.0028517079634929267.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/q/bias_quantscale_0.004146701707614688.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/kernel_quantscale_0.0026677898534639612.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/k/bias_quantscale_0.000977447769773288.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/kernel_quantscale_0.0039024721449754367.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/v/bias_quantscale_0.0020709676066721517.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_scale_quantscale_0.004146705931565893.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_0/self_attention/multihead_attention/dense_bias_quantscale_0.0024273365032015824.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.014640720810477188.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.016384695458599902.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/kernel_quantscale_0.005250743993623989.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv1/bias_quantscale_0.007564970358150212.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/kernel_quantscale_0.010385510489696593.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_0/ffn/conv2/bias_quantscale_0.0038924421381762646.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.011540213907797506.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_0/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.004828043810025913.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/kernel_quantscale_0.0038649777727802906.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/q/bias_quantscale_0.004649688878397304.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/kernel_quantscale_0.0026091663386878065.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/k/bias_quantscale_0.0006913154965310585.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/kernel_quantscale_0.0031263084392847977.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/v/bias_quantscale_0.0016665671050079226.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_scale_quantscale_0.009234740978150855.npy",
+    "shape": [
+     128,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 16512
+   },
+   {
+    "name": "encoder/layer_1/self_attention/multihead_attention/dense_bias_quantscale_0.0099988659535806.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.013118613423324946.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/self_attention/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.008977323066531203.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/kernel_quantscale_0.007181777259496253.npy",
+    "shape": [
+     512,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv1/bias_quantscale_0.008878744493319294.npy",
+    "shape": [
+     512
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 640
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/kernel_quantscale_0.004921977914224459.npy",
+    "shape": [
+     128,
+     512
+    ],
+    "descr": "|i1",
+    "fortran": true,
+    "member_size": 65664
+   },
+   {
+    "name": "encoder/layer_1/ffn/conv2/bias_quantscale_0.0019418008214845432.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_scale_quantscale_0.011854930186834861.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder/layer_1/ffn/layer_prepostprocess/layer_norm/layer_norm_bias_quantscale_0.0034675558251658764.npy",
+    "shape": [
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 256
+   },
+   {
+    "name": "encoder_classifier1_scale_quantscale_0.001268286991307116.npy",
+    "shape": [
+     3,
+     128
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 512
+   },
+   {
+    "name": "encoder_classifier1_bias_quantscale_0.00029667179415545123.npy",
+    "shape": [
+     3
+    ],
+    "descr": "|i1",
+    "fortran": false,
+    "member_size": 131
+   }
+  ]
+ }
+}

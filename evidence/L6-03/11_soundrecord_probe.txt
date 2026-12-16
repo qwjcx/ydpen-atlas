@@ -1,0 +1,171 @@
+=== SoundRecord stat/sha256 ===
+oem/YoudaoDictPen/output/SoundRecord 374864 755
+e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6  oem/YoudaoDictPen/output/SoundRecord
+=== readelf -d SoundRecord (NEEDED/SONAME only) ===
+ 0x0000000000000001 (NEEDED)             Shared library: [libuuid.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.1.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.1.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_adapter.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libubox.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_base.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_devices.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_logging.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydubus_center.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydubus_sender.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libubus.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_comm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyoudao_afe_lim.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbf.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyasr2.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_db.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsqlite3.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_adapter_core.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_core.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcpr.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcurl.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libopencc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_controls.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libiconv.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libFLAC.so.8]
+ 0x0000000000000001 (NEEDED)             Shared library: [libspeex.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_ipc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libev.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyddal_base_log.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libydhal_ota.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libyoudao_player_lim.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libfuzzy_search.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libavdevice.so.58]
+ 0x0000000000000001 (NEEDED)             Shared library: [libavformat.so.58]
+ 0x0000000000000001 (NEEDED)             Shared library: [libavfilter.so.7]
+ 0x0000000000000001 (NEEDED)             Shared library: [libavcodec.so.58]
+ 0x0000000000000001 (NEEDED)             Shared library: [libswresample.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libavutil.so.56]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+=== SoundRecord imported ydasroffline symbols ===
+FUNC GLOBAL _ZN12ydasroffline10WaitASREndEi
+FUNC GLOBAL _ZN12ydasroffline13ASRReleaseAllEv
+FUNC GLOBAL _ZN12ydasroffline14AcceptWaveformEPKci
+FUNC GLOBAL _ZN12ydasroffline16SetErrorCallbackESt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+FUNC GLOBAL _ZN12ydasroffline17SetUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_S5_b
+FUNC GLOBAL _ZN12ydasroffline18ClearWavformBufferEv
+FUNC GLOBAL _ZN12ydasroffline18SetSuccessCallbackESt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+FUNC GLOBAL _ZN12ydasroffline35SetHeadSilenceLenForForceDisconnectENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+FUNC GLOBAL _ZN12ydasroffline35SetTailSilenceLenForForceDisconnectENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+FUNC GLOBAL _ZN12ydasroffline6ASREndEv
+FUNC GLOBAL _ZN12ydasroffline7InitASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+FUNC GLOBAL _ZN12ydasroffline8ASRStartENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+=== redaction note ===
+matched_sanitizer_counts: dir_data1=13 root_home=0 root_opt=0
+=== SoundRecord selected strings (sanitized, sorted unique) ===
+asrAudioAllResult
+asrAudioFrame
+asrAudioResult
+asr.result
+asr_result
+asrSendMode
+asrSource
+ASRStart
+closeOnlineasr
+InitASR
+libyasr2.so
+longspeechasr.json Parse failed
+longspeechasr.json read failed
+/oem/YoudaoDictPen/output/asr/
+/oem/YoudaoDictPen/output/configs/speechasr/longspeechasr.json
+/oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+/oem/YoudaoDictPen/output/SpeechNLP.txt
+onofflineasr
+SetHeadSilenceLenForForceDisconnect failed
+SetTailSilenceLenForForceDisconnect failed
+setUseYDOnlineASR
+speechasr.jsonParse failed
+YSoundRecord::notifySoundRecordHadStarted()
+YSoundRecordPrivate::badwordsSent() score : 
+YSoundRecordPrivate::notifySoundRecordHadStarted()
+YSoundRecordPrivate::setAccent()
+YSoundRecordPrivate::setSpeechAsrTransParam()
+YSoundRecordPrivate::setSpeechParam()
+YSoundRecordPrivate::setSpeechXunfeiAsrTransParam()
+YSoundRecordPrivate::setThresholdScore()
+YSoundRecordPrivate::setUseYDOnlineASR()
+YSoundRecordPrivate::setUseYDOnlineCAPT
+YSoundRecordPrivate::SPEECHASR->sendAudioStart(taskId, genieConfig);
+YSoundRecordPrivate::speechResultMonitor
+YSoundRecordPrivate::startFollow()
+YSoundRecordPrivate::startRecord()
+YSoundRecordPrivate::startSpeech()
+YSoundRecordPrivate::startSpeechAsrTrans()
+YSoundRecordPrivate::startSpeechXunfeiAsrTrans()
+YSoundRecordPrivate::stopFollow()
+YSoundRecordPrivate::stopRecord()
+YSoundRecordPrivate::stopSpeech()
+YSoundRecordPrivate::stopSpeech() 1
+YSoundRecordPrivate::wordScore() word : 
+YSoundRecordPrivate::writeShm  end
+YSoundRecordPrivate::writeShm  failed
+YSoundRecordPrivate::writeShm  start
+YSoundRecordPrivate::~YSoundRecordPrivate()
+YSoundRecord::~YSoundRecord()
+YSpeechAsrGeniePrivate::~YSpeechAsrGeniePrivate()
+YSpeechAsrGenie::~YSpeechAsrGenie()
+YSpeechAsrLocalPrivate::onTextMessageReceived data:
+YSpeechAsrLocalPrivate::onTextMessageReceived len : 
+YSpeechAsrLocalPrivate::sendAudioStop
+YSpeechAsrLocalPrivate::setUseYDOnlineASR 
+YSpeechAsrLocalPrivate::~YSpeechAsrLocalPrivate()
+YSpeechAsrLocal::~YSpeechAsrLocal()
+YSpeechAsr onConnected
+YSpeechAsr onDisconnected
+YSpeechAsr onError : 
+YSpeechAsr onError m_reconnectTimer->start()
+YSpeechAsrPrivate::breakStreamResult taskId 
+YSpeechAsrPrivate::onTextMessageReceived data:
+YSpeechAsrPrivate::sendAsrForTextData
+YSpeechAsrPrivate::sendAudioData:
+YSpeechAsrPrivate::sendAudioData compare_and_swap warning A: m_inputlenth 
+YSpeechAsrPrivate::sendAudioData compare_and_swap warning B: m_inputlenth 
+YSpeechAsrPrivate::sendAudioStart
+YSpeechAsrPrivate::sendAudioStop
+YSpeechAsrPrivate::sendTextData
+YSpeechAsrPrivate::sendTextData:
+YSpeechAsrPrivate::sendTextStart
+YSpeechAsrPrivate::~YSpeechAsrPrivate()
+YSpeechAsrSeflWkp::assistant->sendAudioStart
+YSpeechAsrSeflWkp::notifyWkpStatus
+YSpeechAsrSeflWkpPrivate
+YSpeechAsrSeflWkp::~YSpeechAsrSeflWkp()
+YSpeechAsrTrans onConnected
+YSpeechAsrTrans onDisconnected
+YSpeechAsrTrans onError : 
+YSpeechAsrTrans onError m_reconnectTimer->start()
+YSpeechAsrTransPrivate::sendAudioData compare_and_swap warning A: m_inputlenth 
+YSpeechAsrTransPrivate::sendAudioData compare_and_swap warning B: m_inputlenth 
+YSpeechAsrTransPrivate::sendAudioData m_isConnected == false
+YSpeechAsrTransPrivate::sendAudioData  outLen:
+YSpeechAsrTransPrivate::sendAudioStart m_isConnected == false
+YSpeechAsrTransPrivate::sendAudioStop m_isConnected == false
+YSpeechAsrTransPrivate::sendDialogId() 
+YSpeechAsrTrans::~YSpeechAsrTrans()
+YSpeechAsr::~YSpeechAsr()
+YSpeechLongAsr onConnected
+YSpeechLongAsr onDisconnected
+YSpeechLongAsr onError : 
+YSpeechLongAsr onError m_reconnectTimer->start()
+YSpeechLongAsrPrivate::sendAudioData m_isConnected == false
+YSpeechLongAsrPrivate::sendAudioStart m_isConnected == false
+YSpeechLongAsrPrivate::sendAudioStop m_isConnected == false
+YSpeechLongAsrPrivate::sendDialogId() 
+YSpeechLongAsrPrivate::sendWavHead m_isConnected == false
+YSpeechLongAsrPrivate::setSpeechInfo speechInfo:
+YSpeechLongAsr::~YSpeechLongAsr()
+YSpeechShortAsrPrivate::sendAsrForTextData
+YSpeechShortAsrPrivate::sendTextData:
+YSpeechShortAsrPrivate::setSpeechInfo speechInfo:
+YSpeechShortAsrPrivate::~YSpeechShortAsrPrivate()
+YSpeechShortAsr::~YSpeechShortAsr()

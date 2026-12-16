@@ -1,0 +1,24 @@
+L5-38 历史记录 — 历史记录库表结构与语句（libbusiness_history.so 字面量 + 设备实测 schema）
+
+== .so 内嵌（libbusiness_history.so） ==
+db path: /userdisk/database/history.db
+  CREATE TABLE IF NOT EXISTS table_history(word TEXT,translate TEXT,dict_type SMALLINT,src_lang TEXT,dst_lang TEXT,wordgroup_type TINYINT,timestamp BIGINT,uploaded TINYINT DEFAULT 0,primary key (word, src_lang, dst_lang));
+  SELECT timestamp FROM table_history WHERE word='%s' AND src_lang='%s' AND dst_lang='%s';
+  REPLACE INTO table_history VALUES(:word, :translate, %d, :src_lang, :dst_lang, %d, :timestamp, :uploaded);
+  DELETE FROM table_history WHERE word=:word AND src_lang=:src_lang AND dst_lang=:dst_lang;
+  DELETE FROM table_history;
+  SELECT count(*) FROM table_history;
+  SELECT * FROM table_history;
+  SELECT * FROM table_history WHERE timestamp < :timestamp ORDER BY timestamp DESC LIMIT :pagesize;
+  SELECT count(*) as count FROM table_history WHERE uploaded = 0;
+  SELECT * FROM table_history WHERE uploaded = 0 AND timestamp > :startTimestamp AND timestamp < :endTimestamp ORDER BY timestamp ASC LIMIT :pagesize;
+  UPDATE table_history SET uploaded=1 WHERE timestamp <= :startTimestamp;
+
+== 设备实测（/userdisk/database/history.db，sqlite3 -readonly，只读 schema，未读记录行） ==
+  file bytes: 147456
+  tables: table_history
+  schema: CREATE TABLE table_history(word TEXT,translate TEXT,dict_type SMALLINT,src_lang TEXT,dst_lang TEXT,wordgroup_type TINYINT,timestamp BIGINT,uploaded TINYINT DEFAULT 0,primary key (word, src_lang, dst_lang));
+  PRAGMA user_version: 0 ; sqlite_master count: 2
+
+字段说明（由 DDL 直接读得）：word TEXT / translate TEXT / dict_type SMALLINT / src_lang TEXT / dst_lang TEXT / wordgroup_type TINYINT / timestamp BIGINT / uploaded TINYINT DEFAULT 0；主键 (word, src_lang, dst_lang)。
+上传状态模型（SQL 字面量）：uploaded=0 待上传；按 timestamp 窗口 (startTimestamp,endTimestamp) 分页取未上传项 ORDER BY timestamp ASC LIMIT :pagesize；成功后 UPDATE table_history SET uploaded=1 WHERE timestamp <= :startTimestamp。

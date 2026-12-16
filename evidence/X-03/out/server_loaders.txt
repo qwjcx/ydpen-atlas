@@ -1,0 +1,40 @@
+== libfalcon font/resource strings ==
+/etc/miniapp/resources/fonts/
+/etc/miniapp/resources/fonts/fonts.xml
+Failed to load system fonts, make sure resources/fonts/fonts.xml
+font-family
+fontFamily
+fonts.xml
+/oem/secondary/etc/miniapp/resources/fonts/
+== libfalcon local_packages context ==
+/etc/miniapp/resources/local_packages.json
+is_secondary_section_mounted, receive ubus msg: SecondaryStartup !
+is_secondary_section_mounted, SecondaryStartupFlag aready existed!
+is_secondary_section_mounted, Waiting for SecondaryStartup...
+N6falcon14PrimaryStartupE
+N6JQuick17BoundFunctionImplINS_15FunctionWrapperIMN6falcon16SecondaryStartupEFvvEEEFvPS3_EEE
+No IM panel app in local_packages.json, im not support.
+No top panel app in local_packages.json
+/oem/secondary/etc/miniapp/resources/local_packages.json
+[PrimaryStartup]App installed successfully: %s
+[PrimaryStartup]App uninstalled successfully: %s
+[PrimaryStartup]bootStrap installApp failed. appId(%s) has be removed.
+[PrimaryStartup]bootStrap installApp failed. appId(%s) path(%s) ret:%d
+[PrimaryStartup]bootStrap installApp warning!!!!! appId(%s, amr:%s) not match.
+[PrimaryStartup]bootStrap uninstallApp failed. appId(%s) path(%s) ret:%d
+[PrimaryStartup]bootStrap uninstallApp warning!!!!! appId(%s, amr:%s) not match.
+[PrimaryStartup]Do not trigger uninstall when not preset app. appId(%s)
+[PrimaryStartup]FalconStack:stack empty, try startHome
+[PrimaryStartup]Finish app(%s) due to packageRemoved
+[PrimaryStartup]initial
+[PrimaryStartup]Installing app[%d/%d]: %s
+[PrimaryStartup]Keeping screen on: %s
+[PrimaryStartup]local_packages.json doesn't exist, please config.
+[PrimaryStartup]local_packages.json(%s)
+[PrimaryStartup]Parse local_packages.json failed, error: %s.
+[PrimaryStartup]PMS is empty, install.
+[PrimaryStartup]presetVersion(%s)
+[PrimaryStartup]Refreshing screen keep for app batch %d/%d
+[PrimaryStartup]Screen keep command executed successfully for: %s
+[PrimaryStartup]Starting installation of %d system apps
+== end ==

@@ -1,0 +1,292 @@
+{
+ "bucket": "L4-02",
+ "title": "JSAPI_secondary（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "libjsapi_export.so",
+  "device_path": "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+  "local_ref": "rootfs_x/oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+  "sha256": "ad52c12f83c15a077e3f2521432b0d11d41aed4c2c78d2c008f24ca43cc7a4fb",
+  "bytes": 575416,
+  "in_repo": false,
+  "note": "第三方固件库，公开仓库不收录二进制本体"
+ },
+ "toolchain": {
+  "python": "3.14.6",
+  "capstone": "5.0.7",
+  "remote_python": "3.12.3",
+  "pen_busybox": "v1.34.1 (2025-04-03)"
+ },
+ "entries": [
+  {
+   "id": "E-855f361c6db4",
+   "sha256": "855f361c6db41a9b13903e6b168198c8411c8a51a347a468ff61d24e273e4da7",
+   "path": "evidence/L4-02/EVIDENCE.md",
+   "bytes": 4147,
+   "description": "证据包说明：复现命令、工具条件、限制、脱敏",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d39296212806",
+   "sha256": "d39296212806903bc49d8f9c8cb48072d7e3e3795aa3ef76adf2058f5616a412",
+   "path": "scripts/parse_dynsym.py",
+   "bytes": 2952,
+   "description": "纯 Python ELF64 .dynsym/DT_NEEDED 解析器（无 pyelftools）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1feec493db2f",
+   "sha256": "1feec493db2f810fa413faf24893f99d0d8369553caa936f29b91c9730a196f5",
+   "path": "scripts/disasm_jsapi.py",
+   "bytes": 4953,
+   "description": "capstone 注解反汇编器：ADRP/ADD 字符串、GOT 重定位符号、PLT thunk 追踪",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-79497c4732a5",
+   "sha256": "79497c4732a5dd8d203a5a3a7e52c383178de22daba4c09400181b2911aa34aa",
+   "path": "scripts/callmap.py",
+   "bytes": 4636,
+   "description": "Proxy 成员函数直接调用边解析（BL→GOT 导入名；区分 calls 与 refs）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9fecea3a27fe",
+   "sha256": "9fecea3a27feaaf37300ae0a8ee18defed5d990b48ead9ca5f4d8406c153b281",
+   "path": "scripts/ydal_imports.py",
+   "bytes": 1108,
+   "description": "YDAL 命名空间未定义导入分组（YDALAPI/YADAPTERAPI/YDALBASEAPI/YDALCOMMONAPI）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-587f9b3d83dc",
+   "sha256": "587f9b3d83dc24a842e58aae8c57b202a385fb567e75ee420586dd8a7cf396f8",
+   "path": "scripts/export_table.py",
+   "bytes": 1397,
+   "description": "已定义有名导出按 A/B/C/D 四类分组，生成 TSV 与计数 JSON",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a20ff921bd59",
+   "sha256": "a20ff921bd598a720adbd42707dbb1104cf9ea4c30b4322e0cfbcad59c7fba9f",
+   "path": "scripts/classify_methods.py",
+   "bytes": 1835,
+   "description": "逐 Proxy 类拆分 JQFunctionCallbackInfo 方法 / 其它成员 / 静态对象",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-811cf1a5c7aa",
+   "sha256": "811cf1a5c7aac05e8b339c3d9214ba279f257194a8d3dd08cc883f58ccd7d00b",
+   "path": "scripts/pen_app_atom_scan.sh",
+   "bytes": 2498,
+   "description": "笔上只读扫描脚本：38 app、2164 个 *.js.bin NUL 剥离后 grep 24 类原子",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-78c6f8e0a494",
+   "sha256": "78c6f8e0a4944bca124a922cd196b7893a08efd5a05dd4d81de33ddb5bbc8099",
+   "path": "scripts/summarize_atoms.py",
+   "bytes": 594,
+   "description": "原子→app 命中汇总",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-800b3f0e8bc2",
+   "sha256": "800b3f0e8bc238b5408edcbd6bfba85c5964096aab6fffd761ca4a9fe914374a",
+   "path": "scripts/verify_redact.py",
+   "bytes": 718,
+   "description": "本桶脱敏复扫（构建路径/本机路径/IP/密钥片段）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-71cdb147eefa",
+   "sha256": "71cdb147eefab69757e8c1ae82a35c5ad85ea0b12bd33e7ce4beb644863c4dd6",
+   "path": "raw/libjsapi_export_meta.json",
+   "bytes": 1881,
+   "description": "ELF 元数据：sha256、575416 B、SONAME、68 条 DT_NEEDED、dynsym 计数",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ddd159811a22",
+   "sha256": "ddd159811a222c3ddc4df89f7d166ad80e3de8a2507c551ee8ae150f9e904044",
+   "path": "raw/elf_meta.txt",
+   "bytes": 774,
+   "description": "ELF 头/节表/绑定类型计数；.comment=GCC (Buildroot) 11.3.0；无 .symtab",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-7e5d476a2f5f",
+   "sha256": "7e5d476a2f5f48c8c9e432fb6aacbfa12536a854db9b2caf9be732cc6a82f29f",
+   "path": "raw/libjsapi_export_dynsym.tsv",
+   "bytes": 184440,
+   "description": ".dynsym 全量 1783 行（idx/bind/type/shndx/value/size/name）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ae1a87958f73",
+   "sha256": "ae1a87958f7379a85c7f88e666d7e1d5d90c75d0ef334730587ad31accb170b1",
+   "path": "raw/libjsapi_export_demangled.txt",
+   "bytes": 341185,
+   "description": "1780 个有名符号的 c++filt 反修饰结果",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9ca8650100b7",
+   "sha256": "9ca8650100b78a0a751f976d2431ab38a1c64f0d9f4cb4c80ce67d258bdf70c5",
+   "path": "raw/libjsapi_export_exports_defined.tsv",
+   "bytes": 504727,
+   "description": "已定义有名导出 1487 行全表（分类+demangled+mangled）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-87ee66337756",
+   "sha256": "87ee66337756d4d379142e2558bfe088500e4d9443ed10289efa83977d302a86",
+   "path": "raw/libjsapi_export_exports_summary.json",
+   "bytes": 217,
+   "description": "导出分组计数：A 27 / B 515 / C 345 / D 600",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a8eb7a340e06",
+   "sha256": "a8eb7a340e062acf58f28be748784f8ee298a22fdb480dd2a569636e117641af",
+   "path": "raw/methods_elf_jsapi.json",
+   "bytes": 3701,
+   "description": "tools/elf_jsapi.py 复算：10 类 / 122 方法逐类名单（与 numbers.json 一致）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-eca3a0aa0068",
+   "sha256": "eca3a0aa006875fbdff7f09223d3c2b1a559dac83dec4da0e53fedefdc90f8cb",
+   "path": "raw/methods_classified.txt",
+   "bytes": 3204,
+   "description": "逐类方法分类：JQ 可调用方法（73）、成员回调、静态对象",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b711cfa5905f",
+   "sha256": "b711cfa5905fd9616c41319e21d11931ab10a60de2d8debad19840879a27497a",
+   "path": "raw/libjsapi_export_callmap.json",
+   "bytes": 135005,
+   "description": "逐方法调用边：直接 BL 导入名与 GOT 数据引用（含 YDAL 映射）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-273ebfc8d3ff",
+   "sha256": "273ebfc8d3fffde50db407368b8a433d511d16c45596da38d69df6f96bfd0b83",
+   "path": "raw/ydal_imports.txt",
+   "bytes": 5612,
+   "description": "YDAL 导入 72 符号清单：YDALAPI 62 / YADAPTERAPI 2 / YDALBASEAPI 8",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2e4722a04431",
+   "sha256": "2e4722a04431309b708d7c810c1c5ef944bcfd64f31df476633e7de854019897",
+   "path": "raw/module_callbacks_strings.txt",
+   "bytes": 14727,
+   "description": "12 个模块回调反汇编的字符串引用（模块类名、proto 名、signal 名）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dacd2062a5cc",
+   "sha256": "dacd2062a5cc062794e577903ab5fa16bd9d602c236a9602c682b32937d55321",
+   "path": "raw/module_init_disasm.txt",
+   "bytes": 67510,
+   "description": "13 个 init 函数与 12 个 factory 反汇编（注册模块名/类名、回调地址）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-246ee8d58cac",
+   "sha256": "246ee8d58cac6a89e63d9b5e805f034e0057f7e7fea02adf01705f033b66ee61",
+   "path": "raw/camera_callback_disasm.txt",
+   "bytes": 17096,
+   "description": "camera 模块回调完整反汇编（3 proto + 2 信号注册证据）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d395c49bc0d1",
+   "sha256": "d395c49bc0d172d53e8360b34db759aa4e10303a51b1d324043438c2562d55a6",
+   "path": "raw/key_method_disasm.txt",
+   "bytes": 42427,
+   "description": "5 个关键方法完整反汇编（getCameraList/getBatteryStatus/playTts/initObserver/playMedia）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e4202cda6291",
+   "sha256": "e4202cda629149d475f1b2bc3aec0bb202dda61dd98901ee8384875c973aef12",
+   "path": "raw/loader_strings.txt",
+   "bytes": 1668,
+   "description": "libfalcon/runDictPen/miniapp 中 jsapis 装载相关字符串（/oem/secondary/etc/miniapp/jsapis/、custom_init_jsapis、libjsapi_）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6ee7048c0738",
+   "sha256": "6ee7048c0738bd5a9e236cf7f3ab70e0a4b7646762a5500bda7ea6dfb25ab53a",
+   "path": "raw/pen_app_atom_scan.txt",
+   "bytes": 3549,
+   "description": "38 app 原子扫描原始输出（META + 每 app 原子命中 + 原生库引用检查）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-ad5e5f5f5658",
+   "sha256": "ad5e5f5f565888f31ba39be23eb4768a8fbb390c9105dae220392b6b86a6c8c0",
+   "path": "raw/atom_to_apps.txt",
+   "bytes": 4512,
+   "description": "原子→app 命中汇总（按 24 类原子）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c6e023e0b62a",
+   "sha256": "c6e023e0b62a4bc317f30eb97b133f416ebfdfdbce85732c7c6958e6ddbe23bc",
+   "path": "raw/pen_meta.txt",
+   "bytes": 332,
+   "description": "笔上采集元信息（时间、内核版本、BusyBox 版本；主机名略）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-d0ce9d3b6d49",
+   "sha256": "d0ce9d3b6d49a1de389ee09633cd9e8556af75f99c337ee197306f88c57ed19b",
+   "path": "raw/tool_versions.txt",
+   "bytes": 31,
+   "description": "本地分析工具版本：Python 3.14.6 / capstone 5.0.7",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dca1c03a0df8",
+   "sha256": "dca1c03a0df84a33227e0b835803d37bf62dab9389250c343b3f4de9e68d37b8",
+   "path": "raw/strings.tsv",
+   "bytes": 195324,
+   "description": "575416 B 内 2565 条 ≥4 字节可打印字符串（偏移+文本；构建路径已替换）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

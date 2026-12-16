@@ -1,0 +1,1154 @@
+{
+ "hooks": {
+  "beforeVueInstantiate": [
+   "app"
+  ],
+  "onNewOptions": [
+   "apolloAppManage",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index",
+   "services/appStore"
+  ],
+  "onLoad": [
+   "apolloAppManage",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index"
+  ],
+  "onUnload": [
+   "apolloAppManage",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index"
+  ],
+  "onChangeLocale": [
+   "app"
+  ],
+  "onLaunch": [
+   "app"
+  ],
+  "onShow": [
+   "apolloAppManage",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index"
+  ],
+  "onHide": [
+   "apolloAppManage",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index"
+  ],
+  "onDestroy": [
+   "app",
+   "services/appStore"
+  ],
+  "created": [
+   "PageBackground-2e47f790",
+   "appDetailPage",
+   "appManager",
+   "index"
+  ],
+  "mounted": [
+   "Card-adf8bc74",
+   "DialogY03-4a82e770",
+   "DownloadNetworkErrorTip-5b943389",
+   "PageBackground-2e47f790",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "mixins-e4681d65"
+  ],
+  "beforeCreate": [
+   "app"
+  ],
+  "beforeMount": [
+   "app"
+  ],
+  "beforeDestroy": [
+   "AppUpdateSettingDialog-a8f500ca",
+   "AppUpdateSettingItem-ace6bebc",
+   "Card-adf8bc74",
+   "Dialog-0f03728d",
+   "DialogY03-4a82e770",
+   "DownloadNetworkErrorTip-5b943389",
+   "PageBackground-2e47f790",
+   "Toast-7a74de97",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "mixins-e4681d65"
+  ],
+  "render": [
+   "AppInfo-5c9b6eb6",
+   "AppInfo-84668b9d",
+   "AppUpdateSettingDialog-62c3539f",
+   "AppUpdateSettingDialog-a8f500ca",
+   "AppUpdateSettingItem-ace6bebc",
+   "BasePage-4968249e",
+   "Card-adf8bc74",
+   "Dialog-0f03728d",
+   "DialogY03-4a82e770",
+   "DownloadNetworkErrorTip-5b943389",
+   "Loading-f57bee9c",
+   "LoadingIcon-8c32b57e",
+   "PageBackground-2e47f790",
+   "RequestNetwork-f6e63299",
+   "Toast-7a74de97",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "app",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "buttonEventManager-fab7c737",
+   "index",
+   "index-cdeb7d1c",
+   "mixins-e4681d65",
+   "parentrcontrolManager-ea84c46d",
+   "y03Index-2a5534d0"
+  ],
+  "staticRenderFns": [
+   "AppInfo-5c9b6eb6",
+   "AppInfo-84668b9d",
+   "AppUpdateSettingDialog-62c3539f",
+   "AppUpdateSettingDialog-a8f500ca",
+   "AppUpdateSettingItem-ace6bebc",
+   "BasePage-4968249e",
+   "Card-adf8bc74",
+   "Dialog-0f03728d",
+   "DialogY03-4a82e770",
+   "DownloadNetworkErrorTip-5b943389",
+   "Loading-f57bee9c",
+   "LoadingIcon-8c32b57e",
+   "PageBackground-2e47f790",
+   "RequestNetwork-f6e63299",
+   "Toast-7a74de97",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "buttonEventManager-fab7c737",
+   "index-cdeb7d1c",
+   "mixins-e4681d65",
+   "parentrcontrolManager-ea84c46d",
+   "y03Index-2a5534d0"
+  ],
+  "watch": [
+   "AppUpdateSettingItem-ace6bebc",
+   "DownloadNetworkErrorTip-5b943389",
+   "PageBackground-2e47f790",
+   "apolloAppManage"
+  ],
+  "computed": [
+   "AppInfo-5c9b6eb6",
+   "AppUpdateSettingDialog-a8f500ca",
+   "AppUpdateSettingItem-ace6bebc",
+   "BasePage-4968249e",
+   "Dialog-0f03728d",
+   "DialogY03-4a82e770",
+   "DownloadNetworkErrorTip-5b943389",
+   "LoadingIcon-8c32b57e",
+   "PageBackground-2e47f790",
+   "RequestNetwork-f6e63299",
+   "Toast-7a74de97",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "buttonEventManager-fab7c737",
+   "index-cdeb7d1c",
+   "mixins-e4681d65"
+  ],
+  "methods": [
+   "AppUpdateSettingDialog-62c3539f",
+   "AppUpdateSettingDialog-a8f500ca",
+   "AppUpdateSettingItem-ace6bebc",
+   "Card-adf8bc74",
+   "Dialog-0f03728d",
+   "DialogY03-4a82e770",
+   "DownloadNetworkErrorTip-5b943389",
+   "PageBackground-2e47f790",
+   "RequestNetwork-f6e63299",
+   "Toast-7a74de97",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index",
+   "index-cdeb7d1c",
+   "mixins-e4681d65",
+   "parentrcontrolManager-ea84c46d",
+   "y03Index-2a5534d0"
+  ],
+  "mixins": [
+   "index-cdeb7d1c",
+   "y03Index-2a5534d0"
+  ],
+  "pageShowing": [
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index",
+   "mixins-e4681d65"
+  ],
+  "pageHidden": [
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index",
+   "mixins-e4681d65"
+  ],
+  "loadRootPage": [
+   "index"
+  ],
+  "onRedo": [
+   "apolloAppManage",
+   "apolloIndex",
+   "appManager",
+   "index-cdeb7d1c",
+   "mixins-e4681d65",
+   "y03Index-2a5534d0"
+  ],
+  "onUpdate": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389"
+  ]
+ },
+ "bridge": {
+  "appStoreIndependent": [
+   "AppInfo-5c9b6eb6",
+   "AppInfo-84668b9d",
+   "AppUpdateSettingDialog-62c3539f",
+   "AppUpdateSettingDialog-a8f500ca",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index-cdeb7d1c",
+   "moduleManager-7ade7fb9",
+   "services/appStore",
+   "y03Index-2a5534d0"
+  ],
+  "getAppStoreManager": [
+   "AppUpdateSettingItem-ace6bebc",
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "mixins-e4681d65",
+   "moduleManager-7ade7fb9",
+   "services/appStore"
+  ],
+  "getAppStatus": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "services/appStore"
+  ],
+  "getSystemAppList": [
+   "services/appStore"
+  ],
+  "deleteUpdatingApp": [
+   "services/appStore"
+  ],
+  "addUpdatingApp": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager",
+   "services/appStore"
+  ],
+  "setAppUpdateIsReady": [
+   "services/appStore"
+  ],
+  "hasAppsUpdatting": [
+   "services/appStore"
+  ],
+  "setAppUpdate": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager",
+   "services/appStore"
+  ],
+  "getIsAppUpdate": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager",
+   "services/appStore"
+  ],
+  "reportAppList": [
+   "apolloAppManage",
+   "appUninstall",
+   "services/appStore"
+  ],
+  "onResetApp": [
+   "services/appStore"
+  ],
+  "getOpenFromUpdatePage": [
+   "services/appStore"
+  ],
+  "setOpenFromUpdatePage": [
+   "appDetailPage",
+   "appManager",
+   "services/appStore"
+  ],
+  "getNotUnInstallAppList": [
+   "appUninstall"
+  ],
+  "getRequestCloudAppList": [
+   "appManager"
+  ],
+  "getApolloAppManageList": [
+   "apolloAppManage"
+  ],
+  "getAppStoreCategoryList": [
+   "mixins-e4681d65"
+  ],
+  "getAppStoreCategoryAppList": [
+   "apolloIndex",
+   "mixins-e4681d65"
+  ],
+  "getAppStorePushUpdateInfo": [
+   "appManager",
+   "mixins-e4681d65"
+  ],
+  "getAppDownloadApplyList": [
+   "apolloIndex",
+   "mixins-e4681d65"
+  ],
+  "onRequestAppDownloadAuthority": [
+   "apolloIndex",
+   "mixins-e4681d65"
+  ],
+  "onRequestDownloadApply": [
+   "apolloIndex",
+   "mixins-e4681d65"
+  ],
+  "onRequestAppDownloadApplyList": [
+   "apolloIndex",
+   "mixins-e4681d65"
+  ],
+  "onNoticeHomeIconChanged": [
+   "apolloAppManage",
+   "appUninstall"
+  ],
+  "setAppUpdateSwitch": [
+   "AppUpdateSettingItem-ace6bebc",
+   "apolloAppManage"
+  ],
+  "setCurrentPage": [
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "mixins-e4681d65"
+  ],
+  "getCurrentPage": [
+   "appManager"
+  ],
+  "cloudAppsListInfo": [
+   "appManager"
+  ],
+  "bAppUpdateReady": [
+   "apolloAppManage",
+   "apolloIndex",
+   "appManager",
+   "mixins-e4681d65"
+  ],
+  "appStoreResetFinished": [
+   "services/appStore"
+  ],
+  "packageToken": [
+   "services/appStore"
+  ],
+  "pmToken": [
+   "moduleManager-7ade7fb9"
+  ],
+  "onOperationChanged": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "moduleManager-7ade7fb9"
+  ],
+  "onOperationChangedByAppId": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "moduleManager-7ade7fb9"
+  ],
+  "onAppStateChanged": [
+   "moduleManager-7ade7fb9"
+  ],
+  "onControlNotify": [
+   "moduleManager-7ade7fb9"
+  ],
+  "onHasNewAppsPush": [
+   "moduleManager-7ade7fb9"
+  ],
+  "onAppApplyMsg": [
+   "apolloIndex",
+   "mixins-e4681d65",
+   "moduleManager-7ade7fb9"
+  ],
+  "appDownloadAuthorityChanged": [
+   "apolloIndex",
+   "mixins-e4681d65",
+   "moduleManager-7ade7fb9"
+  ],
+  "onHasPersonTutorNews": [
+   "moduleManager-7ade7fb9"
+  ],
+  "$service_proxy": [
+   "AppInfo-5c9b6eb6",
+   "AppInfo-84668b9d",
+   "AppUpdateSettingDialog-62c3539f",
+   "AppUpdateSettingDialog-a8f500ca",
+   "apolloAppDetailPage",
+   "apolloAppManage",
+   "apolloIndex",
+   "appDetailPage",
+   "appManager",
+   "appUninstall",
+   "index-cdeb7d1c",
+   "moduleManager-7ade7fb9",
+   "services/appStore",
+   "y03Index-2a5534d0"
+  ]
+ },
+ "events": {
+  "EVT_DOWNLOAD_PERCENT_CHANGE": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "EVT_DOWNLOAD_DONE": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "EVT_DOWNLOAD_ERROR": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "EVT_DOWNLOAD_PAUSED": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "EVT_INSTALLING": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "EVT_INSTALL_SUCCESS": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "EVT_INSTALL_ERROR": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "DL_SUCCESS": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "DL_ERROR": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "DL_PAUSED": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "DL_ABORTED": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "DL_REASON_PAUSE_NETWORK_BROKEN": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ],
+  "DL_REASON_PAUSE_INSUFFICIENT_SPACE": [
+   "Card-adf8bc74",
+   "DownloadNetworkErrorTip-5b943389",
+   "apolloAppDetailPage",
+   "appDetailPage",
+   "appManager"
+  ]
+ },
+ "wide_atoms_by_module": {
+  "AppUpdateSettingDialog-62c3539f": [
+   "设置APP更新模式"
+  ],
+  "AppUpdateSettingDialog-a8f500ca": [
+   "设置APP更新模式"
+  ],
+  "AppUpdateSettingItem-ace6bebc": [
+   "联网后自动升级"
+  ],
+  "Card-adf8bc74": [
+   "升级",
+   "下载",
+   "重试",
+   "打开",
+   "下载0%",
+   "安装中",
+   "@@@apollo appInfoItem 下载暂停,info.reason--->",
+   "@@@apollo appInfoItem event :安装成功",
+   "卸载"
+  ],
+  "DownloadNetworkErrorTip-5b943389": [
+   "重新加载",
+   "升级",
+   "下载",
+   "重试",
+   "打开",
+   "下载0%",
+   "安装中",
+   "@@@apollo appInfoItem 下载暂停,info.reason--->",
+   "@@@apollo appInfoItem event :安装成功"
+  ],
+  "PageBackground-2e47f790": [
+   "资源加载中，请耐心等待",
+   "断网进入教材专辑，无网络界面点击返回后闪屏",
+   "定时器开始++++",
+   "滚动时间：========="
+  ],
+  "RequestNetwork-f6e63299": [
+   "此功能需要联网使用，请联网",
+   "去联网",
+   "取消"
+  ],
+  "apolloAppDetailPage": [
+   "升级",
+   "@@@apollo AppDetailPage onDeal 开始下载",
+   "下载0%",
+   "安装中",
+   "@@@apollo appdetailpage 下载暂停,info.reason--->",
+   "重试",
+   "@@@apollo appInfoItem event :安装成功",
+   "打开",
+   "下载",
+   "@@@apollo AppDetailPage onDeal 下载",
+   "@@@apollo AppDetailPage AppDetailPage onDeal 开始重试",
+   "版本:",
+   "功能介绍:"
+  ],
+  "apolloAppManage": [
+   "删除提示",
+   "不再提示",
+   "确认删除",
+   "将删除设备上的本地缓存文件",
+   "升级设置",
+   "确认要删除该APP吗？删除后本地数据将一并删除",
+   "联网后自动更新",
+   "应用管理"
+  ],
+  "apolloIndex": [
+   "下载APP需要家长审核通过哦",
+   "取消",
+   "提醒家长在有道智能硬件助手小程序中审核吧",
+   "提醒家长在有道智慧学习App中审核吧",
+   "家长可以在有道智能硬件助手小程序中开启下载权限",
+   "家长可以在有道智慧学习App中开启下载权限",
+   "申请",
+   "知道了",
+   "需要家长审核通过哦",
+   "无网络",
+   "抱歉，本功能需要联网使用喔",
+   "设置网络",
+   "下载",
+   "家长禁止下载应用哦",
+   "应用商店",
+   "应用管理"
+  ],
+  "app": [
+   "应用管理",
+   "应用卸载",
+   "卸载应用之后可在应用管理中重新安装，是否卸载？",
+   "卸载应用之后可在应用管理中重新\n安装，是否卸载？",
+   "卸载应用后可在应用\n管理中重新安装，是否卸载？",
+   "加载失败，请重试",
+   "暂无应用",
+   "空间不足，请清理后点击重试",
+   "网络异常，请联网后点击重试",
+   "安装失败，请在「应用管理」中重试",
+   "升级过程中无法卸载，请稍后重试",
+   "软件卸载失败，请重试",
+   "数据加载中...",
+   "暂无可卸载应用",
+   "版本: ",
+   "大小: ",
+   "功能介绍: ",
+   "功能已锁定，请在家长端解除管控状态。",
+   "更新列表为空",
+   "重新加载",
+   "App已更新, 重启后生效",
+   "家长禁止下载应用哦\n家长可以在有道智慧学习App中开启下载权限",
+   "下载有道翻译官需要家长审核通过哦\n提醒家长在有道智慧学习App中审核吧",
+   "申请发送成功",
+   "申请发送失败"
+  ],
+  "appDetailPage": [
+   "开始升级",
+   "------->>>>AppDetailPage onDeal 开始下载",
+   "下载",
+   "正在安装",
+   "下载暂停,info.reason--->",
+   "点击重试",
+   "event :安装成功",
+   "打开应用",
+   "安装失败",
+   "开始安装",
+   "下载0%",
+   "------->>>>AppDetailPage onDeal 开始重试",
+   "应用详情"
+  ],
+  "appManager": [
+   "打开应用",
+   "onOpt-------> 打开应用:",
+   "开始安装",
+   "开始升级",
+   "onOpt-------> 开始下载",
+   "下载0%",
+   "点击重试",
+   "onOpt-------> 开始重试",
+   "正在安装",
+   "下载",
+   "下载暂停,info.reason--->",
+   "event :安装成功",
+   "安装失败",
+   "应用管理"
+  ],
+  "appUninstall": [
+   "卸载",
+   "取消",
+   "应用卸载",
+   "提示"
+  ],
+  "mixins-e4681d65": [
+   "申请",
+   "热门推荐",
+   "下载APP需要家长审核哦\n提醒家长在有道智慧学习App中审核吧",
+   "下载",
+   "需要家长审核通过哦\n提醒家长在有道智慧学习App中审核吧",
+   "取消",
+   "我知道了"
+  ],
+  "y03Index-2a5534d0": [
+   "应用商店"
+  ]
+ },
+ "images_referenced": {
+  "images/0166dc16a17756c320e681752a0a19fc.png": [
+   "DialogY03-4a82e770"
+  ],
+  "images/7d6533681391be3b1b7bac1c4d28fcd8.png": [
+   "DialogY03-4a82e770"
+  ],
+  "images/69272c0eeb3a0f219057f71eb37b32a5.png": [
+   "DialogY03-4a82e770"
+  ],
+  "images/7c2b8f2034185fd73ac53760448cb53f.png": [
+   "DialogY03-4a82e770"
+  ],
+  "images/e74e141b433753e0ea54fd984b28264d.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/d8993591327c94ce159d5715f768e570.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/7f4aeea36228ed1e9bdd03815c413c9e.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/ddd6ef17f8d15870d0b2e92da2751ba6.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/c409ccbf84ed65d115a2c718f28968cf.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/8ba983808b5d50e11f2c5fe5cd75f931.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/4aa032f3063054d75baddb7c96843eee.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/644be38604b84d9f0552762ef3bce460.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/73dff7bb303a836e4771d5c4c9be172c.png": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "images/1c0a3b68a5c4e9e1aa4b9d9d01fc5976.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/c1b991cf880b84537b8a12b8d19a4e28.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/ba72a2e1cd02da7d39c1c9a0101cdd6f.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/913f80c11ec19d56c9a9b2f51ec2f4d7.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/833a9685d65b4aaff61ba6ca9d988988.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/b1a1ffa361af6a265d91b9ea68e5a9aa.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/0a82d461a8ac2e1ca51d1a62da101023.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/853222bd5b9f1f48319b9abd92b15610.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/099bee232a4909fcc18529af2d21152e.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/e2d0cb06720c9859ae9e4baae99d7d79.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/b79f6f4a063db23b39d81a0ae46fe7bd.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/cb2252bfd97daa52a1754bbf0debe51e.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/9be1ec26da5ee6ece58e949c07d91b57.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/2b3c73c01430261b6d26d0e8faed9b88.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/93138e58f6660fa2036ea9ae825f24fb.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/8003468d6a48c8d8d189aa5f7e307b3c.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/8f4a6c25d907f52c4883145e4c85b687.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/56418e282dece5ff090cffe1f72c9103.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/82563ae489fa3e4002ce9bcae012c5dc.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/77901e508da4b273f1c07e162d92b2c6.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/9dbd3ded67a568590e6f8129762e1b39.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/ad1fa0341f52336a8c6ef2a426d43756.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/33d265e25fbe26d470427eff9dbb9f5e.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/b821ad73f4875bcaf82e83c324835709.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/99a5f67ce87529a4b177b9370b22e4d1.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/e89179987949f4defe891ac1e52199d6.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/a374d15929663c081ca85bdef294a44d.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/18cd8e3064e7446cd0ae3e123ba6680c.png": [
+   "LoadingIcon-8c32b57e"
+  ],
+  "images/9372be3d7447da26414d0e6c279b9456.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/ba8ddd5155a306caf0e9091f3aa7249b.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/3cc8f814b78e4503b39353ea8414ff18.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/3a1a36905f28eb3cd6f935965fa8a9da.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/053e5dcddcaeb905aa8b108980b49015.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/be4d7bc18abfc25f9a83b5526631f572.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/bb06cbc45b5a4d331de72ff67bea0427.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/f1245f4c90c2c80346be06868b68a2c0.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/afcb3292d9d6fc2c9dd420e3c34bbe75.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/96f9714b5b0ed3fc35bb3826469d0904.png": [
+   "PageBackground-2e47f790"
+  ],
+  "images/59412f7c93cd0d1a26743cc796408ed8.png": [
+   "apolloAppDetailPage"
+  ],
+  "images/c749214100f545a52bdf2244401eed73.png": [
+   "apolloAppDetailPage"
+  ],
+  "images/9239fd8c3a652b4761d2dbfe44d6a871.png": [
+   "apolloAppDetailPage"
+  ],
+  "images/f27bfe0a372c8003d0de66053b3c1139.png": [
+   "apolloAppDetailPage"
+  ],
+  "images/26140a319a929e5b9f34452d2f2d7669.png": [
+   "apolloAppManage"
+  ],
+  "images/3506d41027b00562ed0a5af521beb631.png": [
+   "apolloAppManage"
+  ],
+  "images/9af393f3dc995f391fe453339d4c205f.png": [
+   "apolloIndex"
+  ],
+  "images/9dade609e39742e3aa144f6813b861d3.png": [
+   "apolloIndex"
+  ],
+  "images/2fd3bf994db4152a59ab16c8906b4c58.png": [
+   "appManager"
+  ],
+  "images/826d681f32c754ae6980378e64627534.png": [
+   "app_icon-e1fad73e"
+  ],
+  "images/34dab6f1727ad3bf52ec8eb597a63118.png": [
+   "download-5-257e95a2"
+  ],
+  "images/1771e3e9c7d4436266def6812b532387.png": [
+   "download-5-257e95a2"
+  ],
+  "images/b3510e0e02bed4cd412322ddeed8fd03.png": [
+   "download-5-257e95a2"
+  ],
+  "images/cdc35e9352da06e7719a4641f81500e1.png": [
+   "download-5-257e95a2"
+  ],
+  "images/77f547275950076ec3d61d27cbd4e4ef.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/72cfcc99a18fae56704a7e9cfd581813.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/0bd8a86566041fd17b44086d7be6fc07.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/a75e622e15f7bac1ba212b8bd4213651.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/1df663cf313118f15cadf2715f9f0d31.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/30ecaa8b1b1711bb70eec9e6edad996f.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/78f6570df299da99a8c2e87aea3dfb2c.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/73bc639172ff6258c9e8849a3f0b5425.png": [
+   "download-complete-865fb15a"
+  ],
+  "images/62d57c3cd47ea58263e75d6ba6a0b623.png": [
+   "index-cdeb7d1c"
+  ],
+  "images/4369c8d89c05003c01806b3c3b51857a.png": [
+   "index-cdeb7d1c"
+  ],
+  "images/d4c3f2ef09e7c0921d76d47170d98808.png": [
+   "index-cdeb7d1c"
+  ],
+  "images/7a7a2a8bf292c18eaeffd59a034e8a58.png": [
+   "lock-f000ccf9"
+  ],
+  "images/b1a623f088f6f2baeeac3bc17770141f.png": [
+   "redo-e9fac63d"
+  ],
+  "images/176bcd5884fdefdb87a828f6db0dab8c.png": [
+   "y03Index-2a5534d0"
+  ],
+  "images/c3f6bb7ff3fad5ea075a7e44806e9618.png": [
+   "y03Index-2a5534d0"
+  ],
+  "images/a37a2c3c2c2e9dde8153868de28e094f.png": [
+   "y03Index-2a5534d0"
+  ]
+ },
+ "source_paths": {
+  "src/components/AppInfo.vue": [
+   "AppInfo-5c9b6eb6"
+  ],
+  "src/components/y03/AppInfo.vue": [
+   "AppInfo-84668b9d"
+  ],
+  "src/components/AppUpdateSettingDialog.vue": [
+   "AppUpdateSettingDialog-62c3539f"
+  ],
+  "src/components/y03/AppUpdateSettingDialog.vue": [
+   "AppUpdateSettingDialog-a8f500ca"
+  ],
+  "src/components/AppUpdateSettingItem.vue": [
+   "AppUpdateSettingItem-ace6bebc"
+  ],
+  "src/components/y03/Card.vue": [
+   "Card-adf8bc74"
+  ],
+  "src/pages/page/apollo/AppInfoItem.vue": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "src/pages/page/apollo/DownloadNetworkErrorTip.vue": [
+   "DownloadNetworkErrorTip-5b943389"
+  ],
+  "src/components/Loading.vue": [
+   "Loading-f57bee9c"
+  ],
+  "src/pages/page/apollo/DataLoading.vue": [
+   "PageBackground-2e47f790"
+  ],
+  "src/pages/page/apollo/apolloAppDetailPage.vue": [
+   "apolloAppDetailPage"
+  ],
+  "src/pages/page/apollo/DeleteDialog.vue": [
+   "apolloAppManage"
+  ],
+  "src/pages/page/apollo/SwitchComponent.vue": [
+   "apolloAppManage"
+  ],
+  "src/pages/page/apollo/ApolloAppUpdateSettingDialog.vue": [
+   "apolloAppManage"
+  ],
+  "src/pages/page/apollo/apolloAppManage.vue": [
+   "apolloAppManage"
+  ],
+  "src/pages/page/apollo/AuthorityDialog.vue": [
+   "apolloIndex"
+  ],
+  "src/pages/index/apolloIndex.vue": [
+   "apolloIndex"
+  ],
+  "src/pages/page/appDetailPage.vue": [
+   "appDetailPage"
+  ],
+  "src/pages/page/appManager.vue": [
+   "appManager"
+  ],
+  "src/pages/page/appUninstall.vue": [
+   "appUninstall"
+  ],
+  "src/components/Card.vue": [
+   "index-cdeb7d1c"
+  ],
+  "src/pages/index/index.vue": [
+   "index-cdeb7d1c"
+  ],
+  "src/pages/index/y03Index.vue": [
+   "y03Index-2a5534d0"
+  ]
+ },
+ "scope_ids": {
+  "AppInfo-5c9b6eb6": [
+   "data-v-65e68622"
+  ],
+  "AppInfo-84668b9d": [
+   "data-v-ef6f30c8"
+  ],
+  "AppUpdateSettingDialog-62c3539f": [
+   "data-v-2970f0be"
+  ],
+  "AppUpdateSettingDialog-a8f500ca": [
+   "data-v-42e55f10",
+   "data-v-7dbef671"
+  ],
+  "AppUpdateSettingItem-ace6bebc": [
+   "data-v-21440ef4",
+   "data-v-3f0e3089"
+  ],
+  "BasePage-4968249e": [
+   "data-v-722aaf8e",
+   "data-v-b5d11680"
+  ],
+  "Card-adf8bc74": [
+   "data-v-db27889a"
+  ],
+  "Dialog-0f03728d": [
+   "data-v-392da9f0"
+  ],
+  "DialogY03-4a82e770": [
+   "data-v-34511570",
+   "data-v-41c92957",
+   "data-v-4b564ff2",
+   "data-v-73060a44",
+   "data-v-a656db68",
+   "data-v-b634b8ac"
+  ],
+  "DownloadNetworkErrorTip-5b943389": [
+   "data-v-4e284324",
+   "data-v-6a6b0a36"
+  ],
+  "Loading-f57bee9c": [
+   "data-v-efe9d588"
+  ],
+  "LoadingIcon-8c32b57e": [
+   "data-v-71142dc5"
+  ],
+  "PageBackground-2e47f790": [
+   "data-v-08678f0b",
+   "data-v-1ef432e6",
+   "data-v-22ac0634",
+   "data-v-25cfc787",
+   "data-v-e0e75b04"
+  ],
+  "RequestNetwork-f6e63299": [
+   "data-v-2bce5a42"
+  ],
+  "Toast-7a74de97": [
+   "data-v-f61a0dd2"
+  ],
+  "apolloAppDetailPage": [
+   "data-v-ce179944"
+  ],
+  "apolloAppManage": [
+   "data-v-3b3eeef5",
+   "data-v-620cea7a",
+   "data-v-783417b7",
+   "data-v-7e43a524",
+   "data-v-f0cd15be"
+  ],
+  "apolloIndex": [
+   "data-v-065d9eb2",
+   "data-v-28905e51",
+   "data-v-68ccd037",
+   "data-v-84118de2"
+  ],
+  "app": [
+   "data-v-392da9f0",
+   "data-v-39c1b500",
+   "data-v-e0e75b04",
+   "data-v-f61a0dd2"
+  ],
+  "appDetailPage": [
+   "data-v-69cd6505"
+  ],
+  "appManager": [
+   "data-v-562db8fc",
+   "data-v-abe24210"
+  ],
+  "appUninstall": [
+   "data-v-af1f5626"
+  ],
+  "buttonEventManager-fab7c737": [
+   "data-v-e11b0ca2"
+  ],
+  "index-cdeb7d1c": [
+   "data-v-1badc801",
+   "data-v-24a7eb0c",
+   "data-v-54cdc180"
+  ],
+  "mixins-e4681d65": [
+   "data-v-61944617",
+   "data-v-675c273e",
+   "data-v-c8e7cf9e"
+  ],
+  "parentrcontrolManager-ea84c46d": [
+   "data-v-3bcd7ce0"
+  ],
+  "y03Index-2a5534d0": [
+   "data-v-20a3a1a6",
+   "data-v-731f5897"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+const fs=require('fs');
+const j=JSON.parse(fs.readFileSync('elf_report.json','utf8'));
+const r=Object.values(j).find(x=>x.soname==='libjsapi_translator.so');
+const exp=r.exported_named;
+const plain=exp.filter(x=>!x.name.startsWith('_Z'));
+console.log('plain exported',plain.length); plain.slice(0,120).forEach(x=>console.log(' ',x.name,x.type,x.size));
+const jq=exp.filter(x=>/_ZN?/.test(x.name)&&/JQ|JSTranslatorProxy/.test(x.name));
+console.log('JQ/JSTranslatorProxy exported',jq.length);
+jq.filter(x=>x.name.includes('JSTranslatorProxy')).forEach(x=>console.log('  ',x.name,'size',x.size,'type',x.type));
+console.log('--- imported JQuick/JQ/JS_ ---');
+console.log(r.imported.filter(n=>/^JS_|JQ|JQuick|JSTranslator/.test(n)).slice(0,80).join('\n'));
+console.log('--- needed list ---'); console.log(r.needed.join(', '));

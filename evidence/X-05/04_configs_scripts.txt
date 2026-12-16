@@ -1,0 +1,194 @@
+## usr/bin/S40network
+#!/bin/sh
+#
+# Start the network....
+#
+
+mkdir -p /run/network
+
+bes2600_dpd_time_file="/data/cfg/bes2600_dpd_time"
+bes2600_dpd_flag_file="/data/cfg/bes2600_dpd_flag"
+
+insmod_bes2600_dpd()
+{
+	echo "insmod bes2600.ko with dpd" > /dev/kmsg
+	echo "insmod bes2600.ko with dpd"
+	echo `date +%s` > $bes2600_dpd_time_file
+	echo 1 > $bes2600_dpd_flag_file
+	insmod /system/lib/modules/bes2600.ko &
+}
+
+insmod_bes2600_no_dpd()
+{
+	echo "insmod bes2600.ko with no_dpd=1" > /dev/kmsg
+	echo "insmod bes2600.ko with no_dpd=1"
+	insmod /vendor/lib/modules/bes2600.ko no_dpd=1&
+}
+
+case "$1" in
+	start)
+		insmod /system/lib/modules/rfkill.ko
+		insmod /system/lib/modules/rfkill-rk.ko
+		insmod /system/lib/modules/cfg80211.ko
+		insmod /system/lib/modules/libarc4.ko
+		insmod /system/lib/modules/mac80211.ko
+		printf "Starting network: "
+		low_power_supply=5
+		cur_power_supply=$(cat /sys/class/power_supply/battery/capacity)
+		cur_charge_state=$(cat /sys/class/power_supply/battery/status)
+		/bin/rm -rf /data/cfg/bes2600_factory.txt
+		/bin/dd if=/dev/mmcblk0p3 of=/data/cfg/bes2600_factory.txt bs=1 skip=20000 count=600
+		if [ "$low_power_supply" -gt "$cur_power_supply" ] && [ "Charging" != "${cur_charge_state}" ] && [ "Full" != "$cur_charge_state" ]; then
+			insmod /system/lib/modules/bes2600.ko no_dpd=1&
+		else
+			if [ -e $bes2600_dpd_time_file ]; then
+				time_bes2600_dpd=$(cat $bes2600_dpd_time_file)
+				time_now=`date +%s`
+				echo time_bes2600_dpd:$time_bes2600_dpd
+				echo time_now:$time_now
+				if [ $time_now -gt $time_bes2600_dpd ]; then
+					time_duration=$(expr $time_now - $time_bes2600_dpd)
+					echo time_duration:$time_duration
+					echo time_duration:$time_duration > /dev/kmsg
+					if [ $time_duration -gt 604800 ];then
+						insmod_bes2600_dpd
+					else
+						insmod_bes2600_no_dpd
+					fi
+				else
+					insmod_bes2600_dpd
+				fi
+			else
+				echo "no dpd time file"
+				insmod_bes2600_dpd
+			fi
+		fi
+		/sbin/ifup -a
+        ;;
+    stop)
+        printf "Stopping network: "
+        /sbin/ifdown -a
+        if [[ "`lsmod | grep bes2600`" != "" ]]; then
+            /sbin/rmmod bes2600
+        fi
+        [ $? = 0 ] && echo "OK" || echo "FAIL"
+        ;;
+    restart|reload)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+## usr/bin/bt_load_bes2600_firmware
+#!/bin/sh
+
+killall hciattach
+
+echo ifname:none cmd:BT_ON > /dev/bes2600
+
+echo 0 > /sys/class/rfkill/rfkill0/state
+sleep 2
+echo 1 > /sys/class/rfkill/rfkill0/state
+sleep 2
+
+hciattach -s 1500000 /dev/ttyS1 any 1500000 flow nosleep &
+hciconfig hci0 up
+## usr/bin/set_rk817_config
+#!/bin/sh
+
+board_type=`get_pcba_version`
+
+if [ "$board_type" == "Dictpen2.0_V0" ] ;then
+	mount --bind /usr/share/alsa/cards/rk817.conf.V0 /usr/share/alsa/cards/rk817.conf 
+else
+	mount --bind /usr/share/alsa/cards/rk817.conf.V4 /usr/share/alsa/cards/rk817.conf 
+fi
+## usr/bin/wifi_ap6xxx_rftest.sh (legacy Broadcom naming; not used at boot)
+#!/bin/sh
+killall ipc-daemon netserver connmand wpa_supplicant
+echo "Pull BT_REG_ON to Low"
+echo 0 > /sys/class/rfkill/rfkill0/state
+echo "Pull WL_REG_ON to Up"
+echo 1 > /sys/class/rfkill/rfkill1/state
+sleep 1
+echo "update wifi test fw"
+echo /vendor/etc/firmware/fw_bcmdhd_mfg.bin > /sys/module/bcmdhd/parameters/firmware_path
+sleep 1
+ifconfig wlan0 down
+ifconfig wlan0 up
+sleep 1
+echo "wl ver"
+wl ver
+## usr/bin/load_3A_server.sh
+#!/bin/sh
+
+times=0
+while true
+do
+	for i in /dev/media*; do
+        	if media-ctl -d "$i" -p | grep -E -q 'gc08a8|gc05a2|sc4330s'; then
+                	echo "find device" >/dev/kmsg
+			break 2
+		fi
+        done
+	sleep 0.1
+	let times++
+	if [ $times -gt 50 ];then
+		break
+	fi
+done
+start-stop-daemon -S -m -b -p /tmp/.rkaiq_3A --startas \
+      /bin/sh -- -c "/usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A"
+
+## usr/bin/load_module.sh line with aw883
+60:insmod snd-soc-aw883xx.ko
+## usr/bin/runWpas dpd excerpt (lines 57-64)
+done
+
+if [ -e /data/cfg/bes2600_dpd_flag ];then
+	rm -rf /data/cfg/bes2600_dpd_flag
+	rm -rf /data/cfg/bes2600_dpd_golden.bin
+	cp /userdata/cfg/bes2600_dpd.bin /data/cfg/bes2600_dpd_golden.bin -rf
+fi
+
+## etc/init.d/S20blocklink p3 link
+9:ln -sf /dev/mmcblk0p3 trust_a
+## librkaiq.so IQ naming strings
+/etc/iqfiles/
+%s/%s.json
+%s_%s_%s.json
+## rkaiq_3A_server NEEDED
+librkaiq.so
+libstdc++.so.6
+libm.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux-aarch64.so.1
+## rkaiq_3A_server iqfiles literal
+/etc/iqfiles/
+## rkaiq_tool_server iq paths
+/oem/etc/iqfiles
+## hal-press AW8680X / press refs
+firmware version = %lf ch[1] = %lf
+firmware version = %s
+/proc/cs_press/cs_factory_mode
+/proc/cs_press/read_static_reg
+/proc/cs_press/rw_cali_factor
+/proc/cs_press/rw_dynamic_data
+/sys/bus/i2c/drivers/aw8680x_sensor/0-005c/ndt_factory_mode
+/sys/bus/i2c/drivers/aw8680x_sensor/0-005c/ndt_fw_ver
+/sys/bus/i2c/drivers/aw8680x_sensor/0-005c/ndt_offset_uv
+/userdata/cs_press/
+/userdata/cs_press/dict_to_pc
+/userdata/cs_press/log_file
+## asound.state variants mentioning aw883xx
+etc/asound.state.almond
+etc/asound.state.coco
+etc/asound.state.melon
+etc/asound.state.melonpro
+etc/asound.state.olive
+etc/asound.state.VApollo
+etc/asound.state.y02
+etc/asound.state.y03
+etc/asound.state.y07
+END

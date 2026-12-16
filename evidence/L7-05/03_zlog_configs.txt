@@ -1,0 +1,272 @@
+# zlog configs under rootfs_x (usr/configs + oem/YoudaoDictPen/output/configs)
+# count=15
+##### usr/configs/zlog_bt_manager.conf bytes=424 sha256=5711f538c67db8f29e3ca5ed4c0e8170e319c27474c1078379d174fdd42b32cb
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_bt_manager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m%n"
+syslog  =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;syslog
+*.WARN     >stdout;full
+##### usr/configs/zlog_dictpen.conf bytes=402 sha256=50492224e5fab5e327970b14aa42e9ab9c4420468fc2fa40acbc19899a8f14ce
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_dictpen.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### usr/configs/zlog_hal_bluetooth.conf bytes=408 sha256=3186b68b1650788b567e4ceba4d088a81fa05dfd39e0f04e0e8e4357618e445d
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_hal_bluetooth.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### usr/configs/zlog_hal_log_test.conf bytes=415 sha256=2ee0ee449cb7068a657f40a14666609dc0434c5d77c67aab33757bc92370dc35
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_hal_log_test.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+hal_log_test.*     >syslog , LOG_LOCAL7;sysnodate
+hal_log_test.*     >stdout;full
+##### usr/configs/zlog_input_evt_mon.conf bytes=436 sha256=6766b159f334b426ccf84d23dca6f006926ea3012b3b1ec669182b3bdf7b56f0
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_input_evt_mon.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+input_event_monitor.WARN     >syslog , LOG_LOCAL7;sysnodate
+input_event_monitor.WARN     >stdout;full
+##### usr/configs/zlog_player.conf bytes=401 sha256=7cdb0dd972605df20518b4f1fabe3fdf9b4c3bbfa3e5db8c0fac36c92fab493b
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_player.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### usr/configs/zlog_recorder.conf bytes=403 sha256=4ddec7597a991b7e8668b22df48a7dd63abab32dd303f40ef40125cd484e7375
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_recorder.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### usr/configs/zlog_service.conf bytes=394 sha256=0762c9f9707e811e2f2a6cee548fb8bacea8320a74bdc33d789443e351c71f51
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%F:%L %m%n"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### usr/configs/zlog_sysconfig_manager.conf bytes=431 sha256=e0e0944093760446e4880149ba0ca1297dc2605c5d012dfbf32b63c1a9a85663
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_sysconfig_manager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m%n"
+syslog  =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;syslog
+*.WARN     >stdout;full
+##### usr/configs/zlog_uevent_monitor.conf bytes=421 sha256=f2243c86d46693340e76aafb793086d8bb69912c07044aad4629b545baf90de7
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_udev_mon.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+uevent_monitor.WARN     >syslog , LOG_LOCAL7;sysnodate
+uevent_monitor.WARN     >stdout;full
+##### usr/configs/zlog_wifi_manager.conf bytes=429 sha256=1bfb416977da62bb2acfbbe35693243ec2dcc96aa11b21d5f90a19b780fadbee
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_wifi_manager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m%n"
+syslog  =     "%d(%m-%d %T).%us %-6V %p:%T:%L %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;syslog
+*.WARN        >stdout;full
+##### oem/YoudaoDictPen/output/configs/zlog_miniapp.conf bytes=394 sha256=9762bdd59ae8972f1f2b420b70cd92d6047ad59b18ebba80f7b5576891a536b8
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_miniapp.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf bytes=402 sha256=aa26561cd5465db946b6804dddb6927bf3d2d6712b20d2812e474e18fa41b378
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_resourcemanager.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf bytes=398 sha256=234c2dea2b26e0085d7669a980a0c3db9355cafdc6c1d207bdff59af6d89c2fb
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_soundplayer.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full
+##### oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf bytes=398 sha256=b52abbaeff26be947cf9354ef6970f65e7d0f7f5322ed851bd66447bfbbdcabd
+[global]
+strict init = true
+buffer min = 1024
+buffer max = 2MB
+rotate lock file = /tmp/zlog_soundrecord.lock
+default format = "%d(%F %X.%ms) %-6V (%c:%F:%U:%L) - %m%n"
+
+[formats]
+null    =     "%n"
+print   =     "[%-10.3d(%F)]%n"
+simple  =     "%m%n"
+full    =     "%d(%m-%d %T).%us %-6V %p:%T %m"
+sysnodate =   "%p:%T %m"
+
+[rules]
+*.WARN     >syslog , LOG_LOCAL7;sysnodate
+*.WARN     >stdout;full

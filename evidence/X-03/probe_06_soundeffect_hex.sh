@@ -1,0 +1,1 @@
+f=/userdisk/uresource/localsound/dictpen-soundeffect-dict-voiceV2.dat; echo $(wc -c < $f); od -An -tx1 -v $f | tr -d ' \n'; echo;

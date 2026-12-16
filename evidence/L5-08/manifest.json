@@ -1,0 +1,271 @@
+{
+ "bucket": "L5-08",
+ "title": "有道输入法",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-15",
+ "source": {
+  "appid": "8001666679481944",
+  "amr": "oem/secondary/etc/miniapp/resources/presetpkgs/8001666679481944.amr",
+  "amr_bytes": 668185,
+  "amr_sha256": "2874f4b15a4427e29c0d5ec0ab50ac60dccd7e0f055beda114b86be552051b34",
+  "installed_tree_device": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001666679481944/a"
+ },
+ "redaction": [
+  "无完整 SN/凭据值/内网 IP/本机绝对路径/构建路径",
+  "atom 疑似凭据按前2位+**** 掩码（本包 0 命中）",
+  "设备探针只读，仅文件清单/大小/哈希/进程/计数"
+ ],
+ "entries": [
+  {
+   "alias": "L5-08#1",
+   "eid": "E-2300a909c0d7",
+   "file": "evidence/L5-08/amr_analysis.json",
+   "bytes": 266881,
+   "sha256": "2300a909c0d77c3149234f2969fbee4c4590cb8538c577bb39f90554a713da37",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "8001666679481944.amr 只读解剖结果：ZIP/manifest/cert/55 个 js.bin 的 atom 表/依赖图/图片引用/关键词（已脱敏）"
+  },
+  {
+   "alias": "L5-08#2",
+   "eid": "E-ff208acd735e",
+   "file": "evidence/L5-08/summary.json",
+   "bytes": 22384,
+   "sha256": "ff208acd735ec167719606e8fba2152c4d8af45f4a4b0ab38b8f8169d54cee2d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数、主题集合、getter 映射、平台 JSAPI 口径、设备校验结果、55 模块表"
+  },
+  {
+   "alias": "L5-08#3",
+   "eid": "E-5eee3ccfb92e",
+   "file": "evidence/L5-08/depgraph.txt",
+   "bytes": 4412,
+   "sha256": "5eee3ccfb92ee3b362f208ec5d3535d1069d6cda610bf70553973d44981ad2f7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS 依赖图：55 节点 / 107 条 ./X.js 边、根与悬空 atom"
+  },
+  {
+   "alias": "L5-08#4",
+   "eid": "E-aaa05ad9d93d",
+   "file": "evidence/L5-08/kw_matrix.txt",
+   "bytes": 12230,
+   "sha256": "aaa05ad9d93d64d7d9ed2015b119d5596a445c472c3a350646afbd341a88f7e8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "atom 精确匹配关键词矩阵（生命周期/管理器/导航/主题/IME）"
+  },
+  {
+   "alias": "L5-08#5",
+   "eid": "E-f706054159c4",
+   "file": "evidence/L5-08/audit.txt",
+   "bytes": 2864,
+   "sha256": "f706054159c4b0e61ca30ddc56013ba692d43da6f7e52db1a3d1e3eb4262961a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/资源/安装校验关键数字对账文本"
+  },
+  {
+   "alias": "L5-08#6",
+   "eid": "E-f014cee828dc",
+   "file": "evidence/L5-08/cert_map.json",
+   "bytes": 32233,
+   "sha256": "f014cee828dcebdfd6fb85b8a7925d62eb11fb188e63331ef2dcf3b683a4181f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest.json 中 cert 的 313 条 {size,md5} 抽取（完整性清单，非签名）"
+  },
+  {
+   "alias": "L5-08#7",
+   "eid": "E-eca2c9b46cc2",
+   "file": "evidence/L5-08/verify_installed.json",
+   "bytes": 380,
+   "sha256": "eca2c9b46cc23a00ee34eeec1cdd0f5fbd50655fe9463e9600212be57755c419",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备已安装树 313/313 cert md5 命中；manifest sha256 与 .amr 一致"
+  },
+  {
+   "alias": "L5-08#8",
+   "eid": "E-c92042b30484",
+   "file": "evidence/L5-08/platform_jsapi.json",
+   "bytes": 7929,
+   "sha256": "c92042b3048448fc36e71dd647d2701c210cbd445d4b60ede5fdce79b1fad35d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "libjsapi_export_core.so 中 6 个 JS*Proxy 类的 demangle 方法全表"
+  },
+  {
+   "alias": "L5-08#9",
+   "eid": "E-38ebf6658bbc",
+   "file": "evidence/L5-08/platform_ime_probe.txt",
+   "bytes": 1718,
+   "sha256": "38ebf6658bbc00c6c55548534b1520247d1a2ff21593a34a8b1733b3d89b164c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "libfalcon.so 的 IME 引擎符号/词典引用上下文；ime_res 词典 size+sha256；libjsapi_export_core 类计数"
+  },
+  {
+   "alias": "L5-08#10",
+   "eid": "E-dc46dfac299d",
+   "file": "evidence/L5-08/sensitive_scan.txt",
+   "bytes": 435,
+   "sha256": "dc46dfac299db6ed4d3d62de1427b32543cc525ed2744ca9b9bf22a36bcecdb5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "atom 敏感模式扫描：navTo/IPv4/长随机串 0；仅服务 URI 与 1 个方法名"
+  },
+  {
+   "alias": "L5-08#11",
+   "eid": "E-aca2a58c1cc0",
+   "file": "evidence/L5-08/pen_probe.txt",
+   "bytes": 26836,
+   "sha256": "aca2a58c1cc0ebb3e4b83df7e295b6b3f594f9af72e37057b832434230c42eb2",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针（stdout）：挂载、安装树 314 文件与 md5 全表、manifest/app.js sha256、ime_res 哈希、进程/maps、日志文件名"
+  },
+  {
+   "alias": "L5-08#12",
+   "eid": "E-27c7cf783b08",
+   "file": "evidence/L5-08/log_marker_counts.txt",
+   "bytes": 1132,
+   "sha256": "27c7cf783b08649da6fd51bd3815f46524bf756d6f4aa7124e258a9fdff3796f",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备 YD_PEN_APP.log.* 中 youdao-im 生命周期标记与 appid 的计数（仅计数，不读内容）"
+  },
+  {
+   "alias": "L5-08#13",
+   "eid": "E-94cbcd6c3b31",
+   "file": "evidence/L5-08/README.md",
+   "bytes": 7600,
+   "sha256": "94cbcd6c3b31cd78be66d91bc723288f284e7ad6f48da60a3c8e0a875bf63d6c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据说明：原料、方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-08#14",
+   "eid": "E-99fea34be673",
+   "file": "evidence/L5-08/analyze_amr.py",
+   "bytes": 12366,
+   "sha256": "99fea34be673b48035560a1adb0583c907005cdc7d691a812494c4cced47658d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：只读解析 .amr（ZIP/manifest/cert/QuickJS atom 表/依赖图/图片/scrub）"
+  },
+  {
+   "alias": "L5-08#15",
+   "eid": "E-2b1860892b01",
+   "file": "evidence/L5-08/atoms_kw.js",
+   "bytes": 2539,
+   "sha256": "2b1860892b01b1b7cd6f13b7d3ac5782fa630dba052e8bbad7ab04c7b8ed832c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：生成 kw_matrix.txt"
+  },
+  {
+   "alias": "L5-08#16",
+   "eid": "E-fbc39cbf2257",
+   "file": "evidence/L5-08/make_manifest.js",
+   "bytes": 4772,
+   "sha256": "fbc39cbf225794f62d3d901115a817bb9cba536fab2fa8599f08baaf7120dede",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本/派生输出"
+  },
+  {
+   "alias": "L5-08#17",
+   "eid": "E-31aa55437c91",
+   "file": "evidence/L5-08/make_outputs.js",
+   "bytes": 3262,
+   "sha256": "31aa55437c91d3f53b7b361cfa9f20c349fd5fb2a8b28aadd458048e4ad6ca0a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：生成 audit.txt 与 depgraph.txt"
+  },
+  {
+   "alias": "L5-08#18",
+   "eid": "E-a681882c2232",
+   "file": "evidence/L5-08/pen_logcount.sh",
+   "bytes": 542,
+   "sha256": "a681882c22328216572138ee47197b05e73c951bf1ab82fee8177a8eb863ad73",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备日志计数脚本（只 grep -c，不输出日志内容）"
+  },
+  {
+   "alias": "L5-08#19",
+   "eid": "E-0322c568945b",
+   "file": "evidence/L5-08/pen_probe_pkgs.sh",
+   "bytes": 498,
+   "sha256": "0322c568945b37ce80d2e83da2aa11d98dcc0446e19df9c9d82502df8ddfaab3",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备相关 appid 存在性与 appName 只读探测脚本"
+  },
+  {
+   "alias": "L5-08#20",
+   "eid": "E-def19be8c70c",
+   "file": "evidence/L5-08/pen_readonly.sh",
+   "bytes": 1709,
+   "sha256": "def19be8c70c5e19be3b738ebbc896462e207913f73a451a1a56b197752e264d",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针脚本（stdin 送入设备；不写设备）"
+  },
+  {
+   "alias": "L5-08#21",
+   "eid": "E-e34a1dcd6bf5",
+   "file": "evidence/L5-08/platform_ime_probe.py",
+   "bytes": 2369,
+   "sha256": "e34a1dcd6bf5d77d51da64b9a66a731d63f92b1c074b182cf4fb8330a5d353a1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：libfalcon.so IME 符号与 dict_pinyin.dat 引用扫描"
+  },
+  {
+   "alias": "L5-08#22",
+   "eid": "E-a00bbec5078d",
+   "file": "evidence/L5-08/platform_jsapi.py",
+   "bytes": 1384,
+   "sha256": "a00bbec5078d4bf6debc2ac61c6c86a3d00e1b3c19a076e411b2579037f90947",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：libjsapi_export_core.so dynsym → c++filt → 按类分组"
+  },
+  {
+   "alias": "L5-08#23",
+   "eid": "E-7cea3c4f4ca8",
+   "file": "evidence/L5-08/scan_sensitive.js",
+   "bytes": 1192,
+   "sha256": "7cea3c4f4ca88e766445b0310ff862eb0104013cf110e3ffeefc4e95f83c49ab",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：生成 sensitive_scan.txt"
+  },
+  {
+   "alias": "L5-08#24",
+   "eid": "E-82c7d692e8c3",
+   "file": "evidence/L5-08/summarize.js",
+   "bytes": 3202,
+   "sha256": "82c7d692e8c3f84d20acf1ccadb0f076a9581f611cd9301e6a1958b5572c84b4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：由 amr_analysis/platform_jsapi/verify_installed 生成 summary.json"
+  },
+  {
+   "alias": "L5-08#25",
+   "eid": "E-3e05084d954a",
+   "file": "evidence/L5-08/verify_installed.js",
+   "bytes": 1472,
+   "sha256": "3e05084d954a21ca98ddcd9df07c1d8c4f3a02a02d7536c2b1a675f1b4d3a630",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现脚本：pen_probe.txt md5 列表 ↔ cert_map.json 对账"
+  }
+ ]
+}

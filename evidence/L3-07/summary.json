@@ -1,0 +1,8619 @@
+{
+ "libs": [
+  {
+   "id": "libcurl",
+   "path": "usr/lib/libcurl.so.4.7.0",
+   "bytes": 492672,
+   "sha256": "da164e83805dcc819ab25792bafd8154ed87fff6f071cbfcd029dcf83f6fbc51",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 5804,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 6208,
+     "size": 4948,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 11160,
+     "size": 22272,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 33432,
+     "size": 16258,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 49690,
+     "size": 1856,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 51552,
+     "size": 208,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 51760,
+     "size": 18456,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 70216,
+     "size": 19128,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 89344,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 89376,
+     "size": 12784,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 102160,
+     "size": 289908,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 392068,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 392088,
+     "size": 28813,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 420904,
+     "size": 7652,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 428560,
+     "size": 39332,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 535264,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 535272,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 535280,
+     "size": 6160,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 541440,
+     "size": 656,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 542096,
+     "size": 6768,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 548864,
+     "size": 7608,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 556472,
+     "size": 944,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libcurl.so.4",
+   "needed": [
+    "libcares.so.2",
+    "libidn2.so.0",
+    "librtmp.so.1",
+    "libpsl.so.5",
+    "libssl.so.1.1",
+    "libcrypto.so.1.1",
+    "libz.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": true,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libidn2.so.0",
+     "versions": [
+      "IDN2_0.0.0"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.33",
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libcrypto.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_0"
+     ]
+    },
+    {
+     "file": "libssl.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_1",
+      "OPENSSL_1_1_0"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 928,
+    "named": 925,
+    "defined": 584,
+    "undef": 341,
+    "bind": {
+     "GLOBAL": 584
+    },
+    "type": {
+     "FUNC": 544,
+     "OBJECT": 40
+    },
+    "group_count": 254,
+    "groups_top": [
+     [
+      "Curl_ssl",
+      35
+     ],
+     [
+      "Curl_handler",
+      26
+     ],
+     [
+      "Curl_http",
+      22
+     ],
+     [
+      "Curl_auth",
+      19
+     ],
+     [
+      "curl_easy",
+      17
+     ],
+     [
+      "curl_multi",
+      17
+     ],
+     [
+      "Curl_none",
+      13
+     ],
+     [
+      "Curl_resolver",
+      12
+     ],
+     [
+      "curl_mime",
+      12
+     ],
+     [
+      "Curl_conncache",
+      11
+     ],
+     [
+      "Curl_dyn",
+      11
+     ],
+     [
+      "Curl_mime",
+      11
+     ],
+     [
+      "Curl_pp",
+      11
+     ],
+     [
+      "Curl_hash",
+      10
+     ],
+     [
+      "Curl_cookie",
+      9
+     ],
+     [
+      "Curl_altsvc",
+      7
+     ],
+     [
+      "Curl_hsts",
+      7
+     ],
+     [
+      "Curl_sasl",
+      7
+     ],
+     [
+      "Curl_bufref",
+      6
+     ],
+     [
+      "Curl_multi",
+      6
+     ],
+     [
+      "Curl_ntlm",
+      6
+     ],
+     [
+      "Curl_HMAC",
+      5
+     ],
+     [
+      "Curl_connect",
+      5
+     ],
+     [
+      "Curl_llist",
+      5
+     ],
+     [
+      "Curl_resolv",
+      5
+     ],
+     [
+      "Curl_set",
+      5
+     ],
+     [
+      "Curl_tls",
+      5
+     ],
+     [
+      "curl_url",
+      5
+     ],
+     [
+      "Curl_ftp",
+      4
+     ],
+     [
+      "Curl_is",
+      4
+     ],
+     [
+      "curl_global",
+      4
+     ],
+     [
+      "curl_share",
+      4
+     ],
+     [
+      "Curl_MD5",
+      3
+     ],
+     [
+      "Curl_expire",
+      3
+     ],
+     [
+      "Curl_free",
+      3
+     ],
+     [
+      "Curl_init",
+      3
+     ],
+     [
+      "Curl_output",
+      3
+     ],
+     [
+      "Curl_psl",
+      3
+     ],
+     [
+      "Curl_add",
+      2
+     ],
+     [
+      "Curl_base64",
+      2
+     ]
+    ]
+   },
+   "export_groups": {
+    "Curl_ssl": 35,
+    "Curl_handler": 26,
+    "Curl_http": 22,
+    "Curl_auth": 19,
+    "curl_easy": 17,
+    "curl_multi": 17,
+    "Curl_none": 13,
+    "Curl_resolver": 12,
+    "curl_mime": 12,
+    "Curl_conncache": 11,
+    "Curl_dyn": 11,
+    "Curl_mime": 11,
+    "Curl_pp": 11,
+    "Curl_hash": 10,
+    "Curl_cookie": 9,
+    "Curl_altsvc": 7,
+    "Curl_hsts": 7,
+    "Curl_sasl": 7,
+    "Curl_bufref": 6,
+    "Curl_multi": 6,
+    "Curl_ntlm": 6,
+    "Curl_HMAC": 5,
+    "Curl_connect": 5,
+    "Curl_llist": 5,
+    "Curl_resolv": 5,
+    "Curl_set": 5,
+    "Curl_tls": 5,
+    "curl_url": 5,
+    "Curl_ftp": 4,
+    "Curl_is": 4,
+    "curl_global": 4,
+    "curl_share": 4,
+    "Curl_MD5": 3,
+    "Curl_expire": 3,
+    "Curl_free": 3,
+    "Curl_init": 3,
+    "Curl_output": 3,
+    "Curl_psl": 3,
+    "Curl_add": 2,
+    "Curl_base64": 2,
+    "Curl_conninfo": 2,
+    "Curl_doh": 2,
+    "Curl_fileinfo": 2,
+    "Curl_get": 2,
+    "Curl_hostcache": 2,
+    "Curl_httpchunk": 2,
+    "Curl_input": 2,
+    "Curl_rand": 2,
+    "Curl_read": 2,
+    "Curl_read16": 2,
+    "Curl_recv": 2,
+    "Curl_setup": 2,
+    "Curl_share": 2,
+    "Curl_slist": 2,
+    "Curl_socket": 2,
+    "Curl_timediff": 2,
+    "Curl_unencode": 2,
+    "Curl_wildcard": 2,
+    "Curl_write": 2,
+    "curl_pushheader": 2,
+    "curl_slist": 2,
+    "curl_version": 2,
+    "Curl_DIGEST": 1,
+    "Curl_GetFTPResponse": 1,
+    "Curl_SOCKS": 1,
+    "Curl_SOCKS4": 1,
+    "Curl_SOCKS5": 1,
+    "Curl_addr2string": 1,
+    "Curl_addrinfo": 1,
+    "Curl_all": 1,
+    "Curl_alpnid2str": 1,
+    "Curl_attach": 1,
+    "Curl_base64url": 1,
+    "Curl_buffer": 1,
+    "Curl_build": 1,
+    "Curl_builtin": 1,
+    "Curl_cache": 1,
+    "Curl_ccalloc": 1,
+    "Curl_cert": 1,
+    "Curl_cfree": 1,
+    "Curl_checkProxyheaders": 1,
+    "Curl_checkheaders": 1,
+    "Curl_chunked": 1,
+    "Curl_client": 1,
+    "Curl_clone": 1,
+    "Curl_close": 1,
+    "Curl_closesocket": 1,
+    "Curl_cmalloc": 1,
+    "Curl_compareheader": 1,
+    "Curl_conn": 1,
+    "Curl_connalive": 1,
+    "Curl_conncontrol": 1,
+    "Curl_connecthost": 1,
+    "Curl_copy": 1,
+    "Curl_crealloc": 1,
+    "Curl_cstrdup": 1,
+    "Curl_debug": 1,
+    "Curl_dedotdotify": 1,
+    "Curl_detach": 1,
+    "Curl_disconnect": 1,
+    "Curl_done": 1,
+    "Curl_easyopts": 1,
+    "Curl_failf": 1,
+    "Curl_fetch": 1,
+    "Curl_fillreadbuffer": 1,
+    "Curl_flush": 1,
+    "Curl_fnmatch": 1,
+    "Curl_follow": 1,
+    "Curl_freeaddrinfo": 1,
+    "Curl_freeset": 1,
+    "Curl_getaddrinfo": 1,
+    "Curl_getconnectinfo": 1,
+    "Curl_getdate": 1,
+    "Curl_getformdata": 1,
+    "Curl_gethostname": 1,
+    "Curl_getinfo": 1,
+    "Curl_gmtime": 1,
+    "Curl_he2ai": 1,
+    "Curl_hmacit": 1,
+    "Curl_host": 1,
+    "Curl_idnconvert": 1,
+    "Curl_if2ip": 1,
+    "Curl_infof": 1,
+    "Curl_initinfo": 1,
+    "Curl_ip2addr": 1,
+    "Curl_ipv6": 1,
+    "Curl_ipv6works": 1,
+    "Curl_ipvalid": 1,
+    "Curl_isalnum": 1,
+    "Curl_isalpha": 1,
+    "Curl_iscntrl": 1,
+    "Curl_isdigit": 1,
+    "Curl_isgraph": 1,
+    "Curl_islower": 1,
+    "Curl_isprint": 1,
+    "Curl_isspace": 1,
+    "Curl_isunreserved": 1,
+    "Curl_isupper": 1,
+    "Curl_isxdigit": 1,
+    "Curl_loadhostpairs": 1,
+    "Curl_md4it": 1,
+    "Curl_md5it": 1,
+    "Curl_meets": 1,
+    "Curl_memdup": 1,
+    "Curl_memrchr": 1,
+    "Curl_mk": 1,
+    "Curl_month": 1,
+    "Curl_multiplex": 1,
+    "Curl_multiuse": 1,
+    "Curl_now": 1,
+    "Curl_num": 1,
+    "Curl_once": 1,
+    "Curl_open": 1,
+    "Curl_parse": 1,
+    "Curl_parsenetrc": 1,
+    "Curl_persistconninfo": 1,
+    "Curl_pgrsDone": 1,
+    "Curl_pgrsLimitWaitTime": 1,
+    "Curl_pgrsResetTransferSizes": 1,
+    "Curl_pgrsSetDownloadCounter": 1,
+    "Curl_pgrsSetDownloadSize": 1,
+    "Curl_pgrsSetUploadCounter": 1,
+    "Curl_pgrsSetUploadSize": 1,
+    "Curl_pgrsStartNow": 1,
+    "Curl_pgrsTime": 1,
+    "Curl_pgrsUpdate": 1,
+    "Curl_pin": 1,
+    "Curl_poll": 1,
+    "Curl_pop3": 1,
+    "Curl_posttransfer": 1,
+    "Curl_preconnect": 1,
+    "Curl_pretransfer": 1,
+    "Curl_printable": 1,
+    "Curl_proxy": 1,
+    "Curl_proxyCONNECT": 1,
+    "Curl_range": 1,
+    "Curl_ratelimit": 1,
+    "Curl_raw": 1,
+    "Curl_read32": 1,
+    "Curl_readrewind": 1,
+    "Curl_readwrite": 1,
+    "Curl_rename": 1,
+    "Curl_retry": 1,
+    "Curl_rtsp": 1,
+    "Curl_safe": 1,
+    "Curl_saferealloc": 1,
+    "Curl_send": 1,
+    "Curl_setblobopt": 1,
+    "Curl_setstropt": 1,
+    "Curl_sha256it": 1,
+    "Curl_single": 1,
+    "Curl_smtp": 1,
+    "Curl_speedcheck": 1,
+    "Curl_speedinit": 1,
+    "Curl_splay": 1,
+    "Curl_splaygetbest": 1,
+    "Curl_splayinsert": 1,
+    "Curl_splayremove": 1,
+    "Curl_str": 1,
+    "Curl_str2addr": 1,
+    "Curl_strcasecompare": 1,
+    "Curl_strerror": 1,
+    "Curl_strncasecompare": 1,
+    "Curl_strntolower": 1,
+    "Curl_strntoupper": 1,
+    "Curl_timeleft": 1,
+    "Curl_transferencode": 1,
+    "Curl_uc": 1,
+    "Curl_unix2addr": 1,
+    "Curl_update": 1,
+    "Curl_updateconninfo": 1,
+    "Curl_updatesocket": 1,
+    "Curl_urldecode": 1,
+    "Curl_use": 1,
+    "Curl_vsetopt": 1,
+    "Curl_wait": 1,
+    "Curl_wkday": 1,
+    "curl_escape": 1,
+    "curl_formadd": 1,
+    "curl_formfree": 1,
+    "curl_formget": 1,
+    "curl_free": 1,
+    "curl_getdate": 1,
+    "curl_getenv": 1,
+    "curl_jmpenv": 1,
+    "curl_maprintf": 1,
+    "curl_mfprintf": 1,
+    "curl_mprintf": 1,
+    "curl_msnprintf": 1,
+    "curl_msprintf": 1,
+    "curl_mvaprintf": 1,
+    "curl_mvfprintf": 1,
+    "curl_mvprintf": 1,
+    "curl_mvsnprintf": 1,
+    "curl_mvsprintf": 1,
+    "curl_strequal": 1,
+    "curl_strnequal": 1,
+    "curl_unescape": 1,
+    "curlx_nonblock": 1,
+    "curlx_sitouz": 1,
+    "curlx_sltosi": 1,
+    "curlx_sltoui": 1,
+    "curlx_sltous": 1,
+    "curlx_sotouz": 1,
+    "curlx_strtoofft": 1,
+    "curlx_sztosi": 1,
+    "curlx_uitous": 1,
+    "curlx_ultouc": 1,
+    "curlx_ultous": 1,
+    "curlx_uztosi": 1,
+    "curlx_uztoso": 1,
+    "curlx_uztosz": 1,
+    "curlx_uztoui": 1,
+    "curlx_uztoul": 1
+   },
+   "version_strings": [
+    {
+     "s": "CLIENT libcurl 7.79.1",
+     "off": 393905,
+     "pat": "curl [0-9]+\\.[0-9]+\\.[0-9]+"
+    },
+    {
+     "s": "libcurl/7.79.1",
+     "off": 415208,
+     "pat": "libcurl/[0-9]+\\.[0-9]+\\.[0-9]+"
+    }
+   ],
+   "key_strings": [
+    {
+     "label": "ca_path",
+     "s": "/etc/ssl/certs",
+     "off": 414503
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.0",
+     "off": 416610
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.1",
+     "off": 416618
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.2",
+     "off": 416626
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3",
+     "off": 416634
+    },
+    {
+     "label": "verify_msg",
+     "s": "SSL certificate problem: %s",
+     "off": 417247
+    },
+    {
+     "label": "verify_msg",
+     "s": "SSL: couldn't get peer certificate!",
+     "off": 417607
+    },
+    {
+     "label": "verify_msg",
+     "s": "SSL: unable to obtain common name from peer certificate",
+     "off": 417762
+    },
+    {
+     "label": "verify_msg",
+     "s": "SSL certificate verify result: %s (%ld)",
+     "off": 418080
+    },
+    {
+     "label": "verify_msg",
+     "s": "Error getting peer certificate",
+     "off": 418240
+    },
+    {
+     "label": "tls_proto",
+     "s": "No SSLv3 support",
+     "off": 418595
+    },
+    {
+     "label": "verify_msg",
+     "s": "error setting certificate verify locations:  CAfile: %s CApath: %s",
+     "off": 420319
+    }
+   ]
+  },
+  {
+   "id": "libcpr",
+   "path": "oem/YoudaoDictPen/output/libs/libcpr.so",
+   "bytes": 100248,
+   "sha256": "359a7d1d9cf599bf12ef8da1109e5c49a290ce70c0b57747afdde1981c8d1125",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 26
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 2708,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 3112,
+     "size": 2596,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 5712,
+     "size": 9888,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 15600,
+     "size": 21887,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 37488,
+     "size": 824,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 38312,
+     "size": 272,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 38584,
+     "size": 1728,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 40312,
+     "size": 5016,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 45328,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 45360,
+     "size": 3376,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 48736,
+     "size": 31872,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 80608,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 80628,
+     "size": 769,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 81400,
+     "size": 2356,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 83760,
+     "size": 10020,
+     "type": 1
+    },
+    {
+     "name": ".gcc_except_table",
+     "addr": 93780,
+     "size": 1575,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 160920,
+     "size": 24,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 160944,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 160952,
+     "size": 384,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 161336,
+     "size": 608,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 161944,
+     "size": 1896,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 163840,
+     "size": 16,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 163856,
+     "size": 64,
+     "type": 8
+    },
+    {
+     "name": ".comment",
+     "addr": 0,
+     "size": 37,
+     "type": 1
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 224,
+     "type": 3
+    }
+   ],
+   "soname": "libcpr.so",
+   "needed": [
+    "libcurl.so.4",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libgcc_s.so.1",
+     "versions": [
+      "GCC_3.0"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.32",
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libstdc++.so.6",
+     "versions": [
+      "GLIBCXX_3.4.20",
+      "GLIBCXX_3.4.9",
+      "GLIBCXX_3.4.29",
+      "GLIBCXX_3.4.26",
+      "GLIBCXX_3.4.11",
+      "CXXABI_1.3",
+      "GLIBCXX_3.4.14",
+      "GLIBCXX_3.4",
+      "GLIBCXX_3.4.21"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 412,
+    "named": 409,
+    "defined": 318,
+    "undef": 91,
+    "bind": {
+     "WEAK": 100,
+     "GLOBAL": 218
+    },
+    "type": {
+     "FUNC": 295,
+     "OBJECT": 23
+    },
+    "group_count": 59,
+    "groups_top": [
+     [
+      "cpr::Session",
+      161
+     ],
+     [
+      "std",
+      35
+     ],
+     [
+      "cpr::util",
+      12
+     ],
+     [
+      "cpr::CurlContainer<cpr",
+      10
+     ],
+     [
+      "cpr::Cookies",
+      8
+     ],
+     [
+      "cpr::CurlHolder",
+      7
+     ],
+     [
+      "cpr::StringHolder<cpr",
+      5
+     ],
+     [
+      "cpr::Authentication",
+      4
+     ],
+     [
+      "cpr::Bearer",
+      4
+     ],
+     [
+      "cpr::EncodedAuthentication",
+      4
+     ],
+     [
+      "cpr::Pair",
+      4
+     ],
+     [
+      "cpr::Parameter",
+      4
+     ],
+     [
+      "cpr::Proxies",
+      4
+     ],
+     [
+      "cpr::Response",
+      3
+     ],
+     [
+      "cpr::Url",
+      3
+     ],
+     [
+      "cpr::Multipart",
+      2
+     ],
+     [
+      "cpr::Parameters",
+      2
+     ],
+     [
+      "cpr::Payload",
+      2
+     ],
+     [
+      "cpr::ProxyAuthentication",
+      2
+     ],
+     [
+      "void std::vector<cpr",
+      2
+     ],
+     [
+      "void std::vector<curl_forms, std",
+      2
+     ],
+     [
+      "bool std::operator< <char, std",
+      1
+     ],
+     [
+      "cpr::CaseInsensitiveCompare",
+      1
+     ],
+     [
+      "cpr::Error",
+      1
+     ],
+     [
+      "cpr::Part* std",
+      1
+     ],
+     [
+      "cpr::Timeout",
+      1
+     ],
+     [
+      "cpr::UnixSocket",
+      1
+     ],
+     [
+      "cpr::any",
+      1
+     ],
+     [
+      "cpr::operator&",
+      1
+     ],
+     [
+      "cpr::operator&=",
+      1
+     ],
+     [
+      "cpr::operator^",
+      1
+     ],
+     [
+      "cpr::operator^=",
+      1
+     ],
+     [
+      "cpr::operator|",
+      1
+     ],
+     [
+      "cpr::operator|=",
+      1
+     ],
+     [
+      "cpr::operator~",
+      1
+     ],
+     [
+      "typeinfo for cpr::Authentication",
+      1
+     ],
+     [
+      "typeinfo for cpr::Bearer",
+      1
+     ],
+     [
+      "typeinfo for cpr::EncodedAuthentication",
+      1
+     ],
+     [
+      "typeinfo for cpr::StringHolder<cpr",
+      1
+     ],
+     [
+      "typeinfo for cpr::Url",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "cpr::Session": 161,
+    "std": 35,
+    "cpr::util": 12,
+    "cpr::CurlContainer<cpr": 10,
+    "cpr::Cookies": 8,
+    "cpr::CurlHolder": 7,
+    "cpr::StringHolder<cpr": 5,
+    "cpr::Authentication": 4,
+    "cpr::Bearer": 4,
+    "cpr::EncodedAuthentication": 4,
+    "cpr::Pair": 4,
+    "cpr::Parameter": 4,
+    "cpr::Proxies": 4,
+    "cpr::Response": 3,
+    "cpr::Url": 3,
+    "cpr::Multipart": 2,
+    "cpr::Parameters": 2,
+    "cpr::Payload": 2,
+    "cpr::ProxyAuthentication": 2,
+    "void std::vector<cpr": 2,
+    "void std::vector<curl_forms, std": 2,
+    "bool std::operator< <char, std": 1,
+    "cpr::CaseInsensitiveCompare": 1,
+    "cpr::Error": 1,
+    "cpr::Part* std": 1,
+    "cpr::Timeout": 1,
+    "cpr::UnixSocket": 1,
+    "cpr::any": 1,
+    "cpr::operator&": 1,
+    "cpr::operator&=": 1,
+    "cpr::operator^": 1,
+    "cpr::operator^=": 1,
+    "cpr::operator|": 1,
+    "cpr::operator|=": 1,
+    "cpr::operator~": 1,
+    "typeinfo for cpr::Authentication": 1,
+    "typeinfo for cpr::Bearer": 1,
+    "typeinfo for cpr::EncodedAuthentication": 1,
+    "typeinfo for cpr::StringHolder<cpr": 1,
+    "typeinfo for cpr::Url": 1,
+    "typeinfo for std::_Mutex_base<": 1,
+    "typeinfo for std::_Sp_counted_base<": 1,
+    "typeinfo for std::_Sp_counted_ptr<cpr": 1,
+    "typeinfo name for cpr::Authentication": 1,
+    "typeinfo name for cpr::Bearer": 1,
+    "typeinfo name for cpr::EncodedAuthentication": 1,
+    "typeinfo name for cpr::StringHolder<cpr": 1,
+    "typeinfo name for cpr::Url": 1,
+    "typeinfo name for std::_Mutex_base<": 1,
+    "typeinfo name for std::_Sp_counted_base<": 1,
+    "typeinfo name for std::_Sp_counted_ptr<cpr": 1,
+    "void std::_Destroy_aux<false>": 1,
+    "void std::vector<std": 1,
+    "vtable for cpr::Authentication": 1,
+    "vtable for cpr::Bearer": 1,
+    "vtable for cpr::EncodedAuthentication": 1,
+    "vtable for cpr::StringHolder<cpr": 1,
+    "vtable for cpr::Url": 1,
+    "vtable for std::_Sp_counted_ptr<cpr": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libssl",
+   "path": "usr/lib/libssl.so.1.1",
+   "bytes": 523856,
+   "sha256": "6d82b81b9edd47b167ba1dc90debd6510f14a3e4dc9ecd8e5eacdcc70a62318b",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 5952,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 6352,
+     "size": 3576,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 9928,
+     "size": 23160,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 33088,
+     "size": 19400,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 52488,
+     "size": 1930,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 54424,
+     "size": 164,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 54592,
+     "size": 160,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 54752,
+     "size": 55584,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 110336,
+     "size": 10704,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 121040,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 121072,
+     "size": 7168,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 128240,
+     "size": 251456,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 379696,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 379720,
+     "size": 35532,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 415252,
+     "size": 10084,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 425336,
+     "size": 43804,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 537808,
+     "size": 16,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 537824,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 537832,
+     "size": 30944,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 568776,
+     "size": 608,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 569384,
+     "size": 4056,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 573440,
+     "size": 14136,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 587576,
+     "size": 464,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 212,
+     "type": 3
+    }
+   ],
+   "soname": "libssl.so.1.1",
+   "needed": [
+    "libcrypto.so.1.1",
+    "libatomic.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 9,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libcrypto.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_0d",
+      "OPENSSL_1_1_0i",
+      "OPENSSL_1_1_0f",
+      "OPENSSL_1_1_1",
+      "OPENSSL_1_1_0"
+     ]
+    }
+   ],
+   "verdef": [
+    "libssl.so.1.1",
+    "OPENSSL_1_1_0",
+    "OPENSSL_1_1_0d",
+    "OPENSSL_1_1_1",
+    "OPENSSL_1_1_1a"
+   ],
+   "dynsym": {
+    "total": 965,
+    "named": 962,
+    "defined": 499,
+    "undef": 463,
+    "bind": {
+     "GLOBAL": 499
+    },
+    "type": {
+     "FUNC": 495,
+     "OBJECT": 4
+    },
+    "group_count": 12,
+    "groups_top": [
+     [
+      "SSL",
+      455
+     ],
+     [
+      "TLSv1",
+      9
+     ],
+     [
+      "DTLSv1",
+      7
+     ],
+     [
+      "BIO",
+      6
+     ],
+     [
+      "OPENSSL",
+      6
+     ],
+     [
+      "DTLS",
+      5
+     ],
+     [
+      "PEM",
+      4
+     ],
+     [
+      "TLS",
+      3
+     ],
+     [
+      "ERR",
+      1
+     ],
+     [
+      "SRP",
+      1
+     ],
+     [
+      "d2i",
+      1
+     ],
+     [
+      "i2d",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "SSL": 455,
+    "TLSv1": 9,
+    "DTLSv1": 7,
+    "BIO": 6,
+    "OPENSSL": 6,
+    "DTLS": 5,
+    "PEM": 4,
+    "TLS": 3,
+    "ERR": 1,
+    "SRP": 1,
+    "d2i": 1,
+    "i2d": 1
+   },
+   "version_strings": [
+    {
+     "s": "OpenSSL 1.1.1l  24 Aug 2021",
+     "off": 409424,
+     "pat": "OpenSSL[ _-]?[0-9]+\\.[0-9]+\\.["
+    }
+   ],
+   "key_strings": [
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.0",
+     "off": 390332
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.1",
+     "off": 391270
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3",
+     "off": 391278
+    },
+    {
+     "label": "tls_proto",
+     "s": "DTLSv1.2",
+     "off": 391293
+    },
+    {
+     "label": "cainfo",
+     "s": "chainCAfile",
+     "off": 392088
+    },
+    {
+     "label": "cainfo",
+     "s": "verifyCAfile",
+     "off": 392139
+    },
+    {
+     "label": "verify_msg",
+     "s": "certificate verify failed",
+     "off": 393506
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read certificate status",
+     "off": 409597
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write next proto",
+     "off": 409631
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read next proto",
+     "off": 409658
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write certificate status",
+     "off": 409684
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write client hello",
+     "off": 409783
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read server hello",
+     "off": 409812
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read server certificate",
+     "off": 409840
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read server key exchange",
+     "off": 409874
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read server certificate request",
+     "off": 409909
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read server session ticket",
+     "off": 409951
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read server done",
+     "off": 409988
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write client certificate",
+     "off": 410015
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write client key exchange",
+     "off": 410050
+    },
+    {
+     "label": "verify_msg",
+     "s": "SSLv3/TLS write certificate verify",
+     "off": 410086
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write change cipher spec",
+     "off": 410121
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write finished",
+     "off": 410156
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read change cipher spec",
+     "off": 410181
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read finished",
+     "off": 410215
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read client hello",
+     "off": 410239
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write hello request",
+     "off": 410267
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write server hello",
+     "off": 410297
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write certificate",
+     "off": 410326
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write key exchange",
+     "off": 410354
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write certificate request",
+     "off": 410383
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write session ticket",
+     "off": 410419
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS write server done",
+     "off": 410450
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read client certificate",
+     "off": 410478
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read client key exchange",
+     "off": 410512
+    },
+    {
+     "label": "verify_msg",
+     "s": "SSLv3/TLS read certificate verify",
+     "off": 410547
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 write encrypted extensions",
+     "off": 410646
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 read encrypted extensions",
+     "off": 410681
+    },
+    {
+     "label": "verify_msg",
+     "s": "TLSv1.3 read server certificate verify",
+     "off": 410715
+    },
+    {
+     "label": "verify_msg",
+     "s": "TLSv1.3 write server certificate verify",
+     "off": 410754
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3/TLS read hello request",
+     "off": 410794
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 write server key update",
+     "off": 410823
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 write client key update",
+     "off": 410855
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 read client key update",
+     "off": 410887
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 read server key update",
+     "off": 410918
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 early data",
+     "off": 410949
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 pending early data end",
+     "off": 410968
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 write end of early data",
+     "off": 410999
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.3 read end of early data",
+     "off": 411031
+    }
+   ]
+  },
+  {
+   "id": "libcrypto",
+   "path": "usr/lib/libcrypto.so.1.1",
+   "bytes": 2449008,
+   "sha256": "09c047743ed259ce8a9f502d3ef1cf271635772537a07c555cb556ee6e56295d",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 34668,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 35072,
+     "size": 38164,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 73240,
+     "size": 109584,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 182824,
+     "size": 88521,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 271346,
+     "size": 9132,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 280480,
+     "size": 560,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 281040,
+     "size": 112,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 281152,
+     "size": 241008,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 522160,
+     "size": 3456,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 525616,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 525648,
+     "size": 2336,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 528384,
+     "size": 1204988,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 1733372,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 1733392,
+     "size": 276479,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 2009872,
+     "size": 49476,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 2059352,
+     "size": 214912,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 2339904,
+     "size": 24,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 2339928,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 2339936,
+     "size": 162224,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 2502160,
+     "size": 592,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 2502752,
+     "size": 4000,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 2506752,
+     "size": 5976,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 2512728,
+     "size": 17784,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 212,
+     "type": 3
+    }
+   ],
+   "soname": "libcrypto.so.1.1",
+   "needed": [
+    "libatomic.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 9,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.25",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [
+    "libcrypto.so.1.1",
+    "OPENSSL_1_1_0",
+    "OPENSSL_1_1_0a",
+    "OPENSSL_1_1_0c",
+    "OPENSSL_1_1_0d",
+    "OPENSSL_1_1_0f",
+    "OPENSSL_1_1_0g",
+    "OPENSSL_1_1_0h",
+    "OPENSSL_1_1_0i",
+    "OPENSSL_1_1_0j",
+    "OPENSSL_1_1_1",
+    "OPENSSL_1_1_1b",
+    "OPENSSL_1_1_1c",
+    "OPENSSL_1_1_1d",
+    "OPENSSL_1_1_1e",
+    "OPENSSL_1_1_1h"
+   ],
+   "dynsym": {
+    "total": 4566,
+    "named": 4563,
+    "defined": 4414,
+    "undef": 149,
+    "bind": {
+     "GLOBAL": 4414
+    },
+    "type": {
+     "FUNC": 4250,
+     "OBJECT": 164
+    },
+    "group_count": 146,
+    "groups_top": [
+     [
+      "X509",
+      554
+     ],
+     [
+      "EVP",
+      510
+     ],
+     [
+      "ASN1",
+      218
+     ],
+     [
+      "i2d",
+      202
+     ],
+     [
+      "d2i",
+      193
+     ],
+     [
+      "BN",
+      185
+     ],
+     [
+      "BIO",
+      170
+     ],
+     [
+      "TS",
+      150
+     ],
+     [
+      "OCSP",
+      149
+     ],
+     [
+      "EC",
+      142
+     ],
+     [
+      "ENGINE",
+      121
+     ],
+     [
+      "PEM",
+      120
+     ],
+     [
+      "RSA",
+      119
+     ],
+     [
+      "CMS",
+      112
+     ],
+     [
+      "CRYPTO",
+      94
+     ],
+     [
+      "OPENSSL",
+      92
+     ],
+     [
+      "PKCS7",
+      83
+     ],
+     [
+      "DSA",
+      69
+     ],
+     [
+      "PKCS12",
+      67
+     ],
+     [
+      "DH",
+      66
+     ],
+     [
+      "ERR",
+      62
+     ],
+     [
+      "UI",
+      62
+     ],
+     [
+      "OSSL",
+      57
+     ],
+     [
+      "X509V3",
+      43
+     ],
+     [
+      "RAND",
+      34
+     ],
+     [
+      "DES",
+      33
+     ],
+     [
+      "OBJ",
+      31
+     ],
+     [
+      "SCT",
+      29
+     ],
+     [
+      "CONF",
+      27
+     ],
+     [
+      "X509v3",
+      26
+     ],
+     [
+      "SRP",
+      18
+     ],
+     [
+      "ASYNC",
+      16
+     ],
+     [
+      "GENERAL",
+      16
+     ],
+     [
+      "NETSCAPE",
+      16
+     ],
+     [
+      "AES",
+      15
+     ],
+     [
+      "DSO",
+      15
+     ],
+     [
+      "ESS",
+      15
+     ],
+     [
+      "ECDSA",
+      14
+     ],
+     [
+      "NCONF",
+      13
+     ],
+     [
+      "PROFESSION",
+      13
+     ]
+    ]
+   },
+   "export_groups": {
+    "X509": 554,
+    "EVP": 510,
+    "ASN1": 218,
+    "i2d": 202,
+    "d2i": 193,
+    "BN": 185,
+    "BIO": 170,
+    "TS": 150,
+    "OCSP": 149,
+    "EC": 142,
+    "ENGINE": 121,
+    "PEM": 120,
+    "RSA": 119,
+    "CMS": 112,
+    "CRYPTO": 94,
+    "OPENSSL": 92,
+    "PKCS7": 83,
+    "DSA": 69,
+    "PKCS12": 67,
+    "DH": 66,
+    "ERR": 62,
+    "UI": 62,
+    "OSSL": 57,
+    "X509V3": 43,
+    "RAND": 34,
+    "DES": 33,
+    "OBJ": 31,
+    "SCT": 29,
+    "CONF": 27,
+    "X509v3": 26,
+    "SRP": 18,
+    "ASYNC": 16,
+    "GENERAL": 16,
+    "NETSCAPE": 16,
+    "AES": 15,
+    "DSO": 15,
+    "ESS": 15,
+    "ECDSA": 14,
+    "NCONF": 13,
+    "PROFESSION": 13,
+    "HMAC": 12,
+    "PKCS5": 12,
+    "PKCS8": 12,
+    "CTLOG": 11,
+    "CT": 10,
+    "Camellia": 10,
+    "X509at": 10,
+    "ADMISSIONS": 9,
+    "CMAC": 9,
+    "COMP": 9,
+    "NAMING": 9,
+    "SXNET": 9,
+    "BF": 8,
+    "IDEA": 8,
+    "SMIME": 8,
+    "ADMISSION": 7,
+    "CAST": 7,
+    "DIST": 7,
+    "POLICY": 7,
+    "RC2": 7,
+    "SEED": 7,
+    "AUTHORITY": 6,
+    "BUF": 6,
+    "PROXY": 6,
+    "TXT": 6,
+    "a2i": 6,
+    "MD4": 5,
+    "MD5": 5,
+    "NAME": 5,
+    "RIPEMD160": 5,
+    "SHA1": 5,
+    "SHA256": 5,
+    "SHA512": 5,
+    "WHIRLPOOL": 5,
+    "b2i": 5,
+    "i2a": 5,
+    "i2s": 5,
+    "DHparams": 4,
+    "MDC2": 4,
+    "OTHERNAME": 4,
+    "SHA224": 4,
+    "SHA384": 4,
+    "v2i": 4,
+    "ACCESS": 3,
+    "ASIdOrRange": 3,
+    "ASIdentifierChoice": 3,
+    "ASIdentifiers": 3,
+    "ASRange": 3,
+    "BASIC": 3,
+    "CERTIFICATEPOLICIES": 3,
+    "CRL": 3,
+    "DIRECTORYSTRING": 3,
+    "DISPLAYTEXT": 3,
+    "DSAparams": 3,
+    "ECPARAMETERS": 3,
+    "ECPKPARAMETERS": 3,
+    "EDIPARTYNAME": 3,
+    "EXTENDED": 3,
+    "IPAddressChoice": 3,
+    "IPAddressFamily": 3,
+    "IPAddressOrRange": 3,
+    "IPAddressRange": 3,
+    "ISSUING": 3,
+    "NOTICEREF": 3,
+    "PBE2PARAM": 3,
+    "PBEPARAM": 3,
+    "PBKDF2PARAM": 3,
+    "PKEY": 3,
+    "POLICYINFO": 3,
+    "POLICYQUALINFO": 3,
+    "RC4": 3,
+    "SCRYPT": 3,
+    "SXNETID": 3,
+    "USERNOTICE": 3,
+    "conf": 3,
+    "i2b": 3,
+    "i2o": 3,
+    "i2v": 3,
+    "o2i": 3,
+    "s2i": 3,
+    "ECDH": 2,
+    "ECPKParameters": 2,
+    "ECParameters": 2,
+    "FIPS": 2,
+    "OpenSSL": 2,
+    "RSAPrivateKey": 2,
+    "RSAPublicKey": 2,
+    "TLS": 2,
+    "UTF8": 2,
+    "BIGNUM": 1,
+    "CBIGNUM": 1,
+    "INT32": 1,
+    "INT64": 1,
+    "LONG": 1,
+    "PKCS1": 1,
+    "UINT32": 1,
+    "UINT64": 1,
+    "ZINT32": 1,
+    "ZINT64": 1,
+    "ZLONG": 1,
+    "ZUINT32": 1,
+    "ZUINT64": 1,
+    "a2d": 1,
+    "err": 1,
+    "i2t": 1,
+    "shadow": 1
+   },
+   "version_strings": [
+    {
+     "s": "OpenSSL 1.1.1l  24 Aug 2021",
+     "off": 1803754,
+     "pat": "OpenSSL[ _-]?[0-9]+\\.[0-9]+\\.["
+    }
+   ],
+   "key_strings": [
+    {
+     "label": "tls_proto",
+     "s": "RSA_padding_add_SSLv23",
+     "off": 244871
+    },
+    {
+     "label": "tls_proto",
+     "s": "RSA_padding_check_SSLv23",
+     "off": 244925
+    },
+    {
+     "label": "verify_msg",
+     "s": "certificate verify error",
+     "off": 1796337
+    },
+    {
+     "label": "ca_path",
+     "s": "/etc/ssl/ct_log_list.cnf",
+     "off": 1803081
+    },
+    {
+     "label": "verify_msg",
+     "s": "setext-pinSecure",
+     "off": 1916731
+    },
+    {
+     "label": "ca_path",
+     "s": "/etc/ssl/private",
+     "off": 1997173
+    },
+    {
+     "label": "ca_path",
+     "s": "/etc/ssl/certs",
+     "off": 1997199
+    },
+    {
+     "label": "ca_path",
+     "s": "/etc/ssl/cert.pem",
+     "off": 1997214
+    },
+    {
+     "label": "ca_env",
+     "s": "SSL_CERT_DIR",
+     "off": 1997232
+    },
+    {
+     "label": "ca_env",
+     "s": "SSL_CERT_FILE",
+     "off": 1997245
+    },
+    {
+     "label": "verify_msg",
+     "s": "certificate has expired",
+     "off": 1999675
+    },
+    {
+     "label": "verify_msg",
+     "s": "self signed certificate",
+     "off": 1999919
+    },
+    {
+     "label": "verify_msg",
+     "s": "self signed certificate in certificate chain",
+     "off": 1999943
+    },
+    {
+     "label": "verify_msg",
+     "s": "unable to get local issuer certificate",
+     "off": 1999988
+    },
+    {
+     "label": "verify_msg",
+     "s": "unable to verify the first certificate",
+     "off": 2000027
+    },
+    {
+     "label": "verify_msg",
+     "s": "Hostname mismatch",
+     "off": 2001429
+    }
+   ]
+  },
+  {
+   "id": "libmbedtls",
+   "path": "usr/lib/libmbedtls.so.2.16.11",
+   "bytes": 182040,
+   "sha256": "b4dea70418bfb4e975489ade94a623c5987d021753482ad90fce1729c6d34645",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 2316,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 2720,
+     "size": 1372,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 4096,
+     "size": 7536,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 11632,
+     "size": 7680,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 19312,
+     "size": 628,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 19944,
+     "size": 80,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 20024,
+     "size": 3888,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 23912,
+     "size": 4824,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 28736,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 28768,
+     "size": 3248,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 32016,
+     "size": 94648,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 126664,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 126688,
+     "size": 27816,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 154504,
+     "size": 1804,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 156312,
+     "size": 14268,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 236336,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 236344,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 236352,
+     "size": 7104,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 243456,
+     "size": 576,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 244032,
+     "size": 1728,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 245760,
+     "size": 80,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 245840,
+     "size": 608,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libmbedtls.so.12",
+   "needed": [
+    "libmbedx509.so.0",
+    "libmbedcrypto.so.3",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 314,
+    "named": 311,
+    "defined": 176,
+    "undef": 135,
+    "bind": {
+     "GLOBAL": 176
+    },
+    "type": {
+     "FUNC": 176
+    },
+    "group_count": 3,
+    "groups_top": [
+     [
+      "mbedtls_ssl",
+      156
+     ],
+     [
+      "mbedtls_net",
+      12
+     ],
+     [
+      "mbedtls_debug",
+      8
+     ]
+    ]
+   },
+   "export_groups": {
+    "mbedtls_ssl": 156,
+    "mbedtls_net": 12,
+    "mbedtls_debug": 8
+   },
+   "version_strings": [],
+   "key_strings": [
+    {
+     "label": "verify_msg",
+     "s": "=> write certificate verify",
+     "off": 139200
+    },
+    {
+     "label": "verify_msg",
+     "s": "<= skip write certificate verify",
+     "off": 139232
+    },
+    {
+     "label": "verify_msg",
+     "s": "<= write certificate verify",
+     "off": 139328
+    },
+    {
+     "label": "verify_msg",
+     "s": "=> parse certificate verify",
+     "off": 144024
+    },
+    {
+     "label": "verify_msg",
+     "s": "<= skip parse certificate verify",
+     "off": 144056
+    },
+    {
+     "label": "verify_msg",
+     "s": "bad certificate verify message",
+     "off": 144096
+    },
+    {
+     "label": "verify_msg",
+     "s": "<= parse certificate verify",
+     "off": 144224
+    },
+    {
+     "label": "verify_msg",
+     "s": "calculated verify result",
+     "off": 144568
+    },
+    {
+     "label": "tls_proto",
+     "s": "DTLSv1.0",
+     "off": 145872
+    },
+    {
+     "label": "tls_proto",
+     "s": "DTLSv1.2",
+     "off": 145888
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3.0",
+     "off": 145920
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.0",
+     "off": 145928
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.1",
+     "off": 145936
+    },
+    {
+     "label": "tls_proto",
+     "s": "TLSv1.2",
+     "off": 145944
+    },
+    {
+     "label": "tls_proto",
+     "s": "is a SSLv3 no renegotiation alert",
+     "off": 148200
+    },
+    {
+     "label": "verify_msg",
+     "s": "peer certificate",
+     "off": 153160
+    }
+   ]
+  },
+  {
+   "id": "libmbedcrypto",
+   "path": "usr/lib/libmbedcrypto.so.2.16.11",
+   "bytes": 383928,
+   "sha256": "ff4a34d525af573d1c5b8c498c8961667db8d477e9fba411a0c1b37ce61eb094",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 4416,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 4816,
+     "size": 4764,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 9584,
+     "size": 13944,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 23528,
+     "size": 13304,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 36832,
+     "size": 1162,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 38000,
+     "size": 64,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 38064,
+     "size": 18480,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 56544,
+     "size": 9600,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 66144,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 66176,
+     "size": 6432,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 72608,
+     "size": 197112,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 269720,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 269744,
+     "size": 52176,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 321920,
+     "size": 5932,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 327856,
+     "size": 36452,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 433096,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 433104,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 433112,
+     "size": 9376,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 442488,
+     "size": 528,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 443016,
+     "size": 3448,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 446464,
+     "size": 1264,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 447728,
+     "size": 9112,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libmbedcrypto.so.3",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 581,
+    "named": 578,
+    "defined": 538,
+    "undef": 40,
+    "bind": {
+     "GLOBAL": 538
+    },
+    "type": {
+     "OBJECT": 20,
+     "FUNC": 518
+    },
+    "group_count": 49,
+    "groups_top": [
+     [
+      "mbedtls_mpi",
+      46
+     ],
+     [
+      "mbedtls_rsa",
+      38
+     ],
+     [
+      "mbedtls_ecp",
+      37
+     ],
+     [
+      "mbedtls_asn1",
+      29
+     ],
+     [
+      "mbedtls_pk",
+      29
+     ],
+     [
+      "mbedtls_md",
+      22
+     ],
+     [
+      "mbedtls_cipher",
+      21
+     ],
+     [
+      "mbedtls_aes",
+      18
+     ],
+     [
+      "mbedtls_oid",
+      16
+     ],
+     [
+      "mbedtls_ctr",
+      15
+     ],
+     [
+      "mbedtls_hmac",
+      15
+     ],
+     [
+      "mbedtls_ecdsa",
+      14
+     ],
+     [
+      "mbedtls_md5",
+      14
+     ],
+     [
+      "mbedtls_ripemd160",
+      14
+     ],
+     [
+      "mbedtls_sha1",
+      14
+     ],
+     [
+      "mbedtls_sha256",
+      14
+     ],
+     [
+      "mbedtls_sha512",
+      14
+     ],
+     [
+      "mbedtls_des",
+      11
+     ],
+     [
+      "mbedtls_dhm",
+      11
+     ],
+     [
+      "mbedtls_ecdh",
+      11
+     ],
+     [
+      "mbedtls_chachapoly",
+      10
+     ],
+     [
+      "mbedtls_camellia",
+      9
+     ],
+     [
+      "mbedtls_entropy",
+      9
+     ],
+     [
+      "mbedtls_gcm",
+      9
+     ],
+     [
+      "mbedtls_ccm",
+      8
+     ],
+     [
+      "mbedtls_des3",
+      8
+     ],
+     [
+      "mbedtls_blowfish",
+      7
+     ],
+     [
+      "mbedtls_chacha20",
+      7
+     ],
+     [
+      "mbedtls_internal",
+      7
+     ],
+     [
+      "mbedtls_poly1305",
+      7
+     ],
+     [
+      "mbedtls_timing",
+      6
+     ],
+     [
+      "mbedtls_xtea",
+      6
+     ],
+     [
+      "mbedtls_arc4",
+      5
+     ],
+     [
+      "mbedtls_platform",
+      5
+     ],
+     [
+      "mbedtls_mutex",
+      4
+     ],
+     [
+      "mbedtls_pem",
+      4
+     ],
+     [
+      "mbedtls_version",
+      4
+     ],
+     [
+      "mbedtls_base64",
+      3
+     ],
+     [
+      "mbedtls_hkdf",
+      3
+     ],
+     [
+      "mbedtls_pkcs12",
+      3
+     ]
+    ]
+   },
+   "export_groups": {
+    "mbedtls_mpi": 46,
+    "mbedtls_rsa": 38,
+    "mbedtls_ecp": 37,
+    "mbedtls_asn1": 29,
+    "mbedtls_pk": 29,
+    "mbedtls_md": 22,
+    "mbedtls_cipher": 21,
+    "mbedtls_aes": 18,
+    "mbedtls_oid": 16,
+    "mbedtls_ctr": 15,
+    "mbedtls_hmac": 15,
+    "mbedtls_ecdsa": 14,
+    "mbedtls_md5": 14,
+    "mbedtls_ripemd160": 14,
+    "mbedtls_sha1": 14,
+    "mbedtls_sha256": 14,
+    "mbedtls_sha512": 14,
+    "mbedtls_des": 11,
+    "mbedtls_dhm": 11,
+    "mbedtls_ecdh": 11,
+    "mbedtls_chachapoly": 10,
+    "mbedtls_camellia": 9,
+    "mbedtls_entropy": 9,
+    "mbedtls_gcm": 9,
+    "mbedtls_ccm": 8,
+    "mbedtls_des3": 8,
+    "mbedtls_blowfish": 7,
+    "mbedtls_chacha20": 7,
+    "mbedtls_internal": 7,
+    "mbedtls_poly1305": 7,
+    "mbedtls_timing": 6,
+    "mbedtls_xtea": 6,
+    "mbedtls_arc4": 5,
+    "mbedtls_platform": 5,
+    "mbedtls_mutex": 4,
+    "mbedtls_pem": 4,
+    "mbedtls_version": 4,
+    "mbedtls_base64": 3,
+    "mbedtls_hkdf": 3,
+    "mbedtls_pkcs12": 3,
+    "mbedtls_pkcs5": 3,
+    "mbedtls_eckey": 1,
+    "mbedtls_eckeydh": 1,
+    "mbedtls_hardclock": 1,
+    "mbedtls_set": 1,
+    "mbedtls_sha224": 1,
+    "mbedtls_sha384": 1,
+    "mbedtls_strerror": 1,
+    "mbedtls_threading": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libmbedx509",
+   "path": "usr/lib/libmbedx509.so.2.16.11",
+   "bytes": 128856,
+   "sha256": "65dc6459735e777b4b338c93fa1b832da6cee1152cb97f1d31d541ca4f2b0315",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 2264,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 2664,
+     "size": 1932,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 4600,
+     "size": 7224,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 11824,
+     "size": 8089,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 19914,
+     "size": 602,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 20520,
+     "size": 80,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 20600,
+     "size": 2568,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 23168,
+     "size": 2760,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 25928,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 25952,
+     "size": 1872,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 27824,
+     "size": 29360,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 57184,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 57208,
+     "size": 57397,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 114608,
+     "size": 692,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 115304,
+     "size": 5456,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 189616,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 189624,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 189632,
+     "size": 1264,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 190896,
+     "size": 560,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 191456,
+     "size": 1056,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 192512,
+     "size": 144,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 192656,
+     "size": 8,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libmbedx509.so.0",
+   "needed": [
+    "libmbedcrypto.so.3",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.33",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 301,
+    "named": 298,
+    "defined": 218,
+    "undef": 80,
+    "bind": {
+     "GLOBAL": 218
+    },
+    "type": {
+     "OBJECT": 143,
+     "FUNC": 75
+    },
+    "group_count": 3,
+    "groups_top": [
+     [
+      "mbedtls_test",
+      140
+     ],
+     [
+      "mbedtls_x509",
+      50
+     ],
+     [
+      "mbedtls_x509write",
+      28
+     ]
+    ]
+   },
+   "export_groups": {
+    "mbedtls_test": 140,
+    "mbedtls_x509": 50,
+    "mbedtls_x509write": 28
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libgnutls",
+   "path": "usr/lib/libgnutls.so.30.30.0",
+   "bytes": 1750248,
+   "sha256": "e4d2c2345ac521a8eccdd794d8103ebc27466b936a5925d9c685bc984bed72a1",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 7,
+    "shnum": 26
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 456,
+     "size": 11056,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 11512,
+     "size": 10244,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 21760,
+     "size": 41544,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 63304,
+     "size": 46365,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 109670,
+     "size": 3462,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 113136,
+     "size": 632,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 113768,
+     "size": 240,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 114008,
+     "size": 83040,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 197048,
+     "size": 22056,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 219104,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 219136,
+     "size": 14720,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 233856,
+     "size": 900288,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 1134144,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 1134168,
+     "size": 410506,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 1544676,
+     "size": 21436,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 1566112,
+     "size": 108764,
+     "type": 1
+    },
+    {
+     "name": ".tbss",
+     "addr": 1740936,
+     "size": 16,
+     "type": 8
+    },
+    {
+     "name": ".init_array",
+     "addr": 1740936,
+     "size": 24,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 1740960,
+     "size": 16,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 1740976,
+     "size": 55096,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 1796072,
+     "size": 704,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 1796776,
+     "size": 9560,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 1806336,
+     "size": 7560,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 1813896,
+     "size": 4240,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 218,
+     "type": 3
+    }
+   ],
+   "soname": "libgnutls.so.30",
+   "needed": [
+    "libatomic.so.1",
+    "libidn2.so.0",
+    "libunistring.so.2",
+    "libiconv.so.2",
+    "libtasn1.so.6",
+    "libnettle.so.8",
+    "libhogweed.so.6",
+    "libgmp.so.10",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": true,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libidn2.so.0",
+     "versions": [
+      "IDN2_0.0.0"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.25",
+      "GLIBC_2.33",
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libhogweed.so.6",
+     "versions": [
+      "HOGWEED_6"
+     ]
+    },
+    {
+     "file": "libtasn1.so.6",
+     "versions": [
+      "LIBTASN1_0_3"
+     ]
+    },
+    {
+     "file": "libnettle.so.8",
+     "versions": [
+      "NETTLE_8"
+     ]
+    }
+   ],
+   "verdef": [
+    "libgnutls.so.30",
+    "GNUTLS_3_4",
+    "GNUTLS_3_6_0",
+    "GNUTLS_3_6_2",
+    "GNUTLS_3_6_3",
+    "GNUTLS_3_6_4",
+    "GNUTLS_3_6_5",
+    "GNUTLS_3_6_6",
+    "GNUTLS_3_6_8",
+    "GNUTLS_3_6_9",
+    "GNUTLS_3_6_10",
+    "GNUTLS_3_6_12",
+    "GNUTLS_3_6_13",
+    "GNUTLS_3_6_14",
+    "GNUTLS_3_7_0",
+    "GNUTLS_3_7_2",
+    "GNUTLS_FIPS140_3_4",
+    "GNUTLS_PRIVATE_3_4"
+   ],
+   "dynsym": {
+    "total": 1731,
+    "named": 1728,
+    "defined": 1270,
+    "undef": 458,
+    "bind": {
+     "GLOBAL": 1269,
+     "WEAK": 1
+    },
+    "type": {
+     "FUNC": 1211,
+     "OBJECT": 59
+    },
+    "group_count": 124,
+    "groups_top": [
+     [
+      "gnutls_x509",
+      374
+     ],
+     [
+      "gnutls_certificate",
+      76
+     ],
+     [
+      "gnutls_openpgp",
+      69
+     ],
+     [
+      "gnutls_privkey",
+      44
+     ],
+     [
+      "gnutls_ocsp",
+      42
+     ],
+     [
+      "gnutls_pubkey",
+      41
+     ],
+     [
+      "gnutls_session",
+      34
+     ],
+     [
+      "gnutls_pkcs7",
+      30
+     ],
+     [
+      "gnutls_pkcs12",
+      29
+     ],
+     [
+      "gnutls_record",
+      28
+     ],
+     [
+      "gnutls_srp",
+      28
+     ],
+     [
+      "gnutls_cipher",
+      22
+     ],
+     [
+      "gnutls_ffdhe",
+      20
+     ],
+     [
+      "gnutls_psk",
+      19
+     ],
+     [
+      "gnutls_dh",
+      18
+     ],
+     [
+      "gnutls_priority",
+      17
+     ],
+     [
+      "GNUTLS_3",
+      15
+     ],
+     [
+      "gnutls_transport",
+      14
+     ],
+     [
+      "gnutls_handshake",
+      13
+     ],
+     [
+      "gnutls_pcert",
+      12
+     ],
+     [
+      "gnutls_sign",
+      12
+     ],
+     [
+      "gnutls_db",
+      11
+     ],
+     [
+      "gnutls_global",
+      11
+     ],
+     [
+      "gnutls_dtls",
+      9
+     ],
+     [
+      "gnutls_hmac",
+      9
+     ],
+     [
+      "gnutls_anon",
+      8
+     ],
+     [
+      "gnutls_ecc",
+      8
+     ],
+     [
+      "gnutls_mac",
+      8
+     ],
+     [
+      "gnutls_pk",
+      8
+     ],
+     [
+      "gnutls_srtp",
+      8
+     ],
+     [
+      "gnutls_aead",
+      7
+     ],
+     [
+      "gnutls_anti",
+      7
+     ],
+     [
+      "gnutls_buffer",
+      7
+     ],
+     [
+      "gnutls_ext",
+      7
+     ],
+     [
+      "gnutls_hash",
+      7
+     ],
+     [
+      "gnutls_alert",
+      6
+     ],
+     [
+      "gnutls_digest",
+      6
+     ],
+     [
+      "gnutls_heartbeat",
+      6
+     ],
+     [
+      "gnutls_oid",
+      6
+     ],
+     [
+      "gnutls_prf",
+      6
+     ]
+    ]
+   },
+   "export_groups": {
+    "gnutls_x509": 374,
+    "gnutls_certificate": 76,
+    "gnutls_openpgp": 69,
+    "gnutls_privkey": 44,
+    "gnutls_ocsp": 42,
+    "gnutls_pubkey": 41,
+    "gnutls_session": 34,
+    "gnutls_pkcs7": 30,
+    "gnutls_pkcs12": 29,
+    "gnutls_record": 28,
+    "gnutls_srp": 28,
+    "gnutls_cipher": 22,
+    "gnutls_ffdhe": 20,
+    "gnutls_psk": 19,
+    "gnutls_dh": 18,
+    "gnutls_priority": 17,
+    "GNUTLS_3": 15,
+    "gnutls_transport": 14,
+    "gnutls_handshake": 13,
+    "gnutls_pcert": 12,
+    "gnutls_sign": 12,
+    "gnutls_db": 11,
+    "gnutls_global": 11,
+    "gnutls_dtls": 9,
+    "gnutls_hmac": 9,
+    "gnutls_anon": 8,
+    "gnutls_ecc": 8,
+    "gnutls_mac": 8,
+    "gnutls_pk": 8,
+    "gnutls_srtp": 8,
+    "gnutls_aead": 7,
+    "gnutls_anti": 7,
+    "gnutls_buffer": 7,
+    "gnutls_ext": 7,
+    "gnutls_hash": 7,
+    "gnutls_alert": 6,
+    "gnutls_digest": 6,
+    "gnutls_heartbeat": 6,
+    "gnutls_oid": 6,
+    "gnutls_prf": 6,
+    "gnutls_crypto": 5,
+    "gnutls_supplemental": 5,
+    "gnutls_system": 5,
+    "gnutls_tdb": 5,
+    "gnutls_tpm": 5,
+    "gnutls_compression": 4,
+    "gnutls_decode": 4,
+    "gnutls_encode": 4,
+    "gnutls_group": 4,
+    "gnutls_hex": 4,
+    "gnutls_kx": 4,
+    "gnutls_pem": 4,
+    "gnutls_protocol": 4,
+    "gnutls_subject": 4,
+    "dsa_generate": 3,
+    "gnutls13_psk": 3,
+    "gnutls_auth": 3,
+    "gnutls_credentials": 3,
+    "gnutls_hkdf": 3,
+    "gnutls_iov": 3,
+    "gnutls_sec": 3,
+    "gnutls_server": 3,
+    "gnutls_set": 3,
+    "dsa_validate": 2,
+    "gnutls_alpn": 2,
+    "gnutls_base64": 2,
+    "gnutls_early": 2,
+    "gnutls_error": 2,
+    "gnutls_fips140": 2,
+    "gnutls_gost": 2,
+    "gnutls_idna": 2,
+    "gnutls_lib": 2,
+    "gnutls_log": 2,
+    "gnutls_mpi": 2,
+    "gnutls_packet": 2,
+    "gnutls_pbkdf2": 2,
+    "gnutls_pkcs": 2,
+    "gnutls_pkcs11": 2,
+    "gnutls_rnd": 2,
+    "gnutls_store": 2,
+    "gnutls_strerror": 2,
+    "gnutls_utf8": 2,
+    "GNUTLS_FIPS140": 1,
+    "GNUTLS_PRIVATE": 1,
+    "gnutls_bin2hex": 1,
+    "gnutls_bye": 1,
+    "gnutls_calloc": 1,
+    "gnutls_check": 1,
+    "gnutls_cidr": 1,
+    "gnutls_default": 1,
+    "gnutls_deinit": 1,
+    "gnutls_est": 1,
+    "gnutls_fingerprint": 1,
+    "gnutls_free": 1,
+    "gnutls_get": 1,
+    "gnutls_hello": 1,
+    "gnutls_hex2bin": 1,
+    "gnutls_init": 1,
+    "gnutls_ip": 1,
+    "gnutls_key": 1,
+    "gnutls_load": 1,
+    "gnutls_malloc": 1,
+    "gnutls_memcmp": 1,
+    "gnutls_memset": 1,
+    "gnutls_perror": 1,
+    "gnutls_pkcs8": 1,
+    "gnutls_random": 1,
+    "gnutls_range": 1,
+    "gnutls_realloc": 1,
+    "gnutls_reauth": 1,
+    "gnutls_register": 1,
+    "gnutls_rehandshake": 1,
+    "gnutls_resolve": 1,
+    "gnutls_rsa": 1,
+    "gnutls_safe": 1,
+    "gnutls_secure": 1,
+    "gnutls_strdup": 1,
+    "gnutls_tlsprf": 1,
+    "gnutls_ucs2": 1,
+    "gnutls_url": 1,
+    "gnutls_utcTime2gtime": 1,
+    "gnutls_verify": 1,
+    "gnutls_version": 1,
+    "rsa_generate": 1
+   },
+   "version_strings": [
+    {
+     "s": "Enabled GnuTLS 3.7.2 logging...",
+     "off": 1164937,
+     "pat": "GnuTLS[ /][0-9]+\\.[0-9]+\\.[0-9"
+    }
+   ],
+   "key_strings": [
+    {
+     "label": "verify_msg",
+     "s": "CERTIFICATE VERIFY",
+     "off": 1136434
+    },
+    {
+     "label": "verify_msg",
+     "s": "The session or certificate has expired.",
+     "off": 1145130
+    },
+    {
+     "label": "verify_msg",
+     "s": "insecure-hash",
+     "off": 1155893
+    },
+    {
+     "label": "verify_msg",
+     "s": "cfg: marking hash %s as insecure",
+     "off": 1155907
+    },
+    {
+     "label": "verify_msg",
+     "s": "insecure-sig",
+     "off": 1155975
+    },
+    {
+     "label": "verify_msg",
+     "s": "insecure-sig-for-cert",
+     "off": 1155988
+    },
+    {
+     "label": "verify_msg",
+     "s": "cfg: marking signature %s as insecure",
+     "off": 1156010
+    },
+    {
+     "label": "verify_msg",
+     "s": "cfg: marking signature %s as insecure for certs",
+     "off": 1156049
+    },
+    {
+     "label": "verify_msg",
+     "s": "The certificate chain uses insecure algorithm. ",
+     "off": 1164014
+    },
+    {
+     "label": "ca_path",
+     "s": "/etc/ssl/certs/ca-certificates.crt",
+     "off": 1173729
+    },
+    {
+     "label": "verify_msg",
+     "s": "HSK[%p]: Parsing certificate verify",
+     "off": 1221962
+    },
+    {
+     "label": "verify_msg",
+     "s": "self-signed cert found",
+     "off": 1225682
+    },
+    {
+     "label": "verify_msg",
+     "s": "issuer in verification was not found or insecure; trying against trust list",
+     "off": 1261566
+    },
+    {
+     "label": "verify_msg",
+     "s": "The OCSP response depends on insecure algorithms. ",
+     "off": 1269134
+    },
+    {
+     "label": "verify_msg",
+     "s": "Insecure",
+     "off": 1294820
+    },
+    {
+     "label": "verify_msg",
+     "s": "_gnutls_sign_mark_insecure",
+     "off": 1296114
+    }
+   ]
+  },
+  {
+   "id": "libgnutlsxx",
+   "path": "usr/lib/libgnutlsxx.so.28.1.0",
+   "bytes": 59176,
+   "sha256": "0c55dab298787b0facd59ff8032575b8f1f8e520840008f804a5f9c64c286020",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 2560,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 2960,
+     "size": 1948,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 4912,
+     "size": 9000,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 13912,
+     "size": 15164,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 29076,
+     "size": 750,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 29832,
+     "size": 192,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 30024,
+     "size": 2352,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 32376,
+     "size": 3960,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 36336,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 36368,
+     "size": 2672,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 39040,
+     "size": 5124,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 44164,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 44184,
+     "size": 403,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 44588,
+     "size": 1324,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 45912,
+     "size": 4748,
+     "type": 1
+    },
+    {
+     "name": ".gcc_except_table",
+     "addr": 50660,
+     "size": 165,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 119896,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 119904,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 119912,
+     "size": 728,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 120640,
+     "size": 736,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 121376,
+     "size": 1504,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 122880,
+     "size": 16,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 122896,
+     "size": 8,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 215,
+     "type": 3
+    }
+   ],
+   "soname": "libgnutlsxx.so.28",
+   "needed": [
+    "libgnutls.so.30",
+    "libidn2.so.0",
+    "libunistring.so.2",
+    "libiconv.so.2",
+    "libtasn1.so.6",
+    "libnettle.so.8",
+    "libhogweed.so.6",
+    "libgmp.so.10",
+    "libatomic.so.1",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1",
+    "libgcc_s.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": true,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libgcc_s.so.1",
+     "versions": [
+      "GCC_3.0"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libstdc++.so.6",
+     "versions": [
+      "CXXABI_1.3.9",
+      "GLIBCXX_3.4",
+      "CXXABI_1.3"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libgnutls.so.30",
+     "versions": [
+      "GNUTLS_3_4"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 375,
+    "named": 372,
+    "defined": 222,
+    "undef": 150,
+    "bind": {
+     "GLOBAL": 177,
+     "WEAK": 45
+    },
+    "type": {
+     "FUNC": 184,
+     "OBJECT": 38
+    },
+    "group_count": 53,
+    "groups_top": [
+     [
+      "gnutls::session",
+      65
+     ],
+     [
+      "gnutls::certificate_credentials",
+      23
+     ],
+     [
+      "gnutls::server_session",
+      16
+     ],
+     [
+      "gnutls::dh_params",
+      11
+     ],
+     [
+      "gnutls::client_session",
+      10
+     ],
+     [
+      "gnutls::psk_server_credentials",
+      9
+     ],
+     [
+      "gnutls::credentials",
+      8
+     ],
+     [
+      "gnutls::anon_server_credentials",
+      7
+     ],
+     [
+      "gnutls::exception",
+      7
+     ],
+     [
+      "gnutls::psk_client_credentials",
+      7
+     ],
+     [
+      "gnutls::srp_client_credentials",
+      7
+     ],
+     [
+      "gnutls::srp_server_credentials",
+      7
+     ],
+     [
+      "gnutls::anon_client_credentials",
+      5
+     ],
+     [
+      "gnutls::certificate_server_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::anon_client_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::anon_server_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::certificate_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::client_session",
+      1
+     ],
+     [
+      "typeinfo for gnutls::credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::exception",
+      1
+     ],
+     [
+      "typeinfo for gnutls::noncopyable",
+      1
+     ],
+     [
+      "typeinfo for gnutls::psk_client_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::psk_server_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::server_session",
+      1
+     ],
+     [
+      "typeinfo for gnutls::session",
+      1
+     ],
+     [
+      "typeinfo for gnutls::srp_client_credentials",
+      1
+     ],
+     [
+      "typeinfo for gnutls::srp_server_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::anon_client_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::anon_server_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::certificate_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::client_session",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::exception",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::noncopyable",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::psk_client_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::psk_server_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::server_session",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::session",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::srp_client_credentials",
+      1
+     ],
+     [
+      "typeinfo name for gnutls::srp_server_credentials",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "gnutls::session": 65,
+    "gnutls::certificate_credentials": 23,
+    "gnutls::server_session": 16,
+    "gnutls::dh_params": 11,
+    "gnutls::client_session": 10,
+    "gnutls::psk_server_credentials": 9,
+    "gnutls::credentials": 8,
+    "gnutls::anon_server_credentials": 7,
+    "gnutls::exception": 7,
+    "gnutls::psk_client_credentials": 7,
+    "gnutls::srp_client_credentials": 7,
+    "gnutls::srp_server_credentials": 7,
+    "gnutls::anon_client_credentials": 5,
+    "gnutls::certificate_server_credentials": 1,
+    "typeinfo for gnutls::anon_client_credentials": 1,
+    "typeinfo for gnutls::anon_server_credentials": 1,
+    "typeinfo for gnutls::certificate_credentials": 1,
+    "typeinfo for gnutls::client_session": 1,
+    "typeinfo for gnutls::credentials": 1,
+    "typeinfo for gnutls::exception": 1,
+    "typeinfo for gnutls::noncopyable": 1,
+    "typeinfo for gnutls::psk_client_credentials": 1,
+    "typeinfo for gnutls::psk_server_credentials": 1,
+    "typeinfo for gnutls::server_session": 1,
+    "typeinfo for gnutls::session": 1,
+    "typeinfo for gnutls::srp_client_credentials": 1,
+    "typeinfo for gnutls::srp_server_credentials": 1,
+    "typeinfo name for gnutls::anon_client_credentials": 1,
+    "typeinfo name for gnutls::anon_server_credentials": 1,
+    "typeinfo name for gnutls::certificate_credentials": 1,
+    "typeinfo name for gnutls::client_session": 1,
+    "typeinfo name for gnutls::credentials": 1,
+    "typeinfo name for gnutls::exception": 1,
+    "typeinfo name for gnutls::noncopyable": 1,
+    "typeinfo name for gnutls::psk_client_credentials": 1,
+    "typeinfo name for gnutls::psk_server_credentials": 1,
+    "typeinfo name for gnutls::server_session": 1,
+    "typeinfo name for gnutls::session": 1,
+    "typeinfo name for gnutls::srp_client_credentials": 1,
+    "typeinfo name for gnutls::srp_server_credentials": 1,
+    "void std::vector<gnutls_datum_t, std": 1,
+    "vtable for gnutls::anon_client_credentials": 1,
+    "vtable for gnutls::anon_server_credentials": 1,
+    "vtable for gnutls::certificate_credentials": 1,
+    "vtable for gnutls::client_session": 1,
+    "vtable for gnutls::credentials": 1,
+    "vtable for gnutls::exception": 1,
+    "vtable for gnutls::psk_client_credentials": 1,
+    "vtable for gnutls::psk_server_credentials": 1,
+    "vtable for gnutls::server_session": 1,
+    "vtable for gnutls::session": 1,
+    "vtable for gnutls::srp_client_credentials": 1,
+    "vtable for gnutls::srp_server_credentials": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libsoup",
+   "path": "usr/lib/libsoup-2.4.so.1.11.1",
+   "bytes": 600504,
+   "sha256": "97a574e2bc4a032b4670a5fad71978abf75ca758338dcd857653c98546bd31bd",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 9288,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 9688,
+     "size": 6132,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 15824,
+     "size": 31128,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 46952,
+     "size": 31139,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 78092,
+     "size": 2594,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 80688,
+     "size": 128,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 80816,
+     "size": 18408,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 99224,
+     "size": 24120,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 123344,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 123376,
+     "size": 16112,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 139488,
+     "size": 302368,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 441856,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 441880,
+     "size": 53679,
+     "type": 1
+    },
+    {
+     "name": ".gresource.soup",
+     "addr": 495560,
+     "size": 3536,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 499096,
+     "size": 12636,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 511736,
+     "size": 66588,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 645472,
+     "size": 32,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 645504,
+     "size": 16,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 645520,
+     "size": 8904,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 654424,
+     "size": 640,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 655064,
+     "size": 8488,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 663552,
+     "size": 672,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 664224,
+     "size": 2032,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 213,
+     "type": 3
+    }
+   ],
+   "soname": "libsoup-2.4.so.1",
+   "needed": [
+    "libglib-2.0.so.0",
+    "libgobject-2.0.so.0",
+    "libgio-2.0.so.0",
+    "libxml2.so.2",
+    "libsqlite3.so.0",
+    "libpsl.so.5",
+    "libz.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libz.so.1",
+     "versions": [
+      "ZLIB_1.2.0"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libxml2.so.2",
+     "versions": [
+      "LIBXML2_2.4.30"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 1297,
+    "named": 1294,
+    "defined": 629,
+    "undef": 665,
+    "bind": {
+     "GLOBAL": 629
+    },
+    "type": {
+     "FUNC": 604,
+     "OBJECT": 25
+    },
+    "group_count": 46,
+    "groups_top": [
+     [
+      "soup_message",
+      95
+     ],
+     [
+      "soup_cookie",
+      48
+     ],
+     [
+      "soup_session",
+      47
+     ],
+     [
+      "soup_auth",
+      45
+     ],
+     [
+      "soup_websocket",
+      42
+     ],
+     [
+      "soup_uri",
+      32
+     ],
+     [
+      "soup_server",
+      30
+     ],
+     [
+      "soup_xmlrpc",
+      25
+     ],
+     [
+      "soup_hsts",
+      22
+     ],
+     [
+      "soup_date",
+      20
+     ],
+     [
+      "soup_address",
+      17
+     ],
+     [
+      "soup_socket",
+      17
+     ],
+     [
+      "soup_multipart",
+      16
+     ],
+     [
+      "SOUP_METHOD",
+      15
+     ],
+     [
+      "soup_request",
+      15
+     ],
+     [
+      "soup_value",
+      15
+     ],
+     [
+      "soup_header",
+      11
+     ],
+     [
+      "soup_buffer",
+      10
+     ],
+     [
+      "soup_cache",
+      10
+     ],
+     [
+      "soup_client",
+      10
+     ],
+     [
+      "soup_form",
+      10
+     ],
+     [
+      "SOUP_URI",
+      8
+     ],
+     [
+      "soup_logger",
+      8
+     ],
+     [
+      "soup_proxy",
+      7
+     ],
+     [
+      "soup_cookies",
+      6
+     ],
+     [
+      "soup_requester",
+      6
+     ],
+     [
+      "soup_content",
+      5
+     ],
+     [
+      "soup_add",
+      4
+     ],
+     [
+      "soup_headers",
+      4
+     ],
+     [
+      "soup_tld",
+      4
+     ],
+     [
+      "soup_get",
+      3
+     ],
+     [
+      "soup_password",
+      3
+     ],
+     [
+      "soup_status",
+      3
+     ],
+     [
+      "soup_connection",
+      2
+     ],
+     [
+      "soup_http",
+      2
+     ],
+     [
+      "soup_str",
+      2
+     ],
+     [
+      "soup_byte",
+      1
+     ],
+     [
+      "soup_cacheability",
+      1
+     ],
+     [
+      "soup_char",
+      1
+     ],
+     [
+      "soup_check",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "soup_message": 95,
+    "soup_cookie": 48,
+    "soup_session": 47,
+    "soup_auth": 45,
+    "soup_websocket": 42,
+    "soup_uri": 32,
+    "soup_server": 30,
+    "soup_xmlrpc": 25,
+    "soup_hsts": 22,
+    "soup_date": 20,
+    "soup_address": 17,
+    "soup_socket": 17,
+    "soup_multipart": 16,
+    "SOUP_METHOD": 15,
+    "soup_request": 15,
+    "soup_value": 15,
+    "soup_header": 11,
+    "soup_buffer": 10,
+    "soup_cache": 10,
+    "soup_client": 10,
+    "soup_form": 10,
+    "SOUP_URI": 8,
+    "soup_logger": 8,
+    "soup_proxy": 7,
+    "soup_cookies": 6,
+    "soup_requester": 6,
+    "soup_content": 5,
+    "soup_add": 4,
+    "soup_headers": 4,
+    "soup_tld": 4,
+    "soup_get": 3,
+    "soup_password": 3,
+    "soup_status": 3,
+    "soup_connection": 2,
+    "soup_http": 2,
+    "soup_str": 2,
+    "soup_byte": 1,
+    "soup_cacheability": 1,
+    "soup_char": 1,
+    "soup_check": 1,
+    "soup_encoding": 1,
+    "soup_expectation": 1,
+    "soup_known": 1,
+    "soup_memory": 1,
+    "soup_same": 1,
+    "soup_ssl": 1
+   },
+   "version_strings": [
+    {
+     "s": "libsoup/2.74.0",
+     "off": 477252,
+     "pat": "libsoup/[0-9]+\\.[0-9]+\\.[0-9]+"
+    }
+   ],
+   "key_strings": [
+    {
+     "label": "tls_proto",
+     "s": "Use SSLv3 instead of TLS (client-side only)",
+     "off": 482897
+    },
+    {
+     "label": "tls_proto",
+     "s": "SSLv3 fallback",
+     "off": 482941
+    }
+   ]
+  },
+  {
+   "id": "librtmp",
+   "path": "usr/lib/librtmp.so.1",
+   "bytes": 120544,
+   "sha256": "a7e01bfa8c8df6b703d7014fcc983598a0f2476253ca96e13ac259f1b3a42c04",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 1716,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 2120,
+     "size": 996,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 3120,
+     "size": 5520,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 8640,
+     "size": 3487,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 12128,
+     "size": 460,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 12592,
+     "size": 160,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 12752,
+     "size": 3336,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 16088,
+     "size": 4296,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 20384,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 20416,
+     "size": 2896,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 23312,
+     "size": 59624,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 82936,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 82960,
+     "size": 17998,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 100960,
+     "size": 1204,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 102168,
+     "size": 8788,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 180232,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 180240,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 180248,
+     "size": 1912,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 182160,
+     "size": 608,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 182768,
+     "size": 1552,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 184320,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 184344,
+     "size": 48,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "librtmp.so.1",
+   "needed": [
+    "libgnutls.so.30",
+    "libhogweed.so.6",
+    "libnettle.so.8",
+    "libgmp.so.10",
+    "libz.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libhogweed.so.6",
+     "versions": [
+      "HOGWEED_6"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libnettle.so.8",
+     "versions": [
+      "NETTLE_8"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libgnutls.so.30",
+     "versions": [
+      "GNUTLS_3_4"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 230,
+    "named": 227,
+    "defined": 116,
+    "undef": 111,
+    "bind": {
+     "GLOBAL": 116
+    },
+    "type": {
+     "FUNC": 110,
+     "OBJECT": 6
+    },
+    "group_count": 13,
+    "groups_top": [
+     [
+      "RTMP",
+      62
+     ],
+     [
+      "AMF",
+      26
+     ],
+     [
+      "AMFProp",
+      12
+     ],
+     [
+      "RTMPPacket",
+      4
+     ],
+     [
+      "RTMPSockBuf",
+      3
+     ],
+     [
+      "AMF3CD",
+      2
+     ],
+     [
+      "AMF3",
+      1
+     ],
+     [
+      "AMF3Prop",
+      1
+     ],
+     [
+      "AMF3ReadInteger",
+      1
+     ],
+     [
+      "AMF3ReadString",
+      1
+     ],
+     [
+      "HTTP",
+      1
+     ],
+     [
+      "RTMPProtocolStrings",
+      1
+     ],
+     [
+      "RTMPProtocolStringsLower",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "RTMP": 62,
+    "AMF": 26,
+    "AMFProp": 12,
+    "RTMPPacket": 4,
+    "RTMPSockBuf": 3,
+    "AMF3CD": 2,
+    "AMF3": 1,
+    "AMF3Prop": 1,
+    "AMF3ReadInteger": 1,
+    "AMF3ReadString": 1,
+    "HTTP": 1,
+    "RTMPProtocolStrings": 1,
+    "RTMPProtocolStringsLower": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libuwsc",
+   "path": "usr/lib/libuwsc.so.3.3.5",
+   "bytes": 34440,
+   "sha256": "b7c2f2f89ed30de602ec427279b4e9f5dad649349200fba71885f8a636702f3d",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 23
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 828,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1232,
+     "size": 244,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 1480,
+     "size": 2592,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 4072,
+     "size": 1252,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 5324,
+     "size": 216,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 5544,
+     "size": 128,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 5672,
+     "size": 312,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 5984,
+     "size": 2136,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 8120,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 8144,
+     "size": 1456,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 9600,
+     "size": 15272,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 24872,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 24896,
+     "size": 908,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 25804,
+     "size": 380,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 26184,
+     "size": 2372,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 96888,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 96896,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".dynamic",
+     "addr": 96904,
+     "size": 576,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 97480,
+     "size": 824,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 98304,
+     "size": 12,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 98320,
+     "size": 360,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 184,
+     "type": 3
+    }
+   ],
+   "soname": "libuwsc.so.3.3.5",
+   "needed": [
+    "libev.so.4",
+    "libssl.so.1.1",
+    "libcrypto.so.1.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libssl.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_0"
+     ]
+    },
+    {
+     "file": "libcrypto.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_0"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 108,
+    "named": 105,
+    "defined": 32,
+    "undef": 73,
+    "bind": {
+     "GLOBAL": 32
+    },
+    "type": {
+     "FUNC": 31,
+     "OBJECT": 1
+    },
+    "group_count": 22,
+    "groups_top": [
+     [
+      "uwsc_ssl",
+      5
+     ],
+     [
+      "buffer_put",
+      4
+     ],
+     [
+      "uwsc_log",
+      3
+     ],
+     [
+      "buffer_pull",
+      2
+     ],
+     [
+      "b64_encode",
+      1
+     ],
+     [
+      "buffer_find",
+      1
+     ],
+     [
+      "buffer_free",
+      1
+     ],
+     [
+      "buffer_hexdump",
+      1
+     ],
+     [
+      "buffer_init",
+      1
+     ],
+     [
+      "buffer_resize",
+      1
+     ],
+     [
+      "buffer_set",
+      1
+     ],
+     [
+      "buffer_truncate",
+      1
+     ],
+     [
+      "get_nonce",
+      1
+     ],
+     [
+      "log_write",
+      1
+     ],
+     [
+      "parse_url",
+      1
+     ],
+     [
+      "sha1_final",
+      1
+     ],
+     [
+      "sha1_init",
+      1
+     ],
+     [
+      "sha1_update",
+      1
+     ],
+     [
+      "tcp_connect",
+      1
+     ],
+     [
+      "uwsc_init",
+      1
+     ],
+     [
+      "uwsc_new",
+      1
+     ],
+     [
+      "uwsc_send",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "uwsc_ssl": 5,
+    "buffer_put": 4,
+    "uwsc_log": 3,
+    "buffer_pull": 2,
+    "b64_encode": 1,
+    "buffer_find": 1,
+    "buffer_free": 1,
+    "buffer_hexdump": 1,
+    "buffer_init": 1,
+    "buffer_resize": 1,
+    "buffer_set": 1,
+    "buffer_truncate": 1,
+    "get_nonce": 1,
+    "log_write": 1,
+    "parse_url": 1,
+    "sha1_final": 1,
+    "sha1_init": 1,
+    "sha1_update": 1,
+    "tcp_connect": 1,
+    "uwsc_init": 1,
+    "uwsc_new": 1,
+    "uwsc_send": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libnanomsg",
+   "path": "usr/lib/libnanomsg.so.5.1.0",
+   "bytes": 244536,
+   "sha256": "eb749d5f71663a65cf59e5bf3cc9b31eace93ba2e5844dc7c6d3c8fd4d10116c",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 4620,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 5024,
+     "size": 4760,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 9784,
+     "size": 15168,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 24952,
+     "size": 9262,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 34214,
+     "size": 1264,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 35480,
+     "size": 112,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 35592,
+     "size": 9576,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 45168,
+     "size": 12120,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 57288,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 57312,
+     "size": 8112,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 65424,
+     "size": 121856,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 187280,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 187304,
+     "size": 12157,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 199464,
+     "size": 5700,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 205168,
+     "size": 25620,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 296776,
+     "size": 16,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 296792,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 296800,
+     "size": 5616,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 302416,
+     "size": 544,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 302960,
+     "size": 4240,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 307200,
+     "size": 1136,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 308336,
+     "size": 912,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libnanomsg.so.5",
+   "needed": [
+    "libanl.so.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.32",
+      "GLIBC_2.34",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 632,
+    "named": 629,
+    "defined": 537,
+    "undef": 92,
+    "bind": {
+     "GLOBAL": 537
+    },
+    "type": {
+     "FUNC": 499,
+     "OBJECT": 38
+    },
+    "group_count": 129,
+    "groups_top": [
+     [
+      "nn_fsm",
+      19
+     ],
+     [
+      "nn_sock",
+      19
+     ],
+     [
+      "nn_worker",
+      19
+     ],
+     [
+      "nn_req",
+      17
+     ],
+     [
+      "nn_usock",
+      17
+     ],
+     [
+      "nn_ep",
+      14
+     ],
+     [
+      "nn_list",
+      12
+     ],
+     [
+      "nn_xreq",
+      12
+     ],
+     [
+      "nn_chunkref",
+      11
+     ],
+     [
+      "nn_msg",
+      11
+     ],
+     [
+      "nn_xbus",
+      11
+     ],
+     [
+      "nn_xrep",
+      11
+     ],
+     [
+      "nn_xrespondent",
+      11
+     ],
+     [
+      "nn_xsurveyor",
+      11
+     ],
+     [
+      "nn_excl",
+      10
+     ],
+     [
+      "nn_poller",
+      10
+     ],
+     [
+      "nn_priolist",
+      9
+     ],
+     [
+      "nn_queue",
+      9
+     ],
+     [
+      "nn_timerset",
+      9
+     ],
+     [
+      "nn_ins",
+      8
+     ],
+     [
+      "nn_lb",
+      8
+     ],
+     [
+      "nn_pipebase",
+      8
+     ],
+     [
+      "nn_ctx",
+      7
+     ],
+     [
+      "nn_device",
+      7
+     ],
+     [
+      "nn_efd",
+      7
+     ],
+     [
+      "nn_fq",
+      7
+     ],
+     [
+      "nn_hash",
+      7
+     ],
+     [
+      "nn_rep",
+      7
+     ],
+     [
+      "nn_sinproc",
+      7
+     ],
+     [
+      "nn_backoff",
+      6
+     ],
+     [
+      "nn_chunk",
+      6
+     ],
+     [
+      "nn_dist",
+      6
+     ],
+     [
+      "nn_dns",
+      6
+     ],
+     [
+      "nn_sipc",
+      6
+     ],
+     [
+      "nn_sockbase",
+      6
+     ],
+     [
+      "nn_stcp",
+      6
+     ],
+     [
+      "nn_sws",
+      6
+     ],
+     [
+      "nn_trie",
+      6
+     ],
+     [
+      "nn_ws",
+      6
+     ],
+     [
+      "nn_aipc",
+      5
+     ]
+    ]
+   },
+   "export_groups": {
+    "nn_fsm": 19,
+    "nn_sock": 19,
+    "nn_worker": 19,
+    "nn_req": 17,
+    "nn_usock": 17,
+    "nn_ep": 14,
+    "nn_list": 12,
+    "nn_xreq": 12,
+    "nn_chunkref": 11,
+    "nn_msg": 11,
+    "nn_xbus": 11,
+    "nn_xrep": 11,
+    "nn_xrespondent": 11,
+    "nn_xsurveyor": 11,
+    "nn_excl": 10,
+    "nn_poller": 10,
+    "nn_priolist": 9,
+    "nn_queue": 9,
+    "nn_timerset": 9,
+    "nn_ins": 8,
+    "nn_lb": 8,
+    "nn_pipebase": 8,
+    "nn_ctx": 7,
+    "nn_device": 7,
+    "nn_efd": 7,
+    "nn_fq": 7,
+    "nn_hash": 7,
+    "nn_rep": 7,
+    "nn_sinproc": 7,
+    "nn_backoff": 6,
+    "nn_chunk": 6,
+    "nn_dist": 6,
+    "nn_dns": 6,
+    "nn_sipc": 6,
+    "nn_sockbase": 6,
+    "nn_stcp": 6,
+    "nn_sws": 6,
+    "nn_trie": 6,
+    "nn_ws": 6,
+    "nn_aipc": 5,
+    "nn_atcp": 5,
+    "nn_aws": 5,
+    "nn_condvar": 5,
+    "nn_msgqueue": 5,
+    "nn_pipe": 5,
+    "nn_streamhdr": 5,
+    "nn_timer": 5,
+    "nn_atomic": 4,
+    "nn_mutex": 4,
+    "nn_sem": 4,
+    "nn_alloc": 3,
+    "nn_err": 3,
+    "nn_global": 3,
+    "nn_pool": 3,
+    "nn_sha1": 3,
+    "nn_xpair": 3,
+    "nn_xpub": 3,
+    "nn_xpull": 3,
+    "nn_xpush": 3,
+    "nn_xsub": 3,
+    "nn_base64": 2,
+    "nn_bipc": 2,
+    "nn_btcp": 2,
+    "nn_bws": 2,
+    "nn_cipc": 2,
+    "nn_ctcp": 2,
+    "nn_cws": 2,
+    "nn_random": 2,
+    "nn_symbol": 2,
+    "nn_task": 2,
+    "nn_thread": 2,
+    "NN_WS": 1,
+    "SYM_VALUE": 1,
+    "nn_allocmsg": 1,
+    "nn_backtrace": 1,
+    "nn_bind": 1,
+    "nn_binproc": 1,
+    "nn_bus": 1,
+    "nn_cinproc": 1,
+    "nn_clock": 1,
+    "nn_close": 1,
+    "nn_closefd": 1,
+    "nn_cmsg": 1,
+    "nn_connect": 1,
+    "nn_custom": 1,
+    "nn_do": 1,
+    "nn_errno": 1,
+    "nn_free": 1,
+    "nn_freemsg": 1,
+    "nn_get": 1,
+    "nn_getl": 1,
+    "nn_getll": 1,
+    "nn_gets": 1,
+    "nn_getsockopt": 1,
+    "nn_iface": 1,
+    "nn_init": 1,
+    "nn_inproc": 1,
+    "nn_ipc": 1,
+    "nn_literal": 1,
+    "nn_pair": 1,
+    "nn_poll": 1,
+    "nn_port": 1,
+    "nn_pub": 1,
+    "nn_pull": 1,
+    "nn_push": 1,
+    "nn_putl": 1,
+    "nn_putll": 1,
+    "nn_puts": 1,
+    "nn_realloc": 1,
+    "nn_reallocmsg": 1,
+    "nn_recv": 1,
+    "nn_recvmsg": 1,
+    "nn_respondent": 1,
+    "nn_send": 1,
+    "nn_sendmsg": 1,
+    "nn_setsockopt": 1,
+    "nn_shutdown": 1,
+    "nn_sleep": 1,
+    "nn_socket": 1,
+    "nn_socktypes": 1,
+    "nn_strcasecmp": 1,
+    "nn_strcasestr": 1,
+    "nn_strerror": 1,
+    "nn_strncasecmp": 1,
+    "nn_sub": 1,
+    "nn_surveyor": 1,
+    "nn_tcp": 1,
+    "nn_term": 1,
+    "nn_transports": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libevent",
+   "path": "usr/lib/libevent-2.1.so.7.0.1",
+   "bytes": 317568,
+   "sha256": "0663cb54f3ec684bd3f88ff64a7a21fdf4e7fd08c778df34291e3ee143e26330",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 5092,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 5496,
+     "size": 5176,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 10672,
+     "size": 18000,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 28672,
+     "size": 15813,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 44486,
+     "size": 1500,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 45992,
+     "size": 112,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 46104,
+     "size": 3792,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 49896,
+     "size": 10344,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 60240,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 60272,
+     "size": 6928,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 67200,
+     "size": 171708,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 238908,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 238928,
+     "size": 26457,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 265388,
+     "size": 7316,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 272704,
+     "size": 35840,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 375808,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 375816,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 375824,
+     "size": 920,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 376744,
+     "size": 528,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 377272,
+     "size": 3656,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 380928,
+     "size": 440,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 381368,
+     "size": 1392,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libevent-2.1.so.7",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.33",
+      "GLIBC_2.28",
+      "GLIBC_2.36",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 750,
+    "named": 747,
+    "defined": 641,
+    "undef": 106,
+    "bind": {
+     "GLOBAL": 641
+    },
+    "type": {
+     "FUNC": 625,
+     "OBJECT": 16
+    },
+    "group_count": 20,
+    "groups_top": [
+     [
+      "event",
+      132
+     ],
+     [
+      "evhttp",
+      117
+     ],
+     [
+      "bufferevent",
+      91
+     ],
+     [
+      "evutil",
+      66
+     ],
+     [
+      "evbuffer",
+      62
+     ],
+     [
+      "evdns",
+      56
+     ],
+     [
+      "evrpc",
+      26
+     ],
+     [
+      "evtag",
+      24
+     ],
+     [
+      "evmap",
+      15
+     ],
+     [
+      "evthread",
+      15
+     ],
+     [
+      "EVUTIL",
+      10
+     ],
+     [
+      "evconnlistener",
+      9
+     ],
+     [
+      "evsig",
+      7
+     ],
+     [
+      "ev",
+      5
+     ],
+     [
+      "epollops",
+      1
+     ],
+     [
+      "evthreadimpl",
+      1
+     ],
+     [
+      "libevent",
+      1
+     ],
+     [
+      "nil",
+      1
+     ],
+     [
+      "pollops",
+      1
+     ],
+     [
+      "selectops",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "event": 132,
+    "evhttp": 117,
+    "bufferevent": 91,
+    "evutil": 66,
+    "evbuffer": 62,
+    "evdns": 56,
+    "evrpc": 26,
+    "evtag": 24,
+    "evmap": 15,
+    "evthread": 15,
+    "EVUTIL": 10,
+    "evconnlistener": 9,
+    "evsig": 7,
+    "ev": 5,
+    "epollops": 1,
+    "evthreadimpl": 1,
+    "libevent": 1,
+    "nil": 1,
+    "pollops": 1,
+    "selectops": 1
+   },
+   "version_strings": [
+    {
+     "s": "2.1.12-stable",
+     "off": 242829,
+     "pat": "[0-9]+\\.[0-9]+\\.[0-9]+-stable"
+    }
+   ],
+   "key_strings": []
+  },
+  {
+   "id": "libevent_core",
+   "path": "usr/lib/libevent_core-2.1.so.7.0.1",
+   "bytes": 198464,
+   "sha256": "ad4738ae423b0a8fda27444c5857f93767919c98245a8027fcec5fb6b5df9653",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 3120,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 3520,
+     "size": 3252,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 6776,
+     "size": 12360,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 19136,
+     "size": 10495,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 29632,
+     "size": 1030,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 30664,
+     "size": 112,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 30776,
+     "size": 2544,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 33320,
+     "size": 7320,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 40640,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 40672,
+     "size": 4912,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 45584,
+     "size": 103596,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 149180,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 149200,
+     "size": 16863,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 166064,
+     "size": 4540,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 170608,
+     "size": 21768,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 258168,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 258176,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 258184,
+     "size": 800,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 258984,
+     "size": 528,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 259512,
+     "size": 2632,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 262144,
+     "size": 116,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 262264,
+     "size": 1376,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libevent_core-2.1.so.7",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.33",
+      "GLIBC_2.28",
+      "GLIBC_2.36",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 515,
+    "named": 512,
+    "defined": 418,
+    "undef": 94,
+    "bind": {
+     "GLOBAL": 418
+    },
+    "type": {
+     "FUNC": 402,
+     "OBJECT": 16
+    },
+    "group_count": 16,
+    "groups_top": [
+     [
+      "event",
+      132
+     ],
+     [
+      "bufferevent",
+      91
+     ],
+     [
+      "evutil",
+      66
+     ],
+     [
+      "evbuffer",
+      62
+     ],
+     [
+      "evmap",
+      15
+     ],
+     [
+      "evthread",
+      15
+     ],
+     [
+      "EVUTIL",
+      10
+     ],
+     [
+      "evconnlistener",
+      9
+     ],
+     [
+      "evsig",
+      7
+     ],
+     [
+      "ev",
+      5
+     ],
+     [
+      "epollops",
+      1
+     ],
+     [
+      "evthreadimpl",
+      1
+     ],
+     [
+      "libevent",
+      1
+     ],
+     [
+      "nil",
+      1
+     ],
+     [
+      "pollops",
+      1
+     ],
+     [
+      "selectops",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "event": 132,
+    "bufferevent": 91,
+    "evutil": 66,
+    "evbuffer": 62,
+    "evmap": 15,
+    "evthread": 15,
+    "EVUTIL": 10,
+    "evconnlistener": 9,
+    "evsig": 7,
+    "ev": 5,
+    "epollops": 1,
+    "evthreadimpl": 1,
+    "libevent": 1,
+    "nil": 1,
+    "pollops": 1,
+    "selectops": 1
+   },
+   "version_strings": [
+    {
+     "s": "2.1.12-stable",
+     "off": 153105,
+     "pat": "[0-9]+\\.[0-9]+\\.[0-9]+-stable"
+    }
+   ],
+   "key_strings": []
+  },
+  {
+   "id": "libevent_extra",
+   "path": "usr/lib/libevent_extra-2.1.so.7.0.1",
+   "bytes": 133136,
+   "sha256": "83017c538527ad8d47a2203c86e1b74dc3391096fdc9beb56f078dfd2a6098ec",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 2476,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 2880,
+     "size": 1952,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 4832,
+     "size": 8496,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 13328,
+     "size": 7573,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 20902,
+     "size": 708,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 21616,
+     "size": 64,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 21680,
+     "size": 1512,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 23192,
+     "size": 4920,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 28112,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 28144,
+     "size": 3312,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 31456,
+     "size": 68316,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 99772,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 99792,
+     "size": 9673,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 109468,
+     "size": 2820,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 112288,
+     "size": 14192,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 194192,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 194200,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 194208,
+     "size": 120,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 194328,
+     "size": 528,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 194856,
+     "size": 1752,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 196608,
+     "size": 328,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 196936,
+     "size": 24,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libevent_extra-2.1.so.7",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 354,
+    "named": 351,
+    "defined": 223,
+    "undef": 128,
+    "bind": {
+     "GLOBAL": 223
+    },
+    "type": {
+     "FUNC": 223
+    },
+    "group_count": 4,
+    "groups_top": [
+     [
+      "evhttp",
+      117
+     ],
+     [
+      "evdns",
+      56
+     ],
+     [
+      "evrpc",
+      26
+     ],
+     [
+      "evtag",
+      24
+     ]
+    ]
+   },
+   "export_groups": {
+    "evhttp": 117,
+    "evdns": 56,
+    "evrpc": 26,
+    "evtag": 24
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libevent_openssl",
+   "path": "usr/lib/libevent_openssl-2.1.so.7.0.1",
+   "bytes": 26320,
+   "sha256": "fb06c0e07e5a459217c3993e60ae15ab55da637540a13da93258ba9502063978",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 800,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1200,
+     "size": 68,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 1272,
+     "size": 2424,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 3696,
+     "size": 2032,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 5728,
+     "size": 202,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 5936,
+     "size": 128,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 6064,
+     "size": 432,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 6496,
+     "size": 2064,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 8560,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 8592,
+     "size": 1408,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 10000,
+     "size": 7560,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 17560,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 17580,
+     "size": 237,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 17820,
+     "size": 428,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 18248,
+     "size": 2168,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 88688,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 88696,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 88704,
+     "size": 72,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 88776,
+     "size": 560,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 89336,
+     "size": 776,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 90112,
+     "size": 8,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 90120,
+     "size": 16,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 197,
+     "type": 3
+    }
+   ],
+   "soname": "libevent_openssl-2.1.so.7",
+   "needed": [
+    "libssl.so.1.1",
+    "libcrypto.so.1.1",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libssl.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_0"
+     ]
+    },
+    {
+     "file": "libcrypto.so.1.1",
+     "versions": [
+      "OPENSSL_1_1_0"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 101,
+    "named": 98,
+    "defined": 8,
+    "undef": 90,
+    "bind": {
+     "GLOBAL": 8
+    },
+    "type": {
+     "FUNC": 7,
+     "OBJECT": 1
+    },
+    "group_count": 1,
+    "groups_top": [
+     [
+      "bufferevent",
+      8
+     ]
+    ]
+   },
+   "export_groups": {
+    "bufferevent": 8
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libevent_pthreads",
+   "path": "usr/lib/libevent_pthreads-2.1.so.7.0.1",
+   "bytes": 9864,
+   "sha256": "e0ad10af89dc56b9ee77b80c73129ec0e4dfda7daf04423d25faf44f3f70490d",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 22
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 196,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 600,
+     "size": 36,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 640,
+     "size": 720,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 1360,
+     "size": 642,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 2002,
+     "size": 60,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 2064,
+     "size": 80,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 2144,
+     "size": 384,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 2528,
+     "size": 552,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 3080,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 3104,
+     "size": 400,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 3504,
+     "size": 936,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 4440,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 4460,
+     "size": 124,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 4584,
+     "size": 444,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 72928,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 72936,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".dynamic",
+     "addr": 72944,
+     "size": 528,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 73472,
+     "size": 256,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 73728,
+     "size": 88,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 73816,
+     "size": 16,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 176,
+     "type": 3
+    }
+   ],
+   "soname": "libevent_pthreads-2.1.so.7",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.34",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 30,
+    "named": 27,
+    "defined": 1,
+    "undef": 26,
+    "bind": {
+     "GLOBAL": 1
+    },
+    "type": {
+     "FUNC": 1
+    },
+    "group_count": 1,
+    "groups_top": [
+     [
+      "evthread",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "evthread": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libev",
+   "path": "usr/lib/libev.so.4.0.0",
+   "bytes": 54920,
+   "sha256": "9113a5ea096e30dd0a3a72217dd948c8934e2c1d07adc37dd95bc72467a9a9f8",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 23
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 1172,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1576,
+     "size": 920,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 2496,
+     "size": 3840,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 6336,
+     "size": 2159,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 8496,
+     "size": 320,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 8816,
+     "size": 96,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 8912,
+     "size": 288,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 9200,
+     "size": 2376,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 11576,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 11600,
+     "size": 1616,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 13216,
+     "size": 23400,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 36616,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 36640,
+     "size": 3597,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 40240,
+     "size": 1428,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 41672,
+     "size": 6280,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 117336,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 117344,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".dynamic",
+     "addr": 117352,
+     "size": 544,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 117896,
+     "size": 888,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 118784,
+     "size": 16,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 118800,
+     "size": 2672,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 184,
+     "type": 3
+    }
+   ],
+   "soname": "libev.so.4",
+   "needed": [
+    "libm.so.6",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.33",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 160,
+    "named": 157,
+    "defined": 97,
+    "undef": 60,
+    "bind": {
+     "GLOBAL": 97
+    },
+    "type": {
+     "FUNC": 96,
+     "OBJECT": 1
+    },
+    "group_count": 2,
+    "groups_top": [
+     [
+      "ev",
+      73
+     ],
+     [
+      "event",
+      24
+     ]
+    ]
+   },
+   "export_groups": {
+    "ev": 73,
+    "event": 24
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libcares",
+   "path": "usr/lib/libcares.so.2.5.1",
+   "bytes": 83808,
+   "sha256": "e1744d16409933c066edb551ecf9cfd4a79b562057fccc9310055c6438b05349",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 23
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 1248,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1648,
+     "size": 1004,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 2656,
+     "size": 4296,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 6952,
+     "size": 2828,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 9780,
+     "size": 358,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 10144,
+     "size": 80,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 10224,
+     "size": 1032,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 11256,
+     "size": 3120,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 14376,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 14400,
+     "size": 2112,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 16512,
+     "size": 51244,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 67756,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 67776,
+     "size": 1850,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 69628,
+     "size": 1316,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 70944,
+     "size": 7216,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 145744,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 145752,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".dynamic",
+     "addr": 145760,
+     "size": 528,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 146288,
+     "size": 1168,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 147456,
+     "size": 232,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 147688,
+     "size": 8,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 184,
+     "type": 3
+    }
+   ],
+   "soname": "libcares.so.2",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 179,
+    "named": 176,
+    "defined": 118,
+    "undef": 58,
+    "bind": {
+     "GLOBAL": 118
+    },
+    "type": {
+     "FUNC": 114,
+     "OBJECT": 4
+    },
+    "group_count": 2,
+    "groups_top": [
+     [
+      "ares",
+      110
+     ],
+     [
+      "aresx",
+      8
+     ]
+    ]
+   },
+   "export_groups": {
+    "ares": 110,
+    "aresx": 8
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libpsl",
+   "path": "usr/lib/libpsl.so.5.3.2",
+   "bytes": 67200,
+   "sha256": "cb767ae4dc765b92c82030cfd3e2c68b07322bf28f6e7ffac09c5fab3fdebe4a",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 23
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 720,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1120,
+     "size": 292,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 1416,
+     "size": 1488,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 2904,
+     "size": 964,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 3868,
+     "size": 124,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 3992,
+     "size": 112,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 4104,
+     "size": 216,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 4320,
+     "size": 912,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 5232,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 5264,
+     "size": 640,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 5904,
+     "size": 5852,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 11756,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 11776,
+     "size": 48593,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 60372,
+     "size": 308,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 60680,
+     "size": 1136,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 130096,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 130104,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".dynamic",
+     "addr": 130112,
+     "size": 576,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 130688,
+     "size": 384,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 131072,
+     "size": 8,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 131080,
+     "size": 8,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 184,
+     "type": 3
+    }
+   ],
+   "soname": "libpsl.so.5",
+   "needed": [
+    "libidn2.so.0",
+    "libunistring.so.2",
+    "libiconv.so.2",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libidn2.so.0",
+     "versions": [
+      "IDN2_0.0.0"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.33",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [],
+   "dynsym": {
+    "total": 62,
+    "named": 59,
+    "defined": 24,
+    "undef": 35,
+    "bind": {
+     "GLOBAL": 24
+    },
+    "type": {
+     "FUNC": 24
+    },
+    "group_count": 3,
+    "groups_top": [
+     [
+      "psl",
+      22
+     ],
+     [
+      "GetUtfMode",
+      1
+     ],
+     [
+      "LookupStringInFixedSet",
+      1
+     ]
+    ]
+   },
+   "export_groups": {
+    "psl": 22,
+    "GetUtfMode": 1,
+    "LookupStringInFixedSet": 1
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libidn2",
+   "path": "usr/lib/libidn2.so.0.3.7",
+   "bytes": 128736,
+   "sha256": "993dfa6ea3a1fd904ff3b2cc7c3bfde5e66d017d16e9da3b13ce08ba84ce127e",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 24
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 608,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1008,
+     "size": 192,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 1200,
+     "size": 1992,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 3192,
+     "size": 1177,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 4370,
+     "size": 166,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 4536,
+     "size": 92,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 4632,
+     "size": 80,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 4712,
+     "size": 408,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 5120,
+     "size": 1296,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 6416,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 6448,
+     "size": 896,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 7344,
+     "size": 16624,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 23968,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 23992,
+     "size": 97551,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 121544,
+     "size": 644,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 122192,
+     "size": 2900,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 191328,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 191336,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".dynamic",
+     "addr": 191344,
+     "size": 592,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 191936,
+     "size": 576,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 192512,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 192536,
+     "size": 88,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 199,
+     "type": 3
+    }
+   ],
+   "soname": "libidn2.so.0",
+   "needed": [
+    "libiconv.so.2",
+    "libunistring.so.2",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.28",
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [
+    "libidn2.so.0",
+    "IDN2_0.0.0",
+    "IDN2_2.1.0"
+   ],
+   "dynsym": {
+    "total": 83,
+    "named": 80,
+    "defined": 23,
+    "undef": 57,
+    "bind": {
+     "GLOBAL": 23
+    },
+    "type": {
+     "FUNC": 21,
+     "OBJECT": 2
+    },
+    "group_count": 2,
+    "groups_top": [
+     [
+      "idn2",
+      21
+     ],
+     [
+      "IDN2",
+      2
+     ]
+    ]
+   },
+   "export_groups": {
+    "idn2": 21,
+    "IDN2": 2
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libtasn1",
+   "path": "usr/lib/libtasn1.so.6.6.1",
+   "bytes": 67360,
+   "sha256": "5f7ef79f484c53ac0fe47416ccd210b19341f78a2cd0460969b759ae3081e6a5",
+   "mode": "0o755",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 616,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 1016,
+     "size": 368,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 1384,
+     "size": 2040,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 3424,
+     "size": 1253,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 4678,
+     "size": 170,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 4848,
+     "size": 92,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 4944,
+     "size": 64,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 5008,
+     "size": 5112,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 10120,
+     "size": 1272,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 11392,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 11424,
+     "size": 880,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 12304,
+     "size": 37556,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 49860,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 49880,
+     "size": 6317,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 56200,
+     "size": 884,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 57088,
+     "size": 4360,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 127744,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 127752,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 127760,
+     "size": 2224,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 129984,
+     "size": 560,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 130544,
+     "size": 528,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 131072,
+     "size": 12,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 131088,
+     "size": 400,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 212,
+     "type": 3
+    }
+   ],
+   "soname": "libtasn1.so.6",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [
+    "libtasn1.so.6",
+    "LIBTASN1_0_3",
+    "LIBTASN1_4_16_0"
+   ],
+   "dynsym": {
+    "total": 85,
+    "named": 82,
+    "defined": 43,
+    "undef": 39,
+    "bind": {
+     "GLOBAL": 43
+    },
+    "type": {
+     "FUNC": 41,
+     "OBJECT": 2
+    },
+    "group_count": 2,
+    "groups_top": [
+     [
+      "asn1",
+      41
+     ],
+     [
+      "LIBTASN1",
+      2
+     ]
+    ]
+   },
+   "export_groups": {
+    "asn1": 41,
+    "LIBTASN1": 2
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libnettle",
+   "path": "usr/lib/libnettle.so.8.4",
+   "bytes": 263968,
+   "sha256": "d5fab4f5fffea91d13e618a5fefc2b985574e30de21f6c0ca5724e06e1f419f1",
+   "mode": "0o644",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 3132,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 3536,
+     "size": 3568,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 7104,
+     "size": 12432,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 19536,
+     "size": 11918,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 31454,
+     "size": 1036,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 32496,
+     "size": 84,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 32584,
+     "size": 64,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 32648,
+     "size": 10104,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 42752,
+     "size": 4536,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 47288,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 47312,
+     "size": 3056,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 50368,
+     "size": 116564,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 166932,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 166960,
+     "size": 64557,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 231520,
+     "size": 4036,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 235560,
+     "size": 17012,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 321192,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 321200,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 321208,
+     "size": 3984,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 325192,
+     "size": 560,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 325752,
+     "size": 1928,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 327680,
+     "size": 8,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 327688,
+     "size": 8,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 212,
+     "type": 3
+    }
+   ],
+   "soname": "libnettle.so.8",
+   "needed": [
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [
+    "libnettle.so.8",
+    "NETTLE_8",
+    "NETTLE_INTERNAL_8_4"
+   ],
+   "dynsym": {
+    "total": 518,
+    "named": 515,
+    "defined": 497,
+    "undef": 18,
+    "bind": {
+     "GLOBAL": 497
+    },
+    "type": {
+     "FUNC": 427,
+     "OBJECT": 70
+    },
+    "group_count": 2,
+    "groups_top": [
+     [
+      "nettle",
+      495
+     ],
+     [
+      "NETTLE",
+      2
+     ]
+    ]
+   },
+   "export_groups": {
+    "nettle": 495,
+    "NETTLE": 2
+   },
+   "version_strings": [],
+   "key_strings": []
+  },
+  {
+   "id": "libhogweed",
+   "path": "usr/lib/libhogweed.so.6.4",
+   "bytes": 288544,
+   "sha256": "0cc4a7db24400c02ad3185a1c8b620b3a9d20b4ed0c7101d126246b64718d4f4",
+   "mode": "0o644",
+   "elf": {
+    "e_type": 3,
+    "e_machine": 183,
+    "e_entry": 0,
+    "e_flags": 0,
+    "phnum": 6,
+    "shnum": 25
+   },
+   "sections": [
+    {
+     "name": ".hash",
+     "addr": 400,
+     "size": 2636,
+     "type": 5
+    },
+    {
+     "name": ".gnu.hash",
+     "addr": 3040,
+     "size": 2452,
+     "type": 1879048182
+    },
+    {
+     "name": ".dynsym",
+     "addr": 5496,
+     "size": 9456,
+     "type": 11
+    },
+    {
+     "name": ".dynstr",
+     "addr": 14952,
+     "size": 9070,
+     "type": 3
+    },
+    {
+     "name": ".gnu.version",
+     "addr": 24022,
+     "size": 788,
+     "type": 1879048191
+    },
+    {
+     "name": ".gnu.version_d",
+     "addr": 24816,
+     "size": 84,
+     "type": 1879048189
+    },
+    {
+     "name": ".gnu.version_r",
+     "addr": 24904,
+     "size": 96,
+     "type": 1879048190
+    },
+    {
+     "name": ".rela.dyn",
+     "addr": 25000,
+     "size": 6216,
+     "type": 4
+    },
+    {
+     "name": ".rela.plt",
+     "addr": 31216,
+     "size": 5760,
+     "type": 4
+    },
+    {
+     "name": ".init",
+     "addr": 36976,
+     "size": 24,
+     "type": 1
+    },
+    {
+     "name": ".plt",
+     "addr": 37008,
+     "size": 3872,
+     "type": 1
+    },
+    {
+     "name": ".text",
+     "addr": 40880,
+     "size": 71972,
+     "type": 1
+    },
+    {
+     "name": ".fini",
+     "addr": 112852,
+     "size": 20,
+     "type": 1
+    },
+    {
+     "name": ".rodata",
+     "addr": 112872,
+     "size": 149076,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame_hdr",
+     "addr": 261948,
+     "size": 2484,
+     "type": 1
+    },
+    {
+     "name": ".eh_frame",
+     "addr": 264432,
+     "size": 14120,
+     "type": 1
+    },
+    {
+     "name": ".init_array",
+     "addr": 346872,
+     "size": 8,
+     "type": 14
+    },
+    {
+     "name": ".fini_array",
+     "addr": 346880,
+     "size": 8,
+     "type": 15
+    },
+    {
+     "name": ".data.rel.ro",
+     "addr": 346888,
+     "size": 2672,
+     "type": 1
+    },
+    {
+     "name": ".dynamic",
+     "addr": 349560,
+     "size": 592,
+     "type": 6
+    },
+    {
+     "name": ".got",
+     "addr": 350152,
+     "size": 2104,
+     "type": 1
+    },
+    {
+     "name": ".data",
+     "addr": 352256,
+     "size": 8,
+     "type": 1
+    },
+    {
+     "name": ".bss",
+     "addr": 352264,
+     "size": 8,
+     "type": 8
+    },
+    {
+     "name": ".shstrtab",
+     "addr": 0,
+     "size": 212,
+     "type": 3
+    }
+   ],
+   "soname": "libhogweed.so.6",
+   "needed": [
+    "libnettle.so.8",
+    "libgmp.so.10",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+   ],
+   "rpath_present": false,
+   "runpath_present": false,
+   "dt_flags": null,
+   "dt_flags_1": 1,
+   "verneed": [
+    {
+     "file": "ld-linux-aarch64.so.1",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    },
+    {
+     "file": "libnettle.so.8",
+     "versions": [
+      "NETTLE_8"
+     ]
+    },
+    {
+     "file": "libc.so.6",
+     "versions": [
+      "GLIBC_2.17"
+     ]
+    }
+   ],
+   "verdef": [
+    "libhogweed.so.6",
+    "HOGWEED_6",
+    "HOGWEED_INTERNAL_6_4"
+   ],
+   "dynsym": {
+    "total": 394,
+    "named": 391,
+    "defined": 282,
+    "undef": 109,
+    "bind": {
+     "GLOBAL": 282
+    },
+    "type": {
+     "FUNC": 269,
+     "OBJECT": 13
+    },
+    "group_count": 2,
+    "groups_top": [
+     [
+      "nettle",
+      280
+     ],
+     [
+      "HOGWEED",
+      2
+     ]
+    ]
+   },
+   "export_groups": {
+    "nettle": 280,
+    "HOGWEED": 2
+   },
+   "version_strings": [],
+   "key_strings": []
+  }
+ ],
+ "lib_count": 25,
+ "snapshot": "SNAP-2026-12-15",
+ "tree": {
+  "all_files": 4035,
+  "elf_files": 1069,
+  "total_bytes": 2308723547
+ }
+}

@@ -1,0 +1,158 @@
+# L5-03 背单词 — .so 字符串证据（已脱敏：去构建路径、凭据仅留形态、sn 占位值脱敏）
+# 源: libjsapi_reciter.so + libbusiness_reciter.so (amr 包内 libs/arm64-orange/)
+
+## A. URLs / endpoints (libbusiness)
+371887	https://luna-nos.youdao.com/client/upload
+398211	http://ai-bookcenter.youdao.com/front/dictpen/teachbook/getGradeList?isCheckSign=false
+398298	http://ai-bookcenter.youdao.com/front/dictpen/recite/getAllTeachBookList?isCheckSign=false&onlineStatus=1&sn=<sn-literal>&product=dictpen
+398437	http://ai-bookcenter.youdao.com/front/dictpen/recite/getAllExamBookList?isCheckSign=false&onlineStatus=1&sn=<sn-literal>&product=dictpen
+399009	https://dict.youdao.com/monitor/api-monitor
+412710	https://dict.youdao.com/wordbook/dictpen/sync
+
+## B. SQL / schema (libbusiness)
+380668	DELETE FROM wordtag_table 
+380712	SELECT * FROM wordtag_table
+380829	DELETE FROM wordtag_temp_table 
+380861	UPDATE wordtag_table SET 
+381045	UPDATE wordbooktable SET 
+381339	SELECT * FROM wordtag_temp_table
+381451	SELECT word from %s
+382241	 ON CONFLICT(word,book_key) DO UPDATE SET paraphrase=excluded.paraphrase, paraphrase_type=excluded.paraphrase_type, phonetic=excluded.phonetic, example=excluded.example, update_time=excluded.update_time
+382444	INSERT INTO wordtag_table (word, paraphrase, paraphrase_type, phonetic, example, book_key, word_book_type, create_time, update_time, new_recite_status, new_correct_times, new_learn_time, super_memo_n, super_memo_interval, super_memo_time, super_memo_ef, new_review_time, new_remembered_time, new_wrong_times, new_recite_time, ext) VALUES (:word, :paraphrase, :paraphrase_type, :phonetic, :example, :book_key, :word_book_type, :create_time, :update_time, :new_recite_status, :new_correct_times, :new_learn_time, :super_memo_n, :super_memo_interval, :super_memo_time, :super_memo_ef, :new_review_time, :new_remembered_time, :new_wrong_times, :new_recite_time, :ext)
+383113	 ON CONFLICT(word) DO UPDATE SET paraphrase=excluded.paraphrase, paraphrase_type=excluded.paraphrase_type, phonetic=excluded.phonetic, example=excluded.example, update_time=excluded.update_time, is_new=excluded.is_new
+383331	INSERT INTO wordtag_temp_table (word, paraphrase, paraphrase_type, phonetic, example, book_key, word_book_type, create_time, update_time, new_recite_status, new_correct_times, new_learn_time, super_memo_n, super_memo_interval, super_memo_time, super_memo_ef, new_review_time, new_remembered_time, new_wrong_times, new_recite_time, is_new, ext) VALUES (:word, :paraphrase, :paraphrase_type, :phonetic, :example, :book_key, :word_book_type, :create_time, :update_time, :new_recite_status, :new_correct_times, :new_learn_time, :super_memo_n, :super_memo_interval, :super_memo_time, :super_memo_ef, :new_review_time, :new_remembered_time, :new_wrong_times, :new_recite_time, :is_new, :ext)
+386667	CREATE TABLE IF NOT EXISTS wordtag_temp_table (word TEXT ,paraphrase TEXT,paraphrase_type TEXT,phonetic TEXT,example TEXT,book_key TEXT,word_book_type INTEGER,create_time long,update_time long,new_recite_status INTEGER,new_correct_times INTEGER,new_learn_time INTEGER,super_memo_n INTEGER,super_memo_interval INTEGER,super_memo_time INTEGER,super_memo_ef double,new_review_time INTEGER,new_remembered_time INTEGER,new_wrong_times INTEGER,new_recite_time INTEGER,ext TEXT,is_new INTEGER,PRIMARY KEY(word));
+387760	CREATE TABLE IF NOT EXISTS wordbooktable (create_time INTEGER,online_status TINYINT,book_group_key TEXT,subject TEXT,book_key TEXT,book_cover_url TEXT,book_name TEXT,volume TEXT,update_time INTEGER,grade TEXT,book_full_name TEXT,introduction TEXT,completed_num INTEGER,uword_number INTEGER,wordbook_classify TEXT,word_book_type TINYINT,is_added TINYINT,is_created TINYINT,is_download TINYINT,is_default TINYINT,percent TEXT,book_url TEXT,consecutive_day INTEGER DEFAULT 0,mastered INTEGER DEFAULT 0,add_time INTEGER DEFAULT 0,unfinished INTEGER DEFAULT 0,review INTEGER DEFAULT 0,plan_num INTEGER DEFAULT 0,ext TEXT,PRIMARY KEY(book_key));
+388417	CREATE TABLE IF NOT EXISTS grade (str TEXT,msg TEXT,volume TEXT);
+388504	CREATE TABLE IF NOT EXISTS wordtag_table (word TEXT ,paraphrase TEXT,paraphrase_type INTEGER,phonetic TEXT,example TEXT,book_key TEXT,word_book_type INTEGER,create_time long,update_time long,new_recite_status INTEGER,new_correct_times INTEGER,new_learn_time INTEGER,super_memo_n INTEGER,super_memo_interval INTEGER,super_memo_time INTEGER,super_memo_ef double,new_review_time INTEGER,new_remembered_time INTEGER,new_wrong_times INTEGER,new_recite_time INTEGER,ext TEXT,PRIMARY KEY(word,book_key));
+389266	UPDATE wordbooktable SET is_download=:is_download,add_time=:add_time where book_key=:book_key
+389360	UPDATE wordbooktable SET is_created=:is_created where book_key=:book_key
+389433	DELETE FROM wordbooktable
+389532	DELETE FROM grade
+389550	INSERT INTO grade (str, msg, volume) VALUES (:str, :msg, :volume)
+389869	INSERT INTO wordbooktable (create_time, online_status, book_group_key, subject,book_key,book_cover_url,book_name,volume,update_time,grade,book_full_name,introduction,completed_num,uword_number, wordbook_classify,word_book_type,is_added,is_created,is_download,is_default,percent,book_url,consecutive_day,mastered,add_time,unfinished,review,plan_num,ext) VALUES (:create_time, :online_status, :book_group_key, :subject,:book_key,:book_cover_url,:book_name,:volume,:update_time,:grade,:book_full_name,:introduction,:completed_num,:uword_number,  :wordbook_classify,:word_book_type,:is_added,:is_created,:is_download,:is_default,:percent,:book_url,:consecutive_day,:mastered,:add_time,:unfinished,:review,:plan_num,:ext)
+390586	 ON CONFLICT(book_key) DO UPDATE SET book_group_key=excluded.book_group_key,subject=excluded.subject,book_cover_url=excluded.book_cover_url, book_name=excluded.book_name,volume=excluded.volume, update_time=excluded.update_time, grade=excluded.grade, book_full_name=excluded.book_full_name, introduction=excluded.introduction, uword_number=excluded.uword_number, wordbook_classify=excluded.wordbook_classify, book_url=excluded.book_url
+391046	SELECT * FROM wordbooktable
+391280	SELECT * FROM grade
+391392	SELECT book_key FROM wordbooktable
+391427	UPDATE wordbooktable SET plan_num=:plan_num where book_key=:book_key
+391496	UPDATE wordbooktable SET is_default=iif(
+391692	UPDATE wordbooktable SET %s , %s, %s , %s ,%s , %s , %s, %s , %s ,%s
+391882	CREATE TABLE IF NOT EXISTS 
+
+## C. DB / data file paths (libbusiness)
+378084	/userdisk/miniapp/data/mini_app/pkg/8001654057944134/data/
+378143	V2.dat
+389182	/userdisk/database/memwords.db
+400303	/userdisk/database/wordbook.db
+410074	dictpen-dict-ec.dat
+411091	dictpen-phonetic.dat
+411112	dictpen-blng-sentence.dat
+
+## D. feature flags / parameter names / appids (libbusiness)
+371874	USE_TEST_URL
+397775	translateOffline
+397917	product.appVersion.client
+397943	hardware-dictpen-dictsearch
+398004	appVersion
+398015	&client
+398029	&invalid
+398038	&keyfrom
+398047	&keyid
+398054	&mysticTime
+398066	&product
+398575	uploadReciterLog
+398599	YDPX5-1
+398607	YDPX5-2
+398615	YDPX5-3
+398631	almond
+398638	YDL011
+398645	YDL012
+398652	YDL013
+398659	YDP032
+398666	apollo
+398673	YDP038
+398736	orange
+398767	popcorn
+399131	syncInfo_%s
+
+## E. 疑似硬编码凭据形态登记（仅长度/字符集；值不抄录）
+372173	<redacted candidate len=32 字符集[A-Za-z0-9] hasdigit=False>
+397971	<redacted candidate len=32 字符集[A-Za-z0-9] hasdigit=True>
+401372	<redacted candidate len=28 字符集[A-Za-z0-9] hasdigit=True>
+401587	<redacted candidate len=45 字符集[A-Za-z0-9] hasdigit=True>
+
+## F. libjsapi 模块注册 / JS API 相关可读串
+18293	custom_init_jsapis
+18317	memwords_module_init_jsapis
+131956	reciter~~~~~~~~~~~~~~~~custom_init_jsapis
+131998	memWords
+132057	JSMemWordsProxy:asyncWordbooks:
+132091	JSMemWordsProxy:getPublisherList:
+132127	JSMemWordsProxy:getDownloadedWordBooks:
+132169	JSMemWordsProxy:getCreatedWordBooks:
+132208	JSMemWordsProxy:getCurDownloadBookKey:
+132249	JSMemWordsProxy::deleteAllWords
+132282	JSMemWordsProxy:startLearn, type: %s
+132321	JSMemWordsProxy:getLearnWords
+132538	JSMemWordsProxy:setIsGetIncWordCnt, param: %d
+132586	JSMemWordsProxy:getWordBooks:%s
+132620	JSMemWordsProxy:getPlanProcess:
+132654	JSMemWordsProxy:createPlan, bookKey: %s, num: %s, days: %s
+132715	JSMemWordsProxy:downloadWordBooks, bookKey: %s, url: %s, wordbookType: %d
+132842	JSMemWordsProxy:createWordBook, words: %s, bookName: %s, bookKey: %s
+132984	JSMemWordsProxy:getWordsFromWordTagTable, bookKey: %s
+133083	JSMemWordsProxy:setBookKey, bookKey: %s
+133178	JSMemWordsProxy:getLastUpdateTS, ext field value: %s
+133302	JSMemWordsProxy:handleLoadItemsFinished, jsonData: %s
+133433	JSMemWordsProxy:handleLoadIncItemsFinished, jsonData: %s
+133492	JSMemWordsProxy:switchWordBook, bookKey: %s
+133538	JSMemWordsProxy:delWordBookBy, bookKey: %s
+133583	JSMemWordsProxy:resetPlan
+133611	JSMemWordsProxy:savaTempWords, words: %s ::: %s
+133661	JSMemWordsProxy:getTempWords, words: %s
+133703	JSMemWordsProxy:createScanBook, words: %s, wordbookName: %s, bookKey: %s
+133778	JSMemWordsProxy:deleteWordByWord, word: %s
+133823	JSMemWordsProxy:getCurrentWordBookMastered, type: %s
+133878	JSMemWordsProxy:getCurrentWordBookWordNum, type: %s
+133932	JSMemWordsProxy:getCurrentWordBookReviewNum, type: %s
+133988	JSMemWordsProxy:getCurrentWordBookCompletedReviewNum, type: %s
+134053	JSMemWordsProxy:getCurrentWordBookCompletedWordNum, type: %s
+134116	JSMemWordsProxy:getCurrentWordBookUnShowWordlNum, type: %s
+134177	JSMemWordsProxy:translateOffline, word: %s
+134222	OnGCCollect
+134234	JSMemWordsProxy
+134256	"release"
+134268	release
+134284	MemWords
+135524	JSMemWordsProxy::onAsyncWordbooks: %s
+135564	JSMemWordsProxy:onGetPublisherList: %s
+135605	JSMemWordsProxy:onGetWordBooks: %s
+135642	JSMemWordsProxy:onGetPlanProcess: %s
+135681	JSMemWordsProxy:onCreatePlan: %s
+135716	JSMemWordsProxy:onGetDownloadedWordBooks: %s
+135763	JSMemWordsProxy:onGetCreatedWordBooks: %s
+135807	JSMemWordsProxy:onDownloadWordBooks: %s
+135849	JSMemWordsProxy:onGetCurDownloadBookKey: %s
+135895	JSMemWordsProxy:onGetWordsFromWordBook: %s
+135940	JSMemWordsProxy:onGetIncWordCntFromWordBook: %s
+135990	JSMemWordsProxy:onCreateWordBook: %s
+136029	JSMemWordsProxy:onSwitchWordBook: %s
+136068	JSMemWordsProxy:onDelWordBookBy: %s
+136106	JSMemWordsProxy:onResetPlan: %s
+136140	JSMemWordsProxy:onSavaTempWords: %s
+136178	JSMemWordsProxy:onGetTempWords: %s
+136215	JSMemWordsProxy:onCreateScanBook: %s
+136254	JSMemWordsProxy:onDeleteWordByWord: %s
+136295	JSMemWordsProxy:onDeleteAllWords: %s
+136334	JSMemWordsProxy:onStartLearn: %s
+136369	JSMemWordsProxy:onGetLearnWords: %s
+136407	JSMemWordsProxy:onGetCurrentWordBookMastered: %s
+136458	JSMemWordsProxy:onGetCurrentWordBookWordNum: %s
+136508	JSMemWordsProxy:onGetCurrentWordBookReviewNum: %s
+136560	JSMemWordsProxy:onGetCurrentWordBookCompletedReviewNum: %s
+136621	JSMemWordsProxy:onGetCurrentWordBookCompletedWordNum: %s
+136680	JSMemWordsProxy:onGetCurrentWordBookUnShowWordlNum: %s
+136737	JSMemWordsProxy:onIsNeedAsyncWordBookData: %s
+136785	JSMemWordsProxy:onGetWordsFromWordTagTable: %s
+136834	JSMemWordsProxy:onTranslateOffline:taskId: %s, key: %s, result: %s

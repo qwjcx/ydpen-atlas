@@ -1,0 +1,211 @@
+{
+  "bucket": "L7-02",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "L7-02 manifest v1",
+  "note": "E-<sha256[:12]> 指向 evidence/L7-02/ 下的公开脱敏加工产物；raw 输入为 Tier 0 私有物，仅登记哈希。",
+  "updated_at": "2026-12-15",
+  "artifacts": [
+    {
+      "alias": "L7-02#1",
+      "id": "E-3580954732b3",
+      "path": "evidence/L7-02/elf_business_core.txt",
+      "sha256": "3580954732b33c138155b307f47f079dab2f7f59ac0eb9238dcd8be24b19dba3",
+      "bytes": 61582,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "analyze_elf.py elf 输出：libyddal_business_core.so 的 ELF 头/节表/dynsym 命中符号（含 5 份 signParams 实例 VA+size）与签名字符串命中（含脱敏后的 ydsecret URI）。"
+    },
+    {
+      "alias": "L7-02#2",
+      "id": "E-9ac9488fc0d2",
+      "path": "evidence/L7-02/disasm_signparams.txt",
+      "sha256": "9ac9488fc0d2d66f63bbe7224397ee3707473310292617af6e8e9d41f134c7be",
+      "bytes": 12060,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "disasm_signparams.py 输出：capstone 5.0.7 对 5 份 signParams 模板实例的反汇编摘要（字面量顺序、getSNInfo/getTimestampWithMilliseconds/md5Hex/addParam 调用、= 与 & 立即数、md5Hex 第二参 w1=0）。"
+    },
+    {
+      "alias": "L7-02#3",
+      "id": "E-0f0bfd9d763e",
+      "path": "evidence/L7-02/pool_export_core.txt",
+      "sha256": "0f0bfd9d763ef59bb7ee5aab647ce0ac100adc329a0b68f7c74b0197b31ba5fc",
+      "bytes": 5446,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libjsapi_export_core.so .rodata 0xef8e0-0xefb60 字符串池：httpBridge 两组入参字段与 v3/POST 等邻接字面量（构建路径已替换为 <BUILD_PATH>）。"
+    },
+    {
+      "alias": "L7-02#4",
+      "id": "E-5a652b1af228",
+      "path": "evidence/L7-02/str_export_core.txt",
+      "sha256": "5a652b1af2280c27caa586c968a75fd11493c3a101ee9edb31e30a65681df55d",
+      "bytes": 4408,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libjsapi_export_core.so 按关键词筛选的字符串命中（httpBridge / 入参字段 / dictpen_keyid）。"
+    },
+    {
+      "alias": "L7-02#5",
+      "id": "E-2b7b5280a736",
+      "path": "evidence/L7-02/str_export_core_errors.txt",
+      "sha256": "2b7b5280a736c1d72f7e2a5298334c8378d4da904016bab2d729c983fadc66a8",
+      "bytes": 13756,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libjsapi_export_core.so 校验/错误类字符串筛选（含 appId should be string、method should be string 等）。"
+    },
+    {
+      "alias": "L7-02#6",
+      "id": "E-4f40396ed46b",
+      "path": "evidence/L7-02/str_xmly.txt",
+      "sha256": "4f40396ed46b4bfea9c3704db0a04f3cfceb3744c3857b4bd06c92c9b51472de",
+      "bytes": 17862,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libjsapi_xmly_*.so 按关键词筛选的字符串命中（OAuth 路由/Token 字段/签名器/错误日志/生产与测试基址）。"
+    },
+    {
+      "alias": "L7-02#7",
+      "id": "E-9147c49c412c",
+      "path": "evidence/L7-02/str_xmly_crypto.txt",
+      "sha256": "9147c49c412cffc094e0cca4f07af892a439f3e14977a590d8faa7b216e9aff3",
+      "bytes": 7086,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libjsapi_xmly_*.so 密码学相关符号/字符串（XmEncryptor_md5、MD5/SHA1/HMAC 例程名、computeMD5 等）。"
+    },
+    {
+      "alias": "L7-02#8",
+      "id": "E-ca7e8b9dc8d8",
+      "path": "evidence/L7-02/str_falcon.txt",
+      "sha256": "ca7e8b9dc8d876b95940694162e23df277901f410b770169835348d0d9336b0d",
+      "bytes": 18692,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "libfalcon.so 按关键词筛选的字符串命中（hmacsha256 模板、设备凭证字段、dynreg API、生产后缀/测试主机）。"
+    },
+    {
+      "alias": "L7-02#9",
+      "id": "E-053f9e565d28",
+      "path": "evidence/L7-02/hashes.txt",
+      "sha256": "053f9e565d28d98441656d8c7bc3fbde507ab7aad1f6dad46da932cfda53c5c1",
+      "bytes": 1304,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "四个输入 .so 的本地/设备 sha256 与大小对照（设备侧只读命令 sha256sum）。"
+    },
+    {
+      "alias": "L7-02#10",
+      "id": "E-d795d0e3aacc",
+      "path": "evidence/L7-02/analyze_elf.py",
+      "sha256": "d795d0e3aaccfd7fe673b0d4c5a4075176eb3cc43080028e27d2a976790801eb",
+      "bytes": 6583,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "纯标准库 ELF64 分析脚本（elf / str / range 三种模式，自带脱敏）。"
+    },
+    {
+      "alias": "L7-02#11",
+      "id": "E-b6e2861e38bd",
+      "path": "evidence/L7-02/disasm_signparams.py",
+      "sha256": "b6e2861e38bd62c10e4cdd2bb1a7c53a6ce10d8a3b57968aeeb12eb85d71546b",
+      "bytes": 6558,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "signParams 复核脚本（需 capstone 5.x；解析 .plt GOT 重定位映射导入调用）。"
+    },
+    {
+      "alias": "L7-02#12",
+      "id": "E-6ff709587147",
+      "path": "evidence/L7-02/notes.md",
+      "sha256": "6ff709587147736d2db4b024db67bd5c700b9e806290e75f3dd7f079a8b53e3d",
+      "bytes": 6820,
+      "replay": "replay",
+      "tags": [
+        "Tier1"
+      ],
+      "description": "证据说明：方法、命令、置信度、脱敏规则、未能复核项。"
+    },
+    {
+      "alias": "L7-02#13",
+      "id": "E-c316e9182039",
+      "path": "evidence/L7-02/build_manifest.py",
+      "sha256": "c316e9182039acc176ddde94bb9b468330e12d25a707f79ecd06f66d8338be3d",
+      "bytes": 4562,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "构建本桶 manifest 的脚本（G6 I-3 修复补登记）"
+    }
+  ],
+  "raw_inputs": [
+    {
+      "alias": "raw-business-core",
+      "path": "evidence/pilot/atlas_sample/E_libyddal_business_core.so",
+      "sha256": "c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983",
+      "bytes": 1716232,
+      "tier": "private-evidence",
+      "description": "主程序 DAL 业务核心（第三方固件片段，Tier 0，不入公开包）"
+    },
+    {
+      "alias": "raw-falcon",
+      "path": "libs/libfalcon.so",
+      "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+      "bytes": 10559696,
+      "tier": "private-evidence",
+      "description": "系统 UI 运行时库（Tier 0）"
+    },
+    {
+      "alias": "raw-export-core",
+      "path": "libs/libjsapi_export_core.so",
+      "sha256": "88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535",
+      "bytes": 1210280,
+      "tier": "private-evidence",
+      "description": "系统 JSAPI 核心库（Tier 0）"
+    },
+    {
+      "alias": "raw-xmly",
+      "path": "libs/apps/jsapi_dump/8080292001695606__libjsapi_xmly_arm64-orange_20250609_111742_1071317784.so",
+      "sha256": "5bff20d800c20e1a335eff23dcde46117e5edb4e828c6524728c90ecc2ef2a67",
+      "bytes": 1831448,
+      "tier": "private-evidence",
+      "description": "喜马拉雅小程序原生库（Tier 0）"
+    }
+  ]
+}

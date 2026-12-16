@@ -1,0 +1,259 @@
+{
+ "bucket": "L4-04",
+ "title": "jq模块（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "libfalcon.so",
+  "device_path": "/usr/lib/libfalcon.so",
+  "local_ref": "libs/libfalcon.so",
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "bytes": 10559696,
+  "in_repo": false,
+  "note": "第三方固件库，公开仓库不收录二进制本体"
+ },
+ "toolchain": {
+  "python": "3.14.6",
+  "capstone": "5.0.7"
+ },
+ "upstream": [
+  "evidence/L3-01/manifest.json",
+  "evidence/L3-01/dynsym_named.tsv",
+  "evidence/L3-01/jsapi_table.json"
+ ],
+ "entries": [
+  {
+   "id": "E-8fccb622bc53",
+   "sha256": "8fccb622bc53dd4c89b34f393baf0825c5686e621b782e90543fb1a774b6f2a2",
+   "path": "evidence/L4-04/README.md",
+   "bytes": 6908,
+   "description": "证据包说明：复现命令、文件用途、关键结论、局限",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-b9cf2eac4518",
+   "sha256": "b9cf2eac451818537ad2b8756c7bf669b9e8ccdf145acd6eb3707bd5c39f7a0d",
+   "path": "evidence/L4-04/analyze_jq.py",
+   "bytes": 16685,
+   "description": "主分析器：ELF/dynsym/字符串引用/BL 目标（capstone 5.0.7）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d6437d00a677",
+   "sha256": "d6437d00a67710ade3bffa5181ddc8e64786d196360e6ea8c43028e61ebc35f8",
+   "path": "evidence/L4-04/build_manifest.py",
+   "bytes": 3631,
+   "description": "生成本清单",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-68b231368a09",
+   "sha256": "68b231368a091bbceb903f711259aff4829fd82c024ec989e10ee70d2c115547",
+   "path": "evidence/L4-04/build_tables.py",
+   "bytes": 19454,
+   "description": "生成模块表/成员表/安全边界表/复算报告",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-43629e23ebfa",
+   "sha256": "43629e23ebfaa0ef6b33f0c3f931384846a6ece348c716509e0d0561156dffcc",
+   "path": "evidence/L4-04/find_callers.py",
+   "bytes": 2380,
+   "description": "BL/B 调用者扫描脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4e4250c494a8",
+   "sha256": "4e4250c494a863a5eb94015248d4636ed35741349eb217018797a5d9c88b952a",
+   "path": "evidence/L4-04/jq_callers.json",
+   "bytes": 550,
+   "description": "关键目标地址的直接 BL/B 调用者扫描结果（含 jq init 0 命中）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-f02be8776f3b",
+   "sha256": "f02be8776f3bae0a9c0185c7ee702dd7f09e9ea7c4a81e8da568524d83d155df",
+   "path": "evidence/L4-04/jq_calls.json",
+   "bytes": 219911,
+   "description": "jq 函数 BL 目标（地址+最近符号）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-e6dee88297f7",
+   "sha256": "e6dee88297f73da67f0f8c9e80d6d9713778067bc89ee827b7550b0539b4f636",
+   "path": "evidence/L4-04/jq_class_counts.tsv",
+   "bytes": 1204,
+   "description": "jq 模块证据",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-c5e67b7f458f",
+   "sha256": "c5e67b7f458fbe2975c0d4fa12e6d493d8a9c885ec3648ce2ae259fe16f3d62e",
+   "path": "evidence/L4-04/jq_elf_meta.json",
+   "bytes": 1293,
+   "description": "libfalcon ELF 摘要（sha256/size/jq 符号数/关键节）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-e1e9be2e6deb",
+   "sha256": "e1e9be2e6debdad73a6bad632cc12fabe57742d0c31b0f2539bf5926860b3e2a",
+   "path": "evidence/L4-04/jq_inline_strings.json",
+   "bytes": 3975,
+   "description": "MOVZ/MOVK 内联字符串（启发式）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-d8da288f9b39",
+   "sha256": "d8da288f9b392276d08729c291a47c407d334bcd7670e37fa999ede806e05813",
+   "path": "evidence/L4-04/jq_members.tsv",
+   "bytes": 7983,
+   "description": "成员级明细：JS 名/类型/注册 API/C++ 符号/地址",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-1bf5e06d5001",
+   "sha256": "1bf5e06d50018d08b6dd8c9c94dca8475b5910006c470af3b0f9d6e7b81b5ac0",
+   "path": "evidence/L4-04/jq_modules.tsv",
+   "bytes": 1971,
+   "description": "13 模块总表：导出入 shape/init/注册链/成员数/L3-01 对账",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-5ccbe783c0cb",
+   "sha256": "5ccbe783c0cb9c296eb26f722081df2f823606834072d8c0e5754634d0389fa9",
+   "path": "evidence/L4-04/jq_registration_events.json",
+   "bytes": 31354,
+   "description": "逐 init 的 JS 注册事件流",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-c6c904da340e",
+   "sha256": "c6c904da340e063766eb14adb509c0081faa676c5e3e518cbfc24269c36cc9a2",
+   "path": "evidence/L4-04/jq_registry_chain.json",
+   "bytes": 2716,
+   "description": "13 条模块注册链地址表",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-af5ccd7bdd11",
+   "sha256": "af5ccd7bdd11050f0ad72ee2569bb5fecd5f424b0adf407dde09ac736ce4685c",
+   "path": "evidence/L4-04/jq_security_boundaries.tsv",
+   "bytes": 5089,
+   "description": "能力与安全边界（沙箱调用、任意路径/命令/socket 等）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-7b5fcb0889b2",
+   "sha256": "7b5fcb0889b2edb1c8ab705652065fbc25f5df531e38195c699150c2f82eb4a6",
+   "path": "evidence/L4-04/jq_string_refs.json",
+   "bytes": 31320,
+   "description": "94 个 jq 函数的字符串引用",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-b172405d8406",
+   "sha256": "b172405d8406cd2fc9567329f12de7f223625a35df66d1e095524f43db29ec70",
+   "path": "evidence/L4-04/jq_symbols.tsv",
+   "bytes": 23874,
+   "description": "jq 命名空间 270 定义符号 + storage 局部体合成项",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-628e9f7e52ce",
+   "sha256": "628e9f7e52ce5155836224f77de6d64ed26080e199c8c4972f17da92a7cc31a3",
+   "path": "evidence/L4-04/jq_thunk_xrefs.json",
+   "bytes": 1485,
+   "description": "13 个 wrapper 的 ADRP+ADD 引用（均仅 register_jq_jsapi 自身）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-d9c109c2d051",
+   "sha256": "d9c109c2d05123981c72a951a52e4a67d37e2102252198893125c1d4cb0a8015",
+   "path": "evidence/L4-04/jq_verify_report.json",
+   "bytes": 2868,
+   "description": "复算与 L3-01 69 项对账报告、Proposal",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-2bdcc829046d",
+   "sha256": "2bdcc829046d305315b2be202bf906a083e5ece56fddd69f88cc0d11e60d4e14",
+   "path": "evidence/L4-04/jq_xrefs.json",
+   "bytes": 471,
+   "description": "关键目标地址的 ADRP+ADD 引用扫描结果",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-bdb02c30de54",
+   "sha256": "bdb02c30de54938dc76cb8632cc2f499bff73857a7848359b82da9438cc04fd3",
+   "path": "evidence/L4-04/plt_map.json",
+   "bytes": 490890,
+   "description": "PLT 桩→导入符号名映射（7067 条）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-679dc3b0fab6",
+   "sha256": "679dc3b0fab696a37404a4699f117006702270ca4defb51a35f74a75988d1c1d",
+   "path": "evidence/L4-04/probe_loadqjsmodule.py",
+   "bytes": 1664,
+   "description": "服务器只读复现脚本：libjsapi_proxy falcon::loadQJSModule 反汇编",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1ecd99e4aae5",
+   "sha256": "1ecd99e4aae56037dd9f7f6d08d7d3ab05c13d50f5888667e3a7339c191093d1",
+   "path": "evidence/L4-04/server_probe_notes.md",
+   "bytes": 2854,
+   "description": "服务器只读探测摘录（脱敏）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-28314f27539a",
+   "sha256": "28314f27539a904efaa657030e944e6bca3993974284e62f6710c30dd9f51b44",
+   "path": "evidence/L4-04/trace_registration.py",
+   "bytes": 7512,
+   "description": "逐 init 的 JS 注册事件流（atom + Set/SetAccessor/_SetPromise）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-01f38f5a1ac5",
+   "sha256": "01f38f5a1ac57cf616212613e327ab51f2c5b1e4afa0a08ec26e67f41c2f0758",
+   "path": "evidence/L4-04/trace_registry.py",
+   "bytes": 7077,
+   "description": "注册链追踪：register_jq_jsapi→wrapper→JS_NewCModule→cmod_init→jq::*_init",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-134f6b0c126d",
+   "sha256": "134f6b0c126d53ed985418822d780bbba694383720d5e943da1ab3536396f3fd",
+   "path": "evidence/L4-04/xref_scan.py",
+   "bytes": 3421,
+   "description": "ADRP/ADR+ADD 函数指针引用扫描脚本",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

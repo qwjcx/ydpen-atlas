@@ -1,0 +1,46 @@
+layer	group	count	members
+global_object	$falcon	2	launchApp; loadPage
+global_object	$_Falcon	1	initAppContext
+global_object	$getTopApp	1	$getTopApp()
+global_object	__NAVIGATOR	5	navToApp; navToPage; closePageById; closePageByName; closeApp
+global_object	__TIMER	6	setTimeout; setInterval; clearTimeout; clearInterval; requestAnimationFrame; cancelAnimationFrame
+global_object	__JSCANVAS	1	createCanvasContext
+global_object	__JSIMAGETAG	2	_createCanvasImageTag; src
+global_object	$am	13	getTopApp; moveToBack; hide; closeApp; hasWindowFocus; isAttachedToWindow; nativeWindowBootComplete; startAppNotShowPage; emitCancelTouchEvent; setTouchEventDisabledOnce; handleBackPressForJs; disableLeftSwipeBackForJs; caputrePictuer
+global_object	$input	3	KeyChannel.unhandledKey; KeyChannel.injectKey; KeyChannel.close
+global_object	$service	7	Service.hasProvider; Service.removeProvider; Service.hasConnection; Service.disconnect; Service.sendCommand; Service.sendMessage; Service.finish
+global_object	$service.Provider	5	isConnected; disconnect; connect; sendCommand; finish
+global_object	$service_provider	3	linkToPointAsProvider; sendCommand; unlinkDLink
+global_object	nvue	17	Vue.dump; Vue.getRegisteredModules; Vue.getModule; Vue.getRegisteredComponentTags; Vue.convertRichtextChildren; VComponent.setClassJson; VComponent.updateVNodeTree; VComponent.updateVNodeTreeRaw; VComponent.setParentVnode; VComponent.getRefResolved; VNode.dumpVNodeTree; DomModule.scrollToElement; DomModule.getComponentRect; $animation.transition; $bindingx.bind; $bindingx.unbind; $bindingx.unbindAll
+global_object	http	4	request; downloadFile; downloadFileNoCache; downloadAndUnzip
+global_object	storage	10	setStorage; getStorage; getStorageInfo; removeStorage; clearStorage; setGlobalStorage; getGlobalStorage; getGlobalStorageInfo; removeGlobalStorage; clearGlobalStorage
+global_object	globals	2	$set; broadcast
+global_object	pm	6	installPackage; removePackage; getInstalledPackages; getSecondInstalledPackages; getPackageInfo; getPackagesByCategory
+global_object	updater	5	getUpdateInfo; startDownload; installUpdate; markCacheExpired; isReady
+element:div	DivElmApi	0	
+element:text	TextElmApi	1	innerText (getter/setter)
+element:img	ImgElmApi	1	reload
+element:image	ImageElmApi	1	reload
+element:image-frame	ImgFrameElmApi	4	start; stop; resume; pause
+element:input	InputElmApi	8	appendText; popBack; commitComplete; commitText; inputMethod; getCursorPosition; setCursorPosition; unFocus
+element:textarea	TextareaElmApi	13	appendText; popBack; commitComplete; commitText; getValue; getCurrentLineValue; getCurrentLine; setCurrentLineValue; replaceValue; getCursorPosition; setCursorPosition; moveCursor; unFocus
+element:scroller	ScrollerElmApi	4	scrollLeft; scrollTop; resetLoadmore; cancelGesture
+element:slider	SliderElmApi	1	slideTo
+element:lottie	LottieElmApi	4	play; resume; pause; cancel
+element:surface	SurfaceElmApi	1	getSurface
+element:video	JQuick::gst::VideoElmApi	10	play; resume; pause; stop; seekto; setSrc; setRate; setAudioDeviceType; setVideoSurface; getRate
+element:base	BaseElmApi	5	ref; setStyle; disallowInterceptTouch; clearTouchTargets; focus
+canvas	JSCanvasContext	46	fill; stroke; fillRect; strokeRect; clearRect; beginPath; closePath; moveTo; lineTo; rect; quadraticCurveTo; bezierCurveTo; arc; arcTo; save; restore; clip; scale; rotate; translate; transform; setTransform; resetTransform; fillText; strokeText; measureText; drawImage; getImageData; createImageData; putImageData; createLinearGradient; createRadialGradient; fillStyle; strokeStyle; lineWidth; lineCap; lineJoin; miterLimit; setLineDash; lineDashOffset; font; textAlign; textBaseline; globalAlpha; globalCompositeOperation; addColorStop
+jq:fs	fs	14	readFile; readdir; stat; exists; mkdir; rm; statfs; Dirent.isBlockDevice; Dirent.isCharacterDevice; Dirent.isDirectory; Dirent.isFIFO; Dirent.isFile; Dirent.isSocket; Dirent.isSymbolicLink
+jq:path	path	1	join
+jq:zip	zip	1	ZipFile.extractall
+jq:sqlite3	sqlite3	14	Database.open; Database.close; Database.exec; Database.prepare; Statement.columnNameList; Statement.bindParameterList; Statement.bind; Statement.step; Statement.run; Statement.all; Statement.reset; Statement.clearBindings; Statement.finalize; Statement.path
+jq:util	util	1	setObjectBaseProto
+jq:http (jq)	http (jq)	3	request; download; postFormData
+jq:storage (jq)	storage (jq)	5	setStorage; getStorage; removeStorage; clearStorage; getStorageKeys
+jq:crypto	crypto	9	md5; sha256; base64Encode; base64Decode; Hash.update; Hash.digest; Hash.hexdigest; Hash.hashFile; Hash.updateFile
+jq:miniapp	miniapp	4	getAppDir; getAppid; getDataDir; getTopApp
+jq:wpa	wpa	3	doCommand; startWpaMonitorManager; stopWpaMonitorManager
+jq:network	network	1	getStatus
+jq:net	net	7	connect; close; send; localAddress; localPort; remoteAddress; remotePort
+jq:process	process	6	exec; ChildProcess.kill; ChildProcess.killed; ChildProcess.pid; ChildProcess.exitCode; ChildProcess.signalCode

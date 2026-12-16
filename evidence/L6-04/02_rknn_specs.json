@@ -1,0 +1,1824 @@
+[
+ {
+  "rel": "Fontsyd/model/cn_youxiaopi/am_dec_cn_youxiaopi_20240605_int8_256.rknn",
+  "bytes": 5137292,
+  "sha256": "3773fe76a0cce6eccfbda3a2a19555e815a528879af035c38e133e05ca4fc775",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5135872,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 636,
+  "tensors": [
+   {
+    "name": "extended_encoder_output",
+    "shape": [
+     1,
+     256,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "mel_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "melspec",
+    "shape": [
+     1,
+     40960
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "extended_encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "melspec": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_192.rknn",
+  "bytes": 5887911,
+  "sha256": "1513ec2fac874e69e9a7961ebc81bcc29b2ac84121503414d1a5e3091f6630f1",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5886208,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 660,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     192,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_512.rknn",
+  "bytes": 6659431,
+  "sha256": "6a143ba53765601ceafc44fc740f37a7ce6d3d7fbae3e5317e80810cedddfe88",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 6657728,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 660,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     512,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaopi/am_enc_cn_youxiaopi_20240605_int8_64.rknn",
+  "bytes": 5573411,
+  "sha256": "6e4e2ba5507374b95febf13fee91d5c95232497a4057f6466cac19ab51de50be",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5571712,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 664,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     64,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaopi/npu_voc140_cn_youxiaopi_24k_float16_20240605.rknn",
+  "bytes": 2341569,
+  "sha256": "35e4b2c96bee7beba33749d7adf09f8c2aee37acb03179e0108e8375d9b1f562",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 2340480,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 516,
+  "tensors": [
+   {
+    "name": "input",
+    "shape": [
+     1,
+     80,
+     1,
+     140
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "output",
+    "shape": [
+     1,
+     1,
+     1,
+     53760
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "input": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaoqin/am_dec_cn_youxiaoqin_20230208_int8_256.rknn",
+  "bytes": 5137292,
+  "sha256": "fd24d8ddd63aa218453b1befef94739ec50fa959fae602969d66d98acedbb70e",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5135872,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 632,
+  "tensors": [
+   {
+    "name": "extended_encoder_output",
+    "shape": [
+     1,
+     256,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "mel_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "melspec",
+    "shape": [
+     1,
+     40960
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "extended_encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "melspec": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_192.rknn",
+  "bytes": 5887911,
+  "sha256": "a9e98c44a2d3ad9722becc4c3702e55b2becf36147fab4381c44099097162a78",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5886208,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 664,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     192,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_512.rknn",
+  "bytes": 6659431,
+  "sha256": "4198d468a7eed57383982dcbcf0f4e498c4bba1731185dd3d962c2f73059cb8d",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 6657728,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 664,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     512,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaoqin/am_enc_cn_youxiaoqin_20230208_int8_64.rknn",
+  "bytes": 5573411,
+  "sha256": "305ae66f5f787dc6e061bd5332a1ca6765910704f2e5a1dbe139c9a2013af044",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5571712,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 672,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     64,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/cn_youxiaoqin/voc_cn_youxiaoqin_20220620_24k_fp16_2d.rknn",
+  "bytes": 2344705,
+  "sha256": "532c559702dc502015ce5bc71930ae8a8ba2089eaef1591803df654c294eefb3",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 2343616,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 552,
+  "tensors": [
+   {
+    "name": "input",
+    "shape": [
+     1,
+     80,
+     1,
+     140
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "output",
+    "shape": [
+     1,
+     1,
+     1,
+     53760
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "input": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaokai/am_dec_en_youxiaokai_20221117_int8_256.rknn",
+  "bytes": 4984907,
+  "sha256": "4aa0fb3b028f3e31f60aea32c5c3634ea11be74a788a6844cbaed9a797ca28c5",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 4983488,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 552,
+  "tensors": [
+   {
+    "name": "melspec",
+    "shape": [
+     1,
+     40960
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "melspec": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_192.rknn",
+  "bytes": 6346729,
+  "sha256": "b7331f6a1609cf382d78cb890795d0f529de2e0a6ae03d18de924645351205ea",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 6345024,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 572,
+  "tensors": [
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     192,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_512.rknn",
+  "bytes": 7998057,
+  "sha256": "23d7f8d5e5a899b16cd20fb5085fb857505eb3be68d2e2a35b920405a0416585",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 7996352,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 552,
+  "tensors": [
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     512,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaokai/am_enc_en_youxiaokai_20221117_int8_64.rknn",
+  "bytes": 5675813,
+  "sha256": "7d939b7f0caf56968fda299a10a83b2c75f71c4e3b1fed2f27a6a62369c8d981",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5674112,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 572,
+  "tensors": [
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     64,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaokai/voc_en_youxiaokai_20221117_24k_fp16_2d.rknn",
+  "bytes": 2343489,
+  "sha256": "2bac1a369d4c073f6c28efcdc969581d2c9fba768fb0f597fa490a37cd128f6b",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 2342400,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 516,
+  "tensors": [
+   {
+    "name": "input",
+    "shape": [
+     1,
+     80,
+     1,
+     140
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "output",
+    "shape": [
+     1,
+     1,
+     1,
+     53760
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "input": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaoke/am_dec_en_youxiaoke_20230104_int8_256.rknn",
+  "bytes": 5137356,
+  "sha256": "744bbddcedc4354e2ca262763f61572c63f3efe28de10e142eccdaf82cdca2f0",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5135936,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 636,
+  "tensors": [
+   {
+    "name": "extended_encoder_output",
+    "shape": [
+     1,
+     256,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "mel_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "melspec",
+    "shape": [
+     1,
+     40960
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "extended_encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "melspec": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_192.rknn",
+  "bytes": 5979143,
+  "sha256": "3dcc7aa73484e825352da6795e104f08264a466ca2b543e5c2ae785412b0e3ae",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5977152,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 748,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "spkid",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     192,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_512.rknn",
+  "bytes": 6758023,
+  "sha256": "77b757e77fb45e229b278c9ad60e7ce05ecc998e9fb14d44b114a3fe67640a24",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 6756032,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 732,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "spkid",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     512,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaoke/am_enc_en_youxiaoke_20230104_int8_64.rknn",
+  "bytes": 5659330,
+  "sha256": "d73ab3484ae439202abcc07ee3aea89934cf70d2e8777d5d44dd745a0043e832",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 5657344,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 688,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "spkid",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     64,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   },
+   "duration": {
+    "dtype": "float32",
+    "qtype": "asymmetric_quantized",
+    "qmethod": "layer"
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/en_youxiaoke/voc_en_youxiaoke_20220715_24k_fp16_2d.rknn",
+  "bytes": 2344705,
+  "sha256": "ce826ed7d9c2662f1d385dc672916f8351c563089227e02427a4639108b2781f",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 2343616,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 552,
+  "tensors": [
+   {
+    "name": "input",
+    "shape": [
+     1,
+     80,
+     1,
+     140
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "output",
+    "shape": [
+     1,
+     1,
+     1,
+     53760
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "input": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/jp_youxiaoying/am_dec_jp_1117_int8_256.rknn",
+  "bytes": 9263730,
+  "sha256": "9662da9843e325e0911aadeb30cfb67ab5b03fcb7104b74afb61253e83510450",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 9262336,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 596,
+  "tensors": [
+   {
+    "name": "extended_encoder_output",
+    "shape": [
+     1,
+     256,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "mel_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "melspec",
+    "shape": [
+     1,
+     40960
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "extended_encoder_output": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "melspec": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/jp_youxiaoying/am_enc_jp_1117_int8_192.rknn",
+  "bytes": 10538444,
+  "sha256": "31db47175c75cab45858036702945862f75f6a1fd9cb7024dce07887668c555f",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 10536768,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 540,
+  "tensors": [
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     192,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   },
+   "duration": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/jp_youxiaoying/am_enc_jp_1117_int8_512.rknn",
+  "bytes": 11030156,
+  "sha256": "becfe994413067eefea119831a68fcece0337c6587f5318b7a282fb56be4c415",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 11028480,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 588,
+  "tensors": [
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     512,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   },
+   "duration": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/jp_youxiaoying/am_enc_jp_1117_int8_64.rknn",
+  "bytes": 10326152,
+  "sha256": "1c1e6a6a8ca17be376f2820d1cb1beb6d093c1e58c3a408e6bd312d8a81ea04e",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   4
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 10324480,
+  "source_framework": "ONNX",
+  "compiler_version": "1.4.3b3",
+  "attrs_offset": 544,
+  "tensors": [
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     64,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   },
+   "duration": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/jp_youxiaoying/voc_jp_youxiaoying_20221117_24k_fp16_2d.rknn",
+  "bytes": 2341569,
+  "sha256": "4dac25c8e106028741b35cce1eee3e1f24c62baf367b6971d58d8bcdb533eef0",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 2340480,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 516,
+  "tensors": [
+   {
+    "name": "input",
+    "shape": [
+     1,
+     80,
+     1,
+     140
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "output",
+    "shape": [
+     1,
+     1,
+     1,
+     53760
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "input": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/ko_youxiaoshan/am_dec_ko_youxiaoshan_int8_256.rknn",
+  "bytes": 9263730,
+  "sha256": "022c5d5f56537101ba1619a3a16204575ee67267dce01485d8ae3bdfd482a45d",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 9262336,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 596,
+  "tensors": [
+   {
+    "name": "extended_encoder_output",
+    "shape": [
+     1,
+     256,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "mel_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "melspec",
+    "shape": [
+     1,
+     40960
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "extended_encoder_output": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "melspec": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_192.rknn",
+  "bytes": 10514189,
+  "sha256": "22455e3d06d996e536852ab155f03ac3ec574e4038a0228d91cc65cf03b0cb9c",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 10512512,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 648,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     192,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     192
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   },
+   "duration": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_512.rknn",
+  "bytes": 10931789,
+  "sha256": "049384dfef2fbac0c272a23292bca4dfd7f46db550d8249d350ee2f85cd69f31",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 10930112,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 656,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     512,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     512
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   },
+   "duration": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/ko_youxiaoshan/am_enc_ko_youxiaoshan_int8_64.rknn",
+  "bytes": 10351881,
+  "sha256": "7900e9a4feeb353bef3b7d9f6545246c6ff8667522a06ef3fe62dd9d63a9cc06",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 10350208,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 652,
+  "tensors": [
+   {
+    "name": "phoneme",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "int64",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "text_mask",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "bool",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "encoder_output",
+    "shape": [
+     1,
+     64,
+     256
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   },
+   {
+    "name": "duration",
+    "shape": [
+     1,
+     64
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "encoder_output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   },
+   "duration": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ },
+ {
+  "rel": "Fontsyd/model/ko_youxiaoshan/voc_ko_24k_fp16_2d.rknn",
+  "bytes": 2344705,
+  "sha256": "c2074b754d2cc78cebfde1b02b7b8496b34708f221eae9f06cb4752ec85a5c22",
+  "magic": "RKNN",
+  "u32_4_8": [
+   0,
+   5
+  ],
+  "u32_12_16": 0,
+  "u32_16_20": 2343616,
+  "source_framework": "ONNX",
+  "compiler_version": "1.5.1b18",
+  "attrs_offset": 552,
+  "tensors": [
+   {
+    "name": "input",
+    "shape": [
+     1,
+     80,
+     1,
+     140
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": false
+   },
+   {
+    "name": "output",
+    "shape": [
+     1,
+     1,
+     1,
+     53760
+    ],
+    "dtype": "float32",
+    "layout": "nchw",
+    "is_output": true
+   }
+  ],
+  "quant": {
+   "input": {
+    "dtype": "float32",
+    "qtype": null,
+    "qmethod": null
+   },
+   "output": {
+    "dtype": "float16",
+    "qtype": null,
+    "qmethod": null
+   }
+  }
+ }
+]

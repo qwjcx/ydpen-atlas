@@ -1,0 +1,488 @@
+========== hal-screen total strings 110 matched 19
+yd_hal_screen_module_new
+yd_hal_screen_module_destory
+__stack_chk_fail
+yd_screen_mgr.screen.status
+get_brightness: %d
+get_screen_state: SCREEN_ON
+get_screen_state: SCREEN_OFF
+set [0-100]:set screen brightness value
+get:get screen brightness
+on:set screen power on
+off:set screen power off
+switch:set screen power swithch
+state:get screen power state
+down:set screen brightness down
+restore:set screen brightness restore
+reset: reset screen state on
+keep: keep screen on 30s
+%s [Usage]:
+%s yd_hal_screen_module_new return NULL.
+========== screen_switch_nodrm total strings 85 matched 6
+ioctl
+use: screen_switch on/off
+/dev/fb0
+[PowerManager] fail to set screen on
+screen_switch.c
+ioctl@@GLIBC_2.17
+========== single_drm total strings 51 matched 11
+drmModeRmFB
+drmModeAddFB
+drmModeGetConnector
+drmModeFreeResources
+drmModeGetResources
+drmModeSetCrtc
+drmModeFreeConnector
+drmIoctl
+__stack_chk_fail
+libdrm.so.2
+/dev/dri/card0
+========== drmdevice total strings 92 matched 12
+drmFreeDevice
+drmFreeDevices
+drmGetDevices2
+drmGetDevice2
+__stack_chk_fail
+strerror
+libdrm.so.2
+--- Checking the number of DRM device available ---
+drmGetDevices2() has not found any devices (errno=%d)
+Failed to allocate memory for the drmDevicePtr array
+drmGetDevices2() returned an error %d
+Failed - %s (%d)
+========== input-event-handle total strings 75 matched 19
+local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+line1=`cat ${def_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+line2=`cat ${def_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+line3=`cat ${def_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+local screen_down_time=`expr $1 - 30`
+local screen_off_time=$1
+if [ "$screen_off_time" != "${real_bright_time}" ];then
+logger -t [DictPenAction] -p user.info "screen_down_time:"${screen_down_time}
+logger -t [DictPenAction] -p user.info "screen_off_time:"${screen_off_time}
+sys_config bright_time ${screen_off_time}
+line=`cat ${tmp_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+contents=`cat ${tmp_config} | grep "hal-screen down" | awk -F= '{print $2}'`
+contents=${screen_down_time}"s ="${contents}
+line=`cat ${tmp_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+contents=`cat ${tmp_config} | grep "hal-screen off" | awk -F= '{print $2}'`
+contents=${screen_off_time}"s ="${contents}
+line=`cat ${tmp_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+contents=`cat ${tmp_config} | grep "system_power_off" | awk -F= '{print $2}'`
+========== hynitron_touch.ko total strings 1955 matched 464
+hyn_remove
+hyn_read_touchdata
+hyn_resume
+hyn_release_all_finger
+hyn_update_firmware_init
+hyn_input_dev_int
+hyn_irq_registration
+hynitron,hyn_ts
+hyn_suspend
+hyn_ts_data_init
+hyn_platform_data_init
+hyn_parse_dt
+hyn_probe
+hyn_gpio_configure
+hynitron_driver_init
+hynitron_driver_exit
+hyn_ts
+hyn_i2c_read
+hyn_i2c_write
+hyn_i2c_write_bytes
+hyn_i2c_read_bytes
+hyn_esd_buf_show
+hyn_esd_store
+hyn_esd_show
+hyn_esd_poweron_ic
+hyn_create_esd_sysfs
+hyn_esd_switch
+hyn_esd_suspend
+hyn_esd_resume
+hyn_esd_get_status
+hyn_init_esd_protect
+hyn_esd_init
+hyn_esd_exit
+hyn_exc_cmdpack
+hynitron_wait_event_wait
+hynitron_touch_setmode
+hynitron_proc_write_foobar
+hynitron_proc_read_foobar
+hynitron_proc_fs_init
+hyn_check_diff
+hyn_checkbuf_show
+hyn_tprwreg_show
+hyn_create_sysfs
+hyn_find_fw_idx
+hyn_firmware_info
+hyn_boot_update_fw
+hyn_detect_bootloader
+3[HYN]%s: Enter
+3[HYN]%s: Exit(%d)
+3[HYN]cst8xx_touch_report start
+3[HYN][Error][B]Read touchdata failed, ret: %d
+3[HYN][B]Key(%d, %d) DOWN!
+3[HYN][B]Key(%d, %d) UP!
+3[HYN][B]P%d(%4d,%4d)[tm:%d] DOWN!
+3[HYN][B]P%d UP!
+3[HYN][Error]  hyn_esd_i2c_lock_flag is running .
+3[HYN][Error]  fw_updating is running .
+3[HYN][Error]  iic read touch point data failed.
+3[HYN][Error]  buf[6] != 0xAB data is not valid..
+3[HYN][Error]  buf[0]=0xAB,data is not valid..
+3[HYN][Error] cst3xx hyn send read touch info ending failed.
+3[HYN][Info] cst3xx error Point x:%d, y:%d, id:%d, sw:%d, press:%d. 
+3[HYN][Info] cst3xx key down code:%d,key id:%d. 
+3[HYN][Info] cst3xx key up code:%d,key id:%d. 
+3[HYN][Info] cst3xx key down x:%d,y id:%d. 
+3[HYN][Info] cst3xx key up. 
+3[HYN][Error]  send read touch info ending failed.
+3[HYN][Error]hyn_firmware_info failed.
+3[HYN]config [hyn] hyn_ts_data->config_chip_type = %d
+3[HYN]config [hyn] scan_id = %d
+3[HYN][Error]hyn_boot_update_fw failed.
+3[HYN][Error]chip type error,please check firmware.
+3[HYN][Error]Failed to allocate memory for input device
+3[HYN][Info]set key capabilities
+3[HYN][Error]Input device registration failed
+hyn_wq
+3[HYN][Error]create hyn workqueue fail
+3[HYN][Info]irq in ts_data:%d irq in client:%d
+3[HYN][Info]IRQs are inconsistent, please check <interrupts> & <hynitron,irq-gpio> in DTS
+Hynitron Touch Int
+3[HYN][Info]IRQ request succussfully, irq=%d ,trigger_rising:%d .
+3[HYN][Error]request_irq IRQ LINE NOT AVAILABLE!.
+3[HYN][Error]Can not find touch eint device node!
+3[HYN][Error]hyn_enter_deep_sleep
+3[HYN][Error]Set TP to sleep mode mutcap
+3[HYN][Error]Set TP to sleep mode fail, ret=%d!
+3[HYN][Error]Set TP to sleep mode selfcap
+3[HYN]config [hyn] scan_id = %d,config_chip_type:0x%x.
+3[HYN]client addr is different,now use default addr,please confirm. client->addr=0x%x, default iic addr=0x%x.
+3[HYN]config_chip_type:0x%x,main_addr:0x%x,x_overturn=%d,y_overturn=%d,xy_exchange=%d,.
+3[HYN][Error]allocate memory for platform_data fail
+3[HYN][Error]DTS Unable to find matchv device.
+hynitron,display-coords
+3[HYN][Error]invalid:%s, size:%d
+3[HYN][Error]Unable to read %s, please check dts
+3[HYN][Info]display x(%d ) y(%d )
+hynitron,have-key
+hynitron,pwr-gpio
+3[HYN][Error]DTS Unable to get display-coords
+hynitron,key-number
+3[HYN][Error]Key number undefined!
+hynitron,key-code
+3[HYN][Error]Key code undefined!
+hynitron,key-x-coord
+3[HYN][Error]Key X Coords undefined!
+hynitron,key-y-coord
+3[HYN][Error]Key Y Coords undefined!
+3[HYN]KEY Number:%d, key_x_coords:%d, key_y_coords:%d, key_code:%d.
+3[HYN][Error]DTS Unable to get pwr_gpio
+hynitron,reset-gpio
+3[HYN][Error]DTS Unable to get reset_gpio
+hynitron,irq-gpio
+3[HYN][Error]DTS Unable to get irq_gpio
+hynitron,max-touch-number
+3[HYN][Error]DTS Unable to get max-touch-number, please check dts
+power
+3[HYN]DTS max touch number:%d, irq gpio:%d, reset gpio:%d
+3[HYN][Error]device-tree parse fail.
+3[HYN][Error]I2C not supported
+3[HYN][Error]allocate memory for ts_data fail
+3[HYN][Error]hyn_platform_data_init fail,please check DTS.
+hyn_irq_gpio
+3[HYN][Error][GPIO]irq gpio request failed
+3[HYN][Error][GPIO]set_direction for irq gpio failed
+hyn_pwr_gpio
+3[HYN][Error][GPIO]pwr gpio request failed
+3[HYN][Error][GPIO]set_direction for pwr gpio failed
+hyn_reset_gpio
+3[HYN][Error][GPIO]reset gpio request failed
+3[HYN][Error][GPIO]set_direction for reset gpio failed
+&hyn_ts_data->hyn_pm_lock
+3[HYN][Error]hyn_gpio_configure fail
+3[HYN][Error]hyn_firmware_info failed,start check boot.
+3[HYN][Error]Touch Probe : detect hynitron ic type fail...
+3[HYN][Info]hyn_firmware_info success.
+3[HYN][Error]Touch Probe : hyn_input_dev_int  fail...
+3[HYN][Error]Touch Probe : hyn_irq_init  fail...
+3[HYN][Error]Touch Probe : hyn_update_firmware_init  fail...
+3[HYN]Touch Panel Device Probe %s!
+touchscreen
+Hynitron TouchScreen Rockchip Driver V2.1 20201222
+3[HYN][Info]Driver version: %s
+3[HYN][Error]Hynitron touch screen driver init failed!
+tp_suspend
+3[HYN][Error][IIC][%s]i2c_client==NULL!
+3[HYN][Error]i2c_master_send error
+3[HYN][Error]i2c_master_recv i2c read error.
+3[HYN][Error]%s i2c write error.
+3[HYN][Error]f%s: i2c read error.
+ESD running: 0x%x
+ESD pre_counter:0x%x
+ESD cur_counter:0x%x
+ESD work_cycle:0x%x
+3[HYN][Info][ESD]enable ESD
+3[HYN][Info][ESD]disable ESD
+ESD Mode: %d,ESD running = %d
+3[HYN]Esd protector hyn_esd_mode is disable !
+3[HYN]Esd protector work_mode is false !
+3[HYN]Esd protector hyn_esd_running is not running!
+3[HYN][Error]hyn_esd_check_func iic read check_sum error.
+3[HYN][Error]hyn_esd_check_func iic error
+3[HYN][Error]hyn_esd_check_func hyn_esd_cur_counter is :0x%x. hyn_esd_pre_counter is:0x%x.------
+3[HYN][Error]hyn_esd_check_func reset.
+3[HYN] Esd protector suspended!
+3[HYN][Error]hyn_esd_check_func iic read esd data error,please check firmware,driver and hardware.
+3[HYN][Error][GESTURE]hyn_gesture_mode_group(sysfs) create failed!
+3[HYN] Esd protector started!
+3[HYN]  Esd protector stopped!
+3[HYN][Error] esd check sum error.
+3[HYN] Clock ticks for an esd cycle: %d
+&hyn_ts_data->hyn_esd_lock
+3[HYN][Error] hyn_esd_get_status failed!
+hyn_esd_workqueue
+3[HYN][Error] hyn_esd_workqueue failed!
+hyn_esd_buf
+hyn_esd_mode
+3[HYN][Info]hyntpfactory_show enter.
+3[HYN][Info]in cmdpack retry_times = %d retry_delay = %d cmd = %d
+3[HYN][Info]cur_pos= %d g_cmdlen = %d 
+3[HYN][Info] cmd_type = 0x%x datalen = %d
+3[HYN][Info] compare len = %d
+3[HYN][Info] cp %d = %d
+3[HYN][Info]run_state = %d
+3[HYN][Info]update cur_pos= %d 
+3[HYN][Info]cur_pos >= g_cmdlen
+3[HYN][Info]retry---
+3[HYN][Info]in cmdpack g_cmdret = %d 
+3[HYN][Info]hyntpfactory_store enter.
+3[HYN][Info]hyn_fwupdate_store enter.
+get tp fw version fail!
+3[HYN][Info]hynitron_read_fw_file enter.
+3[HYN][Info]hynitron_open_fw_file:filp_open error.
+3[HYN][Info]Open bin file faild.path:%s.
+3[HYN][Info]kernel_read success.ret:%d.
+3[HYN][Info]kernel_read fail.ret:%d.
+3[HYN][Info]kernel_read done.
+3[HYN][Info]hyn_fwupgradeapp_store enter.
+3[HYN][Info]fwname:%s.length:%d.
+3[HYN][Error]hyn_ts_data->fw_length error:%d.
+3[HYN][Info]hyn_fwupgradeapp_store GFP_KERNEL memory fail.
+3[HYN][Info]hynitron_read_fw_file fail.
+3[HYN][Info]hynitron_apk_fw_dowmload enter.
+3[HYN][Info]hyn_fwupgradeapp_store exit.
+3[HYN][Info]hynitron_wake_up_wait exit********hyn_ts_data->hyn_irq_flag:%d. 
+3[HYN][Error] cst3xx Write command normal mode failed.error:%d.
+3[HYN][Info]client is null.
+3[HYN][Info]config length:%d.
+3[HYN][Info]hynitron_touch_setmode fail.
+3[HYN][Info]thread is running
+3[HYN][Info]cmd[0] error:%d.
+3[HYN][Info]copy data from user space failed.
+3[HYN][Info]hynitron_proc_write_foobar*********cmd:%d*****%d******len:%d .
+3[HYN][Info]hynitron_proc_read_foobar********CMDIndex:%d. 
+3[HYN]hyn_factory_touch_test,data_len=%d,sensor_tx=%d,sensor_rx=%d.
+3[HYN][Info]zalloc GFP_KERNEL memory fail.
+Hynitron MUTCAP touchscreen driver 1.0.
+3[HYN][Info]  cst3xx_proc_read_foobar:g_cst3xx_tx:%d,g_cst3xx_rx:%d.
+3[HYN][Error] cst3xx Write command raw/diff mode failed.error:%d.
+3[HYN][Info] cst3xx Read wait_event interrupt
+3[HYN][Error] cst3xx Write command1 fail
+3[HYN][Error] cst3xx Write command2 fail
+3[HYN][Info] sizeof(rawdata_type) = %d
+3[HYN][Info]resize buf
+3[HYN][Error] cst3xx Write command3 fail
+3[HYN][Error] cst3xx Write command fail
+3[HYN][Error]clear irq flag Faile!!
+Hynitron SELCAP touchscreen driver 1.0.
+3[HYN][Info]hynitron_proc_read_foobar hyn_i2c_read fail. 
+3[HYN][Info]Write command raw/diff mode failed.error:%d.
+3[HYN][Info]Read raw/diff data failed.error:%d.
+3[HYN][Info]run_cmd_thread is running
+3[HYN][Info]run_cmd_thread cmdpac exc pass!
+3[HYN][Info]run_cmd_thread cmdpac exc fail!
+3[HYN][Info]copy len = %d
+3[HYN][Info] input character:%ld.
+3[HYN][Info]register(0x%x).
+3[HYN][Info]hyn_irq_disable enter.
+3[HYN][Info]hyn_irq_enable enter.
+3[HYN][Info]hyn_reset_proc enter.
+3[HYN][Info]hyn_boot_update_fw enter.
+3[HYN][Info]register(0x%02x).
+3[HYN][Info]set work_mode(0x%02x).
+3[HYN][Info]proc_mkdir HYNITRON_PROC_DIR_NAME failed.
+3[HYN][Info]proc_mkdir HYNITRON_PROC_DIR_NAME_2 failed.
+3[HYN][Info]proc_create_data HYNITRON_PROC_FILE_NAME failed.
+3[HYN][Info]proc_create_data HYNITRON_PROC_FILE_NAME_2 failed.
+hyn-debug-thread
+/sdcard/hyn_log.txt
+hyn log filp_open file error.
+/sdcard/hyn_noise_log.txt
+hyn_tprwreg_show:write debug info command fail.
+%s : ret = %d. hyn_tpfwver_show:write debug info command fail.
+hyn_tprwreg_show:Read version resgister fail.
+%s : ret = %d. hyn_tprwreg_show:Read version resgister fail.
+hyn_tprwreg_show:write normal mode fail.
+%s : ret = %d. hyn_tprwreg_show:write normal mode fail.
+hynitron_debug
+3[HYN][Info]hynitron_debug sys node create error.
+3[HYN][Info]%s() - ERROR: sysfs_create_group() failed.
+3[HYN][Info]%s() - sysfs_create_group() succeeded.
+hyncheckbuf
+hyntpfactorytest
+hynfwupgradeapp
+hyntprwreg
+hynfwupdate
+hyntpfwver
+3[HYN][Info]hyn_find_fw_idx check_project_id:%d,chip_ic_type :0x%x,chip_ic_project_id:0x%x,config_chip_type :0x%x.
+3[HYN][Error]calculated checksum error:0x%x not equal 0x%x.
+3[HYN][Info]the updating firmware:project_id:0x%04x,ic type:0x%04x,fw_version:0x%x,checksum:0x%x
+3[HYN][Error]chip ic have no firmware,start update config firmware.
+3[HYN][Error]chip_ic_type:0x%04x,chip_ic_project_id:0x%04x,not match.
+3[HYN][Error]fw version(%d), ic version(%d).
+3[HYN][Error]fw checksum(0x%x), ic checksum(0x%x).
+3[HYN][Info]the chip chip_ic_checkcode:0x%x.
+3[HYN][Error]cst3xx_firmware_info read error .
+3[HYN][Info]chip_ic_type :0x%x, chip_ic_project_id:0x%x
+3[HYN][Info]chip_ic_fw_version:0x%x, chip_ic_checksum:0x%x
+3[HYN][Error] the chip ic don't have firmware. 
+3[HYN][Info]chip_ic_module_id:0x%x.
+f%s: i2c read error.
+3[HYN][Info]
+hyn fwversion: %x
+hyn chipversion: %x
+hyn update_fw_flag: %x
+3[HYN][Error]hyn ic have no firmware,update default firmware.
+3[HYN][Info]hyn_find_match chip type,fw_idx: proj_id:%d.
+3[HYN][Error]hyn not find config chip type firmware,please check config chip type or firmware.
+3[HYN][Info]update default TP firmware data for apk update.(%s)!
+3[HYN][Info]please chekc hynitron_fw_grp fw config!
+3[HYN][Info]find default TP firmware(%s)!
+3[HYN][Info]hyn_find_fw_idx: proj_id:%d.
+3[HYN][Error]not find matched TP firmware,please check chip type and chip project id. !
+3[HYN][Info]find matched TP firmware(%s)!
+3[HYN][Error]hyn_ts_data->p_hynitron_upgrade_firmware is NULL .
+3[HYN][Error] update_judge fail,no need to update firmware.
+3[HYN][Info]----------upgrade cst3xx begain------------
+3[HYN][Error]into program mode failed.
+3[HYN][Error]write program data into cstxxx failed.
+3[HYN][Info] the updated ic checksum is :0x%x. the updating firmware checksum is:0x%x------
+3[HYN][Error]hyn check sum error.
+3[HYN][Info]hyn No checksum.
+3[HYN][Error]after write program cst3xx_check_checksum failed.
+3[HYN][Info] hyn----------cst3xx_update_firmware  end------------
+3[HYN][Error]update firmware failed,fw_updating:%d .
+3[HYN][Error] after update read version and checksum fail.
+3[HYN] bootloader mode client->addr:0x%x.
+3[HYN][HYN]receive 0x55 success.
+3[HYN][HYN]Send cmd 0xD110 failed. 
+3[HYN][Error]cst6xx_bootloader_enter error,please check VCC/RST/SDA/SCL and chip type.
+3[HYN]cst6xx_bootloader_enter detect success,buf[0]=0x%x.
+3[HYN][Error]cst3xx_bootloader_enter error,please check VCC/RST/SDA/SCL and chip type.
+3[HYN]cst3xx_bootloader_enter detect success,buf[0]=%d.
+3[HYN][Error]cst1xx_bootloader_enter error,please check VCC/RST/SDA/SCL and chip type.
+3[HYN]cst1xx_bootloader_enter detect success,buf[0]=%d.
+3[HYN][Error]cst32xx_bootloader_enter error,please check VCC/RST/SDA/SCL and chip type.
+3[HYN]cst32xx_bootloader_enter detect success,buf[0]=%d.
+3[HYN]cst32xx_bootloader_enter detect 0xA8,buf[0]=%d.
+3[HYN]cst8xx_bootloader_enter detect success,cmd[0]=%d.
+3[HYN][Error]cst644K_bootloader_enter error,please check VCC/RST/SDA/SCL and chip type.
+3[HYN]cst644K_bootloader_enter detect success,buf[0]=0x%x.
+3[HYN]exit bootloader mode,client->addr:0x%x.
+3[HYN][Error]cst92xx_bootloader_enter error,please check VCC/RST/SDA/SCL and chip type.
+3[HYN]cst92xx_bootloader_enter detect success,buf[0]=0x%x,buf[1]=0x%x.
+capacitive_hynitron_cst0xx_update
+capacitive_hynitron_cst2xxse_update
+capacitive_hynitron_cst1xxse_update
+capacitive_hynitron_cst3xx_update
+capacitive_hynitron_cst3240_update
+capacitive_hynitron_cst6xx_update
+capacitive_hynitron_cst3xxse_update
+capacitive_hynitron_cst8xx_update
+capacitive_hynitron_cst9xx_update
+capacitive_hynitron_cst92xx_update
+description=Hynitron Touchscreen Driver
+author=Hynitron Driver Team
+alias=i2c:hyn_ts
+alias=of:N*T*Chynitron,hyn_tsC*
+alias=of:N*T*Chynitron,hyn_ts
+name=hynitron_touch
+hynitron_touch
+hynitron_touch.mod.c
+hynitron_core.c
+gpio_direction_output
+cst3xx_touch_up
+hyn_detect
+debug_suspend_get
+hyn_eint_interrupt_handler
+cst3xx_touch_down
+cst8xx_touch_report.part.0
+cst8xx_touch_report
+cst3xx_touch_report
+hynitron_ts_resume
+hynitron_ts_suspend
+debug_suspend_set
+hyn_dt_match
+hyn_tpd_id
+hynitron_ts_pm_ops
+hyn_tp_suspend_attribute
+hynitron_i2c_driver
+g_hyn_ts_data
+hynitron_i2c.c
+hynitron_esd_check.c
+hyn_esd_buf_store
+hyn_esd_check_func
+hyn_esd_group
+hyn_esd_mode_attrs
+dev_attr_hyn_esd_mode
+dev_attr_hyn_esd_buf
+hynitron_tool_debug.c
+hyn_tpfwver_store
+hyn_fwupdate_show
+hyntpfactorytest_show
+hyntpfactorytest_store
+hyn_fwupdate_store
+hyn_tpfwver_show
+hyn_fwupgradeapp_show
+hyn_checkbuf_store
+hynitron_read_fw_file.constprop.0
+hyn_fwupgradeapp_store
+hyn_tprwreg_store
+hyn_attribute_group
+hyn_attributes
+dev_attr_hyntpfwver
+dev_attr_hynfwupdate
+dev_attr_hyntprwreg
+dev_attr_hynfwupgradeapp
+dev_attr_hyntpfactorytest
+dev_attr_hyncheckbuf
+hynitron_update_firmware.c
+hynitron_gesture.c
+hynitron_proximity.c
+hyn_i2c_write_byte
+hynitron_proc_fs_exit
+gpiod_to_irq
+hynitron_wake_up_wait
+gpio_free
+of_get_named_gpio_flags
+hyn_reset_proc
+__stack_chk_fail
+hyn_reset_watchdog_proc
+hynitron_chip_type_grp
+hynitron_fw_grp
+__mod_of__hyn_dt_match_device_table
+hyn_release_sysfs
+__mod_i2c__hyn_tpd_id_device_table
+gpiod_direction_output_raw
+gpiod_direction_input
+hyn_i2c_read_byte
+hyn_irq_enable
+hyn_irq_disable
+hyn_enter_deep_sleep
+hyn_save_log
+hyn_save_noise_log
+gpio_to_desc
+gpio_request
+hyn_irq_init

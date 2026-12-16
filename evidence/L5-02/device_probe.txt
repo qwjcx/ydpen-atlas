@@ -1,0 +1,55 @@
+# L5-02 设备只读探针（recorded，2026-12-16 快照期）
+# 方式：本地脚本经 stdin 送入 ssh（只读；未改设备）：ssh -i <key> -p 2222 root@<pen-ip> "sh -s" < probe.sh
+# 本机绝对路径与设备地址已脱敏；日志中的设备主机名已掩码
+
+== 1. 包目录存在性 ==
+drwxr-xr-x 4 root root 4096 Jun  2  2026 /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931
+（候选 /userdata/... 路径不存在；实际安装根在 /userdisk/secondary/miniapp/data/mini_app/pkg/<appid>/）
+
+== 2. miniapp 进程与映射 ==
+ps: 222 root 5:40 /usr/bin/miniapp
+/proc/222/maps 中含 mediaplayer 的行数 = 12
+映射文件：
+  /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/b/libs/libbusiness_mediaplayer_561825485.so
+  /userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931/b/libs/libjsapi_mediaplayer_561825485.so
+（两 .so 同时存在 r-xp 段 = 已被 miniapp 动态装载并映射；maps 另有 libfalcon.so、libquickjs.so）
+
+== 3. 已安装树 ==
+P=/userdisk/secondary/miniapp/data/mini_app/pkg/8001650599023931
+$P/b    : 388 文件, du 12908 KB
+$P/data : 3 文件, du 52 KB
+  data/database/media_player.db
+  data/resource/mediaplayer/resume/info.json
+  data/resource/mediaplayer/from_app/<base64>/<base64>.lrc   （文件名已 base64 化，不抄原值）
+b/libs  : libbusiness_mediaplayer_561825485.so  1042936 B  md5 aac63f5fb9d3a14f553736b70c058174
+          libjsapi_mediaplayer_561825485.so     711376 B  md5 b086bd44820f56b460bf5bcefa66cbaa
+b/services: mediaPlayerService.js.bin 50613 B
+b 关键文件 md5：
+  manifest.json                 226e3461dc46cd243656a94cd9563299
+  index.js.bin                  205ad9c3156d4064da4b7a5f6c3ec222
+  app.js.bin                    0403bea0d0e52c57e9d1b58d94082fee
+  services/mediaPlayerService.js.bin bfad2d41fa80aaa96030fb8952966746
+
+== 4. 已安装 manifest（head 片段） ==
+appName=播放器  version=2.8.11  appid=8001650599023931
+quickjs={"version":"20200705","bigNum":false}
+meta={"otaVersion":"4.8.6"}
+props 与快照包 2.8.10 完全一致（supportUnInstall=false, addDesktop 13 键全 false, supportCleanUp=true, cleanUpThreshold=200, forbidGoHomeButtonClickBack=true）
+
+== 5. 运行日志摘录（/userdata/applog，2026-12-16 02:07:35–43，miniapp pid 2788） ==
+init->97 local dynamic_load_jsapi .../8001650599023931/b/libs/libjsapi_mediaplayer_561825485.so
+~~~~~~~~~~~~~~~~custom_init_mediaplayer_jsapis
+[YMediaPlayerImp] [updatePlayCycleMode] updatePlayCycleMode -> 0
+[YMediaPlayerImp] [updateAiSubtitleMode] m_bAISubtitleMode -> true
+[YMediaPlayerImp] [updateIntensiveReadMode] m_bIntensiveReadMode -> true
+[YMediaPlayerImp] [init] =lw=YMediaPlayerImp=init=
+[YMediaPlayerBaseDb] [operator()] ++++create table:failed
+[YMediaPlayerBaseDb] [operator()] ++++create table:success
+(console(8001650599023931).warn.0): mediaPlayerService.js === MediaPlayerService onCreate
+(console(8001650599023931).warn.0): mediaPlayerService.js === MediaPlayerService onConnected
+(console(8001650599023931).warn.0): parentcontrol-service: onConnected!!!
+(console(8001650599023931).warn.0): mediaPlayerService.js === startResume === timer -> checkAndResume
+
+（YD_PEN_APP.log 同日 00:22 另有 pid 222 的 [YMediaPlayerImp] onMediaPlayEndChange 日志，说明此前也有播放实例）
+== 6. 其他 ==
+/userdata/applog/SoundPlayer.log 版本尾行：tts_init 1537.45 ms，说明 SoundPlayer 常驻进程独立于本 app 的 mediaplayer 原生库。

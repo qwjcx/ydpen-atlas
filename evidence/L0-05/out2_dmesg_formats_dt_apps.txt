@@ -1,0 +1,349 @@
+��=== dmesg gc05a2/dw9714/dphy3/lvds2/vir1/mipi2 ===
+
+[ 8179.464929] dw9714 2-000c: cmd 0x80685600 not supported
+
+[ 8179.464971] dw9714 2-000c: cmd 0xc1007c00 not supported
+
+=== DT gc05a2 extra ===
+
+rockchip,camera-module-index:  00 00 00 01
+
+lens-focus:  00 00 00 b1
+
+port: 
+
+name:  67 63 30 35 61 32 00
+
+/proc/device-tree/i2c@ffa10000/gc05a2@37/port:
+
+endpoint
+
+name
+
+
+
+/proc/device-tree/i2c@ffa10000/gc05a2@37/port/endpoint:
+
+data-lanes
+
+name
+
+phandle
+
+remote-endpoint
+
+-- /proc/device-tree/i2c@ffa10000/gc05a2@37/port/endpoint/data-lanes
+
+ 00 00 00 01 00 00 00 02
+
+-- /proc/device-tree/i2c@ffa10000/gc05a2@37/port/endpoint/name
+
+ 65 6e 64 70 6f 69 6e 74 00
+
+-- /proc/device-tree/i2c@ffa10000/gc05a2@37/port/endpoint/phandle
+
+ 00 00 00 19
+
+-- /proc/device-tree/i2c@ffa10000/gc05a2@37/port/endpoint/remote-endpoint
+
+ 00 00 00 b2
+
+=== DT dw9714 extra ===
+
+reg:  00 00 00 0c
+
+rockchip,camera-module-index:  00 00 00 01
+
+rockchip,camera-module-facing:  62 61 63 6b 00
+
+rockchip,vcm-max-current:  00 00 03 ff
+
+rockchip,vcm-rated-current:  00 00 03 2a
+
+rockchip,vcm-start-current:  00 00 01 00
+
+rockchip,vcm-step-mode:  00 00 00 06
+
+avdd-supply:  00 00 00 ac
+
+=== formats video29 ===
+
+ioctl: VIDIOC_ENUM_FMT
+
+	Type: Video Capture Multiplanar
+
+
+
+	[0]: 'UYVY' (UYVY 4:2:2)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[1]: 'NV16' (Y/CbCr 4:2:2)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[2]: 'NV61' (Y/CrCb 4:2:2)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[3]: 'NV21' (Y/CrCb 4:2:0)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[4]: 'NV12' (Y/CbCr 4:2:0)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[5]: 'NM21' (Y/CrCb 4:2:0 (N-C))
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[6]: 'NM12' (Y/CbCr 4:2:0 (N-C))
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+=== get-fmt video29 ===
+
+Format Video Capture Multiplanar:
+
+	Width/Height      : 960/540
+
+	Pixel Format      : 'NV12' (Y/CbCr 4:2:0)
+
+	Field             : None
+
+	Number of planes  : 1
+
+	Flags             : 
+
+	Colorspace        : Default
+
+	Transfer Function : Default
+
+	YCbCr/HSV Encoding: Default
+
+	Quantization      : Full Range
+
+	Plane 0           :
+
+	   Bytes per Line : 960
+
+	   Size Image     : 777600
+
+=== formats video11 ===
+
+ioctl: VIDIOC_ENUM_FMT
+
+	Type: Video Capture Multiplanar
+
+
+
+	[0]: 'RG10' (10-bit Bayer RGRG/GBGB)
+
+		Size: Stepwise 64x64 - 2592x1944 with step 8/8
+
+	[1]: 'BA10' (10-bit Bayer GRGR/BGBG)
+
+		Size: Stepwise 64x64 - 2592x1944 with step 8/8
+
+	[2]: 'GB10' (10-bit Bayer GBGB/RGRG)
+
+		Size: Stepwise 64x64 - 2592x1944 with step 8/8
+
+	[3]: 'BG10' (10-bit Bayer BGBG/GRGR)
+
+		Size: Stepwise 64x64 - 2592x1944 with step 8/8
+
+	[4]: 'Y10 ' (10-bit Greyscale)
+
+		Size: Stepwise 64x64 - 2592x1944 with step 8/8
+
+=== formats video30 ===
+
+ioctl: VIDIOC_ENUM_FMT
+
+	Type: Video Capture Multiplanar
+
+
+
+	[0]: 'UYVY' (UYVY 4:2:2)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[1]: 'NV16' (Y/CbCr 4:2:2)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[2]: 'NV61' (Y/CrCb 4:2:2)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[3]: 'NV21' (Y/CrCb 4:2:0)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[4]: 'NV12' (Y/CbCr 4:2:0)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[5]: 'NM21' (Y/CrCb 4:2:0 (N-C))
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[6]: 'NM12' (Y/CbCr 4:2:0 (N-C))
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[7]: 'GREY' (8-bit Greyscale)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[8]: 'XR24' (32-bit BGRX 8-8-8-8)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[9]: 'RGBP' (16-bit RGB 5-6-5)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+	[10]: 'RGB3' (24-bit RGB 8-8-8)
+
+		Size: Stepwise 32x32 - 2592x1944 with step 8/8
+
+=== subdev7 (gc05a2) info ===
+
+Driver Info:
+
+	Driver version   : 5.10.160
+
+	Capabilities     : 0x00000000
+
+
+
+User Controls
+
+
+
+                       exposure 0x00980911 (int)    : min=4 max=2028 step=1 default=1984 value=885
+
+
+
+Image Source Controls
+
+
+
+              vertical_blanking 0x009e0901 (int)    : min=88 max=63591 step=1 default=88 value=88
+
+            horizontal_blanking 0x009e0902 (int)    : min=1072 max=1072 step=1 default=1072 value=1072 flags=read-only
+
+                  analogue_gain 0x009e0903 (int)    : min=1024 max=16384 step=1 default=1024 value=1024
+
+
+
+Image Processing Controls
+
+
+
+                 link_frequency 0x009f0901 (intmenu): min=0 max=0 default=0 value=0 (451000000 0x1ae1b6c0) flags=read-only
+
+				0: 451000000 (0x1ae1b6c0)
+
+                     pixel_rate 0x009f0902 (int64)  : min=0 max=180400000 step=1 default=180400000 value=180400000 flags=read-only
+
+                   test_pattern 0x009f0903 (menu)   : min=0 max=4 default=0 value=0 (Disabled)
+
+				0: Disabled
+
+				1: Vertical Color Bar Type 1
+
+				2: Vertical Color Bar Type 2
+
+				3: Vertical Color Bar Type 3
+
+				4: Vertical Color Bar Type 4
+
+=== apps dir ===
+
+8001649731775833
+
+8001650599023931
+
+8001654057944134
+
+8001657101235091
+
+8001657592345846
+
+8001660789649766
+
+8001661999525016
+
+8001666679481944
+
+8001667273038889
+
+8001670668055425
+
+8001671616562847
+
+8001673244388308
+
+8001677746544702
+
+8001678699362882
+
+8001679380845889
+
+8001684209830578
+
+8001689142645268
+
+8001699004677776
+
+8001707294117702
+
+8001712908385557
+
+8001730445555047
+
+8001732611320145
+
+8001733817189797
+
+8001735023580768
+
+8001736586947101
+
+8001788800000012
+
+8080212246010681
+
+8080212335092787
+
+8080212680903142
+
+8080212693101341
+
+8080222501178405
+
+8080232418330628
+
+8080262605498742
+
+8080272425914438
+
+8080282263329158
+
+8080282888534774
+
+8080292001695606
+
+8080292157485624
+
+galgod
+
+pkg
+
+=== grep JSCameraProxy in etc/miniapp, userdisk secondary (names only) ===
+
+

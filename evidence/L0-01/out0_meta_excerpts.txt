@@ -1,0 +1,346 @@
+# L0-01 snapshot meta excerpts
+# source: fw_dump/meta (snapshot SNAP-2026-12-15), sanitized: Serial line redacted
+
+===== uname.txt (sha256=6239f69ca1ac7232469ff8fd5ff1cd63b7f6d03c45be5ad957298db91fa28e35) =====
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+
+===== version.txt (sha256=3ac7a57a3d375bb75b9c2b7d7275e081757a90b6abfaf90f492b422d93c2a929) =====
+Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+
+===== cmdline.txt (sha256=2263f748c3963cba93e82ea4d1cc866ac23039c5bfd87f88b26b65a580a195fc) =====
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+===== cpuinfo.txt (sha256=5a832656d2779db47545dd28caa1512aaf004f82ba5d236b416e8c6335da34f1) =====
+processor	: 0
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 1
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 2
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+processor	: 3
+BogoMIPS	: 48.00
+Features	: fp asimd aes pmull sha1 sha2 crc32 cpuid
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd03
+CPU revision	: 4
+
+Serial		: <redacted>
+
+===== meminfo.txt (sha256=27a3eacbb38fd868a34bd56419710156ad5b568ad5fd654f82af0d9d70e1ac7e) =====
+MemTotal:        1016288 kB
+MemFree:           11016 kB
+MemAvailable:     475496 kB
+Buffers:            3552 kB
+Cached:           639568 kB
+SwapCached:           16 kB
+Active:           148940 kB
+Inactive:         551632 kB
+Active(anon):       3300 kB
+Inactive(anon):   266236 kB
+Active(file):     145640 kB
+Inactive(file):   285396 kB
+Unevictable:      200160 kB
+Mlocked:               0 kB
+SwapTotal:        524284 kB
+SwapFree:         523516 kB
+Dirty:             12784 kB
+Writeback:             8 kB
+AnonPages:        257664 kB
+Mapped:           352844 kB
+Shmem:            211964 kB
+KReclaimable:      49576 kB
+Slab:              68600 kB
+SReclaimable:      49576 kB
+SUnreclaim:        19024 kB
+KernelStack:        4448 kB
+PageTables:         4856 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1032428 kB
+Committed_AS:    2011584 kB
+VmallocTotal:   263061440 kB
+VmallocUsed:        8044 kB
+VmallocChunk:          0 kB
+Percpu:              432 kB
+CmaTotal:         131072 kB
+CmaAllocated:      17596 kB
+CmaReleased:      113476 kB
+CmaFree:               0 kB
+
+===== modules.txt (sha256=bb103dd742ddd4429070175d321500008ee4948cac7dec1ee38f9f75b2652610) =====
+fake_keys 16384 0 - Live 0xffffffc000974000
+gs_da267 28672 0 - Live 0xffffffc00094f000
+dio4480 16384 0 - Live 0xffffffc0008bb000
+rk_vcodec 110592 0 - Live 0xffffffc000958000
+hci_uart 20480 1 - Live 0xffffffc000902000
+usb_device_notify 16384 0 - Live 0xffffffc0008d8000
+xhci_plat_hcd 16384 0 - Live 0xffffffc00087c000
+xhci_hcd 122880 1 xhci_plat_hcd, Live 0xffffffc000930000
+uvcvideo 86016 0 - Live 0xffffffc00091a000
+usbmon 28672 0 - Live 0xffffffc0008b3000
+usbhid 24576 0 - Live 0xffffffc00090e000
+dwc3_of_simple 16384 0 - Live 0xffffffc000909000
+dwc3 81920 0 - Live 0xffffffc0008ed000
+gspca_main 24576 0 - Live 0xffffffc0008e1000
+usb_f_uvc 61440 0 - Live 0xffffffc0008c8000
+usb_f_mtp 24576 0 - Live 0xffffffc000863000
+snd_usb_audio 200704 0 - Live 0xffffffc000881000
+snd_usbmidi_lib 24576 1 snd_usb_audio, Live 0xffffffc000875000
+snd_seq_midi 16384 0 - Live 0xffffffc000699000
+snd_seq_midi_event 16384 1 snd_seq_midi, Live 0xffffffc000870000
+snd_rawmidi 28672 2 snd_usbmidi_lib,snd_seq_midi, Live 0xffffffc00085b000
+snd_hwdep 16384 1 snd_usb_audio, Live 0xffffffc000840000
+tcpc_husb320_cc 32768 0 - Live 0xffffffc000852000
+tcpci_core_cc 45056 1 tcpc_husb320_cc, Live 0xffffffc0007a6000
+roles 16384 1 dwc3, Live 0xffffffc00083b000
+typec_displayport 16384 0 - Live 0xffffffc00086b000
+usb_f_fs 32768 0 - Live 0xffffffc000832000
+libcomposite 40960 3 usb_f_uvc,usb_f_mtp,usb_f_fs, Live 0xffffffc000847000
+udc_core 20480 5 dwc3,usb_f_uvc,usb_f_mtp,usb_f_fs,libcomposite, Live 0xffffffc0007a0000
+usbcore 176128 8 xhci_plat_hcd,xhci_hcd,uvcvideo,usbmon,usbhid,gspca_main,snd_usb_audio,snd_usbmidi_lib, Live 0xffffffc000806000
+rfcomm 40960 2 - Live 0xffffffc0006f7000
+bluetooth 327680 27 hci_uart,rfcomm, Live 0xffffffc0007b5000
+typec 32768 1 typec_displayport, Live 0xffffffc000703000
+bes2600 229376 0 - Live 0xffffffc000767000
+mac80211 348160 1 bes2600, Live 0xffffffc000711000
+libarc4 16384 1 mac80211, Live 0xffffffc00070c000
+cfg80211 258048 2 bes2600,mac80211, Live 0xffffffc0006b7000
+rfkill_rk 28672 1 bes2600, Live 0xffffffc0006aa000
+rfkill 20480 5 bluetooth,cfg80211,rfkill_rk, Live 0xffffffc00069f000
+hynitron_touch 233472 0 - Live 0xffffffc00065f000
+dw9714 20480 2 - Live 0xffffffc000655000
+gc05a2 32768 2 - Live 0xffffffc000648000
+
+===== devices.txt (sha256=7e0adfd32171c80a13894d0698a3f5c8a76dc153f625d24db82a2288b478b399) =====
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 81 video4linux
+ 89 i2c
+116 alsa
+128 ptm
+136 pts
+180 usb
+189 usb_device
+216 rfcomm
+226 drm
+245 mpp_service
+246 usbmon
+247 bes2600_chrdev
+248 rpmb
+249 watchdog
+250 iio
+251 media
+252 rtc
+253 ttyFIQ
+254 gpiochip
+
+Block devices:
+  1 ramdisk
+  7 loop
+179 mmc
+259 blkext
+
+===== device_tree_ls.txt (sha256=5a630c974b9c7d55f2aa70526a086a2db8e73814d504b6fb1cf5941fb2664ef2) =====
+#address-cells
+#size-cells
+adb_mtp_notify
+adc-keys
+aliases
+arm-pmu
+backlight
+bus-soc
+charge-animation
+chosen
+clock-controller@ff100000
+clocks
+compatible
+cpu0-opp-table
+cpuinfo
+cpus
+csi2-dphy0
+csi2-dphy0-hw@ff3c0000
+csi2-dphy1-hw@ff3d0000
+csi2-dphy3
+debug@fed90000
+dfi@ff4c0000
+display-subsystem
+dma-controller@ff990000
+dma-controller@ff9a0000
+dmc
+dmc-opp-table
+dsi@ffb10000
+fiq-debugger
+firmware
+gpu-opp-table
+gpu@ff320000
+i2c@ff200000
+i2c@ffa00000
+i2c@ffa10000
+i2c@ffa20000
+i2c@ffa30000
+i2c@ffa40000
+interrupt-controller@fe901000
+interrupt-parent
+iommu@ff30a000
+iommu@ff340800
+iommu@ff36f000
+iommu@ff3e0800
+iommu@ff3f7f00
+iommu@ff407e00
+iommu@ff440f00
+iommu@ff450480
+isp@ff3f0000
+jpegd@ff450000
+led_control
+memory
+mipi0-csi2
+mipi0-csi2-hw@ff380000
+mipi1-csi2-hw@ff390000
+mipi2-csi2
+mipi2-csi2-hw@ff3a0000
+mipi3-csi2-hw@ff3b0000
+mmc@ff870000
+mmc@ff890000
+model
+mpp-srv
+name
+npu-opp-table
+npu@ff300000
+otp@ff930000
+pdm@ff830000
+phy@ffb20000
+pinctrl
+power-management@ff258000
+psci
+pwm@ff230030
+qos@fee03800
+qos@fee10000
+qos@fee10100
+qos@fee10200
+qos@fee10300
+qos@fee10400
+qos@fee20000
+qos@fee20100
+qos@fee30000
+qos@fee40000
+qos@fee50000
+qos@fee60000
+qos@fee70000
+qos@fee70100
+qos@fee80000
+qos@fee90000
+qos@fee90100
+qos@fee90200
+qos@feea0000
+qos@feea0100
+qos@feeb0000
+qos@feeb0100
+qos@feeb0200
+qos@feeb0300
+qos@feeb0400
+qos@feeb0500
+qos@feeb0600
+qos@feeb0700
+qos@feeb0800
+reserved-memory
+rga@ff440000
+rk817-sound
+rkcif-mipi-lvds
+rkcif-mipi-lvds-sditf
+rkcif-mipi-lvds2
+rkcif-mipi-lvds2-sditf
+rkcif@ff3e0000
+rkisp-vir0
+rkisp-vir1
+rkvdec@ff340100
+rng@ff8e0000
+rockchip-suspend
+rockchip-system-monitor
+sai@ff800000
+saradc@ff730000
+scmi-shmem@10f000
+serial@ff210000
+serial@ff670000
+spi@ff220000
+syscon@ff010000
+syscon@ff030000
+syscon@ff040000
+syscon@ff060000
+syscon@ff090000
+syscon@ff098000
+thermal-zones
+timer
+timer@ffa50000
+tsadc@ffa70000
+usb2-phy@ff740000
+usbdrd
+vcc-sys
+vcc_af_2v8
+vop@ff400000
+watchdog@ffa60000
+wireless-bluetooth
+wireless-wlan
+
+===== df.txt (sha256=1359d88deca24fc1cecec94a29abbc7b8d087452908cc8cbac2855fa6bda7554) =====
+Filesystem       Size  Used Avail Use% Mounted on
+/dev/root        2.2G  2.2G     0 100% /
+devtmpfs         432M     0  432M   0% /dev
+tmpfs            497M   56K  497M   1% /dev/shm
+tmpfs            497M  1.4M  495M   1% /tmp
+tmpfs            497M   28K  497M   1% /run
+/dev/mmcblk0p11  247M  160M   78M  68% /userdata
+/dev/mmcblk0p12   24G   14G  9.1G  60% /userdisk
+
+===== mounts.txt (sha256=0331053cc12e7ce48d7edfc2203c01138a3b9e53b1ba6c2e2546f1fc76ad21d4) =====
+/dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=442032k,nr_inodes=110508,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /dev/shm type tmpfs (rw,relatime,mode=777)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p9 on /etc/asound.conf type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)
+

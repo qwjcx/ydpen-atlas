@@ -1,0 +1,330 @@
+===== JS_ReadObject (header check, atoms, exception paths) @0xb6f90 size=764 =====
+0b6f90: ubfx     x9, x3, #2, #1                      
+0b6f94: mov      w5, #0                              
+0b6f98: stp      x29, x30, [sp, #-0x80]!             
+0b6f9c: ands     w10, w3, #1                         
+0b6fa0: bfxil    w5, w9, #0, #8                      
+0b6fa4: adrp     x6, #0xf7000                        
+0b6fa8: ubfx     x8, x3, #1, #1                      
+0b6fac: bfi      w5, w10, #8, #8                     
+0b6fb0: mov      x29, sp                             
+0b6fb4: ldr      x9, [x6, #0xfd0]                    
+0b6fb8: stp      x21, x22, [sp, #0x20]               
+0b6fbc: ldr      w6, [x0, #0x34]                     
+0b6fc0: ubfx     x3, x3, #3, #1                      
+0b6fc4: bfi      w5, w8, #0x10, #8                   
+0b6fc8: ldrh     w8, [x0, #0x30]                     
+0b6fcc: ldr      x10, [x9]                           
+0b6fd0: str      x10, [sp, #0x78]                    
+0b6fd4: mov      x10, #0                             
+0b6fd8: stp      xzr, xzr, [sp, #0x50]               
+0b6fdc: bfi      w5, w3, #0x18, #8                   
+0b6fe0: mov      w10, #0xd1                          
+0b6fe4: stp      xzr, xzr, [sp, #0x60]               
+0b6fe8: mov      w3, #1                              
+0b6fec: add      w9, w8, w3                          
+0b6ff0: csel     w10, w10, w3, ne                    
+0b6ff4: add      w8, w6, w2                          
+0b6ff8: add      x6, x1, x2                          
+0b6ffc: strh     w9, [x0, #0x30]                     
+0b7000: stp      x0, x1, [sp, #0x30]                 
+0b7004: cmp      x2, #0                              
+0b7008: str      w8, [x0, #0x34]                     
+0b700c: stp      x1, x6, [sp, #0x40]                 
+0b7010: str      w10, [sp, #0x50]                    
+0b7014: str      w5, [sp, #0x64]                     
+0b7018: str      xzr, [sp, #0x70]                    
+0b701c: b.le     #0xb70bc                            
+0b7020: ldrb     w2, [x1]                            
+0b7024: add      x5, x1, #1                          
+0b7028: str      x5, [sp, #0x40]                     
+0b702c: cmp      w2, #1                              
+0b7030: b.ne     #0xb7258                            
+0b7034: mov      x4, x0                              
+0b7038: cmp      x6, x5                              
+0b703c: b.ls     #0xb70b8                            
+0b7040: ldrb     w3, [x1, #1]                        
+0b7044: add      x0, x1, #2                          
+0b7048: and      w2, w3, #0x7f                       
+0b704c: tbz      w3, #7, #0xb7164                    
+0b7050: cmp      x6, x0                              
+0b7054: b.ls     #0xb70b8                            
+0b7058: ldrb     w3, [x1, #2]                        
+0b705c: add      x8, x1, #3                          
+0b7060: ubfiz    w7, w3, #7, #7                      
+0b7064: orr      w2, w2, w7                          
+0b7068: tbz      w3, #7, #0xb7168                    
+0b706c: cmp      x6, x8                              
+0b7070: b.ls     #0xb70b8                            
+0b7074: ldrb     w3, [x1, #3]                        
+0b7078: add      x0, x1, #4                          
+0b707c: ubfiz    w7, w3, #0xe, #7                    
+0b7080: orr      w2, w2, w7                          
+0b7084: tbz      w3, #7, #0xb7250                    
+0b7088: cmp      x6, x0                              
+0b708c: b.ls     #0xb70b8                            
+0b7090: ldrb     w3, [x1, #4]                        
+0b7094: add      x7, x1, #5                          
+0b7098: ubfiz    w8, w3, #0x15, #7                   
+0b709c: orr      w2, w2, w8                          
+0b70a0: tbz      w3, #7, #0xb7168                    
+0b70a4: cmp      x6, x7                              
+0b70a8: b.ls     #0xb70b8                            
+0b70ac: ldrb     w0, [x1, #5]                        
+0b70b0: orr      w2, w2, w0, lsl #28                 
+0b70b4: tbz      w0, #7, #0xb7248                    
+0b70b8: mov      x0, x4                              
+0b70bc: adrp     x1, #0xc8000                        
+0b70c0: add      x1, x1, #0x120                       ; -> 0xc8120 'read after the end of the buffer'
+0b70c4: bl       #0x10a90                            
+0b70c8: ldr      x1, [sp, #0x58]                     
+0b70cc: mov      w0, #-1                             
+0b70d0: str      w0, [sp, #0x60]                     
+0b70d4: mov      x22, #0                             
+0b70d8: mov      x21, #6                             
+0b70dc: cbz      x1, #0xb7128                        
+0b70e0: ldr      w0, [sp, #0x54]                     
+... (truncated)
+
+===== JS_Eval (dispatch via ctx->eval_internal @+0x1b0, else throw) @0x652e0 size=64 =====
+0652e0: ldr      x9, [x0, #0x1b0]                    
+0652e4: add      x10, x0, #0x200                     
+0652e8: mov      x5, x3                              
+0652ec: mov      w6, w4                              
+0652f0: ldp      x10, x11, [x10, #-0x98]             
+0652f4: cbz      x9, #0x65314                        
+0652f8: mov      x4, x2                              
+0652fc: mov      x3, x1                              
+065300: mov      x2, x11                             
+065304: mov      x1, x10                             
+065308: mov      x16, x9                             
+06530c: mov      w7, #-1                             
+065310: br       x16                                 
+065314: adrp     x1, #0xc7000                        
+065318: add      x1, x1, #0xc90                       ; -> 0xc7c90 'eval is not supported'
+06531c: b        #0x11140                            
+
+===== JS_AddIntrinsicEval (installs ctx->eval_internal) @0xb32d0 size=16 =====
+0b32d0: adrp     x1, #0x95000                        
+0b32d4: add      x1, x1, #0xdb0                      
+0b32d8: str      x1, [x0, #0x1b0]                    
+0b32dc: ret                                          
+
+===== QJS_CompileScript (wraps function CompiledFunc(...), calls eval_internal) @0xbc430 size=604 =====
+0bc430: stp      x29, x30, [sp, #-0x80]!             
+0bc434: adrp     x5, #0xf7000                        
+0bc438: mov      x29, sp                             
+0bc43c: ldr      x6, [x5, #0xfd0]                    
+0bc440: stp      x19, x20, [sp, #0x10]               
+0bc444: add      x20, sp, #0x48                      
+0bc448: stp      x21, x22, [sp, #0x20]               
+0bc44c: mov      x22, x0                             
+0bc450: mov      x19, x2                             
+0bc454: stp      x23, x24, [sp, #0x30]               
+0bc458: mov      w21, w1                             
+0bc45c: mov      x23, x3                             
+0bc460: ldr      x0, [x6]                            
+0bc464: str      x0, [sp, #0x78]                     
+0bc468: mov      x0, #0                              
+0bc46c: mov      x24, x4                             
+0bc470: mov      x0, x20                             
+0bc474: bl       #0x11160                            
+0bc478: mov      w1, #0x28                           
+0bc47c: mov      x0, x20                             
+0bc480: bl       #0x10a30                            
+0bc484: mov      x0, x20                             
+0bc488: adrp     x1, #0xc9000                        
+0bc48c: add      x1, x1, #0x350                       ; -> 0xc9350 'function'
+0bc490: bl       #0x11750                            
+0bc494: mov      x0, x20                             
+0bc498: adrp     x1, #0xca000                        
+0bc49c: add      x1, x1, #0x310                       ; -> 0xca310 ' CompiledFunc('
+0bc4a0: bl       #0x11750                            
+0bc4a4: cmp      w21, #0                             
+0bc4a8: b.le     #0xbc4dc                            
+0bc4ac: sub      w21, w21, #1                        
+0bc4b0: add      x21, x19, w21, uxtw #3              
+0bc4b4: b        #0xbc4c8                            
+0bc4b8: add      x19, x19, #8                        
+0bc4bc: mov      x0, x20                             
+0bc4c0: mov      w1, #0x2c                           
+0bc4c4: bl       #0x10a30                            
+0bc4c8: ldr      x1, [x19]                           
+0bc4cc: mov      x0, x20                             
+0bc4d0: bl       #0x11750                            
+0bc4d4: cmp      x19, x21                            
+0bc4d8: b.ne     #0xbc4b8                            
+0bc4dc: mov      x0, x20                             
+0bc4e0: adrp     x1, #0xca000                        
+0bc4e4: add      x1, x1, #0x320                       ; -> 0xca320 ') {'
+0bc4e8: bl       #0x11750                            
+0bc4ec: mov      x1, x23                             
+0bc4f0: mov      x0, x20                             
+0bc4f4: bl       #0x11750                            
+0bc4f8: mov      x0, x20                             
+0bc4fc: adrp     x1, #0xca000                        
+0bc500: add      x1, x1, #0x328                       ; -> 0xca328 '})'
+0bc504: bl       #0x11750                            
+0bc508: mov      x0, x20                             
+0bc50c: mov      w1, #0                              
+0bc510: bl       #0x10a30                            
+0bc514: ldr      w0, [sp, #0x60]                     
+0bc518: cbnz     w0, #0xbc628                        
+0bc51c: ldp      x3, x4, [sp, #0x48]                 
+0bc520: add      x0, x22, #0x200                     
+0bc524: ldr      x8, [x22, #0x1b0]                   
+0bc528: ldp      x0, x1, [x0, #-0x98]                
+0bc52c: sub      x4, x4, #1                          
+0bc530: cbz      x8, #0xbc66c                        
+0bc534: mov      x2, x1                              
+0bc538: mov      x5, x24                             
+0bc53c: mov      x1, x0                              
+0bc540: mov      w7, #-1                             
+0bc544: mov      x0, x22                             
+0bc548: mov      w6, #3                              
+0bc54c: blr      x8                                  
+0bc550: mov      x19, x0                             
+0bc554: mov      x21, x1                             
+0bc558: mov      x0, x20                             
+0bc55c: bl       #0x11230                            
+0bc560: cmp      w21, #6                             
+0bc564: b.eq     #0xbc63c                            
+0bc568: ldr      x0, [x22, #0x40]                    
+0bc56c: ldp      x20, x24, [x0, #0xd0]               
+0bc570: cmn      w24, #0xc                           
+0bc574: b.hi     #0xbc5d4                            
+0bc578: mov      x3, x20                             
+0bc57c: mov      x4, x24                             
+0bc580: mov      x1, x19                             
+0bc584: mov      x2, x21                             
+0bc588: mov      x0, x22                             
+0bc58c: mov      w5, #1                              
+0bc590: bl       #0xb00f0                            
+0bc594: mov      w23, w0                             
+0bc598: mov      x0, x19                             
+0bc59c: tbnz     w23, #0x1f, #0xbc63c                
+0bc5a0: adrp     x1, #0xf7000                        
+0bc5a4: ldr      x1, [x1, #0xfd0]                    
+0bc5a8: ldr      x3, [sp, #0x78]                     
+0bc5ac: ldr      x2, [x1]                            
+0bc5b0: subs     x3, x3, x2                          
+0bc5b4: mov      x2, #0                              
+0bc5b8: b.ne     #0xbc688                            
+0bc5bc: mov      x1, x21                             
+0bc5c0: ldp      x19, x20, [sp, #0x10]               
+0bc5c4: ldp      x21, x22, [sp, #0x20]               
+0bc5c8: ldp      x23, x24, [sp, #0x30]               
+0bc5cc: ldp      x29, x30, [sp], #0x80               
+0bc5d0: ret                                          
+0bc5d4: ldr      w0, [x20]                           
+0bc5d8: mov      w5, #1                              
+0bc5dc: mov      x1, x19                             
+0bc5e0: mov      x3, x20                             
+0bc5e4: add      w0, w0, w5                          
+... (truncated)
+
+===== QJS_ImportModule (module loader @ctx->rt+0x138, resolve, JS_EvalFunction) @0xbcd00 size=564 =====
+0bcd00: stp      x29, x30, [sp, #-0x40]!             
+0bcd04: mov      x29, sp                             
+0bcd08: stp      x23, x24, [sp, #0x30]               
+0bcd0c: ldr      x24, [x0, #0x18]                    
+0bcd10: stp      x21, x22, [sp, #0x20]               
+0bcd14: mov      x21, x0                             
+0bcd18: ldr      x4, [x24, #0x138]                   
+0bcd1c: cbz      x4, #0xbce64                        
+0bcd20: ldr      x3, [x24, #0x148]                   
+0bcd24: blr      x4                                  
+0bcd28: mov      x23, x0                             
+0bcd2c: cbz      x23, #0xbce50                       
+0bcd30: mov      x1, x23                             
+0bcd34: mov      x0, x21                             
+0bcd38: stp      x19, x20, [sp, #0x10]               
+0bcd3c: bl       #0x10ea0                            
+0bcd40: mov      w20, w0                             
+0bcd44: cbz      w0, #0xbce7c                        
+0bcd48: ldr      x2, [x21, #0x1a0]                   
+0bcd4c: add      x22, x21, #0x198                    
+0bcd50: cmp      x2, x22                             
+0bcd54: b.ne     #0xbcd68                            
+0bcd58: b        #0xbcdac                            
+0bcd5c: ldr      x2, [x2, #8]                        
+0bcd60: cmp      x2, x22                             
+0bcd64: b.eq     #0xbcdac                            
+0bcd68: ldur     w3, [x2, #-4]                       
+0bcd6c: sub      x19, x2, #8                         
+0bcd70: cmp      w20, w3                             
+0bcd74: b.ne     #0xbcd5c                            
+0bcd78: mov      x1, x23                             
+0bcd7c: mov      x0, x21                             
+0bcd80: bl       #0x10930                            
+0bcd84: mov      w1, w20                             
+0bcd88: mov      x0, x21                             
+0bcd8c: bl       #0x119e0                            
+0bcd90: mov      x1, x19                             
+0bcd94: mov      x0, x21                             
+0bcd98: ldp      x19, x20, [sp, #0x10]               
+0bcd9c: ldp      x21, x22, [sp, #0x20]               
+0bcda0: ldp      x23, x24, [sp, #0x30]               
+0bcda4: ldp      x29, x30, [sp], #0x40               
+0bcda8: b        #0x5a560                            
+0bcdac: mov      w1, w20                             
+0bcdb0: mov      x0, x21                             
+0bcdb4: bl       #0x119e0                            
+0bcdb8: ldr      x3, [x24, #0x140]                   
+0bcdbc: cbz      x3, #0xbcea0                        
+0bcdc0: ldr      x2, [x24, #0x148]                   
+0bcdc4: mov      x1, x23                             
+0bcdc8: mov      x0, x21                             
+0bcdcc: blr      x3                                  
+0bcdd0: mov      x19, x0                             
+0bcdd4: mov      x1, x23                             
+0bcdd8: mov      x0, x21                             
+0bcddc: bl       #0x10930                            
+0bcde0: cbz      x19, #0xbcec0                       
+0bcde4: ldrsb    w0, [x19, #0x80]                    
+0bcde8: cbnz     w0, #0xbcdfc                        
+0bcdec: mov      x1, x19                             
+0bcdf0: mov      x0, x21                             
+0bcdf4: bl       #0x95b40                            
+0bcdf8: tbnz     w0, #0x1f, #0xbcee8                 
+0bcdfc: ldr      w3, [x19]                           
+0bce00: mov      x2, #-3                             
+0bce04: mov      x1, x19                             
+0bce08: mov      x0, x21                             
+0bce0c: add      w3, w3, #1                          
+0bce10: str      w3, [x19]                           
+0bce14: bl       #0x10b00                            
+0bce18: mov      x2, x1                              
+0bce1c: cmp      w1, #6                              
+0bce20: b.eq     #0xbcec0                            
+0bce24: cmn      w1, #0xc                            
+0bce28: b.ls     #0xbcd90                            
+0bce2c: ldr      w1, [x0]                            
+0bce30: sub      w1, w1, #1                          
+0bce34: str      w1, [x0]                            
+0bce38: cmp      w1, #0                              
+0bce3c: b.gt     #0xbcd90                            
+0bce40: mov      x1, x0                              
+0bce44: mov      x0, x21                             
+0bce48: bl       #0x10870                            
+0bce4c: b        #0xbcd90                            
+0bce50: mov      x0, x21                             
+0bce54: ldp      x21, x22, [sp, #0x20]               
+0bce58: ldp      x23, x24, [sp, #0x30]               
+0bce5c: ldp      x29, x30, [sp], #0x40               
+0bce60: b        #0x10d50                            
+0bce64: ldrb     w4, [x2]                            
+... (truncated)
+
+===== JS_NewRuntime (default runtime; calls JS_NewRuntime2 + jquick_mutex_create) @0xb9670 size=44 =====
+0b9670: stp      x29, x30, [sp, #-0x10]!             
+0b9674: mov      x29, sp                             
+0b9678: bl       #0x11910                            
+0b967c: ldp      x29, x30, [sp], #0x10               
+0b9680: adrp     x3, #0xf8000                        
+0b9684: adrp     x2, #0xf5000                        
+0b9688: add      x2, x2, #0xe10                      
+0b968c: str      x0, [x3, #0x50]                     
+0b9690: mov      x1, #0                              
+0b9694: add      x0, x2, #0x7b0                      
+0b9698: b        #0x11570                            

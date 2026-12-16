@@ -1,0 +1,45 @@
+walked files 4035 elf 1063 marked 19
+FILE etc/miniapp/jsapis/libjsapi_export_core.so
+  NEEDED ['libyddal_base_dict.so', 'libopencc.so', 'libfuzzy_search.so']
+FILE oem/YoudaoDictPen/output/ResourceManager
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/SoundPlayer
+  NEEDED ['libpcre32.so.0', 'libopencc.so', 'libfuzzy_search.so']
+FILE oem/YoudaoDictPen/output/SoundRecord
+  NEEDED ['libopencc.so', 'libfuzzy_search.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_adapter.so
+  NEEDED ['libfuzzy_search.so', 'libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+  NEEDED ['libopencc.so']
+  UND ['_Z26fuzzy_search_remove_symbolRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE']
+FILE oem/YoudaoDictPen/output/libs/libyddal_base.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+  NEEDED ['libopencc.so']
+  UND ['_ZN6opencc6Config11NewFromFileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE', '_ZN6opencc6ConfigC1Ev', '_ZN6opencc6ConfigD1Ev']
+FILE oem/YoudaoDictPen/output/libs/libyddal_base_dict.so
+  NEEDED ['libfuzzy_search.so', 'libopencc.so']
+  UND ['_Z17fuzzy_search_execRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_', '_Z17fuzzy_search_initRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt6vectorIS4_SaIS4_EEbS6_', '_Z22fuzzy_search_has_cacheRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_', '_Z27fuzzy_search_init_use_cacheRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_']
+FILE oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_business.so
+  NEEDED ['libyddal_base_dict.so', 'libopencc.so', 'libfuzzy_search.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+  NEEDED ['libyddal_base_dict.so', 'libopencc.so', 'libfuzzy_search.so']
+  UND ['_ZN16YQueryDictEngine20lookUpReturnFuzzyKeyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKbS9_S9_', '_ZN16YQueryDictEngine4openERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE', '_ZN16YQueryDictEngine5closeEv', '_ZN16YQueryDictEngine6lookUpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKbS9_S9_', '_ZN16YQueryDictEngine7hasWordERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKb', '_ZN16YQueryDictEngineC1Ev', '_ZN16YQueryDictEngineD1Ev', '_ZNK16YQueryDictEngine12dictFullPathB5cxx11Ev']
+FILE oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_common_videoplayer.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libyddal_db.so
+  NEEDED ['libopencc.so']
+FILE oem/YoudaoDictPen/output/libs/libytts.so
+  NEEDED ['libpcre32.so.0']
+  UND ['pcre32_compile', 'pcre32_exec']
+FILE oem/secondary/etc/miniapp/jsapis/libjsapi_export.so
+  NEEDED ['libyddal_base_dict.so', 'libopencc.so', 'libfuzzy_search.so']
+DONE

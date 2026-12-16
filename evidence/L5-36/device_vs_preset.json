@@ -1,0 +1,126 @@
+{
+ "snapshot": "SNAP-2026-12-15",
+ "appid": "8080282888534774",
+ "appName": "验证引导",
+ "version": "2.8.10",
+ "device": {
+  "active_slot": "a",
+  "installed_files": 1944,
+  "data_dir_empty": true,
+  "pkg_parent_apps": 38,
+  "ext_counts": {
+   "bin": 16,
+   "json": 1,
+   "mp3": 3,
+   "png": 1922,
+   "so": 2
+  },
+  "du_sk_kb": 150584,
+  "miniapp_pid_at_probe": 260,
+  "proc_maps_lines": 958,
+  "proc_maps_appid_hits": 0,
+  "proc_maps_verify_hits": 0,
+  "libs": [
+   {
+    "name": "libbusiness_verify_235409165.so",
+    "bytes": 79824,
+    "md5": "9c2830f990ad335cb0dd6c760bf7bdbb"
+   },
+   {
+    "name": "libjsapi_verify_235409165.so",
+    "bytes": 211296,
+    "md5": "d5ede6e2ed740f747b10cde8bd2d6cee"
+   }
+  ],
+  "source_evidence": "device_probe.txt (recorded, read-only ssh probe)"
+ },
+ "preset": {
+  "amr_path_in_rootfs_x": "oem/secondary/etc/miniapp/resources/presetpkgs/8080282888534774.amr",
+  "amr_bytes": 146497875,
+  "amr_sha256": "a8baa1be6c45e9aa25c30060dbb0352f03881b66b8209393752ecefb67a2f200",
+  "unpacked_files": 1944,
+  "ext_counts": {
+   "bin": 16,
+   "json": 1,
+   "mp3": 3,
+   "png": 1922,
+   "so": 2
+  },
+  "source_evidence": "zip_inspect.json / app_audit.txt"
+ },
+ "comparison": [
+  {
+   "preset_path": "manifest.json",
+   "preset_bytes": 251184,
+   "preset_md5": "ebf750ce496538f78260cae1b135c9ef",
+   "device_name": "manifest.json",
+   "device_md5": "ebf750ce496538f78260cae1b135c9ef",
+   "md5_match": true
+  },
+  {
+   "preset_path": "app.js.bin",
+   "preset_bytes": 102941,
+   "preset_md5": "cd334de40b5c795ce629319f5c499b77",
+   "device_name": "app.js.bin",
+   "device_md5": "cd334de40b5c795ce629319f5c499b77",
+   "md5_match": true
+  },
+  {
+   "preset_path": "index.js.bin",
+   "preset_bytes": 3402,
+   "preset_md5": "b22f688808273185346e34d0cba0f6de",
+   "device_name": "index.js.bin",
+   "device_md5": "b22f688808273185346e34d0cba0f6de",
+   "md5_match": true
+  },
+  {
+   "preset_path": "index-b3373bcf.js.bin",
+   "preset_bytes": 72338,
+   "preset_md5": "524d8f144f76cb4266acf2b866f15f63",
+   "device_name": "index-b3373bcf.js.bin",
+   "device_md5": "524d8f144f76cb4266acf2b866f15f63",
+   "md5_match": true
+  },
+  {
+   "preset_path": "vIndex-2455bdd4.js.bin",
+   "preset_bytes": 199179,
+   "preset_md5": "94c17fd324776cc60b2366e40e5e62e6",
+   "device_name": "vIndex-2455bdd4.js.bin",
+   "device_md5": "94c17fd324776cc60b2366e40e5e62e6",
+   "md5_match": true
+  },
+  {
+   "preset_path": "apolloIndex-86400f54.js.bin",
+   "preset_bytes": 364795,
+   "preset_md5": "1dda609c8f6ead54869c38cfea97a41c",
+   "device_name": "apolloIndex-86400f54.js.bin",
+   "device_md5": "1dda609c8f6ead54869c38cfea97a41c",
+   "md5_match": true
+  },
+  {
+   "preset_path": "systemInfoManager-7599e3d2.js.bin",
+   "preset_bytes": 44703,
+   "preset_md5": "9eeda2c8e6b06067cc89ddf10bf0e2e6",
+   "device_name": "systemInfoManager-7599e3d2.js.bin",
+   "device_md5": "9eeda2c8e6b06067cc89ddf10bf0e2e6",
+   "md5_match": true
+  },
+  {
+   "preset_path": "libs/arm64-orange/libbusiness_verify.so",
+   "preset_bytes": 55192,
+   "preset_md5": "74ea44eb53340bee86752f0e4dce476a",
+   "device_name": "libbusiness_verify_235409165.so",
+   "device_md5": "9c2830f990ad335cb0dd6c760bf7bdbb",
+   "md5_match": false
+  },
+  {
+   "preset_path": "libs/arm64-orange/libjsapi_verify.so",
+   "preset_bytes": 67480,
+   "preset_md5": "2d4b5ef04fc0550682e37b8aae5fefac",
+   "device_name": "libjsapi_verify_235409165.so",
+   "device_md5": "d5ede6e2ed740f747b10cde8bd2d6cee",
+   "md5_match": false
+  }
+ ],
+ "conclusion": "manifest.json 与关键 js.bin md5 与设备安装一致 → 代码 = 预设 2.8.10；仅 2 个 .so 在设备上改名(后缀 _235409165)并放大：libjsapi_verify 67,480→211,296 B (+143,816)、libbusiness_verify 55,192→79,824 B (+24,632)，与 C-044–C-050 观察同型（平台安装行为，未裁定）"
+}

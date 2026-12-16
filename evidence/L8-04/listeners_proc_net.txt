@@ -1,0 +1,12 @@
+# L8-04 derived listener table (from evidence/L2-04/02_sockets.txt + 01_ps.txt; SNAP-2026-12-15)
+# external peer addresses are never printed; only listening rows are decoded
+proto	listen_addr	port	uid	inode	origin	owner	basis
+tcp	0.0.0.0:2222	2222	0	3008	project-injected	sshd（项目期注入，/userdisk/ssh）	L2-04 §0.6 结论（推断）
+tcp	127.0.0.1:8849	8849	0	10245	project-injected	node mitm_server.js（项目期注入，仅回环）	L2-04 §0.6 结论（推断）
+tcp	0.0.0.0:53	53	0	3704	factory	dnsmasq	L2-04/01_ps.txt fd7（确证）
+tcp	0.0.0.0:443	443	0	10244	project-injected	node mitm_server.js（项目期注入）	L2-04 §0.6 结论（推断）
+tcp	0.0.0.0:9307	9307	0	9254	factory	miniapp	L2-04/01_ps.txt fd61（确证）
+udp	0.0.0.0:53	53	0	3703	factory	dnsmasq	L2-04/01_ps.txt fd6（确证）
+udp	0.0.0.0:67	67	0	3700	factory	dnsmasq	L2-04/01_ps.txt fd4（确证）
+udp	0.0.0.0:68	68	0	3577	factory	dhcpcd	L2-04/01_ps.txt fd3（确证）
+# summary {"tcp_listen_total":5,"tcp_wildcard":4,"tcp_loopback_only":1,"udp_listen_total":3,"factory_tcp_listen":2,"project_injected_tcp_listen":3,"factory_udp_listen":3}

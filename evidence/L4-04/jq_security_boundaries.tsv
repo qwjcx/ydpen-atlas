@@ -1,0 +1,23 @@
+module	capability	boundary_or_enforcement	evidence
+fs	读文件/列目录/stat：Sandbox::changePath(path)	changePath: path 以沙箱根前缀开头→原样；否则 pathjoin(根,path)。四方法走沙箱：exists/readFile/readdir/stat	jq_callers/PLT: JSFsModule::exists 0x76d41c, readFile 0x76d65c, readdir 0x76f9f0+0x76fccc, stat 0x770f80 -> jq::Sandbox::changePath
+fs	写/删/statfs 不调用 Sandbox::changePath	mkdir/rm/statfs 直接把入参 path 交 mkdirs/removeDir/removeFile/statvfs64；无路径校验字符串被引用	jq_calls.json: JSFsModule::mkdir/rm/statfs 的 PLT 调用列表不含 changePath
+fs	rm 可递归删目录、rm 可删单文件	isDir(path)? removeDir(path): removeFile(path)（无 sandbox 映射）	jq::JSFsModule::rm PLT call list
+fs	对象类型判定：readdir({withFileTypes:true}) -> Dirent	Dirent 判定基于 lstat 类型：7 谓词 + name accessor	fs_init 0x76dc70..0x76e1c8 注册事件
+path	纯字符串拼接 pathjoin(vector<string>)	无文件系统访问；仅 string append/replace	jq::pathjoin PLT calls: _M_append/_M_replace_aux/reserve
+zip	extractall 目标目录沙箱化；zip 文件路径不沙箱	dest -> Sandbox::changePath；zip 路径来自 ZipFile 构造/入参；miniUnzip 内部是否校验 ../（zip slip）未定位	jq::JSZipFile::extractall PLT: changePath, exists, mkdirs, miniUnzip
+sqlite3	Database.open 路径沙箱化并自动建父目录（:memory: 例外）	compare(':memory:') -> changePath + ensureFileDir -> sqlite3_open；exec/prepare 在该库上执行任意 SQL	jq::JSDatabase::open PLT call list
+sqlite3	SQL 能力：exec（多语句）/prepare+bind+step/run/all	无 SQL 白名单；仅 db 有效性检查 _checkDbValid	jq::JSDatabase::exec / JSStatement::all PLT calls
+util	原型链改写 setObjectBaseProto	参数须为 object；可改变任意 JS 对象原型（原型污染面）	jq::JSUtil::setObjectBaseProto 字符串 'subObject and protoObject should be object type'
+http	任意 URL HTTP(S) 请求（libcurl）	未发现域名/协议白名单字符串；method 支持 GET/POST/HEAD/OPTIONS/PATCH 等（CurlLooper）；支持 headers/data/timeout/maxRedirects/decompress	jq::JSHttp::_createRequest 字符串 + CurlLooper::_tryAddNextTaskLocked
+http	download outPath 不经过 Sandbox	JSHttp 系列无 Sandbox::changePath 调用；outPath 由 options 提供	jq_calls.json 中 changePath 调用者仅 fs/sqlite3/zip
+http	postFormData multipart 支持 file_text/file_binary 字段	multipart/form-data；文件名/内容来自 options	jq::JSHttp::_createRequest 字符串 file_text; file_binary; filename
+storage	KV 存储命名空间 'storage/'，走 SharedPreferences 单例	_getSp(): 取环境路径字符串 + append 'storage/' -> SharedPreferences::getInstance(name, path)；缺省 getStorage 返回字符串 '__null__'	jq::JSStorage::_getSp 0x78ad64 'storage/' + 0x284860 SharedPreferences::getInstance
+crypto	Hash 仅 'md5'|'sha256'；hashFile/updateFile 直接 fopen 任意路径	JSHash::OnCtor 比较 md5/sha256，否则抛 'hash method invalid %s'；hashFile/updateFile 调 exists/fopen64('rb')，无 Sandbox	jq::JSHash::OnCtor / hashFile PLT call list
+crypto	base64 编解码入参类型限定	base64Encode 仅 ArrayBuffer；base64Decode 仅 String	jq::Base64Encode / Base64Decode 字符串
+miniapp	暴露 appid/appDir/dataDir/topApp 四个只读属性	SetAccessor 只读 getter（无 setter 回调）	jq::miniapp_init 事件流（4 个 set_accessor）
+wpa	WpaMonitor.doCommand 原样下发 wpa 控制命令；startWpaMonitorManager 接受任意 socket 路径	WpaClient::doStringCommand；WpaMonitorManager::startMonitoring(iface, WpaEnv*)；start 参数 'arg0 should be string of wpa socket path'	jq::doCommand / startWpaMonitorManager 0x78d180 / JSWpaMonitor::OnCtor 0x78db04
+network	getStatus 探针 8.8.8.8:53，返回 'connect'/'disconnect'	check_internet_connection(): getaddrinfo('8.8.8.8','53') socket/connect(fcntl O_NONBLOCK)/select/getsockopt；0=成功→'connect'	jq::check_internet_connection 0x77b4b0: strings 8.8.8.8, 53; getStatus 0x77b6e0: cbnz + 'connect'/'disconnect'
+net	任意 host/port TCP/UDP socket，无白名单/TLS	new net.Socket(options{host,port,type:'udp'?}); connect(): getaddrinfo/connect/fcntl O_NONBLOCK/IOPoll；send(): string 或二进制	jq::JSNet::OnCtor 字符串 host/port/type/'udp'；JSNet::connect PLT call list
+process	任意命令执行（exec）	options: maxBuffer/cwd/argv0/timeout/killSignal/env；openpty + fork + chdir + waitpid；PATH 默认 /bin:/usr/bin；无 sandbox/prison 调用	jq::JSProcess::exec 字符串/PLT: openpty, fork, chdir, waitpid, PATH /bin:/usr/bin
+process	ChildProcess.kill 发信号；超时用 killSignal	killSignal(%d) should be > 0; subprocess(pid:%d) already exited	jq::JSChildProcess::kill 字符串
+global	权限门：13 个 C 模块在进程级 registerCModuleLoader 注册；未见按 appid 的模块白名单	libfalcon 无按 app 的 allowlist 字符串；是否由上层策略限制 require 未验证	register_jq_jsapi 13x registerCModuleLoader；libjsapi_proxy loadQJSModule 仅查全局 map

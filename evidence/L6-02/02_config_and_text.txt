@@ -1,0 +1,90 @@
+## 02_config_and_text (SNAP-2026-12-15; server unpack tree oem/YoudaoDictPen/output/nmt/; read-only)
+
+=== transformer_c2e/model.cfg (341 B)
+model-path=model-140000-qsh64
+src-vocab=en.vocab
+tgt-vocab=en.vocab
+beam-width=1
+num-frequent-words=1000
+num-candidate-words=4000
+bpe_codec_file=cnen.codec
+lang_resource_path=lang_resource
+use-placeholder=true
+placeholder-count=5
+bpe_exclude_voc_file=bpe_exclude.voc
+use-target-case-label=true
+tgt-case-vocab=truecase.vocab
+version=20220322
+
+=== transformer_c2e/checklist (1307 B, 20 lines)
+009d514c9d3070a78349259ba7f117b0  ./bpe_exclude.voc
+d2422a7eed93855ebb9dc03e7809ba60  ./cnen.codec.bin
+371428a05c7552bc5ed98da1d2cfa8c9  ./en.vocab.bin
+8a194be9c6c29dd5e373a5e00c0415b4  ./lang_resource/Dic/jieba.dict.utf8.bin
+3d1299cf7d3fcbaaa6de8e237553d9e5  ./lang_resource/HONORIFICS
+05f8a32f0df80058e1019022931df13e  ./lang_resource/chnWordSegVocab
+ce5237cbe032816ab16d572b8603e378  ./lang_resource/default_emoji
+09d3b1361bfd9a52eb56e0a47306f258  ./lang_resource/default_linuxpath_suffix
+5fcd06a69c15986dbb6deaa86cff0a6b  ./lang_resource/default_placeholder_url_domainName_suffix
+9bc1c2bf224f006163610b97eef80411  ./lang_resource/default_placeholder_url_prefix
+8ea2c36496feabd1ab4073c8caf38faa  ./lang_resource/default_postfix
+4e91ddb91e966838443a7f897559404d  ./lang_resource/default_prefix.en
+c2aef60cb30d5c42edb599486911b948  ./lang_resource/default_url_domainName_suffix
+9bc1c2bf224f006163610b97eef80411  ./lang_resource/default_url_prefix
+976c259c5ead772bfda79d7515c184ec  ./lang_resource/default_winpath_suffix
+530132ecd3ba8306c17d82c1fa013b46  ./lang_resource/engBiWord.dic
+9e698daae344c92b09861f5e95b97511  ./lang_resource/engWord.dic
+14fd33639f287989346ba8b11005ecee  ./model-140000-qsh64.bin
+16e5c986ef22d04756c4e75c43dbe705  ./model.cfg
+d6c68e36ec170903f9b6d76d300d1960  ./truecase.vocab.bin
+
+=== transformer_c2e/bpe_exclude.voc (114 B)
+youdaoplaceholder0
+youdaoplaceholder1
+youdaoplaceholder2
+youdaoplaceholder3
+youdaoplaceholder4
+youdaoplaceholder5
+
+=== transformer_e2c/checklist (92 B, 2 lines)
+02a1c6b6d8f18ae7232c4c1e07cbdd5d  ./model.bin
+ba33e1329e0b2ca1371d1e5ae6c0abdf  ./model.dat
+
+=== transformer_e2c has no model.cfg
+absent
+
+=== lang_resource files (name, bytes, first 60 bytes preview)
+HONORIFICS	366	A.\nAdj.\nAdm.\nAdv.\nAsst.\nB.\nBart.\nBldg.\nBrig.\nBros.\nC.\nCapt.\nCmdr.\nCol.
+chnWordSegVocab	1798807	一家\n两家\n三家\n四家\n五家\n六家\n七家\n八家\n九家\n十家\n
+default_emoji	181974	# emoji-sequences.txt\n# Date: 2020-08-31, 01:06:24 GMT\n# © 2020 Unico
+default_linuxpath_suffix	44	bin\ndev\netc\nhome\nlib\nproc\nroot\nsbin\nusr\nvar\n
+default_placeholder_url_domainName_suffix	44	com\ncn\nus\nuk\njp\nhk\nnet\norg\nedu\ngov\nbiz\ninfo\n
+default_placeholder_url_prefix	32	ftp\nhttp\nhttps\nmms\nthunder\ned2k\n
+default_postfix	17	d\nm\nll\nre\ns\nt\nve\n
+default_prefix.en	263	adj\nadm\nadv\napr\nasst\naug\nave\nbldg\nbrig\nbros\ncapt\ncmdr\ncol\ncomdr\ncon\nco
+default_url_domainName_suffix	19	com\ncn\nnet\norg\nedu\n
+default_url_prefix	32	ftp\nhttp\nhttps\nmms\nthunder\ned2k\n
+default_winpath_suffix	79	Program Files\nWindows\nUsers\nDocuments and Settings\nProgram Files (x86)
+engBiWord.dic	5876	Abraham Lincoln\nAbu Simbel\nAcademy Awards\nAdriatic Sea\nAir China\nAleut
+engWord.dic	28045	Aarhus\nAaron\nA.B.\nAbbey\nAbby\nABC\nAbe\nAbel\nAbelian\nAberdeen\nABETS\nAbidj
+Dic/jieba.dict.utf8.bin	1617607	�YBB????????????????????????????????????0???�???????�???map<str, pair<
+
+=== llmModel boundary (L6-01 scope; listed for dir total only)
+model-path=model.npz
+tokenizer-path=tokenizer.txt
+num-threads=8
+-- tokenizer.txt first 2 lines (truncated 120 chars)
+430 3
+3 3 0
+
+=== per-subdir file counts / bytes
+llmModel files=3
+llmModel bytes=275077597
+transformer_c2e files=21
+transformer_c2e bytes=59980780
+transformer_e2c files=3
+transformer_e2c bytes=59291908
+total files=
+27
+total bytes=
+394350285

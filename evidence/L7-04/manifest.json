@@ -1,0 +1,256 @@
+{
+  "bucket": "L7-04",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "L7-04 manifest v1",
+  "note": "E-<sha256[:12]> 指向 evidence/L7-04/ 下公开脱敏加工产物；未脱敏原始扫描输出为 Tier 0，存私有 vault，不公开。",
+  "updated_at": "2026-12-16",
+  "artifacts": [
+    {
+      "alias": "L7-04#1",
+      "id": "E-ee191ee424f5",
+      "path": "evidence/L7-04/01_inputs.txt",
+      "sha256": "ee191ee424f59f8bc4548b5cbfdb8ea870026834657ae956d6cadf6cfe60a52e",
+      "bytes": 5710,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "input inventory: 27 targets (path, bytes, sha256, n_strings) + 3 supplemental"
+    },
+    {
+      "alias": "L7-04#2",
+      "id": "E-704c73694afb",
+      "path": "evidence/L7-04/02_endpoints.txt",
+      "sha256": "704c73694afbe5d32a6092b8fd3d3f8f4f86013e36a0351ab65701e40f641fda",
+      "bytes": 7784,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "URL/WS endpoints and API paths extracted from targets (sanitized)"
+    },
+    {
+      "alias": "L7-04#3",
+      "id": "E-83839458ae9f",
+      "path": "evidence/L7-04/03_http_common_sign.txt",
+      "sha256": "83839458ae9f6a3c9d2ba240ec2e17bf1869c5254329f87e2e70145c73167e58",
+      "bytes": 6834,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "HTTP common params, sign/query templates, httpBridge pool, app sign literals, headers"
+    },
+    {
+      "alias": "L7-04#4",
+      "id": "E-6f8a6338465c",
+      "path": "evidence/L7-04/04_sse.txt",
+      "sha256": "6f8a6338465c52f249ec3627ca6b44cb280b60d1c87c584d5a97f3055970fd40",
+      "bytes": 6710,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "SSE: text/event-stream, YHttpSSE literal/call sites, littlep/hiecho event and field names"
+    },
+    {
+      "alias": "L7-04#5",
+      "id": "E-c9ae13db9d2d",
+      "path": "evidence/L7-04/05_websocket.txt",
+      "sha256": "c9ae13db9d2d01f94938b28f0e5e80abe4e37cfa0e587152cb1feb18528a0cad",
+      "bytes": 12584,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "WebSocket: websocketpp base, device_socket heartbeat/message fields, scanner WS handshake"
+    },
+    {
+      "alias": "L7-04#6",
+      "id": "E-9e260a82e4c9",
+      "path": "evidence/L7-04/06_tts_asr.txt",
+      "sha256": "9e260a82e4c9b7fd6774f870fa71be69df4bcdbb8c3f6b9196f687b64c7243a8",
+      "bytes": 31525,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "TTS/ASR protocol strings: stream_tts, wrapper ws/tts, zhiyun, 6 ASR channels, asrapi"
+    },
+    {
+      "alias": "L7-04#7",
+      "id": "E-d0832d318655",
+      "path": "evidence/L7-04/07_ota.txt",
+      "sha256": "d0832d318655786d55e1c1de1a6c259197e6c7701cc044b76947363c8446b506",
+      "bytes": 30025,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "OTA: ADUPS dmgr endpoints, ota_mgr/ota_download control payload, update_engine misc CLI"
+    },
+    {
+      "alias": "L7-04#8",
+      "id": "E-7f10318d5e11",
+      "path": "evidence/L7-04/08_ubus_shm.txt",
+      "sha256": "7f10318d5e11ca3bf4c725ae765beddc37c3fe97643519d2471f32bd34a0f047",
+      "bytes": 8675,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "ubus: 31 sender topics, 4 uevent receive topics, YShm/SysV/sem, MsgType, ota_mgr shm paths"
+    },
+    {
+      "alias": "L7-04#9",
+      "id": "E-f5d7db5658bd",
+      "path": "evidence/L7-04/09_disasm_signs.txt",
+      "sha256": "f5d7db5658bdd520b2b7efc2442776483b632b04d8eaa3e82c9f76133586e108",
+      "bytes": 5825,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "AArch64 disasm summary of 6 signing functions (literals + resolved calls)"
+    },
+    {
+      "alias": "L7-04#10",
+      "id": "E-abd3baea07e7",
+      "path": "evidence/L7-04/10_symbols.txt",
+      "sha256": "abd3baea07e7e708544215d6c8b2a94cd8eed7ae8d56e74460da343db3fe98a5",
+      "bytes": 99970,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "protocol-relevant dynamic symbol names (YHttpSSE/YWebSocket/YStreamTTS/YShm/sign helpers)"
+    },
+    {
+      "alias": "L7-04#11",
+      "id": "E-12819a2687cf",
+      "path": "evidence/L7-04/11_error_branches.txt",
+      "sha256": "12819a2687cf8c5fd5cf361608ca42f17ab311b2ca5f4cb2595897542e034d99",
+      "bytes": 32786,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "protocol-relevant error fields and error-branch strings (subset)"
+    },
+    {
+      "alias": "L7-04#12",
+      "id": "E-ca848a405c33",
+      "path": "evidence/L7-04/scan_proto.py",
+      "sha256": "ca848a405c33b4686a31c317b536d7af2ead1598a0a0134bc689a1eff8ad987f",
+      "bytes": 9643,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "server-side raw string scanner (ROOTFS_X env; read-only; output is Tier 0 until derived)"
+    },
+    {
+      "alias": "L7-04#13",
+      "id": "E-4bf2ea7798f9",
+      "path": "evidence/L7-04/scan_asr.py",
+      "sha256": "4bf2ea7798f9e55ddef08220b483e369e3933906fc1efea62af4e4c966f84a59",
+      "bytes": 2769,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "supplemental ASR/TTS string scanner for libyasr2/SoundRecord/SoundPlayer"
+    },
+    {
+      "alias": "L7-04#14",
+      "id": "E-917c8ac2c581",
+      "path": "evidence/L7-04/ctx_dump.py",
+      "sha256": "917c8ac2c581a65e54795fc97089c25a7c08805197ae8705ea62debc6b89e2d4",
+      "bytes": 2883,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "range context dumper for core libs and OTA binaries (ROOTFS_X env)"
+    },
+    {
+      "alias": "L7-04#15",
+      "id": "E-9ea1dffd8d43",
+      "path": "evidence/L7-04/ctx_dump_apps.py",
+      "sha256": "9ea1dffd8d436213016aa02af113431c4f8539ad3cf15d70cefea1105c32708a",
+      "bytes": 2828,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "range context dumper for preset .amr members (ROOTFS_X env, in-memory zip reads)"
+    },
+    {
+      "alias": "L7-04#16",
+      "id": "E-7103520c9064",
+      "path": "evidence/L7-04/disasm_signs.py",
+      "sha256": "7103520c90640e7507fe77ed51f910d2275212835119488257905281399ff430",
+      "bytes": 6782,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "capstone 5.0.7 disassembly summary for YZhiyunSign + parentcontrol sign helpers"
+    },
+    {
+      "alias": "L7-04#17",
+      "id": "E-da8641d3f033",
+      "path": "evidence/L7-04/derive_evidence.py",
+      "sha256": "da8641d3f033048e8467d914b86c2ae5704a7c9f6d58d6d01f9a683191ac2487",
+      "bytes": 18877,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "derives sanitized 01..11 from Tier 0 raw scans (RAW_DIR argv)"
+    },
+    {
+      "alias": "L7-04#18",
+      "id": "E-338c577014c1",
+      "path": "evidence/L7-04/README.md",
+      "sha256": "338c577014c1630b468331ec5c6e592c746c3d54e73510c52edc3cbd1470b4a7",
+      "bytes": 4215,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "evidence package notes: method, sanitization, replay commands, limits"
+    },
+    {
+      "alias": "L7-04#19",
+      "id": "E-4f0635953a53",
+      "path": "evidence/L7-04/make_manifest.py",
+      "sha256": "4f0635953a538e418ddcfdec00e74d859abf7b21e5015b33252d900058e06928",
+      "bytes": 3342,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "manifest builder (sha256 -> E-id)"
+    }
+  ]
+}

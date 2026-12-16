@@ -1,0 +1,138 @@
+# L5-17 matrix (replay)
+
+## 1. hooks / Vue keys per module (exact atom match)
+  onLaunch               files(1): app.js.bin
+  onShow                 files(1): app.js.bin
+  onHide                 files(1): app.js.bin
+  onDestroy              files(1): app.js.bin
+  onLoad                 files(1): app.js.bin
+  onUnload               files(1): app.js.bin
+  onNewOptions           files(1): app.js.bin
+  beforeVueInstantiate   files(1): app.js.bin
+  created                files(5): content.js.bin, detail.js.bin, img.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  mounted                files(2): detail.js.bin, index.js.bin
+  beforeDestroy          files(3): detail.js.bin, img.js.bin, index.js.bin
+  computed               files(7): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, cleanUp.js.bin, detail.js.bin, index-3244a59e.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  methods                files(8): VerticalScroller-cbd4c1fc.js.bin, cleanUp.js.bin, content.js.bin, detail.js.bin, img.js.bin, index-3244a59e.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  watch                  files(2): index.js.bin, wifiManager-fd6582f3.js.bin
+  render                 files(9): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, cleanUp.js.bin, content.js.bin, detail.js.bin, img.js.bin, index-3244a59e.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  staticRenderFns        files(8): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, cleanUp.js.bin, content.js.bin, detail.js.bin, img.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  components             files(9): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, cleanUp.js.bin, content.js.bin, detail.js.bin, img.js.bin, index-3244a59e.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  data                   files(9): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, cleanUp.js.bin, content.js.bin, detail.js.bin, img.js.bin, index-3244a59e.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+  props                  files(8): CloseToolButton-d170a059.js.bin, VerticalScroller-cbd4c1fc.js.bin, app.js.bin, cleanUp.js.bin, detail.js.bin, index-3244a59e.js.bin, index.js.bin, wifiManager-fd6582f3.js.bin
+
+## 1b. per-module atom stats, scopeId and .vue source atoms
+  CloseToolButton-d170a059.js.bin              atoms=107  wide=0  scopeIds=3 ['data-v-34511570', 'data-v-a656db68', 'data-v-b634b8ac']
+      vue=['../../../../yd-dictpen-haasui/ui/commons/ToolButton.vue', '../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BaseToolIcon.vue', '../../../../yd-dictpen-haasui/ui/commons/toolbuttons/CloseToolButton.vue']
+  VerticalScroller-cbd4c1fc.js.bin             atoms=187  wide=0  scopeIds=4 ['data-v-3bcd7ce0', 'data-v-41c92957', 'data-v-722aaf8e', 'data-v-b5d11680']
+      vue=['../../../../yd-dictpen-haasui/ui/commons/BackButton.vue', '../../../../yd-dictpen-haasui/ui/commons/BasePage.vue', '../../../../yd-dictpen-haasui/ui/commons/VerticalScroller.vue', '../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BackToolButton.vue']
+  app.js.bin                                   atoms=142  wide=0  scopeIds=0 []
+      vue=['pages/clean/index.vue', 'pages/content/content.vue', 'pages/detail/detail.vue', 'pages/home/index.vue', 'pages/img/img.vue']
+  cleanUp.js.bin                               atoms=224  wide=3  scopeIds=2 ['data-v-3b9b2cb8', 'data-v-4b564ff2']
+      vue=['../../../../yd-dictpen-haasui/ui/commons/Button.vue', 'src/pages/clean/index.vue']
+  content.js.bin                               atoms=159  wide=2  scopeIds=1 ['data-v-1a1d528f']
+      vue=['src/pages/content/content.vue']
+  detail.js.bin                                atoms=420  wide=2  scopeIds=9 ['data-v-011ecf02', 'data-v-18813e62', 'data-v-2919c494', 'data-v-2ef56bdc', 'data-v-416c9db2', 'data-v-4417486c', 'data-v-5ee9087b', 'data-v-9b6835e8', 'data-v-c3b04f80']
+      vue=['../../../../yd-dictpen-haasui/ui/commons/SoundPlayIcon.vue', 'src/components/menu/Menu.vue', 'src/components/que/QueContent.vue', 'src/components/que/QueDeep.vue', 'src/components/que/QueSolution.vue', 'src/components/que/QueStem.vue', 'src/components/que/QueText.vue', 'src/components/que/SoundPlayButton.vue', 'src/pages/detail/detail.vue']
+  entranceExamSprintModule-d41f4f11.js.bin     atoms=8    wide=0  scopeIds=0 []
+      vue=[]
+  img.js.bin                                   atoms=86   wide=0  scopeIds=1 ['data-v-4d5e9323']
+      vue=['src/pages/img/img.vue']
+  index-3244a59e.js.bin                        atoms=67   wide=0  scopeIds=0 []
+      vue=[]
+  index.js.bin                                 atoms=634  wide=18 scopeIds=6 ['data-v-147ca010', 'data-v-4be8cb22', 'data-v-560b617b', 'data-v-5b685826', 'data-v-bde2d2c0', 'data-v-cc5e57fa']
+      vue=['src/components/common/RequestNetwork.vue', 'src/components/home/BookContent.vue', 'src/components/home/SelectGrade.vue', 'src/components/home/SelectTextbook.vue', 'src/components/home/UpdateModel.vue', 'src/pages/home/index.vue']
+  wifiManager-fd6582f3.js.bin                  atoms=402  wide=2  scopeIds=7 ['data-v-245dc664', 'data-v-29d9158d', 'data-v-675c273e', 'data-v-71142dc5', 'data-v-7d5f56a0', 'data-v-bbcf3114', 'data-v-cab70dd6']
+      vue=['../../../../yd-dictpen-haasui/ui/commons/HorizontalScroller.vue', '../../../../yd-dictpen-haasui/ui/commons/LoadingDataTips.vue', '../../../../yd-dictpen-haasui/ui/commons/LoadingIcon.vue', 'src/components/common/CommonList.vue', 'src/components/common/CommonTab.vue', 'src/components/common/MoreSelect.vue', 'src/components/home/ContentChoose.vue']
+
+## 2. wide-character atoms (UI copy), per module
+  cleanUp.js.bin: 是否清除APP中所有下载内容？ || 清除 || 取消
+  content.js.bin: 该功能需要联网使用 || 资源加载中，请耐心等待...
+  detail.js.bin: 答案 || 解析
+  index.js.bin: 此功能需要联网使用，请联网 || 去联网 || 选择学段 || 选择年级 || 选择学期 || 选择类型 || 选择教材版本 || 发现新资源包，是否更新？ || 以后再说 || 立即更新 || 资源下载中，请耐心等待... || 资源加载中，请耐心等待... || 请选择教材版本 || 数据加载中... || 下载教材，请连接网络 || 暂无书籍 || 资源下载失败，请重试 || 请连接网络
+  wifiManager-fd6582f3.js.bin: 数据加载中... || 栏目选择
+
+## 3. image literal references vs files on disk
+  disk images=44 referenced=44 unreferenced=0
+  REF images/05e3ded92a7a1cf0024ebf4ea6dc13fd.png <- index.js.bin
+  REF images/099bee232a4909fcc18529af2d21152e.png <- wifiManager-fd6582f3.js.bin
+  REF images/0a82d461a8ac2e1ca51d1a62da101023.png <- wifiManager-fd6582f3.js.bin
+  REF images/18cd8e3064e7446cd0ae3e123ba6680c.png <- wifiManager-fd6582f3.js.bin
+  REF images/1ac4db58c153b16f2eef7bcbd157c0ba.png <- index.js.bin
+  REF images/1c0a3b68a5c4e9e1aa4b9d9d01fc5976.png <- wifiManager-fd6582f3.js.bin
+  REF images/29ded4eb09143ce71eeeddf71c6524d4.png <- VerticalScroller-cbd4c1fc.js.bin
+  REF images/2b3c73c01430261b6d26d0e8faed9b88.png <- wifiManager-fd6582f3.js.bin
+  REF images/33d265e25fbe26d470427eff9dbb9f5e.png <- wifiManager-fd6582f3.js.bin
+  REF images/49714743b85500708ac0bfde6c6d8e0c.png <- VerticalScroller-cbd4c1fc.js.bin
+  REF images/4a77c2567077a467d29338cef7b0530c.png <- detail.js.bin
+  REF images/56418e282dece5ff090cffe1f72c9103.png <- wifiManager-fd6582f3.js.bin
+  REF images/5914b43bb3585e04c7a50e6b1487eb87.png <- VerticalScroller-cbd4c1fc.js.bin
+  REF images/75c143b473dd1af2a8e581cb648438f9.png <- detail.js.bin
+  REF images/77901e508da4b273f1c07e162d92b2c6.png <- wifiManager-fd6582f3.js.bin
+  REF images/78d231679517eb95bf9197579d45d45c.png <- index.js.bin
+  REF images/7c2b8f2034185fd73ac53760448cb53f.png <- CloseToolButton-d170a059.js.bin
+  REF images/7d6533681391be3b1b7bac1c4d28fcd8.png <- VerticalScroller-cbd4c1fc.js.bin
+  REF images/8003468d6a48c8d8d189aa5f7e307b3c.png <- wifiManager-fd6582f3.js.bin
+  REF images/82563ae489fa3e4002ce9bcae012c5dc.png <- wifiManager-fd6582f3.js.bin
+  REF images/833a9685d65b4aaff61ba6ca9d988988.png <- wifiManager-fd6582f3.js.bin
+  REF images/853222bd5b9f1f48319b9abd92b15610.png <- wifiManager-fd6582f3.js.bin
+  REF images/8f4a6c25d907f52c4883145e4c85b687.png <- wifiManager-fd6582f3.js.bin
+  REF images/913f80c11ec19d56c9a9b2f51ec2f4d7.png <- wifiManager-fd6582f3.js.bin
+  REF images/93138e58f6660fa2036ea9ae825f24fb.png <- wifiManager-fd6582f3.js.bin
+  REF images/99a5f67ce87529a4b177b9370b22e4d1.png <- wifiManager-fd6582f3.js.bin
+  REF images/9a8aed96dbed1f3337b7ccfab98a0cd8.png <- wifiManager-fd6582f3.js.bin
+  REF images/9be1ec26da5ee6ece58e949c07d91b57.png <- wifiManager-fd6582f3.js.bin
+  REF images/9dbd3ded67a568590e6f8129762e1b39.png <- wifiManager-fd6582f3.js.bin
+  REF images/9f4379667c157ad22347c8e4d0452c52.png <- cleanUp.js.bin
+  REF images/a374d15929663c081ca85bdef294a44d.png <- wifiManager-fd6582f3.js.bin
+  REF images/ab367a1540258c9eb152f725564b9e52.png <- detail.js.bin
+  REF images/ad1fa0341f52336a8c6ef2a426d43756.png <- wifiManager-fd6582f3.js.bin
+  REF images/b1a1ffa361af6a265d91b9ea68e5a9aa.png <- wifiManager-fd6582f3.js.bin
+  REF images/b456bd01ef287e90856045629d91ffa6.png <- detail.js.bin
+  REF images/b79f6f4a063db23b39d81a0ae46fe7bd.png <- wifiManager-fd6582f3.js.bin
+  REF images/b821ad73f4875bcaf82e83c324835709.png <- wifiManager-fd6582f3.js.bin
+  REF images/ba5074e36ea4641c81e33f1679b091a4.png <- detail.js.bin
+  REF images/ba72a2e1cd02da7d39c1c9a0101cdd6f.png <- wifiManager-fd6582f3.js.bin
+  REF images/c1b991cf880b84537b8a12b8d19a4e28.png <- wifiManager-fd6582f3.js.bin
+  REF images/cb2252bfd97daa52a1754bbf0debe51e.png <- wifiManager-fd6582f3.js.bin
+  REF images/dbfb410789c7bd88450add7de2e2d101.png <- wifiManager-fd6582f3.js.bin
+  REF images/e2d0cb06720c9859ae9e4baae99d7d79.png <- wifiManager-fd6582f3.js.bin
+  REF images/e89179987949f4defe891ac1e52199d6.png <- wifiManager-fd6582f3.js.bin
+
+## 4. native bridge method/signal atom matrix (entranceExamSprint)
+  entranceExamSprint         files(3): cleanUp.js.bin, entranceExamSprintModule-d41f4f11.js.bin, index.js.bin
+  getEntranceExamSprint      files(3): cleanUp.js.bin, entranceExamSprintModule-d41f4f11.js.bin, index.js.bin
+  bookConfig                 files(0): 
+  readBookContent            files(0): 
+  getBooks                   files(1): index.js.bin
+  loadSubjects               files(0): 
+  loadSchoolSections         files(0): 
+  loadBookTypes              files(0): 
+  loadBooks                  files(1): index.js.bin
+  loadBook                   files(1): index.js.bin
+  loadBookContent            files(1): index.js.bin
+  loadLastUsedBook           files(1): index.js.bin
+  saveLastUsedBook           files(1): index.js.bin
+  startDownloadBook          files(1): index.js.bin
+  saveLastStudyRecord        files(0): 
+  loadLastStudyRecord        files(0): 
+  cleanUp                    files(2): app.js.bin, cleanUp.js.bin
+  getBookConfig              files(1): index.js.bin
+  getBookSubject             files(1): index.js.bin
+  loadBookTypesFromServer    files(1): index.js.bin
+  notifyCleanUpFinish        files(1): cleanUp.js.bin
+  downloadProgress           files(1): index.js.bin
+  cleanUpFinish              files(1): index.js.bin
+  initObserver               files(0): 
+
+## 5. cross-app / navigation atoms
+  falcon://                                    files(1): index.js.bin
+  falcon://8080282263329158/userCenter         files(1): index.js.bin
+  8080272425914438                             files(1): index.js.bin
+  8080282263329158                             files(1): index.js.bin
+  /wifi                                        files(1): index.js.bin
+  /unloggedPage                                files(1): index.js.bin
+  navTo                                        files(2): app.js.bin, index.js.bin
+  $service_proxy                               files(1): index.js.bin
+  pmToken                                      files(1): index.js.bin
+  userCenter                                   files(0): 

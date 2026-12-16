@@ -1,0 +1,703 @@
+# L1-03 05 update_engine / ota_mgr / ota_download 静态解剖（replay）
+# 来源: rootfs_x（system_a erofs 解包树）; 快照: SNAP-2026-12-15
+
+update_engine        102024 B  sha256=f74a0a30c138f7f1d4f6d1bb11fb3480a96d287ae6a8de635f120c38fdf3ee7b
+ota_mgr               47336 B  sha256=f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce
+ota_download         109144 B  sha256=085f7a0cf9b8ddece28b0b88d65f6eebc7b538f8c25a8fa21a7fd83e1761b773
+libydhal_ota.so       10000 B  sha256=e930168ec70f303acfa601c2fda4312fc54403d65ab811483f2dfe8c7c71359a
+switchPartition       10016 B  sha256=a44a0961bfb97f5fcadc1d240b3cbbe0b37523d411685749af08fe112625abec
+
+## update_engine：--misc/其他命令行帮助文本（.rodata 原始字符串）
+  --misc=init          Linux A/B mode: Initialize misc information.
+
+  --misc=now             Linux A/B mode: Setting the current partition to bootable.
+
+  --misc=check         Linux A/B mode: Check and recovery other partition.
+
+  --misc=clear         Linux A/B mode: Setting the current partition to unbootable.
+
+  --misc=other           Linux A/B mode: Setting another partition to bootable.
+
+  --misc=update          Recovery mode: Setting the partition to be upgraded.
+
+  --misc=display       Show misc information.
+
+  --misc=wipe_userdata   Format data partition.
+
+  --misc=other_clear     Linux A/B mode: Setting the another partition to unbootable.
+
+  --update_version=string      Get/Set update info information.
+
+  --update=string      Get/Set update info information.
+
+  --partition=0x3FFC00   Set the partition to be upgraded.(NOTICE: OTA not support upgrade loader and parameter)
+
+  --reboot               Restart the machine at the end of the program.
+
+  --version_url=url      The path to the file of version.
+
+  --image_url=url        Path to upgrade firmware.
+
+  --savepath=url         save the update.img to url.
+
+
+## update_engine：--partition 位掩码注释（.rodata 原文摘录）
+  --partition=0x3FFC00   Set the partition to be upgraded.(NOTICE: OTA not support upgrade loader and parameter)
+  0x3FFC00: 0011 1111 1111 1100 0000 0000.
+  uboot trust boot recovery rootfs oem
+  uboot_a uboot_b boot_a boot_b system_a system_b.
+  000000000000000000000000: reserved
+  100000000000000000000000: Upgrade loader
+  010000000000000000000000: Upgrade parameter
+  001000000000000000000000: Upgrade uboot
+  000100000000000000000000: Upgrade trust
+  000010000000000000000000: Upgrade boot
+  000001000000000000000000: Upgrade recovery
+  000000100000000000000000: Upgrade rootfs
+  000000010000000000000000: Upgrade oem
+  000000001000000000000000: Upgrade uboot_a
+  000000000100000000000000: Upgrade uboot_b
+  000000000010000000000000: Upgrade boot_a
+  000000000001000000000000: Upgrade boot_b
+  000000000000100000000000: Upgrade system_a
+  000000000000010000000000: Upgrade system_b
+  000000000000001000000000: Upgrade misc
+  000000000000000100000000: Upgrade userdata
+
+## update_engine：关键字符串 xrefs
+  sizeof(struct AvbABData)                      va=0x12288 xrefs=0x6fc0,0x6fd0
+  Magic is incorrect.                           va=0x11ff0 xrefs=0x6828
+  initUpdateData                                va=0x11ed8 xrefs=0x63fc
+  version_a=%s version_b=%s status=0            va=0x11f98 xrefs=0x65b0
+  update.info = %s.                             va=0x123d0 xrefs=0x70b4
+  boot-recovery                                 va=0x128e8 xrefs=0x9ebc
+  update recovery in normal system.             va=0x128a8 xrefs=0x9df8
+  slot_suffix                                   va=0x13af8 xrefs=0xc474
+  Current Mode is recovery.                     va=0x13b38 xrefs=0xc56c
+
+## read AB metadata（0x5978..0x5a28）：RK3562 平台读到 misc+0x800 共 0x20 B
+5978:	stp	x29, x30, [sp, #-0x20]!
+597c:	mov	x29, sp
+5980:	str	x0, [sp, #0x18]
+5984:	adrp	x0, #0x26000
+5988:	ldr	x0, [x0, #0xfb0]
+598c:	ldr	w0, [x0]
+5990:	cmp	w0, #0xf
+5994:	b.eq	#0x59fc
+5998:	adrp	x0, #0x26000
+599c:	ldr	x0, [x0, #0xfb0]
+59a0:	ldr	w0, [x0]
+59a4:	cmp	w0, #0x10
+59a8:	b.eq	#0x59fc
+59ac:	adrp	x0, #0x26000
+59b0:	ldr	x0, [x0, #0xfb0]
+59b4:	ldr	w0, [x0]
+59b8:	cmp	w0, #0x11
+59bc:	b.eq	#0x59fc
+59c0:	adrp	x0, #0x26000
+59c4:	ldr	x0, [x0, #0xfb0]
+59c8:	ldr	w0, [x0]
+59cc:	cmp	w0, #0x16
+59d0:	b.eq	#0x59fc
+59d4:	adrp	x0, #0x26000
+59d8:	ldr	x0, [x0, #0xfb0]
+59dc:	ldr	w0, [x0]
+59e0:	cmp	w0, #0x1d
+59e4:	b.eq	#0x59fc
+59e8:	adrp	x0, #0x26000
+59ec:	ldr	x0, [x0, #0xfb0]
+59f0:	ldr	w0, [x0]
+59f4:	cmp	w0, #0x12
+59f8:	b.ne	#0x5a10
+59fc:	mov	w2, #0x20
+5a00:	mov	w1, #0
+5a04:	ldr	x0, [sp, #0x18]
+5a08:	bl	#0x57a4
+5a0c:	b	#0x5a24
+5a10:	mov	w2, #0x20
+5a14:	mov	w1, #0x800
+5a18:	ldr	x0, [sp, #0x18]
+5a1c:	bl	#0x57a4
+5a20:	nop	
+5a24:	ldp	x29, x30, [sp], #0x20
+
+## read bootloader info（0x5ae0..0x5b28）：读 misc+0x4000 共 0x440 B；write（0x5b04）同址
+5ae0:	stp	x29, x30, [sp, #-0x20]!
+5ae4:	mov	x29, sp
+5ae8:	str	x0, [sp, #0x18]
+5aec:	mov	w2, #0x440
+5af0:	mov	w1, #0x4000
+5af4:	ldr	x0, [sp, #0x18]
+5af8:	bl	#0x57a4
+5afc:	ldp	x29, x30, [sp], #0x20
+5b00:	ret	
+5b04:	stp	x29, x30, [sp, #-0x20]!
+5b08:	mov	x29, sp
+5b0c:	str	x0, [sp, #0x18]
+5b10:	mov	w2, #0x440
+5b14:	mov	w1, #0x4000
+5b18:	ldr	x0, [sp, #0x18]
+5b1c:	bl	#0x5750
+5b20:	ldp	x29, x30, [sp], #0x20
+5b24:	ret	
+
+## read update info（0x5b28..0x5b70）：本机读 misc+0x100000 共 0x200 B
+5b28:	stp	x29, x30, [sp, #-0x20]!
+5b2c:	mov	x29, sp
+5b30:	str	x0, [sp, #0x18]
+5b34:	adrp	x0, #0x26000
+5b38:	ldr	x0, [x0, #0xfb0]
+5b3c:	ldr	w0, [x0]
+5b40:	cmp	w0, #0x14
+5b44:	b.eq	#0x5be8
+5b48:	adrp	x0, #0x26000
+5b4c:	ldr	x0, [x0, #0xfb0]
+5b50:	ldr	w0, [x0]
+5b54:	cmp	w0, #0x15
+5b58:	b.eq	#0x5be8
+5b5c:	adrp	x0, #0x26000
+5b60:	ldr	x0, [x0, #0xfb0]
+5b64:	ldr	w0, [x0]
+5b68:	cmp	w0, #0x1c
+5b6c:	b.eq	#0x5be8
+
+## update_version/initUpdateData（0x63b8..0x6418）
+63b8:	sub	sp, sp, #0x260
+63bc:	stp	x29, x30, [sp]
+63c0:	mov	x29, sp
+63c4:	adrp	x0, #0x26000
+63c8:	ldr	x0, [x0, #0xfb8]
+63cc:	ldr	x1, [x0]
+63d0:	str	x1, [sp, #0x258]
+63d4:	mov	x1, #0
+63d8:	str	wzr, [sp, #0x14]
+63dc:	adrp	x0, #0x11000
+63e0:	add	x0, x0, #0xed0
+63e4:	bl	#0x2200
+63e8:	cmp	x0, #0
+63ec:	cset	w0, eq
+63f0:	and	w0, w0, #0xff
+63f4:	cmp	w0, #0
+63f8:	b.eq	#0x6418
+63fc:	adrp	x0, #0x11000
+6400:	add	x1, x0, #0xed8
+6404:	adrp	x0, #0x11000
+6408:	add	x0, x0, #0xee8
+640c:	bl	#0x2280
+6410:	mov	w0, #-1
+6414:	b	#0x6678
+
+## update_version 写 0x200 B 块（"INF\0" + version_a/version_b/status + crc32@0x1fc）
+6570:	add	x0, sp, #0x18
+6574:	mov	x3, x0
+6578:	mov	x0, #0x200
+657c:	mov	x2, x0
+6580:	mov	w1, #0
+6584:	mov	x0, x3
+6588:	bl	#0x1f10
+658c:	mov	w0, #0x4e49
+6590:	movk	w0, #0x46, lsl #16
+6594:	str	w0, [sp, #0x18]
+6598:	add	x2, sp, #0x238
+659c:	add	x1, sp, #0x218
+65a0:	add	x0, sp, #0x18
+65a4:	add	x4, x0, #4
+65a8:	mov	x3, x2
+65ac:	mov	x2, x1
+65b0:	adrp	x0, #0x11000
+65b4:	add	x1, x0, #0xf98
+65b8:	mov	x0, x4
+65bc:	bl	#0x1ff0
+65c0:	adrp	x0, #0x26000
+65c4:	ldr	x0, [x0, #0xfb0]
+65c8:	ldr	w0, [x0]
+65cc:	cmp	w0, #0xf
+65d0:	b.eq	#0x6638
+65d4:	adrp	x0, #0x26000
+65d8:	ldr	x0, [x0, #0xfb0]
+65dc:	ldr	w0, [x0]
+65e0:	cmp	w0, #0x10
+65e4:	b.eq	#0x6638
+65e8:	adrp	x0, #0x26000
+65ec:	ldr	x0, [x0, #0xfb0]
+65f0:	ldr	w0, [x0]
+65f4:	cmp	w0, #0x11
+65f8:	b.eq	#0x6638
+65fc:	adrp	x0, #0x26000
+6600:	ldr	x0, [x0, #0xfb0]
+6604:	ldr	w0, [x0]
+6608:	cmp	w0, #0x16
+660c:	b.eq	#0x6638
+6610:	adrp	x0, #0x26000
+6614:	ldr	x0, [x0, #0xfb0]
+6618:	ldr	w0, [x0]
+661c:	cmp	w0, #0x1d
+6620:	b.eq	#0x6638
+6624:	adrp	x0, #0x26000
+6628:	ldr	x0, [x0, #0xfb0]
+662c:	ldr	w0, [x0]
+6630:	cmp	w0, #0x12
+6634:	b.ne	#0x664c
+6638:	add	x0, sp, #0x18
+663c:	mov	x1, #0x1fc
+6640:	bl	#0x48c4
+6644:	str	w0, [sp, #0x214]
+6648:	b	#0x6660
+664c:	add	x0, sp, #0x18
+6650:	mov	x1, #0x1fc
+6654:	bl	#0x48c4
+6658:	bl	#0x479c
+665c:	str	w0, [sp, #0x214]
+6660:	add	x0, sp, #0x18
+6664:	bl	#0x5c18
+6668:	add	x0, sp, #0x18
+666c:	add	x0, x0, #4
+6670:	bl	#0x5d08
+6674:	mov	w0, #0
+
+## AB display（0x6df0..0x6fe8）：打印 AvbABData 字段与 sizeof=32；crc 比较@0x6f78
+6df0:	sub	sp, sp, #0x6a0
+6df4:	stp	x29, x30, [sp]
+6df8:	mov	x29, sp
+6dfc:	adrp	x0, #0x26000
+6e00:	ldr	x0, [x0, #0xfb8]
+6e04:	ldr	x1, [x0]
+6e08:	str	x1, [sp, #0x698]
+6e0c:	mov	x1, #0
+6e10:	adrp	x0, #0x12000
+6e14:	add	x0, x0, #0x168
+6e18:	bl	#0x1de0
+6e1c:	add	x0, sp, #0x20
+6e20:	bl	#0x5978
+6e24:	add	x0, sp, #0x20
+6e28:	mov	x1, x0
+6e2c:	adrp	x0, #0x12000
+6e30:	add	x0, x0, #0x190
+6e34:	bl	#0x2280
+6e38:	ldrb	w0, [sp, #0x24]
+6e3c:	mov	w1, w0
+6e40:	adrp	x0, #0x12000
+6e44:	add	x0, x0, #0x1a0
+6e48:	bl	#0x2280
+6e4c:	ldrb	w0, [sp, #0x25]
+6e50:	mov	w1, w0
+6e54:	adrp	x0, #0x12000
+6e58:	add	x0, x0, #0x1b8
+6e5c:	bl	#0x2280
+6e60:	str	wzr, [sp, #0x1c]
+6e64:	b	#0x6ee0
+6e68:	ldrsw	x0, [sp, #0x1c]
+6e6c:	lsl	x0, x0, #2
+6e70:	add	x1, sp, #0x28
+6e74:	ldrb	w0, [x1, x0]
+6e78:	mov	w2, w0
+6e7c:	ldr	w1, [sp, #0x1c]
+6e80:	adrp	x0, #0x12000
+6e84:	add	x0, x0, #0x1d0
+6e88:	bl	#0x2280
+6e8c:	ldrsw	x0, [sp, #0x1c]
+6e90:	lsl	x0, x0, #2
+6e94:	add	x1, sp, #0x2a
+6e98:	ldrb	w0, [x1, x0]
+6e9c:	mov	w2, w0
+6ea0:	ldr	w1, [sp, #0x1c]
+6ea4:	adrp	x0, #0x12000
+6ea8:	add	x0, x0, #0x1f0
+6eac:	bl	#0x2280
+6eb0:	ldrsw	x0, [sp, #0x1c]
+6eb4:	lsl	x0, x0, #2
+6eb8:	add	x1, sp, #0x29
+6ebc:	ldrb	w0, [x1, x0]
+6ec0:	mov	w2, w0
+6ec4:	ldr	w1, [sp, #0x1c]
+6ec8:	adrp	x0, #0x12000
+6ecc:	add	x0, x0, #0x218
+6ed0:	bl	#0x2280
+6ed4:	ldr	w0, [sp, #0x1c]
+6ed8:	add	w0, w0, #1
+6edc:	str	w0, [sp, #0x1c]
+6ee0:	ldr	w0, [sp, #0x1c]
+6ee4:	cmp	w0, #1
+6ee8:	b.le	#0x6e68
+6eec:	ldrb	w0, [sp, #0x30]
+6ef0:	mov	w1, w0
+6ef4:	adrp	x0, #0x12000
+6ef8:	add	x0, x0, #0x240
+6efc:	bl	#0x2280
+6f00:	adrp	x0, #0x26000
+6f04:	ldr	x0, [x0, #0xfb0]
+6f08:	ldr	w0, [x0]
+6f0c:	cmp	w0, #0xf
+6f10:	b.eq	#0x6f78
+6f14:	adrp	x0, #0x26000
+6f18:	ldr	x0, [x0, #0xfb0]
+6f1c:	ldr	w0, [x0]
+6f20:	cmp	w0, #0x10
+6f24:	b.eq	#0x6f78
+6f28:	adrp	x0, #0x26000
+6f2c:	ldr	x0, [x0, #0xfb0]
+6f30:	ldr	w0, [x0]
+6f34:	cmp	w0, #0x11
+6f38:	b.eq	#0x6f78
+6f3c:	adrp	x0, #0x26000
+6f40:	ldr	x0, [x0, #0xfb0]
+6f44:	ldr	w0, [x0]
+6f48:	cmp	w0, #0x16
+6f4c:	b.eq	#0x6f78
+6f50:	adrp	x0, #0x26000
+6f54:	ldr	x0, [x0, #0xfb0]
+6f58:	ldr	w0, [x0]
+6f5c:	cmp	w0, #0x1d
+6f60:	b.eq	#0x6f78
+6f64:	adrp	x0, #0x26000
+6f68:	ldr	x0, [x0, #0xfb0]
+6f6c:	ldr	w0, [x0]
+6f70:	cmp	w0, #0x12
+6f74:	b.ne	#0x6f98
+6f78:	add	x0, sp, #0x20
+6f7c:	mov	x1, #0x1c
+6f80:	bl	#0x48c4
+6f84:	mov	w1, w0
+6f88:	adrp	x0, #0x12000
+6f8c:	add	x0, x0, #0x258
+6f90:	bl	#0x2280
+6f94:	b	#0x6fb8
+6f98:	add	x0, sp, #0x20
+6f9c:	mov	x1, #0x1c
+6fa0:	bl	#0x48c4
+6fa4:	bl	#0x479c
+6fa8:	mov	w1, w0
+6fac:	adrp	x0, #0x12000
+6fb0:	add	x0, x0, #0x258
+6fb4:	bl	#0x2280
+6fb8:	ldr	w0, [sp, #0x3c]
+6fbc:	mov	w1, w0
+6fc0:	adrp	x0, #0x12000
+6fc4:	add	x0, x0, #0x270
+6fc8:	bl	#0x2280
+6fcc:	mov	x1, #0x20
+6fd0:	adrp	x0, #0x12000
+6fd4:	add	x0, x0, #0x288
+6fd8:	bl	#0x2280
+6fdc:	adrp	x0, #0x12000
+6fe0:	add	x0, x0, #0x2a8
+6fe4:	bl	#0x1de0
+
+## recovery 命令写入（0x9e8c..0x9f38）：构造 0x440 B bootloader 信息块（command="boot-recovery", recovery="--update_package=..."）并写 misc+0x4000
+9e8c:	add	x0, sp, #0x48
+9e90:	mov	x2, #0x440
+9e94:	mov	w1, #0
+9e98:	bl	#0x1f10
+9e9c:	adrp	x0, #0x12000
+9ea0:	add	x1, x0, #0x950
+9ea4:	add	x0, sp, #0x488
+9ea8:	ldr	q0, [x1]
+9eac:	str	q0, [x0]
+9eb0:	ldur	q0, [x1, #0xb]
+9eb4:	stur	q0, [x0, #0xb]
+9eb8:	add	x2, sp, #0x48
+9ebc:	adrp	x0, #0x12000
+9ec0:	add	x1, x0, #0x8e8
+9ec4:	mov	x0, x2
+9ec8:	ldr	x2, [x1]
+9ecc:	str	x2, [x0]
+9ed0:	ldur	x1, [x1, #6]
+9ed4:	stur	x1, [x0, #6]
+9ed8:	add	x1, sp, #0x488
+9edc:	add	x0, sp, #0x48
+9ee0:	add	x4, x0, #0x40
+9ee4:	ldr	x3, [sp, #0x40]
+9ee8:	mov	x2, x1
+9eec:	adrp	x0, #0x12000
+9ef0:	add	x1, x0, #0x8f8
+9ef4:	mov	x0, x4
+9ef8:	bl	#0x1ff0
+9efc:	add	x0, sp, #0x48
+9f00:	add	x0, x0, #0x40
+9f04:	bl	#0x1e00
+9f08:	add	x0, x0, #1
+9f0c:	add	x1, sp, #0x88
+9f10:	mov	w2, #0xa
+9f14:	strb	w2, [x1, x0]
+9f18:	add	x1, sp, #0x38
+9f1c:	add	x0, sp, #0x48
+9f20:	add	x0, x0, #0x340
+9f24:	mov	x2, #6
+9f28:	bl	#0x1db0
+9f2c:	add	x0, sp, #0x48
+9f30:	bl	#0x5b04
+9f34:	mov	w0, #0
+
+## 模式判定（0xc3d0..0xc58c）：从 /proc/cmdline 取 slotsufix 或 slot_suffix，要求 "_a"/"_b"，否则打印 "Current Mode is recovery." 并返回 -1
+c3d0:	sub	sp, sp, #0x830
+c3d4:	stp	x29, x30, [sp]
+c3d8:	mov	x29, sp
+c3dc:	adrp	x0, #0x26000
+c3e0:	ldr	x0, [x0, #0xfb8]
+c3e4:	ldr	x1, [x0]
+c3e8:	str	x1, [sp, #0x828]
+c3ec:	mov	x1, #0
+c3f0:	stp	xzr, xzr, [sp, #0x28]
+c3f4:	add	x0, sp, #0x38
+c3f8:	mov	x1, #0x7f0
+c3fc:	mov	x2, x1
+c400:	mov	w1, #0
+c404:	bl	#0x1f10
+c408:	mov	w1, #0
+c40c:	adrp	x0, #0x13000
+c410:	add	x0, x0, #0xa10
+c414:	bl	#0x1e70
+c418:	str	w0, [sp, #0x1c]
+c41c:	add	x0, sp, #0x28
+c420:	mov	x2, #0x800
+c424:	mov	x1, x0
+c428:	ldr	w0, [sp, #0x1c]
+c42c:	bl	#0x1fa0
+c430:	ldr	w0, [sp, #0x1c]
+c434:	bl	#0x2180
+c438:	add	x0, sp, #0x28
+c43c:	mov	x1, x0
+c440:	adrp	x0, #0x13000
+c444:	add	x0, x0, #0xad8
+c448:	bl	#0x2280
+c44c:	add	x2, sp, #0x28
+c450:	adrp	x0, #0x13000
+c454:	add	x1, x0, #0xae8
+c458:	mov	x0, x2
+c45c:	bl	#0x1dd0
+c460:	str	x0, [sp, #0x20]
+c464:	ldr	x0, [sp, #0x20]
+c468:	cmp	x0, #0
+c46c:	b.ne	#0xc488
+c470:	add	x2, sp, #0x28
+c474:	adrp	x0, #0x13000
+c478:	add	x1, x0, #0xaf8
+c47c:	mov	x0, x2
+c480:	bl	#0x1dd0
+c484:	str	x0, [sp, #0x20]
+c488:	ldr	x0, [sp, #0x20]
+c48c:	cmp	x0, #0
+c490:	b.eq	#0xc56c
+c494:	ldr	x1, [sp, #0x20]
+c498:	adrp	x0, #0x13000
+c49c:	add	x0, x0, #0xb08
+c4a0:	bl	#0x2280
+c4a4:	adrp	x0, #0x13000
+c4a8:	add	x1, x0, #0x9e8
+c4ac:	ldr	x0, [sp, #0x20]
+c4b0:	bl	#0x1dd0
+c4b4:	str	x0, [sp, #0x20]
+c4b8:	ldr	x0, [sp, #0x20]
+c4bc:	cmp	x0, #0
+c4c0:	b.eq	#0xc4e8
+c4c4:	ldr	x0, [sp, #0x20]
+c4c8:	add	x0, x0, #1
+c4cc:	str	x0, [sp, #0x20]
+c4d0:	ldr	x0, [sp, #0x20]
+c4d4:	ldrb	w0, [x0]
+c4d8:	cmp	w0, #0x5f
+c4dc:	b.ne	#0xc4e8
+c4e0:	mov	w0, #1
+c4e4:	b	#0xc4ec
+c4e8:	mov	w0, #0
+c4ec:	cmp	w0, #0
+c4f0:	b.eq	#0xc56c
+c4f4:	ldr	x0, [sp, #0x20]
+c4f8:	add	x0, x0, #1
+c4fc:	str	x0, [sp, #0x20]
+c500:	ldr	x0, [sp, #0x20]
+c504:	ldrb	w0, [x0]
+c508:	cmp	w0, #0x61
+c50c:	b.ne	#0xc518
+c510:	mov	w0, #0x41
+c514:	b	#0xc51c
+c518:	mov	w0, #0x42
+c51c:	mov	w4, w0
+c520:	adrp	x0, #0x13000
+c524:	add	x3, x0, #0xb18
+c528:	mov	w2, #2
+c52c:	mov	w1, #0x99
+c530:	adrp	x0, #0x13000
+c534:	add	x0, x0, #0x9a0
+c538:	bl	#0x9a88
+c53c:	ldr	x0, [sp, #0x20]
+c540:	ldrb	w0, [x0]
+c544:	cmp	w0, #0x61
+c548:	b.ne	#0xc554
+c54c:	mov	w0, #0
+c550:	b	#0xc58c
+c554:	ldr	x0, [sp, #0x20]
+c558:	ldrb	w0, [x0]
+c55c:	cmp	w0, #0x62
+c560:	b.ne	#0xc56c
+c564:	mov	w0, #1
+c568:	b	#0xc58c
+c56c:	adrp	x0, #0x13000
+c570:	add	x3, x0, #0xb38
+c574:	mov	w2, #2
+c578:	mov	w1, #0xa1
+c57c:	adrp	x0, #0x13000
+c580:	add	x0, x0, #0x9a0
+c584:	bl	#0x9a88
+c588:	mov	w0, #-1
+
+## update_engine: ota 相关关键字符串（.rodata，过滤后）
+  rkbootloader.cpp
+  version_a=%s version_b=%s status=0
+  info.slots[now_slot].tries_remaining is %d
+
+  /usr/bin/recovery_other_system
+  cmd_wipe_userdata
+  auto reboot, %s.
+
+  slot.[%d]->tries_remaining = %d.
+
+  sizeof(struct AvbABData) = %ld
+
+  ==============wipe================
+  ==============recovery============
+  bootloader.command = %s.
+
+  bootloader.recovery = %s.
+
+  bootloader.status = %s.
+
+  bootloader.needupdate = %x.
+
+  bootloader.systemFlag = %s.
+
+  update.info = %s.
+
+  rk ota success.
+
+  MiscUpdate URL must be set.
+
+  MiscUpdate
+  update recovery in normal system.
+
+  boot-recovery
+  recovery
+--update_package=
+  --misc=check         Linux A/B mode: Check and recovery other partition.
+
+  --misc=update          Recovery mode: Setting the partition to be upgraded.
+
+  --misc=wipe_userdata   Format data partition.
+
+                                   uboot trust boot recovery rootfs oem
+
+                         000001000000000000000000: Upgrade recovery
+
+  wipe_userdata
+  slot_suffix
+  Current Mode is recovery.
+
+  ota_recovery_cmds
+  /mnt/sdcard/cmd4recovery
+  write recovery cmds to %s failed.
+
+  sdboot fix write recovery cmds to %s failed.
+
+  recovery
+
+## ota_download：关键字符串（.rodata 原始，过滤）
+  /userdisk/update_ota.img
+  CHK_URL
+  /tmp/UpdateInfo
+  cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}'
+  cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}'
+  md5:%s,
+
+  rm /userdisk/update_ota.img
+  md5sum %s | awk '{print $1}'
+  %s %d md5 not equal:%s %s
+
+  /tmp/install_ota/update_engine --%s="version_a=%s version_b=%s status=%d"
+  update_version
+  /tmp/install_ota/update_engine --misc=other
+  update_engine --misc=display | grep '0]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+  update_engine --misc=display | grep '1]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+  /tmp/install_ota/update_engine --misc=init
+  /tmp/install_ota/update_engine --misc=other_clear
+  touch /userdata/cfg/ota_finish
+  umount /tmp/install_ota 2>&1
+  md5
+  /userdata/cfg/ota_shm_data
+        ./youdao_ota_download recovery 10
+        ./youdao_ota_download ab_update 10
+  recovery
+  update_engine --misc=display > /userdisk/corefile/sys_version
+  check_download_file_md5
+  cat /tmp/src_disk/update_file_md5.txt | awk -F / '{print $NF}' | awk -F " " '{if($1=="%s"){print $2}}' 
+  get_img_info /userdisk/update_ota.img | grep up_version | awk -F= '{print $2}'
+  get_img_info /userdisk/update_ota.img | grep pre_version | awk -F= '{print $2}'
+  /tmp/install_ota/hpatchz -f -C-new /dev/block/by-name/%s_a %s /dev/block/by-name/%s_b %llu %llu
+  /tmp/install_ota/hpatchz -f -C-new /dev/block/by-name/%s_b %s /dev/block/by-name/%s_a %llu %llu
+  check_update_md5sum failed
+  /tmp/install_ota/os_check_install_md5.sh /tmp/src_disk %s %s %d %d
+  /tmp/install_ota/rkupdate
+  uresource_img_update_in_recovery
+  check_update_md5sum_block
+  check_update_md5sum
+  skipping malformed recovery.fstab line: %s
+
+  recovery filesystem table
+  /userdata/recovery/command
+  mkdir -p /userdata/recovery
+  echo -n '--recovery_online' > /userdata/recovery/command
+  finish_recovery_command
+  /tmp/ota_filelock
+
+## ota_mgr：关键字符串（.rodata 原始，过滤）
+  /tmp/install_ota
+  /ota_download recovery
+  /ota_download ab_update
+  rm /userdisk/update_ota.img
+  CHK_URL
+  /tmp/UpdateInfo
+  cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}'
+  cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}'
+  /dev/shm/ota_mgr0
+  md5
+  is system_recovery
+  md5:%s,
+
+  md5sum %s | awk '{print $1}'
+  %s %d md5 not equal:%s %s
+
+  ¡£¥§²²©´£¶¿ÒÛ/userdata/cfg/ota_shm_data
+  ÀX@check_download_file_md5
+  /tmp/ota_filelock
+
+## libydhal_ota.so 导出函数（recorded: readelf -Ws FUNC GLOBAL 去重）
+  ota_init
+  ota_uninit
+  ota_checkVersion
+  ota_cancelChecking
+  ota_startDownload
+  ota_getDownloadProgress
+  ota_cancelDownloading
+  ota_pauseDownloading
+  ota_startInstall
+  ota_getInstallProgress
+  ota_getVersionInfo
+  ota_getPackageStatus
+  ota_getDownloadStatus
+  ota_setDownloadStatus
+  hal_ota_sender
+  yd_ota_handler_new
+  yd_ota_handler_destory
+
+## 动态依赖（DT_NEEDED，recorded: readelf -d）
+  update_engine: libssl.so.1.1, libcrypto.so.1.1, libydhal_base.so, libcjson.so.1, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6, ld-linux-aarch64.so.1
+  ota_mgr: libydubus_center.so, libydubus_sender.so, libcjson.so.1, libydhal_ota.so, libdmgr.so.1, libydhal_comm.so, libyd_img.so, libubox.so, libydhal_base.so, libydhal_devices.so, libcurl.so.4, libssl.so.1.1, libcrypto.so.1.1, libz.so.1, libzlog.so.1.2, libc.so.6, ld-linux-aarch64.so.1
+  ota_download: libydubus_center.so, libydubus_sender.so, libcjson.so.1, libydhal_base.so, libydhal_ota.so, libdmgr.so.1, libydhal_comm.so, libyd_img.so, libfile_lock.so, libydhal_devices.so, libcurl.so.4, libssl.so.1.1, libcrypto.so.1.1, libz.so.1, libzlog.so.1.2, libc.so.6, ld-linux-aarch64.so.1
+  libydhal_ota.so: libcjson.so.1, libydubus_sender.so, libc.so.6, ld-linux-aarch64.so.1
+  switchPartition: libfbs_comm.so, libc.so.6, ld-linux-aarch64.so.1
+  guardian_run: libc.so.6, ld-linux-aarch64.so.1
+
+## update_engine 结构偏移与 misc 布局（由本文件反汇编归纳）
+  misc+0x000800  AvbABData 32 B: magic[4]="\0AB0", ver_major=1, ver_minor=0, slots[2]{priority,tries_remaining,successful_boot,reserved}, reserved[12], crc32 BE
+  misc+0x004000  bootloader/recovery 信息块 0x440 B: command@0x00, status@0x20, recovery@0x40, needupdate@0x340, systemFlag@0x344
+  misc+0x100000  update info 块 0x200 B: "INF\0" + "version_a=%s version_b=%s status=%d\0" + crc32 BE @0x1fc
+  （其他 SoC 平台 update_engine 读 0x0/0xc000 偏移；本机 RK3562 走上述偏移，由 0x5990/0x5a38/0x5b40 等平台号分支确认）

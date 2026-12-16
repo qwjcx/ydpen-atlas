@@ -1,0 +1,30 @@
+AMR 8001699004677776.amr
+  bytes=2924512 sha256=6ff360e318befd4033fa93422d77e2a35ee288cc11813e3c9235dc7451e9f1c3 md5=d6d8fc937036bd5a3f463d8130114b5a
+  zip entries=212  uncompressed_bytes=3855938
+  kinds: bin=34 (686460 B), json=1 (27009 B), png=175 (2573309 B), so=2 (569160 B)
+
+manifest.json (sha256=b5492e27f9ac218da59561221deff492a3e08beb16561c69de34bfc62860fc7f, bytes=27009)
+  top-level keys: appName, version, appid, icon, quickjs, meta, props, cert
+  appName = "AI拍照"
+  version = "2.8.10"
+  appid = "8001699004677776"
+  icon = "camera.png"
+  quickjs = {"version": "20200705", "bigNum": false}
+  meta = {"otaVersion": "4.8.6"}
+  props.supportUnInstall = False
+  props.addDesktop = 14 keys, all_false=True
+  props.supportCleanUp = True
+  no permissions/sign/signature/entry keys: True
+
+cert (integrity manifest {size,md5}, NOT a signature)
+  entries=210 size_sum=3823216
+  matched(size+md5)=210 mismatched=0 missing=0
+  uncovered_by_cert (2): camera.png, manifest.json
+  cert extension split: bin=34, png=174, so=2
+
+native libs in package
+  libs/arm64-orange/libbusiness_ai_camera.so size=354224 sha256=54c552766a8008d4ee962556809c710b07be4fcb83f8951d6fc377f5078aa20b md5=1e6accc896110e8983d7addc287c5df6 in_cert=True
+  libs/arm64-orange/libjsapi_ai_camera.so size=214936 sha256=ab00afb36f41a6e97842024c1e2efe997984b84acdb57eee653b85bc775bbee4 md5=074368e775210c69d158bd43ded90169 in_cert=True
+
+icon
+  camera.png size=5713 md5=8a0be5e07424aa2c2ff2a59d96e49f05 sha256=ff059d509fbbbaed64153e7c0cd8cd67f1b26278902ed690ce8d82d0b0091c87 in_cert=False

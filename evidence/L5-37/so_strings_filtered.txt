@@ -1,0 +1,33 @@
+== libjsapi_xmly_arm64-orange_20250609_111742_1071317784.so ==
+module_names: xmlyNativeSDK, xmlyDownload, xmlyPlayer
+native_sdk_methods: initSDK, computeHttpAPISig, computeMD5, requestWithCommonParams, getUUID, loginAccount, logoutAccount, notifyPurchased, notifyExchange, getAccountInfo, updateParentControl, getLastPlayTrackIdByAlbumId
+proxy XmJSMediaPlayerProxy: OnGCCollect, controlListenInterval, getPlayingDetail, getPlayingInfo, playStatusChanged, requirePurchase, trackChanged
+proxy XmJSDownloadProxy: OnGCCollect, deleteDownloadedAlbum, deleteDownloadedTrack, deleteDownloadingAllTask, deleteDownloadingTaskByTaskId, downloadCompleted, downloadFailure, downloadProgress, downloadStart, downloadTrack, getDownloadedAllFileSize, isDownloading, pauseDownloadingAllTask, queryDownloadedAlbumTracks, queryDownloadedAlbums, queryDownloadedTracks, queryDownloadingAlbumTracks, queryDownloadingTasks, startDownloadingAllTask, startDownloadingTask, updateDownloadedAlbumPayType, updateDownloadedAlbumPurchased
+module_init_symbols: xm_media_player_module_init_jsapis, xm_download_module_init_jsapis, xm_mediaplayer_medialist_module_init_jsapis
+exported_c_functions_64: 64
+endpoint_paths_in_so: 25
+  ximalayaos-api/openapi-fmxos/smallClientApi/albums/browse
+  ximalayaos-api/openapi-fmxos/smallClientApi/albums/get_batch
+  ximalayaos-api/openapi-fmxos/smallClientApi/tracks/get_last_play_tracks
+  ximalayaos-api/openapi-fmxos/smallClientApi/tracks/get_track_document_lrc
+  ximalayaos-api/openapi-fmxos/subscribe/add_or_delete
+  ximalayaos-api/openapi-fmxos/v2/subscribe/is_subscribed
+  ximalayaos-login-api/api/distributed_login_info/logout
+  ximalayaos-openapi-collector/openapi-collector-app/track_batch_records
+  ximalayaos-openapi-iot/api/base/xcache/set
+  ximalayaos-openapi-oauth2/oauth2/refresh_token
+  ximalayaos-openapi-oauth2/oauth2/secure_access_token
+  ximalayaos-openapi-xxm/get_xxm_play_info
+  ximalayaos-openapi-xxm/ops/query_purchase_status
+  ximalayaos-openapi-xxm/small_client/get_xxm_simple_info
+  ximalayaos-openapi-xxm/small_client/ops/query_album
+  ximalayaos-openapi-xxm/small_client/ops/query_tracks
+  ximalayaos-openapi-xxm/small_client/play_history/batch_upload
+  ximalayaos-openapi-xxm/subscribe/add
+  ximalayaos-openapi-xxm/subscribe/delete
+  ximalayaos-openapi-xxm/subscribe/is_subscribe
+  ximalayaos-openapi-xxm/user/get_parent_info
+  ximalayaos-smart-wear/api/user/record_user_stay_time
+  ximalayaos-voice-swap/api/swap_track/conversion_track
+  ximalayaos-voice-swap/api/swap_track/get_play_url
+  ximalayaos-voice-swap/api/swap_track/get_track_list

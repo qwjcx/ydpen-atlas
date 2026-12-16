@@ -1,0 +1,216 @@
+{
+ "bucket": "L8-02",
+ "title": "命令执行通道",
+ "rubric": "F",
+ "snapshot": "SNAP-2026-12-15",
+ "generated_at": "2026-12-16",
+ "capture": {
+  "source": "server extracted system_a erofs tree <rootfs_x> (static, SNAP-2026-12-15); read-only; no device writes",
+  "method": "Python 3.12.3 + pyelftools (.dynsym/.rela.plt) + capstone ARM64 BL resolution; walk all file types; local Node.js aggregation",
+  "scale": "files walked 5149 (regular 4035 + symlinks 1114); ELF magic 1069; scripts 268; /etc/init.d entries 24"
+ },
+ "redaction": "no SN/IP/hostname/hardcoded credential; adbd_auth.sh MD5 value excluded (<md5-redacted>); server path as <rootfs_x>; file ids are sha256[:12]",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为文件整文件哈希；path 相对仓库根",
+ "entries": [
+  {
+   "id": "E-4c54178f9ef3",
+   "sha256": "4c54178f9ef3985c2bc09dbde601da4684b215cf656561cafe81d9597f39e988",
+   "path": "evidence/L8-02/01_elf_exec_imports.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 15672,
+   "description": "230 个含执行族/ubus 导入或关注名单 ELF：路径/字节/sha12/dynsym 计数/导入符号"
+  },
+  {
+   "id": "E-208f8ea2af08",
+   "sha256": "208f8ea2af081171745451d4d21934c9f15767e688dfcf50db31b4513e1aa855",
+   "path": "evidence/L8-02/02_script_inventory.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 17647,
+   "description": "268 个 #! 脚本：路径/字节/sha12/权限/行数/shebang"
+  },
+  {
+   "id": "E-8a339af080ee",
+   "sha256": "8a339af080ee602afa64d444515815928199e77380e02d4a592ced4538720aee",
+   "path": "evidence/L8-02/03_script_hits_vendor.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 12354,
+   "description": "厂商脚本高危关键词命中（剔除 perl 工具链/rockchip-test）"
+  },
+  {
+   "id": "E-5280641a7bbe",
+   "sha256": "5280641a7bbe14f4f0da53676480b5e531fbe0faff7b4097562c72673b54128b",
+   "path": "evidence/L8-02/04_elf_cmd_strings.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 3628,
+   "description": "关注 ELF 的命令串命中：ubus 命令/update_engine/sh -c/sys_config/adb"
+  },
+  {
+   "id": "E-9f8fafc65f18",
+   "sha256": "9f8fafc65f18ceac4d3b52034d88e81be1fdf3f652a4903cb7907b74e8d247d2",
+   "path": "evidence/L8-02/05_config_consumers.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 19788,
+   "description": "厂商脚本对 sys_config/wpas/debug.cfg/usb_config/bt/ota 的消费行"
+  },
+  {
+   "id": "E-5f07a4a11a9b",
+   "sha256": "5f07a4a11a9badafecf0753e1412852eb91a196884fbcfbbfa7826e1167c61b5",
+   "path": "evidence/L8-02/06_jsapi_key_exports.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 1444,
+   "description": "libjsapi_export* 执行/文件/ADB 相关导出符号（地址/大小）"
+  },
+  {
+   "id": "E-5bd8d8f991c6",
+   "sha256": "5bd8d8f991c6718b3f99ce29930ba22878f35168aae6ca7ea5c641dac4ae5873",
+   "path": "evidence/L8-02/07_env_channel_inventory.tsv",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 4957,
+   "description": "通道×调用方×身份鉴权×可控输入×风险 合成清单（防御性）"
+  },
+  {
+   "id": "E-8be787067cbe",
+   "sha256": "8be787067cbe68edf19a10225e4f48790496ba1b91321c642d15c78f60830d90",
+   "path": "evidence/L8-02/08_scan_summary.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 12019,
+   "description": "扫描计数、导入 tally、init.d/mode 表、jq 探针、ubus 导入方"
+  },
+  {
+   "id": "E-88894086e34a",
+   "sha256": "88894086e34a961b0a051243e3f3dab29de5e5ed92356a4d44c03ea83ea83979",
+   "path": "evidence/L8-02/EVIDENCE.md",
+   "kind": "doc",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "size": 5591,
+   "description": "本桶证据说明：采集条件、方法、规模、重放、脱敏与局限"
+  },
+  {
+   "id": "E-0da37a91bc26",
+   "sha256": "0da37a91bc262417cf10725b71aa76a5336e8252018338f0d1bb9f3f9c8fcee5",
+   "path": "evidence/L8-02/console_run_disasm.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 1362,
+   "description": "youdao_console_run 调用解析（system + popen 式分支）"
+  },
+  {
+   "id": "E-e55a6f691d48",
+   "sha256": "e55a6f691d48ba3680a08e81cdc55cc69b49d6fa4f9f0d4ffb051b72b08a04f6",
+   "path": "evidence/L8-02/jsapi_execshell_disasm.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 14861,
+   "description": "JSGlobalProxy execShell/createFile/createDirectory/reboot/removeStartupScanFile 反汇编 BL 解析"
+  },
+  {
+   "id": "E-99f5bbeb960a",
+   "sha256": "99f5bbeb960a92ccdd74dbb50f433eb07769c1b700a5934db5ff54c0584abe7a",
+   "path": "evidence/L8-02/scan_bundle.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 206333,
+   "description": "扫描原始 JSON（供复算）"
+  },
+  {
+   "id": "E-2f82e779e1fc",
+   "sha256": "2f82e779e1fc6f7d88cad2cd339341a4ad35b725e0cf4be90fee3498b7d72309",
+   "path": "evidence/L8-02/scripts/build_evidence.mjs",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 4527,
+   "description": "本地汇总脚本：bundle -> TSV/JSON"
+  },
+  {
+   "id": "E-b39e2f384891",
+   "sha256": "b39e2f3848914399479c2513e6614a5176b83ddfa7e73bf49566c27e00391b7c",
+   "path": "evidence/L8-02/scripts/find_defined_symbols.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 1351,
+   "description": "全树 dynsym 定义符号定位"
+  },
+  {
+   "id": "E-3041f2359426",
+   "sha256": "3041f23594260152e6c0e308445a8478420cc9268555025a057a52a44829443d",
+   "path": "evidence/L8-02/scripts/make_manifest.mjs",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 4291,
+   "description": "清单生成脚本（sha256 -> E-id）"
+  },
+  {
+   "id": "E-15fa06e4fa2d",
+   "sha256": "15fa06e4fa2da07d61f9aa9951e5145bd8a1c3ea88959683a27e624f726f9ed4",
+   "path": "evidence/L8-02/scripts/probe_func.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 3277,
+   "description": "通用函数反汇编+BL 解析探针"
+  },
+  {
+   "id": "E-55766a6efe33",
+   "sha256": "55766a6efe33a9f37c70a76f3642e2a41f221ff823e1e5fd7f9dffb8ba7b982b",
+   "path": "evidence/L8-02/scripts/probe_jsapi_execshell.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 4930,
+   "description": "JSAPI execShell 反汇编探针（TARGET 由环境传入）"
+  },
+  {
+   "id": "E-7bd771f4d411",
+   "sha256": "7bd771f4d411fc0f78da5ce4e1448a90f78d834ec3843f30b97f29033fbeff29",
+   "path": "evidence/L8-02/scripts/scan_exec_surfaces.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 12410,
+   "description": "服务器只读扫描脚本（ROOTFS_X 由环境传入）"
+  },
+  {
+   "id": "E-ac5c8b6c10dc",
+   "sha256": "ac5c8b6c10dcc48694e88783333ea553a5695982cd870d9c755d98412033c1f0",
+   "path": "evidence/L8-02/yshell_defs.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 1045,
+   "description": "YShell/execShell 定义定位（libyddal_base_core.so @0xcf948 等）"
+  },
+  {
+   "id": "E-6bd4f43f54d0",
+   "sha256": "6bd4f43f54d0d032a5d10c4d297db6c0b6cd94948dda01ebb7345fe5c06bac8a",
+   "path": "evidence/L8-02/yshell_exec_disasm.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "size": 4765,
+   "description": "YDALBASEAPI::YShell::exec 调用解析（open/popen/fread/pclose）"
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "bucket": "L5-07",
+ "title": "视频播放器",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001661999525016",
+  "preset_amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8001661999525016.amr",
+  "preset_amr_sha256": "35e7c91bb27d1e74931d300a9859943c68186de76b2650b0911d8a62958b151d",
+  "preset_amr_bytes": 981174,
+  "installed_tree": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001661999525016/a/",
+  "unpacked_dir": "work (not shipped; rebuilt by app_audit.py)"
+ },
+ "redaction": [
+  "ELF RPATH 中的构建机绝对路径替换为 <build-path-redacted>",
+  "无本机绝对路径、无设备 IP、无完整设备序列号",
+  "atom 经凭据形态扫描/掩码（本包 0 命中）",
+  "不含原始 .amr / .so / .js.bin 二进制"
+ ],
+ "entries": [
+  {
+   "alias": "L5-07#1",
+   "eid": "E-2e529c65beb7",
+   "file": "evidence/L5-07/README.md",
+   "bytes": 7310,
+   "sha256": "2e529c65beb787e88c03e6c759e9458cb0c2b2a935e30232a25b5f4b218ed5a0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明：方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-07#2",
+   "eid": "E-b1ca022a947e",
+   "file": "evidence/L5-07/app_audit.json",
+   "bytes": 3893,
+   "sha256": "b1ca022a947e8a4c9ba91b8a5403ba8154069aa77ac0422a68a3a5bcf1256ad7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "AMR 包审计：成员/解压/manifest/cert 逐条 size+md5 对账（83/83）、文件分类与哈希"
+  },
+  {
+   "alias": "L5-07#3",
+   "eid": "E-008c857461a5",
+   "file": "evidence/L5-07/app_audit.py",
+   "bytes": 4400,
+   "sha256": "008c857461a5407681d66ab0dd71aea02dc7425cc3e31de32b24b044baa09577",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "app_audit 脚本"
+  },
+  {
+   "alias": "L5-07#4",
+   "eid": "E-50a11b90e081",
+   "file": "evidence/L5-07/atom_table.py",
+   "bytes": 1616,
+   "sha256": "50a11b90e081a4510b8bf021d9e1c0a7331e62ecd3c0885a0d0a29ccdda6c951",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS 字节码 atom 表解析脚本（递归 8 个 js.bin）"
+  },
+  {
+   "alias": "L5-07#5",
+   "eid": "E-a306c090c265",
+   "file": "evidence/L5-07/atom_tables.json",
+   "bytes": 73849,
+   "sha256": "a306c090c265ed6cde248bb30fec61d15f9b51eedec1fc4232f1fe575f4a5e6c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "8 个 js.bin 的 atom 表（已脱敏；3569 atom，宽字符 314）"
+  },
+  {
+   "alias": "L5-07#6",
+   "eid": "E-832f2c82ff00",
+   "file": "evidence/L5-07/depgraph.json",
+   "bytes": 1220,
+   "sha256": "832f2c82ff003a72d281ce6384ce8dcfd35f5a86d776791b65310d3d6f8edd1e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：8 节点 / 7 边 / 5 根"
+  },
+  {
+   "alias": "L5-07#7",
+   "eid": "E-81c8e5428529",
+   "file": "evidence/L5-07/depgraph.py",
+   "bytes": 1405,
+   "sha256": "81c8e542852998eb91501a9eab35767d12c2e9987dd9002077d7411bfc5aa675",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图重建脚本"
+  },
+  {
+   "alias": "L5-07#8",
+   "eid": "E-b9d93a6dd361",
+   "file": "evidence/L5-07/device_probe.txt",
+   "bytes": 2727,
+   "sha256": "b9d93a6dd361fc0c265155b9786cdd6d2571534e23181ef97dcb1adef5ea5dc4",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读 SSH 探针记录（只读 ls/find/md5sum/ps/maps；脱敏）"
+  },
+  {
+   "alias": "L5-07#9",
+   "eid": "E-0f125817ff6e",
+   "file": "evidence/L5-07/elf_diff.json",
+   "bytes": 880,
+   "sha256": "0f125817ff6e63ac7c2510749ef3ed5503af2354dcc76f7674f1d48f1d03f5d1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "预设包 .so 与设备已安装 .so 的 ELF 对比摘要"
+  },
+  {
+   "alias": "L5-07#10",
+   "eid": "E-df7d1ba2ba9e",
+   "file": "evidence/L5-07/elf_dump.py",
+   "bytes": 5968,
+   "sha256": "df7d1ba2ba9e3a6d4077452c5bfc3215f65c0047e4e645fcafa2885b361636fd",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "纯标准库 ELF64 解析脚本"
+  },
+  {
+   "alias": "L5-07#11",
+   "eid": "E-0c4495b3a4a9",
+   "file": "evidence/L5-07/elf_report.json",
+   "bytes": 187793,
+   "sha256": "0c4495b3a4a93c86f40ecae4397956b8ed8cb21677297bf7e975f3125be94528",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "预设包 libjsapi_softvideo.so ELF 全量报告（RPATH 已脱敏）"
+  },
+  {
+   "alias": "L5-07#12",
+   "eid": "E-acc0a7e48b39",
+   "file": "evidence/L5-07/elf_report_installed.json",
+   "bytes": 187556,
+   "sha256": "acc0a7e48b39874f9bfc6e320e2b403e473e2520d076139b2e5d1dd380354498",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备已安装 libjsapi_softvideo_1957935931.so ELF 全量报告"
+  },
+  {
+   "alias": "L5-07#13",
+   "eid": "E-8f46bf5a0fc8",
+   "file": "evidence/L5-07/finalize_data.py",
+   "bytes": 6115,
+   "sha256": "8f46bf5a0fc80d4c104b96e1687d9731d218176098bbf06485c18fc696b59291",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ELF 脱敏 / so_api / ui_strings / .so 字符串 / 差异 生成脚本"
+  },
+  {
+   "alias": "L5-07#14",
+   "eid": "E-ef969c30be06",
+   "file": "evidence/L5-07/img_audit.json",
+   "bytes": 286,
+   "sha256": "ef969c30be06b4ecda3000a2d8d90f6297717c9e73553d7a49103a044719f878",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "74 张 images/*.png 引用与盘上文件对账"
+  },
+  {
+   "alias": "L5-07#15",
+   "eid": "E-7b35e5293458",
+   "file": "evidence/L5-07/img_audit.py",
+   "bytes": 1185,
+   "sha256": "7b35e52934585aaa2bf0c24f9c62c7d4992379c45ce26a422893ce323fedb232",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "图片对账脚本"
+  },
+  {
+   "alias": "L5-07#16",
+   "eid": "E-b361bb282f60",
+   "file": "evidence/L5-07/installed_compare.json",
+   "bytes": 1867,
+   "sha256": "b361bb282f60962957485b476ebec07a9c4d78a00b098c87a2bd8702ec2ea693",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "预设 .amr 与设备已安装 a/ 树逐文件哈希对照与差异摘要"
+  },
+  {
+   "alias": "L5-07#17",
+   "eid": "E-099d96dd3d64",
+   "file": "evidence/L5-07/kw_matrix.py",
+   "bytes": 2995,
+   "sha256": "099d96dd3d64470eb84db00697c95e52e49fbed2eec94783690afc25db2c48b2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "关键词→模块矩阵脚本"
+  },
+  {
+   "alias": "L5-07#18",
+   "eid": "E-a8d35d955f86",
+   "file": "evidence/L5-07/kw_matrix.txt",
+   "bytes": 8880,
+   "sha256": "a8d35d955f862a73a6bd83284b9302c3e170cab3e6e9c81a6e93878e67766927",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "精确 atom 匹配的关键词→模块矩阵（生命周期/服务/代理/播放器/渲染/导航/埋点）"
+  },
+  {
+   "alias": "L5-07#19",
+   "eid": "E-450f9dd9579f",
+   "file": "evidence/L5-07/make_manifest.py",
+   "bytes": 4294,
+   "sha256": "450f9dd9579f8fe9379befcb7a194c03a76a0c62cf0731e3a91657159cb8aeaa",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "L5-07 证据"
+  },
+  {
+   "alias": "L5-07#20",
+   "eid": "E-59121f4c557e",
+   "file": "evidence/L5-07/scrub_atoms.py",
+   "bytes": 1103,
+   "sha256": "59121f4c557eb2cddf44a08762a3c874856ade038ce3eef82e1f97dbf6e17751",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "atom 凭据形态脱敏脚本（本包 0 命中）"
+  },
+  {
+   "alias": "L5-07#21",
+   "eid": "E-bd90b0da753d",
+   "file": "evidence/L5-07/so_api.json",
+   "bytes": 20344,
+   "sha256": "bd90b0da753dff3a56dba426d6ac946e185c427a6e706b2e39f571271696679c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "libjsapi_softvideo.so API 表：JS 回调方法 8 / C++ 方法 12 / 导入 / 签名摘要（预设+已安装）"
+  },
+  {
+   "alias": "L5-07#22",
+   "eid": "E-660c5115b7ab",
+   "file": "evidence/L5-07/so_strings_filtered.txt",
+   "bytes": 7595,
+   "sha256": "660c5115b7ab86654a20422edfae0580c63577e9bdef4713b429692d8a2a11d4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "预设 .so 过滤后可读字符串（去符号修饰/去构建路径）310 条"
+  },
+  {
+   "alias": "L5-07#23",
+   "eid": "E-0437fe8024ef",
+   "file": "evidence/L5-07/so_strings_filtered_installed.txt",
+   "bytes": 49888,
+   "sha256": "0437fe8024efa41ddd4ed0492c3a34c4f93d7c6cde3638f193e2e399390fc6df",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "已安装 .so 过滤后可读字符串 418 条（含 RUNPATH 串）"
+  },
+  {
+   "alias": "L5-07#24",
+   "eid": "E-db58af853f15",
+   "file": "evidence/L5-07/stats.json",
+   "bytes": 2850,
+   "sha256": "db58af853f15722122d023d4b3c248dc59d254322e178ab28c2d8c04d61edbb5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数与哈希基线"
+  },
+  {
+   "alias": "L5-07#25",
+   "eid": "E-7957bd6d4539",
+   "file": "evidence/L5-07/stats.py",
+   "bytes": 2312,
+   "sha256": "7957bd6d4539fab9be0db347b5af3bbb4ee1cbf3501e87c9de5859aaef1f7ea7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总统计脚本"
+  },
+  {
+   "alias": "L5-07#26",
+   "eid": "E-e67c082a362d",
+   "file": "evidence/L5-07/ui_strings.json",
+   "bytes": 1446,
+   "sha256": "e67c082a362dc0e5e999173d58ea9a6972f17e0c5a2c6b2c4404362b31501bd7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "宽字符 atom 文案清单（CJK 34 条 + 私用区字形计数）"
+  }
+ ]
+}

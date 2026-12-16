@@ -1,0 +1,27 @@
+L4-07 live signal mask decode (from 01_live_probe.txt; 2026-12-16 04:33 CST)
+format: PID comm | SigIgn | SigCgt | SigBlk
+PID 1036 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1050 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1059 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1072 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1085 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1100 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1144 comm=ota_mgr exe=/usr/bin/ota_mgr | Ign=SIGQUIT,SIGPIPE | Cgt=SIGINT,SIGUSR1,SIGUSR2,SIGTERM,SIGCHLD,SIGRT33 | Blk=-
+PID 137 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 146 comm=ubusd exe=/usr/sbin/ubusd | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=SIGHUP,SIGTERM,SIGCHLD | Blk=-
+PID 159 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 1641 comm=bt-manager exe=/usr/bin/bt-manager | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=SIGTERM,SIGCHLD,SIGRT33 | Blk=-
+PID 222 comm=miniapp exe=/usr/bin/miniapp | Ign=SIGQUIT,SIGPIPE,SIGCHLD | Cgt=SIGILL,SIGTRAP,SIGABRT,SIGBUS,SIGFPE,SIGSEGV,SIGALRM,SIGTERM,SIGRT33 | Blk=-
+PID 322 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 323 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 343 comm=main exe=/oem/YoudaoDictPen/output/SoundPlayer | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=SIGRT33 | Blk=-
+PID 373 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 414 comm=dbus-daemon exe=/usr/bin/dbus-daemon | Ign=- | Cgt=SIGHUP,SIGTERM | Blk=-
+PID 423 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 424 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 483 comm=CaptureFrame exe=/usr/bin/CaptureFrame | Ign=SIGQUIT,SIGPIPE | Cgt=SIGINT,SIGALRM,SIGTERM,SIGRT33 | Blk=-
+PID 618 comm=wifi-manager exe=/usr/bin/wifi-manager | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=SIGTERM,SIGCHLD,SIGRT33 | Blk=-
+PID 746 comm=guardian_run exe=/usr/bin/guardian_run | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=- | Blk=-
+PID 780 comm=main exe=/oem/YoudaoDictPen/output/SoundRecord | Ign=SIGINT,SIGQUIT,SIGPIPE | Cgt=SIGILL,SIGTRAP,SIGABRT,SIGBUS,SIGFPE,SIGSEGV,SIGTERM,SIGCHLD,SIGRT33 | Blk=-
+
+note: SigIgn for guardian_run (INT,QUIT,PIPE) is inherited from the rcS/init parent; static L2-02 shows guardian_run installs only SIGPIPE ignore.

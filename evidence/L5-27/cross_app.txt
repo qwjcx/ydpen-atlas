@@ -1,0 +1,147 @@
+L5-27 单词本 — 跨应用通道与服务面（atom 共现）
+
+== 本 app 向外的导航/服务（falcon://） ==
+apolloIndex-351c02cd.js.bin
+  atoms: apollo | navTo | falcon:// | Settings | /wifi | closedOnWifiConnected | multi-instance | launchMode | inAnimation
+index-478ec414.js.bin
+  atoms: lookup | navTo | falcon:// | ScanTransl | /index | wantToSearchWord | none | inAnimation | outAnimation
+lookupServiceManager-112dc69e.js.bin
+  atoms: lookup: package installed!!! | isConnected | falcon://8080252464522508/lookup | lookup: pageClickReturn:  | sendCommand | lookup: not connected | lookup: otherAppIndexLookup:  | =params2= | lookup: lookup: 
+pdfPreview.js.bin
+  atoms: 110px | navTo | falcon:// | Settings | /wifi | closedOnWifiConnected | multi-instance | launchMode | none
+userCenterManager-529a8dce.js.bin
+  atoms: userCenter: init proxy | tokenSet | falcon://8080282263329158/userCenter | onConnected | on | pmToken | warn | userCenter: onConnected! | 8080282263329158
+  atoms: $falcon | navTo | falcon:// | UserCenter | /unloggedPage | closedOnLogin | multi-instance | launchMode | none
+y03Index-bdaa06c4.js.bin
+  atoms: action | navTo | falcon:// | ScanTransl | /index | wantToSearchWord | queryParas | fromAppId | none
+y06Index-5314e868.js.bin
+  atoms: action | navTo | falcon:// | ScanTransl | /index | wantToSearchWord | queryParas | fromAppId | none
+
+== 本 app 的 $service_proxy 消费者 ==
+  lookupServiceManager-112dc69e.js.bin
+  services/wordbook.js.bin
+  userCenterManager-529a8dce.js.bin
+
+== 传入本 app wordbook 服务的外部调用方（扫描 ../../<桶>/atom_tables.json 等派生证据；只读） ==
+{
+ "scanned": "evidence/*/atom_tables.json, 02_atoms.json",
+ "note": "只统计已存在 atom_tables 的桶；未覆盖尚无派生证据的桶",
+ "caller_count": 5,
+ "apps": [
+  {
+   "bucket": "L5-02",
+   "title": "播放器",
+   "evidence": "evidence/L5-02/atom_tables.json",
+   "module": "wordBookManager-8e368119.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-03",
+   "title": "背单词",
+   "evidence": "evidence/L5-03/atom_tables.json",
+   "module": "wordBookManager-86103848.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-06",
+   "title": "语文同步学",
+   "evidence": "evidence/L5-06/atom_tables.json",
+   "module": "BackButton-71544a3b.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-22",
+   "title": "新课标学习",
+   "evidence": "evidence/L5-22/atom_tables.json",
+   "module": "StrengthenWordResult-b562d05a.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-28",
+   "title": "英语同步学",
+   "evidence": "evidence/L5-28/atom_tables.json",
+   "module": "ApolloSoundPlayAnimationButton-9fa49e35.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  }
+ ]
+}

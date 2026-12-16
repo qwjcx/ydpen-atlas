@@ -1,0 +1,228 @@
+{
+ "bucket": "L4-01",
+ "title": "JSAPI_core（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "libjsapi_export_core.so",
+  "device_path": "/etc/miniapp/jsapis/libjsapi_export_core.so",
+  "local_ref": "libs/libjsapi_export_core.so",
+  "sha256": "88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535",
+  "bytes": 1210280,
+  "in_repo": false,
+  "note": "第三方固件库，公开仓库不收录二进制本体"
+ },
+ "toolchain": {
+  "python_local": "3.14.6",
+  "python_server": "3.12",
+  "capstone": "5.0.7"
+ },
+ "entries": [
+  {
+   "id": "E-ed3beae2a223",
+   "sha256": "ed3beae2a22338ef097c71e4c27b5f74f128f6560c18cec45cb0b95949f1be7d",
+   "path": "evidence/L4-01/README.md",
+   "bytes": 6388,
+   "description": "证据包说明（对象/哈希、复现命令、产物、限制、脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bfff0858d2b3",
+   "sha256": "bfff0858d2b3c42cc97808f53934dbb7f9aeb3a21104d847bc22543585145069",
+   "path": "evidence/L4-01/app_core_usage.txt",
+   "bytes": 18561,
+   "description": "39 个预设包的核心 JSAPI 方法名/模块字面量词法命中（非运行态）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-8fdf884c5e83",
+   "sha256": "8fdf884c5e8330d5cb5c05d5fff4f686257bbe8305321bba98bfcdbb0c9be024",
+   "path": "evidence/L4-01/build_manifest.py",
+   "bytes": 3676,
+   "description": "补充产物",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e47bbd1012d8",
+   "sha256": "e47bbd1012d89f75ce811c8f26457ec62e0c62fa0844def2e7b2895dd50108ef",
+   "path": "evidence/L4-01/core_classes.tsv",
+   "bytes": 1172,
+   "description": "16 个 JS*Proxy 类汇总：total/method/async/signal/lifecycle/other/注册模板符号数",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a4a1aad3cbca",
+   "sha256": "a4a1aad3cbcaad64b56481bff5beac2318aa912375e4fa3ab8bdbf27d452a8a7",
+   "path": "evidence/L4-01/core_members.tsv",
+   "bytes": 61284,
+   "description": "16 类 493 个成员明细：kind/member/stype/value/size/n_syms/symbol",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-188d94dba2e2",
+   "sha256": "188d94dba2e206ca68961cf71c7b44c3faeacb94f5315b6f536b2ec69fc1dc6b",
+   "path": "evidence/L4-01/disasm_core_excerpt.py",
+   "bytes": 6144,
+   "description": "服务器 capstone 摘录脚本：BL/B 目标解析 + 近似 ADRP+ADD 字符串引用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8b9fcd748b7e",
+   "sha256": "8b9fcd748b7e589880aae3ab9b773664a28b0b5a9b3ac6dea621436450582a22",
+   "path": "evidence/L4-01/disasm_excerpt.txt",
+   "bytes": 10875,
+   "description": "8 个方法 + 5 个 init 入口的 capstone 摘录（调用目标确定；字符串引用近似）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-3282ae71750a",
+   "sha256": "3282ae71750ad4fc01a6942e339c8c8825aa5048a191c90770547bf7bf7a7799",
+   "path": "evidence/L4-01/dynsym_named.tsv",
+   "bytes": 399380,
+   "description": ".dynsym 全量有名符号 3,189 行（idx/bind/type/shndx/value/size/name）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bece98cbd990",
+   "sha256": "bece98cbd9902ba1e058512c984dbeea8ed1a02aa1fc00baa483449ecba25e1e",
+   "path": "evidence/L4-01/elf_meta.json",
+   "bytes": 2827,
+   "description": "ELF 元数据：sha256/大小/dynsym 计数/NEEDED 66/SONAME/RPATH 脱敏/vtable 类",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-34f2b4f60897",
+   "sha256": "34f2b4f608974fceb8a6c8c87891f5a063231e25c5e893503b6e021ebd0cc9bc",
+   "path": "evidence/L4-01/exports_defined.tsv",
+   "bytes": 376504,
+   "description": "已定义导出 2,776 行（family 分组）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4a59a4e474b7",
+   "sha256": "4a59a4e474b779b80c7a912daf0377d8939138114363396fca2d351a0156481c",
+   "path": "evidence/L4-01/exports_grouped.tsv",
+   "bytes": 491,
+   "description": "已定义导出按 family 计数（26 组）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5c40a100aeed",
+   "sha256": "5c40a100aeedc2f5d51667695c22f2b7d50c15cb7eb2c5a2b978e9f29a0e0f72",
+   "path": "evidence/L4-01/extract_core_jsapi.py",
+   "bytes": 21481,
+   "description": "主脚本：ELF/dynsym 解析、16 类成员分类、模块映射、字符串筛选、复算",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b258c1f7a568",
+   "sha256": "b258c1f7a568c616d5fae906dd70f2d1dc924bdd63af5542eecbf4eab42cb2ef",
+   "path": "evidence/L4-01/module_map.tsv",
+   "bytes": 1300,
+   "description": "类→模块字面量→init 符号（16 计入 + JHeadSetInfoProxy 不计入）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fcd414de2373",
+   "sha256": "fcd414de2373e63b93685c91a810f3d92cf76843cbd921cad079690076501ca3",
+   "path": "evidence/L4-01/probe_server_loader.py",
+   "bytes": 1876,
+   "description": "服务器只读探针脚本：libfalcon 加载器字符串与 miniapp DT_NEEDED",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ef617ee62b20",
+   "sha256": "ef617ee62b20b723f33cc90d5b95efde81e8aaed898e9450c9f939ba1ad38afe",
+   "path": "evidence/L4-01/scan_apps_core_usage.py",
+   "bytes": 7755,
+   "description": "服务器只读脚本：39 个 .amr 包 js.bin 标识符词法扫描",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1e5ffc904084",
+   "sha256": "1e5ffc90408444efca7265f9a924a3a84cb81673dd17ee6f0334c022b6719de0",
+   "path": "evidence/L4-01/scan_server_core_consumers.py",
+   "bytes": 2557,
+   "description": "服务器只读扫描脚本：rootfs_x 中 libjsapi_export_core 引用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-52d71f0ba220",
+   "sha256": "52d71f0ba220b3c9bffe0d6e8d3ec5970e8d1e51db078d2c1b8211cc37c735d7",
+   "path": "evidence/L4-01/secondary_classes.tsv",
+   "bytes": 354,
+   "description": "补充产物",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-44125d325925",
+   "sha256": "44125d325925f17d0785d2d37ea29b3f38e620d28857216bddbea8da0c6cd092",
+   "path": "evidence/L4-01/server_core_consumers.txt",
+   "bytes": 543,
+   "description": "服务器扫描结果：4,013 文件/1,068 ELF，命中 3 文件",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-7664d9f0eac0",
+   "sha256": "7664d9f0eac0cd72abc876bb125eded5fba191b303d9206b2400cfdf94c4e6fc",
+   "path": "evidence/L4-01/server_loader_strings.txt",
+   "bytes": 1111,
+   "description": "libfalcon __load_custom_jsapis 字符串/符号；miniapp DT_NEEDED",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-404ebde03e88",
+   "sha256": "404ebde03e88b88f9865c4fcb976af00ed775008145f8cfb878e9a202a9e04f7",
+   "path": "evidence/L4-01/strings_classes.json",
+   "bytes": 147689,
+   "description": "每类 path-free 字符串计数与日志样例行",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-7b35bcb09f1f",
+   "sha256": "7b35bcb09f1f7ffedad3740fd7fc8fd8e3abc7cd98e67554ec76f2678d61addb",
+   "path": "evidence/L4-01/strings_modules.txt",
+   "bytes": 2153,
+   "description": "模块名、init 名、proxy 容器/mutex 字符串（已过滤路径串）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8366cc7ffa16",
+   "sha256": "8366cc7ffa16bca30c5d3e8032dd42377459faf6e52efbe0a6e09f2e3b487345",
+   "path": "evidence/L4-01/strings_validation.txt",
+   "bytes": 2530,
+   "description": "78 条参数校验字符串 should be …（已过滤路径串）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-57927be13c54",
+   "sha256": "57927be13c540e22ca7f758dbc75b4a21d86c08e528ec144e6953bd080074d92",
+   "path": "evidence/L4-01/verify_report.json",
+   "bytes": 5524,
+   "description": "复算与对账：类数/成员和/方法符号数/共享名/methods.json 0 差异/次级库/inventory 哈希",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

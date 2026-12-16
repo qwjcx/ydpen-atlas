@@ -1,0 +1,35 @@
+# X-02 update_engine: integrity / signature behavior
+
+imports (84): MD5_Final, MD5_Init, MD5_Update, _ITM_deregisterTMCloneTable, _ITM_registerTMCloneTable, __cxa_finalize, __errno_location, __gmon_start__, __isoc99_sscanf, __libc_start_main, __memcpy_chk, __sprintf_chk, __stack_chk_fail, __stack_chk_guard, _exit, abort, access, atoi, chmod, close, dirname, execv, fclose, fileno, flock, fopen, fork, fprintf, fputs, fread, free, fseek, fsync, ftell, fwrite, getenv, getline, getopt_long, getpid, ioctl, lseek64, malloc, memcmp, memcpy, memset, mount, open, open64, optarg, pread64, printf, putchar, puts, pwrite64, rand, read, realloc, reboot, setpgid, sleep, snprintf, sprintf, stat, stat64, stderr, strchr, strcmp, strcpy, strdup, strerror, strlen, strncmp, strncpy, strstr, strtok, strtol, sync, system, umount, unlink, vsnprintf, waitpid, write, youdao_get_platform_version
+crypto-related imports: MD5_Final, MD5_Init, MD5_Update
+
+literal 'md5 : not support sign image.' @VA 0x138d8; refs=['0xbab4']; fn=['0xb918']
+  enclosing fn 0xb918 size=1076 calls=0x9a88, 0xb238, 0xb420, 0xb6b0, 0xb820, __errno_location, __stack_chk_fail, close, lseek64, open, read, strerror
+literal 'MD5Check is ok of %s' @0x13668 refs=['0xae8c', '0xb0c0'] fn=['0xabc0', '0xaed8']
+literal 'MD5Check is error of %s' @0x13698 refs=['0xb1cc', '0xb30c', '0xb39c'] fn=['0xb110', '0xb238']
+literal 'Md5Check update.img fwSize:%ld' @0x13928 refs=['0xbcdc'] fn=['0xb918']
+literal 'nanddump --bb=skipbad' @0x135c0 refs=['0xac80'] fn=['0xabc0']
+literal '/tmp/UpdateInfo' @0x11d20 refs=['0x5d1c', '0x5d84'] fn=['0x5d08']
+
+update_engine functions for MD5 check: 0xabc0 (nanddump+md5sum for MTD), 0xaed8 (MD5_Init/Update/Final over file),
+0xb110/0xb238 (compare/errors), 0xb918 ('Md5Check update.img', calls 0xbab4 -> sign-not-supported literal).
+writer of /tmp/UpdateInfo: fn 0x5d08 (unlink, open, write '[ota_info]\n' + version strings).
+
+CLI literals: 
+  --image_url=url        Path to upgrade firmware.
+  --misc=check         Linux A/B mode: Check and recovery other partition.
+  --misc=clear         Linux A/B mode: Setting the current partition to unbootable.
+  --misc=display       Show misc information.
+  --misc=init          Linux A/B mode: Initialize misc information.
+  --misc=now             Linux A/B mode: Setting the current partition to bootable.
+  --misc=other           Linux A/B mode: Setting another partition to bootable.
+  --misc=other_clear     Linux A/B mode: Setting the another partition to unbootable.
+  --misc=update          Recovery mode: Setting the partition to be upgraded.
+  --misc=wipe_userdata   Format data partition.
+  --partition=0x3FFC00   Set the partition to be upgraded.(NOTICE: OTA not support upgrade loader and parameter)
+  --reboot               Restart the machine at the end of the program.
+  --savepath=url         save the update.img to url.
+  --update=string      Get/Set update info information.
+  --update_package=
+  --update_version=string      Get/Set update info information.
+  --version_url=url      The path to the file of version.

@@ -1,0 +1,195 @@
+# guardian_run static analysis (recorded, tool: Python 3.14 + capstone)
+# binary sha256 ed0c397fe3de65bb4c81f889ec1b0d3da58a3aff47f2cdc632ac9e0cf0b5535d
+# PLT stub -> libc symbol (resolved from .rela.plt/.dynsym):
+#   0x9b0 fputs  0x9c0 exit  0x9d0 __libc_start_main  0x9e0 __cxa_finalize  0x9f0 fork
+#   0xa00 memset 0xa10 sleep 0xa20 __stack_chk_fail  0xa30 sigaction  0xa50 abort
+#   0xa60 execvp 0xa70 wait  0xa80 __errno_location  0xa90 fprintf
+#
+SECTIONS [('.interp', '0x238', 27), ('.note.ABI-tag', '0x254', 32), ('.hash', '0x278', 168), ('.gnu.hash', '0x320', 28), ('.dynsym', '0x340', 552), ('.dynstr', '0x568', 288), ('.gnu.version', '0x688', 46), ('.gnu.version_r', '0x6b8', 80), ('.rela.dyn', '0x708', 264), ('.rela.plt', '0x810', 360), ('.init', '0x978', 24), ('.plt', '0x990', 272), ('.text', '0xac0', 704), ('.fini', '0xd80', 20), ('.rodata', '0xd94', 201), ('.eh_frame_hdr', '0xe60', 60), ('.eh_frame', '0xea0', 188), ('.init_array', '0x11d08', 8), ('.fini_array', '0x11d10', 8), ('.dynamic', '0x11d18', 528), ('.got', '0x11f28', 216), ('.data', '0x12000', 16), ('.bss', '0x12010', 8), ('.shstrtab', '0x0', 206)]
+RELOCS {'0x11fc0': '_ITM_deregisterTMCloneTable', '0x11fc8': '__cxa_finalize', '0x11fd0': 'stderr', '0x11fd8': 'stdout', '0x11fe0': '__gmon_start__', '0x11fe8': '__stack_chk_guard', '0x11ff8': '_ITM_registerTMCloneTable', '0x11f40': 'fputs', '0x11f48': 'exit', '0x11f50': '__libc_start_main', '0x11f58': '__cxa_finalize', '0x11f60': 'fork', '0x11f68': 'memset', '0x11f70': 'sleep', '0x11f78': '__stack_chk_fail', '0x11f80': 'sigaction', '0x11f88': '__gmon_start__', '0x11f90': 'abort', '0x11f98': 'execvp', '0x11fa0': 'wait', '0x11fa8': '__errno_location', '0x11fb0': 'fprintf'}
+SYMS {}
+RODATA_STRINGS:
+0xd98 'This is daemon for spawning, please re run:'
+0xdc5 '        %s cmd args'
+0xdda 'fork new thread error!'
+0xdf2 '[%s] will start!'
+0xe04 'Child pid = %ld exit code=%d.'
+0xe23 'Success for waitting for child to exit, then spawn [%s]!'
+TEXT_DISASM:
+ac0:	stp	x29, x30, [sp, #-0xe0]!
+ac4:	mov	x2, #0x90
+ac8:	mov	x29, sp
+acc:	stp	x19, x20, [sp, #0x10]
+ad0:	mov	w20, w0
+ad4:	adrp	x0, #0x11000  ; x0, #0x11000
+ad8:	stp	x21, x22, [sp, #0x20]
+adc:	mov	x19, x1
+ae0:	ldr	x0, [x0, #0xfe8]
+ae4:	ldr	x1, [x0]
+ae8:	str	x1, [sp, #0xd8]
+aec:	mov	x1, #0
+af0:	add	x0, sp, #0x48
+af4:	bl	#0xa00
+af8:	mov	x0, #1
+afc:	add	x1, sp, #0x40
+b00:	mov	x2, #0
+b04:	str	x0, [sp, #0x40]
+b08:	mov	w0, #0xd
+b0c:	bl	#0xa30
+b10:	cmp	w20, #1
+b14:	b.gt	#0xb4c
+b18:	adrp	x20, #0x11000  ; x20, #0x11000
+b1c:	adrp	x0, #0  ; x0, #0
+b20:	add	x0, x0, #0xd98
+b24:	ldr	x20, [x20, #0xfd0]
+b28:	ldr	x1, [x20]
+b2c:	bl	#0x9b0
+b30:	ldr	x2, [x19]
+b34:	adrp	x1, #0  ; x1, #0
+b38:	add	x1, x1, #0xdc5
+b3c:	ldr	x0, [x20]
+b40:	bl	#0xa90
+b44:	mov	w0, #0
+b48:	bl	#0x9c0
+b4c:	bl	#0x9f0
+b50:	cmp	w0, #0
+b54:	b.ge	#0xb90
+b58:	adrp	x0, #0x11000  ; x0, #0x11000
+b5c:	ldr	x0, [x0, #0xfd0]
+b60:	ldr	x1, [x0]
+b64:	adrp	x0, #0  ; x0, #0
+b68:	add	x0, x0, #0xdda
+b6c:	bl	#0x9b0
+b70:	adrp	x0, #0x11000  ; x0, #0x11000
+b74:	ldr	x0, [x0, #0xfe8]
+b78:	ldr	x2, [sp, #0xd8]
+b7c:	ldr	x1, [x0]
+b80:	subs	x2, x2, x1
+b84:	mov	x1, #0
+b88:	b.eq	#0xc50
+b8c:	bl	#0xa20
+b90:	b.ne	#0xbc4
+b94:	adrp	x0, #0x11000  ; x0, #0x11000
+b98:	mov	x20, x19
+b9c:	adrp	x1, #0  ; x1, #0
+ba0:	add	x1, x1, #0xdf2
+ba4:	ldr	x0, [x0, #0xfd8]
+ba8:	ldr	x2, [x20, #8]!
+bac:	ldr	x0, [x0]
+bb0:	bl	#0xa90
+bb4:	ldr	x0, [x19, #8]
+bb8:	mov	x1, x20
+bbc:	bl	#0xa60
+bc0:	b	#0xb70
+bc4:	adrp	x21, #0x11000  ; x21, #0x11000
+bc8:	add	x22, sp, #0x3c
+bcc:	mov	x0, x22
+bd0:	str	wzr, [sp, #0x3c]
+bd4:	bl	#0xa70
+bd8:	adrp	x20, #0  ; x20, #0
+bdc:	add	x20, x20, #0xe04
+be0:	sxtw	x2, w0
+be4:	ldr	x21, [x21, #0xfd0]
+be8:	cmn	x2, #1
+bec:	b.eq	#0xc10
+bf0:	ldr	w3, [sp, #0x3c]
+bf4:	mov	x1, x20
+bf8:	ldr	x0, [x21]
+bfc:	bl	#0xa90
+c00:	bl	#0xa80
+c04:	ldr	w0, [x0]
+c08:	cmp	w0, #0xa
+c0c:	b.ne	#0xc38
+c10:	adrp	x0, #0x11000  ; x0, #0x11000
+c14:	adrp	x1, #0  ; x1, #0
+c18:	add	x1, x1, #0xe23
+c1c:	ldr	x0, [x0, #0xfd8]
+c20:	ldr	x2, [x19, #8]
+c24:	ldr	x0, [x0]
+c28:	bl	#0xa90
+c2c:	mov	x1, x19
+c30:	ldr	x0, [x19]
+c34:	b	#0xbbc
+c38:	mov	w0, #1
+c3c:	bl	#0xa10
+c40:	mov	x0, x22
+c44:	bl	#0xa70
+c48:	sxtw	x2, w0
+c4c:	b	#0xbe8
+c50:	mov	w0, #0
+c54:	ldp	x19, x20, [sp, #0x10]
+c58:	ldp	x21, x22, [sp, #0x20]
+c5c:	ldp	x29, x30, [sp], #0xe0
+c60:	ret	
+c64:	nop	
+c68:	nop	
+c6c:	nop	
+c70:	nop	
+c74:	nop	
+c78:	nop	
+c7c:	nop	
+c80:	nop	
+c84:	mov	x29, #0
+c88:	mov	x30, #0
+c8c:	mov	x5, x0
+c90:	ldr	x1, [sp]
+c94:	add	x2, sp, #8
+c98:	mov	x6, sp
+c9c:	adrp	x0, #0x11000  ; x0, #0x11000
+ca0:	ldr	x0, [x0, #0xff0]
+ca4:	mov	x3, #0
+ca8:	mov	x4, #0
+cac:	bl	#0x9d0
+cb0:	bl	#0xa50
+cb4:	adrp	x0, #0x11000  ; x0, #0x11000
+cb8:	ldr	x0, [x0, #0xfe0]
+cbc:	cbz	x0, #0xcc4
+cc0:	b	#0xa40
+cc4:	ret	
+cc8:	adrp	x0, #0x12000  ; x0, #0x12000
+ccc:	add	x0, x0, #0x10
+cd0:	adrp	x1, #0x12000  ; x1, #0x12000
+cd4:	add	x1, x1, #0x10
+cd8:	cmp	x1, x0
+cdc:	b.eq	#0xcf4
+ce0:	adrp	x1, #0x11000  ; x1, #0x11000
+ce4:	ldr	x1, [x1, #0xfc0]
+ce8:	cbz	x1, #0xcf4
+cec:	mov	x16, x1
+cf0:	br	x16
+cf4:	ret	
+cf8:	adrp	x0, #0x12000  ; x0, #0x12000
+cfc:	add	x0, x0, #0x10
+d00:	adrp	x1, #0x12000  ; x1, #0x12000
+d04:	add	x1, x1, #0x10
+d08:	sub	x1, x1, x0
+d0c:	mov	x2, #2
+d10:	asr	x1, x1, #3
+d14:	sdiv	x1, x1, x2
+d18:	cbz	x1, #0xd30
+d1c:	adrp	x2, #0x11000  ; x2, #0x11000
+d20:	ldr	x2, [x2, #0xff8]
+d24:	cbz	x2, #0xd30
+d28:	mov	x16, x2
+d2c:	br	x16
+d30:	ret	
+d34:	stp	x29, x30, [sp, #-0x20]!
+d38:	mov	x29, sp
+d3c:	str	x19, [sp, #0x10]
+d40:	adrp	x19, #0x12000  ; x19, #0x12000
+d44:	ldrb	w0, [x19, #0x10]
+d48:	cbnz	w0, #0xd70
+d4c:	adrp	x0, #0x11000  ; x0, #0x11000
+d50:	ldr	x0, [x0, #0xfc8]
+d54:	cbz	x0, #0xd64
+d58:	adrp	x0, #0x12000  ; x0, #0x12000
+d5c:	ldr	x0, [x0, #8]
+d60:	bl	#0x9e0
+d64:	bl	#0xcc8
+d68:	mov	w0, #1
+d6c:	strb	w0, [x19, #0x10]
+d70:	ldr	x19, [sp, #0x10]
+d74:	ldp	x29, x30, [sp], #0x20
+d78:	ret	
+d7c:	b	#0xcf8
+

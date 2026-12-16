@@ -1,0 +1,48 @@
+# 04 U-Boot A/B 启动字符串与 a/b 差异（静态 strings）
+
+uboot_a FIT payload: b'U-Boot 2017.09-g113c9197c1 #root\x00evb_rk3562\x00userdebug\x000x%08x'
+uboot_b FIT payload: b'U-Boot 2017.09-gb31f912ff3 #root\x00evb_rk3562\x00userdebug\x000x%08x'
+
+## uboot_a bootcmd 字符串 (offset 0x90b23)
+bootcmd=start_watchdog_when_nomal_boot;boot_fit;if test $? -ne 0; then echo boot fit failed, try boot_android;boot_android ${devtype} ${devnum};if test $? -ne 0; then echo boot android failed, decrease a/b tries;dump_ab_data;boot_ab_decrease_tries;if test $? -ne 0; then echo decrease a/b tries failed, reboot to recovery, ret $?;reboot_recovery;else echo reboot device.;reset;fi;fi;fi;run distro_bootcmd;
+
+## 关键字符串命中（uboot_a）
+  androidboot.slot_suffix=                                   hits=2 first=0x925e2
+  get_current_slot                                           hits=4 first=0x8c152
+  rk_avb_get_current_slot() failed                           hits=2 first=0x8c847
+  Could not find misc partition                              hits=2 first=0x8ca98
+  Could not read from misc partition                         hits=2 first=0x8cd67
+  Initialize ab data to misc partition success               hits=2 first=0x92157
+  slot A: priority = %d, tries_remaining = %d,               hits=2 first=0x921f6
+  slot B: priority = %d, tries_remaining = %d,               hits=2 first=0x92255
+  boot_fit                                                   hits=8 first=0x8eeb0
+  boot_android                                               hits=6 first=0x90b84
+  boot_ab_decrease_tries                                     hits=4 first=0x90c04
+  avb_ab_mark_slot_active error!                             hits=2 first=0x9200a
+  Failed to get slot suffix, ret=%d                          hits=2 first=0x8cfe3
+  androidboot.verifiedbootstate=                             hits=4 first=0x8cb7b
+
+## 命令帮助文本（boot_fit / boot_android）
+   image header | <partition name> | boot_fit | Boot FIT Image from memory or boot/recovery partition | boot_fit [addr] | booti | boot arm64 Linux Image image from memory | coninfo | print console devices and information | echo | echo args to console | [args..]
+    - echo args to console; \c suppresses newline | exit | exit script | flattened device tree utility commands | enter rockusb/bootrom down
+  read | perm_attr_test | verify | boot_android | Execute the Android Bootloader flow. | <interface> <dev[:part|;part_name]> <slot> [<kernel_addr>]
+    - Load the Boot Control Block (BCB) from the partition 'part' on
+      device type 'interface' instance 'dev' to determine the boot
+      mode, and load and execute the appropriate kernel.
+      In normal and recovery mode, the kernel will be loaded 
+
+## uboot_a vs uboot_b 字节差异
+  differing_bytes=1210976 clusters(gap>64)=418
+  @0x2b-0x2e A=e85935f0 B=d1102080
+  @0x7c-0x7f A=69e8899c B=66a8c12e
+  @0xeb-0xeb A=c0 B=50
+  @0x18c-0x1ab A=a0476404ad02e9476c1d0cd5e6155403 B=dbc2dcecfeb20e35558a713f89d2de26
+  @0x1010-0x1020 A=c0fa0b0000000000c0fa0b0000000000 B=50fa0b000000000050fa0b0000000000
+  @0x1a88-0x1a88 A=78 B=5c
+  @0x1ee8-0x1ee8 A=64 B=48
+  @0x1f65-0x1f66 A=3447 B=fc46
+  FIT image data-size (a/b): images/uboot 785088/784976; images/atf-1 163970/163970; images/atf-2 8192/8192; images/atf-3 7476/7476; images/fdt 7635/7635
+
+## uboot 分区内双副本布局
+  uboot_a.img: copy@0 == copy@0x200000 -> True ; gap(978432..0x200000) nonzero=0 ; tail after 2nd copy nonzero=0
+  uboot_b.img: copy@0 == copy@0x200000 -> True ; gap(978432..0x200000) nonzero=0 ; tail after 2nd copy nonzero=0

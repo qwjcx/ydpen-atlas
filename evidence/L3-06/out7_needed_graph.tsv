@@ -1,0 +1,75 @@
+path	soname	needed_audio_deps	needed_total
+oem/YoudaoDictPen/output/SoundPlayer		libydhal_devices.so;libavdevice.so.58;libavformat.so.58;libavfilter.so.7;libavcodec.so.58;libswresample.so.3;libavutil.so.56;libyoudao_player_lim.so;libyoudao_afe_lim.so;libytts.so;libFLAC.so.8;libspeex.so.1	46
+oem/YoudaoDictPen/output/SoundRecord		libydhal_devices.so;libyoudao_afe_lim.so;libFLAC.so.8;libspeex.so.1;libyoudao_player_lim.so;libavdevice.so.58;libavformat.so.58;libavfilter.so.7;libavcodec.so.58;libswresample.so.3;libavutil.so.56	45
+oem/YoudaoDictPen/output/libs/libyddal_common_soundplayer.so	libyddal_common_soundplayer.so	libFLAC.so.8;libspeex.so.1;libydhal_devices.so	29
+oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so	libyddal_common_soundrecord.so	libFLAC.so.8;libspeex.so.1;libydhal_devices.so	29
+oem/YoudaoDictPen/output/libs/libyoudao_afe_lim.so	libyoudao_afe_lim.so		1
+oem/YoudaoDictPen/output/libs/libyoudao_player_lim.so	libyoudao_player_lim.so		1
+oem/YoudaoDictPen/output/libs/libytts.so	libytts.so		10
+usr/bin/bluealsa		libsbc.so.1	8
+usr/bin/bluealsa-aplay		libasound.so.2	6
+usr/bin/flac		libFLAC.so.8;libogg.so.0	6
+usr/bin/metaflac		libFLAC.so.8;libogg.so.0	6
+usr/bin/rockaa_capt		librockaa.so	3
+usr/bin/rockaa_play		librockaa.so	3
+usr/bin/rockaa_sample_capt		librockaa.so	2
+usr/bin/rockaa_sample_play		librockaa.so	2
+usr/bin/speexdec		libspeex.so.1;libogg.so.0	4
+usr/bin/speexenc		libspeex.so.1;libogg.so.0	4
+usr/lib/alsa-lib/libasound_module_conf_pulse.so	libasound_module_conf_pulse.so	libpulse.so.0;libpulsecommon-14.2.so;libsndfile.so.1;libFLAC.so.8;libvorbis.so.0;libvorbisenc.so.2;libopus.so.0;libogg.so.0;libasound.so.2	13
+usr/lib/alsa-lib/libasound_module_ctl_arcam_av.so	libasound_module_ctl_arcam_av.so	libasound.so.2	4
+usr/lib/alsa-lib/libasound_module_ctl_bluealsa.so	libasound_module_ctl_bluealsa.so	libasound.so.2	5
+usr/lib/alsa-lib/libasound_module_ctl_oss.so	libasound_module_ctl_oss.so	libasound.so.2	4
+usr/lib/alsa-lib/libasound_module_ctl_pulse.so	libasound_module_ctl_pulse.so	libpulse.so.0;libpulsecommon-14.2.so;libsndfile.so.1;libFLAC.so.8;libvorbis.so.0;libvorbisenc.so.2;libopus.so.0;libogg.so.0;libasound.so.2	14
+usr/lib/alsa-lib/libasound_module_pcm_a52.so	libasound_module_pcm_a52.so	libavcodec.so.58;libavutil.so.56;libswresample.so.3;libasound.so.2	7
+usr/lib/alsa-lib/libasound_module_pcm_bluealsa.so	libasound_module_pcm_bluealsa.so	libasound.so.2	5
+usr/lib/alsa-lib/libasound_module_pcm_oss.so	libasound_module_pcm_oss.so	libasound.so.2	4
+usr/lib/alsa-lib/libasound_module_pcm_pulse.so	libasound_module_pcm_pulse.so	libpulse.so.0;libpulsecommon-14.2.so;libsndfile.so.1;libFLAC.so.8;libvorbis.so.0;libvorbisenc.so.2;libopus.so.0;libogg.so.0;libasound.so.2	14
+usr/lib/alsa-lib/libasound_module_pcm_rockaa.so	libasound_module_pcm_rockaa.so	librockaa.so;libasound.so.2	5
+usr/lib/alsa-lib/libasound_module_pcm_upmix.so	libasound_module_pcm_upmix.so	libasound.so.2	4
+usr/lib/alsa-lib/libasound_module_pcm_vdownmix.so	libasound_module_pcm_vdownmix.so	libasound.so.2	4
+usr/lib/alsa-lib/libasound_module_rate_lavrate.so	libasound_module_rate_lavrate.so	libavcodec.so.58;libavutil.so.56;libswresample.so.3;libasound.so.2	7
+usr/lib/alsa-lib/libasound_module_rate_speexrate.so	libasound_module_rate_speexrate.so	libasound.so.2	4
+usr/lib/gstreamer-1.0/libgstflac.so	libgstflac.so	libgstaudio-1.0.so.0;libFLAC.so.8	9
+usr/lib/gstreamer-1.0/libgstopus.so	libgstopus.so	libgstaudio-1.0.so.0;libopus.so.0	10
+usr/lib/gstreamer-1.0/libgstspeex.so	libgstspeex.so	libgstaudio-1.0.so.0;libspeex.so.1	8
+usr/lib/libFLAC++.so.6.3.0	libFLAC++.so.6	libFLAC.so.8;libogg.so.0	7
+usr/lib/libFLAC.so.8.3.0	libFLAC.so.8	libogg.so.0	4
+usr/lib/libasound.so.2.0.0	libasound.so.2		3
+usr/lib/libatopology.so.2.0.0	libatopology.so.2	libasound.so.2	4
+usr/lib/libavcodec.so.58.134.100	libavcodec.so.58	libswresample.so.3;libavutil.so.56;libmp3lame.so.0;libopus.so.0;libspeex.so.1;libvorbis.so.0;libvorbisenc.so.2	14
+usr/lib/libavdevice.so.58.13.100	libavdevice.so.58	libavfilter.so.7;libavformat.so.58;libavcodec.so.58;libavutil.so.56;libasound.so.2	9
+usr/lib/libavfilter.so.7.110.100	libavfilter.so.7	libswscale.so.5;libavformat.so.58;libavcodec.so.58;libswresample.so.3;libavresample.so.4;libavutil.so.56	12
+usr/lib/libavformat.so.58.76.100	libavformat.so.58	libavcodec.so.58;libavutil.so.56	9
+usr/lib/libavresample.so.4.0.0	libavresample.so.4	libavutil.so.56	4
+usr/lib/libavutil.so.56.70.100	libavutil.so.56		4
+usr/lib/libfaad.so.2.0.0	libfaad.so.2		3
+usr/lib/libfaad_drm.so.2.0.0	libfaad_drm.so.2		3
+usr/lib/libfluidsynth.so.3.0.3	libfluidsynth.so.3	libasound.so.2	9
+usr/lib/libmad.so.0.2.1	libmad.so.0		2
+usr/lib/libmp3lame.so.0.0.0	libmp3lame.so.0		3
+usr/lib/libmpg123.so.0.44.12	libmpg123.so.0	libasound.so.2	4
+usr/lib/libogg.so.0.8.5	libogg.so.0		2
+usr/lib/libopus.so.0.8.0	libopus.so.0		3
+usr/lib/libout123.so.0.2.2	libout123.so.0	libasound.so.2	4
+usr/lib/libpulse-mainloop-glib.so.0.0.6	libpulse-mainloop-glib.so.0	libpulse.so.0;libpulsecommon-14.2.so	6
+usr/lib/libpulse-simple.so.0.1.1	libpulse-simple.so.0	libpulse.so.0;libpulsecommon-14.2.so	5
+usr/lib/libpulse.so.0.23.0	libpulse.so.0	libpulsecommon-14.2.so	6
+usr/lib/librkaudio_effect_eqdrc.so	librkaudio_effect_eqdrc.so		5
+usr/lib/librockaa.so	librockaa.so		4
+usr/lib/libsbc.so.1.3.0	libsbc.so.1		2
+usr/lib/libsndfile.so.1.0.31	libsndfile.so.1	libFLAC.so.8;libvorbis.so.0;libvorbisenc.so.2;libopus.so.0;libogg.so.0	8
+usr/lib/libsox.so.3.0.0	libsox.so.3	libasound.so.2;libmad.so.0;libmp3lame.so.0;libpulse.so.0;libpulse-simple.so.0;libpulsecommon-14.2.so;libvorbisfile.so.3;libsndfile.so.1;libFLAC.so.8;libvorbis.so.0;libvorbisenc.so.2;libopus.so.0;libogg.so.0	23
+usr/lib/libspeex.so.1.5.1	libspeex.so.1		3
+usr/lib/libswresample.so.3.9.100	libswresample.so.3	libavutil.so.56	4
+usr/lib/libswscale.so.5.9.100	libswscale.so.5	libavutil.so.56	4
+usr/lib/libvorbis.so.0.4.9	libvorbis.so.0	libogg.so.0	4
+usr/lib/libvorbisenc.so.2.0.12	libvorbisenc.so.2	libvorbis.so.0;libogg.so.0	4
+usr/lib/libvorbisfile.so.3.3.8	libvorbisfile.so.3	libvorbis.so.0;libogg.so.0	4
+usr/lib/libydhal_devices.so	libydhal_devices.so	libasound.so.2	16
+usr/lib/pulseaudio/libpulsecommon-14.2.so	libpulsecommon-14.2.so	libsndfile.so.1	6
+usr/lib/pulseaudio/libpulsecore-14.2.so	libpulsecore-14.2.so	libsndfile.so.1;libpulsecommon-14.2.so;libpulse.so.0	9
+usr/lib/pulseaudio/libpulsedsp.so	libpulsedsp.so	libpulse.so.0;libpulsecommon-14.2.so	5
+usr/share/alsa/Equalizer_3326.so			0
+usr/share/alsa/Equalizer_3566.so			0
+usr/share/alsa/libqsqlite.so			10

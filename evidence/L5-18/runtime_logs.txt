@@ -1,0 +1,23 @@
+# runtime_logs.txt — AI拍照 native lib hits in device rotation logs (RECORDED, not a controlled experiment)
+# time: 2026-12-14 22:40 CST; source: /userdata/applog (read-only grep); host/SN sanitised
+# NOTE: the 22:40:50 lines run in the 小P老师 (8001707294117702) data dir, i.e. another app calling the shared aicamera native libs.
+
+== YD_PEN_APP.log.7 (10 hits) ==
+  5775:Dec 14 22:40:44 <pen-host> local7.err miniapp[217]: 217:548554362912 init->97 local dynamic_load_jsapi /userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776/a/libs/libjsapi_ai_camera_713674709.so
+  5804:Dec 14 22:40:45 <pen-host> local7.warn miniapp[217]: 217:548554362912 JSYAiCameraProxy::setImageDataBuffer ===== size=2073600 image_buffer=0x55bf215db0
+  5859:Dec 14 22:40:50 <pen-host> local7.warn miniapp[217]: 217:545493609728 [YAiCameraUtils] [cropPictureJpg] cropPicture :input_file  /userdisk/secondary/miniapp/data/mini_app/pkg/8001707294117702//data/camera//IMG_20261214_224050_551_1_MEB0....JPG crop_x:0 crop_y:182 
+  5862:Dec 14 22:40:50 <pen-host> local7.warn miniapp[217]: 217:545493609728 [YAiCameraUtils] [cropPictureJpg] cropPicture :output_file:   /userdisk/secondary/miniapp/data/mini_app/pkg/8001707294117702//data/camera///IMG_20261214_224050_878_1_MEB0....JPG
+  5866:Dec 14 22:40:50 <pen-host> local7.err miniapp[217]: 217:545409068288 [YAiCameraOcrManager] [getBase64StringDataFromFile] thread getBase64StringDataFromFile  running/userdisk/secondary/miniapp/data/mini_app/pkg/8001707294117702//data/camera///IMG_20261214_224050_878_1_MEB0
+  5874:Dec 14 22:40:51 <pen-host> local7.warn miniapp[217]: 217:548554362912 JSYAiCameraProxy::releaseImageDataBuffer =====
+  5990:Dec 14 22:40:57 <pen-host> local7.warn miniapp[217]: 217:545409068288 [YAiCameraUtils] [cropPictureJpg] cropPicture :input_file  /userdisk/secondary/miniapp/data/mini_app/pkg/8001707294117702//data/camera///IMG_20261214_224050_878_1_MEB0....JPG crop_x:33 crop_y:64
+  5992:Dec 14 22:40:57 <pen-host> local7.warn miniapp[217]: 217:545409068288 [YAiCameraUtils] [cropPictureJpg] cropPicture :output_file:   /userdisk/secondary/miniapp/data/mini_app/pkg/8001707294117702//data/camera////IMG_20261214_224057_121_1_MEB0....JPG
+  6049:Dec 14 22:40:59 <pen-host> local7.warn miniapp[217]: 217:548554362912 JSYAiCameraProxy::OnGCCollect with lock ===== 
+  6050:Dec 14 22:40:59 <pen-host> local7.err miniapp[217]: 217:545703914752 [DynamicLib](8001699004677776 libjsapi_ai_camera_713674709.so 0x55bdb9e810)has no jsapi_check_unload symbol; ignore dlclose. may cause memleak??
+
+== YD_PEN_APP.log.8 (2 hits) ==
+  1090:Dec 14 22:15:43 <pen-host> local7.err miniapp[209]: 209:547966341152 (console(8080252464522508).error.0): para.fromAppId === DictAppID.AiCamera: 
+  6061:Dec 14 22:25:29 <pen-host> local7.err miniapp[217]: 217:548554362912 (console(8080252464522508).error.0): para.fromAppId === DictAppID.AiCamera: 
+
+== DictPen_*.log (1 hit; JSON prefs dump) ==
+  excerpt of AI拍照-related keys only (rest of the preferences dump omitted):
+  {"enableAiCameraAutoRotate": "true", "aiCameraChoosedFeatId": "\"feature_question_answering\"", "aiCameraY05TipsVisited": "true"}

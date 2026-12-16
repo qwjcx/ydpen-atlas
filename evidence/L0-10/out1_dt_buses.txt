@@ -1,0 +1,622 @@
+## uname
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+## dt_root
+model=Rockchip RK3562 ORANGE LP4 V10 Board 
+compatible=rockchip,rk3562-orange-v10 rockchip,rk3562 
+## dt_aliases
+csi2dphy0=/csi2-dphy0 
+csi2dphy3=/csi2-dphy3 
+gpio0=/pinctrl/gpio@ff260000 
+gpio1=/pinctrl/gpio@ff620000 
+gpio2=/pinctrl/gpio@ff630000 
+gpio3=/pinctrl/gpio@ffac0000 
+gpio4=/pinctrl/gpio@ffad0000 
+i2c0=/i2c@ff200000 
+i2c1=/i2c@ffa00000 
+i2c2=/i2c@ffa10000 
+i2c3=/i2c@ffa20000 
+i2c4=/i2c@ffa30000 
+i2c5=/i2c@ffa40000 
+mmc0=/mmc@ff870000 
+mmc1=/mmc@ff890000 
+name=aliases 
+rkcif_mipi_lvds0=/rkcif-mipi-lvds 
+rkcif_mipi_lvds2=/rkcif-mipi-lvds2 
+serial0=/serial@ff210000 
+serial1=/serial@ff670000 
+spi0=/spi@ff220000 
+## dt_chosen_bootargs
+bootargs=earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9 
+## dt_reserved_memory
+#address-cells #size-cells atf-shm@0 drm-cubic-lut@00000000 drm-logo@00000000 isp@9000000 name ramoops@110000 ranges 
+## dt_nodes
+PATH|COMPATIBLE|STATUS|REG_HEX
+/proc/device-tree/adb_mtp_notify|youdao,usb_device_notify|okay|
+/proc/device-tree/adc-keys|adc-keys||
+/proc/device-tree/arm-pmu|arm,cortex-a53-pmu||
+/proc/device-tree/backlight|pwm-backlight||
+/proc/device-tree/bus-soc|rockchip,rk3562-bus||
+/proc/device-tree/charge-animation|rockchip,uboot-charge|okay|
+/proc/device-tree/clock-controller@ff100000|rockchip,rk3562-cru||00000000ff1000000000000000040000
+/proc/device-tree/clocks/aclk_rga_jdec@ff100338|rockchip,rk3562-clock-gate-link||00000000ff1003380000000000000010
+/proc/device-tree/clocks/aclk_vdpu@ff100328|rockchip,rk3562-clock-gate-link||00000000ff1003280000000000000010
+/proc/device-tree/clocks/aclk_vepu@ff100324|rockchip,rk3562-clock-gate-link||00000000ff1003240000000000000010
+/proc/device-tree/clocks/aclk_vi_isp@ff10032c|rockchip,rk3562-clock-gate-link||00000000ff10032c0000000000000010
+/proc/device-tree/clocks/aclk_vo@ff100334|rockchip,rk3562-clock-gate-link||00000000ff1003340000000000000010
+/proc/device-tree/clocks|simple-bus||
+/proc/device-tree/clocks/hclk_vepu@ff100324|rockchip,rk3562-clock-gate-link||00000000ff1003240000000000000010
+/proc/device-tree/clocks/mclkin-sai0|fixed-clock||
+/proc/device-tree/clocks/mclkin-sai1|fixed-clock||
+/proc/device-tree/clocks/mclkin-sai2|fixed-clock||
+/proc/device-tree/clocks/mclkout-sai0@ff040070|rockchip,clk-out||00000000ff0400700000000000000004
+/proc/device-tree/clocks/mclkout-sai1@ff040070|rockchip,clk-out||00000000ff0400700000000000000004
+/proc/device-tree/clocks/mclkout-sai2@ff040070|rockchip,clk-out||00000000ff0400700000000000000004
+/proc/device-tree/clocks/xin24m|fixed-clock||
+/proc/device-tree/clocks/xin32k|fixed-clock||
+/proc/device-tree|rockchip,rk3562-orange-v10;rockchip,rk3562||
+/proc/device-tree/cpu0-opp-table|operating-points-v2||
+/proc/device-tree/cpuinfo|rockchip,cpuinfo||
+/proc/device-tree/cpus/cpu@0|arm,cortex-a53||0000000000000000
+/proc/device-tree/cpus/cpu@1|arm,cortex-a53||0000000000000001
+/proc/device-tree/cpus/cpu@2|arm,cortex-a53||0000000000000002
+/proc/device-tree/cpus/cpu@3|arm,cortex-a53||0000000000000003
+/proc/device-tree/cpus/idle-states/cpu-sleep|arm,idle-state||
+/proc/device-tree/csi2-dphy0-hw@ff3c0000|rockchip,rk3562-csi2-dphy-hw|okay|00000000ff3c00000000000000010000
+/proc/device-tree/csi2-dphy0|rockchip,rk3562-csi2-dphy|okay|
+/proc/device-tree/csi2-dphy1-hw@ff3d0000|rockchip,rk3562-csi2-dphy-hw|okay|00000000ff3d00000000000000010000
+/proc/device-tree/csi2-dphy3|rockchip,rk3562-csi2-dphy|okay|
+/proc/device-tree/debug@fed90000|rockchip,debug||00000000fed90000000000000000200000000000fed92000000000000000200000000000fed94000000000000000200000000000fed960000000000000002000
+/proc/device-tree/dfi@ff4c0000|rockchip,rk3562-dfi|okay|00000000ff4c00000000000000000400
+/proc/device-tree/display-subsystem|rockchip,display-subsystem|okay|
+/proc/device-tree/dma-controller@ff990000|arm,pl330;arm,primecell||00000000ff9900000000000000004000
+/proc/device-tree/dma-controller@ff9a0000|rockchip,rk3562-dma;rockchip,dma-v1||00000000ff9a00000000000000004000
+/proc/device-tree/dmc-opp-table|operating-points-v2||
+/proc/device-tree/dmc|rockchip,rk3562-dmc|okay|
+/proc/device-tree/dsi@ffb10000|rockchip,rk3562-mipi-dsi|okay|00000000ffb100000000000000010000
+/proc/device-tree/dsi@ffb10000/panel@0|simple-panel-dsi||00000000
+/proc/device-tree/fiq-debugger|rockchip,fiq-debugger|okay|
+/proc/device-tree/firmware/scmi|arm,scmi-smc||
+/proc/device-tree/gpu-opp-table|operating-points-v2||
+/proc/device-tree/gpu@ff320000|arm,mali-bifrost|disabled|00000000ff3200000000000000004000
+/proc/device-tree/i2c@ff200000|rockchip,rk3562-i2c;rockchip,rk3399-i2c|okay|00000000ff2000000000000000001000
+/proc/device-tree/i2c@ff200000/husb320@21|hynetek,husb320|okay|00000021
+/proc/device-tree/i2c@ff200000/pmic@20/battery|rk817,battery||
+/proc/device-tree/i2c@ff200000/pmic@20/charger|rk817,charger|okay|
+/proc/device-tree/i2c@ff200000/pmic@20/codec|rockchip,rk817-codec|okay|
+/proc/device-tree/i2c@ff200000/pmic@20|rockchip,rk817||00000020
+/proc/device-tree/i2c@ff200000/sensor@26|gs_mir3da|okay|00000026
+/proc/device-tree/i2c@ffa00000|rockchip,rk3562-i2c;rockchip,rk3399-i2c|okay|00000000ffa000000000000000001000
+/proc/device-tree/i2c@ffa00000/hynitron@1a|hynitron,hyn_ts|okay|0000001a
+/proc/device-tree/i2c@ffa10000|rockchip,rk3562-i2c;rockchip,rk3399-i2c|okay|00000000ffa100000000000000001000
+/proc/device-tree/i2c@ffa10000/dw9714@c|dongwoon,dw9714|okay|0000000c
+/proc/device-tree/i2c@ffa10000/gc05a2@37|galaxycore,gc05a2|okay|00000037
+/proc/device-tree/i2c@ffa20000|rockchip,rk3562-i2c;rockchip,rk3399-i2c|disabled|00000000ffa200000000000000001000
+/proc/device-tree/i2c@ffa30000|rockchip,rk3562-i2c;rockchip,rk3399-i2c|disabled|00000000ffa300000000000000001000
+/proc/device-tree/i2c@ffa40000|rockchip,rk3562-i2c;rockchip,rk3399-i2c|okay|00000000ffa400000000000000001000
+/proc/device-tree/i2c@ffa40000/sc2356@30|smartsens,sc2356|okay|00000030
+/proc/device-tree/interrupt-controller@fe901000|arm,gic-400||00000000fe901000000000000000100000000000fe902000000000000000200000000000fe904000000000000000200000000000fe9060000000000000002000
+/proc/device-tree/iommu@ff30a000|rockchip,iommu-v2|okay|00000000ff30a0000000000000000040
+/proc/device-tree/iommu@ff340800|rockchip,iommu-v2|okay|00000000ff340800000000000000004000000000ff3409000000000000000040
+/proc/device-tree/iommu@ff36f000|rockchip,iommu-v2|disabled|00000000ff36f0000000000000000040
+/proc/device-tree/iommu@ff3e0800|rockchip,iommu-v2|disabled|00000000ff3e08000000000000000100
+/proc/device-tree/iommu@ff3f7f00|rockchip,iommu-v2|disabled|00000000ff3f7f000000000000000100
+/proc/device-tree/iommu@ff407e00|rockchip,iommu-v2|okay|00000000ff407e000000000000000100
+/proc/device-tree/iommu@ff440f00|rockchip,iommu-v2|okay|00000000ff440f000000000000000100
+/proc/device-tree/iommu@ff450480|rockchip,iommu-v2|okay|00000000ff4504800000000000000040
+/proc/device-tree/isp@ff3f0000|rockchip,rk3562-rkisp|okay|00000000ff3f00000000000000007f00
+/proc/device-tree/jpegd@ff450000|rockchip,rkv-jpeg-decoder-v1|okay|00000000ff4500000000000000000400
+/proc/device-tree/led_control|led_control|okay|
+/proc/device-tree/mipi0-csi2-hw@ff380000|rockchip,rk3562-mipi-csi2-hw|okay|00000000ff3800000000000000010000
+/proc/device-tree/mipi0-csi2|rockchip,rk3562-mipi-csi2|okay|
+/proc/device-tree/mipi1-csi2-hw@ff390000|rockchip,rk3562-mipi-csi2-hw|okay|00000000ff3900000000000000010000
+/proc/device-tree/mipi2-csi2-hw@ff3a0000|rockchip,rk3562-mipi-csi2-hw|okay|00000000ff3a00000000000000010000
+/proc/device-tree/mipi2-csi2|rockchip,rk3562-mipi-csi2|okay|
+/proc/device-tree/mipi3-csi2-hw@ff3b0000|rockchip,rk3562-mipi-csi2-hw|okay|00000000ff3b00000000000000010000
+/proc/device-tree/mmc@ff870000|rockchip,rk3562-dwcmshc;rockchip,rk3528-dwcmshc|okay|00000000ff8700000000000000010000
+/proc/device-tree/mmc@ff890000|rockchip,rk3562-dw-mshc;rockchip,rk3288-dw-mshc|okay|00000000ff8900000000000000010000
+/proc/device-tree/mpp-srv|rockchip,mpp-service|okay|
+/proc/device-tree/npu-opp-table|operating-points-v2||
+/proc/device-tree/npu@ff300000|rockchip,rk3562-rknpu|okay|00000000ff3000000000000000010000
+/proc/device-tree/otp@ff930000|rockchip,rk3562-otp||00000000ff9300000000000000004000
+/proc/device-tree/pdm@ff830000|rockchip,rk3562-pdm;rockchip,rv1126-pdm|okay|00000000ff8300000000000000001000
+/proc/device-tree/phy@ffb20000|rockchip,rk3562-dsi-dphy;rockchip,rk3562-video-phy;rockchip,rk3568-dsi-dphy;rockchip,rk3568-video-phy|okay|00000000ffb20000000000000001000000000000ffb100000000000000010000
+/proc/device-tree/pinctrl|rockchip,rk3562-pinctrl||
+/proc/device-tree/pinctrl/gpio@ff260000|rockchip,gpio-bank||00000000ff2600000000000000000100
+/proc/device-tree/pinctrl/gpio@ff620000|rockchip,gpio-bank||00000000ff6200000000000000000100
+/proc/device-tree/pinctrl/gpio@ff630000|rockchip,gpio-bank||00000000ff6300000000000000000100
+/proc/device-tree/pinctrl/gpio@ffac0000|rockchip,gpio-bank||00000000ffac00000000000000000100
+/proc/device-tree/pinctrl/gpio@ffad0000|rockchip,gpio-bank||00000000ffad00000000000000000100
+/proc/device-tree/power-management@ff258000|rockchip,rk3562-pmu;syscon;simple-mfd||00000000ff2580000000000000001000
+/proc/device-tree/power-management@ff258000/power-controller|rockchip,rk3562-power-controller|okay|
+/proc/device-tree/psci|arm,psci-1.0||
+/proc/device-tree/pwm@ff230030|rockchip,rk3562-pwm;rockchip,rk3328-pwm|okay|00000000ff2300300000000000000010
+/proc/device-tree/qos@fee03800|syscon||00000000fee038000000000000000020
+/proc/device-tree/qos@fee10000|syscon||00000000fee100000000000000000020
+/proc/device-tree/qos@fee10100|syscon||00000000fee101000000000000000020
+/proc/device-tree/qos@fee10200|syscon||00000000fee102000000000000000020
+/proc/device-tree/qos@fee10300|syscon||00000000fee103000000000000000020
+/proc/device-tree/qos@fee10400|syscon||00000000fee104000000000000000020
+/proc/device-tree/qos@fee20000|syscon||00000000fee200000000000000000020
+/proc/device-tree/qos@fee20100|syscon||00000000fee201000000000000000020
+/proc/device-tree/qos@fee30000|syscon||00000000fee300000000000000000020
+/proc/device-tree/qos@fee40000|syscon||00000000fee400000000000000000020
+/proc/device-tree/qos@fee50000|syscon||00000000fee500000000000000000020
+/proc/device-tree/qos@fee60000|syscon||00000000fee600000000000000000020
+/proc/device-tree/qos@fee70000|syscon||00000000fee700000000000000000020
+/proc/device-tree/qos@fee70100|syscon||00000000fee701000000000000000020
+/proc/device-tree/qos@fee80000|syscon||00000000fee800000000000000000020
+/proc/device-tree/qos@fee90000|syscon||00000000fee900000000000000000020
+/proc/device-tree/qos@fee90100|syscon||00000000fee901000000000000000020
+/proc/device-tree/qos@fee90200|syscon||00000000fee902000000000000000020
+/proc/device-tree/qos@feea0000|syscon||00000000feea00000000000000000020
+/proc/device-tree/qos@feea0100|syscon||00000000feea01000000000000000020
+/proc/device-tree/qos@feeb0000|syscon||00000000feeb00000000000000000020
+/proc/device-tree/qos@feeb0100|syscon||00000000feeb01000000000000000020
+/proc/device-tree/qos@feeb0200|syscon||00000000feeb02000000000000000020
+/proc/device-tree/qos@feeb0300|syscon||00000000feeb03000000000000000020
+/proc/device-tree/qos@feeb0400|syscon||00000000feeb04000000000000000020
+/proc/device-tree/qos@feeb0500|syscon||00000000feeb05000000000000000020
+/proc/device-tree/qos@feeb0600|syscon||00000000feeb06000000000000000020
+/proc/device-tree/qos@feeb0700|syscon||00000000feeb07000000000000000020
+/proc/device-tree/qos@feeb0800|syscon||00000000feeb08000000000000000020
+/proc/device-tree/reserved-memory/drm-cubic-lut@00000000|rockchip,drm-cubic-lut||00000000000000000000000000000000
+/proc/device-tree/reserved-memory/drm-logo@00000000|rockchip,drm-logo||00000000000000000000000000000000
+/proc/device-tree/reserved-memory/isp@9000000|shared-dma-pool||00000000090000000000000007000000
+/proc/device-tree/reserved-memory/ramoops@110000|ramoops||000000000011000000000000000e0000
+/proc/device-tree/rga@ff440000|rockchip,rga2_core0|okay|00000000ff4400000000000000001000
+/proc/device-tree/rk817-sound|simple-audio-card||
+/proc/device-tree/rkcif-mipi-lvds-sditf|rockchip,rkcif-sditf|okay|
+/proc/device-tree/rkcif-mipi-lvds|rockchip,rkcif-mipi-lvds|okay|
+/proc/device-tree/rkcif-mipi-lvds2-sditf|rockchip,rkcif-sditf|okay|
+/proc/device-tree/rkcif-mipi-lvds2|rockchip,rkcif-mipi-lvds|okay|
+/proc/device-tree/rkcif@ff3e0000|rockchip,rk3562-cif|okay|00000000ff3e00000000000000000800
+/proc/device-tree/rkisp-vir0|rockchip,rkisp-vir|okay|
+/proc/device-tree/rkisp-vir1|rockchip,rkisp-vir|okay|
+/proc/device-tree/rkvdec@ff340100|rockchip,rkv-decoder-rk3562;rockchip,rkv-decoder-v2|okay|00000000ff340100000000000000040000000000ff3400000000000000000100
+/proc/device-tree/rng@ff8e0000|rockchip,rkrng|okay|00000000ff8e00000000000000000200
+/proc/device-tree/rockchip-suspend|rockchip,pm-rk3562|okay|
+/proc/device-tree/rockchip-system-monitor|rockchip,system-monitor||
+/proc/device-tree/sai@ff800000|rockchip,rk3562-sai;rockchip,sai-v1|okay|00000000ff8000000000000000001000
+/proc/device-tree/saradc@ff730000|rockchip,rk3562-saradc|okay|00000000ff7300000000000000000100
+/proc/device-tree/scmi-shmem@10f000|arm,scmi-shmem||000000000010f0000000000000000100
+/proc/device-tree/serial@ff210000|rockchip,rk3562-uart;snps,dw-apb-uart|disabled|00000000ff2100000000000000000100
+/proc/device-tree/serial@ff670000|rockchip,rk3562-uart;snps,dw-apb-uart|okay|00000000ff6700000000000000000100
+/proc/device-tree/spi@ff220000|rockchip,rk3066-spi|disabled|00000000ff2200000000000000001000
+/proc/device-tree/syscon@ff010000|rockchip,rk3562-pmu-grf;syscon;simple-mfd||00000000ff0100000000000000010000
+/proc/device-tree/syscon@ff010000/reboot-mode|syscon-reboot-mode||
+/proc/device-tree/syscon@ff030000|rockchip,rk3562-sys-grf;syscon;simple-mfd||00000000ff0300000000000000010000
+/proc/device-tree/syscon@ff040000|rockchip,rk3562-peri-grf;syscon||00000000ff0400000000000000010000
+/proc/device-tree/syscon@ff060000|rockchip,rk3562-ioc-grf;syscon;simple-mfd||00000000ff0600000000000000030000
+/proc/device-tree/syscon@ff090000|rockchip,rk3562-usbphy-grf;syscon||00000000ff0900000000000000008000
+/proc/device-tree/syscon@ff098000|rockchip,rk3562-pipephy-grf;syscon||00000000ff0980000000000000008000
+/proc/device-tree/timer|arm,armv8-timer||
+/proc/device-tree/timer@ffa50000|rockchip,rk3562-timer;rockchip,rk3288-timer||00000000ffa500000000000000000020
+/proc/device-tree/tsadc@ffa70000|rockchip,rk3562-tsadc|okay|00000000ffa700000000000000000400
+/proc/device-tree/usb2-phy@ff740000|rockchip,rk3562-usb2phy|okay|00000000ff7400000000000000010000
+/proc/device-tree/usbdrd|rockchip,rk3562-dwc3;rockchip,rk3399-dwc3|okay|
+/proc/device-tree/usbdrd/usb@fe500000|snps,dwc3|okay|00000000fe5000000000000000400000
+/proc/device-tree/vcc-sys|regulator-fixed||
+/proc/device-tree/vcc_af_2v8|regulator-fixed||
+/proc/device-tree/vop@ff400000|rockchip,rk3562-vop|okay|00000000ff400000000000000000200000000000ff4050000000000000001000
+/proc/device-tree/watchdog@ffa60000|snps,dw-wdt|okay|00000000ffa600000000000000000100
+/proc/device-tree/wireless-bluetooth|bluetooth-platdata|okay|
+/proc/device-tree/wireless-wlan|wlan-platdata|okay|
+## bus_devices
+BUS|DEVICE|DRIVER|MODALIAS|OF_NODE
+amba|ff990000.dma-controller|dma-pl330||/dma-controller@ff990000
+clockevents|broadcast|||
+clockevents|clockevent0|||
+clockevents|clockevent1|||
+clockevents|clockevent2|||
+clockevents|clockevent3|||
+clocksource|clocksource0|||
+cpu|cpu0|||/cpus/cpu@0
+cpu|cpu1|||/cpus/cpu@1
+cpu|cpu2|||/cpus/cpu@2
+cpu|cpu3|||/cpus/cpu@3
+gpio|gpiochip0|||/pinctrl/gpio@ff260000
+gpio|gpiochip1|||/pinctrl/gpio@ff620000
+gpio|gpiochip2|||/pinctrl/gpio@ff630000
+gpio|gpiochip3|||/pinctrl/gpio@ffac0000
+gpio|gpiochip4|||/pinctrl/gpio@ffad0000
+gpio|gpiochip5|gpio_stub_drv||/i2c@ff200000/pmic@20/pinctrl_rk8xx
+i2c|0-0020|rk808|of:NpmicT(null)Crockchip,rk817|/i2c@ff200000/pmic@20
+i2c|0-0021|husb320|of:Nhusb320T(null)Chynetek,husb320|/i2c@ff200000/husb320@21
+i2c|0-0026|mir3da|of:NsensorT(null)Cgs_mir3da|/i2c@ff200000/sensor@26
+i2c|1-001a|hyn_ts|of:NhynitronT(null)Chynitron,hyn_ts|/i2c@ffa00000/hynitron@1a
+i2c|2-000c|dw9714|of:Ndw9714T(null)Cdongwoon,dw9714|/i2c@ffa10000/dw9714@c
+i2c|2-0037|gc05a2|of:Ngc05a2T(null)Cgalaxycore,gc05a2|/i2c@ffa10000/gc05a2@37
+i2c|5-0030|sc2356|of:Nsc2356T(null)Csmartsens,sc2356|/i2c@ffa40000/sc2356@30
+i2c|i2c-0|||/i2c@ff200000
+i2c|i2c-1|||/i2c@ffa00000
+i2c|i2c-2|||/i2c@ffa10000
+i2c|i2c-5|||/i2c@ffa40000
+iio|iio:device0|||/saradc@ff730000
+media|media0|||
+media|media1|||
+media|media2|||
+media|media3|||
+mipi-dsi|ffb10000.dsi.0|panel-simple-dsi||/dsi@ffb10000/panel@0
+mmc|mmc0:0001|mmcblk||
+mmc|mmc1:0001|||
+mmc_rpmb|mmcblk0rpmb|||
+nvmem|rockchip-otp0|||/otp@ff930000
+platform|10f000.scmi-shmem||of:Nscmi-shmemT(null)Carm,scmi-shmem|/scmi-shmem@10f000
+platform|110000.ramoops|ramoops|of:NramoopsT(null)Cramoops|/reserved-memory/ramoops@110000
+platform|adb_mtp_notify|youdao,usb_device_notify|of:Nadb_mtp_notifyT(null)Cyoudao,usb_device_notify|/adb_mtp_notify
+platform|adc-keys|adc_keys|of:Nadc-keysT(null)Cadc-keys|/adc-keys
+platform|alarmtimer.0.auto|alarmtimer|platform:alarmtimer|
+platform|arm-pmu||of:Narm-pmuT(null)Carm,cortex-a53-pmu|/arm-pmu
+platform|backlight|pwm-backlight|of:NbacklightT(null)Cpwm-backlight|/backlight
+platform|bus-soc|rockchip,bus|of:Nbus-socT(null)Crockchip,rk3562-bus|/bus-soc
+platform|charge-animation||of:Ncharge-animationT(null)Crockchip,uboot-charge|/charge-animation
+platform|clocks||of:NclocksT(null)Csimple-bus|/clocks
+platform|cpufreq-dt|cpufreq-dt|platform:cpufreq-dt|
+platform|cpuinfo|rockchip-cpuinfo|of:NcpuinfoT(null)Crockchip,cpuinfo|/cpuinfo
+platform|csi2-dphy0|rockchip-csi2-dphy|of:Ncsi2-dphy0T(null)Crockchip,rk3562-csi2-dphy|/csi2-dphy0
+platform|csi2-dphy3|rockchip-csi2-dphy|of:Ncsi2-dphy3T(null)Crockchip,rk3562-csi2-dphy|/csi2-dphy3
+platform|display-subsystem|rockchip-drm|of:Ndisplay-subsystemT(null)Crockchip,display-subsystem|/display-subsystem
+platform|dmabuf||platform:dmabuf|
+platform|dmc|rockchip-dmc|of:NdmcT(null)Crockchip,rk3562-dmc|/dmc
+platform|fe500000.usb|dwc3|of:NusbT(null)Csnps,dwc3|/usbdrd/usb@fe500000
+platform|fed90000.debug||of:NdebugT(null)Crockchip,debug|/debug@fed90000
+platform|fee03800.qos||of:NqosT(null)Csyscon|/qos@fee03800
+platform|fee10000.qos||of:NqosT(null)Csyscon|/qos@fee10000
+platform|fee10100.qos||of:NqosT(null)Csyscon|/qos@fee10100
+platform|fee10200.qos||of:NqosT(null)Csyscon|/qos@fee10200
+platform|fee10300.qos||of:NqosT(null)Csyscon|/qos@fee10300
+platform|fee10400.qos||of:NqosT(null)Csyscon|/qos@fee10400
+platform|fee20000.qos||of:NqosT(null)Csyscon|/qos@fee20000
+platform|fee20100.qos||of:NqosT(null)Csyscon|/qos@fee20100
+platform|fee30000.qos||of:NqosT(null)Csyscon|/qos@fee30000
+platform|fee40000.qos||of:NqosT(null)Csyscon|/qos@fee40000
+platform|fee50000.qos||of:NqosT(null)Csyscon|/qos@fee50000
+platform|fee60000.qos||of:NqosT(null)Csyscon|/qos@fee60000
+platform|fee70000.qos||of:NqosT(null)Csyscon|/qos@fee70000
+platform|fee70100.qos||of:NqosT(null)Csyscon|/qos@fee70100
+platform|fee80000.qos||of:NqosT(null)Csyscon|/qos@fee80000
+platform|fee90000.qos||of:NqosT(null)Csyscon|/qos@fee90000
+platform|fee90100.qos||of:NqosT(null)Csyscon|/qos@fee90100
+platform|fee90200.qos||of:NqosT(null)Csyscon|/qos@fee90200
+platform|feea0000.qos||of:NqosT(null)Csyscon|/qos@feea0000
+platform|feea0100.qos||of:NqosT(null)Csyscon|/qos@feea0100
+platform|feeb0000.qos||of:NqosT(null)Csyscon|/qos@feeb0000
+platform|feeb0100.qos||of:NqosT(null)Csyscon|/qos@feeb0100
+platform|feeb0200.qos||of:NqosT(null)Csyscon|/qos@feeb0200
+platform|feeb0300.qos||of:NqosT(null)Csyscon|/qos@feeb0300
+platform|feeb0400.qos||of:NqosT(null)Csyscon|/qos@feeb0400
+platform|feeb0500.qos||of:NqosT(null)Csyscon|/qos@feeb0500
+platform|feeb0600.qos||of:NqosT(null)Csyscon|/qos@feeb0600
+platform|feeb0700.qos||of:NqosT(null)Csyscon|/qos@feeb0700
+platform|feeb0800.qos||of:NqosT(null)Csyscon|/qos@feeb0800
+platform|ff010000.syscon||of:NsysconT(null)Crockchip,rk3562-pmu-grfCsysconCsimple-mfd|/syscon@ff010000
+platform|ff010000.syscon:reboot-mode|syscon-reboot-mode|of:Nreboot-modeT(null)Csyscon-reboot-mode|/syscon@ff010000/reboot-mode
+platform|ff030000.syscon||of:NsysconT(null)Crockchip,rk3562-sys-grfCsysconCsimple-mfd|/syscon@ff030000
+platform|ff040000.syscon||of:NsysconT(null)Crockchip,rk3562-peri-grfCsyscon|/syscon@ff040000
+platform|ff040070.mclkout-sai0|rockchip-clk-out|of:Nmclkout-sai0T(null)Crockchip,clk-out|/clocks/mclkout-sai0@ff040070
+platform|ff040070.mclkout-sai1|rockchip-clk-out|of:Nmclkout-sai1T(null)Crockchip,clk-out|/clocks/mclkout-sai1@ff040070
+platform|ff040070.mclkout-sai2|rockchip-clk-out|of:Nmclkout-sai2T(null)Crockchip,clk-out|/clocks/mclkout-sai2@ff040070
+platform|ff060000.syscon||of:NsysconT(null)Crockchip,rk3562-ioc-grfCsysconCsimple-mfd|/syscon@ff060000
+platform|ff090000.syscon||of:NsysconT(null)Crockchip,rk3562-usbphy-grfCsyscon|/syscon@ff090000
+platform|ff098000.syscon||of:NsysconT(null)Crockchip,rk3562-pipephy-grfCsyscon|/syscon@ff098000
+platform|ff100324.aclk_vepu|clock-link|of:Naclk_vepuT(null)Crockchip,rk3562-clock-gate-link|/clocks/aclk_vepu@ff100324
+platform|ff100324.hclk_vepu|clock-link|of:Nhclk_vepuT(null)Crockchip,rk3562-clock-gate-link|/clocks/hclk_vepu@ff100324
+platform|ff100328.aclk_vdpu|clock-link|of:Naclk_vdpuT(null)Crockchip,rk3562-clock-gate-link|/clocks/aclk_vdpu@ff100328
+platform|ff10032c.aclk_vi_isp|clock-link|of:Naclk_vi_ispT(null)Crockchip,rk3562-clock-gate-link|/clocks/aclk_vi_isp@ff10032c
+platform|ff100334.aclk_vo|clock-link|of:Naclk_voT(null)Crockchip,rk3562-clock-gate-link|/clocks/aclk_vo@ff100334
+platform|ff100338.aclk_rga_jdec|clock-link|of:Naclk_rga_jdecT(null)Crockchip,rk3562-clock-gate-link|/clocks/aclk_rga_jdec@ff100338
+platform|ff200000.i2c|rk3x-i2c|of:Ni2cT(null)Crockchip,rk3562-i2cCrockchip,rk3399-i2c|/i2c@ff200000
+platform|ff230030.pwm|rockchip-pwm|of:NpwmT(null)Crockchip,rk3562-pwmCrockchip,rk3328-pwm|/pwm@ff230030
+platform|ff258000.power-management||of:Npower-managementT(null)Crockchip,rk3562-pmuCsysconCsimple-mfd|/power-management@ff258000
+platform|ff258000.power-management:power-controller|rockchip-pm-domain|of:Npower-controllerT(null)Crockchip,rk3562-power-controller|/power-management@ff258000/power-controller
+platform|ff260000.gpio|rockchip-gpio|of:NgpioT(null)Crockchip,gpio-bank|/pinctrl/gpio@ff260000
+platform|ff300000.npu|RKNPU|of:NnpuT(null)Crockchip,rk3562-rknpu|/npu@ff300000
+platform|ff30a000.iommu|rk_iommu|of:NiommuT(null)Crockchip,iommu-v2|/iommu@ff30a000
+platform|ff340100.rkvdec|mpp_rkvdec2|of:NrkvdecT(null)Crockchip,rkv-decoder-rk3562Crockchip,rkv-decoder-v2|/rkvdec@ff340100
+platform|ff340800.iommu|rk_iommu|of:NiommuT(null)Crockchip,iommu-v2|/iommu@ff340800
+platform|ff380000.mipi0-csi2-hw|rockchip-mipi-csi2-hw|of:Nmipi0-csi2-hwT(null)Crockchip,rk3562-mipi-csi2-hw|/mipi0-csi2-hw@ff380000
+platform|ff390000.mipi1-csi2-hw|rockchip-mipi-csi2-hw|of:Nmipi1-csi2-hwT(null)Crockchip,rk3562-mipi-csi2-hw|/mipi1-csi2-hw@ff390000
+platform|ff3a0000.mipi2-csi2-hw|rockchip-mipi-csi2-hw|of:Nmipi2-csi2-hwT(null)Crockchip,rk3562-mipi-csi2-hw|/mipi2-csi2-hw@ff3a0000
+platform|ff3b0000.mipi3-csi2-hw|rockchip-mipi-csi2-hw|of:Nmipi3-csi2-hwT(null)Crockchip,rk3562-mipi-csi2-hw|/mipi3-csi2-hw@ff3b0000
+platform|ff3c0000.csi2-dphy0-hw|rockchip-csi2-dphy-hw|of:Ncsi2-dphy0-hwT(null)Crockchip,rk3562-csi2-dphy-hw|/csi2-dphy0-hw@ff3c0000
+platform|ff3d0000.csi2-dphy1-hw|rockchip-csi2-dphy-hw|of:Ncsi2-dphy1-hwT(null)Crockchip,rk3562-csi2-dphy-hw|/csi2-dphy1-hw@ff3d0000
+platform|ff3e0000.rkcif|rkcifhw|of:NrkcifT(null)Crockchip,rk3562-cif|/rkcif@ff3e0000
+platform|ff3f0000.isp|rkisp_hw|of:NispT(null)Crockchip,rk3562-rkisp|/isp@ff3f0000
+platform|ff400000.vop|rockchip-vop2|of:NvopT(null)Crockchip,rk3562-vop|/vop@ff400000
+platform|ff407e00.iommu|rk_iommu|of:NiommuT(null)Crockchip,iommu-v2|/iommu@ff407e00
+platform|ff440000.rga|rga2|of:NrgaT(null)Crockchip,rga2_core0|/rga@ff440000
+platform|ff440f00.iommu|rk_iommu|of:NiommuT(null)Crockchip,iommu-v2|/iommu@ff440f00
+platform|ff450000.jpegd|mpp_jpgdec|of:NjpegdT(null)Crockchip,rkv-jpeg-decoder-v1|/jpegd@ff450000
+platform|ff450480.iommu|rk_iommu|of:NiommuT(null)Crockchip,iommu-v2|/iommu@ff450480
+platform|ff4c0000.dfi|rockchip-dfi|of:NdfiT(null)Crockchip,rk3562-dfi|/dfi@ff4c0000
+platform|ff620000.gpio|rockchip-gpio|of:NgpioT(null)Crockchip,gpio-bank|/pinctrl/gpio@ff620000
+platform|ff630000.gpio|rockchip-gpio|of:NgpioT(null)Crockchip,gpio-bank|/pinctrl/gpio@ff630000
+platform|ff670000.serial|dw-apb-uart|of:NserialT(null)Crockchip,rk3562-uartCsnps,dw-apb-uart|/serial@ff670000
+platform|ff730000.saradc|rockchip-saradc|of:NsaradcT(null)Crockchip,rk3562-saradc|/saradc@ff730000
+platform|ff740000.usb2-phy|rockchip-usb2phy|of:Nusb2-phyT(null)Crockchip,rk3562-usb2phy|/usb2-phy@ff740000
+platform|ff800000.sai|rockchip-sai|of:NsaiT(null)Crockchip,rk3562-saiCrockchip,sai-v1|/sai@ff800000
+platform|ff830000.pdm|rockchip-pdm|of:NpdmT(null)Crockchip,rk3562-pdmCrockchip,rv1126-pdm|/pdm@ff830000
+platform|ff870000.mmc|sdhci-dwcmshc|of:NmmcT(null)Crockchip,rk3562-dwcmshcCrockchip,rk3528-dwcmshc|/mmc@ff870000
+platform|ff890000.mmc|dwmmc_rockchip|of:NmmcT(null)Crockchip,rk3562-dw-mshcCrockchip,rk3288-dw-mshc|/mmc@ff890000
+platform|ff8e0000.rng|rockchip-rng|of:NrngT(null)Crockchip,rkrng|/rng@ff8e0000
+platform|ff930000.otp|rockchip-otp|of:NotpT(null)Crockchip,rk3562-otp|/otp@ff930000
+platform|ff9a0000.dma-controller||of:Ndma-controllerT(null)Crockchip,rk3562-dmaCrockchip,dma-v1|/dma-controller@ff9a0000
+platform|ffa00000.i2c|rk3x-i2c|of:Ni2cT(null)Crockchip,rk3562-i2cCrockchip,rk3399-i2c|/i2c@ffa00000
+platform|ffa10000.i2c|rk3x-i2c|of:Ni2cT(null)Crockchip,rk3562-i2cCrockchip,rk3399-i2c|/i2c@ffa10000
+platform|ffa40000.i2c|rk3x-i2c|of:Ni2cT(null)Crockchip,rk3562-i2cCrockchip,rk3399-i2c|/i2c@ffa40000
+platform|ffa50000.timer||of:NtimerT(null)Crockchip,rk3562-timerCrockchip,rk3288-timer|/timer@ffa50000
+platform|ffa60000.watchdog|dw_wdt|of:NwatchdogT(null)Csnps,dw-wdt|/watchdog@ffa60000
+platform|ffa70000.tsadc|rockchip-thermal|of:NtsadcT(null)Crockchip,rk3562-tsadc|/tsadc@ffa70000
+platform|ffac0000.gpio|rockchip-gpio|of:NgpioT(null)Crockchip,gpio-bank|/pinctrl/gpio@ffac0000
+platform|ffad0000.gpio|rockchip-gpio|of:NgpioT(null)Crockchip,gpio-bank|/pinctrl/gpio@ffad0000
+platform|ffb10000.dsi|dw-mipi-dsi-rockchip|of:NdsiT(null)Crockchip,rk3562-mipi-dsi|/dsi@ffb10000
+platform|ffb20000.phy|inno-dsidphy|of:NphyT(null)Crockchip,rk3562-dsi-dphyCrockchip,rk3562-video-phyCrockchip,rk3568-dsi-dphyCrockchip,rk3568-video-phy|/phy@ffb20000
+platform|fiq-debugger|rk-fiq-debugger|of:Nfiq-debuggerT(null)Crockchip,fiq-debugger|/fiq-debugger
+platform|fiq_debugger.0|fiq_debugger|platform:fiq_debugger|
+platform|firmware:scmi|arm-scmi|of:NscmiT(null)Carm,scmi-smc|/firmware/scmi
+platform|led_control|led_control|of:Nled_controlT(null)Cled_control|/led_control
+platform|mipi0-csi2|rockchip-mipi-csi2|of:Nmipi0-csi2T(null)Crockchip,rk3562-mipi-csi2|/mipi0-csi2
+platform|mipi2-csi2|rockchip-mipi-csi2|of:Nmipi2-csi2T(null)Crockchip,rk3562-mipi-csi2|/mipi2-csi2
+platform|mpp-srv|mpp_service|of:Nmpp-srvT(null)Crockchip,mpp-service|/mpp-srv
+platform|pinctrl|rockchip-pinctrl|of:NpinctrlT(null)Crockchip,rk3562-pinctrl|/pinctrl
+platform|psci|psci-cpuidle-domain|of:NpsciT(null)Carm,psci-1.0|/psci
+platform|psci-cpuidle|psci-cpuidle|platform:psci-cpuidle|
+platform|reg-dummy|reg-dummy|platform:reg-dummy|
+platform|regulatory.0||platform:regulatory|
+platform|rk805-pinctrl|rk805-pinctrl|of:Npinctrl_rk8xxT(null)|
+platform|rk805-pwrkey|rk805-pwrkey|platform:rk805-pwrkey|
+platform|rk808-clkout|rk808-clkout|platform:rk808-clkout|
+platform|rk808-regulator|rk808-regulator|platform:rk808-regulator|
+platform|rk808-rtc|rk808-rtc|platform:rk808-rtc|
+platform|rk817-battery|rk817-battery|of:NbatteryT(null)Crk817,battery|/i2c@ff200000/pmic@20/battery
+platform|rk817-charger|rk817-charger|of:NchargerT(null)Crk817,charger|/i2c@ff200000/pmic@20/charger
+platform|rk817-codec|rk817-codec|of:NcodecT(null)Crockchip,rk817-codec|/i2c@ff200000/pmic@20/codec
+platform|rk817-sound|asoc-simple-card|of:Nrk817-soundT(null)Csimple-audio-card|/rk817-sound
+platform|rkcif-mipi-lvds|rkcif|of:Nrkcif-mipi-lvdsT(null)Crockchip,rkcif-mipi-lvds|/rkcif-mipi-lvds
+platform|rkcif-mipi-lvds-sditf|rkcif_sditf|of:Nrkcif-mipi-lvds-sditfT(null)Crockchip,rkcif-sditf|/rkcif-mipi-lvds-sditf
+platform|rkcif-mipi-lvds2|rkcif|of:Nrkcif-mipi-lvds2T(null)Crockchip,rkcif-mipi-lvds|/rkcif-mipi-lvds2
+platform|rkcif-mipi-lvds2-sditf|rkcif_sditf|of:Nrkcif-mipi-lvds2-sditfT(null)Crockchip,rkcif-sditf|/rkcif-mipi-lvds2-sditf
+platform|rkisp-vir0|rkisp|of:Nrkisp-vir0T(null)Crockchip,rkisp-vir|/rkisp-vir0
+platform|rkisp-vir1|rkisp|of:Nrkisp-vir1T(null)Crockchip,rkisp-vir|/rkisp-vir1
+platform|rockchip-suspend|rockchip-pm|of:Nrockchip-suspendT(null)Crockchip,pm-rk3562|/rockchip-suspend
+platform|rockchip-system-monitor|rockchip-system-monitor|of:Nrockchip-system-monitorT(null)Crockchip,system-monitor|/rockchip-system-monitor
+platform|serial8250|serial8250|platform:serial8250|
+platform|snd-soc-dummy|snd-soc-dummy|platform:snd-soc-dummy|
+platform|timer||of:NtimerT(null)Carm,armv8-timer|/timer
+platform|usbdrd|dwc3-of-simple|of:NusbdrdT(null)Crockchip,rk3562-dwc3Crockchip,rk3399-dwc3|/usbdrd
+platform|vcc-sys|reg-fixed-voltage|of:Nvcc-sysT(null)Cregulator-fixed|/vcc-sys
+platform|vcc_af_2v8|reg-fixed-voltage|of:Nvcc_af_2v8T(null)Cregulator-fixed|/vcc_af_2v8
+platform|wireless-bluetooth|rfkill_bt|of:Nwireless-bluetoothT(null)Cbluetooth-platdata|/wireless-bluetooth
+platform|wireless-wlan|wlan-platdata|of:Nwireless-wlanT(null)Cwlan-platdata|/wireless-wlan
+scmi_protocol|scmi_dev.1|scmi-clocks||/firmware/scmi/protocol@14
+sdio|mmc1:0001:1|bes2600_wlan|sdio:c00vBE57d2002|
+sdio|mmc1:0001:2|bes2600_wlan|sdio:c00vBE57d2002|
+workqueue|firmware:scmi|||
+workqueue|writeback|||
+## bus_drivers
+BUS|DRIVER|BOUND_DEVICES
+amba|dma-pl330| ff990000.dma-controller
+gpio|gpio_stub_drv| gpiochip5
+hid|hid-generic|
+i2c|dio4480|
+i2c|dummy|
+i2c|dw9714| 2-000c
+i2c|gc05a2| 2-0037
+i2c|husb320| 0-0021
+i2c|hyn_ts| 1-001a
+i2c|mir3da| 0-0026
+i2c|rk808| 0-0020
+i2c|sc2356| 5-0030
+mipi-dsi|panel-simple-dsi| ffb10000.dsi.0
+mmc|mmcblk| mmc0:0001
+platform|RKNPU| ff300000.npu
+platform|adc_keys| adc-keys
+platform|alarmtimer| alarmtimer.0.auto
+platform|arm-scmi| firmware:scmi
+platform|asoc-simple-card| rk817-sound
+platform|clock-link| ff100324.aclk_vepu ff100324.hclk_vepu ff100328.aclk_vdpu ff10032c.aclk_vi_isp ff100334.aclk_vo ff100338.aclk_rga_jdec
+platform|cpufreq-dt| cpufreq-dt
+platform|dw-apb-uart| ff670000.serial
+platform|dw-mipi-dsi-rockchip| ffb10000.dsi
+platform|dw_mmc|
+platform|dw_wdt| ffa60000.watchdog
+platform|dwc3| fe500000.usb
+platform|dwc3-of-simple| usbdrd
+platform|dwmmc_rockchip| ff890000.mmc
+platform|fiq_debugger| fiq_debugger.0
+platform|flash-led-gpio|
+platform|gpio-clk|
+platform|gpio-keys|
+platform|gpio-keys-polled|
+platform|gpio-regulator|
+platform|inno-dsidphy| ffb20000.phy
+platform|led_control| led_control
+platform|mpp_jpgdec| ff450000.jpegd
+platform|mpp_rkvdec2| ff340100.rkvdec
+platform|mpp_service| mpp-srv
+platform|mpp_vdpu2|
+platform|of_fixed_clk|
+platform|of_fixed_factor_clk|
+platform|psci-cpuidle| psci-cpuidle
+platform|psci-cpuidle-domain| psci
+platform|pwm-backlight| backlight
+platform|pwm-regulator|
+platform|pwrseq_simple|
+platform|ramoops| 110000.ramoops
+platform|reg-dummy| reg-dummy
+platform|reg-fixed-voltage| vcc-sys vcc_af_2v8
+platform|rfkill_bt| wireless-bluetooth
+platform|rga2| ff440000.rga
+platform|rga3_core0|
+platform|rga3_core1|
+platform|rk-fiq-debugger| fiq-debugger
+platform|rk-multicodecs|
+platform|rk3x-i2c| ff200000.i2c ffa00000.i2c ffa10000.i2c ffa40000.i2c
+platform|rk805-pinctrl| rk805-pinctrl
+platform|rk805-pwrkey| rk805-pwrkey
+platform|rk808-clkout| rk808-clkout
+platform|rk808-regulator| rk808-regulator
+platform|rk808-rtc| rk808-rtc
+platform|rk817-battery| rk817-battery
+platform|rk817-charger| rk817-charger
+platform|rk817-codec| rk817-codec
+platform|rk_iommu| ff30a000.iommu ff340800.iommu ff407e00.iommu ff440f00.iommu ff450480.iommu
+platform|rkcif| rkcif-mipi-lvds rkcif-mipi-lvds2
+platform|rkcif_sditf| rkcif-mipi-lvds-sditf rkcif-mipi-lvds2-sditf
+platform|rkcifhw| ff3e0000.rkcif
+platform|rkisp| rkisp-vir0 rkisp-vir1
+platform|rkisp_hw| ff3f0000.isp
+platform|rockchip,bus| bus-soc
+platform|rockchip-clk-out| ff040070.mclkout-sai0 ff040070.mclkout-sai1 ff040070.mclkout-sai2
+platform|rockchip-cpuinfo| cpuinfo
+platform|rockchip-csi2-dphy| csi2-dphy0 csi2-dphy3
+platform|rockchip-csi2-dphy-hw| ff3c0000.csi2-dphy0-hw ff3d0000.csi2-dphy1-hw
+platform|rockchip-dfi| ff4c0000.dfi
+platform|rockchip-dmc| dmc
+platform|rockchip-drm| display-subsystem
+platform|rockchip-edp-phy-grf|
+platform|rockchip-gpio| ff260000.gpio ff620000.gpio ff630000.gpio ffac0000.gpio ffad0000.gpio
+platform|rockchip-mipi-csi2| mipi0-csi2 mipi2-csi2
+platform|rockchip-mipi-csi2-hw| ff380000.mipi0-csi2-hw ff390000.mipi1-csi2-hw ff3a0000.mipi2-csi2-hw ff3b0000.mipi3-csi2-hw
+platform|rockchip-mipi-dphy-rx|
+platform|rockchip-otp| ff930000.otp
+platform|rockchip-pdm| ff830000.pdm
+platform|rockchip-pinctrl| pinctrl
+platform|rockchip-pm| rockchip-suspend
+platform|rockchip-pm-domain| ff258000.power-management:power-controller
+platform|rockchip-pwm| ff230030.pwm
+platform|rockchip-rng| ff8e0000.rng
+platform|rockchip-sai| ff800000.sai
+platform|rockchip-saradc| ff730000.saradc
+platform|rockchip-system-monitor| rockchip-system-monitor
+platform|rockchip-thermal| ffa70000.tsadc
+platform|rockchip-usb2phy| ff740000.usb2-phy
+platform|rockchip-vop2| ff400000.vop
+platform|rockchip_headset|
+platform|sdhci-arasan|
+platform|sdhci-dwcmshc| ff870000.mmc
+platform|serial8250| serial8250
+platform|snd-soc-dummy| snd-soc-dummy
+platform|soc-audio|
+platform|sram|
+platform|syscon|
+platform|syscon-reboot-mode| ff010000.syscon:reboot-mode
+platform|wlan-platdata| wireless-wlan
+platform|xhci-hcd|
+platform|youdao,usb_device_notify| adb_mtp_notify
+scmi_protocol|scmi-clocks| scmi_dev.1
+scmi_protocol|scmi-power-domain|
+scmi_protocol|scmi-reset|
+sdio|bes2600_wlan| mmc1:0001:1 mmc1:0001:2
+snd_seq|snd_seq_midi|
+typec|typec_displayport|
+usb|hub|
+usb|snd-usb-audio|
+usb|usb|
+usb|usbfs|
+usb|usbhid|
+usb|uvcvideo|
+## classes
+CLASS|adb_mtp|adb_mtp0 
+CLASS|android_usb|android0 
+CLASS|backlight|backlight 
+CLASS|bdi|179:0 179:32 179:64 1:0 1:1 1:10 1:11 1:12 1:13 1:14 1:15 1:2 1:3 1:4 1:5 1:6 1:7 1:8 1:9 7:0 7:1 7:2 7:3 7:4 7:5 7:6 7:7 
+CLASS|bes2600_chrdev|bes2600 
+CLASS|block|loop0 loop1 loop2 loop3 loop4 loop5 loop6 loop7 mmcblk0 mmcblk0boot0 mmcblk0boot1 mmcblk0p1 mmcblk0p10 mmcblk0p11 mmcblk0p12 mmcblk0p2 mmcblk0p3 mmcblk0p4 mmcblk0p5 mmcblk0p6 mmcblk0p7 mmcblk0p8 mmcblk0p9 ram0 ram1 ram10 ram11 ram12 ram13 ram14 ram15 ram2 ram3 ram4 ram5 ram6 ram7 ram8 ram9 
+CLASS|bluetooth|hci0 
+CLASS|devfreq|dmc ff300000.npu 
+CLASS|devfreq-event|event0 
+CLASS|devlink|amba:ff990000.dma-controller--platform:ff670000.serial amba:ff990000.dma-controller--platform:ff800000.sai amba:ff990000.dma-controller--platform:ff830000.pdm i2c:0-0020--i2c:1-001a i2c:0-0020--i2c:2-0037 i2c:0-0020--i2c:5-0030 i2c:0-0020--platform:dmc i2c:0-0020--platform:ff300000.npu i2c:0-0020--platform:ff730000.saradc i2c:0-0020--platform:wireless-bluetooth i2c:0-0021--platform:adb_mtp_notify i2c:0-0021--platform:fe500000.usb phy:phy-ff740000.usb2-phy.1--platform:fe500000.usb phy:phy-ffb20000.phy.0--platform:ffb10000.dsi platform:ff040070.mclkout-sai0--platform:rk817-codec platform:ff10032c.aclk_vi_isp--platform:ff100324.aclk_vepu platform:ff100334.aclk_vo--platform:ff100338.aclk_rga_jdec platform:ff230030.pwm--platform:backlight platform:ff258000.power-management:power-controller--platform:fe500000.usb platform:ff258000.power-management:power-controller--platform:ff300000.npu platform:ff258000.power-management:power-controller--platform:ff30a000.iommu platform:ff258000.power-management:power-controller--platform:ff340100.rkvdec platform:ff258000.power-management:power-controller--platform:ff340800.iommu platform:ff258000.power-management:power-controller--platform:ff3e0000.rkcif platform:ff258000.power-management:power-controller--platform:ff3f0000.isp platform:ff258000.power-management:power-controller--platform:ff400000.vop platform:ff258000.power-management:power-controller--platform:ff440000.rga platform:ff258000.power-management:power-controller--platform:ff440f00.iommu platform:ff258000.power-management:power-controller--platform:ff450000.jpegd platform:ff258000.power-management:power-controller--platform:ff450480.iommu platform:ff260000.gpio--i2c:0-0020 platform:ff260000.gpio--i2c:0-0026 platform:ff260000.gpio--i2c:1-001a platform:ff30a000.iommu--platform:ff300000.npu platform:ff340800.iommu--platform:ff340100.rkvdec platform:ff400000.vop--platform:display-subsystem platform:ff407e00.iommu--platform:ff400000.vop platform:ff440f00.iommu--platform:ff440000.rga platform:ff450480.iommu--platform:ff450000.jpegd platform:ff620000.gpio--platform:led_control platform:ff740000.usb2-phy--platform:fe500000.usb platform:ff740000.usb2-phy--platform:rk817-charger platform:ff930000.otp--platform:cpuinfo platform:ffac0000.gpio--i2c:0-0021 platform:ffac0000.gpio--i2c:2-0037 platform:ffac0000.gpio--i2c:5-0030 platform:ffac0000.gpio--platform:rk817-codec platform:ffb10000.dsi--platform:display-subsystem platform:ffb20000.phy--platform:ffb10000.dsi platform:firmware:scmi--platform:dmc platform:firmware:scmi--platform:ff300000.npu platform:firmware:scmi--platform:ff8e0000.rng platform:pinctrl--i2c:0-0020 platform:pinctrl--i2c:0-0021 platform:pinctrl--i2c:2-0037 platform:pinctrl--i2c:5-0030 platform:pinctrl--platform:ff200000.i2c platform:pinctrl--platform:ff230030.pwm platform:pinctrl--platform:ff670000.serial platform:pinctrl--platform:ff800000.sai platform:pinctrl--platform:ff830000.pdm platform:pinctrl--platform:ff890000.mmc platform:pinctrl--platform:ffa00000.i2c platform:pinctrl--platform:ffa10000.i2c platform:pinctrl--platform:ffa40000.i2c platform:pinctrl--platform:fiq-debugger platform:pinctrl--platform:led_control platform:pinctrl--platform:rk817-codec platform:pinctrl--platform:vcc_af_2v8 platform:pinctrl--platform:wireless-bluetooth platform:pinctrl--platform:wireless-wlan platform:vcc-sys--i2c:0-0020 platform:vcc_af_2v8--i2c:2-000c regulator:regulator.0--platform:backlight regulator:regulator.1--i2c:2-000c regulator:regulator.11--i2c:1-001a regulator:regulator.11--mipi-dsi:ffb10000.dsi.0 regulator:regulator.13--mipi-dsi:ffb10000.dsi.0 regulator:regulator.14--i2c:2-0037 regulator:regulator.14--i2c:5-0030 regulator:regulator.15--i2c:2-0037 regulator:regulator.15--i2c:5-0030 regulator:regulator.17--phy:phy-ff740000.usb2-phy.1 regulator:regulator.3--platform:dmc regulator:regulator.4--cpu:cpu0 regulator:regulator.4--platform:ff300000.npu regulator:regulator.5--platform:ff730000.saradc regulator:regulator.8--i2c:2-0037 regulator:regulator.8--i2c:5-0030 
+CLASS|dma|dma0chan0 dma0chan1 dma0chan10 dma0chan11 dma0chan12 dma0chan13 dma0chan14 dma0chan15 dma0chan16 dma0chan17 dma0chan18 dma0chan19 dma0chan2 dma0chan20 dma0chan21 dma0chan22 dma0chan23 dma0chan24 dma0chan25 dma0chan26 dma0chan27 dma0chan28 dma0chan29 dma0chan3 dma0chan30 dma0chan31 dma0chan4 dma0chan5 dma0chan6 dma0chan7 dma0chan8 dma0chan9 
+CLASS|drm|card0 card0-DSI-1 card0-Writeback-1 card1 renderD128 renderD129 version 
+CLASS|extcon|extcon1 extcon2 
+CLASS|gpio|export gpio43 gpio44 gpiochip0 gpiochip128 gpiochip32 gpiochip509 gpiochip64 gpiochip96 unexport 
+CLASS|i2c-adapter|i2c-0 i2c-1 i2c-2 i2c-5 
+CLASS|i2c-dev|i2c-0 i2c-1 i2c-2 i2c-5 
+CLASS|ieee80211|phy0 
+CLASS|input|event0 event1 event2 event3 event4 event5 event6 event7 event8 event9 input0 input1 input2 input3 input4 input5 input6 input7 input8 input9 
+CLASS|iommu|ff30a000.iommu ff340800.iommu ff407e00.iommu ff440f00.iommu ff450480.iommu 
+CLASS|leds|mmc0:: 
+CLASS|mem|full kmsg mem null random urandom zero 
+CLASS|misc|cpu_dma_latency hw_random loop-control mir3da mtp_usb rfkill rga uinput vendor_storage watchdog 
+CLASS|mmc_host|mmc0 mmc1 
+CLASS|mpp_class|mpp_service 
+CLASS|net|lo wlan0 
+CLASS|phy|phy-ff740000.usb2-phy.1 phy-ff740000.usb2-phy.2 phy-ffb20000.phy.0 
+CLASS|power_supply|ac battery usb 
+CLASS|pwm|pwmchip0 
+CLASS|regulator|regulator.0 regulator.1 regulator.10 regulator.11 regulator.12 regulator.13 regulator.14 regulator.15 regulator.16 regulator.17 regulator.2 regulator.3 regulator.4 regulator.5 regulator.6 regulator.7 regulator.8 regulator.9 
+CLASS|rfkill|rfkill0 rfkill1 rfkill2 
+CLASS|rkwifi|wifi_bt_vbat wifi_power wifi_set_carddetect 
+CLASS|rtc|rtc0 
+CLASS|sound|card0 controlC0 pcmC0D0c pcmC0D0p pcmC0D1c seq timer 
+CLASS|tcpc|type_c_port0 
+CLASS|thermal|cooling_device0 thermal_zone0 thermal_zone1 
+CLASS|tty|console ptmx tty tty0 tty1 tty2 tty3 tty4 tty5 tty6 tty7 ttyFIQ0 ttyS1 
+CLASS|typec|
+CLASS|typec_mux|
+CLASS|udc|fe500000.usb 
+CLASS|usb_role|
+CLASS|usbmon|usbmon0 
+CLASS|vc|vcs vcs1 vcsa vcsa1 vcsu vcsu1 
+CLASS|video4linux|v4l-subdev0 v4l-subdev1 v4l-subdev10 v4l-subdev2 v4l-subdev3 v4l-subdev4 v4l-subdev5 v4l-subdev6 v4l-subdev7 v4l-subdev8 v4l-subdev9 video0 video1 video10 video11 video12 video13 video14 video15 video16 video17 video18 video19 video2 video20 video21 video22 video23 video24 video25 video26 video27 video28 video29 video3 video30 video31 video32 video33 video34 video35 video4 video5 video6 video7 video8 video9 
+CLASS|vtconsole|vtcon0 
+CLASS|wakeup|wakeup0 wakeup1 wakeup10 wakeup11 wakeup12 wakeup13 wakeup14 wakeup15 wakeup16 wakeup17 wakeup2 wakeup3 wakeup4 wakeup5 wakeup6 wakeup7 wakeup8 wakeup9 
+CLASS|watchdog|watchdog0 
+## key_sysfs
+/sys/class/backlight/backlight/max_brightness=255 
+/sys/class/backlight/backlight/brightness=255 
+/sys/class/backlight/backlight/actual_brightness=255 
+/sys/class/leds/mmc0::/max_brightness=255 
+/sys/class/leds/mmc0::/brightness=0 
+/sys/class/thermal/thermal_zone0=type=soc-thermal temp=30625 
+/sys/class/thermal/thermal_zone1=type=battery temp=27000 
+-- rtc --
+/sys/class/rtc/rtc0 name=rk808-rtc rk808-rtc
+-- watchdog --
+/sys/class/watchdog/watchdog0 identity=Synopsys DesignWare Watchdog state=inactive timeout=20 nowayout=0
+-- gpiochip --
+gpiochip0 label=gpio0 base=0 ngpio=32
+gpiochip128 label=gpio4 base=128 ngpio=16
+gpiochip32 label=gpio1 base=32 ngpio=32
+gpiochip509 label=rk817-gpio base=509 ngpio=3
+gpiochip64 label=gpio2 base=64 ngpio=32
+gpiochip96 label=gpio3 base=96 ngpio=32
+-- input --
+input0 name=rk805 pwrkey
+input1 name=lcd_gamma
+input2 name=adc-keys
+input3 name=led_control
+input4 name=hyn_ts
+input5 name=Typec_Headphone
+input6 name=gsensor_wakeup
+input7 name=gsensor_xyz
+input8 name=gsensor_orient
+input9 name=fake-keys
+-- power_supply --
+ac type=Mains status=Charging capacity= present= online=1
+battery type=Battery status=Charging capacity=90 present= online=
+usb type=USB status=Charging capacity= present= online=0
+-- net --
+lo type=772 operstate=unknown
+wlan0 type=1 operstate=up
+-- rfkill --
+rfkill0 name=bt_default type=bluetooth soft=1 hard=0
+rfkill1 name=phy0 type=wlan soft=0 hard=0
+rfkill2 name=hci0 type=bluetooth soft=0 hard=0
+-- sound --
+card0 controlC0 pcmC0D0c pcmC0D0p pcmC0D1c seq timer 
+-- drm --
+card0-DSI-1 status=connected
+card0-Writeback-1 status=unknown
+-- pwm --
+pwmchip0 
+-- extcon --
+extcon1 extcon2 
+-- wifi class --
+/sys/class/bes2600_chrdev: bes2600  /sys/class/rkwifi: wifi_bt_vbat wifi_power wifi_set_carddetect 
+## checksums
+42 /proc/modules
+38 /proc/devices
+80 total
+d112c1c9d3383a78fa23286a758360ddf657559399854b464600a52a725ad655  /proc/device-tree/model

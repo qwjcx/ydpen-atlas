@@ -1,0 +1,37 @@
+# X-02 OTA static inputs (replay)
+# snapshot: SNAP-2026-12-15; objects from rootfs_x (read-only copy)
+# sha256 is full; E-id of this file = sha256[:12]
+
+ota_mgr | bytes=47336 | sha256=f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce | dynsym=111 und=98 exp=10
+  needed: libydubus_center.so, libydubus_sender.so, libcjson.so.1, libydhal_ota.so, libdmgr.so.1, libydhal_comm.so, libyd_img.so, libubox.so, libydhal_base.so, libydhal_devices.so, libcurl.so.4, libssl.so.1.1, libcrypto.so.1.1, libz.so.1, libzlog.so.1.2, libc.so.6, ld-linux-aarch64.so.1
+  .text: addr=0x2a80 size=0x4758
+  .rodata: addr=0x71f0 size=0x1ef4
+  .data: addr=0x1b000 size=0x1d8
+ota_download | bytes=109144 | sha256=085f7a0cf9b8ddece28b0b88d65f6eebc7b538f8c25a8fa21a7fd83e1761b773 | dynsym=144 und=130 exp=11
+  needed: libydubus_center.so, libydubus_sender.so, libcjson.so.1, libydhal_base.so, libydhal_ota.so, libdmgr.so.1, libydhal_comm.so, libyd_img.so, libfile_lock.so, libydhal_devices.so, libcurl.so.4, libssl.so.1.1, libcrypto.so.1.1, libz.so.1, libzlog.so.1.2, libc.so.6, ld-linux-aarch64.so.1
+  .text: addr=0x3e00 size=0xf458
+  .rodata: addr=0x13270 size=0x486f
+  .data.rel.ro: addr=0x296a0 size=0x200
+  .data: addr=0x2a000 size=0x2f8
+update_engine | bytes=102024 | sha256=f74a0a30c138f7f1d4f6d1bb11fb3480a96d287ae6a8de635f120c38fdf3ee7b | dynsym=87 und=84 exp=0
+  needed: libssl.so.1.1, libcrypto.so.1.1, libydhal_base.so, libcjson.so.1, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libc.so.6, ld-linux-aarch64.so.1
+  .text: addr=0x22c0 size=0xf244
+  .rodata: addr=0x11518 size=0x2fed
+  .data.rel.ro: addr=0x26908 size=0x180
+  .data: addr=0x27000 size=0x1728
+libydhal_ota.so | bytes=10000 | sha256=e930168ec70f303acfa601c2fda4312fc54403d65ab811483f2dfe8c7c71359a | dynsym=38 und=16 exp=19
+  needed: libcjson.so.1, libydubus_sender.so, libc.so.6, ld-linux-aarch64.so.1
+  .text: addr=0x1020 size=0x478
+  .rodata: addr=0x14b0 size=0x1de
+  .data: addr=0x12000 size=0x98
+libdmgr.so.1 | bytes=2880784 | sha256=14fc4d50f7446aa6b4e5eb20378db769b95728e4a01aac8d7394dc0a1fff7a7c | dynsym=209 und=171 exp=35
+  needed: libdl.so.2, librt.so.1, libstdc++.so.6, libm.so.6, libgcc_s.so.1, libpthread.so.0, libc.so.6
+  .text: addr=0x41570 size=0x1fdda4
+  .rodata: addr=0x23f330 size=0x50aab
+  .data.rel.ro: addr=0x2a0510 size=0x1d1d0
+  .data: addr=0x2be540 size=0x10908
+
+ota_mgr exports (dynsym value!=0): __bss_end__, __bss_start, __bss_start__, __end__, _bss_end__, _edata, _end, main, ota_cancelChecking, ota_cancelDownloading
+ota_download exports (dynsym value!=0): __bss_end__, __bss_start, __bss_start__, __end__, _bss_end__, _edata, _end, local_img_fp, main, ota_cancelChecking, ota_cancelDownloading
+update_engine exports (dynsym value!=0): (none)
+libydhal_ota.so exports (dynsym value!=0): hal_ota_sender, ota_action_str, ota_cancelChecking, ota_cancelDownloading, ota_checkVersion, ota_getDownloadProgress, ota_getDownloadStatus, ota_getInstallProgress, ota_getPackageStatus, ota_getVersionInfo, ota_init, ota_pauseDownloading, ota_setDownloadStatus, ota_startDownload, ota_startInstall, ota_uninit, proto_str, yd_ota_handler_destory, yd_ota_handler_new

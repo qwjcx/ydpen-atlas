@@ -1,0 +1,33 @@
+# L7-05 JS-side logging / telemetry surface (from L4-01, L4-02, L5-00, L5-03, L5-34 + rootfs string scan)
+
+[libjsapi_export_core.so] module 'logmanager' -> init logmanager_module_init_jsapis -> vtable _ZTV17JSLogManagerProxy
+members (9 methods + 1 lifecycle OnGCCollect):
+  addClock            0xb0e4c  256B
+  addClockToPrint     0xb0f4c  256B
+  clearReport         0xb085c   20B
+  getCurAppIdPageName 0xb09c0  320B
+  logSpy              0xb0cb0  412B
+  printReport         0xb0848   20B
+  uploadStartupLog    0xb0834   20B
+  writeErrorLog       0xb104c  256B
+  writeToFile         0xb0b14  412B
+  OnGCCollect(lifecycle) 0xb0990 48B
+strings: logmanager, LogManager, logSpy, uploadStartupLog, printReport, clearReport, writeErrorLog, 'log info should be string', 'log should be string'
+
+[oem/secondary/etc/miniapp/jsapis/libjsapi_export.so] module 'uploadapplog' / 'Uploadapplog' -> JSUploadAppLogProxy (13 members; L4-02 §4.6)
+  proto(6): uploadApplog, detectingCrashLogs, gzipApplogDir, getUploadStatus, clearRecoveryLogDir, checkRecoveryLogDirExist
+  signal(5): onUploadSuccess, onDetectingCrashLogs, onUploadProgress, onGzipApplogDir, onGetUploadStatus
+  other: initObserver, OnGCCollect
+  native targets: YDALAPI::YUploadAppLogModule::Instance/uploadApplog/detectingCrashLogs/checkRecoveryLogDirExist (L4-02 §4.x)
+
+[JS app usage statistics — L5-00 lexical atom scan over 38 installed apps]
+  module literal 'logmanager': 34 apps (top module literal overall)
+  JSLogManagerProxy unique camel members: logSpy 34 apps, writeErrorLog 1, writeToFile 1
+  module literal 'uploadapplog': 6 apps; JSUploadAppLogProxy unique camel hits: 1 app (clearRecoveryLogDir, detectingCrashLogs, getUploadStatus, gzipApplogDir)
+  app 8001654057944134 (背单词/Reciter): pages/uploadLog/uploadLog.js (apolloUploadLog + uploadLog variants); YMemorizingWordsModule::uploadLog / uploadReciterLog
+  app 设置(L5-34): aboutMixin getUploadLogManager/uploadapplog/uploading; JSUploadAppLogProxy 9/13 hit; JSLogManagerProxy 1/10 (logSpy)
+
+[raw byte scan of preset .amr (L7-05#02; lower bound only, js.bin may be compressed)]
+  21 preset .amr contain ASCII token 'logManager' (2 hits each)
+  1 preset .amr (8001654057944134) contains 'uploadLog' (4 hits) + 'logManager' (2)
+  token case differs from L5-00 atom metric ('logmanager', 34 apps); treat L5-00 as authoritative for atoms

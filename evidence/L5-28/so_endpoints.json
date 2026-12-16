@@ -1,0 +1,220 @@
+{
+ "libs": {
+  "libbusiness_textbook.so": {
+   "strings": 3422,
+   "filtered": 429,
+   "urls": [
+    "http://www.w3.org/2001/10/synthesis",
+    "https://aitextbook.youdao.com/",
+    "https://textbook-server-test.youdao.com/",
+    "https://www.w3.org/2001/mstts"
+   ],
+   "domains": [
+    "aitextbook.youdao.com",
+    "textbook-server-test.youdao.com",
+    "www.w3.org"
+   ],
+   "api_paths": [
+    "/front/order/checkStatus",
+    "/front/order/price0Pay",
+    "/front/refresh/check",
+    "/userdisk/database/textbook.db",
+    "/userdisk/miniapp/config/textbookTag.json",
+    "/userdisk/resource/TextBook"
+   ],
+   "log_markers": [
+    "YTextBookAudioListModuleImp",
+    "YTextBookAudioListModuleImp=bIsOnline=",
+    "textbook",
+    "YTextbookCommon",
+    "YTextbookDatabase",
+    "YTextbookHttpModule",
+    "YTextbookModule",
+    "YTextbookModulePrivate dtor",
+    "YTextbookModulePrivate ctor",
+    "textbook download failed on different md5",
+    "textbook app uninstall..."
+   ],
+   "api_endpoints": [
+    "/front/order/checkStatus",
+    "/front/order/price0Pay",
+    "/front/refresh/check",
+    "front/info/getAllBookList",
+    "front/info/getBookPrice",
+    "front/info/getDownloadInfo",
+    "front/info/getDownloadJsonInfo",
+    "front/info/getGradeVolumeList",
+    "front/info/getUserBookPay",
+    "front/info/getUserBookPayList",
+    "front/order/aliNative",
+    "front/order/wxNative"
+   ],
+   "sql_tables": [
+    "table_block",
+    "table_book",
+    "table_grade",
+    "table_last_listen",
+    "table_score",
+    "table_state"
+   ]
+  },
+  "libjsapi_textbook.so": {
+   "strings": 1883,
+   "filtered": 171,
+   "urls": [
+    "http://www.w3.org/2001/10/synthesis",
+    "https://www.w3.org/2001/mstts"
+   ],
+   "domains": [
+    "www.w3.org"
+   ],
+   "api_paths": [],
+   "log_markers": [
+    "textbook_module_init_jsapis",
+    "textbook_medialist_module_init_jsapis",
+    "textbook~~~~~~~~~~~~~~~~custom_init_jsapis",
+    "textbook",
+    "textbook getBookList parameter error!",
+    "textbook addScore parameter error!",
+    "textbook getScores parameter error!",
+    "JSTextbookProxy"
+   ],
+   "api_endpoints": [],
+   "sql_tables": []
+  }
+ },
+ "js_api_paths": [
+  [
+   "ApolloSelectUnit-5a8810f2.js.bin",
+   "/wifi"
+  ],
+  [
+   "PageCloseToolButton-0e74c13d.js.bin",
+   "/cache"
+  ],
+  [
+   "PageCloseToolButton-0e74c13d.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-right.mp3"
+  ],
+  [
+   "PageCloseToolButton-0e74c13d.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-wrong.mp3"
+  ],
+  [
+   "RequestNetwork-757bed1a.js.bin",
+   "httpGetBookDownloadInfo"
+  ],
+  [
+   "RequestNetwork-757bed1a.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "RequestNetwork-757bed1a.js.bin",
+   "/wifi"
+  ],
+  [
+   "WordsLearning-ac7d61d8.js.bin",
+   "/cache"
+  ],
+  [
+   "WordsLearning-ac7d61d8.js.bin",
+   "/index"
+  ],
+  [
+   "WordsLearning-d01bc925.js.bin",
+   "/cache"
+  ],
+  [
+   "WordsLearning-d01bc925.js.bin",
+   "/index"
+  ],
+  [
+   "blockList.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "blockList.js.bin",
+   "/index"
+  ],
+  [
+   "bookPay.js.bin",
+   "https://smart.youdao.com/m/"
+  ],
+  [
+   "bookPay.js.bin",
+   "/errorCorrectLevel:"
+  ],
+  [
+   "bookScan.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "index-d3fcd878.js.bin",
+   "/package"
+  ],
+  [
+   "indexY03-bf359da8.js.bin",
+   "/assets/images/"
+  ],
+  [
+   "indexY03-bf359da8.js.bin",
+   "/index/"
+  ],
+  [
+   "indexY06-5639b05c.js.bin",
+   "httpGetBookDownloadInfo"
+  ],
+  [
+   "indexY06-5639b05c.js.bin",
+   "/mediaPlayerListProvider"
+  ],
+  [
+   "indexY06-5639b05c.js.bin",
+   "/wifi"
+  ],
+  [
+   "learnWords-2dba445b.js.bin",
+   "/cache"
+  ],
+  [
+   "learnWords-2dba445b.js.bin",
+   "/index"
+  ],
+  [
+   "learnWords-2dba445b.js.bin",
+   "/userdisk/my_record"
+  ],
+  [
+   "parentrcontrolManager-6ea83efd.js.bin",
+   "/unloggedPage"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/cache"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-right.mp3"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/reading-question-wrong.mp3"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/resultGood.mp3"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/resultBravo.mp3"
+  ],
+  [
+   "practiceWords.js.bin",
+   "/oem/YoudaoDictPen/output/localsound/resultPerfect.mp3"
+  ],
+  [
+   "providers/mediaPlayerListProvider.js.bin",
+   "/mediaPlayerService"
+  ]
+ ]
+}

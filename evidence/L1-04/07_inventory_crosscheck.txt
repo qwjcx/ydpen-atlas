@@ -1,0 +1,18 @@
+# inventory.json cross-check (relative repo artifact)
+
+inventory summary: files=4035 links=1114 bytes=2308723547 items=5149
+
+-- matching items --
+{"h": "7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d", "m": "0o644", "p": "etc/asound.conf.VOrange-dvt", "s": 2864, "t": "f"}
+{"h": "4df3d0efc7e6fda85c62e2bccbd32029ec95707c5c49551dd8ed795dda626842", "m": "0o644", "p": "etc/hosts", "s": 42, "t": "f"}
+{"h": "980fcee259fe60ca60167750cd173f7973c36edc0aee8cde016742cb1bf30d0a", "m": "0o644", "p": "etc/input-event-daemon_Orange.conf", "s": 761, "t": "f"}
+{"h": "4d27e18bc8d1000a3635aece25bfcc4e7b26e2ae2058410788f9d81cfb88c2e8", "m": "0o644", "p": "etc/fstab_userdisk", "s": 122, "t": "f"}
+{"h": "c340c2ec61cd2e8fa41252fddf97cf4d471cdd004a341c66477e0feab18fd1c3", "m": "0o644", "p": "etc/asound.conf", "s": 3769, "t": "f"}
+{"h": "83946b704838859e331c6a25e53faa45e47bdfccec74a2203694bce329bdda10", "m": "0o644", "p": "etc/fstab", "s": 503, "t": "f"}
+{"h": "42f65293015da4b272922d07fe37a36ccb16721d002c51f613a91e9739983607", "m": "0o644", "p": "etc/input-event-daemon.conf", "s": 675, "t": "f"}
+{"h": "21ee2f40f0f19bb2cb7eb339a6c459a3621c5395741f657f44d68c99e7118aa4", "m": "0o644", "p": "etc/ssl/certs/ca-certificates.crt", "s": 233394, "t": "f"}
+
+-- top-level symlink /data --
+inventory items with p=='data': 0
+server extracted tree: data -> userdata (symlink); tar -tvf: lrwxrwxrwx ./data -> userdata
+note: inventory items contains files/symlinks enumerated under subdirectories; top-level link /data absent.

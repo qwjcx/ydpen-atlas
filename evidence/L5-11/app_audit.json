@@ -1,0 +1,194 @@
+{
+ "amr": {
+  "file": "oem/secondary/etc/miniapp/resources/presetpkgs/8001671616562847.amr",
+  "bytes": 167823,
+  "sha256": "344f2fa4be919415ea758a334dda4ed1417ef8c995c2cf612d7933c5da85c56f"
+ },
+ "manifest": {
+  "top_keys": [
+   "appName",
+   "version",
+   "appid",
+   "quickjs",
+   "meta",
+   "props",
+   "cert"
+  ],
+  "appName": "家长管控",
+  "version": "2.8.10",
+  "appid": "8001671616562847",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "meta": {
+   "otaVersion": "4.8.6"
+  },
+  "props": {
+   "supportUnInstall": false,
+   "addDesktop": {
+    "coco_platform": false,
+    "almond_platform": false,
+    "x3s_platform": false,
+    "apollo_platform": false,
+    "plum_platform": false,
+    "melon_platform": false,
+    "exam_platform": false,
+    "olive_platform": false,
+    "hermes_platform": false,
+    "hermes_plus_platform": false,
+    "y06_platform": false
+   }
+  },
+  "cert_count": 6,
+  "cert_size_sum": 539170
+ },
+ "extracted": {
+  "files": 7,
+  "list": [
+   {
+    "file": "app.js.bin",
+    "size": 1465,
+    "md5": "6db953477619a0f1755da3087cdf7624",
+    "sha256": "123e0ede60106c4de3414b10d97fe2a44dd4d7aa5445cfdea003b11c1e686634"
+   },
+   {
+    "file": "index.js.bin",
+    "size": 1632,
+    "md5": "673d8cc5dabf4625fd74fa780a7b5827",
+    "sha256": "0aca455071e4556adb4006093188dfddf6f7c3b7cf09f53872ddf17fc205fbb9"
+   },
+   {
+    "file": "libs/arm64-orange/libbusiness_parentcontrol.so",
+    "size": 321432,
+    "md5": "f3ca6729bea7e462ef06737c54d7466d",
+    "sha256": "7c9c31168fbb022f65180665cbdfc56580374d3788d47496151b80fe6037c0da"
+   },
+   {
+    "file": "libs/arm64-orange/libjsapi_parentcontrol.so",
+    "size": 202648,
+    "md5": "fa7576e86dfa21875d7fba0b60f99e37",
+    "sha256": "ca5c4093e84ee1e40bd032bab7b185cf02b14dcdefcd9e5c93c83bdfb401005c"
+   },
+   {
+    "file": "manifest.json",
+    "size": 1302,
+    "md5": "d2749851395b73d3f505fcef50f154ee",
+    "sha256": "1fdf7b180090b4f51682f821f0a3b0425783c819c6d3b838a6afe0b0e1287dc5"
+   },
+   {
+    "file": "page.js.bin",
+    "size": 1333,
+    "md5": "d03832ec5a0976999495f2309909eb45",
+    "sha256": "68af022630f218636bbf6017404a404f5de5155da0fb3eb28c183ce66c6150e8"
+   },
+   {
+    "file": "services/parentcontrol-service.js.bin",
+    "size": 10660,
+    "md5": "ff5022801b551dbb3859683eabd1e790",
+    "sha256": "e5fc106a6c2109a5b460bb39904f1736b01c2f280288bebd31056c0bae60eecc"
+   }
+  ]
+ },
+ "cert_check": {
+  "entries": 6,
+  "ok": 6,
+  "missing_in_extract": [],
+  "entries_detail": [
+   {
+    "file": "app.js.bin",
+    "cert_size": 1465,
+    "cert_md5": "6db953477619a0f1755da3087cdf7624",
+    "actual_size": 1465,
+    "actual_md5": "6db953477619a0f1755da3087cdf7624",
+    "ok": true
+   },
+   {
+    "file": "index.js.bin",
+    "cert_size": 1632,
+    "cert_md5": "673d8cc5dabf4625fd74fa780a7b5827",
+    "actual_size": 1632,
+    "actual_md5": "673d8cc5dabf4625fd74fa780a7b5827",
+    "ok": true
+   },
+   {
+    "file": "libs/arm64-orange/libbusiness_parentcontrol.so",
+    "cert_size": 321432,
+    "cert_md5": "f3ca6729bea7e462ef06737c54d7466d",
+    "actual_size": 321432,
+    "actual_md5": "f3ca6729bea7e462ef06737c54d7466d",
+    "ok": true
+   },
+   {
+    "file": "libs/arm64-orange/libjsapi_parentcontrol.so",
+    "cert_size": 202648,
+    "cert_md5": "fa7576e86dfa21875d7fba0b60f99e37",
+    "actual_size": 202648,
+    "actual_md5": "fa7576e86dfa21875d7fba0b60f99e37",
+    "ok": true
+   },
+   {
+    "file": "page.js.bin",
+    "cert_size": 1333,
+    "cert_md5": "d03832ec5a0976999495f2309909eb45",
+    "actual_size": 1333,
+    "actual_md5": "d03832ec5a0976999495f2309909eb45",
+    "ok": true
+   },
+   {
+    "file": "services/parentcontrol-service.js.bin",
+    "cert_size": 10660,
+    "cert_md5": "ff5022801b551dbb3859683eabd1e790",
+    "actual_size": 10660,
+    "actual_md5": "ff5022801b551dbb3859683eabd1e790",
+    "ok": true
+   }
+  ]
+ },
+ "zip_extra_files": [],
+ "installed": {
+  "device_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001671616562847/b",
+  "md5": {
+   "app.js.bin": "6db953477619a0f1755da3087cdf7624",
+   "index.js.bin": "673d8cc5dabf4625fd74fa780a7b5827",
+   "page.js.bin": "d03832ec5a0976999495f2309909eb45",
+   "services/parentcontrol-service.js.bin": "ff5022801b551dbb3859683eabd1e790",
+   "manifest.json": "d2749851395b73d3f505fcef50f154ee",
+   "libs/libbusiness_parentcontrol_1708211392.so": "3057e7de69755393271370d84bbc6742",
+   "libs/libjsapi_parentcontrol_1708211392.so": "77c003e871bf6e15192fe284bc0997c9"
+  },
+  "size": {
+   "app.js.bin": 1465,
+   "index.js.bin": 1632,
+   "libs/libbusiness_parentcontrol_1708211392.so": 398272,
+   "libs/libjsapi_parentcontrol_1708211392.so": 386408,
+   "manifest.json": 1302,
+   "page.js.bin": 1333,
+   "services/parentcontrol-service.js.bin": 10660,
+   "history.db": 147456,
+   "parentcontrol.db": 12288,
+   "studytimespan.db": 12288,
+   "translator.db": 36864,
+   "wordbook.db": 188416,
+   "/userdisk/database/parentcontrol.db": 12288,
+   "/userdisk/database/studytimespan.db": 12288,
+   "Capframe_20261212_223044.log": 5730,
+   "Capframe_20261212_223112.log": 6686,
+   "Capframe_20261213_153137.log": 158813,
+   "Capframe_20261214_222354.log": 24205,
+   "Capframe_20261215_211553.log": 4222,
+   "mountall.log": 500
+  },
+  "planning_note": "device md5 from read-only probe device_installed.txt; .so flattened to libs/lib*_parentcontrol_1708211392.so and differ in size/md5 from amr cert",
+  "so_md5": {
+   "libs/libbusiness_parentcontrol_1708211392.so": "3057e7de69755393271370d84bbc6742",
+   "libs/libjsapi_parentcontrol_1708211392.so": "77c003e871bf6e15192fe284bc0997c9"
+  },
+  "so_sizes": {
+   "libs/libbusiness_parentcontrol_1708211392.so": 398272,
+   "libs/libjsapi_parentcontrol_1708211392.so": 386408
+  }
+ },
+ "js_bin_md5_same_as_amr": true,
+ "manifest_md5": true
+}

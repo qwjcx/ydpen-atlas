@@ -1,0 +1,350 @@
+# X-06 06 — 关键文件 sha256 锚点与 watchdog/OTA 串上下文（rootfs_x 只读）
+# 说明：所有 sha256 为整文件哈希；E 编号 = E-<sha256[:12]>（见 manifest.json）。
+
+=== hashes of key files ===
+1986c8c41046f07825fcf41eb2a9979088641434d95cd0b69be691617415c4d3  etc/mdev.conf
+03b13becc8231d11de687d5c909ef266f18ad9833894dd39952155870e75d738  etc/syslog.conf
+d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba  etc/profile.d/bootenv.sh
+eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170  etc/profile.d/adbd_tcp_port.sh
+3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979  etc/profile.d/adbd_shell.sh
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  etc/init.d/S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  etc/init.d/S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  etc/init.d/S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  etc/init.d/S99crond
+5b90a0f3fa2c76702af061165b43e28fe353fbd3f72ade2202fd8608d0a2c234  usr/bin/watch_ntpd.sh
+ffc6216a141110bc81f513e2b494d524e423ec8b8d11c0580fa9d4c2fd5c7b8a  usr/bin/check_user_space.sh
+1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695  usr/bin/check_ota_version
+d4dec1f3c313769ccdde60d68423bdf1b44e89f1ebb4391a52b449c8bb7d0398  usr/bin/check_ota_space
+46951ac1bad3731e37ada577d7a890ba8d20cd5908707cc82efd194489fbd270  usr/bin/check_updata_result
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+c230fa5e4df05c6c1a04a42f89c4579025a4599a3667df4e4b5934cd89dd4c96  usr/bin/freq_adj
+431214aff1d8e0b8d00ae88136a1b77dd65e8e506c32304b1140df431665166c  usr/bin/en_swap.sh
+0d983cb81c0d24af8bcab596827e5fc3aab9bcd9e573078aeb47a7cb42fdb6c0  usr/bin/system_power_off
+7764e119b65ba5cd29c33b830eda5e910a02b07abf7fcc72e16cc344710581b4  usr/bin/safe_powerdown
+80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059  usr/bin/system_sleep_wakeup
+032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8  usr/bin/system_post_wakeup
+2ccd1bebf82b74375573bf13384fd3002738f65bc433d51a2dec160047f727f8  usr/bin/factory_reset
+68e115b50544f5d3bcb650256e102926f351806035d5bb87154b7f25e28c307f  usr/bin/factory_clear
+b04bee138bff3236a1dd5c5fa783bd1defec8202d400c6d5bd9ddf557e7f5750  usr/bin/factory_and_clear
+ab3aeef793f31df607afcf079743f3bc88011c53e835d76ad17b9f143f010db3  usr/bin/save_sys_cfg
+196b04b9aaab9f6b9e0ef5268b9caa4b28dda6030bc9f188d75863af570a0ec6  usr/bin/load_sys_cfg
+27e2aa0b70fd4cb190ddc7ca484966cfc9f4f01df9e6be407aee67faa53d57d9  usr/bin/usbdevice_action.sh
+32cc4829dab0e167484442cbe77acd91dd1616f99e93ec83cb70bd9fcf5455da  usr/bin/input_rule.sh
+37cfd217aa8213884c006588758b21423460e8a2709d902da1bf6b3c1cee3aae  usr/bin/recovery_wifi_bt
+a5c7f7de29df40e9f7063376f484c22d054594bccec81164702d148fc8e2baf7  usr/bin/bes_recovery
+361e516879f98c2bdf9d5abd5c7eca6139ac27ab52b51de5053bc1ae567b7e35  usr/bin/bt_init.sh
+a738c47b5460e2ca73c9e92694ed2cf93e58107b5bd3aa7036bc8f473c4d53d1  usr/bin/wifi_start.sh
+0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8  usr/bin/S98usbdevice
+f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc  usr/bin/S40network
+bb734ab26fb7e10afe5c12cfebbed1197ea962217518a0e39bb08d9e82c5f329  usr/bin/S10udev
+9c06be89a79e2cb85149de1c52d5e40c4b1c5c897d6bc1c088ac196a63dc0915  usr/bin/usbconfig
+debf88ac4caf956b3768c40ba7c9ccfcd3ca680189379d6330b509dd17a9960c  usr/bin/usbenable
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+a598aa777f393f03df4b845bc8861d137708f11135fd3712a5593da0b72413b2  usr/bin/len_onoff.sh
+d6eaa8083839ea0addfc2c2823a0a5d4c04f9a701c8c554f17a12024bbc0a354  usr/bin/reset_input-event
+1967ddd2815f73d5be19ffdb92493aed0ece0527c6136c1e519832359114f11a  usr/bin/tar_syslog
+c5bec4b877ecfb3bb51a84b3ebbc70a81985dfa99749e039b08027eb3a73b669  usr/bin/start_logging
+471b34d0b512fc122e311de148ca0b64825ca4950876ff5f9be7cfe5223d89c7  usr/bin/check_stop_input_deamon_times.sh
+3bacebfd820590afc31d272cf7da3cb100779b02c382167f11980279997e6f4d  usr/bin/check_lost_found_dir.sh
+02235eef6dd7b51912519097fbde640e3123ce4f6dce2b64202139d8635d4787  usr/bin/remount_diskpart
+9f7aa4f3733845dfb9b20e554e4d282795374283bbd3d2fef3a4455e3820dd1c  usr/bin/on_ac_power
+43b3ac9ced57b606cd29e049906fec0a26e76204db0138dbd959f4c9ae1a963d  usr/bin/adbd_auth.sh
+248140e763de8f99369510a87f25c65a500fb8a7f8c6c6724e27d19faf1292db  usr/bin/dropbear_service
+024c04adab2c88f0d4799f9dd161183d01fd09a8b0e0c50f93bb4c28f64e67d9  usr/bin/sshd_sevice
+
+=== init.d S01 mdev/watchdog lines ===
+		insmod hynitron_touch.ko &
+		insmod dw9714.ko &
+		insmod gc05a2.ko &
+        cd -
+        # close watchdog
+        echo "stop" > /sys/class/misc/watchdog/control
+        /sbin/ifup -a &
+        # start udev
+        echo "S10udev" >/dev/kmsg
+		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+		/sbin/mdev -s &
+        echo "S10udev end" >/dev/kmsg
+        # mount data
+        echo "mount data.." >/dev/kmsg
+=== hashes of key files ===
+1986c8c41046f07825fcf41eb2a9979088641434d95cd0b69be691617415c4d3  etc/mdev.conf
+03b13becc8231d11de687d5c909ef266f18ad9833894dd39952155870e75d738  etc/syslog.conf
+d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba  etc/profile.d/bootenv.sh
+eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170  etc/profile.d/adbd_tcp_port.sh
+3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979  etc/profile.d/adbd_shell.sh
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  etc/init.d/S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  etc/init.d/S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  etc/init.d/S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  etc/init.d/S99crond
+5b90a0f3fa2c76702af061165b43e28fe353fbd3f72ade2202fd8608d0a2c234  usr/bin/watch_ntpd.sh
+ffc6216a141110bc81f513e2b494d524e423ec8b8d11c0580fa9d4c2fd5c7b8a  usr/bin/check_user_space.sh
+1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695  usr/bin/check_ota_version
+d4dec1f3c313769ccdde60d68423bdf1b44e89f1ebb4391a52b449c8bb7d0398  usr/bin/check_ota_space
+46951ac1bad3731e37ada577d7a890ba8d20cd5908707cc82efd194489fbd270  usr/bin/check_updata_result
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+c230fa5e4df05c6c1a04a42f89c4579025a4599a3667df4e4b5934cd89dd4c96  usr/bin/freq_adj
+431214aff1d8e0b8d00ae88136a1b77dd65e8e506c32304b1140df431665166c  usr/bin/en_swap.sh
+0d983cb81c0d24af8bcab596827e5fc3aab9bcd9e573078aeb47a7cb42fdb6c0  usr/bin/system_power_off
+7764e119b65ba5cd29c33b830eda5e910a02b07abf7fcc72e16cc344710581b4  usr/bin/safe_powerdown
+80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059  usr/bin/system_sleep_wakeup
+032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8  usr/bin/system_post_wakeup
+2ccd1bebf82b74375573bf13384fd3002738f65bc433d51a2dec160047f727f8  usr/bin/factory_reset
+68e115b50544f5d3bcb650256e102926f351806035d5bb87154b7f25e28c307f  usr/bin/factory_clear
+b04bee138bff3236a1dd5c5fa783bd1defec8202d400c6d5bd9ddf557e7f5750  usr/bin/factory_and_clear
+ab3aeef793f31df607afcf079743f3bc88011c53e835d76ad17b9f143f010db3  usr/bin/save_sys_cfg
+196b04b9aaab9f6b9e0ef5268b9caa4b28dda6030bc9f188d75863af570a0ec6  usr/bin/load_sys_cfg
+27e2aa0b70fd4cb190ddc7ca484966cfc9f4f01df9e6be407aee67faa53d57d9  usr/bin/usbdevice_action.sh
+32cc4829dab0e167484442cbe77acd91dd1616f99e93ec83cb70bd9fcf5455da  usr/bin/input_rule.sh
+37cfd217aa8213884c006588758b21423460e8a2709d902da1bf6b3c1cee3aae  usr/bin/recovery_wifi_bt
+a5c7f7de29df40e9f7063376f484c22d054594bccec81164702d148fc8e2baf7  usr/bin/bes_recovery
+361e516879f98c2bdf9d5abd5c7eca6139ac27ab52b51de5053bc1ae567b7e35  usr/bin/bt_init.sh
+a738c47b5460e2ca73c9e92694ed2cf93e58107b5bd3aa7036bc8f473c4d53d1  usr/bin/wifi_start.sh
+0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8  usr/bin/S98usbdevice
+f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc  usr/bin/S40network
+bb734ab26fb7e10afe5c12cfebbed1197ea962217518a0e39bb08d9e82c5f329  usr/bin/S10udev
+9c06be89a79e2cb85149de1c52d5e40c4b1c5c897d6bc1c088ac196a63dc0915  usr/bin/usbconfig
+debf88ac4caf956b3768c40ba7c9ccfcd3ca680189379d6330b509dd17a9960c  usr/bin/usbenable
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+a598aa777f393f03df4b845bc8861d137708f11135fd3712a5593da0b72413b2  usr/bin/len_onoff.sh
+d6eaa8083839ea0addfc2c2823a0a5d4c04f9a701c8c554f17a12024bbc0a354  usr/bin/reset_input-event
+1967ddd2815f73d5be19ffdb92493aed0ece0527c6136c1e519832359114f11a  usr/bin/tar_syslog
+c5bec4b877ecfb3bb51a84b3ebbc70a81985dfa99749e039b08027eb3a73b669  usr/bin/start_logging
+471b34d0b512fc122e311de148ca0b64825ca4950876ff5f9be7cfe5223d89c7  usr/bin/check_stop_input_deamon_times.sh
+3bacebfd820590afc31d272cf7da3cb100779b02c382167f11980279997e6f4d  usr/bin/check_lost_found_dir.sh
+02235eef6dd7b51912519097fbde640e3123ce4f6dce2b64202139d8635d4787  usr/bin/remount_diskpart
+9f7aa4f3733845dfb9b20e554e4d282795374283bbd3d2fef3a4455e3820dd1c  usr/bin/on_ac_power
+43b3ac9ced57b606cd29e049906fec0a26e76204db0138dbd959f4c9ae1a963d  usr/bin/adbd_auth.sh
+248140e763de8f99369510a87f25c65a500fb8a7f8c6c6724e27d19faf1292db  usr/bin/dropbear_service
+024c04adab2c88f0d4799f9dd161183d01fd09a8b0e0c50f93bb4c28f64e67d9  usr/bin/sshd_sevice
+
+=== libydhal_devices watchdog ctx ===
+1451-touch /tmp/.weston_freeze
+1452-/usr/bin/update_engine --misc=now
+1453-/usr/bin/update_engine --misc=check &
+1454:echo stop > /sys/class/misc/watchdog/control
+1455-yd_misc_info_tool -r YD_LINUX_HASS_CODE_ID -t string 2>&1
+1456-vendor_storage -r VENDOR_HASS_CODE_ID -t string 2>&1
+1457-get hass code id failed!
+--
+1482-get_system_info
+1483-close_logo
+1484-freeze_screen
+1485:feed_watchdog
+1486-get_hass_code_id
+1487-set_hass_code_id
+1488-get_lte_code_id
+=== dynsym watchdog ===
+=== who references feed_watchdog grep binary ===
+usr/lib/libydhal_devices.so
+=== adapter_core check_ota_space ctx ===
+1936-ota_startDownload--->
+1937-basic_string::append
+1938:check_ota_space 
+1939- /userdisk
+1940-Check_ota_space cpCmd:
+=== init.d S01 mdev/watchdog lines ===
+		insmod hynitron_touch.ko &
+		insmod dw9714.ko &
+		insmod gc05a2.ko &
+        cd -
+        # close watchdog
+        echo "stop" > /sys/class/misc/watchdog/control
+        /sbin/ifup -a &
+        # start udev
+        echo "S10udev" >/dev/kmsg
+		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+		/sbin/mdev -s &
+        echo "S10udev end" >/dev/kmsg
+        # mount data
+        echo "mount data.." >/dev/kmsg
+=== hashes of key files ===
+1986c8c41046f07825fcf41eb2a9979088641434d95cd0b69be691617415c4d3  etc/mdev.conf
+03b13becc8231d11de687d5c909ef266f18ad9833894dd39952155870e75d738  etc/syslog.conf
+d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba  etc/profile.d/bootenv.sh
+eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170  etc/profile.d/adbd_tcp_port.sh
+3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979  etc/profile.d/adbd_shell.sh
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  etc/init.d/S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  etc/init.d/S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  etc/init.d/S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  etc/init.d/S99crond
+5b90a0f3fa2c76702af061165b43e28fe353fbd3f72ade2202fd8608d0a2c234  usr/bin/watch_ntpd.sh
+ffc6216a141110bc81f513e2b494d524e423ec8b8d11c0580fa9d4c2fd5c7b8a  usr/bin/check_user_space.sh
+1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695  usr/bin/check_ota_version
+d4dec1f3c313769ccdde60d68423bdf1b44e89f1ebb4391a52b449c8bb7d0398  usr/bin/check_ota_space
+46951ac1bad3731e37ada577d7a890ba8d20cd5908707cc82efd194489fbd270  usr/bin/check_updata_result
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+c230fa5e4df05c6c1a04a42f89c4579025a4599a3667df4e4b5934cd89dd4c96  usr/bin/freq_adj
+431214aff1d8e0b8d00ae88136a1b77dd65e8e506c32304b1140df431665166c  usr/bin/en_swap.sh
+0d983cb81c0d24af8bcab596827e5fc3aab9bcd9e573078aeb47a7cb42fdb6c0  usr/bin/system_power_off
+7764e119b65ba5cd29c33b830eda5e910a02b07abf7fcc72e16cc344710581b4  usr/bin/safe_powerdown
+80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059  usr/bin/system_sleep_wakeup
+032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8  usr/bin/system_post_wakeup
+2ccd1bebf82b74375573bf13384fd3002738f65bc433d51a2dec160047f727f8  usr/bin/factory_reset
+68e115b50544f5d3bcb650256e102926f351806035d5bb87154b7f25e28c307f  usr/bin/factory_clear
+b04bee138bff3236a1dd5c5fa783bd1defec8202d400c6d5bd9ddf557e7f5750  usr/bin/factory_and_clear
+ab3aeef793f31df607afcf079743f3bc88011c53e835d76ad17b9f143f010db3  usr/bin/save_sys_cfg
+196b04b9aaab9f6b9e0ef5268b9caa4b28dda6030bc9f188d75863af570a0ec6  usr/bin/load_sys_cfg
+27e2aa0b70fd4cb190ddc7ca484966cfc9f4f01df9e6be407aee67faa53d57d9  usr/bin/usbdevice_action.sh
+32cc4829dab0e167484442cbe77acd91dd1616f99e93ec83cb70bd9fcf5455da  usr/bin/input_rule.sh
+37cfd217aa8213884c006588758b21423460e8a2709d902da1bf6b3c1cee3aae  usr/bin/recovery_wifi_bt
+a5c7f7de29df40e9f7063376f484c22d054594bccec81164702d148fc8e2baf7  usr/bin/bes_recovery
+361e516879f98c2bdf9d5abd5c7eca6139ac27ab52b51de5053bc1ae567b7e35  usr/bin/bt_init.sh
+a738c47b5460e2ca73c9e92694ed2cf93e58107b5bd3aa7036bc8f473c4d53d1  usr/bin/wifi_start.sh
+0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8  usr/bin/S98usbdevice
+f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc  usr/bin/S40network
+bb734ab26fb7e10afe5c12cfebbed1197ea962217518a0e39bb08d9e82c5f329  usr/bin/S10udev
+9c06be89a79e2cb85149de1c52d5e40c4b1c5c897d6bc1c088ac196a63dc0915  usr/bin/usbconfig
+debf88ac4caf956b3768c40ba7c9ccfcd3ca680189379d6330b509dd17a9960c  usr/bin/usbenable
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+a598aa777f393f03df4b845bc8861d137708f11135fd3712a5593da0b72413b2  usr/bin/len_onoff.sh
+
+=== dynsym watchdog ===
+=== who references feed_watchdog grep binary ===
+usr/lib/libydhal_devices.so
+=== adapter_core check_ota_space ctx ===
+1936-ota_startDownload--->
+1937-basic_string::append
+1938:check_ota_space 
+1939- /userdisk
+1940-Check_ota_space cpCmd:
+=== init.d S01 mdev/watchdog lines ===
+		insmod hynitron_touch.ko &
+		insmod dw9714.ko &
+		insmod gc05a2.ko &
+        cd -
+        # close watchdog
+        echo "stop" > /sys/class/misc/watchdog/control
+        /sbin/ifup -a &
+        # start udev
+        echo "S10udev" >/dev/kmsg
+		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+		/sbin/mdev -s &
+        echo "S10udev end" >/dev/kmsg
+        # mount data
+        echo "mount data.." >/dev/kmsg
+=== hashes of key files ===
+1986c8c41046f07825fcf41eb2a9979088641434d95cd0b69be691617415c4d3  etc/mdev.conf
+03b13becc8231d11de687d5c909ef266f18ad9833894dd39952155870e75d738  etc/syslog.conf
+d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba  etc/profile.d/bootenv.sh
+eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170  etc/profile.d/adbd_tcp_port.sh
+3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979  etc/profile.d/adbd_shell.sh
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  etc/init.d/S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  etc/init.d/S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  etc/init.d/S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  etc/init.d/S99crond
+5b90a0f3fa2c76702af061165b43e28fe353fbd3f72ade2202fd8608d0a2c234  usr/bin/watch_ntpd.sh
+ffc6216a141110bc81f513e2b494d524e423ec8b8d11c0580fa9d4c2fd5c7b8a  usr/bin/check_user_space.sh
+1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695  usr/bin/check_ota_version
+d4dec1f3c313769ccdde60d68423bdf1b44e89f1ebb4391a52b449c8bb7d0398  usr/bin/check_ota_space
+46951ac1bad3731e37ada577d7a890ba8d20cd5908707cc82efd194489fbd270  usr/bin/check_updata_result
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+c230fa5e4df05c6c1a04a42f89c4579025a4599a3667df4e4b5934cd89dd4c96  usr/bin/freq_adj
+431214aff1d8e0b8d00ae88136a1b77dd65e8e506c32304b1140df431665166c  usr/bin/en_swap.sh
+0d983cb81c0d24af8bcab596827e5fc3aab9bcd9e573078aeb47a7cb42fdb6c0  usr/bin/system_power_off
+7764e119b65ba5cd29c33b830eda5e910a02b07abf7fcc72e16cc344710581b4  usr/bin/safe_powerdown
+80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059  usr/bin/system_sleep_wakeup
+032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8  usr/bin/system_post_wakeup
+2ccd1bebf82b74375573bf13384fd3002738f65bc433d51a2dec160047f727f8  usr/bin/factory_reset
+68e115b50544f5d3bcb650256e102926f351806035d5bb87154b7f25e28c307f  usr/bin/factory_clear
+b04bee138bff3236a1dd5c5fa783bd1defec8202d400c6d5bd9ddf557e7f5750  usr/bin/factory_and_clear
+ab3aeef793f31df607afcf079743f3bc88011c53e835d76ad17b9f143f010db3  usr/bin/save_sys_cfg
+196b04b9aaab9f6b9e0ef5268b9caa4b28dda6030bc9f188d75863af570a0ec6  usr/bin/load_sys_cfg
+27e2aa0b70fd4cb190ddc7ca484966cfc9f4f01df9e6be407aee67faa53d57d9  usr/bin/usbdevice_action.sh
+32cc4829dab0e167484442cbe77acd91dd1616f99e93ec83cb70bd9fcf5455da  usr/bin/input_rule.sh
+37cfd217aa8213884c006588758b21423460e8a2709d902da1bf6b3c1cee3aae  usr/bin/recovery_wifi_bt
+a5c7f7de29df40e9f7063376f484c22d054594bccec81164702d148fc8e2baf7  usr/bin/bes_recovery
+361e516879f98c2bdf9d5abd5c7eca6139ac27ab52b51de5053bc1ae567b7e35  usr/bin/bt_init.sh
+a738c47b5460e2ca73c9e92694ed2cf93e58107b5bd3aa7036bc8f473c4d53d1  usr/bin/wifi_start.sh
+0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8  usr/bin/S98usbdevice
+f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc  usr/bin/S40network
+bb734ab26fb7e10afe5c12cfebbed1197ea962217518a0e39bb08d9e82c5f329  usr/bin/S10udev
+9c06be89a79e2cb85149de1c52d5e40c4b1c5c897d6bc1c088ac196a63dc0915  usr/bin/usbconfig
+debf88ac4caf956b3768c40ba7c9ccfcd3ca680189379d6330b509dd17a9960c  usr/bin/usbenable
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+a598aa777f393f03df4b845bc8861d137708f11135fd3712a5593da0b72413b2  usr/bin/len_onoff.sh
+d6eaa8083839ea0addfc2c2823a0a5d4c04f9a701c8c554f17a12024bbc0a354  usr/bin/reset_input-event
+1967ddd2815f73d5be19ffdb92493aed0ece0527c6136c1e519832359114f11a  usr/bin/tar_syslog
+c5bec4b877ecfb3bb51a84b3ebbc70a81985dfa99749e039b08027eb3a73b669  usr/bin/start_logging
+471b34d0b512fc122e311de148ca0b64825ca4950876ff5f9be7cfe5223d89c7  usr/bin/check_stop_input_deamon_times.sh
+3bacebfd820590afc31d272cf7da3cb100779b02c382167f11980279997e6f4d  usr/bin/check_lost_found_dir.sh
+02235eef6dd7b51912519097fbde640e3123ce4f6dce2b64202139d8635d4787  usr/bin/remount_diskpart
+9f7aa4f3733845dfb9b20e554e4d282795374283bbd3d2fef3a4455e3820dd1c  usr/bin/on_ac_power
+43b3ac9ced57b606cd29e049906fec0a26e76204db0138dbd959f4c9ae1a963d  usr/bin/adbd_auth.sh
+248140e763de8f99369510a87f25c65a500fb8a7f8c6c6724e27d19faf1292db  usr/bin/dropbear_service
+024c04adab2c88f0d4799f9dd161183d01fd09a8b0e0c50f93bb4c28f64e67d9  usr/bin/sshd_sevice
+
+(not found: === who references feed_watchdog ===)
+
+=== adapter_core check_ota_space ctx ===
+1936-ota_startDownload--->
+1937-basic_string::append
+1938:check_ota_space 
+1939- /userdisk
+1940-Check_ota_space cpCmd:
+=== init.d S01 mdev/watchdog lines ===
+		insmod hynitron_touch.ko &
+		insmod dw9714.ko &
+		insmod gc05a2.ko &
+        cd -
+        # close watchdog
+        echo "stop" > /sys/class/misc/watchdog/control
+        /sbin/ifup -a &
+        # start udev
+        echo "S10udev" >/dev/kmsg
+		echo /sbin/mdev > /proc/sys/kernel/hotplug &
+		/sbin/mdev -s &
+        echo "S10udev end" >/dev/kmsg
+        # mount data
+        echo "mount data.." >/dev/kmsg
+=== hashes of key files ===
+1986c8c41046f07825fcf41eb2a9979088641434d95cd0b69be691617415c4d3  etc/mdev.conf
+03b13becc8231d11de687d5c909ef266f18ad9833894dd39952155870e75d738  etc/syslog.conf
+d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba  etc/profile.d/bootenv.sh
+eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170  etc/profile.d/adbd_tcp_port.sh
+3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979  etc/profile.d/adbd_shell.sh
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  etc/init.d/S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  etc/init.d/S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  etc/init.d/S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  etc/init.d/S99crond
+5b90a0f3fa2c76702af061165b43e28fe353fbd3f72ade2202fd8608d0a2c234  usr/bin/watch_ntpd.sh
+ffc6216a141110bc81f513e2b494d524e423ec8b8d11c0580fa9d4c2fd5c7b8a  usr/bin/check_user_space.sh
+1db2c6919897e051d25e92e51e42ce9b0b5247a2a3c3c82887abb96b364af695  usr/bin/check_ota_version
+d4dec1f3c313769ccdde60d68423bdf1b44e89f1ebb4391a52b449c8bb7d0398  usr/bin/check_ota_space
+46951ac1bad3731e37ada577d7a890ba8d20cd5908707cc82efd194489fbd270  usr/bin/check_updata_result
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+c230fa5e4df05c6c1a04a42f89c4579025a4599a3667df4e4b5934cd89dd4c96  usr/bin/freq_adj
+431214aff1d8e0b8d00ae88136a1b77dd65e8e506c32304b1140df431665166c  usr/bin/en_swap.sh
+0d983cb81c0d24af8bcab596827e5fc3aab9bcd9e573078aeb47a7cb42fdb6c0  usr/bin/system_power_off
+7764e119b65ba5cd29c33b830eda5e910a02b07abf7fcc72e16cc344710581b4  usr/bin/safe_powerdown
+80faafd749b891b8c054cefddffb5acfabb52f7b3dc5d42dee50508f5e6e9059  usr/bin/system_sleep_wakeup
+032ed2718445d2160ea25e9ca0b2e6d59df190c23d52c987036a956513da63d8  usr/bin/system_post_wakeup
+2ccd1bebf82b74375573bf13384fd3002738f65bc433d51a2dec160047f727f8  usr/bin/factory_reset
+68e115b50544f5d3bcb650256e102926f351806035d5bb87154b7f25e28c307f  usr/bin/factory_clear
+b04bee138bff3236a1dd5c5fa783bd1defec8202d400c6d5bd9ddf557e7f5750  usr/bin/factory_and_clear
+ab3aeef793f31df607afcf079743f3bc88011c53e835d76ad17b9f143f010db3  usr/bin/save_sys_cfg
+196b04b9aaab9f6b9e0ef5268b9caa4b28dda6030bc9f188d75863af570a0ec6  usr/bin/load_sys_cfg
+27e2aa0b70fd4cb190ddc7ca484966cfc9f4f01df9e6be407aee67faa53d57d9  usr/bin/usbdevice_action.sh
+32cc4829dab0e167484442cbe77acd91dd1616f99e93ec83cb70bd9fcf5455da  usr/bin/input_rule.sh
+37cfd217aa8213884c006588758b21423460e8a2709d902da1bf6b3c1cee3aae  usr/bin/recovery_wifi_bt
+a5c7f7de29df40e9f7063376f484c22d054594bccec81164702d148fc8e2baf7  usr/bin/bes_recovery
+361e516879f98c2bdf9d5abd5c7eca6139ac27ab52b51de5053bc1ae567b7e35  usr/bin/bt_init.sh
+a738c47b5460e2ca73c9e92694ed2cf93e58107b5bd3aa7036bc8f473c4d53d1  usr/bin/wifi_start.sh
+0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8  usr/bin/S98usbdevice
+f7d392bda643508148744800e13e0a8e6ba7e4ae883880e6e7bb08290b74dbbc  usr/bin/S40network
+bb734ab26fb7e10afe5c12cfebbed1197ea962217518a0e39bb08d9e82c5f329  usr/bin/S10udev
+9c06be89a79e2cb85149de1c52d5e40c4b1c5c897d6bc1c088ac196a63dc0915  usr/bin/usbconfig
+debf88ac4caf956b3768c40ba7c9ccfcd3ca680189379d6330b509dd17a9960c  usr/bin/usbenable
+1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1  usr/bin/input-event-handle
+a598aa777f393f03df4b845bc8861d137708f11135fd3712a5593da0b72413b2  usr/bin/len_onoff.sh
+d6eaa8083839ea0addfc2c2823a0a5d4c04f9a701c8c554f17a12024bbc0a354  usr/bin/reset_input-event
+1967ddd2815f73d5be19ffdb92493aed0ece0527c6136c1e519832359114f11a  usr/bin/tar_syslog
+c5bec4b877ecfb3bb51a84b3ebbc70a81985dfa99749e039b08027eb3a73b669  usr/bin/start_logging
+471b34d0b512fc122e311de148ca0b64825ca4950876ff5f9be7cfe5223d89c7  usr/bin/check_stop_input_deamon_times.sh
+3bacebfd820590afc31d272cf7da3cb100779b02c382167f11980279997e6f4d  usr/bin/check_lost_found_dir.sh
+02235eef6dd7b51912519097fbde640e3123ce4f6dce2b64202139d8635d4787  usr/bin/remount_diskpart
+9f7aa4f3733845dfb9b20e554e4d282795374283bbd3d2fef3a4455e3820dd1c  usr/bin/on_ac_power
+43b3ac9ced57b606cd29e049906fec0a26e76204db0138dbd959f4c9ae1a963d  usr/bin/adbd_auth.sh
+248140e763de8f99369510a87f25c65a500fb8a7f8c6c6724e27d19faf1292db  usr/bin/dropbear_service
+024c04adab2c88f0d4799f9dd161183d01fd09a8b0e0c50f93bb4c28f64e67d9  usr/bin/sshd_sevice
+

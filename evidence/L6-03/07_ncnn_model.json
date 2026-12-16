@@ -1,0 +1,24 @@
+{
+ "file": "oem/YoudaoDictPen/output/asr/cnnblock/model.model",
+ "file_bytes": 2370568,
+ "sha256": "2bd6bbb1f2215fb0ca25ba21ea3346dffdd287497fbe8b7f320a3b5aa9f6c048",
+ "flags_u32_le": 0,
+ "expected_f32_weights": 592640,
+ "layout": "4B flags + Conv_0 weight(9216B)+bias(1024B) + 4B padding + Conv_2 weight(2359296B)+bias(1024B)",
+ "onnx_initializer_byte_match": {
+  "conv.0.weight@4": true,
+  "conv.0.bias@4+len(w)": true,
+  "conv.2.weight@10248": true,
+  "conv.2.bias@10248+len(w)": true
+ },
+ "padding_bytes_between_conv0_and_conv2": "00000000",
+ "f32_count_parsed_from_offset4": 592640,
+ "f32_min": -70.49491119384766,
+ "f32_max": 5.305636405944824,
+ "f32_zero_count": 1,
+ "abs_nonzero_min": 6.85007535139448e-08,
+ "abs_nonzero_max": 70.49491119384766,
+ "total_expected_bytes": 2370568,
+ "unaccounted_bytes": 0,
+ "param_text": "7767517\n5 5\nInput            input                    0 1 input\nConvolution      Conv_0                   1 1 input 5 0=256 1=3 11=3 2=1 12=1 3=2 13=2 4=0 14=0 15=0 16=0 5=1 6=2304\nReLU             Relu_1                   1 1 5 6\nConvolution      Conv_2                   1 1 6 7 0=256 1=3 11=3 2=1 12=1 3=2 13=2 4=0 14=0 15=0 16=0 5=1 6=589824\nReLU             Relu_3                   1 1 7 output\n"
+}

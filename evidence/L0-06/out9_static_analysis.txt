@@ -1,0 +1,566 @@
+# L0-06 音频 — 静态原料分析输出（从 SNAP-2026-12-15 快照文件离线复算；本文件为加工输出，非原始日志）
+# 输入：fw_dump/rootfs.tar 内 ./etc ./oem 与 ./proc/asound；server rootfs_x 的 usr/*（erofs 解包树）
+
+## 1. 产物 sha256 / 大小（与 inventory.json 对照）
+evidence-source rootfs.tar ./etc/asound.conf  size=2864  sha256=7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d
+server rootfs_x usr/configs/youdao_hal_audio_config.json  size=27949  sha256=474a9f2d4c1c3fa8ec33545747d22e1654c4094e2e30096b0bc59bdf30a3d7c9
+server rootfs_x usr/bin/runSoundPlayer  size=1055  sha256=d1bda6d2a6e93598ba8dc61725f7be45c65d2d3edc300b617f0ee8cf58c0e1f1
+server rootfs_x usr/bin/runSoundRecord  size=1344  sha256=15ed0d814962886d5658b333454da64913b59ecf2f8c5c2e971f2c652c08a59c
+rootfs.tar ./oem/YoudaoDictPen/output/SoundPlayer  size=395344  sha256=cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140
+rootfs.tar ./oem/YoudaoDictPen/output/SoundRecord  size=374864  sha256=e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6
+rootfs.tar ./oem/.../libs/libyddal_common_soundplayer.so  size=83864  sha256=823b0be54be1e5a13e89c51a22076f36f2cdf1b377d63488308797b78b36cbc3
+rootfs.tar ./oem/.../libs/libyddal_common_soundrecord.so  size=108456  sha256=862e9f5dc0be017dd0986b6f17cf7941cea93059884a757c6a2a4d6e853bceea
+rootfs.tar ./oem/.../libs/libyoudao_afe_lim.so  size=18520  sha256=0476ba0df1bcddc1ab85cdcf339425fc939e841b52bc166932a0d76e5eb8187f
+rootfs.tar ./oem/.../libs/libyoudao_player_lim.so  size=18520  sha256=8b1060a99f74d8e9a0b525f99d794c6e9d883388f6f0d39398599f94642f1867
+rootfs.tar ./oem/.../configs/youdao_afe_lim.bin  size=160  sha256=8451e483b2f096b80f4dd6c7b7fa4dfbe5bf338a101c4b4bd1bd252016860368
+rootfs.tar ./oem/.../configs/audiogain/youdao_player_lim.bin  size=115  sha256=f6a5f4f22492c011866f81d9b49451d6fe37d9023bea2781cdd69789976329e1
+rootfs.tar ./etc/asound.state  size=1157  sha256=cff2a2f183dbb7aa7c07b89c91cd06c4ce60333c0bf92c706e55827c291924a9
+rootfs.tar ./etc/miniapp/jsapis/libjsapi_export_core.so  size=1210280  sha256=88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535
+server rootfs_x usr/lib/libasound.so.2.0.0  size=993256  sha256=10b8b6435637e398a83dbf44e938c262eb0252db2fe175977bbd441a9be91fda
+server rootfs_x usr/lib/libydhal_devices.so  size=266192  sha256=4e7474b427426702ce93fa5bac1e231264a0bac9a05bc7494c206a78d8d192c4
+server rootfs_x usr/lib/alsa-lib/libasound_module_pcm_rockaa.so  size=18128  sha256=2ba1f42a183068a62d553e1638d04896eb4972c8f0b08a33a4ca3e18b6141386
+server rootfs_x usr/lib/librockaa.so  size=93104  sha256=1304eed0b9ad8d4fcab176eb43e1596b7be773e25f3a000c9a204b4211fa170b
+server rootfs_x usr/vqefiles/rkaudio_effect_eqdrc_48000hz_2ch.bin  size=2176  sha256=e397a7c02ee001840be45e5a0b51e136a82bb30ccced400a8898df7f9bf2cf90
+
+## 2. 运行时实际生效的 /etc/asound.conf（rootfs.tar ./etc/asound.conf；与 rootfs_x etc/asound.conf.VOrange-dvt 同哈希 7072f4a8…）
+# Sync from coco v1.0
+# FIXME, RK eq_drc has been disabled now
+defaults.pcm.rate_converter "speexrate_medium"
+pcm.!default
+{
+    type asym
+    playback.pcm "speaker" 
+    capture.pcm "softvol_cap"
+}
+
+# start for speaker playback >>>
+# start for test resample >>>
+pcm.soft_resample_spk {
+    type rate
+    slave {
+        pcm "rockaa"
+        rate 48000
+    }
+    # converter "samplerate" # or converter "speexrate" higher cpu loading
+    converter "speexrate" # or converter "speexrate" lower cpu loading
+}
+# end for test resample <<<
+
+pcm.speaker {
+    type plug
+    slave.pcm "hook_speaker_ctrl"
+}
+
+pcm.spk_softvol {
+    type softvol
+    slave {
+		pcm "hw:0,0" 
+	}
+    control {
+        name "Master Playback Volume"
+        card 0
+    }
+    min_dB -46.08
+    max_dB -0.18
+    resolution 256
+}
+
+pcm.hook_speaker_ctrl {
+    type hooks
+    #slave.pcm "spk_softvol"
+    slave.pcm "soft_resample_spk"
+    hooks.0 {
+        type ctl_elems
+        hook_args [{
+            name "Playback Path"
+            preserve true
+            value "HP"
+            lock false
+        }]
+    }
+}
+
+pcm.rockaa {
+    type rockaa
+    #slave.pcm "hw:0,0"
+    slave.pcm "spk_softvol"
+#    slave.pcm "hook_speaker_ctrl"
+#    capt_ch_far 1
+    conf_play_name /usr/vqefiles/rkaudio_effect_eqdrc_48000hz_2ch.bin
+#    conf_capt_name /userdata/cfg/rockaa_conf/config_aivqe.json
+#    debug_mode 1
+#    play_in /tmp/dump_playin.pcm
+#    play_out /tmp/dump_playout.pcm
+}
+# end for speaker playback <<<
+
+# start for digital headset >>>
+pcm.dhs_mono2stereo {
+    type route
+    slave {
+        pcm "hw:1,0"
+        channels 2
+    }
+    ttable {
+        0.0 1
+        0.1 1
+    }
+}
+
+pcm.dhs_other2stereo {
+    type route
+    slave {
+        pcm "hw:1,0"
+        channels 2
+    }
+    ttable {
+        0.0 1
+        1.1 1
+    }
+}
+
+pcm.dhs_hwplug {
+    type plug
+    slave.pcm "plughw:1,0"
+}
+
+pcm.tc_digital {
+    type plug
+    slave.pcm "plughw:1,0"
+}
+
+# end for digital headset <<<
+
+# start fot soft capture >>>
+pcm.softvol_cap {
+    type plug
+    slave.pcm "hw:0,1"
+}
+
+pcm.hook_capture_ctrl {
+    type hooks
+    slave.pcm "hw:0,0"
+    #slave.pcm "refmic"
+    hooks.0 {
+        type ctl_elems
+        hook_args [{
+            name "Capture MIC Path"
+            preserve true
+            value "Main Mic"
+            lock false
+        }]
+    }
+}
+
+pcm_slave.ref_rate {
+    pcm "hw:0,0"
+    rate 48000
+}
+
+pcm.ref {
+    type plug
+    slave ref_rate
+}
+
+pcm_slave.adc_rate_plug {
+    #pcm "hw:0,0"
+    pcm "hook_capture_ctrl"
+    rate 48000
+}
+
+pcm.adc_rate {
+    type plug
+    slave adc_rate_plug
+}
+pcm.mic_and_ref {
+    type multi
+    #slaves.a.pcm "hook_capture_ctrl"
+    slaves.a.pcm "plughw:0,1"
+    slaves.a.channels 2
+    slaves.b.pcm "adc_rate"
+    slaves.b.channels 2
+    bindings.0.slave a
+    bindings.0.channel 0
+    bindings.1.slave b
+    bindings.1.channel 0
+}
+# end for soft capture <<<
+
+
+
+## 3. /etc/asound.state（1157 B，仅 3 个 control 的初始值）
+state.rockchiprk817co {
+	control.1 {
+		iface MIXER
+		name 'Playback Path'
+		value OFF
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 OFF
+			item.1 RCV
+			item.2 SPK
+			item.3 HP
+			item.4 HP_NO_MIC
+			item.5 BT
+			item.6 SPK_HP
+			item.7 RING_SPK
+			item.8 RING_HP
+			item.9 RING_HP_NO_MIC
+			item.10 RING_SPK_HP
+		}
+	}
+	control.2 {
+		iface MIXER
+		name 'Capture MIC Path'
+		value 'MIC OFF'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'MIC OFF'
+			item.1 'Main Mic'
+			item.2 'Hands Free Mic'
+			item.3 'BT Sco Mic'
+		}
+	}
+	control.3 {
+		iface MIXER
+		name 'Master Playback Volume'
+		value.0 255
+		value.1 255
+		comment {
+			access 'read write user'
+			type INTEGER
+			count 2
+			range '0 - 255'
+			tlv '0000000100000008fffff83000000003'
+			dbmin -2000
+			dbmax -1235
+			dbvalue.0 -1235
+			dbvalue.1 -1235
+		}
+	}
+	control.4 {
+		iface MIXER
+		name 'Digital Capture Volume'
+		value.0 72
+		value.1 72
+		comment {
+			access 'read write user'
+			type INTEGER
+			count 2
+			range '0 - 120'
+			tlv '0000000100000008fffff44800000029'
+			dbmin -3000
+			dbmax 1920
+			dbvalue.0 -48
+			dbvalue.1 -48
+		}
+	}
+}
+
+
+## 4. usr/bin/runSoundPlayer（rootfs_x）
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/SoundPlayer ] || exit 0
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill bluealsa
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 SoundPlayer
+
+	printf "Starting SoundPlayer: "
+	if [ "x`get_pcba_version`" = "xRK3562_Orange_V0" ]; then
+		# orange platform we only use pdm mic link to soc directly
+		export ALSA_LIB_IS_DMIC=true
+	fi
+	/oem/YoudaoDictPen/output/SoundPlayer > /data/applog/SoundPlayer.log 2>&1
+	echo "done"
+}
+
+stop() {
+	printf "Stopping SoundPlayer: "
+	/usr/bin/killall -9 SoundPlayer
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+
+## 5. usr/bin/runSoundRecord（rootfs_x）
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/SoundRecord ] || exit 0
+
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill SoundRecord
+	if [ "`get_pcba_version`" == "Almond_V0" ]; then
+		export ALSA_LIB_ADD_GAIN=3
+	elif [ "`get_pcba_version`" == "RK3562_Olive_V0" ]; then
+		export ALSA_LIB_ADD_GAIN=1
+		export ALSA_LIB_IS_DMIC=1
+	fi
+	logger -t "alsa-lib-input-gain" -p user.err "ALSA_LIB_ADD_GAIN=${ALSA_LIB_ADD_GAIN}"
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 SoundRecord
+
+	printf "Starting SoundRecord: "
+	if [ "x`get_pcba_version`" = "xRK3562_Orange_V0" ]; then
+		# orange platform we only use pdm mic link to soc directly
+		export ALSA_LIB_IS_DMIC=true
+	fi
+	/oem/YoudaoDictPen/output/SoundRecord > /data/applog/SoundRecord.log 2>&1
+	echo "done"
+}
+
+stop() {
+	printf "Stopping SoundRecord: "
+	/usr/bin/killall -9 SoundRecord
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+
+
+## 6. usr/configs/youdao_hal_audio_config.json — board 键与 RK3562_Orange_V0 条目
+board keys (28): Mango_V0, Mango_V1, Kiwi-3326_V0, Kiwi-3326_V1, Kiwi-3566_V0, Cherry_V0, Dictpen2.0_V4, Exam_V0, Cherry-3566_V0, Apollo_V0, Apollo_Pro_V0, RK3326S_Y05_V0, Hermes_V0, Hermes_V1, Cherry_Cvitek_1826_V0, Cherry_Cvitek_1826_V1_5G, CV1826_Melon_V0, Plum_V0, PineApple_V0, Y08_CV1813_V0, Almond_V0, RK3562_Melon_V0, RK3562_Olive_V0, RK3562_Orange_V0, RK3562_Y02_V0, RK3562_Y02-1_V0, RK3562_Y07_V0, RK3562_Y03_V0
+RK3562_Orange_V0 = {"analog_3_5_mm_headset_verify_cmd": "cat /sys/class/switch/h2w/state | awk '{if ($1>0) print \"lo\"; else print \"hi\"}'", "analog_3_5_mm_hs_card_id": "0", "analog_3_5_mm_hs_subdevice_id": "0", "analog_3_5_mm_hs_vol_ctl_numid": "49", "analog_type_c_headset_verify_cmd": "cat /proc/hp/status | awk '{if ($1==1) print \"lo\"; else print \"hi\"}'", "analog_type_c_hs_card_id": "0", "analog_type_c_hs_subdevice_id": "0", "analog_type_c_hs_vol_ctl_numid": "49", "cvitek_platform_flag": "false", "digital_headset_name_cmd": "aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'", "digital_headset_verify_path": "/sys/class/sound/card1", "digital_hs_card_id": "1", "digital_hs_subdevice_id": "0", "enable_awinic_alg": "false", "enable_cvitek_eqdrc": "false", "enable_cvitek_hpf": "false", "enable_cvitek_sw_dcb": "false", "enable_rk_aac": "false", "mic_card_id": "0", "mic_subdevice_id": "0", "speaker_card_id": "0", "speaker_subdevice_id": "0", "speaker_vol_ctl_numid": "49"}
+
+## 7. MorFileDec 混淆的限幅器配置（十六进制原样，前 64 B）
+youdao_afe_lim.bin size=160  head=2231443125753b454c454c72727272304431252d23293c2d727572847d807b45  printable="1D1%u;ELELrrrr0D1%-#)<-rur.}.{E
+audiogain/youdao_player_lim.bin size=115  head=2231443125753b454c454c7272727226292517252933172a2d312e4427272572  printable="1D1%u;ELELrrrr&)%.%)3.*-1.D''%r
+libyoudao_afe_lim.so 参数名: lim_mic_def_dbgain, lim_mic_def_outceil, lim_mic_headroom
+libyoudao_player_lim.so 参数名: lim_mic_def_outceil, lim_mic_headroom, lim_target_level
+
+## 8. 音频二进制/库 ELF 摘要
+rootfs.tar SoundPlayer                                                 class=64 machine=AArch64 type=3 symbols(def)=212 soname=None
+rootfs.tar SoundRecord                                                 class=64 machine=AArch64 type=3 symbols(def)=178 soname=None
+rootfs.tar libyddal_common_soundplayer.so                              class=64 machine=AArch64 type=3 symbols(def)=114 soname=libyddal_common_soundplayer.so
+rootfs.tar libyddal_common_soundrecord.so                              class=64 machine=AArch64 type=3 symbols(def)=222 soname=libyddal_common_soundrecord.so
+rootfs.tar libyoudao_afe_lim.so                                        class=64 machine=AArch64 type=3 symbols(def)=39 soname=libyoudao_afe_lim.so
+rootfs.tar libyoudao_player_lim.so                                     class=64 machine=AArch64 type=3 symbols(def)=39 soname=libyoudao_player_lim.so
+rootfs.tar libjsapi_export_core.so                                     class=64 machine=AArch64 type=3 symbols(def)=2776 soname=libjsapi_export_core.so
+server usr_lib_libasound.so.2.0.0                                      class=64 machine=AArch64 type=3 symbols(def)=1952 soname=libasound.so.2
+server usr_lib_libydhal_devices.so                                     class=64 machine=AArch64 type=3 symbols(def)=165 soname=libydhal_devices.so
+server usr_lib_alsa-lib_libasound_module_pcm_rockaa.so                 class=64 machine=AArch64 type=3 symbols(def)=2 soname=libasound_module_pcm_rockaa.so
+server usr_lib_librockaa.so                                            class=64 machine=AArch64 type=3 symbols(def)=149 soname=librockaa.so
+
+## 9. libydhal_devices.so（hal-audio）关键字符串
+  snd_pcm_open
+  snd_pcm_writei
+  snd_pcm_readi
+  yd_hal_audio_module_new
+  yd_hal_audio_module_destory
+  mic_card_id
+  mic_subdevice_id
+  speaker_card_id
+  speaker_subdevice_id
+  analog_type_c_hs_card_id
+  analog_type_c_hs_subdevice_id
+  analog_3_5_mm_hs_card_id
+  analog_3_5_mm_hs_subdevice_id
+  digital_hs_card_id
+  digital_hs_subdevice_id
+  analog_type_c_hs_vol_ctl_numid
+  analog_3_5_mm_hs_vol_ctl_numid
+  speaker_vol_ctl_numid
+  hal-audio
+  /usr/configs/youdao_hal_audio_config.json
+  (%s:%s:%d)get analog_type_c_hs_card_id failed!
+  (%s:%s:%d)get analog_type_c_hs_subdevice_id failed!
+  (%s:%s:%d)get analog_3_5_mm_hs_card_id failed!
+  (%s:%s:%d)get analog_3_5_mm_hs_subdevice_id failed!
+  (%s:%s:%d)get digital_hs_card_id failed!
+  (%s:%s:%d)get digital_hs_subdevice_id failed!
+  (%s:%s:%d)get analog_type_c_hs_vol_ctl_numid failed!
+  (%s:%s:%d)get analog_3_5_mm_hs_vol_ctl_numid failed!
+  (%s:%s:%d)get speaker_vol_ctl_numid failed!
+  softvol_cap
+  plug:mic_and_ref
+  speaker
+  (%s:%s:%d)No Mem for hal-audio pri!
+  hw:%s
+  (%s:%s:%d)snd_pcm_open error: %s
+  get_dhp_vol_ctl_numid
+  get_a2dp_sink_vol_ctl_numid
+  (unique shown 37)
+
+## 10. libasound.so.2.0.0（定制 alsa-lib）关键字符串
+  ALSA_LIB_IS_DMIC
+  alsa is data mic
+  ALSA_LIB_ADD_GAIN
+  plug:mic_and_ref
+  hw:0,0
+  softvol_cap
+  alsa is anolog mic
+  (unique shown 7)
+
+## 11. libasound_module_pcm_rockaa.so / librockaa.so 关键字符串
+  rockaa_play_effect_create
+  rockaa_capt_effect_create
+  rockaa_play_effect_destroy
+  rockaa_capt_effect_destroy
+  rockaa_play_effect_process
+  rockaa_capt_effect_process
+  _snd_pcm_rockaa_open
+  snd_pcm_extplug_create
+  snd_pcm_extplug_set_param_list
+  snd_pcm_extplug_set_slave_param_list
+  snd_pcm_extplug_set_param_minmax
+  snd_pcm_extplug_set_slave_param_minmax
+  __snd_pcm_rockaa_open_dlsym_pcm_001
+  librockaa.so
+  [tagI] rockaa play: rate=%d, channels=%d nb_samples=%d debug_mode=%d conf_path: %s
+  [tagI] rockaa capt: rate=%d, channels=%d nb_samples=%d debug_mode=%d conf_path: %s
+  rockaa_hw_params
+  rockaa_close
+  rockaa_transfer
+  (unique shown 19)
+
+## 12. librockaa.so 关键字符串
+  rkaudio_preprocess_init
+  rkaudio_preprocess_destory
+  rkaudio_preprocess_short
+  rkaudio_Doa_invoke
+  rkaudio_rknn_path_set
+  rkaudio_Cir_Doa_invoke
+  librkaudio_effect_eqdrc.so
+  (unique shown 7)
+
+## 13. SoundPlayer 关键字符串（IPC/音频文件/配置路径）
+  libyoudao_player_lim.so
+  libyoudao_afe_lim.so
+  /userdisk/player/tts_out.pcm
+  open /userdisk/player_audio/player_audio.pcm file failed
+  sp_read_shm
+  @@@@ ubus call switchTtsAutoPronType==action
+  @@@@ ubus call playtts==from file=
+  @@@@ ubus call playTts==action=
+  @@@@ ubus call playStreamTts==request=
+  @@@@ ubus call playTts==method=
+  @@@@ ubus call playAudioDataFromMemory==action
+  @@@@ ubus call playFile==action=uuid
+  @@@@ ubus call YSOUNDPLAYER->stop()
+  @@@@ ubus call YSOUNDPLAYER->quickStop()
+  @@@@ ubus call getDuration==action
+  @@@@ ubus call headSetStatusChanged==action
+  @@@@ ubus call netWorkChanged==action
+  @@@@ ubus call setPlaySpeed==action=strUuid=
+  @@@@ ubus call playOnlineAudio=strUuid=
+  @@@@ ubus call playMedia==strUuid=
+  @@@@ ubus call setPlayTTSParam==
+  /oem/YoudaoDictPen/output/configs/audiogain/youdao_player_lim.bin
+  /oem/YoudaoDictPen/output/configs/soundeffect/se_speaker_mode.conf
+  /oem/YoudaoDictPen/output/configs/soundeffect/se_bass_mode.conf
+  (unique shown 24)
+
+## 14. SoundRecord 关键字符串（IPC/共享内存/配置）
+  libydubus_center.so
+  libydubus_sender.so
+  libubus.so
+  /userdata/shm/SoundRecord2Miniapp
+  /userdata/shm/Miniapp2SoundRecord
+  (unique shown 5)
+
+## 15. libyddal_common_soundrecord.so 关键字符串
+  libydubus_center.so
+  libydubus_sender.so
+  libubus.so
+  /userdata/shm/SoundRecord2Miniapp
+  /userdata/shm/Miniapp2SoundRecord
+  (unique shown 5)
+
+## 16. libyddal_common_soundplayer.so 关键字符串
+  libydubus_center.so
+  libydubus_sender.so
+  libubus.so
+  /oem/YoudaoDictPen/output/SoundPlayer
+  /tmp/headSetStatus
+  /tmp/tmpSaveRealSoundA.mp3
+  /tmp/tmpSaveRealSoundB.mp3
+  (unique shown 7)
+
+## 17. libyoudao_player_lim.so / libyoudao_afe_lim.so 导出 API（dynsym，已定义）
+libyoudao_player_lim.so (11): YouDaoAfeLim_GetTargetLevel, YouDaoPlayerLim_Create, YouDaoPlayerLim_Delete, YouDaoPlayerLim_Free, YouDaoPlayerLim_Init, YouDaoPlayerLim_New, YouDaoPlayerLim_Process, YouDaoPlayerLim_SetDefaultConfig, YouDaoPlayerLim_Start, YouDaoPlayerLim_UpdateConfig, YouDaoPlayerLim_Version
+libyoudao_afe_lim.so (11): YouDaoAfeLim_Create, YouDaoAfeLim_Delete, YouDaoAfeLim_Free, YouDaoAfeLim_GetFrameSize, YouDaoAfeLim_Init, YouDaoAfeLim_New, YouDaoAfeLim_Process, YouDaoAfeLim_SetDefaultConfig, YouDaoAfeLim_Start, YouDaoAfeLim_UpdateConfig, YouDaoAfeLim_Version
+
+## 18. JSSoundPlayerProxy（libjsapi_export_core.so，sha256 88ed844a…）
+模块字符串: sound_player_module_init_jsapis / soundPlayer / JSSoundPlayerProxy
+存在 JSSoundRecordProxy 字符串: False
+JS 可调用方法 (JQFunctionCallbackInfo, 12): play[648], playBase64[304], playFile[968], playMediaSection[304], playOnlineAudio[304], playOnlineAudioByMoreTransApp[604], playStreamTts[612], playTts[352], quickStop[196], setPlayTTSParam[380], stop[304], switchTtsAutoPronType[648]
+C++ 信号/回调成员 (7): onMediaDurationChange, onMediaPlayEndChange, onMediaPlayEndChangeEx, onMediaPositionChange, onMediaProgressChange, onTtsDataStarted, onTtsError
+其它成员: OnGCCollect, initObserver
+合计 = 21（= 12 + 7 + 2，与 sub_sys/methods.json 的 21 一致）
+
+## 19. sub_sys/methods.json — JSSoundPlayerProxy 21 方法名（原样）
+count=21: OnGCCollect, initObserver, onMediaDurationChange, onMediaPlayEndChange, onMediaPlayEndChangeEx, onMediaPositionChange, onMediaProgressChange, onTtsDataStarted, onTtsError, play, playBase64, playFile, playMediaSection, playOnlineAudio, playOnlineAudioByMoreTransApp, playStreamTts, playTts, quickStop, setPlayTTSParam, stop, switchTtsAutoPronType
+core classes in methods.json: 16; sum(methods)==493 (numbers.json jsapi_core_methods=493)
+
+## 20. /proc/asound（rootfs.tar 内快照，均为 0 字节 procfs 占位）
+proc/asound/cards size=0
+proc/asound/pcm size=0
+proc/asound/devices size=0
+proc/asound/card0/pcm0p/sub0/hw_params size=0

@@ -1,0 +1,360 @@
+# L2-05 证据 03 · rcS 链路其余直接拉起服务的脚本原文（rootfs.tar）
+# snapshot: SNAP-2026-12-15
+
+===== /etc/init.d/S01DisableDebugUart  bytes=349  sha256=9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6
+#!/bin/sh
+#
+# Disabled the debug uart i/o
+#
+
+case "$1" in
+start)
+		echo "S01 run=================" > /dev/kmsg
+		single_drm &
+		# set timezone to Asia/Shanghai
+		hwclock -t
+		# disabled debug uart i/o
+		devmem  0xff080018 32 0x110000
+        ;;
+stop)
+        sleep 0.5
+        ;;
+*)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+esac
+
+exit 0
+
+===== /etc/init.d/S22-app-launcher  bytes=284  sha256=4f114cdbcd010d0de9ed7d5d3dbe3168298639ad762aebf1285e49c4b3f7b967
+case "$1" in
+  start)
+	freq_adj high
+    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+    ;;
+  stop)
+    killall guardian_run
+    killall SoundPlayer
+    killall SoundRecord
+    killall CaptureFrame
+    ;;
+  *)
+    echo "Usage: $0 {start|stop}"
+    exit 1
+    ;;
+esac
+exit 0
+
+===== /etc/init.d/S22syslogd  bytes=1128  sha256=02ebed213a7df243598fb88679661de4ced097c4707ecd2fee45db41e30ee57e
+#!/bin/sh
+
+DAEMON="syslogd"
+PIDFILE="/var/run/$DAEMON.pid"
+
+SYSLOGD_ARGS=" -s 1200 -b 10 -l 7 -O /userdata/syslog/messages"
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
+
+# BusyBox' syslogd does not create a pidfile, so pass "-n" in the command line
+# and use "-m" to instruct start-stop-daemon to create one.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	# shellcheck disable=SC2086 # we need the word splitting
+	if [ ! -d /userdata/syslog ]; then
+		mkdir -p /userdata/syslog
+	fi
+	start-stop-daemon -b -m -S -q -p "$PIDFILE" -x "/sbin/$DAEMON" \
+		-- -n $SYSLOGD_ARGS
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -q -p "$PIDFILE"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		rm -f "$PIDFILE"
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+restart() {
+	stop
+	sleep 1
+	start
+}
+
+case "$1" in
+	start|stop|restart)
+		"$1";;
+	reload)
+		# Restart, since there is no true "reload" feature.
+		restart;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+===== /etc/init.d/S23klogd  bytes=1004  sha256=e2f967bf785912d605e5dd8055e1c2c668e8523a88df1c39109df00eb9564285
+#!/bin/sh
+
+DAEMON="klogd"
+PIDFILE="/var/run/$DAEMON.pid"
+
+KLOGD_ARGS=""
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
+
+# BusyBox' klogd does not create a pidfile, so pass "-n" in the command line
+# and use "-m" to instruct start-stop-daemon to create one.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	# shellcheck disable=SC2086 # we need the word splitting
+	start-stop-daemon -b -m -S -q -p "$PIDFILE" -x "/sbin/$DAEMON" \
+		-- -n $KLOGD_ARGS
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -q -p "$PIDFILE"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		rm -f "$PIDFILE"
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+restart() {
+	stop
+	sleep 1
+	start
+}
+
+case "$1" in
+	start|stop|restart)
+		"$1";;
+	reload)
+		# Restart, since there is no true "reload" feature.
+		restart;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+===== /etc/init.d/S41dhcpcd  bytes=617  sha256=cd5629091708cd8b1fe7908abf2c46797de313081eb8efec1365c4578e5cc68e
+#!/bin/sh
+#
+# Start/stop dhcpcd
+#
+
+DAEMON=/sbin/dhcpcd
+CONFIG=/etc/dhcpcd.conf
+PIDFILE=/var/run/dhcpcd.pid
+
+[ -f $CONFIG ] || exit 0
+
+case "$1" in
+  start)
+	echo "Starting dhcpcd..."
+	start-stop-daemon -S -x "$DAEMON" -p "$PIDFILE" -- -f "$CONFIG"
+	;;
+  stop)
+	echo "Stopping dhcpcd..."
+	start-stop-daemon -K -x "$DAEMON" -p "$PIDFILE" -o
+	;;
+  reload|force-reload)
+	echo "Reloading dhcpcd configuration..."
+	"$DAEMON" -s reload
+	;;
+  restart)
+	"$0" stop
+	sleep 1 # Prevent race condition: ensure dhcpcd stops before start.
+	"$0" start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart|reload|force-reload}"
+	exit 1
+esac
+
+===== /etc/init.d/S49ntp  bytes=763  sha256=e8b5508a34c5c9c207050a886ae1d0abe2887ab85fb257bbb45f50d3c6b6163a
+#! /bin/sh
+
+NTPD_NAME=ntpd
+NAME=watch_ntpd.sh
+DAEMON=/usr/bin/$NAME
+
+# Gracefully exit if the package has been removed.
+test -x $DAEMON || exit 0
+
+# Read config file if it is present.
+if [ -r /etc/default/$NAME ]
+then
+  . /etc/default/$NAME
+fi
+
+case "$1" in
+  start)
+    printf "Starting $NAME: "
+    start-stop-daemon -S -q -x $DAEMON &
+    [ $? = 0 ] && echo "OK" || echo "FAIL"
+    ;;
+  stop)
+    printf "Stopping $NTPD_NAME and $NAME: "
+    start-stop-daemon -K -q -n $NTPD_NAME
+    sleep 1
+    start-stop-daemon -K -q -n $NAME
+    [ $? = 0 ] && echo "OK" || echo "FAIL"
+    ;;
+  restart|reload)
+    echo "Restarting $NAME: "
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart|reload}" >&2
+    exit 1
+    ;;
+esac
+
+exit 0
+
+===== /etc/init.d/S50launcher  bytes=1683  sha256=5af93244036060e0bfc1b8d66d3e736085d3b86a19b69feb1a166793b483b3f0
+#!/bin/sh
+#
+# Start hal services launcher...
+#
+
+guardian_run_service()
+{
+	service_name=$1
+	if [ -f "$service_name" ] ; then
+		/usr/bin/guardian_run $service_name &
+		sleep 0.01
+	fi
+}
+
+start() {
+	printf "Starting launcher: "
+	# delete ota log file
+	rm -rf /data/applog/ota.log
+	guardian_run_service /usr/bin/run_uevent_monitor
+	guardian_run_service /usr/bin/run_input_event_monitor
+	#guardian_run_service /usr/bin/runWpas
+	guardian_run_service /usr/bin/runBluez
+	guardian_run_service /usr/bin/runBlueAlsa
+	#guardian_run_service /usr/bin/runWifiMgr
+	guardian_run_service /usr/bin/runBtMgr
+	guardian_run_service /usr/bin/runOtaMgr
+    /usr/bin/en_swap.sh
+	echo "done"
+}
+
+kill_services()
+{
+	service_name=$1
+	service_state=`ps | grep $service_name | grep -v grep`
+	if [ "" != "$service_state" ] ;then
+		killall -9 $service_name
+	fi
+}
+
+stop() {
+	printf "Stoping launcher: "
+	printf "Disconnect network .... "
+	wpa_cli -i wlan0 disconnect
+	echo > /tmp/guard_list
+	kill_services guardian_run
+	killall sysconfig-manager
+	sleep 0.1
+	killall CaptureFrame
+	killall wifi-manager
+	killall bt-manager
+	killall wpa_supplicant
+	killall bluetoothd
+	killall bluealsa
+	killall ota_mgr
+	killall ueventmon
+	killall input_subsytem_monitor
+	sleep 0.1
+	kill_services input_subsytem_monitor
+	kill_services ueventmon
+	kill_services ota_mgr
+	kill_services bt-manager
+	kill_services wifi-manager
+	kill_services bluealsa
+	kill_services bluetoothd
+	kill_services wpa_supplicant
+	kill_services CaptureFrame
+	bt_init.sh stop
+	sync
+
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+case "$1" in
+  start)
+		start
+	;;
+  stop)
+		stop
+        ;;
+  *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+exit 0
+
+===== /etc/init.d/S80dnsmasq  bytes=427  sha256=8a994fff289c762dd62dbe4219785ce294aa731c38be7544cb61b52c5a217dad
+#!/bin/sh
+
+[ -f /etc/dnsmasq.conf ] || exit 0
+
+case "$1" in
+	start)
+		printf "Starting dnsmasq: "
+		start-stop-daemon -S -x /usr/sbin/dnsmasq
+		[ $? = 0 ] && echo "OK" || echo "FAIL"
+		;;
+	stop)
+		printf "Stopping dnsmasq: "
+		start-stop-daemon -K -q -x /usr/sbin/dnsmasq
+		[ $? = 0 ] && echo "OK" || echo "FAIL"
+		;;
+	restart|reload)
+		$0 stop
+		$0 start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac
+
+exit 0
+

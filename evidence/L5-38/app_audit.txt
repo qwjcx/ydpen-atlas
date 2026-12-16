@@ -1,0 +1,31 @@
+L5-38 历史记录 appid=8080292157485624 — manifest / cert / 文件清单对账
+快照 SNAP-2026-12-15；amr 预设包 = rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8080292157485624.amr；设备安装树 = /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a
+
+[1] amr 解包树
+manifest keys: appName, version, appid, icon, quickjs, meta, props, cert
+appName=历史记录 version=2.8.10 appid=8080292157485624 icon=app_icon.png
+quickjs={"version":"20200705","bigNum":false} meta={"otaVersion":"4.8.6"}
+props keys: supportUnInstall, addDesktop, Icons, AppTitle supportUnInstall=false
+addDesktop true: apollo_platform, hermes_platform, hermes_plus_platform, y06_platform
+addDesktop false: coco_platform, almond_platform, x3s_platform, plum_platform, melon_platform, exam_platform, olive_platform, popcorn_platform, y02_1_platform
+Icons themes: {"theme-hermes":"assets/images/app_icon/theme-hermes/scantrans.png","theme-hermes-plus":"assets/images/app_icon/theme-hermes-plus/scantrans.png","theme-apollo":"assets/images/app_icon/theme-apollo/scantrans.png","theme-y06":"assets/images/app_icon/theme-y06/scantrans.png"}
+AppTitle: {"theme-hermes-plus":"有道词典","theme-y06":"网易有道词典"}
+manifest.json size=11230 bytes sha256=bcad455d94a46f54f1074059703462dee2ebe704a619b081462f95e61c5757ce md5=4ca1ec034f2e9774709d0f0a8798108c
+files=83 total_bytes=2018019
+groups: root=14/396029B  assets=4/32187B  images=62/1327595B  libs=2/253752B  services=1/8456B
+ext: {".bin":13,".png":67,".so":2,".json":1}
+js.bin=13 bytes=376713 nested=["services/history.js.bin"]
+cert entries=81 cert_size_sum=1990247 cert_ext={".bin":13,".png":66,".so":2}
+cert matched(size+md5)=81 mismatch=0 cert_not_on_disk=[] disk_not_in_cert=["app_icon.png","manifest.json"]
+so libs in amr: libs/arm64-orange/libbusiness_history.so 133024B sha256=c0cfca65c70a88d97cfd801de498163b6dc3226198697ddcd6ac76f934fe8e1c ; libs/arm64-orange/libjsapi_history.so 120728B sha256=471b9822fe0b87c00d154c99b1fc904b5dd288e77fb68f3d47a6edd79f1513f8
+
+[2] 设备安装树 a/
+appName=历史记录 version=2.8.10 appid=8080292157485624 manifestSha256=bcad455d94a46f54f1074059703462dee2ebe704a619b081462f95e61c5757ce md5=4ca1ec034f2e9774709d0f0a8798108c
+files=83 total_bytes=2222803 groups=root=14/396029B assets=4/32187B images=62/1327595B libs=2/458536B services=1/8456B
+cert matched=79 mismatch=0 cert_not_on_disk=["libs/arm64-orange/libbusiness_history.so","libs/arm64-orange/libjsapi_history.so"] disk_not_in_cert=["app_icon.png","libs/libbusiness_history_404547366.so","libs/libjsapi_history_404547366.so","manifest.json"]
+installed .so: libs/libbusiness_history_404547366.so 229248B sha256=25ff57172d6c5228c011c95ffc9fc1d7b6ec548fab6ae5fc9b7a6c3ece358048 ; libs/libjsapi_history_404547366.so 229288B sha256=45d7b385b58f4594558bb1b7f237805018953fa71abee207bcb54b015b936698
+
+[3] amr vs 安装树
+only in amr: ["libs/arm64-orange/libbusiness_history.so","libs/arm64-orange/libjsapi_history.so"]
+only in installed: ["libs/libbusiness_history_404547366.so","libs/libjsapi_history_404547366.so"]
+same-name files identical sha256=81 differing=0

@@ -1,0 +1,1 @@
+ls -la /uresource; find /uresource -maxdepth 2 -ls 2>&1 | head -20; echo '---'; ls -la /oem/secondary/etc/miniapp/jsapis/libjsapi_export.so /etc/miniapp/jsapis/libjsapi_export_core.so 2>&1

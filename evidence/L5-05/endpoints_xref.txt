@@ -1,0 +1,47 @@
+# server-side capstone xref scan (read-only); command: python3 xref_endpoints.py <amr>
+XD http://hardware-app-test2.youdao.com/
+   0x19780  YAppStoreControl::onPullAppDownloadAuthority+0xb4
+   0x19ad4  YAppStoreControl::getAppDownloadApply+0xbc
+   0x1a83c  YAppStoreControl::onControlCallbackRequest+0x50c
+   0x1b20c  YAppStoreControl::onRequestDownloadApply+0xc4
+XD https://hardware-app.youdao.com/
+   0x1978c  YAppStoreControl::onPullAppDownloadAuthority+0xc0
+   0x19ae0  YAppStoreControl::getAppDownloadApply+0xc8
+   0x1a844  YAppStoreControl::onControlCallbackRequest+0x514
+   0x1b214  YAppStoreControl::onRequestDownloadApply+0xcc
+XD https://dictpen-appstore.youdao.com/front/control_page_s
+   0x203c4  YAppStoreModule::getRequestCloudAppList+0x34c
+   0x20dac  YAppStoreModule::getApolloAppManageList+0x288
+XD APPSTORE
+   0x203d4  YAppStoreModule::getRequestCloudAppList+0x35c
+   0x20878  YAppStoreModule::onGetAppStoreCategoryList+0x208
+   0x20dbc  YAppStoreModule::getApolloAppManageList+0x298
+   0x21364  YAppStoreModule::onReportAppList+0x320
+   0x218d8  YAppStoreModule::onReportAppInstallFinished+0x110
+   0x25234  YAppStoreModule::getAppStoreCategoryAppList+0x8b8
+XD https://dictpen-appstore.inner.youdao.com/front/control_page_s
+   0x2040c  YAppStoreModule::getRequestCloudAppList+0x394
+   0x20df4  YAppStoreModule::getApolloAppManageList+0x2d0
+XD https://dictpen-appstore.youdao.com/
+   0x2085c  YAppStoreModule::onGetAppStoreCategoryList+0x1ec
+   0x21330  YAppStoreModule::onReportAppList+0x2ec
+   0x25218  YAppStoreModule::getAppStoreCategoryAppList+0x89c
+XD https://dictpen-appstore.inner.youdao.com/
+   0x208ac  YAppStoreModule::onGetAppStoreCategoryList+0x23c
+   0x2138c  YAppStoreModule::onReportAppList+0x348
+   0x25270  YAppStoreModule::getAppStoreCategoryAppList+0x8f4
+XD /front/install/add_install_s
+   0x21340  YAppStoreModule::onReportAppList+0x2fc
+   0x21398  YAppStoreModule::onReportAppList+0x354
+XD https://hardware-app.youdao.com
+   0x218a4  YAppStoreModule::onReportAppInstallFinished+0xdc
+XD http://hardware-app-test2.youdao.com
+   0x21900  YAppStoreModule::onReportAppInstallFinished+0x138
+XD /hardware/report/appInstall/callback
+   0x22e88  YDALAPI::YAppStoreModule+0x140
+XD /oem/secondary/etc/miniapp/resources/local_packages.json
+   0x265e0  YAppStoreModule::getAppPresetPath+0x104
+XD local_packages.json doesn't exist, please config.
+   0x2665c  YAppStoreModule::getAppPresetPath+0x180
+XD /oem/secondary/etc/miniapp/
+   0x269bc  YAppStoreModule::onResetApp+0x14c

@@ -1,0 +1,123 @@
+{
+  "bucket": "L2-07",
+  "title": "工厂测试调试模式",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "capture": {
+    "method": "静态：fw_dump/rootfs.tar（sha256 与 SHA256SUMS 一致）+ 服务器 rootfs_x（system_a erofs 解包）+ userdata.img（debugfs -n 只读）；运行态：本快照 L2-04/01_ps.txt 与 userdata.img 内 syslog；补充：分析时点 live 只读探针",
+    "note": "userdata.img 为 /dev/mmcblk0p11 ext4，file 报 needs journal recovery；只读用 debugfs -n，不写、不重放日志。"
+  },
+  "redaction": "SN 写作 MEB0…；sys_config.conf dev_sn 置 <redacted>；system_info.bin 仅结构摘要；factory_and_clear.log 仅统计摘要（用户路径不入库）；主机名/地址/本机绝对路径不入库。",
+  "evidence": [
+    {
+      "id": "E-3b047b0a08a7",
+      "sha256": "3b047b0a08a71906109c0ac925518f663e8c91fb9e51178c3703d5e937aef606",
+      "bytes": 31200,
+      "path": "evidence/L2-07/01_rootfs_scripts.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "rootfs 关键脚本原文 22 个（debug.cfg、rcS、S99_run_test_scripts、S99-auto-reboot、rockchip_test.sh、factory_and_clear/reset/clear、remount_diskpart、bt_pcba_test 等）+ S01systeminit debug.cfg 初始化片段 + system_power_off/system_sleep_wakeup 的 check_ota_status 摘录；每个文件附 sha256 并与 inventory 核对",
+      "command": "服务器 rootfs_x 只读取回（tar|base64），本地解包核对；见 scripts/collect_rootfs.sh"
+    },
+    {
+      "id": "E-156f201094bc",
+      "sha256": "156f201094bc933cd6dee23de882816f02e550c9040a004ec57afe4cca125445",
+      "bytes": 6842,
+      "path": "evidence/L2-07/02_rockchip_test_inventory.tsv",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "/rockchip-test 全部 57 个条目（path/type/bytes/mode/sha256），来自 inventory.json",
+      "command": "python evidence/L2-07/scripts/stats_inventory.py"
+    },
+    {
+      "id": "E-7061d60edc08",
+      "sha256": "7061d60edc08ba983ddea1046c2ad2a5c1d2c7a49d19138d85fadd5023d004ea",
+      "bytes": 4799,
+      "path": "evidence/L2-07/03_userdata_snapshot.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "userdata.img 只读抽取：/rockchip-test/power_lost_test.sh 原文、/cfg/debug.cfg、/cfg/sys_config.conf（dev_sn 脱敏）、bes2600_factory.txt 键名、ota_shm_data 大小/sha256/全零核算、/recovery/command、system_info.bin 结构摘要（SN 脱敏）",
+      "command": "服务器 debugfs -n -R ls/dump；见 scripts/collect_userdata.sh"
+    },
+    {
+      "id": "E-b28e65d12424",
+      "sha256": "b28e65d124241603824c12c39637a517fd9ce5777e391dabb5f1299b0d7a4318",
+      "bytes": 2511,
+      "path": "evidence/L2-07/04_live_probe.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "分析时点 live 只读探针（非 SNAP）：权限/大小/sha256、/userdata/rockchip-test 仅 1 文件、/userdisk/skip_re/skip_login.sh 原文、live ps、/userdisk/factory_and_clear.log 摘要（313 行/2 会话/0 次 factory_reset）、live ota_shm_data 前 64B 全零",
+      "command": "ssh <pen> 只读命令（ls/stat/cat/sha256sum/ps/wc/grep）"
+    },
+    {
+      "id": "E-f4f37a3179a9",
+      "sha256": "f4f37a3179a99c39dd6b61a97df8d76bbc3608104e13fdedf2c3db40a40215c3",
+      "bytes": 2271,
+      "path": "evidence/L2-07/05_runtime_evidence.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "SNAP ps 摘录（L2-04/01_ps.txt：ubusd 24:37 vs mitm_watchdog/sshd/mitm_server 24:32）、userdata syslog 中 bes2600_factory 解析行、无套件结果日志说明",
+      "command": "见 07_reproduction.txt"
+    },
+    {
+      "id": "E-4848c1809c23",
+      "sha256": "4848c1809c233be8f66abd43e606dc5c85f058b993e6030ca75e8bf100000445",
+      "bytes": 2874,
+      "path": "evidence/L2-07/06_test_binaries.tsv",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "测试/相关二进制 19 行：path/bytes/mode/sha256/format/引用关系（rknn_common_test、ts_test、ota_hal_test、mpi_*、stressapptest、memtester、ota_mgr 等）",
+      "command": "inventory.json + 服务器 file/readelf/objdump/strings"
+    },
+    {
+      "id": "E-17e41ebff35f",
+      "sha256": "17e41ebff35f4a0b8734fd94663e0e08071d80bbfbe6f335f0afadad9e7772d5",
+      "bytes": 2330,
+      "path": "evidence/L2-07/07_reproduction.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "复现命令、核算（57 文件/50 sh/8,965,462 B/2 rknn 8,822,828 B/15 菜单项）、依赖缺失与工具限制说明",
+      "command": ""
+    },
+    {
+      "id": "E-389821a00bac",
+      "sha256": "389821a00bacbe68f803b0f9d08bacfe1592a3c11c8e8bcb18295c100ee58e45",
+      "bytes": 976,
+      "path": "evidence/L2-07/scripts/collect_rootfs.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "服务器端只读 rootfs_x 取文件脚本（tar|base64 输出）",
+      "command": ""
+    },
+    {
+      "id": "E-4d2a7c0bd30d",
+      "sha256": "4d2a7c0bd30d2ae02bea9948725e880b1a26bd818b5f5d28b68b4465c130cb9d",
+      "bytes": 1334,
+      "path": "evidence/L2-07/scripts/collect_userdata.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "服务器端只读 debugfs 抽取脚本（-n 不重放日志；仅在 /tmp 落盘）",
+      "command": ""
+    },
+    {
+      "id": "E-3e1fb33cf3bb",
+      "sha256": "3e1fb33cf3bbb8f60a332ba0754aa60fea7cb95119d196401045882920a046fd",
+      "bytes": 1386,
+      "path": "evidence/L2-07/scripts/redaction_check.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "L2-07 卡与证据脱敏扫描",
+      "command": ""
+    },
+    {
+      "id": "E-274169b08a9a",
+      "sha256": "274169b08a9aa6be3842c4e2dfdaa9677012a91e94ba7c938fe8fddb5d7fa559",
+      "bytes": 1244,
+      "path": "evidence/L2-07/scripts/stats_inventory.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "inventory.json 统计 /rockchip-test 条目与关键哈希（cwd=项目根）",
+      "command": ""
+    }
+  ]
+}

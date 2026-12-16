@@ -1,0 +1,57 @@
+=== fw_dump/meta/cmdline.txt ===
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+=== fw_dump/meta/version.txt ===
+Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+
+=== fw_dump/meta/uname.txt ===
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+
+=== fw_dump/meta/devices.txt ===
+ 13 input
+249 watchdog
+250 iio
+252 rtc
+179 mmc
+
+=== fw_dump/meta/modules.txt ===
+rk_vcodec 110592 0 - Live 0xffffffc000958000
+rfkill_rk 28672 1 bes2600, Live 0xffffffc0006aa000
+rfkill 20480 5 bluetooth,cfg80211,rfkill_rk, Live 0xffffffc00069f000
+
+=== fw_dump/meta/mounts.txt ===
+/dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=442032k,nr_inodes=110508,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /dev/shm type tmpfs (rw,relatime,mode=777)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p9 on /etc/asound.conf type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)
+
+=== fw_dump/meta/initd_ls.txt ===
+-rwxr-xr-x  1 root root 20590 Apr 22  2026 S01systeminit
+-rwxr-xr-x  1 root root   284 Apr 22  2026 S22-app-launcher
+-rwxr-xr-x  1 root root  1683 Apr 22  2026 S50launcher
+-rwxr-xr-x  1 root root   546 Apr 22  2026 S99-auto-reboot
+-rwxr-xr-x  1 root root  5585 Apr 22  2026 S99input-event-daemon
+
+=== fw_dump/meta/device_tree_ls.txt ===
+charge-animation
+i2c@ff200000
+power-management@ff258000
+rk817-sound
+rockchip-suspend
+thermal-zones
+tsadc@ffa70000
+watchdog@ffa60000

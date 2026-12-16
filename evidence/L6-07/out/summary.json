@@ -1,0 +1,808 @@
+{
+ "snapshot": "SNAP-2026-12-15",
+ "probe_time_device": "2026-12-16T08:42:48+0800",
+ "probe_method": "device read-only: ls -lan; sha256sum *; od -An -v -tx1 -N256 each file",
+ "counts": {
+  "total_entries": 117,
+  "dat_total": 100,
+  "dat_patch": 35,
+  "dat_full": 65,
+  "verify": 6,
+  "numeric": 6,
+  "other": 5
+ },
+ "bytes": {
+  "total_file_bytes": 1928240634,
+  "dat_total": 1906955549,
+  "dat_patch": 875881,
+  "dat_full": 1906079668,
+  "verify": 60,
+  "numeric": 14839414,
+  "other": 6445611
+ },
+ "dat_header_constants": {
+  "magic": {
+   "4100": 100
+  },
+  "const_c": {
+   "0x4000000000000060": 100
+  },
+  "const_e": {
+   "51200": 100
+  },
+  "cfg_len": {
+   "51": 34,
+   "53": 22,
+   "52": 18,
+   "54": 20,
+   "55": 6
+  }
+ },
+ "dat_ids": {
+  "distinct": 100,
+  "min": 6000,
+  "max": 6413
+ },
+ "D_stats": {
+  "sum": 10635946,
+  "full": {
+   "min": 1,
+   "max": 3271361,
+   "sum": 10630860
+  },
+  "patch": {
+   "min": 2,
+   "max": 2983,
+   "sum": 5086
+  }
+ },
+ "index1Size_stats": {
+  "distinct": 67,
+  "min": 51,
+  "max": 419881,
+  "patch_values": {
+   "51": 30,
+   "157": 1,
+   "103": 1,
+   "612": 1,
+   "369": 1,
+   "78": 1
+  }
+ },
+ "cfg_ms_range": {
+  "min": 1655189070790,
+  "min_utc": "2022-06-14T06:44:30Z",
+  "max": 1788175274796,
+  "max_utc": "2026-08-31T11:21:14Z"
+ },
+ "verify_timestamps": [
+  {
+   "file": "10906181943410258697.verify",
+   "digits": "1722335410",
+   "utc": "2024-07-30T10:30:10Z"
+  },
+  {
+   "file": "12232230062601395832.verify",
+   "digits": "1771914247",
+   "utc": "2026-02-24T06:24:07Z"
+  },
+  {
+   "file": "15421957452362630538.verify",
+   "digits": "1722335410",
+   "utc": "2024-07-30T10:30:10Z"
+  },
+  {
+   "file": "16641998806446103422.verify",
+   "digits": "1722335410",
+   "utc": "2024-07-30T10:30:10Z"
+  },
+  {
+   "file": "2206713416768428879.verify",
+   "digits": "1722335410",
+   "utc": "2024-07-30T10:30:10Z"
+  },
+  {
+   "file": "3470207515229934628.verify",
+   "digits": "1722335410",
+   "utc": "2024-07-30T10:30:10Z"
+  }
+ ],
+ "numeric_files": [
+  {
+   "name": "10906181943410258697",
+   "bytes": 12967115,
+   "mtime": "Feb 24 2026",
+   "sha256": "19b36a8139809ac184997b392dfac7d6a96caa97c38402a7e644f2157e3915e3"
+  },
+  {
+   "name": "12232230062601395832",
+   "bytes": 3780,
+   "mtime": "Feb 24 2026",
+   "sha256": "10a7e075268c9de840267ca6ff5bd7964383433e19618afab30d0305403e0abd"
+  },
+  {
+   "name": "15421957452362630538",
+   "bytes": 749,
+   "mtime": "Feb 24 2026",
+   "sha256": "b8f7d63040380a75a99e8115085432daa0b97e33a1561a1827ad9f046be3d5cc"
+  },
+  {
+   "name": "16641998806446103422",
+   "bytes": 1698031,
+   "mtime": "Feb 24 2026",
+   "sha256": "fd590ef30f36d34e7522dc66aeeb8e966aadbe61214915cb041f096fd16537db"
+  },
+  {
+   "name": "2206713416768428879",
+   "bytes": 168978,
+   "mtime": "Feb 24 2026",
+   "sha256": "df0bee788e05291e715186dda6643a897b7ac67b771cef70b765666163d3b0f7"
+  },
+  {
+   "name": "3470207515229934628",
+   "bytes": 761,
+   "mtime": "Feb 24 2026",
+   "sha256": "2bc6362330604ecd6679f6b494662467a956e619a4097004004c4db112014bb1"
+  }
+ ],
+ "other_files": [
+  {
+   "name": "IrregularWords",
+   "bytes": 8908,
+   "mtime": "Jul 30 2024",
+   "sha256": "a84c063885024b56b79a7f671544c9d0c5b171f55ec8e5e268c8769885c6df78"
+  },
+  {
+   "name": "patch.bin",
+   "bytes": 3854013,
+   "mtime": "Feb 24 2026",
+   "sha256": "5a49c997f6af2b6b0ba1fe077f60c943865dad96af0989343569d80a553b783a"
+  },
+  {
+   "name": "patchV2.bin",
+   "bytes": 2001653,
+   "mtime": "May 6 2026",
+   "sha256": "798c8012b098a804b620801f82b4abab9eee75764a56e48db518d7436747876c"
+  },
+  {
+   "name": "tts.bin",
+   "bytes": 127,
+   "mtime": "Jul 30 2024",
+   "sha256": "7596083ad56320e07acb302c97a6ff3a82c6e5aa48bb1d105130300610b0f811"
+  },
+  {
+   "name": "word-frequency.txt",
+   "bytes": 580910,
+   "mtime": "Jul 30 2024",
+   "sha256": "f285a07b559a8cd9ef56e8332b279c859a049422a6ee3c05c8444632e26a1ea8"
+  }
+ ],
+ "sha_distinct": {
+  "dat": 100,
+  "verify": 2
+ },
+ "patch_names": [
+  "dictpen-ancientwordV2-patchV2.dat",
+  "dictpen-authority-sentsV2-patchV2.dat",
+  "dictpen-blng-sentence-mutiV2-patchV2.dat",
+  "dictpen-blng-sentenceV2-patchV2.dat",
+  "dictpen-charV2-patchV2.dat",
+  "dictpen-cj-dictV2-patchV2.dat",
+  "dictpen-collins-primaryV2-patchV2.dat",
+  "dictpen-common-strokesV2-patchV2.dat",
+  "dictpen-dict-ceV2-patchV2.dat",
+  "dictpen-dict-ec-secondV2-patchV2.dat",
+  "dictpen-dict-ecV2-patchV2.dat",
+  "dictpen-greV2-patchV2.dat",
+  "dictpen-idiomV2-patchV2.dat",
+  "dictpen-ieltsV2-patchV2.dat",
+  "dictpen-jc-dictV2-patchV2.dat",
+  "dictpen-jc-mapV2-patchV2.dat",
+  "dictpen-kid-ec-newV2-patchV2.dat",
+  "dictpen-longchaockV2-patchV2.dat",
+  "dictpen-longchaokcV2-patchV2.dat",
+  "dictpen-multiPhoneV2-patchV2.dat",
+  "dictpen-not-common-strokes1V2-patchV2.dat",
+  "dictpen-not-common-strokes2V2-patchV2.dat",
+  "dictpen-oxfordAdvance-nineV2-patchV2.dat",
+  "dictpen-oxfordAdvance-tenV2-patchV2.dat",
+  "dictpen-phoneme-guideV2-patchV2.dat",
+  "dictpen-phoneticV2-patchV2.dat",
+  "dictpen-pinyin-word-dictV2-patchV2.dat",
+  "dictpen-poem-authorV2-patchV2.dat",
+  "dictpen-poem-dataV2-patchV2.dat",
+  "dictpen-poem-sentenceV2-patchV2.dat",
+  "dictpen-satV2-patchV2.dat",
+  "dictpen-ssatV2-patchV2.dat",
+  "dictpen-toeflV2-patchV2.dat",
+  "dictpen-wordV2-patchV2.dat",
+  "dictpen-wuguanghuadictV2-patchV2.dat"
+ ],
+ "entries": [
+  [
+   "10906181943410258697",
+   12967115,
+   "19b36a8139809ac184997b392dfac7d6a96caa97c38402a7e644f2157e3915e3"
+  ],
+  [
+   "10906181943410258697.verify",
+   10,
+   "ab8fa3416094550846e32ca3c19ca21ac4035dd6e156aab29b2b8ed0b036f8d9"
+  ],
+  [
+   "12232230062601395832",
+   3780,
+   "10a7e075268c9de840267ca6ff5bd7964383433e19618afab30d0305403e0abd"
+  ],
+  [
+   "12232230062601395832.verify",
+   10,
+   "f10101182583494b12ffd2822d2a3a6e71fa5468dc57ecc10cfd8861782d5332"
+  ],
+  [
+   "15421957452362630538",
+   749,
+   "b8f7d63040380a75a99e8115085432daa0b97e33a1561a1827ad9f046be3d5cc"
+  ],
+  [
+   "15421957452362630538.verify",
+   10,
+   "ab8fa3416094550846e32ca3c19ca21ac4035dd6e156aab29b2b8ed0b036f8d9"
+  ],
+  [
+   "16641998806446103422",
+   1698031,
+   "fd590ef30f36d34e7522dc66aeeb8e966aadbe61214915cb041f096fd16537db"
+  ],
+  [
+   "16641998806446103422.verify",
+   10,
+   "ab8fa3416094550846e32ca3c19ca21ac4035dd6e156aab29b2b8ed0b036f8d9"
+  ],
+  [
+   "2206713416768428879",
+   168978,
+   "df0bee788e05291e715186dda6643a897b7ac67b771cef70b765666163d3b0f7"
+  ],
+  [
+   "2206713416768428879.verify",
+   10,
+   "ab8fa3416094550846e32ca3c19ca21ac4035dd6e156aab29b2b8ed0b036f8d9"
+  ],
+  [
+   "3470207515229934628",
+   761,
+   "2bc6362330604ecd6679f6b494662467a956e619a4097004004c4db112014bb1"
+  ],
+  [
+   "3470207515229934628.verify",
+   10,
+   "ab8fa3416094550846e32ca3c19ca21ac4035dd6e156aab29b2b8ed0b036f8d9"
+  ],
+  [
+   "IrregularWords",
+   8908,
+   "a84c063885024b56b79a7f671544c9d0c5b171f55ec8e5e268c8769885c6df78"
+  ],
+  [
+   "dictpen-ancientwordV2-patchV2.dat",
+   241,
+   "e2f8b176b410e8e39952cb764b12cb2176bacb7e8ae9c8c883cabe8f448d012b"
+  ],
+  [
+   "dictpen-ancientwordV2.dat",
+   2653396,
+   "6518112d627623d86d18894fb97fcdfbb00fe31209b143d8aecbbdb6ca9e3e92"
+  ],
+  [
+   "dictpen-authority-sentsV2-patchV2.dat",
+   257,
+   "ec8691ba80d8aca7ed9fcc69983a1e168415cac9ceb15bd500ec69ddb496b588"
+  ],
+  [
+   "dictpen-authority-sentsV2.dat",
+   5460253,
+   "7012a20b25967a46cb5a35368ce76db47288fd6bd812500c0ca23678db0680d2"
+  ],
+  [
+   "dictpen-biology-knowledge-dictV2.dat",
+   301415,
+   "768910fc012a4bacb1d6aa6fa32a615682499d3e1ba138b229bf23e8c110f783"
+  ],
+  [
+   "dictpen-biology-knowledge-pic-dictV2.dat",
+   80883319,
+   "44782f79da1856d2837e50efe80f35add046fc6dbc5bf60622faa853344dd18a"
+  ],
+  [
+   "dictpen-blng-sentence-muti-dictV2.dat",
+   98054245,
+   "6a2feefce86c5527564cbff246340a516c056e38ebb399545946df4ba2e98d2f"
+  ],
+  [
+   "dictpen-blng-sentence-mutiV2-patchV2.dat",
+   325,
+   "ad98065b52910409dd8a635ed3156bf0c3abc9dba3c856d56cdd66c7633c4698"
+  ],
+  [
+   "dictpen-blng-sentenceV2-patchV2.dat",
+   100809,
+   "f0d7da1971c1090ca5f0e4a0e5377008e94916286fd0a8c75acdf62d633801fd"
+  ],
+  [
+   "dictpen-blng-sentenceV2.dat",
+   168989416,
+   "0886f37ea69079caad34e2e771d7b1a8884d80ce9ea6a13a1fd265918be333c4"
+  ],
+  [
+   "dictpen-charV2-patchV2.dat",
+   1772,
+   "7e3edf16e6899ac7cceaf70c0d6235214bb0a4c15e2cf5dd068b4158377de007"
+  ],
+  [
+   "dictpen-charV2.dat",
+   2657196,
+   "e04db0a516cdf0545322637777ff526273274d35d2a8b5416e630ce70023ef81"
+  ],
+  [
+   "dictpen-chemistry-knowledge-dictV2.dat",
+   308961,
+   "c43d211cc901d0be9628f7e382230a952e909b5184c0f41954a43ecb1818f319"
+  ],
+  [
+   "dictpen-chemistry-knowledge-pic-dictV2.dat",
+   22587664,
+   "431893efcbcb16a8933d085279323e3bc7ac2a05cc83ecf173ceace15b945b10"
+  ],
+  [
+   "dictpen-chinese-knowledge-dictV2.dat",
+   491273,
+   "bac5a3cd4e82b10afdf2b07bede3c6a4ba58cbfd15fa14cb3a79b8934f92d452"
+  ],
+  [
+   "dictpen-chinese-knowledge-pic-dictV2.dat",
+   527115,
+   "665d68ecb36477cf565020f74d765e9239777117907aec5fbaaed6f46e5a650b"
+  ],
+  [
+   "dictpen-cj-dictV2-patchV2.dat",
+   235,
+   "4e3a82f9070e26ee58f8bd60b127a78f562e63e7ddd4a7b79dfd6813ced989e0"
+  ],
+  [
+   "dictpen-cj-dictV2.dat",
+   13294211,
+   "50ba2885fe1835e94652dd1c0105ceb72c6a6a7bb88056dce4d3386e25ec72d0"
+  ],
+  [
+   "dictpen-collins-primaryV2-patchV2.dat",
+   251,
+   "2c7ef6f9ec4cfbae0492594f1db4a6d241ffbe41dc6af69917f0ecd101fea19c"
+  ],
+  [
+   "dictpen-collins-primaryV2.dat",
+   1781234,
+   "a49e739e19a994f35d7932625038e4cc9044469c0641a8be69700137cb58f5f8"
+  ],
+  [
+   "dictpen-common-strokesV2-patchV2.dat",
+   176052,
+   "94880af64535bc4dc6eff3b7ede2ebae99544aee06fb9e880bf366dfba436dcd"
+  ],
+  [
+   "dictpen-common-strokesV2.dat",
+   149338006,
+   "3b73ba2798af8282c7866ea52abf6a9bda3e6a2db347540db95f6ed9f5531059"
+  ],
+  [
+   "dictpen-dict-ceV2-patchV2.dat",
+   6542,
+   "897bc744b0033a7888d5dfce2d0843cb892eb1b5920cc325021c8198b20603fa"
+  ],
+  [
+   "dictpen-dict-ceV2.dat",
+   64318967,
+   "a39b5cda9e4a0a399eac6e93bad969a09f490033aa2539f81e68de9de41443a7"
+  ],
+  [
+   "dictpen-dict-ec-secondV2-patchV2.dat",
+   1693,
+   "e936e56c6f6c21b9377685dd843b825c6b726d220a6281e34abbdf7f6f36aa15"
+  ],
+  [
+   "dictpen-dict-ec-secondV2.dat",
+   17601572,
+   "26625450fac4bd74ee3fdf68d76fc8b07a74404250d7a29229721dfb7b2b00d5"
+  ],
+  [
+   "dictpen-dict-ecV2-patchV2.dat",
+   310610,
+   "f668f80e9c2e72e5edb0a12b720c0ce1aab3eab1a4f8638bf620a57e1d8cefcd"
+  ],
+  [
+   "dictpen-dict-ecV2.dat",
+   158202007,
+   "1721dbd9b8865360c19360590b65e6e13c26a78c5990f7686629d0633000923b"
+  ],
+  [
+   "dictpen-english-gaokao-sound-dictV2.dat",
+   817304,
+   "fb99d2a8708b5e393fb8750d81131e417493365a188c9ba246b2cfc9f030cca8"
+  ],
+  [
+   "dictpen-english-word-mnemonic-dictV2.dat",
+   59334,
+   "7f43e69055c71e9120121f696c25dfecc927b1cbfa2321659b4e0f8c9330f563"
+  ],
+  [
+   "dictpen-english-word-mnemonic-pic-dictV2.dat",
+   419218,
+   "fca5d2c773a6d49b7561df7a791e37df35ff74f3871cbff12979dda40e501502"
+  ],
+  [
+   "dictpen-geography-knowledge-dictV2.dat",
+   500258,
+   "6971d61c424d637722c8dc0593bbc8c6ee194393d0d26108ced1001469f8ee35"
+  ],
+  [
+   "dictpen-geography-knowledge-pic-dictV2.dat",
+   16356273,
+   "c0aeae35b9dabf30e62492fb5ca43c46c9fecb02437b78c3d08d8d576bb05de2"
+  ],
+  [
+   "dictpen-greV2-patchV2.dat",
+   1323,
+   "ba09939a7f9a2d4abdd26890a2b10a857722621bb5b76a0979e413926833adce"
+  ],
+  [
+   "dictpen-greV2.dat",
+   1885382,
+   "765caf71e34e3c24f2680aa8cb34cea2f82f96bd05fea3b5e98d4e044102baee"
+  ],
+  [
+   "dictpen-gushiwenapp-dictV2.dat",
+   3495345,
+   "d337a4c98a3b416b01d87f6dea7e0f195b0039478cc41357865fc0ed5cc6484c"
+  ],
+  [
+   "dictpen-gushiwenlist-dictV2.dat",
+   34301,
+   "ee5e8d9b4217d2cd59f30b508f9804695722051e4e7d50d7ddd88d52a8f69115"
+  ],
+  [
+   "dictpen-history-knowledge-dictV2.dat",
+   942792,
+   "e96b713fb33d4aec10fe1b0629aadbb188a257012d63024ae67d067f1ad1170e"
+  ],
+  [
+   "dictpen-history-knowledge-pic-dictV2.dat",
+   240,
+   "1d314770cb4f2fb37332dbb4e96a437e2e6e3fb9460828b3bf99f7021061b753"
+  ],
+  [
+   "dictpen-idJunior-finalV2.dat",
+   3285857,
+   "c35db45f4e851e03f23617baa0f596b50a5ca43b812d77f4ffc57cd52b1e539f"
+  ],
+  [
+   "dictpen-idSenior-finalV2.dat",
+   3652701,
+   "33a3165f3d1e810f22c6a576b4d9bb028f0d7a8ce945bde93fb46076a3ab4cd1"
+  ],
+  [
+   "dictpen-idiomV2-patchV2.dat",
+   1452,
+   "b4cb3c6615f177c78c7b113a3573bfbc1bd906c2b521e19626852641be8e4c66"
+  ],
+  [
+   "dictpen-idiomV2.dat",
+   9071036,
+   "0b0f0806b3da0c82d9b54f8b83612323a98e8a85c60d6e565439a0215a28812a"
+  ],
+  [
+   "dictpen-ieltsV2-patchV2.dat",
+   241,
+   "7fc1f9a26d4e6508b01fa2eaa247dc77828374fe7a649eae6a6e5c5273198762"
+  ],
+  [
+   "dictpen-ieltsV2.dat",
+   1161222,
+   "c3194485c5eefda965649e6c5dba1da579d834b46d0bcbdf90cc4368484f19a1"
+  ],
+  [
+   "dictpen-jc-dictV2-patchV2.dat",
+   235,
+   "6eb2c48d358cf5222e48424d8673462e65ff9db8edc2665b3d5333387a6ea8a8"
+  ],
+  [
+   "dictpen-jc-dictV2.dat",
+   113990051,
+   "55625f4e2da2e8b25978db6eb9014f85ca68b8e9debad2999af90a00ab0d9cb6"
+  ],
+  [
+   "dictpen-jc-mapV2-patchV2.dat",
+   235,
+   "931926ad3505cd7a0258df6a05fea4b7dbc28cb286fbe8e989a023aaadf30f45"
+  ],
+  [
+   "dictpen-jc-mapV2.dat",
+   4134988,
+   "dbe4f497dfeb80f076195d97e33dcf9b031f53aea3596d5a45c65677a7cd5bfc"
+  ],
+  [
+   "dictpen-kid-ec-newV2-patchV2.dat",
+   1181,
+   "88586daa48003e62e7e25635b42638579e2b380e1bf95995f97181c15c954a61"
+  ],
+  [
+   "dictpen-kid-ec-newV2.dat",
+   4627360,
+   "429cc564e2d8ff987898dca1c9e81fa6893f539a2c03c02f28a848439c5ead0f"
+  ],
+  [
+   "dictpen-kid-english-pic-dictV2.dat",
+   47394797,
+   "cb28ba4aedc7bd4e3c971f5d52fbefee84034cfcd29208fe6fe57f452262ae6c"
+  ],
+  [
+   "dictpen-kid-pinyin-pic-dictV2.dat",
+   9075962,
+   "6f3ea23c224fc6b586c2f9768bfd78e7d3ce83e15598fb0db741153bcd605599"
+  ],
+  [
+   "dictpen-kid-pinyin-voiceV2.dat",
+   169872464,
+   "d932d0b5802f8f5e2eb0cbc22215822da766a2c98b3a9a247194a10425f75f23"
+  ],
+  [
+   "dictpen-longchaockV2-patchV2.dat",
+   244,
+   "a67a799af3d3936c848994dd22386b069bee94cb10ff948372f4466baca8e669"
+  ],
+  [
+   "dictpen-longchaockV2.dat",
+   11261606,
+   "69771f9af4062dc642c5d6072fc1412639bacfdb4b98d7499bedab122348177f"
+  ],
+  [
+   "dictpen-longchaokcV2-patchV2.dat",
+   244,
+   "779a9201973f9e91c713d96e3f06ff94bf5887c4f67a5eb0cd7ff2a38039240e"
+  ],
+  [
+   "dictpen-longchaokcV2.dat",
+   9333703,
+   "e00bf07b3d10b0ac7ae5802b0de71fd265d88e5f99c37210ffb1e9acc303b822"
+  ],
+  [
+   "dictpen-math-dictV2.dat",
+   160398,
+   "e9fb42bfd0e986b398e947bc915ca899d94790f5d891799b4582e45529e24422"
+  ],
+  [
+   "dictpen-math-pic-dictV2.dat",
+   17459535,
+   "878e862fb693da138e9fab1df1162a859fd8c57e0ef4e20099bc7fdf917cdf67"
+  ],
+  [
+   "dictpen-multiPhoneV2-patchV2.dat",
+   2598,
+   "b0de8f8f91b73467ba1928f17e82bfcfdbacd1aeb9b3b88b378559f3ba24da57"
+  ],
+  [
+   "dictpen-multiPhoneV2.dat",
+   207899,
+   "010d01a01f7c3dc782d64ed19f26f6a1f68ec422e1ed1320990e7117ab23dde9"
+  ],
+  [
+   "dictpen-not-common-strokes1V2-patchV2.dat",
+   251,
+   "4953f0d887ed49a2b3348e2a0aae1468f66eca75775a1578e39e47578b9b87e6"
+  ],
+  [
+   "dictpen-not-common-strokes1V2.dat",
+   200308250,
+   "ad52decc8d9ff4c8277d84ec52eb64532db5435c6661bb92ccd57ee3a93ed23e"
+  ],
+  [
+   "dictpen-not-common-strokes2V2-patchV2.dat",
+   252,
+   "a294a257224be2f5444297c6e76163341394e575b21fd74bdef1bff480460d5e"
+  ],
+  [
+   "dictpen-not-common-strokes2V2.dat",
+   256945254,
+   "d3b8c905a7d9a9e8e556d986a2ed6af597d47731e1c4567a70fd5789c37c2225"
+  ],
+  [
+   "dictpen-oxfordAdvance-nineV2-patchV2.dat",
+   1513,
+   "e3083037c2c80d3d79bfd493aaf617b5e678b3f7e38cc6407c164c0295a009dc"
+  ],
+  [
+   "dictpen-oxfordAdvance-nineV2.dat",
+   30550248,
+   "784d0c84b830d02901ab29012fd02ff3ed0dcac0cd73cdf99b08e14513bbc952"
+  ],
+  [
+   "dictpen-oxfordAdvance-tenV2-patchV2.dat",
+   315,
+   "22ab4206b426e347d8f7811b8d21c23f298430a006ef4eea3cc55d935f281dac"
+  ],
+  [
+   "dictpen-oxfordAdvance-tenV2.dat",
+   27603789,
+   "391d60212919b13d335271e79a6d0015f065d77044eff88c5a0364d402e1078c"
+  ],
+  [
+   "dictpen-phoneme-guideV2-patchV2.dat",
+   242,
+   "3bb5faaec0c77ff94a109848c0ddbc785db39a6758a2749ad2c93cfce569d9db"
+  ],
+  [
+   "dictpen-phoneme-guideV2.dat",
+   2741,
+   "003587e265a42ac4121b054472692e8b68e508509888435c12c869a3e612c170"
+  ],
+  [
+   "dictpen-phoneticV2-patchV2.dat",
+   242,
+   "71fabc25f3eb7b4c681e8e8f7bba69bb8e841006013b59fb4c6fe4e8b7e59604"
+  ],
+  [
+   "dictpen-phoneticV2.dat",
+   4095979,
+   "ee55b4a3a224e97b3dc7bc64616cd03b662de7c94e5e76d14e600394720315ba"
+  ],
+  [
+   "dictpen-physics-knowledge-dictV2.dat",
+   392557,
+   "7c1f2d5c8a16950fab0c40c6cedf0bf610bafde9931ed8d8ff142cb6fedef718"
+  ],
+  [
+   "dictpen-physics-knowledge-pic-dictV2.dat",
+   44839669,
+   "8feac7799f7fe98b4204ea1b100b8e3c8f6eb07fe690cbfa532df1b4304b6dee"
+  ],
+  [
+   "dictpen-pinyin-word-dictV2-patchV2.dat",
+   308,
+   "e61d52036e029c9d1b029d42e2145029ddf7c108ed97036e62a28ff4fb33cdac"
+  ],
+  [
+   "dictpen-pinyin-word-dictV2.dat",
+   802222,
+   "7c00eb58df12c64259ba74c52dcc3ec99fe24ec22d76f8ff41dc7e99300250c5"
+  ],
+  [
+   "dictpen-poem-authorV2-patchV2.dat",
+   251,
+   "96104aa9c51868153b09dcccc7e4d84fc6f26c42dc745c47dfd3375e283fde1f"
+  ],
+  [
+   "dictpen-poem-authorV2.dat",
+   1045056,
+   "f5c7d5cceaaa9f597a830940cfdef9b63f142e1f44f51b866bbb7ec83c7e669e"
+  ],
+  [
+   "dictpen-poem-dataV2-patchV2.dat",
+   235385,
+   "daa9ef2af70b773d9eca5878037dbc55b61d35d4ae345bcdacbd9e8363e4ec7d"
+  ],
+  [
+   "dictpen-poem-dataV2.dat",
+   62697914,
+   "aa3351451dc1b29765c7f21740232be6f4b325c8ab089615aae4f297ec590d93"
+  ],
+  [
+   "dictpen-poem-sentenceV2-patchV2.dat",
+   251,
+   "ecd6b32f3eb4f723506167330003a0264b5a15049e3b2b9c7096d228f3ae5b37"
+  ],
+  [
+   "dictpen-poem-sentenceV2.dat",
+   3593495,
+   "a32c04ce90eaedf255839ae81a04d73e1c8de190223bc1ef0ae4fe3fed54f161"
+  ],
+  [
+   "dictpen-politics-knowledge-dictV2.dat",
+   332024,
+   "900a88ed7f4d13373c196f678720b483634180c89114907159cfb7f55574ee50"
+  ],
+  [
+   "dictpen-politics-knowledge-pic-dictV2.dat",
+   240,
+   "e12ffd8351079af0079ce7d8550a74b8ad9ad46ed3ce6ec18f7e6d041ef8b394"
+  ],
+  [
+   "dictpen-satV2-patchV2.dat",
+   923,
+   "7aa0807b83cbb947ccf68a117528001b5558dc9c2cd00a7ee9ef9a06d0fd2470"
+  ],
+  [
+   "dictpen-satV2.dat",
+   1342106,
+   "c8d931dc7f1e1fd79a3b3571c7d999c2c875212bcbb42326d0ac85406fdfbd1d"
+  ],
+  [
+   "dictpen-spellV2.dat",
+   149995,
+   "88f6974cb6a1abebc5e7e3de490fcbeb574fe5dafdb4169e2105b0ce07ccbf19"
+  ],
+  [
+   "dictpen-ssatV2-patchV2.dat",
+   239,
+   "841c224d45ee509cbb5eea6f4bf1e0240d9ff5f92230b22c08a27da1c6aa2997"
+  ],
+  [
+   "dictpen-ssatV2.dat",
+   1155851,
+   "0ecdeb64d426f82a550a331a5970a18d373fb0a6dd0d8626f18326562ed24d4b"
+  ],
+  [
+   "dictpen-svg-strokesV2.dat",
+   13164739,
+   "46a7b4e147adb3809115e06a6b5a61d6b00cfb908a8423bc2b67be76300d815c"
+  ],
+  [
+   "dictpen-toeflV2-patchV2.dat",
+   923,
+   "8880d80ee87b919f928792c0edce05830c52f0cea3e9adfaa90084426e3df8ef"
+  ],
+  [
+   "dictpen-toeflV2.dat",
+   1397406,
+   "42ac00d6bd3a4905f95bcc5cec69d1f26f1fe4f94cba7473383aa270599b1fe6"
+  ],
+  [
+   "dictpen-universal-search-dictV2.dat",
+   595878,
+   "6b168e84d7f810215da079867de510138fd4e584d48f8aa5640e86b1d1febb39"
+  ],
+  [
+   "dictpen-variant-wordV2.dat",
+   413484,
+   "9aad574f99da7f118cd3dc637749b8bddf94c0fdf7cc7e8605f69e541340cd14"
+  ],
+  [
+   "dictpen-wordV2-patchV2.dat",
+   23272,
+   "ff59e523730cd60eec2ef4c635c38e541160486019dc24c04856f2902d264bf0"
+  ],
+  [
+   "dictpen-wordV2.dat",
+   19981074,
+   "c3ba65c37377ac71884bd5a222a5716a9da3d8e8241e6ac04ede737febcc7383"
+  ],
+  [
+   "dictpen-wuguanghuadictV2-patchV2.dat",
+   4974,
+   "187b815528a6b839055a93bad60bb3434f7276f2583dea1d358f999953fd535a"
+  ],
+  [
+   "dictpen-wuguanghuadictV2.dat",
+   18019421,
+   "385b7321d702a42bfebc5b86cd32da3ce12ef3634e074a61cd9bebc5d5d335d3"
+  ],
+  [
+   "patch.bin",
+   3854013,
+   "5a49c997f6af2b6b0ba1fe077f60c943865dad96af0989343569d80a553b783a"
+  ],
+  [
+   "patchV2.bin",
+   2001653,
+   "798c8012b098a804b620801f82b4abab9eee75764a56e48db518d7436747876c"
+  ],
+  [
+   "tts.bin",
+   127,
+   "7596083ad56320e07acb302c97a6ff3a82c6e5aa48bb1d105130300610b0f811"
+  ],
+  [
+   "word-frequency.txt",
+   580910,
+   "f285a07b559a8cd9ef56e8332b279c859a049422a6ee3c05c8444632e26a1ea8"
+  ]
+ ]
+}

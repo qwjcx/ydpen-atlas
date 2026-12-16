@@ -1,0 +1,56 @@
+## 03_headers (SNAP-2026-12-15, relative to oem/YoudaoDictPen/output/nmt/)
+
+=== transformer_c2e/model.cfg size 341 sha256 555e58a823191c5226d00cdeba3797f0e236abd8ac27c8b41f60dbe896f8d86c
+first64_hex 6d 6f 64 65 6c 2d 70 61 74 68 3d 6d 6f 64 65 6c 2d 31 34 30 30 30 30 2d 71 73 68 36 34 0a 73 72 63 2d 76 6f 63 61 62 3d 65 6e 2e 76 6f 63 61 62 0a 74 67 74 2d 76 6f 63 61 62 3d 65 6e 2e 76 6f
+first64_ascii model-path=model-140000-qsh64.src-vocab=en.vocab.tgt-vocab=en.vo
+
+=== transformer_c2e/checklist size 1307 sha256 36ad937f276e8b878c7c4b349074e85e3f737789a6e1eaed839c985c2292f16a
+first64_hex 30 30 39 64 35 31 34 63 39 64 33 30 37 30 61 37 38 33 34 39 32 35 39 62 61 37 66 31 31 37 62 30 20 20 2e 2f 62 70 65 5f 65 78 63 6c 75 64 65 2e 76 6f 63 0a 64 32 34 32 32 61 37 65 65 64 39 33
+first64_ascii 009d514c9d3070a78349259ba7f117b0  ./bpe_exclude.voc.d2422a7eed93
+
+=== transformer_c2e/bpe_exclude.voc size 114 sha256 2a89871cc4cb60f0af1cf56e8ecacbcdb1c37a6319e733b59812e539541b6e53
+first64_hex 79 6f 75 64 61 6f 70 6c 61 63 65 68 6f 6c 64 65 72 30 0a 79 6f 75 64 61 6f 70 6c 61 63 65 68 6f 6c 64 65 72 31 0a 79 6f 75 64 61 6f 70 6c 61 63 65 68 6f 6c 64 65 72 32 0a 79 6f 75 64 61 6f 70
+first64_ascii youdaoplaceholder0.youdaoplaceholder1.youdaoplaceholder2.youdaop
+
+=== transformer_c2e/model-140000-qsh64.bin size 53283520 sha256 22c5c9028fc4198abdb9729709e2bdbe95a9926b60ffe802a9b10f024916bea3
+first64_hex 7b 49 00 00 ff 88 59 42 42 45 4e 43 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 30 00 00 00 ff 00 00 00 08 00 00 00 b8 00 00 00 6d 61 70
+first64_ascii {I....YBBENC.................................0...............map
+u32[0]=18811 (0x497b), byte[4]=0xff, magic_88YBB at 5, YBBENC at 6
+  tag 'map<str, pair<int,int>>' at 61
+  tag 'vec<str>' at 109
+  tag 'vec< pair<int,int>>' at 169
+  tag 'atnaofsh' at 161
+
+=== transformer_c2e/en.vocab.bin size 1859622 sha256 e4dc58cd466e2fd1955e30274b4c92d5c4a506e0495deb69064e54104a325a6d
+first64_hex 88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 30 00 00 00 ff 00 00 00 08 00 00 00 b2 00 00 00 6d 61 70 3c 73 74 72 2c
+first64_ascii .YBB....................................0...............map<str,
+
+=== transformer_c2e/cnen.codec.bin size 1195957 sha256 e340e583ea9aea0959eb056aaa4ad5ee4d4cd94a825c18367755b53904edccb8
+first64_hex 88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 30 00 00 00 ff 00 00 00 08 00 00 00 aa 00 00 00 6d 61 70 3c 73 74 72 2c
+first64_ascii .YBB....................................0...............map<str,
+
+=== transformer_c2e/truecase.vocab.bin size 6714 sha256 8f08820984a128dccea16387b710a557486417eade895bc24db37a9ba6e97c7d
+first64_hex 88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 30 00 00 00 ff 00 00 00 08 00 00 00 b2 00 00 00 6d 61 70 3c 73 74 72 2c
+first64_ascii .YBB....................................0...............map<str,
+
+=== transformer_c2e/lang_resource/Dic/jieba.dict.utf8.bin size 1617607 sha256 e0ce9d1ff3b3790f1044469465bc480923b5473561499ed3e7f2f7b4c7a0ff38
+first64_hex 88 59 42 42 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 30 00 00 00 ff 00 00 00 08 00 00 00 af 00 00 00 6d 61 70 3c 73 74 72 2c
+first64_ascii .YBB....................................0...............map<str,
+
+=== transformer_e2c/model.bin size 57735936 sha256 e4ae8c5955bbe0fe366430b768e15059d3888d0108f497ae408ee907ac462dc5
+first64_hex a8 54 00 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 88 59 42 42 45 4e 43 49 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00
+first64_ascii .T.......................YBBENCI................................
+u32[0]=21672 (0x54a8), 0xff bytes [4:24]=20, magic_88YBB at 24, YBBENCI at 25
+
+=== transformer_e2c/model.dat size 1555880 sha256 e7b8ab7dc479a609e28af6bf00e7460942628d5858b9090056ac81f3da707b63
+first64_hex d3 0e 00 00 88 59 42 42 45 4e 43 49 1a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 30 00 00 00 ff 00 00 00 08 00 00 00 b8 00 00 00 58 70 1b a0
+first64_ascii .....YBBENCI................................0...............Xp..
+u32[0]=3795 (0xed3), magic_88YBB at 4, YBBENCI at 5
+
+=== e2c compare: align model.dat[4:] with model.bin[24:]
+common_prefix_bytes=156; first_diff at md offset 160 / mb offset 180
+model.dat[160:168]=84 12 6e 39 1f 2e 84 7d
+model.bin[180:188]=83 05 66 3c 16 26 9b 73
+payload_entropy_bits_per_byte transformer_c2e/model-140000-qsh64.bin = 6.651 (sample 262144 B from offset 4096)
+payload_entropy_bits_per_byte transformer_e2c/model.bin = 5.871 (sample 262144 B from offset 4096)
+payload_entropy_bits_per_byte transformer_e2c/model.dat = 7.999 (sample 262144 B from offset 4096)

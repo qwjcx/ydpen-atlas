@@ -1,0 +1,10 @@
+== host: aarch64
+NODIR /openccconfig
+NODIR /userdisk/openccconfig
+NODIR /oem/openccconfig
+NODIR /userdisk/resource/localdict
+NODIR /userdisk/resource/osconfig
+== mount hints:
+/dev/root / erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+DONE

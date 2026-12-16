@@ -1,0 +1,340 @@
+﻿=== META ===
+2026-12-15T16:53:48Z
+2026-12-16T00:53:48+0800
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+9058.98 32143.80
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+RK3562_Orange_V0
+=== POWER_SUPPLY ===
+total 0
+lrwxrwxrwx 1 root root 0 Dec 16 00:53 ac -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger/power_supply/ac
+lrwxrwxrwx 1 root root 0 Dec 16 00:50 battery -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-battery/power_supply/battery
+lrwxrwxrwx 1 root root 0 Dec 16 00:53 usb -> ../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger/power_supply/usb
+--- /sys/class/power_supply/ac -> /sys/devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger
+current_max=1500000
+online=1
+status=Charging
+type=Mains
+uevent=POWER_SUPPLY_NAME=ac
+POWER_SUPPLY_TYPE=Mains
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_VOLTAGE_MAX=4400000
+POWER_SUPPLY_CURRENT_MAX=1500000
+voltage_max=4400000
+--- /sys/class/power_supply/battery -> /sys/devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-battery
+capacity=89
+charge_counter=1
+charge_full=1289000
+current_now=385000
+health=Good
+status=Charging
+temp=280
+type=Battery
+uevent=POWER_SUPPLY_NAME=battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CURRENT_NOW=385000
+POWER_SUPPLY_VOLTAGE_NOW=4393000
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_CAPACITY=89
+POWER_SUPPLY_TEMP=280
+POWER_SUPPLY_CHARGE_COUNTER=1
+POWER_SUPPLY_CHARGE_FULL=1289000
+voltage_now=4393000
+--- /sys/class/power_supply/usb -> /sys/devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-charger
+current_max=1500
+online=0
+status=Charging
+type=USB
+uevent=POWER_SUPPLY_NAME=usb
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=0
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_VOLTAGE_MAX=4400
+POWER_SUPPLY_CURRENT_MAX=1500
+voltage_max=4400
+--- battery samples (3 x 5s) ---
+t=1797353629 capacity=89 voltage_now=4393000 current_now=385000 status=Charging health=Good temp=280 charge_counter=1 charge_full=1289000 ac_online=1 usb_online=0
+t=1797353634 capacity=89 voltage_now=4394000 current_now=384000 status=Charging health=Good temp=280 charge_counter=1 charge_full=1289000 ac_online=1 usb_online=0
+t=1797353639 capacity=89 voltage_now=4394000 current_now=383000 status=Charging health=Good temp=280 charge_counter=1 charge_full=1289000 ac_online=1 usb_online=0
+=== RK817 PMIC ===
+/sys/firmware/devicetree/base/i2c@ff200000/pmic@20
+rk817
+of:NpmicT(null)Crockchip,rk817
+consumer:i2c:1-001a consumer:i2c:2-0037 consumer:i2c:5-0030 consumer:platform:dmc consumer:platform:ff300000.npu consumer:platform:ff730000.saradc consumer:platform:wireless-bluetooth driver modalias name of_node power regulator rk805-pinctrl rk805-pwrkey rk808-clkout rk808-regulator rk808-rtc rk817-battery rk817-charger rk817-codec subsystem supplier:platform:ff260000.gpio supplier:platform:pinctrl supplier:platform:vcc-sys uevent wakeup 
+regulator.10 name=vccio_acodec state=enabled
+regulator.11 name=vcc_lcd_tp state=disabled
+regulator.12 name=vcc3v3_pmu state=enabled
+regulator.13 name=vccio_lcd state=disabled
+regulator.14 name=vcc1v8_dvp state=enabled
+regulator.15 name=vcc2v8_dvp state=enabled
+regulator.16 name=boost state=enabled
+regulator.17 name=otg_switch state=disabled
+regulator.3 name=vdd_logic state=enabled
+regulator.4 name=vdd_cpu_npu_gpu state=enabled
+regulator.5 name=vcc_1v8 state=enabled
+regulator.6 name=vcc3v3_sys state=enabled
+regulator.7 name=vcc_ldo1 state=disabled
+regulator.8 name=vcc1v2_dvp state=enabled
+regulator.9 name=vdda0v9_pmu state=enabled
+--- /sys/kernel/rk817_cur ---
+charge_cur=6
+=== THERMAL ===
+--- /sys/class/thermal/thermal_zone0 type=soc-thermal temp=30625 mode=enabled policy=step_wise cdev0=cooling_device0
+  trip_point_0_hyst=2000
+  trip_point_0_temp=75000
+  trip_point_0_type=passive
+  trip_point_1_hyst=2000
+  trip_point_1_temp=85000
+  trip_point_1_type=passive
+  trip_point_2_hyst=2000
+  trip_point_2_temp=115000
+  trip_point_2_type=critical
+--- /sys/class/thermal/thermal_zone1 type=battery temp=28000 mode=enabled policy=step_wise cdev0=
+/sys/class/thermal/cooling_device0 type=thermal-cpufreq-0 cur=0 max=5
+DT zone name
+DT zone soc-thermal
+  name= 73 6f 63 2d 74 68 65 72 6d 61 6c 00
+  polling-delay= 00 00 03 e8
+  polling-delay-passive= 00 00 00 14
+  sustainable-power= 00 00 02 ad
+  thermal-sensors= 00 00 00 3c 00 00 00 00
+  trip soc-crit:
+    hysteresis= 00 00 07 d0
+    name= 73 6f 63 2d 63 72 69 74 00
+    temperature= 00 01 c1 38
+    type= 63 72 69 74 69 63 61 6c 00
+  trip trip-point-0:
+    hysteresis= 00 00 07 d0
+    name= 74 72 69 70 2d 70 6f 69 6e 74 2d 30 00
+    temperature= 00 01 24 f8
+    type= 70 61 73 73 69 76 65 00
+  trip trip-point-1:
+    hysteresis= 00 00 07 d0
+    name= 74 72 69 70 2d 70 6f 69 6e 74 2d 31 00
+    phandle= 00 00 00 3d
+    temperature= 00 01 4c 08
+    type= 70 61 73 73 69 76 65 00
+=== RTC / WAKEUP ===
+total 0
+drwxr-xr-x 4 root root    0 Dec 16 00:54 alarmtimer.0.auto
+-r--r--r-- 1 root root 4096 Dec 16 00:54 date
+-r--r--r-- 1 root root 4096 Dec 16 00:54 dev
+lrwxrwxrwx 1 root root    0 Dec 16 00:54 device -> ../../../rk808-rtc
+-r--r--r-- 1 root root 4096 Dec 16 00:54 hctosys
+-rw-r--r-- 1 root root 4096 Dec 16 00:54 max_user_freq
+-r--r--r-- 1 root root 4096 Dec 16 00:54 name
+drwxr-xr-x 2 root root    0 Dec 16 00:54 power
+-r--r--r-- 1 root root 4096 Dec 16 00:54 since_epoch
+lrwxrwxrwx 1 root root    0 Dec 16 00:54 subsystem -> ../../../../../../../../class/rtc
+-r--r--r-- 1 root root 4096 Dec 16 00:54 time
+-rw-r--r-- 1 root root 4096 Dec 16 00:54 uevent
+-rw-r--r-- 1 root root 4096 Dec 16 00:54 wakealarm
+rtc0/name=rk808-rtc rk808-rtc
+rtc0/date=2026-12-15
+rtc0/time=16:54:02
+rtc0/since_epoch=1797353642
+rtc0/wakealarm=
+rtc0/hctosys=1
+rtc_time	: 16:54:02
+rtc_date	: 2026-12-15
+alrm_time	: 17:03:43
+alrm_date	: 2026-12-15
+alarm_IRQ	: no
+alrm_pending	: no
+update IRQ enabled	: no
+periodic IRQ enabled	: no
+periodic IRQ frequency	: 1
+max user IRQ frequency	: 64
+24hr		: yes
+last_resume_reason=[]
+last_suspend_time=[0.000000000 0.000000000]
+success: 0
+fail: 0
+failed_freeze: 0
+failed_prepare: 0
+failed_suspend: 0
+failed_suspend_late: 0
+failed_suspend_noirq: 0
+failed_resume: 0
+failed_resume_early: 0
+failed_resume_noirq: 0
+failures:
+  last_failed_dev:	
+			
+  last_failed_errno:	0
+			0
+  last_failed_step:	
+			
+power/state=freeze mem
+power/mem_state=
+power/disk_state=
+wakeup_count:
+rc=124
+wakeup_sources head:
+name		active_count	event_count	wakeup_count	expire_count	active_since	total_time	max_time	last_change	prevent_suspend_time
+fe500000.usb	0		0		0		0		0		0		0		0		0
+ff340100.rkvdec	0		0		0		0		0		0		0		0		0
+ff450000.jpegd	0		0		0		0		0		0		0		0		0
+tcpc_wakeup_wake_lock	0		0		0		0		0		0		0		0		0
+tcpc_detach_wake_lock	0		0		0		0		0		0		0		0		0
+=== CONFIG ===
+--- /etc/input-event-daemon.conf ---
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+570s = hal-screen down
+600s = len_onoff.sh off; hal-screen off; freq_adj low
+1200s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+
+[Extend]
+gsensor = /usr/bin/runGsorChger
+
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+--- /data/cfg/input-event-daemon.conf markers ---
+25:570s = hal-screen down
+26:600s = len_onoff.sh off; hal-screen off; freq_adj low
+27:1200s = system_sleep_wakeup
+28:reset = hal-screen reset; system_post_wakeup
+--- sys_config ---
+bright_time=600
+idle_poweroff_time=
+idle_poweroff_mode=
+bag_mode=0
+=== RUNTIME ===
+--- ps ---
+  137     1 /usr/bin/guardian_run ubusd
+  159     1 /usr/bin/guardian_run /usr/bin/runDictPen
+  322     1 /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  323     1 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  373     1 /usr/bin/guardian_run /usr/bin/runCapFrame
+  423     1 /usr/bin/guardian_run /usr/bin/runWpas
+  424     1 /usr/bin/guardian_run /usr/bin/runWifiMgr
+  746     1 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+ 1036     1 /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+ 1050     1 /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+ 1059     1 /usr/bin/guardian_run /usr/bin/runBluez
+ 1072     1 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1085     1 /usr/bin/guardian_run /usr/bin/runBtMgr
+ 1100     1 /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1205     1 sh /userdisk/antishutdown.sh
+ 1228     1 sh /userdisk/antishutdown.sh
+ 1391     1 input-event-daemon -v
+ 1612  1391 {system_sleep_wa} /bin/sh /bin/system_sleep_wakeup
+--- /tmp flags ---
+/tmp/wait_for_sleep_flag=0
+/tmp/system_status=0
+/tmp/.screen_state=screen_on=0
+/tmp/mp3playing=
+-rw-r--r-- 1 root root 12 Dec 16 00:32 /tmp/.screen_state
+-rw-r--r-- 1 root root  0 Dec 15 22:22 /tmp/mp3playing
+-rw-r--r-- 1 root root  2 Dec 16 00:42 /tmp/wait_for_sleep_flag
+--- sleep.log tail ---
+Sun Dec 13 20:29:53 CST 2026: echo "mem" > /sys/power/state
+Sun Dec 13 23:56:54 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 07:52:44 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 10:24:09 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 12:17:32 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 13:25:43 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 15:14:14 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 17:43:24 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 18:53:56 CST 2026: echo "mem" > /sys/power/state
+Mon Dec 14 20:18:54 CST 2026: echo "mem" > /sys/power/state
+Tue Dec 15 07:41:25 CST 2026: echo "mem" > /sys/power/state
+Tue Dec 15 13:44:00 CST 2026: echo "mem" > /sys/power/state
+Tue Dec 15 15:16:39 CST 2026: system wakeup by usb
+Tue Dec 15 19:02:53 CST 2026: echo "mem" > /sys/power/state
+Tue Dec 15 22:03:43 CST 2026: echo "mem" > /sys/power/state
+--- antishutdown scripts ---
+#!/bin/sh
+LOG=/userdisk/antishutdown.log
+echo "$(date): guard start (pid $$)" >> $LOG
+while [ -f /userdisk/antishutdown.enabled ]; do
+  [ -f /tmp/mp3playing ] || touch /tmp/mp3playing
+  sleep 30
+done
+echo "$(date): guard exit" >> $LOG
+=== INTERRUPTS ===
+ 55:          0          0          0          0     GICv2 157 Level     rockchip_thermal
+ 64:         35          0          0          0  rockchip_gpio_irq   3 Level     rk817
+ 65:          0          0         16          0     rk817   0 Edge      rk805_pwrkey_fall
+ 66:          0          0         16          0     rk817   1 Edge      rk805_pwrkey_rise
+ 70:          0          0          0          0     rk817   5 Edge      RTC alarm
+ 73:          0          0          2          0     rk817   8 Edge      rk817_plug_in
+ 74:          0          0          1          0     rk817   9 Edge      rk817_plug_out
+=== HAL TOOLS ===
+capacity:89 voltage_now 4395000 charger_insert 1 health 
+--- hal-rtc get_alarm ---
+[get 0] uuid: 0000-0000-0000-0000, duration: 0
+[get] uuid: 0000-0000-0000-0000, duration: 0
+uuid: 0000-0000-0000-0000
+time: 0
+--- hal-rtc get_avatime ---
+ljlj reply: 89 0.890000
+avatime: 205.399994h 739440s
+get_avatime_wakealarm ok!
+=== DMESG (power-related tail, bounded) ===
+[ 9032.180583] rk817-bat: dsoc/1000 = 88, dsoc = 88001, rsoc = 88954, info: zero_link = 0, voltage = 4393, sm_link = 1000, remain_cap = 1146620
+[ 9032.180601] rk817-bat: info END.
+[ 9032.180617] rk817-bat: info END.
+[ 9032.183771] rk817-bat: Caloffset: 0x8068
+[ 9032.183796] rk817-bat: IOFFSET: 0x8068
+[ 9032.184401] rk817-bat: Caloffset: 0x8068
+[ 9037.300555] rk817-bat: <rk817_bat_lowpwr_check>. t=0, dsoc=88001, current=393, fake_offline=0
+[ 9037.300627] rk817-bat: step3: smooth algorithm...
+[ 9037.302610] rk817-bat: smooth: smooth_soc = 88995, dsoc = 88001, battery->sm_linek = 1000
+[ 9037.302638] rk817-bat: smooth: sm_remain_cap = 1146620, remain_cap = 1147171
+[ 9037.302661] rk817-bat: smooth: delta_cap = 551, dsoc = 88001
+[ 9037.302682] rk817-bat: smooth: ydsoc = 42, fcc = 1289
+[ 9037.303161] rk817-bat: <rk817_bat_smooth_algorithm>. k=1000, ydsoc=42; cap:old=1146620, new:1147171; delta_cap=551
+[ 9037.303188] rk817-bat: smooth: smooth_soc = 89037, dsoc = 89037
+[ 9037.303209] rk817-bat: smooth: delta_cap = 551, dsoc = 89037
+[ 9037.303984] rk817-bat: changed: dsoc=89037, rsoc=88996, v=4394, ov=4120 c=393, cap=1147171, f=1289
+[ 9037.304023] rk817-bat: dl=81425, rl=81380, v=4133, halt=0, halt_n=1, max=0
+[ 9037.307343] rk817-bat: REG0xE5 ====== 0xcb
+[ 9037.308336] rk817-bat: +++aa++thzy+++++ adc value: 0x3dbc
+[ 9037.308388] rk817-bat: xxxxxxxxxxxxxtemperature:280  K : 18  b: 0x14
+[ 9037.308409] rk817-bat: ++++++++++++ bat_ts_vol: 301
+[ 9037.308430] rk817-bat: xxxxxxxxxxxxx+res: 9233
+[ 9037.308615] rk817-bat: YYYYYYYY: ntc_data[0] : 9202, ntc_data[1]: 9233, ntc_data[2]: 9233
+[ 9037.308648] rk817-bat: i: 1, ntc_data[0]: 9233, ntc_data[1]: 9233, ntc_data[2]: 9233, ntc_res: 9233 ,temp: 9233
+[ 9037.308671] rk817-bat: ++++++++++++++++++++++++++++ntc_res++++++9233
+[ 9037.308692] rk817-bat: 0000000000000000000000000 the use tempture res: 9233
+[ 9037.309016] rk817-bat: aaaaaaaaaa..xxxxxxxx...set ntc factor...........: 326
+[ 9037.309039] rk817-bat: ****************change tscur********************
+[ 9037.309226] rk817-bat: thzy [battery] res=9233 i=68 temp=280 chrg_status:3  bat_charge_en:1 res:25 stop_smooth:0
+[ 9037.312966] rk817-bat: 
+[ 9037.313435] rk817-bat: REG0xE5 ====== 0xcb
+[ 9037.313924] rk817-bat: CHRG_CUR_SEL: 0x6
+[ 9037.314120] rk817-bat: REG0xF1 ====== 0x82
+[ 9037.314297] rk817-bat: REG0xEB====== 0xb3
+[ 9037.314320] rk817-bat: battery->stop_smooth: 0
+[ 9068.013457] rk817-bat: CC or CV charge...
+[ 9068.019289] rk817-bat: thzy =1=res:25==test===###voltage:4348
+[ 9068.019652] rk817-bat: 
+[ 9068.019680] rk817-bat: thzy #####280######150#########450########
+[ 9068.019700] rk817-bat: --- thzy ntc set CHRG_CUR_1500MA

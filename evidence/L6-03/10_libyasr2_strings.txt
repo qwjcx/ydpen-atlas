@@ -1,0 +1,194 @@
+=== libyasr2.so stat/sha256 ===
+oem/YoudaoDictPen/output/libs/libyasr2.so 17578016 644
+1ea0f5db6023d323b8d8ac9352f37e53ef4575f88623a58a386746fd211b0f27  oem/YoudaoDictPen/output/libs/libyasr2.so
+=== readelf -d libyasr2.so ===
+
+Dynamic section at offset 0x108c840 contains 34 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libgomp.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-aarch64.so.1]
+ 0x000000000000000e (SONAME)             Library soname: [libyasr2.so]
+ 0x000000000000000c (INIT)               0x26a9c8
+ 0x000000000000000d (FINI)               0xd71800
+ 0x0000000000000019 (INIT_ARRAY)         0x1014088
+ 0x000000000000001b (INIT_ARRAYSZ)       848 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x10143d8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x0000000000000004 (HASH)               0x190
+ 0x000000006ffffef5 (GNU_HASH)           0x15cf8
+ 0x0000000000000005 (STRTAB)             0x81178
+ 0x0000000000000006 (SYMTAB)             0x2eee8
+ 0x000000000000000a (STRSZ)              908832 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x109caa0
+ 0x0000000000000002 (PLTRELSZ)           155112 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x244be0
+ 0x0000000000000007 (RELA)               0x165f98
+ 0x0000000000000008 (RELASZ)             912456 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x0000000000000018 (BIND_NOW)           
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW
+ 0x000000006ffffffe (VERNEED)            0x165d28
+ 0x000000006fffffff (VERNEEDNUM)         6
+ 0x000000006ffffff0 (VERSYM)             0x15ef98
+ 0x000000006ffffff9 (RELACOUNT)          27491
+ 0x0000000000000000 (NULL)               0x0
+=== ydasroffline dynsym rows ===
+000000000037a970 704 GLOBAL DEFAULT 11 _ZN12ydasroffline14AcceptWaveformEPKsi
+0000000000378f44 424 GLOBAL DEFAULT 11 _ZN12ydasroffline6ASREndEv
+00000000003790ec 1240 GLOBAL DEFAULT 11 _ZN12ydasroffline13ASRReleaseAllEv
+0000000000377718 188 GLOBAL DEFAULT 11 _ZN12ydasroffline18SetSuccessCallbackESt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+000000000037ac3c 792 GLOBAL DEFAULT 11 _ZN12ydasroffline8ASRStartENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+0000000000377be8 464 GLOBAL DEFAULT 11 _ZN12ydasroffline17SetUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_S5_b
+0000000000377ec0 252 GLOBAL DEFAULT 11 _ZN12ydasroffline17ResetCommandWordsEv
+000000000037d2a0 380 GLOBAL DEFAULT 11 _ZN12ydasroffline7InitASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+0000000000376f80 64 GLOBAL DEFAULT 11 _ZN12ydasroffline18ClearWavformBufferEv
+0000000000379be4 3468 GLOBAL DEFAULT 11 _ZN12ydasroffline8LoadConfENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+00000000003769b8 532 GLOBAL DEFAULT 11 _ZN12ydasroffline10WaitASREndEi
+00000000003777d4 504 GLOBAL DEFAULT 11 _ZN12ydasroffline7InitMemEv
+00000000003795c4 260 GLOBAL DEFAULT 11 _ZN12ydasroffline35SetHeadSilenceLenForForceDisconnectENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+000000000037b2f8 8104 GLOBAL DEFAULT 11 _ZN12ydasroffline13InitASREngineENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+00000000003796c8 260 GLOBAL DEFAULT 11 _ZN12ydasroffline35SetTailSilenceLenForForceDisconnectENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+0000000000377db8 264 GLOBAL DEFAULT 11 _ZN12ydasroffline15SetCommandWordsESt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS6_EE
+000000000037765c 188 GLOBAL DEFAULT 11 _ZN12ydasroffline16SetErrorCallbackESt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+000000000037ac30 12 GLOBAL DEFAULT 11 _ZN12ydasroffline14AcceptWaveformEPKci
+=== redaction note ===
+compiler/build path strings are excluded from this excerpt.
+matched_sanitizer_counts: root_home=56 root_opt=53 dir_data1=0 ws=0
+=== libyasr2.so selected strings (sanitized, sorted unique) ===
+AcceptWaveform accept_len =
+AcceptWaveform but accept_sample_ready=false
+acoustic_scale
+am_thread_num
+ASRStart but accept_sample_ready == false
+attention-type=
+blank_skip_thresh
+carpa_file
+carpafile=
+char2pinyin_file
+clear_every_endpoint
+cn_bertpunc_vocab_file
+conf file not exist. 
+conf.json
+context_score
+ctc_model_file
+ctc_model_path
+ctc_weight
+da29b15
+decode_ready=false
+decoder_ffn_active_fun
+decoder_model_file
+decoder_model_path
+decoder_subsampling
+decoder_subsampling_l2r_model_rootdir
+decoder_subsampling_r2l_model_rootdir
+decoding chunk size
+dict_path
+do_decoder
+do_homophone
+do_hotwords
+do_hotwords is true but query_context_file={} not exist.
+do_lm
+do_rescore
+en_bertpunc_vocab_file
+encoder_extra_cnn_model_rootdir
+encoder_model_file
+encoder_model_path
+encoder_use_extra_cnn_model
+end ASRStart
+End InitASREngine.
+End LoadConf.
+eosid
+feat_chunk_size
+feat_left_ctx
+feature_pipeline_map[now_lang] nullptr
+force_ep_tail_sil_ms
+force_ep_utt_ms
+ force_ep_utt_ms option not exist.
+fst_path
+GIT_COMMIT 
+hdim
+ hdim option not exist.
+hdim!=opts_.hidden_dim
+hdim={} opts_.hidden_dim={}
+InitASR time_use = 
+lattice_beam
+ layers option not exist.
+left chunks in decoding
+length_bonus_weight
+lm_layer
+lm_model_file
+lm_type
+lm_weight
+Loading ngram language model from {}
+LoadNcnnModel: load {}
+log_level
+lstm_lm_hidden
+lstm_lm_layers
+max_active
+max_cache_chunk_size
+models
+models_.back()->Order() != i
+model_type
+normal_ep_tail_sil_ms
+normalize_model_file
+normalize_model_path
+num_bins
+num-decoder-layers=
+num-encoder-layers=
+num_head
+num-heads=
+num_left_chunks
+num mel bins for fbank feature
+num_threads
+Online ASR ASREnd
+output_interface_format
+pinyin2homophone_file
+pinyin2homophone_file not exit
+pipeline
+pipeline failure
+quant
+quant tensor add only support s32 & s16
+query_context_file
+ read error
+ read error. conf file no 
+ read error. conf file no models conf.
+rescoring_weight
+ResetCommandWords decoder == nullptr
+reverse_weight
+right_chunk_size
+sample_rate
+sample rate for audio
+search_type
+SearchType::kPrefixBeamSearch
+SetCommandWords decoder == nullptr
+sosid
+ sosid option not exist.
+start ASRStart
+start ASRStart Online->ASRStart() success=
+start decode_thread_func
+Start InitASREngine.
+Start LoadConf. 
+success load model
+tlgfile=
+tlgfst_file
+ tlgfst_file file not exist.
+TLG fst path
+transformer_model->InitModels error
+transformer-model-stats={
+use_lm_interval
+VERSION 
+WaitASREnd m_ConnectionMetadataPtr = nullptr.
+WaitASREnd wait time use=
+wenet_decoder_map[now_lang] nullptr
+wenet input finished
+wfst
+word2pinyin_file
+words_file
+zhushou

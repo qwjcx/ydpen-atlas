@@ -1,0 +1,602 @@
+===== libbusiness_textbook.so (ascii4+ 3422, filtered 429) =====
+  %i1n
+  %=%v;+
+  %=BU
+  /<UvB
+  libev.so.4
+  libssl.so.1.1
+  libcrypto.so.1.1
+  libyddal_business.so
+  libydhal_logging.so
+  libyddal_business_core.so
+  libquickjs.so
+  libJQuickBase.so
+  libfalcon.so
+  libyddal_base_nmt.so
+  libmini-llm.so
+  libqwen2translate.so
+  libyddal_base_dict.so
+  libmini-nmt.so
+  libyocr.so
+  libYoudaoStitch.so
+  libgetdevicename.so
+  libblobmsg_json.so
+  libubox.so
+  libyddal_common_soundrecord.so
+  libyddal_common_soundplayer.so
+  libyddal_adapter.so
+  libyddal_base.so
+  libyddal_db.so
+  libsqlite3.so.0
+  libyoudao_player_lim.so
+  libfuzzy_search.so
+  libyoudao_afe_lim.so
+  libbf.so
+  libswresample.so.3
+  libavutil.so.56
+  libjsapi_proxy.so
+  libavdevice.so.58
+  libavformat.so.58
+  libavfilter.so.7
+  libavcodec.so.58
+  libmagic.so.1
+  libgomp.so.1
+  libwpa_client.so
+  libyddal_common_videoplayer.so
+  libubus.so
+  libydhal_comm.so
+  libyddal_adapter_core.so
+  libydhal_base.so
+  libydhal_ota.so
+  libyddal_common_resourcemanager.so
+  libyddal_base_core.so
+  libcpr.so
+  libcurl.so.4
+  libopencc.so
+  libiconv.so.2
+  libFLAC.so.8
+  libspeex.so.1
+  libyddal_base_ipc.so
+  libyddal_base_log.so
+  libydubus_center.so
+  libydubus_sender.so
+  libuuid.so.1
+  libz.so.1
+  libyddal_base_controls.so
+  libydhal_devices.so
+  libstdc++.so.6
+  libm.so.6
+  libgcc_s.so.1
+  libc.so.6
+  libbusiness_textbook.so
+  YTextBookAudioListModuleImp
+  YTextBookAudioListModuleImp=bIsOnline=
+  =parseOnlineAudioJson downLrcProgressCallBack=
+  textbook
+  learning_lesson_listening_player
+  unit_name
+  book_name
+  learningTrack===>learning_lesson_listening_player start, time: 
+  , unit_name: 
+  , book_name: 
+  learningTrack===>learning_lesson_listening_player end, time: 
+  notifyMediaPlayAction1 ---- m_sUnitName === 
+  notifyMediaPlayAction1 ---- m_sBookName === 
+  entryAlbum audioInfoJson: 
+  entryAlbum json parse error: 
+   m_nBookId=
+   m_nUnitId=
+  loadAllAuidos json parse error: 
+  parseAudioJson
+  audio json parse error: 
+  media_lrc_type
+  media_lrc_url
+  media_lrc_file
+  parseOnlineAudioJson
+  =parseOnlineAudioJson downLrcCallBack=
+  TextBook/OnlineData
+  =parseOnlineAudioJson mediaInfo=
+  <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+  %4xY
+  /package
+  /cover.
+  YTextbookCommon
+  BOOK_SIZE:
+  unImportPageZip
+  =YTextbookCommon=unImportPageZip=
+  unzip -q %s -o '%s' %s -d '%s' 2>&1
+  saveJson
+  json parse error
+  readJson
+  getDataMigrationTag
+  /userdisk/miniapp/config/textbookTag.json
+  dataMigrationTag
+  need data migration
+  modifyDataMigrationTag
+  read json error...
+  save textbook tag successfully
+  [json.exception.
+  unknown token
+  %.2X
+  invalid number; expected digit after exponent sign
+  CREATE TABLE IF NOT EXISTS table_grade(id TEXT PRIMARY KEY,stage TEXT,stage_msg TEXT,grade TEXT,grade_msg TEXT,volume TEXT,volume_msg TEXT,sync_state TINYINT DEFAULT 1,timestamp INTEGER );
+  CREATE TABLE IF NOT EXISTS table_last_listen(block_id TEXT,unit_id TEXT,book_id TEXT,unit_order INTEGER,local_file TEXT,lrc_file TEXT, title TEXT,CONSTRAINT user_id_key PRIMARY KEY (unit_id, book_id));
+  CREATE TABLE IF NOT EXISTS table_score(id INTEGER PRIMARY KEY,block_id TEXT,unit_id TEXT,book_id TEXT,module INTEGER,score TEXT,result_content TEXT,timestamp INTEGER);
+  YTextbookDatabase
+  +++++++textbook-updateBookCover threadid ---> 
+   bookid ---> 
+  +++++++textbook-updateDownloadProgress progress ---> 
+  ++++textbook-db-updateBookBoughtInfo bought ---> 
+  +++++++nupdateDownloadState dlstate ---> 
+  +++++++updateBookOffline offine: 
+  ++++++++YTextbookDatabasePrivate copyFile false!! srcFile Not Exists!!! srcFile: 
+  ++++create textbook-state table errCode---> 
+  ++++create textbook-book table errCode---> 
+  book_copyright INTEGER DEFAULT 0
+  ALTER TABLE table_book ADD COLUMN 
+  %s%s;
+  ++++alter textbook-book table add book_copyright errCode---> 
+  ++++alter textbook-book table add offline errCode---> 
+  ++++create textbook-block table errCode---> 
+  ALTER TABLE table_block ADD COLUMN 
+  ++++init textbook database++++
+  /userdisk/database/textbook.db
+  database/textbook_x3s_bak.db
+  ++++textbook-db-end-updateDownloadInfo++++ errCode---> 
+  ++++textbook-db-updateBookPayStatus++++ errCode---> 
+  ++++textbook-db-updateBookPayInfo++++ errCode---> 
+  +++++++textbook-addLastListen errCode---> 
+  +++++++textbook-addQuoteBlock errCode---> 
+  ++++create textbook-score table errCode---> 
+  ++++create textbook-last-listen table errCode---> 
+  ++++alter textbook-book table add entranceExamSprint errCode---> 
+  ++++alter textbook-book table add show_tag errCode---> 
+  ++++create textbook-grade table errCode---> 
+  ++++textbook-db-end-addDataState++++ errCode---> 
+  REPLACE INTO table_last_listen (block_id, unit_id, book_id, unit_order, local_file, lrc_file, title) VALUES (:block_id, :unit_id, :book_id, :unit_order, :local_file, :lrc_file, :title)
+  :block_id
+  :unit_id
+  :unit_order
+  :lrc_file
+  update table_book SET bought=:bought where id=:id
+  UPDATE table_book SET download_state=:download_state where id=:id
+  :download_state
+  UPDATE table_book SET offline=:offline where id=:id
+  INSERT INTO table_block (id, page, quote_block, sync_state, timestamp) VALUES (:id, :page, :quote_block, :sync_state, :timestamp)
+  ON CONFLICT(id) DO UPDATE SET page=excluded.page, quote_block=excluded.quote_block,sync_state = excluded.sync_state, timestamp = excluded.timestamp
+  :quote_block
+  updateBookCover
+  ++++++++++updateCover+++++bookid ---> 
+  UPDATE table_book SET cover_local=:cover_local where id=:id;
+  UPDATE table_book SET pause_progress=:pause_progress where id=:id
+  SELECT * FROM table_last_listen where unit_id=:unit_id AND book_id=:book_id
+  REPLACE INTO table_score (id, block_id, unit_id, book_id, module, score, result_content, timestamp) VALUES (:id, :block_id, :unit_id, :book_id, :module, :score, :result_content, :timestamp)
+  :score
+  SELECT *,rowid FROM table_score where unit_id=:unit_id AND book_id=:book_id AND module=:module ORDER BY timestamp DESC 
+  UPDATE table_book SET audio_avaliable=:audio_avaliable where id=:id;
+  SELECT * FROM table_grade ORDER BY rowid ASC
+  DELETE FROM table_block WHERE book=:id
+  SELECT * FROM table_book WHERE id=:id
+  SELECT DISTINCT unit_title FROM table_block WHERE book=:book AND is_sentence=0  ORDER BY unit_order
+  :book
+  SELECT *,rowid FROM table_block where book=:book AND unit_title=:unit_title AND is_sentence=0 AND  rowid>:rowid ORDER BY rowid ASC  LIMIT :pageSize
+  :unit_title
+  SELECT id from table_block where book=:book AND unit_title=:unit_title AND is_sentence=0  ORDER BY page ,rowid ASC
+  SELECT * FROM table_block where book=:book AND page>0 ORDER BY page LIMIT 1
+  select id from table_book where offline=1;
+  select id from table_book where download_state=5;
+  UPDATE table_book SET download_state = 0 WHERE download_state = 6
+  :grade
+  :price
+  :pay_introduction
+  :after_pay_introduction
+  :book_copyright
+  getBlockInfoByid
+  ++++blockid++++ ---> 
+  SELECT * FROM table_block where id in
+  SELECT * FROM table_book WHERE sync_state=1
+  SELECT * FROM table_book where download_state=1 OR bought=1
+   AND grade =:grades
+  table_block
+  %s = :%s
+   SELECT tb.*, bk.cover_url FROM table_block tb 
+   JOIN table_book bk ON tb.book = bk.id 
+   WHERE book in ('
+  pushOfflineBookKeys2Vec
+  getOfflineBookKeys result:
+  pushOfflineBookKeys2Vec:
+  genAllbooklistData
+  allbooklist data from server error
+  book_key
+  book_key not exist error
+  find offline book and continue: 
+  unit_part_section
+  book_full_name
+  book_cover_url
+  genAllbooklistData error
+  REPLACE INTO table_grade (id, stage_msg, stage, grade_msg, grade,volume_msg,volume,sync_state, timestamp) VALUES (:id, :stage_msg, :stage, :grade_msg, :grade,:volume_msg,:volume,:sync_state,:timestamp)
+  addBlocks
+  +++++textbook-addBlocks:getFileContent error+++++
+  unit_list
+  unit_content
+  =addBlock==entranceExamSprint=
+  book_page
+  +++++textbook-addBlocks audioName ----> 
+  +++++textbook-addBlocks parseError
+  UPDATE table_book SET     expiration = :expiration, bought=:bought, timestamp=:timestamp ,activation_code=:activation_code                          WHERE id=:id
+  updateBookPayStatus
+  start updateBookPayStatus0:
+  updateDownloadInfo
+  ++++textbook-db-start-updateDownloadInfo++++ path---> 
+  UPDATE table_book SET pack_url=:pack_url,local_file=:local_file,local_file_md5=:mdfive,version=:pack_version where id=:id
+  updateDownloadInfo doc.HasMember no data
+  =doc.Parse(strJsonResult.c_str()).HasParseError()=
+   3C*ZN7YDALAPI24YTextbookDatabasePrivate12initDatabaseEvEUlRK12YQueryResultE_
+  *ZN7YDALAPI24YTextbookDatabasePrivate12addDataStateEvEUlRK12YQueryResultE_
+  *ZN7YDALAPI24YTextbookDatabasePrivate11createTableEvEUlRK12YQueryResultE_
+  *ZZZZN7YDALAPI24YTextbookDatabasePrivate11createTableEvENKUlRK12YQueryResultE0_clES3_ENKUlS3_E_clES3_ENKUlS3_E_clES3_EUlS3_E_
+  *ZZZN7YDALAPI24YTextbookDatabasePrivate11createTableEvENKUlRK12YQueryResultE0_clES3_ENKUlS3_E_clES3_EUlS3_E_
+  *ZZN7YDALAPI24YTextbookDatabasePrivate11createTableEvENKUlRK12YQueryResultE0_clES3_EUlS3_E_
+  *ZN7YDALAPI24YTextbookDatabasePrivate11createTableEvEUlRK12YQueryResultE0_
+  *ZZN7YDALAPI24YTextbookDatabasePrivate11createTableEvENKUlRK12YQueryResultE1_clES3_EUlS3_E_
+  *ZN7YDALAPI24YTextbookDatabasePrivate11createTableEvEUlRK12YQueryResultE1_
+  *ZN7YDALAPI24YTextbookDatabasePrivate11createTableEvEUlRK12YQueryResultE2_
+  *ZN7YDALAPI24YTextbookDatabasePrivate11createTableEvEUlRK12YQueryResultE3_
+  *ZN7YDALAPI24YTextbookDatabasePrivate11createTableEvEUlRK12YQueryResultE4_
+  https://textbook-server-test.youdao.com/
+  https://aitextbook.youdao.com/
+  USE_OFFLINE_BOOK
+  apollo_keyid
+  dictpen_keyid
+  front/info/getUserBookPayList
+  front/info/getGradeVolumeList
+  front/info/getAllBookList
+  front/info/getBookPrice
+  front/info/getDownloadInfo
+  front/info/getUserBookPay
+  /front/order/price0Pay
+  /front/order/checkStatus
+  /front/refresh/check
+  dictpen
+  httpPauseDownload
+  YTextbookHttpModule
+  PAUSE DOWNLOAD result
+  JSON 
+  front/info/getDownloadJsonInfo
+  %s: __pos (which is %zu) > this->size() (which is %zu)
+  pauseAllDownloadBook
+  YTextbookModule
+  =pauseAllDownloadBook=
+  =pauseAllDownloadBook=downloadId=
+  /userdisk/Music/
+  loadImportBooks
+  /output.json
+  getSearchInfoFile
+  =getSearchInfoFile=online=path=
+  addBook error, errCode: 
+  ++++textbook-updateUserBookPayList++++ errCode---> 
+  ++++textbook-addBookList++++ errCode---> 
+  addScore, errCode: 
+  =downLrcProgressCallBack=
+  ++++textbook-updateDataState++++ errCode---> 
+  getLastListen --- end
+  getBookList
+  ++++++getbooklist in module+++++
+  getTextbookInitState
+  ++++++getTextbookDataInit in module+++++
+  refreshTextbookData
+  ++++++refreshTextbookData start+++++
+  getGradeList
+  ++++++getGradeList in module+++++
+  removeBook
+  removeBook, bookid: 
+  getLastListen
+  getLastListen --- start
+  ++++textbook-addGradeList++++ errCode---> 
+  ++++textbook-updateBookPayList++++ errCode---> 
+  notifyGetTextbookInitState
+  ++++notifyGetTextbookInitState++++
+  initTextbookData
+  ++++++initTextbookData in module+++++
+  notifyGetLrcSentencesFinished
+  ++++notifyGetLrcSentencesFinished++++
+  notifyGetEntranceExamSprintInfFinished
+  ++++notifyGetEntranceExamSprintInfFinished++++
+  =getLrcSentences read lrc online readFilePath=
+  =downLrcCallBack=
+  =lw==updateBook=addBook=
+  unzipBook
+  pageBookSearch
+  load info.json failed!
+  ~YTextbookModulePrivate
+  YTextbookModulePrivate dtor
+  YTextbookModulePrivate ctor
+  /userdisk/resource/TextBook
+  unzipping book!!! bookid: 
+  unzip book falied!!! bookid: 
+  unzip book finished!!! bookid: 
+  download book finished!!! bookid: 
+  startDownloadBook
+  startDownloadBook, bookid: 
+  startDownloadBook, m_DownloadTasks.size: 
+  =m_DownloadTasks can not find=
+  startDownloadBook 
+  =or state downloading= 
+  pauseDownloadBook
+  pauseDownloadBook:
+  checkTextBookMd5
+  textbook download failed on different md5
+  can not find this book, bookId: 
+  dealHttpDownloadBookResponse
+  dealHttpDownloadBookResponse respones errorcode:
+  downloadBook
+  downloadBook, bookid: 
+  =getLrcSentences requestInfo error=
+  getLrcSentences id not exist bookKey or filePath
+  =resumePausedDownloadBook=r.isValid() =
+  resumePausedDownloadBook:
+  getWordInfoByKey
+  getWordInfoByKey, bookid: 
+  , unitName: 
+  getWordInfoByKey from online path:
+  getWordInfoByKey error...
+  dealHttpGetFreshCheckResponse
+  ++++++dealHttpGetFreshCheckResponse+++++
+  httpGetBookDownloadInfo
+  httpGetBookDownloadInfo, requestInfo: 
+  =httpGetBookDownloadInfo requestInfo error=
+  httpGetBookDownloadInfo id not exist bookid
+  getOnlineJsonInfo
+  getOnlineJsonInfo, requestInfo: 
+  lw=textbook=getOnlineJsonInfo requestInfo parse error
+  httpGetBookDownloadInfo id not exist bookKey
+  lw=textbook=getOnlineJsonInfo no need data
+  lw=textbook=getOnlineJsonInfo no need data content 
+  addImportBook
+  getOutputJsonData error
+  output.json file format error, filePath: 
+  book_key not exist or format error
+  grade field not exist
+  book_name field not exist
+  book_full_name field not exist
+  book_cover_path
+  book_cover_path field not exist
+  launchImportBooks
+  launchImportBooks start: 
+  no import textbooks to load: 
+  total textbook to be imported: 
+  output.json not exist
+  addImportBook error
+  updateBook
+  updateBook bookinfo: 
+  =updateBook bookinfo error=
+  updateBook id not exist or format error
+  getLrcSentences
+  thread remove all books is running
+  getEntranceExamSprintInfo
+  removeAllBooks
+  textbook app uninstall...
+  loadSearchInfo
+  keyword
+  search
+  search param, page: 
+  keywordBookSearch
+  search word: 
+  unit
+  search param, keywords: 
+  keyword 
+  search param, result: 
+  =getLrcSentences read lrc online readLrcFilePath=
+  =readLrcFilePath=
+  getLrcSentences id not exist bookKey or lrcPath
+  =lrcPath=
+  =getOnlineJsonInfo code error=
+  =getOnlineJsonInfo have error=
+  jsonInfo
+  getOnlineJsonInfo, content: 
+  number-sign
+  dollar-sign
+  percent-sign
+  plus-sign
+  less-than-sign
+  equals-sign
+  greater-than-sign
+  underscore
+  Unexpected token in brace expression.
+  *NSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJZN7YDALAPI8Internal22YTextbookModulePrivate14removeAllBooksEvEUlvE_EEEEbEE
+  *NSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJZN7YDALAPI8Internal22YTextbookModulePrivate14removeAllBooksEvEUlvE_EEEEbEE
+  *NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN7YDALAPI8Internal22YTextbookModulePrivate17launchImportBooksEvEUlvE_EEEEEE
+  *ZZZZZZZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_ENKUlS5_E_clES5_ENKUlRK12YQueryResultE_clESA_ENKUlS5_E_clES5_ENKUlSA_E_clESA_ENKUlSA_E_clESA_ENKUlSA_E_clESA_EUlSA_E_
+  *ZZZZZZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_ENKUlS5_E_clES5_ENKUlRK12YQueryResultE_clESA_ENKUlS5_E_clES5_ENKUlSA_E_clESA_ENKUlSA_E_clESA_EUlSA_E_
+  *ZZZZZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_ENKUlS5_E_clES5_ENKUlRK12YQueryResultE_clESA_ENKUlS5_E_clES5_ENKUlSA_E_clESA_EUlSA_E_
+  *ZZZZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_ENKUlS5_E_clES5_ENKUlRK12YQueryResultE_clESA_ENKUlS5_E_clES5_EUlSA_E_
+  *ZZZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_ENKUlS5_E_clES5_ENKUlRK12YQueryResultE_clESA_EUlS5_E_
+  *ZZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_ENKUlS5_E_clES5_EUlRK12YQueryResultE_
+  *ZZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbENKUlRKN3cpr8ResponseEE_clES5_EUlS5_E_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate16initTextbookDataEbEUlRKN3cpr8ResponseEE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate20getTextbookInitStateEvEUlRK12YQueryResultE_
+  *ZZN7YDALAPI8Internal22YTextbookModulePrivate19refreshTextbookDataEvENKUlRK12YQueryResultE_clES4_EUlRKN3cpr8ResponseEE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate19refreshTextbookDataEvEUlRK12YQueryResultE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate29dealHttpGetFreshCheckResponseERKN3cpr8ResponseEEUlS5_E_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate12getGradeListEvEUlRK12YQueryResultE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate24resumePausedDownloadBookEvEUlRK12YQueryResultE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate30dealHttpGetAllBookListResponseERKN3cpr8ResponseEEUlRK12YQueryResultE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate30dealHttpGetAllBookListResponseERKN3cpr8ResponseEEUlS5_E0_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate30dealHttpGetUserPayListResponseERKN3cpr8ResponseEEUlRK12YQueryResultE_
+  *ZZN7YDALAPI8Internal22YTextbookModulePrivate17launchImportBooksEvENKUlvE_clEvEUlRKiE_
+  *ZN7YDALAPI8Internal22YTextbookModulePrivate14pageBookSearchEiEUlRK12YQueryResultE_
+  *St23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJZN7YDALAPI8Internal22YTextbookModulePrivate14removeAllBooksEvEUlvE_EEEEbEESaISB_ELN9__gnu_cxx12_Lock_policyE2EE
+  *NSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJZN7YDALAPI8Internal22YTextbookModulePrivate14removeAllBooksEvEUlvE_EEEEbEEFvvEPSB_EEEEEE
+  *NSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_DeleterEENSt6thread8_InvokerISt5tupleIJZN7YDALAPI8Internal22YTextbookModulePrivate14removeAllBooksEvEUlvE_EEEEbEE
+===== libjsapi_textbook.so (ascii4+ 1883, filtered 171) =====
+  /<,r
+  /|oE
+  textbook_module_init_jsapis
+  textbook_medialist_module_init_jsapis
+  registerCModuleLoader
+  _textbook_proxys
+  libbusiness_textbook.so
+  libyddal_business.so
+  libyddal_business_core.so
+  libquickjs.so
+  libJQuickBase.so
+  libfalcon.so
+  libyddal_base_nmt.so
+  libmini-llm.so
+  libqwen2translate.so
+  libyddal_base_dict.so
+  libmini-nmt.so
+  libyocr.so
+  libYoudaoStitch.so
+  libgetdevicename.so
+  libblobmsg_json.so
+  libubox.so
+  libyddal_common_soundrecord.so
+  libyddal_common_soundplayer.so
+  libyddal_adapter.so
+  libyddal_base.so
+  libyddal_db.so
+  libsqlite3.so.0
+  libyoudao_player_lim.so
+  libfuzzy_search.so
+  libyoudao_afe_lim.so
+  libbf.so
+  libswresample.so.3
+  libavutil.so.56
+  libjsapi_proxy.so
+  libavdevice.so.58
+  libavformat.so.58
+  libavfilter.so.7
+  libavcodec.so.58
+  libmagic.so.1
+  libgomp.so.1
+  libwpa_client.so
+  libyddal_common_videoplayer.so
+  libubus.so
+  libydhal_comm.so
+  libyddal_adapter_core.so
+  libydhal_base.so
+  libydhal_ota.so
+  libyddal_common_resourcemanager.so
+  libyddal_base_core.so
+  libssl.so.1.1
+  libcpr.so
+  libcurl.so.4
+  libopencc.so
+  libiconv.so.2
+  libFLAC.so.8
+  libspeex.so.1
+  libyddal_base_ipc.so
+  libev.so.4
+  libyddal_base_log.so
+  libydubus_center.so
+  libydubus_sender.so
+  libuuid.so.1
+  libcrypto.so.1.1
+  libz.so.1
+  libyddal_base_controls.so
+  libydhal_devices.so
+  libydhal_logging.so
+  libstdc++.so.6
+  libm.so.6
+  libgcc_s.so.1
+  libc.so.6
+  libjsapi_textbook.so
+  textbook~~~~~~~~~~~~~~~~custom_init_jsapis
+  textBookMediaList
+  TextBookMediaList
+  <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+  downloadSubtitleFile
+  loadMedia cb: resultJson=%s
+  N7YDALAPI11MediaPlayer9MediaList16JSMediaListProxyINS_27YTextBookAudioListModuleImpEEE
+  *ZL30textbook_medialist_module_initP9JSContextP11JSModuleDefEUlvE_
+  textbook
+  ++jsapi checkNeedImportBooks, ret: %d
+  ++jsapi launchImportBooks
+  ++jsapi checkNeedDataMigration, ret: %d
+  ++jsapi modifyDataMigrationTag
+  textbook getBookList parameter error!
+  textbook addScore parameter error!
+  textbook getScores parameter error!
+  ++jsapi getWordInfoByKey bookid:%s,unitName:%s,keyWord:%s
+  ++jsapi resumeUnzip
+  bookid should be string
+  ++jsapi updateBook
+  getEntranceExamSprintInfo param format error
+  ++jsapi getEntranceExamSprintInfo
+  httpGetBookDownloadInfo param format error
+  ++jsapi httpGetBookDownloadInfo
+  getTextbookInitState
+  JSTextbookProxy
+  getTextbookInitState:
+  TEXTBOOK_MODULE1-textbook_module_init 0
+  Textbook
+  addLastListen
+  getLastListen
+  getGradeList
+  getBookList
+  addScore
+  getScores
+  getBookInfo
+  removeBook
+  removeAllBooks
+  getPriceInfo
+  getBookPayInfo
+  startDownload
+  pauseDownload
+  pauseAllDownloadBook
+  getPayCode
+  getPayStatus
+  getUnitOrderList
+  getBlockListByUnit
+  getAllBlockIdListByUnit
+  getBlockInfoByid
+  getFirstBlockInfo
+  search
+  clearSearchCache
+  getWordInfoByKey
+  checkNeedImportBooks
+  launchImportBooks
+  getLrcSentences
+  checkNeedDataMigration
+  modifyDataMigrationTag
+  resumeUnzip
+  updateBook
+  getEntranceExamSprintInfo
+  httpGetBookDownloadInfo
+  getOnlineJsonInfo
+  onGetGradeListFinished
+  onGetBookListFinished
+  onGetBookInfoFinished
+  onGetBookPayInfoFinished
+  onGetPriceInfoFinished
+  onGetDownloadProgress
+  onRemoveBookFinished
+  onRemoveAllBooksFinished
+  onDownloadBookFinished
+  onPayFinished
+  onGetPayCodeFinished
+  onGetPayStatusFinished
+  onGetTextbookInitStateFinished
+  onGetUnitOrderListFinished
+  onGetBlockListByUnitFinished
+  onGetScoreListByUnitFinished
+  onGetAllBlockIdListByUnitFinished
+  onGetBlockInfoByidFinished
+  onGetFirstBlockInfoFinished
+  onSearchFinished
+  onGetWordInfoByKeyFinished
+  onLaunchImportBooksFinished
+  onSelectUnitFinished
+  onSelectBookFinished
+  onGetLrcSentencesFinished
+  onGetEntranceExamSprintInfo
+  onGetLastListenFinished
+  onUpdateBookInfoFinished
+  onHttpGetBookDownloadInfoFinished
+  onHttpGetBookDownloadInfoFinished, responseInfo: 
+  selectedUnit should be string
+  selectedBook should be string
+  onUpdateBookInfoFinished, bookid: 
+  15JSTextbookProxy
+  *ZL20textbook_module_initP9JSContextP11JSModuleDefEUlvE_

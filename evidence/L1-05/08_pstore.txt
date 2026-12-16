@@ -1,0 +1,70 @@
+# L1-05 / 08 pstore / ramoops 与 panic 收集（recorded，SNAP-2026-12-15）
+
+[1] fstab（rootfs_x etc/fstab）
+# <file system>			<mount pt>		<type>		<options>		<dump>	<pass>
+/dev/root			/			ext2		rw,noauto		0	1
+proc				/proc			proc		defaults		0	0
+devpts				/dev/pts		devpts		defaults,gid=5,mode=620	0	0
+tmpfs				/dev/shm		tmpfs		mode=0777		0	0
+tmpfs				/tmp			tmpfs		mode=1777		0	0
+tmpfs				/run			tmpfs		mode=0755,nosuid,nodev	0	0
+sysfs				/sys			sysfs		defaults		0	0
+debug				/sys/kernel/debug	debugfs		defaults		0	0
+pstore				/sys/fs/pstore		pstore		defaults		0	0
+/dev/mmcblk0p11	/userdata		ext4		defaults		0	1
+
+[2] mounts.txt 中 pstore/debugfs 行
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+
+[3] dmesg 中 ramoops / pstore 行（fw_dump/meta/dmesg.txt）
+   80: [    0.307469] ramoops: dmesg-0	0x18000@0x0000000000110000
+   81: [    0.307954] ramoops: dmesg-1	0x18000@0x0000000000128000
+   82: [    0.313569] ramoops: console	0x80000@0x0000000000140000
+   83: [    0.314067] ramoops: pmsg	0x30000@0x00000000001c0000
+   85: [    0.315218] pstore: Registered ramoops as persistent store backend
+   86: [    0.315790] ramoops: using 0xe0000@0x110000, ecc: 0
+  304: [    0.677008] pstore: Using crash dump compression: deflate
+
+[4] etc/init.d/S99collect_panic（sha256 1233546e0bbf…，905 B，0755）
+
+#!/bin/sh
+
+case "$1" in
+    start)
+        printf "Starting collect_panic"
+        # copy last log at kernel panic
+        is_crash=`cat /sys/fs/pstore/console-ramoops-0 |grep "Call trace"`
+        is_panic=`cat /sys/fs/pstore/console-ramoops-0 |grep "panic"`
+        if [ "" != "$is_crash" ] || [ "" != "$is_panic" ] ; then
+            panic_dir=kernel_panic_`date +%Y%m%d_%H%M%S`
+            if [ ! -d /userdata/syslog/$panic_dir ]; then
+                mkdir -p /userdata/syslog/$panic_dir
+            fi
+            cp /sys/fs/pstore/* /userdata/syslog/$panic_dir
+        fi
+        if [ -f "/userdisk/corefile" ];then
+            rm -rf /userdisk/corefile
+        fi
+        mkdir -p /userdisk/corefile
+        cp /tmp/mountall* /userdisk/corefile
+    ;;
+  stop)
+        printf "Stopping collect_panic"
+        echo "OK"
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit $?
+
+[5] /userdata/syslog 列表（L2-04/06_logs.txt SYSLOG_LS）中无 kernel_panic_* 子目录
+
+[6] 备注
+- ramoops 区域（dmesg 0.307–0.315）：dmesg-0 0x18000@0x110000、dmesg-1 0x18000@0x128000、console 0x80000@0x140000、pmsg 0x30000@0x1c0000；合计 0xe0000@0x110000，ecc=0。
+- 启动时 S99collect_panic 读 /sys/fs/pstore/console-ramoops-0，命中 'Call trace' 或 'panic' 才复制 /sys/fs/pstore/* 到 /userdata/syslog/kernel_panic_<时间>。
+- 快照 syslog 目录无 kernel_panic_* → 未见已收集的 panic 转储；/sys/fs/pstore 目录内容未采集（未知）。

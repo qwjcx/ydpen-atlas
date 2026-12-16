@@ -1,0 +1,267 @@
+{
+ "bucket": "L5-27",
+ "title": "单词本",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8080212246010681",
+  "app_name": "单词本",
+  "version": "2.8.10",
+  "installed_version": "2.8.11",
+  "preset_amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8080212246010681.amr",
+  "amr_sha256": "e3387b1589c450ff86a3aaf89fc30c2c35b7f60378ee5cb427dd1b9d88dd0d42",
+  "amr_bytes": 3320438,
+  "installed_dir": "/userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b",
+  "files_amr": 172,
+  "files_installed": 172
+ },
+ "redaction": [
+  "构建源路径 atom 替换为 <build-src>；.so 含构建路径的行不收录",
+  "设备主机名掩码 <pen-host>；wordbook.db 用户 tag 掩码 <user-tag>",
+  "长 hex/alnum token 掩码；无 SN/私钥/凭据值/内网 IP/本机绝对路径",
+  "原始 .amr、解包树、.so 二进制不入本目录（Tier 0 留在私有 vault）"
+ ],
+ "entries": [
+  {
+   "alias": "L5-27#1",
+   "eid": "E-0a3ce2afdc1a",
+   "file": "evidence/L5-27/atom_tables.json",
+   "bytes": 188157,
+   "sha256": "0a3ce2afdc1a3837a7b2a0d04a480b40ede1cbef9d4880170ad9766c95fa5313",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "55 个 js.bin 的 QuickJS atom 表（9,990 atom；宽字符 107/71 唯一；构建源路径 atom 已替换 <build-src>）"
+  },
+  {
+   "alias": "L5-27#2",
+   "eid": "E-09d672efffff",
+   "file": "evidence/L5-27/stats.json",
+   "bytes": 2249,
+   "sha256": "09d672efffff753176fc78b2f7bb6d707d2748a3a51c463e0004fd743b9606c7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数（文件/字节/atom/宽字符/依赖边/页面/JSAPI/端点/服务命令与事件/调用方）"
+  },
+  {
+   "alias": "L5-27#3",
+   "eid": "E-2b9a36c5eea3",
+   "file": "evidence/L5-27/app_audit.txt",
+   "bytes": 3055,
+   "sha256": "2b9a36c5eea3059acfbfe2cc8a95297f07c5ef7106aa425600b6997636c3a643",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest 8 键 / cert 170 条复算 / 文件分组 / amr 2.8.10 vs 安装 2.8.11 对比"
+  },
+  {
+   "alias": "L5-27#4",
+   "eid": "E-eee3f04743f2",
+   "file": "evidence/L5-27/depgraph.json",
+   "bytes": 15585,
+   "sha256": "eee3f04743f2d98f4da73b4edeb1b0464a23800d1b4d1f2980783446fcc9c1bc",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图：55 节点 / 173 条 require 边 / 8 根 / 30 条未解析（外部共享 UI 已掩码 + \"./\"）"
+  },
+  {
+   "alias": "L5-27#5",
+   "eid": "E-0615d535993b",
+   "file": "evidence/L5-27/pages.json",
+   "bytes": 1945,
+   "sha256": "0615d535993b53ed8f1847ef56bb5f4a19a52f58d248ac3759ad927a36a482a4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "app.js.bin pages 6 项与入口映射、入口壳 index.js.bin 的 themeName 分派"
+  },
+  {
+   "alias": "L5-27#6",
+   "eid": "E-26f0f36a36fd",
+   "file": "evidence/L5-27/hooks.txt",
+   "bytes": 1958,
+   "sha256": "26f0f36a36fdac8cbc9abca71767c93e430fb8c8bc309b7343dad6067cf299d7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生命周期钩子 atom 存在性矩阵（app/index/simulator 与 Vue 组件）"
+  },
+  {
+   "alias": "L5-27#7",
+   "eid": "E-ea3cd5085479",
+   "file": "evidence/L5-27/jsapi_matrix.txt",
+   "bytes": 8088,
+   "sha256": "ea3cd5085479d6349b1a5c07b31b6397731030c281b26d7f4b3fd066bbc3e496",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS 侧 $falcon/$service_proxy/navTo 等与 native JSWordBookProxy 46 方法名出现矩阵"
+  },
+  {
+   "alias": "L5-27#8",
+   "eid": "E-39d6a20fe730",
+   "file": "evidence/L5-27/cross_app.txt",
+   "bytes": 4545,
+   "sha256": "39d6a20fe730dac18c053ecfaaa2eb7afb805430625404395e0af624e5fe9d87",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本 app 向外的 falcon:// 通道、$service_proxy 消费者、外部 wordbook 服务调用方"
+  },
+  {
+   "alias": "L5-27#9",
+   "eid": "E-635f425c6a43",
+   "file": "evidence/L5-27/cross_app_callers.json",
+   "bytes": 2903,
+   "sha256": "635f425c6a4325b1b38b663dbb460b432a3ff6a3746a515df9eed6d5d1c08201",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "扫描 ../../<桶>/atom_tables.json 得到的 5 个外部调用方及其命令/事件集合"
+  },
+  {
+   "alias": "L5-27#10",
+   "eid": "E-2d142271a174",
+   "file": "evidence/L5-27/endpoints.json",
+   "bytes": 1223,
+   "sha256": "2d142271a174d94c5689e7381d5354e0cce82bac9455006831c5adfe1ba49f13",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS atom URL（仅 Vue 文案）与 .so URL / 协议片段"
+  },
+  {
+   "alias": "L5-27#11",
+   "eid": "E-9ae55e9d6024",
+   "file": "evidence/L5-27/so_summary.txt",
+   "bytes": 3806,
+   "sha256": "9ae55e9d60247c681438b6cce6690400f397d0be0a8b7f8d329557cb16ebedc6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "4 个 aarch64 ELF 摘要、dynsym/导出/导入计数、JSWordBookProxy 46 方法全表与分类"
+  },
+  {
+   "alias": "L5-27#12",
+   "eid": "E-c45d866c98d0",
+   "file": "evidence/L5-27/so_strings_filtered.txt",
+   "bytes": 6088,
+   "sha256": "c45d866c98d044c0d54a30c1766fa9c407e4694fcae1bab47c9a4a202fd27009",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 amr .so 的脱敏非 mangled 字符串摘录（端点/SQL/路径/同步日志/PDF 导出/JSAPI 日志）"
+  },
+  {
+   "alias": "L5-27#13",
+   "eid": "E-0a1d76dc2795",
+   "file": "evidence/L5-27/so_tables.txt",
+   "bytes": 2397,
+   "sha256": "0a1d76dc27953a81e519fdf46d964d6dca343833258c6c392f59c314c57e7fb3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "wordbook.db 三类表 schema（.so 内嵌 + 设备实测，用户 tag 已掩码）"
+  },
+  {
+   "alias": "L5-27#14",
+   "eid": "E-f4a38e69386c",
+   "file": "evidence/L5-27/compare_installed.txt",
+   "bytes": 2940,
+   "sha256": "f4a38e69386cc30cb5ee03dc42b9e1b2a8822e84c11d0c9d60c5d70348e685c9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "amr 2.8.10 与安装 2.8.11 的 172 文件/哈希/符号对比"
+  },
+  {
+   "alias": "L5-27#15",
+   "eid": "E-655ba9b08a9d",
+   "file": "evidence/L5-27/device_probe.txt",
+   "bytes": 12962,
+   "sha256": "655ba9b08a9d7a7aafcf2c8b67f95884a6384db7e295f4d028772747c22e666d",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针输出（安装树/库哈希/db schema/进程 maps/日志引用；主机名与用户 tag 已掩码）"
+  },
+  {
+   "alias": "L5-27#16",
+   "eid": "E-30e101cae2d3",
+   "file": "evidence/L5-27/device_probe.sh",
+   "bytes": 1954,
+   "sha256": "30e101cae2d3d7a6f49447b40d2de5deb6d13442ce8b21e10f3f4c4d15611704",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "设备只读探针脚本（ssh sh -s stdin；只读命令）"
+  },
+  {
+   "alias": "L5-27#17",
+   "eid": "E-26fa4a80888b",
+   "file": "evidence/L5-27/analyze.js",
+   "bytes": 18965,
+   "sha256": "26fa4a80888b92b4617e2e0ac0e22389ef21171301d846f5f807be4d892ecd3a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "静态解剖主脚本（可复算 atom 表/depgraph/pages/hooks/jsapi/cross-app/endpoints/ELF 摘要/stats）"
+  },
+  {
+   "alias": "L5-27#18",
+   "eid": "E-803e7c3d4dea",
+   "file": "evidence/L5-27/elf.js",
+   "bytes": 5997,
+   "sha256": "803e7c3d4deaa861c705c7303064a28cae02fbe9bec3b7f55378741cf2f8a90f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "纯 Node ELF64 解析与 Itanium 反修饰（dynsym、DT_NEEDED、JS* 类方法）"
+  },
+  {
+   "alias": "L5-27#19",
+   "eid": "E-f4e514d890cf",
+   "file": "evidence/L5-27/atoms.js",
+   "bytes": 1749,
+   "sha256": "f4e514d890cf89b1a9500715dd35cbb50395d98647fe599fe139b05ac3ff5d3b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS 字节码 atom 表解析（leb128 版本/计数/atom 串）"
+  },
+  {
+   "alias": "L5-27#20",
+   "eid": "E-65cc08524267",
+   "file": "evidence/L5-27/strings.js",
+   "bytes": 1009,
+   "sha256": "65cc085242678adda9acd3e14ff7bbf12031b00cfa3a91cd45c976548879c838",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".so 可打印 ASCII 串抽取（去重）"
+  },
+  {
+   "alias": "L5-27#21",
+   "eid": "E-4bdee5ab14d1",
+   "file": "evidence/L5-27/finalize.js",
+   "bytes": 8805,
+   "sha256": "4bdee5ab14d19a5ff907e69b86b814eb0f7dcfd9a7116ef260229fe7a79bcd7b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成过滤字符串/SQL 表/安装对比/设备探针脱敏文本"
+  },
+  {
+   "alias": "L5-27#22",
+   "eid": "E-2a8be64e88b9",
+   "file": "evidence/L5-27/scan_callers_json.js",
+   "bytes": 2213,
+   "sha256": "2a8be64e88b936b4b729aea2553f2f420ede4fa549f01ce898dfc704f57decef",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "从 atlas evidence 桶的 atom_tables 检索 wordbook 服务调用方"
+  },
+  {
+   "alias": "L5-27#23",
+   "eid": "E-61b1e9f0f192",
+   "file": "evidence/L5-27/README.md",
+   "bytes": 7407,
+   "sha256": "61b1e9f0f192c9cb773e1afae68abe5dac5dcd621db0a84b3800c4cb4f6075e9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-27#24",
+   "eid": "E-9a57be37cabe",
+   "file": "evidence/L5-27/make_manifest.js",
+   "bytes": 4858,
+   "sha256": "9a57be37cabe2eca6013a26705081c07eebc2b5f6ac9f3ade44c08b15df900ec",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生成本 manifest（E 编号 = sha256[:12]）"
+  }
+ ]
+}

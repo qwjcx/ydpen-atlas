@@ -1,0 +1,520 @@
+{
+ "JS_NewRuntime": [],
+ "JS_NewRuntime2": [
+  {
+   "insn": "0xb9440",
+   "target": "0xcb780",
+   "string": "\u0001"
+  },
+  {
+   "insn": "0xb9458",
+   "target": "0xcb5a0",
+   "string": "\u0019"
+  }
+ ],
+ "JS_FreeRuntime": [
+  {
+   "insn": "0xb8e64",
+   "target": "0xc9fa0",
+   "string": "count_list before %d\n"
+  },
+  {
+   "insn": "0xb8fa4",
+   "target": "0xc9fd0",
+   "string": "free FunctionBytecode(%d) %p\n"
+  },
+  {
+   "insn": "0xb8fb0",
+   "target": "0xc9ff0",
+   "string": "free JSContext(%d) %p\n"
+  },
+  {
+   "insn": "0xb90fc",
+   "target": "0xca038",
+   "string": "free String: "
+  },
+  {
+   "insn": "0xb9250",
+   "target": "0xc9fb8",
+   "string": "free JSObject(%d) %p\n"
+  },
+  {
+   "insn": "0xb9298",
+   "target": "0xca048",
+   "string": "string_list non-leak"
+  },
+  {
+   "insn": "0xb92a8",
+   "target": "0xca020",
+   "string": "gc_obj_list non-leak"
+  }
+ ],
+ "JS_NewContext": [],
+ "JS_NewContextRaw": [
+  {
+   "insn": "0xab180",
+   "target": "0xc7548",
+   "string": ""
+  }
+ ],
+ "JS_FreeContext": [],
+ "JS_Eval": [
+  {
+   "insn": "0x65318",
+   "target": "0xc7c90",
+   "string": "eval is not supported"
+  }
+ ],
+ "JS_EvalFunction": [
+  {
+   "insn": "0x6b194",
+   "target": "0xc83f0",
+   "string": "bytecode function expected"
+  }
+ ],
+ "JS_ExecutePendingJob": [],
+ "JS_ReadObject": [
+  {
+   "insn": "0xb70c0",
+   "target": "0xc8120",
+   "string": "read after the end of the buffer"
+  },
+  {
+   "insn": "0xb725c",
+   "target": "0xc9cb8",
+   "string": "invalid version (%d expected=%d)"
+  }
+ ],
+ "JS_WriteObject2": [],
+ "JS_ResolveModule": [],
+ "QJS_ImportModule": [
+  {
+   "insn": "0xbceac",
+   "target": "0xca380",
+   "string": "QJS_ImportModule could not load module '%s'"
+  }
+ ],
+ "QJS_CompileScript": [
+  {
+   "insn": "0xbc48c",
+   "target": "0xc9350",
+   "string": "function"
+  },
+  {
+   "insn": "0xbc49c",
+   "target": "0xca310",
+   "string": " CompiledFunc("
+  },
+  {
+   "insn": "0xbc4e4",
+   "target": "0xca320",
+   "string": ") {"
+  },
+  {
+   "insn": "0xbc500",
+   "target": "0xca328",
+   "string": "})"
+  },
+  {
+   "insn": "0xbc674",
+   "target": "0xc7c90",
+   "string": "eval is not supported"
+  }
+ ],
+ "QJS_RunSnapshot": [
+  {
+   "insn": "0xba5d8",
+   "target": "0xc7548",
+   "string": ""
+  },
+  {
+   "insn": "0xba5f4",
+   "target": "0xca0b8",
+   "string": "<empty hole>"
+  },
+  {
+   "insn": "0xba730",
+   "target": "0xca0a0",
+   "string": "step1: tmDiff %lldms\n"
+  },
+  {
+   "insn": "0xba780",
+   "target": "0xca0e0",
+   "string": "(GC JSContext)"
+  },
+  {
+   "insn": "0xba840",
+   "target": "0xca0c8",
+   "string": "step2: tmDiff %lldms\n"
+  },
+  {
+   "insn": "0xba880",
+   "target": "0xca0f0",
+   "string": "step3: tmDiff %lldms\n"
+  },
+  {
+   "insn": "0xba8e4",
+   "target": "0xca108",
+   "string": "step4: tmDiff %lldms\n"
+  },
+  {
+   "insn": "0xbab28",
+   "target": "0xca240",
+   "string": "<shape_proto>"
+  },
+  {
+   "insn": "0xbac84",
+   "target": "0xca1e8",
+   "string": "<var_ref detached>"
+  },
+  {
+   "insn": "0xbacc0",
+   "target": "0xca170",
+   "string": "<shape>"
+  },
+  {
+   "insn": "0xbad30",
+   "target": "0xca1b8",
+   "string": "<prop> %s"
+  },
+  {
+   "insn": "0xbadfc",
+   "target": "0xca200",
+   "string": "<resolving_funcs[0]>"
+  },
+  {
+   "insn": "0xbae30",
+   "target": "0xca218",
+   "string": "<resolving_funcs[1]>"
+  },
+  {
+   "insn": "0xbae68",
+   "target": "0xca250",
+   "string": "<js_context>"
+  },
+  {
+   "insn": "0xbb074",
+   "target": "0xc7010",
+   "string": "on]\n"
+  },
+  {
+   "insn": "0xbb3a8",
+   "target": "0xc9ed8",
+   "string": "[shape]"
+  },
+  {
+   "insn": "0xbb3e8",
+   "target": "0xc9f08",
+   "string": "[js_context]"
+  },
+  {
+   "insn": "0xbb400",
+   "target": "0xc7218",
+   "string": "%u"
+  },
+  {
+   "insn": "0xbb444",
+   "target": "0xca1c8",
+   "string": "<class_id>"
+  },
+  {
+   "insn": "0xbb47c",
+   "target": "0xca1d8",
+   "string": "<cpool>"
+  },
+  {
+   "insn": "0xbb4b4",
+   "target": "0xca010",
+   "string": "st after %d\n"
+  },
+  {
+   "insn": "0xbb4e4",
+   "target": "0xca1e0",
+   "string": "<realm>"
+  },
+  {
+   "insn": "0xbb564",
+   "target": "0xca178",
+   "string": "<getter> %s"
+  },
+  {
+   "insn": "0xbb5dc",
+   "target": "0xca188",
+   "string": "<setter> %s"
+  },
+  {
+   "insn": "0xbb678",
+   "target": "0xca1a8",
+   "string": "<autoinit> %s"
+  },
+  {
+   "insn": "0xbb6f8",
+   "target": "0xca198",
+   "string": "<var_ref> %s"
+  },
+  {
+   "insn": "0xbb724",
+   "target": "0xca260",
+   "string": "step5-main: tmDiff %lldms\n"
+  },
+  {
+   "insn": "0xbb9a8",
+   "target": "0xca018",
+   "string": " %d\n"
+  },
+  {
+   "insn": "0xbba0c",
+   "target": "0xca230",
+   "string": "<async_func>"
+  },
+  {
+   "insn": "0xbbb60",
+   "target": "0xc9ee0",
+   "string": "[var_ref]"
+  },
+  {
+   "insn": "0xbbbb0",
+   "target": "0xca158",
+   "string": "[function_bytecode %s]"
+  },
+  {
+   "insn": "0xbbbc8",
+   "target": "0xc9ef0",
+   "string": "[async_function]"
+  },
+  {
+   "insn": "0xbbbdc",
+   "target": "0xc9f18",
+   "string": "[unknown %d]"
+  },
+  {
+   "insn": "0xbbc48",
+   "target": "0xca2f0",
+   "string": "step6-finished: tmDiff %lldms\n"
+  },
+  {
+   "insn": "0xbbe4c",
+   "target": "0xca130",
+   "string": "Object{}"
+  },
+  {
+   "insn": "0xbbe6c",
+   "target": "0xca2a0",
+   "string": "accEdgeCount %d expect %d\n"
+  },
+  {
+   "insn": "0xbbebc",
+   "target": "0xca120",
+   "string": "prototype"
+  },
+  {
+   "insn": "0xbbf48",
+   "target": "0xca140",
+   "string": "FuncCtor / "
+  },
+  {
+   "insn": "0xbbfc4",
+   "target": "0xca150",
+   "string": "Func / "
+  },
+  {
+   "insn": "0xbbfe8",
+   "target": "0xca2c0",
+   "string": "edges[%d].to_node not fixed to_node %ld!\n"
+  }
+ ],
+ "QJS_DumpSnapshot": [
+  {
+   "insn": "0x2e020",
+   "target": "0xc6b90",
+   "string": "%s"
+  },
+  {
+   "insn": "0x2e030",
+   "target": "0xc6b88",
+   "string": "{\n"
+  },
+  {
+   "insn": "0x2e048",
+   "target": "0xc6b98",
+   "string": "\"snapshot\": {\n"
+  },
+  {
+   "insn": "0x2e054",
+   "target": "0xc6ef8",
+   "string": "\n],"
+  },
+  {
+   "insn": "0x2e064",
+   "target": "0xc6ba8",
+   "string": "{\"node_fields\":[\"type\",\"name\",\"id\",\"self_size\",\"edge_count\",\"trace_node_id\"],\"node_types\":[[\"hidden\",\"array\",\"string\",\"object\",\"code\",\"closure\",\"regexp\",\"number\",\"native\",\"synthetic\",\"concatenated string\",\"sliced string\",\"symbol\",\"bigint\"],\"string\",\"number\",\"number\",\"number\",\"number\",\"number\"],\"edge"
+  },
+  {
+   "insn": "0x2e068",
+   "target": "0xc6e90",
+   "string": "    \"meta\": %s,\n"
+  },
+  {
+   "insn": "0x2e080",
+   "target": "0xc6ea8",
+   "string": "\"node_count\":%d,\"edge_count\":%d,\"trace_function_count\":%d},\n"
+  },
+  {
+   "insn": "0x2e090",
+   "target": "0xc6ee8",
+   "string": "\"nodes\":[\n"
+  },
+  {
+   "insn": "0x2e0c0",
+   "target": "0xc6f00",
+   "string": "\"edges\":[\n"
+  },
+  {
+   "insn": "0x2e0f4",
+   "target": "0xc6f10",
+   "string": "\"trace_function_infos\":[],\n"
+  },
+  {
+   "insn": "0x2e108",
+   "target": "0xc6f30",
+   "string": "\"trace_tree\":[],\n"
+  },
+  {
+   "insn": "0x2e11c",
+   "target": "0xc6f48",
+   "string": "\"samples\":[],\n"
+  },
+  {
+   "insn": "0x2e128",
+   "target": "0xc6f58",
+   "string": "\"locations\":[],\n"
+  },
+  {
+   "insn": "0x2e140",
+   "target": "0xc6f70",
+   "string": "\"strings\":[\n"
+  },
+  {
+   "insn": "0x2e164",
+   "target": "0xc6f80",
+   "string": "\n]"
+  },
+  {
+   "insn": "0x2e170",
+   "target": "0xc6f88",
+   "string": "\n}\n"
+  }
+ ],
+ "QJS_SSInit": [],
+ "QJS_SetModuleName": [],
+ "JS_SetModuleLoaderFunc": [],
+ "JS_Call": [],
+ "JS_CallConstructor": [
+  {
+   "insn": "0x71f40",
+   "target": "0xc7578",
+   "string": "not a function"
+  },
+  {
+   "insn": "0x71f88",
+   "target": "0xc75b8",
+   "string": "not a constructor"
+  }
+ ],
+ "JS_SetInterruptHandler": [],
+ "JS_RunGC": [],
+ "QJS_SetMVVMHook": [],
+ "QJS_GetStack": [
+  {
+   "insn": "0xbc6b4",
+   "target": "0xca790",
+   "string": "Error"
+  },
+  {
+   "insn": "0xbc6fc",
+   "target": "0xc7018",
+   "string": "stack"
+  }
+ ],
+ "QJS_DumpMemoryUsageOfCtx": [],
+ "JS_NewClass": [],
+ "JS_SetPropertyInternal": [
+  {
+   "insn": "0x99e9c",
+   "target": "0xc96d0",
+   "string": "out-of-bound numeric index"
+  },
+  {
+   "insn": "0x9a0fc",
+   "target": "0xc9680",
+   "string": "cannot set property '%s' of null"
+  },
+  {
+   "insn": "0x9a154",
+   "target": "0xc96a8",
+   "string": "cannot set property '%s' of undefined"
+  },
+  {
+   "insn": "0x9a254",
+   "target": "0xc7218",
+   "string": "%u"
+  },
+  {
+   "insn": "0x9a290",
+   "target": "0xc71a0",
+   "string": "<null>"
+  },
+  {
+   "insn": "0x9a458",
+   "target": "0xc7640",
+   "string": "'%s' is read-only"
+  },
+  {
+   "insn": "0x9a758",
+   "target": "0xc76d0",
+   "string": "'%s' is not defined"
+  },
+  {
+   "insn": "0x9a78c",
+   "target": "0xc7c08",
+   "string": "not an object"
+  },
+  {
+   "insn": "0x9a9f8",
+   "target": "0xc79f8",
+   "string": "object is not extensible"
+  },
+  {
+   "insn": "0x9adc8",
+   "target": "0xc7748",
+   "string": "ArrayBuffer is detached"
+  }
+ ],
+ "JS_GetPropertyInternal": [
+  {
+   "insn": "0x45dd4",
+   "target": "0xc7968",
+   "string": "cannot read property '%s' of undefined"
+  },
+  {
+   "insn": "0x45ee8",
+   "target": "0xc7218",
+   "string": "%u"
+  },
+  {
+   "insn": "0x4601c",
+   "target": "0xc7940",
+   "string": "cannot read property '%s' of null"
+  },
+  {
+   "insn": "0x460d4",
+   "target": "0xc71a0",
+   "string": "<null>"
+  },
+  {
+   "insn": "0x463d8",
+   "target": "0xc7748",
+   "string": "ArrayBuffer is detached"
+  }
+ ]
+}

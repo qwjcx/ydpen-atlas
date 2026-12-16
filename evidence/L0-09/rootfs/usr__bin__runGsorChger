@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# when hal-screen off
+
+power_state=$(cat /sys/class/power_supply/ac/online)
+
+if [ -e /tmp/.screen_state  ]; then
+	screen_state=$(cat /tmp/.screen_state | cut -d"=" -f2)
+	#echo $screen_state
+	if [ $screen_state == "0"  ]; then
+		if [ $power_state == "1"  ]; then
+			echo 6 > /sys/kernel/rk817_cur/charge_cur
+		fi
+	elif [ $screen_state == "1"  ]; then
+		if [ $power_state == "1"  ]; then
+			echo 1 > /sys/kernel/rk817_cur/charge_cur
+		fi
+	fi
+else
+	echo "screen_on=1" > /tmp/.screen_state
+fi

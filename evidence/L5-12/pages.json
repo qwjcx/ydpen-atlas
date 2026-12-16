@@ -1,0 +1,366 @@
+{
+ "pages": [
+  {
+   "route": "pages/cleanUp/cleanUp.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "cleanUp.js.bin"
+   ]
+  },
+  {
+   "route": "pages/index/index.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "index.js.bin"
+   ]
+  },
+  {
+   "route": "pages/home/home.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "home.js.bin",
+   "shell_atoms": 25,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenHome-28752340.js",
+    "./ApolloHome-42fbf09e.js",
+    "./Y06Home-6a232181.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "home.js"
+    ],
+    "./DictPenHome-28752340.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloHome-42fbf09e.js": [
+     "./DictPenHome-28752340.js",
+     "apollo"
+    ],
+    "./Y06Home-6a232181.js": [
+     "./ApolloHome-42fbf09e.js",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/editUserInfo/editUserInfo.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "editUserInfo.js.bin",
+   "shell_atoms": 24,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenEdit-c0564c77.js",
+    "./ApolloEdit-c17bf47a.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "editUserInfo.js"
+    ],
+    "./DictPenEdit-c0564c77.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloEdit-c17bf47a.js": [
+     "apollo",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/error/error.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "error.js.bin",
+   "shell_atoms": 24,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenError-49209d29.js",
+    "./ApolloError-b57fcf8c.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "error.js"
+    ],
+    "./DictPenError-49209d29.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloError-b57fcf8c.js": [
+     "apollo",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/groupJoin/groupJoin.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "groupJoin.js.bin",
+   "shell_atoms": 24,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenGroupJoin-85190852.js",
+    "./ApolloGroupJoin-e8de8ca5.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "groupJoin.js"
+    ],
+    "./DictPenGroupJoin-85190852.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloGroupJoin-e8de8ca5.js": [
+     "apollo",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/pkStart/pkStart.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "pkStart.js.bin",
+   "shell_atoms": 24,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenPkStart-57557b61.js",
+    "./ApolloPkStart-4e0f048a.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "pkStart.js"
+    ],
+    "./DictPenPkStart-57557b61.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloPkStart-4e0f048a.js": [
+     "apollo",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/pkRecord/pkRecord.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "pkRecord.js.bin",
+   "shell_atoms": 25,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenPkRecord-9a8d9cc7.js",
+    "./ApolloPkRecord-6ea7c8d8.js",
+    "./Y06PkRecord-ccebca7a.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "pkRecord.js"
+    ],
+    "./DictPenPkRecord-9a8d9cc7.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloPkRecord-6ea7c8d8.js": [
+     "./DictPenPkRecord-9a8d9cc7.js",
+     "apollo"
+    ],
+    "./Y06PkRecord-ccebca7a.js": [
+     "./ApolloPkRecord-6ea7c8d8.js",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/pkExercises/pkExercises.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "pkExercises.js.bin",
+   "shell_atoms": 24,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenPkExercises-3facf277.js",
+    "./ApolloPkExercises-e7c24ee1.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "pkExercises.js"
+    ],
+    "./DictPenPkExercises-3facf277.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloPkExercises-e7c24ee1.js": [
+     "apollo",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/pkTaskList/pkTaskList.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "pkTaskList.js.bin",
+   "shell_atoms": 24,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenPkTaskList-6da53989.js",
+    "./ApolloPkTaskList-3bc4e953.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "pkTaskList.js"
+    ],
+    "./DictPenPkTaskList-6da53989.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloPkTaskList-3bc4e953.js": [
+     "apollo",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/ranks/ranks.js",
+   "kind": "theme-shell",
+   "impl": [],
+   "shell": "ranks.js.bin",
+   "shell_atoms": 25,
+   "loadRootPage": true,
+   "requires": [
+    "./index-d083075b.js",
+    "./DictPenRanks-96b6b0ad.js",
+    "./ApolloRanks-577fe988.js",
+    "./Y06Ranks-1a920da9.js"
+   ],
+   "before_each_req": {
+    "./index-d083075b.js": [
+     "ranks.js"
+    ],
+    "./DictPenRanks-96b6b0ad.js": [
+     "ref",
+     "dictpen"
+    ],
+    "./ApolloRanks-577fe988.js": [
+     "./DictPenRanks-96b6b0ad.js",
+     "apollo"
+    ],
+    "./Y06Ranks-1a920da9.js": [
+     "./ApolloRanks-577fe988.js",
+     "y06"
+    ]
+   }
+  },
+  {
+   "route": "pages/apollo/syncLearn/syncTaskList.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSyncTaskList.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/syncLearn/syncStudyPlan.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSyncStudyPlan.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/syncLearn/syncDownload.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSyncDownload.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/syncLearn/syncLearnList.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSyncLearnList.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/syncLearn/syncExercises.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSyncExercises.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/treeHole/treeHole.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloTreeHole.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/treeHole/list.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloTreeHoleList.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/treeHole/write.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloTreeHoleWrite.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/special/specailTaskList.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSpecialTaskList.js.bin"
+   ]
+  },
+  {
+   "route": "pages/apollo/special/specialGroupList.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "apolloSpecialGroupList.js.bin"
+   ]
+  },
+  {
+   "route": "pages/dictpen/dictpenGuide/dictpenGuide.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "dictpenGuide.js.bin"
+   ]
+  },
+  {
+   "route": "pages/dictpen/groupIntroduce/groupIntroduce.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "dictpenGroupIntroduce.js.bin"
+   ]
+  },
+  {
+   "route": "pages/dictpen/pk/pkGrade.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "dictpenPkGrade.js.bin"
+   ]
+  },
+  {
+   "route": "pages/dictpen/pk/seasonExplain.vue",
+   "kind": "vue-impl",
+   "impl": [
+    "dictpenSeasonExplain.js.bin"
+   ]
+  }
+ ],
+ "theme_branches": {}
+}

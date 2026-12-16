@@ -1,0 +1,319 @@
+=== libjsapi_mediaplayer.so ===
+  18JSMediaPlayerProxy
+  29JSMediaPlayerTextExplainProxy
+  JSMediaPlayerProxy::isAiSoundOpened= %d
+  JSMediaPlayerProxy::isPlaying= %d
+  MediaPlayerTextExplain
+  N18JSMediaPlayerProxy22ServiceThreadSchedulerE
+  St23_Sp_counted_ptr_inplaceIN18JSMediaPlayerProxy22ServiceThreadSchedulerESaIS1_ELN9__gnu_cxx12_Lock_policyE2EE
+  ZN16JQObjectTemplate3SetI18JSMediaPlayerProxyJEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+  ZN16JQObjectTemplate3SetI18JSMediaPlayerProxyJbEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+  ZN16JQObjectTemplate3SetI18JSMediaPlayerProxyJiEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+  ZN16JQObjectTemplate3SetI18JSMediaPlayerProxyJllEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+  ZN18JQFunctionTemplate14SetProtoMethodI18JSMediaPlayerProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_
+  ZN18JQFunctionTemplate19SetProtoMethodAsyncI29JSMediaPlayerTextExplainProxyEEvPKcMT_FvR19JQAsyncCallbackInfoEiEUlS6_E_
+  ZNK8JQSignalIJEE20connect_member_magicI18JSMediaPlayerProxyEEiPT_MS3_FvlE16JQSignalConnTypelEUlvE_
+  ZNK8JQSignalIJbEE20connect_member_magicI18JSMediaPlayerProxyEEiPT_MS3_FvlbE16JQSignalConnTypelEUlbE_
+  ZNK8JQSignalIJiEE20connect_member_magicI18JSMediaPlayerProxyEEiPT_MS3_FvliE16JQSignalConnTypelEUliE_
+  ZNK8JQSignalIJllEE20connect_member_magicI18JSMediaPlayerProxyEEiPT_MS3_FvlllE16JQSignalConnTypelEUlllE_
+  _Unwind_Resume
+  _mediaplayer_mutex
+  _mediaplayer_textexplain_mutex
+  aiSubtitleProducer
+  closeABRepeat
+  closeRepeatSentence
+  continueCountDownTimer
+  countDownTimerStatus
+  currentCountDown
+  geSubtitlePosIndex
+  getABRepeatA
+  getABRepeatB
+  getABRepeatStatus
+  getAISubtitleEnable
+  getAISubtitleMode
+  getCountDownRemainTime
+  getCountDownTimerStatus
+  getCountDownTotalTime
+  getCurrentSubtitleIndex
+  getIntensiveReadEnable
+  getIntensiveReadMode
+  getPlayBackRate
+  getRepeatSentenceMode
+  getRepeatSentencePause
+  getSubtitleContent
+  getSubtitleContentGroup
+  getSubtitleLoadStatus
+  getSubtitleStatus
+  handAddRecentlyPlayHistoryRecord
+  initMediaPlayer
+  intensiveReadForbidden
+  intensiveReadLoadStateChanged
+  intensiveReadLoaded
+  intensiveReadMaintenance
+  isABRepeatMode
+  isSubtitleLoaded
+  libbusiness_mediaplayer.so
+  libjsapi_mediaplayer.so
+  libyddal_common_soundrecord.so
+  loadRecentPlayList
+  loadResumeInfo
+  mediaPlayError
+  mediaPlayer
+  mediaPlayerTextExplain
+  notifyAiSubtitleProducer
+  notifyCurrentSubtitleIndex
+  notifyIntensiveReadContent
+  notifyIntensiveReadForbidden
+  notifyIntensiveReadMaintenance
+  notifyRequestDownloadSubtitle
+  notifySubtitleContent
+  notifySubtitleLoadStatus
+  notifySubtitleStatus
+  openABRepeat
+  openRepeatSentence
+  pauseCountDownTimer
+  playBackRate should be string of float
+  playNextLrc
+  playPrevLrc
+  recentPlayListLoaded
+  saveResumeInfo
+  setABRepeatA
+  setABRepeatB
+  setAISubtitleMode
+  setCountDownToalTime
+  setIntensiveReadMode
+  setObjectCreator MediaPlayer cppObj:%x 
+  setPlayBackRate
+  setRepeatSentencePause
+  setResumeMedia
+  setSubtitleLoadStatus
+  setSubtitleStatus
+  startCountDownTimer
+  startCreateAISubtitle
+  startCreateIntensiveRead
+  startGetIntensiveReadStruct
+  startResumeMedia
+  stopCountDownTimer
+  subtitleCurrentIndex
+  subtitleLoadError
+  subtitleLoadProgressChanged
+  subtitleLoadStateChanged
+  subtitleLoaded
+  subtitleStateChanged
+  tryCreateAiSubtitle
+  ~~~~~~~~~~~~~~~~custom_init_mediaplayer_jsapis
+  (total matched: 103)
+=== libbusiness_mediaplayer.so ===
+   [test_ab_repeat] closeABRepeat
+   [test_ab_repeat] doPlay === enter check isABRepeatMode === seekPos=
+   [test_ab_repeat] doSeekPlay === enter check isABRepeatMode === seekPos=
+   [test_ab_repeat] openABRepeat pos:
+   [test_ab_repeat] resetABRepeat
+   [test_ab_repeat] setABRepeatA === failed a:
+   [test_ab_repeat] setABRepeatA === m_nABRepeatA:
+   [test_ab_repeat] setABRepeatA === target a:
+   [test_ab_repeat] setABRepeatB === failed b:
+   [test_ab_repeat] setABRepeatB === m_nABRepeatA:
+   [test_ab_repeat] setABRepeatB === target b:
+   changeToNextLrc NG. index = 
+   changeToNextLrc OK. index = 
+   cleanUp appSubtitlePath finished: 
+   cleanUp intensiveRead finished: 
+   cleanUp subtitle finished: 
+   doPlaySentence: do not play current lrc for use pause.
+   doPlaySentence: do not play next lrc for use pause.
+   doPlaySentence: doSeekPlay -> current lrc: 
+   doPlaySentence: doSeekPlay -> current next lrc: 
+   getIntensiveReadStruct 
+   handleDeviceConfig ===== m_aiSubtitleCheckMaxAudioDurationMs: 
+   handleDeviceConfig ===== m_aiSubtitleCheckMaxFileSizeKB: 
+   handleDeviceConfig ===== m_aiSubtitleCheckMaxFileUploadTimeMs: 
+   handleDeviceConfig ===== m_aiSubtitleProducer: 
+   handleDeviceConfig ===== m_aiSubtitleWaitTimeMS: 
+   handleDeviceConfig ===== m_intensiveReadForbidden: 
+   handleDeviceConfig ===== m_intensiveReadMaintenance: 
+   handleHttpResponseAiSubtitle progressInfo: 
+   m_nABRepeatA=
+   m_nABRepeatB=
+   not find mediaplayer object data
+   parseMediaLrcFilePath === 
+   parseMediaLrcFilePath === completed 
+   parseMediaLrcFilePath === started 
+   pause singleSentenceMode after close AISubtitleMode
+   playNormal -> notifyCurrentSubtitleIndex
+   playNormal -> notifySubtitleLoadState
+   playNormal -> notifySubtitleState
+   playNormal -> updateLrcItems
+   playNormal -> updateMainLrc
+   postStartMakeAiSubtitleWithFile 
+   recover singleSentenceMode after open AISubtitleMode
+   updateLrcItems -> createLrcItems
+   updateLrcItems -> loadLrcItems
+   updateLrcItems -> notifySubtitleContent
+   updateLrcItems -> setRepeatSentence
+   updateLrcItems -> updateMainLrc
+   updateLrcItems -> wipeLrcItems
+  " playNormal -> notifyCurrentSubtitleIndex"
+  " playNormal -> notifySubtitleLoadState"
+  " playNormal -> notifySubtitleState"
+  " playNormal -> updateLrcItems"
+  " playNormal -> updateMainLrc"
+  " updateLrcItems -> createLrcItems"
+  " updateLrcItems -> loadLrcItems"
+  " updateLrcItems -> notifySubtitleContent"
+  " updateLrcItems -> setRepeatSentence"
+  " updateLrcItems -> updateMainLrc"
+  " updateLrcItems -> wipeLrcItems"
+  "loadLrcItems -> tryDownloadLrc"
+  "setAISubtitleMode -> tryDownloadLrc"
+  "startCreateAISubtitle -> tryDownloadLrc"
+  %s/resource/mediaplayer/%s/%s/%s/%s.%s
+  %s/resource/mediaplayer/ai_subtitle/
+  %s/resource/mediaplayer/from_app/
+  %s/resource/mediaplayer/intensive_read/
+  %s/resource/mediaplayer/resume/info.json
+  ++++ create mediaplayer database ++++
+  /cloud/subtitle/exist
+  /cloud/subtitle/file/make
+  /cloud/subtitle/getFunctionList
+  /cloud/subtitle/player/fileStatus
+  /cloud/subtitle/player/urlStatus
+  /cloud/subtitle/text/explain
+  /cloud/subtitle/url/make
+  /database/media_player.db
+  <build-path>
+  ====== updateMainLrc++++ m_nCurrentLrcItemIndex :
+  ==YRecentPlayDbPrivate=deleteRecentlyPlayerHistoryRecordByAlbum=
+  ==YRecentPlayDbPrivate=deleteRecentlyPlayerHistoryRecordByAlbumEx=
+  ==YRecentPlayDbPrivatedeleteRecentlyPlayerHistoryRecord=
+  =lw=YMediaPlayerImp=createPlayMediaPrams=
+  =lw=YMediaPlayerImp=init=
+  =lw=handAddRecentlyPlayHistoryRecord=parse=fail=requestInfo=
+  =lw=handAddRecentlyPlayHistoryRecord=playInfo=fail=requestInfo=
+  =lw=handAddRecentlyPlayHistoryRecord=requestInfo=
+  =lw=loadRecentPlayList=
+  =mediaplayer=createTable=
+  =~YMediaPlayerBaseDb=
+  ABRepeatMode
+  N7YDALAPI14YLrcItemEntityE
+  N7YDALAPI19YRemoteDeviceConfigE
+  USE_NO_CACHE_MEDIAPLAYER
+  YMediaPlayerAIManager
+  YMediaPlayerCommon
+  YMediaPlayerImp
+  YMediaPlayerImp::PlayHistory
+  YMediaPlayerImp::createPlayMediaPrams===m_backgroundModel==
+  YMediaPlayerImp::createPlayMediaPrams===m_isAISeEnable=xx=
+  YMediaPlayerImp::createPlayMediaPrams===m_isCustomAiSoundEffectMode==
+  YMediaPlayerImp::createPlayMediaPrams===m_useLiveModel==
+  YMediaPlayerImp::createPlayMediaPrams===m_useSoftNs==
+  YMediaPlayerImp::createPlayMediaPrams===m_useSpeakerModel==
+  YMediaPlayerImp::createPlayMediaPrams===m_useStrongBassModel==
+  YMediaPlayerImp::seekPosition: 
+  YRemoteDeviceConfig
+  [--------------] handAddRecentlyPlayHistoryRecord==:
+  [--------------] handAddRecentlyPlayHistoryRecord============================================================
+  [test_countdown_timer] 
+  _Unwind_Resume
+  aiIntensiveReadForbidden
+  aiIntensiveReadMaintenance
+  aiSubtitleDesc
+  ai_lrc_producer_name
+  ai_lrc_producer_tip
+  ai_subtitle
+  changeToNextLrc
+  closeRepeatSentence
+  continueCountDownTimer
+  copy app subtitle file from to media
+  createDataBase
+  deleteRecentlyPlayerHistoryRecord
+  deleteRecentlyPlayerHistoryRecordByAlbum
+  deleteRecentlyPlayerHistoryRecordByAlbumEx
+  doPlayResumeMedia
+  find local cache subtitle: 
+  getIntensiveReadStruct
+  getIntensiveReadStruct response: 
+  handAddRecentlyPlayHistoryRecord
+  handleCreateAiSubtitle:
+  handleCreateAiSubtitleProgress:
+  handleCreateAiSubtitleProgress: 
+  handleHttpResponseAiSubtitle
+  handleHttpResponseAiSubtitle: 
+  hardware-cloud-disk-apollo
+  has_origin_lrc
+  has_trans_lrc
+  https://hardware-cloud-disk-test.youdao.com
+  https://hardware-cloud-disk.youdao.com
+  intensive_read/%s
+  is_ai_lrc_file
+  libbusiness_mediaplayer.so
+  libyddal_common_soundrecord.so
+  loadLrcItems -> tryDownloadLrc
+  loadRecentPlayList
+  m_bAISubtitleMode -> 
+  m_bIntensiveReadMode -> 
+  m_loadSubtitleStatus
+  m_strLrcContents
+  m_subtitleStatus
+  max_group_lrc_count
+  mediaLrcFile
+  mediaPlayerAiSoundEffect
+  mediaPlayerAiSubtitleMode
+  mediaPlayerAutoPlayNextWhenLoadError
+  mediaPlayerIntensiveReadMode
+  mediaPlayerPlayBackRate
+  mediaPlayerPlayCycleMode
+  mediaPlayerSentenceInterval
+  mediaPlayerSentencePause
+  mediaPlayerSentenceTimes
+  media_lrc_file
+  mediaplayer
+  mediaplayer++++open 
+  mediaplayer_aisubtitle
+  mediaplayer_aisubtitle_cache
+  mediaplayer_aisubtitle_use_file
+  mediaplayer_aisubtitle_use_url
+  mediaplayer_explanation
+  mediaplayer_explanation_%s_cache
+  mediaplayer_explanation_%s_use_%s
+  mediaplayer_explanation_%s_use_file
+  mediaplayer_explanation_%s_use_url
+  notifyIntensiveReadLoadState
+  notifyIntensiveReadLoadState 
+  openABRepeat
+  openRepeatSentence
+  pauseCountDownTimer
+  playBackRate
+  playNextLrc
+  playPrevLrc
+  postStartMakeAiSubtitleWithFile
+  recordMd5
+  recordNotSupportAi
+  record_count
+  resetIntensiveReadItems
+  setABRepeatA
+  setABRepeatB
+  setAISubtitleMode
+  setAISubtitleMode -> tryDownloadLrc
+  startCountDownTimer
+  startCreateAISubtitle -> tryDownloadLrc
+  startCreateIntensiveRead
+  startCreateIntensiveRead:
+  startGetIntensiveReadStruct update:
+  stopCountDownTimer
+  subtitlePath
+  subtitleType
+  supportRepeatSentence
+  total_lrc_count
+  tryCreateAiSubtitle
+  updateAiSubtitleMode
+  updateIntensiveReadItems
+  updateIntensiveReadItems parse media json file failed
+  updateIntensiveReadItems result: 
+  updateIntensiveReadItems: file not exist, filePath: 
+  updateIntensiveReadItems: open file error, filePath: 
+  updateIntensiveReadMode
+  updatePlayBackRate
+  updatePlayBackRate -> 
+  ~YMediaPlayerBaseDb
+  (total matched: 212)

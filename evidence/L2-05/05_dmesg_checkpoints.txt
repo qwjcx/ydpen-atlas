@@ -1,0 +1,38 @@
+# L2-05 证据 05 · dmesg 启动检查点（原文行，按时间戳）
+# source: fw_dump/meta/dmesg.txt (lines=3574, sha256=781ad8d49328d029be36c538b9a4243ac098a095f757e175f77bcc51d4c70df1)
+# 过滤: 仅匹配启动里程碑（内核子系统 probe、init 交接、S01systeminit kmsg、应用 test_start_up_time）。
+
+[    0.148659] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.148667] Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+[    0.153763] Machine model: Rockchip RK3562 ORANGE LP4 V10 Board
+[    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+[    0.418027] random: crng init done
+[    0.521323] mmc0: SDHCI controller on ff870000.mmc [ff870000.mmc] using ADMA
+[    0.585475] mmc0: new HS400 Enhanced strobe MMC card at address 0001
+[    0.710158] rk817-codec rk817-codec: rk817_probe: chip_name:0x81, chip_ver:0x75
+[    0.770671] erofs: (device mmcblk0p9): mounted with root inode @ nid 36.
+[    0.771189] Freeing unused kernel memory: 1152K
+[    0.784806] Run /sbin/init as init process
+[    0.862871] EXT4-fs (mmcblk0p11): mounted filesystem with ordered data mode. Opts: (null)
+[    0.900601] S01 run=================
+[    0.906738] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+[    0.962182] S01systeminit start miniapp
+[    1.043290] before miniapp
+[    1.071372] dw-mipi-dsi-rockchip ffb10000.dsi: [drm:dw_mipi_dsi_bridge_enable] final DSI-Link bandwidth: 420 x 2 Mbps
+[    1.077095] insmod bes2600.ko with no_dpd=1
+[    1.098410] gc05a2 2-0037: detected gc05a2 sensor
+[    1.161033] [HYN]hynitron_driver_init: Exit(2106)
+[    1.337168] [test_start_up_time] show logo start
+[    1.923710] [test_start_up_time] primaryStartup->initial
+[    1.934990] [test_start_up_time] primaryStartup->startup
+[    1.937672] [test_start_up_time] startup==preload==start
+[    1.999528] S01systeminit start miniapp over
+[    2.412209] S01systeminit start early app over
+[    2.639828] runwpa---------------
+[    2.899099] bes2600_start
+[    3.363835] EXT4-fs (mmcblk0p12): mounted filesystem with ordered data mode. Opts: (null)
+[    3.469174] bes2600_start <MAC>.
+[    3.655820] [test_start_up_time] startup==preload==finish
+[    3.658934] [test_start_up_time] startup==home==start
+[    3.772368] [test_start_up_time] startup==home==finish
+[    3.776003] [test_start_up_time] bootComplete

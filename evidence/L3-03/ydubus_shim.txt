@@ -1,0 +1,15 @@
+== libydubus_sender.so 14288 0e129f198fa0bd3993d022b9e1203110f59b9531a4fc24a2538de3a3506c310e SONAME libydubus_sender.so
+   NEEDED: libblobmsg_json.so,libubus.so,libubox.so,libydhal_base.so,libcjson.so.1,libc.so.6,ld-linux-aarch64.so.1
+   defined(ydubus/ubus): 4 ydubus_sender_deinit,ydubus_sender_init,ydubus_sender_send_event,ydubus_sender_test
+   undefined(ubus): 0 
+   dynsym defined: 10 undefined: 22
+== libydubus_center.so 10080 cb00845d4bc73f00d8e406c06ce7950fb1db4f726d9ae355564f0a91b43205f8 SONAME libydubus_center.so
+   NEEDED: libblobmsg_json.so,libubus.so,libubox.so,libc.so.6
+   defined(ydubus/ubus): 3 ydubus_center_deinit,ydubus_center_exit,ydubus_center_init
+   undefined(ubus): 5 ubus_connect,ubus_free,ubus_reconnect,ubus_register_event_handler,ubus_remove_object
+   dynsym defined: 3 undefined: 21
+== libubus.so 30552 da2788c7336557543fe6078ad6240719b3cb79b95d7fb7db6436458002d4b9e4 SONAME libubus.so
+   NEEDED: libubox.so,libc.so.6,ld-linux-aarch64.so.1
+   defined(ydubus/ubus): 28 ubus_abort_request,ubus_add_object,ubus_auto_connect,ubus_complete_deferred_request,ubus_complete_request,ubus_complete_request_async,ubus_connect,ubus_connect_ctx,ubus_free,ubus_invoke_async_fd,ubus_invoke_fd,ubus_invoke_with_msg_return,ubus_lookup,ubus_lookup_id,ubus_notify,ubus_notify_async,ubus_reconnect,ubus_register_acl,ubus_register_event_handler,ubus_register_subscriber,ubus_remove_object,ubus_send_event,ubus_send_reply,ubus_shutdown,ubus_strerror,ubus_subscribe,ubus_unsubscribe,ubus_validate_hdr
+   undefined(ubus): 0 
+   dynsym defined: 31 undefined: 48

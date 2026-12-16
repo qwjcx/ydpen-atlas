@@ -1,0 +1,524 @@
+# L7-04 evidence - OTA protocol strings: dmgr endpoints, ota_mgr/ota_download, update_engine misc
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== ota/update binaries (scan hits) ==
+[ota_mgr] 0x1125 | cJSON_Parse
+[ota_mgr] 0x1131 | cJSON_free
+[ota_mgr] 0x113c | cJSON_PrintUnformatted
+[ota_mgr] 0x1153 | cJSON_Delete
+[ota_mgr] 0x1160 | cJSON_CreateObject
+[ota_mgr] 0x1173 | cJSON_GetObjectItem
+[ota_mgr] 0x1187 | cJSON_AddStringToObject
+[ota_mgr] 0x119f | cJSON_HasObjectItem
+[ota_mgr] 0x11b3 | ota_cancelDownloading
+[ota_mgr] 0x11c9 | ota_cancelChecking
+[ota_mgr] 0x11dc | dmgr_segment_async_download_version
+[ota_mgr] 0x1219 | dmgr_async_cancel_downloading
+[ota_mgr] 0x12ad | dmgr_check_version
+[ota_mgr] 0x12ca | get_ota_rkimg_head
+[ota_mgr] 0x12dd | check_ota_ydimg_head
+[ota_mgr] 0x12f2 | trans_version_type2str
+[ota_mgr] 0x1312 | get_ota_rkimg_hdr
+[ota_mgr] 0x1324 | get_ota_ydimg_hdr
+[ota_mgr] 0x1336 | get_ota_ydimg_head
+[ota_mgr] 0x1349 | check_ota_rkimg_head
+[ota_mgr] 0x14f6 | strerror
+[ota_mgr] 0x15b1 | libcjson.so.1
+[ota_mgr] 0x15bf | libydhal_ota.so
+[ota_mgr] 0x7234 | get_ota_head failed
+[ota_mgr] 0x7248 | check_ota_img_head failed
+[ota_mgr] 0x7262 | get_ota_hdr failed
+[ota_mgr] 0x7275 | trans_version_type2str failed
+[ota_mgr] 0x72a6 | /tmp/install_ota
+[ota_mgr] 0x72ee | SLOT
+[ota_mgr] 0x72f6 | /ota_download recovery
+[ota_mgr] 0x730d | %s%s %s > /userdata/applog/ota_download_%s.log 2>&1 %c
+[ota_mgr] 0x7344 | /ota_download ab_update
+[ota_mgr] 0x735c | [callback: checkversion_prepare]
+[ota_mgr] 0x737d | error no:%d
+[ota_mgr] 0x738a | [callback: checkversion_abored]
+[ota_mgr] 0x73aa | [callback: checkversion_finished]
+[ota_mgr] 0x73cc | [callback: new version %s]
+[ota_mgr] 0x7419 | ota_pkg_status :%d
+[ota_mgr] 0x742d | ota_dl_status:%d
+[ota_mgr] 0x7470 | [callback: download_prepare]
+[ota_mgr] 0x748d | [callback: download_abored]
+[ota_mgr] 0x74a9 | download verfied failed download count %d.
+[ota_mgr] 0x74db | segment package length error,current_segment_count:%u, cur_segment_save_file_size:%llu,start_pos:%llu,end_pos:%llu.
+[ota_mgr] 0x7550 | set download exit status to 3.
+[ota_mgr] 0x756f | segment_num:%d,end_pos:%lld,saved_bytes:%lu, total_bytes:%lu, progress:%.02f, preprogress:%.02f,
+[ota_mgr] 0x75d1 | segment_num:%d,saved_bytes:%lu, total_bytes:%lu, progress:%.02f, preprogress:%.02f,
+[ota_mgr] 0x7626 | [callback: download_finished]
+[ota_mgr] 0x7644 | [callback: download_partial_finished]
+[ota_mgr] 0x7676 | rm /userdisk/update_ota.img
+[ota_mgr] 0x89ef | appversion
+[ota_mgr] 0x8a06 | [OTA]test_ctx->DEVINFO_OEM=%s
+[ota_mgr] 0x8a25 | [OTA]test_ctx->DEVINFO_PRODUCTID=%s
+[ota_mgr] 0x8a4a | [OTA]test_ctx->DEVINFO_PRODUCTSECRET=%s
+[ota_mgr] 0x8ac4 | cat /Version| grep Version | awk '{print $2}'
+[ota_mgr] 0x8af5 | cat /tmp/UpdateInfo | grep version_a | awk -F= '{print $2}'
+[ota_mgr] 0x8b31 | cat /tmp/UpdateInfo | grep version_b | awk -F= '{print $2}'
+[ota_mgr] 0x8b76 | /dev/shm/ota_mgr0
+[ota_mgr] 0x8bb1 | version_name
+[ota_mgr] 0x8bf6 | ota_install_status:%.02f
+[ota_mgr] 0x8c10 | get_cur_version error
+[ota_mgr] 0x8c48 | check error:%d
+[ota_mgr] 0x8c58 | has no new version
+[ota_mgr] 0x8c6b | dmgr_segment_info_get error
+[ota_mgr] 0x8c87 | segment.arr_len error
+[ota_mgr] 0x8c9d | segment.segment_info[i]->segment_num error
+[ota_mgr] 0x8ce9 | md5:%s,
+[ota_mgr] 0x8d00 | save_version_shm error
+[ota_mgr] 0x8edb | md5sum %s | awk '{print $1}'
+[ota_mgr] 0x8ef8 | %s %d md5 not equal:%s %s
+[ota_mgr] 0x8f1e | yd_ota_mgr.control
+[ota_mgr] 0x8f44 | recevie msg download:%s
+[ota_mgr] 0x8f70 | /userdata/cfg/ota_shm_data
+[ota_mgr] 0x8feb | get_pkg_status
+[ota_mgr] 0x8ffa | set_dl_status
+[ota_mgr] 0x9008 | get_dl_status
+[ota_mgr] 0x9046 | <REDACTED-CRED len=25>
+[ota_mgr] 0x90a5 | segment_download_install_img
+[ota_mgr] 0x90d0 | file_lock error:%s
+[ota_mgr] 0xb058 | /tmp/ota_filelock
+[ota_mgr] 0xb1cb | status
+[ota_mgr] 0xb213 | .gnu.version
+[ota_mgr] 0xb220 | .gnu.version_r
+[ota_download] 0x1559 | cJSON_AddItemToArray
+[ota_download] 0x15e5 | cJSON_AddArrayToObject
+[ota_download] 0x15fc | cJSON_Print
+[ota_download] 0x1608 | youdao_get_platform_version
+[ota_download] 0x13278 | eq_drc_process.output.control
+[ota_download] 0x132d8 | yd_bt_mgr.bt_device.status
+[ota_download] 0x132f8 | yd_bt_mgr.bt_device.control
+[ota_download] 0x13318 | yd_net_mgr.network.control
+[ota_download] 0x13338 | yd_net_mgr.network.status
+[ota_download] 0x133a0 | yd_ota_mgr.status
+[ota_download] 0x133b8 | yd_ota_dl.control
+[ota_download] 0x133d0 | yd_dal_common.soundrecord.control
+[ota_download] 0x133f8 | yd_dal_common.soundrecord.status
+[ota_download] 0x13420 | yd_dal_common.soundplayer.control
+[ota_download] 0x13448 | yd_dal_common.soundplayer.status
+[ota_download] 0x13470 | yd_screen_mgr.screen.status
+[ota_download] 0x13490 | yd_gsensor_mgr.gsensor_device.status
+[ota_download] 0x134b8 | yd_capture_frame.status
+[ota_download] 0x134d0 | yd_lps_mgr.control
+[ota_download] 0x13500 | yd_lps_mgr.status
+[ota_download] 0x13518 | yd_alarm.rtc.status
+[ota_download] 0x13530 | yd_dal_common.control
+[ota_download] 0x13548 | yd_dal_common.status
+[ota_download] 0x13560 | yd_lte_mgr.control
+[ota_download] 0x13578 | yd_lte_mgr.status
+[ota_download] 0x13590 | yd_quectel_mgr.control
+[ota_download] 0x135a8 | yd_quectel_mgr.status
+[ota_download] 0x135d8 | yd_camera_3a.control
+[ota_download] 0x135f0 | yd_camera_3a.status
+[ota_download] 0x13608 | /userdisk/update_ota.img
+[ota_download] 0x136f8 | ota_pkg_status:%d
+[ota_download] 0x14e10 | invalid Dictpen version
+[ota_download] 0x15168 | version
+[ota_download] 0x15280 | cat /Version| grep Version | awk -F= '{print $2}'
+[ota_download] 0x153c8 | rm /userdata/version_ota
+[ota_download] 0x15570 | /tmp/install_ota/update_engine --%s="version_a=%s version_b=%s status=%d"
+[ota_download] 0x155c0 | update_version
+[ota_download] 0x155d0 | error pkg version.
+[ota_download] 0x155e8 | /tmp/install_ota/update_engine --misc=other
+[ota_download] 0x15618 | update_engine --misc=display | grep '0]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+[ota_download] 0x15680 | update_engine --misc=display | grep '1]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+[ota_download] 0x156e8 | /tmp/install_ota/update_engine --misc=init
+[ota_download] 0x15718 | /tmp/install_ota/update_engine --misc=other_clear
+[ota_download] 0x15760 | mv /userdisk/resource/localdict/ota_resource/ota_update.json.bk /userdisk/resource/localdict/ota_resource/ota_update.json
+[ota_download] 0x157e0 | error:can't get slot num!
+[ota_download] 0x15800 | error:slot_str %s is not _a or _b!
+[ota_download] 0x158d0 | touch /userdata/cfg/ota_finish
+[ota_download] 0x158f0 | umount /tmp/install_ota 2>&1
+[ota_download] 0x15918 | ota_mgr need check before download!
+[ota_download] 0x15a40 |       ./youdao_ota_download recovery 10
+[ota_download] 0x15a68 |       ./youdao_ota_download ab_update 10
+[ota_download] 0x15ac8 | update_engine --misc=display > /userdisk/corefile/sys_version
+[ota_download] 0x15b20 | check_download_file_md5
+[ota_download] 0x16048 | ERROR:---------------------------write len %u not equal 16*1024!
+[ota_download] 0x16090 | ERROR:---------------------------write len %u not equal read_len %u!
+[ota_download] 0x160d8 | ERROR:----------------write len not equal len!
+[ota_download] 0x16250 | /userdisk/resource/localdict/ota_resource/%s
+[ota_download] 0x162a0 | cat /tmp/src_disk/update_file_md5.txt | awk -F / '{print $NF}' | awk -F " " '{if($1=="%s"){print $2}}' 
+[ota_download] 0x16348 | /userdisk/resource/localdict/ota_resource/ota_update.json.bk
+[ota_download] 0x16388 | open /userdisk/resource/localdict/ota_resource/ota_update.json.bk file failed.
+[ota_download] 0x163d8 | get_img_info /userdisk/update_ota.img | grep up_version | awk -F= '{print $2}'
+[ota_download] 0x16428 | get_img_info /userdisk/update_ota.img | grep pre_version | awk -F= '{print $2}'
+[ota_download] 0x16490 | old_version
+[ota_download] 0x16518 | create delete file list json failed.
+[ota_download] 0x16560 | create add file list json failed.
+[ota_download] 0x165a8 | create update file list json failed.
+[ota_download] 0x165d0 | root_json_str %s
+[ota_download] 0x165e8 | write ota_update_json str len error %d %d.
+[ota_download] 0x16638 | /tmp/install_ota/hpatchz -f -C-new /dev/block/by-name/%s_a %s /dev/block/by-name/%s_b %llu %llu
+[ota_download] 0x16698 | /tmp/install_ota/hpatchz -f -C-new /dev/block/by-name/%s_b %s /dev/block/by-name/%s_a %llu %llu
+[ota_download] 0x166f8 | error
+[ota_download] 0x16700 | ERROR
+[ota_download] 0x167b1 | ######Ignore %s download ######
+[ota_download] 0x167d8 | check_update_md5sum failed
+[ota_download] 0x167f8 | install ota pkt failed
+[ota_download] 0x16810 | update ota pkg %s successful 
+[ota_download] 0x16930 | /tmp/install_ota/os_check_install_md5.sh /tmp/src_disk %s %s %d %d
+[ota_download] 0x16988 | /userdisk/resource/localdict/ota_resource
+[ota_download] 0x16a20 | uboot
+[ota_download] 0x16a30 | update uboot failed
+[ota_download] 0x16a90 | ERROR:can't get file %s size!
+[ota_download] 0x16ac8 | Version 1.0
+[ota_download] 0x16af0 | Error in %s
+[ota_download] 0x16afc | (Status %d)
+[ota_download] 0x16b10 | %s %d:update_img_path:%p update_img_slot:%p
+[ota_download] 0x16b40 | get_pcba_version
+[ota_download] 0x16c80 | %s %d get_pcba_version other pcba
+[ota_download] 0x16ca8 | img %s is not YD diff ota package
+[ota_download] 0x16cd0 | /tmp/install_ota/rkupdate
+[ota_download] 0x16e00 | update_ota_ydimg
+[ota_download] 0x16e18 | install_ydota_img
+[ota_download] 0x16e40 | update_ota_rkimg
+[ota_download] 0x16e58 | check_update_md5sum_block
+[ota_download] 0x16e78 | update_ota_rkimg_block
+[ota_download] 0x16e90 | update_ota_rkimg_mtd
+[ota_download] 0x16ea8 | install_rkota_img
+[ota_download] 0x16ec0 | check_update_md5sum
+[ota_download] 0x16ee8 | install_full_ota
+[ota_download] 0x17100 | Error: openat %s error %s.
+[ota_download] 0x17120 | Error:no found type!
+[ota_download] 0x171a8 | /misc
+[ota_download] 0x17258 | E:unknown misc partition fs_type "%s"
+[ota_download] 0x17480 | %s %d:finish wipe
+[ota_download] 0x17758 | %s %d:run wipe userdata
+[ota_download] 0x17790 | run_wipe_command
+[ota_download] 0x17888 | mtd: ECCGETSTATS error (%s)
+[ota_download] 0x178a8 | mtd: read error at 0x%08llx (%s)
+[ota_download] 0x178d0 | mtd: ECC errors (%d soft, %d hard) at 0x%08llx
+[ota_download] 0x179a0 | mtd: write error at 0x%08lx (%s)
+[ota_download] 0x179c8 | mtd: re-read error at 0x%08lx (%s)
+[ota_download] 0x179f0 | mtd: verification error at 0x%08lx (%s)
+[update_engine] 0xd76 | MD5_Final
+[update_engine] 0xd80 | MD5_Init
+[update_engine] 0xd89 | <REDACTED-CRED len=10>
+[update_engine] 0x11957 | wait for child error
+[update_engine] 0x119ff | format '%s' to ext4 error!
+[update_engine] 0x11c00 | misc
+[update_engine] 0x11d30 | [ota_info]
+[update_engine] 0x11d40 | /Version
+[update_engine] 0x11d50 | Version:
+[update_engine] 0x11d60 | Version: %s
+[update_engine] 0x11d78 | mount /dev/mmcblk0p8 /tmp/other_slot
+[update_engine] 0x11da0 | mount /dev/mmcblk0p9 /tmp/other_slot
+[update_engine] 0x11dc8 | mount /dev/mmcblk0p11 /tmp/other_slot
+[update_engine] 0x11df0 | mount /dev/mmcblk0p12 /tmp/other_slot
+[update_engine] 0x11e18 | mount /dev/mmcblk0p13 /tmp/other_slot
+[update_engine] 0x11e40 | mount /dev/mmcblk0p10 /tmp/other_slot
+[update_engine] 0x11e68 | mkdir -p /tmp/other_slot
+[update_engine] 0x11e88 | /tmp/other_slot/Version
+[update_engine] 0x11ea0 | umount /tmp/other_slot
+[update_engine] 0x11eb8 | rm -rf /tmp/other_slot
+[update_engine] 0x11ee8 | %s:can't get slot str!
+[update_engine] 0x11f00 | getVersion slot a is error
+[update_engine] 0x11f28 | getOtherSlotVersion slot b is error
+[update_engine] 0x11f50 | getVersion slot b is error
+[update_engine] 0x11f70 | getOtherSlotVersion slot a is error
+[update_engine] 0x11f98 | version_a=%s version_b=%s status=0
+[update_engine] 0x11fc0 | now_slot is %d
+[update_engine] 0x12008 | Warning: current slot priorty is %d != %d, Correct it!
+[update_engine] 0x12040 | setSlotSucceed
+[update_engine] 0x12068 | info.slots[now_slot].priority is %d
+[update_engine] 0x12090 | info.slots[now_slot].tries_remaining is %d
+[update_engine] 0x120c0 | info.slots[now_slot].successful_boot is %d
+[update_engine] 0x12138 | cmd_wipe_userdata
+[update_engine] 0x121a0 | version_major = %d.
+[update_engine] 0x121b8 | version_minor = %d.
+[update_engine] 0x121d0 | slot.[%d]->priority = %d.
+[update_engine] 0x121f0 | slot.[%d]->successful_boot = %d.
+[update_engine] 0x12218 | slot.[%d]->tries_remaining = %d.
+[update_engine] 0x122a8 | ==============wipe================
+[update_engine] 0x12348 | bootloader.status = %s.
+[update_engine] 0x123f0 | error opening %s.
+[update_engine] 0x12660 | bootable
+[update_engine] 0x126e8 | getFlashSize error.
+[update_engine] 0x12718 | write error %s: (%s:%d).
+[update_engine] 0x12750 | %s-%d: get mtd info error
+[update_engine] 0x12790 | read error(%s:%d) : %s.
+[update_engine] 0x127b0 | download_loader error.
+[update_engine] 0x127c8 | LOG_ERROR : %s
+[update_engine] 0x12810 | rk ota success.
+[update_engine] 0x12838 | rk m_status = %d.
+[update_engine] 0x12850 | MiscUpdate URL must be set.
+[update_engine] 0x12880 | MiscUpdate
+[update_engine] 0x128d0 | ota file is error.
+[update_engine] 0x12900 | In A system, now upgrade B system.
+[update_engine] 0x12928 | In B system, now upgrade A system.
+[update_engine] 0x12970 | --misc=init          Linux A/B mode: Initialize misc information.
+[update_engine] 0x129b8 | --misc=now             Linux A/B mode: Setting the current partition to bootable.
+[update_engine] 0x12a10 | --misc=check         Linux A/B mode: Check and recovery other partition.
+[update_engine] 0x12a60 | --misc=clear         Linux A/B mode: Setting the current partition to unbootable.
+[update_engine] 0x12ab8 | --misc=other           Linux A/B mode: Setting another partition to bootable.
+[update_engine] 0x12b08 | --misc=update          Recovery mode: Setting the partition to be upgraded.
+[update_engine] 0x12b58 | --misc=display       Show misc information.
+[update_engine] 0x12b88 | --misc=wipe_userdata   Format data partition.
+[update_engine] 0x12bb8 | --misc=other_clear     Linux A/B mode: Setting the another partition to unbootable.
+[update_engine] 0x12c10 | --update_version=string      Get/Set update info information.
+[update_engine] 0x12c88 | --partition=0x3FFC00   Set the partition to be upgraded.(NOTICE: OTA not support upgrade loader and parameter)
+[update_engine] 0x12d40 |                                  uboot trust boot recovery rootfs oem
+[update_engine] 0x12d88 |                                  uboot_a uboot_b boot_a boot_b system_a system_b.
+[update_engine] 0x12e20 |                        <REDACTED-HEX len=24>: Upgrade loader
+[update_engine] 0x12e68 |                        <REDACTED-HEX len=24>: Upgrade parameter
+[update_engine] 0x12eb0 |                        <REDACTED-HEX len=24>: Upgrade uboot
+[update_engine] 0x12ef0 |                        <REDACTED-HEX len=24>: Upgrade trust
+[update_engine] 0x12f30 |                        <REDACTED-HEX len=24>: Upgrade boot
+[update_engine] 0x12f70 |                        <REDACTED-HEX len=24>: Upgrade recovery
+[update_engine] 0x12fb8 |                        <REDACTED-HEX len=24>: Upgrade rootfs
+[update_engine] 0x13000 |                        <REDACTED-HEX len=24>: Upgrade oem
+[update_engine] 0x13040 |                        <REDACTED-HEX len=24>: Upgrade uboot_a
+[update_engine] 0x13088 |                        <REDACTED-HEX len=24>: Upgrade uboot_b
+[update_engine] 0x130d0 |                        <REDACTED-HEX len=24>: Upgrade boot_a
+[update_engine] 0x13118 |                        <REDACTED-HEX len=24>: Upgrade boot_b
+[update_engine] 0x13160 |                        <REDACTED-HEX len=24>: Upgrade system_a
+[update_engine] 0x131a8 |                        <REDACTED-HEX len=24>: Upgrade system_b
+[update_engine] 0x131f0 |                        <REDACTED-HEX len=24>: Upgrade misc
+[update_engine] 0x13230 |                        <REDACTED-HEX len=24>: Upgrade userdata
+[update_engine] 0x132c0 | --version_url=url      The path to the file of version.
+[update_engine] 0x13300 | --image_url=url        Path to upgrade firmware.
+[update_engine] 0x13388 | version_url
+[update_engine] 0x133f0 | *** update_engine: Version V1.1.0 ***.
+[update_engine] 0x13440 | erase misc partion
+[update_engine] 0x13500 | wipe_userdata
+[update_engine] 0x13518 | unknow misc cmdline : %s.
+[update_engine] 0x13598 | md5sum.cpp
+[update_engine] 0x135a8 | /tmp/.tmp_md5sum
+[update_engine] 0x135c0 | nanddump --bb=skipbad -l %lld -s %lld %s | md5sum > %s
+[update_engine] 0x13610 | (%s:%d) read error: %s.
+[update_engine] 0x13630 | read new md5: [%s]
+[update_engine] 0x13650 | new md5:
+[update_engine] 0x13668 | MD5Check is ok of %s
+[update_engine] 0x13688 | fread error.
+[update_engine] 0x13698 | MD5Check is error of %s
+[update_engine] 0x13700 | dwVersion = %x.
+[update_engine] 0x13848 | version = %d
+[update_engine] 0x138d8 | md5 : not support sign image.
+[update_engine] 0x13928 | Md5Check update.img fwSize:%ld
+[update_engine] 0x13970 | getLocalVersion is error, version == null.
+[update_engine] 0x139b8 | open %s failed, error is %s.
+[update_engine] 0x139d8 | RK_VERSION
+[update_engine] 0x139f0 | version = %s.
+[update_engine] 0x13a00 | /etc/version
+[update_engine] 0x13ae8 | slotsufix
+[update_engine] 0x13af8 | slot_suffix
+[update_engine] 0x13b08 | slot is %s
+[update_engine] 0x13ce0 | %s-%d: get flash total size error. NOT support now.
+[update_engine] 0x13d40 | malloc error.
+[update_engine] 0x13e18 | [%s:%d] error (%s).
+[update_engine] 0x13e30 | download_loader
+[update_engine] 0x13f98 | start RK_ota_url url [%s] save path [%s].
+[update_engine] 0x13fd8 | RK_ota_set_url : url is NULL.
+[update_engine] 0x14028 | RK_ota_set_partition
+[update_engine] 0x14058 | analyticImage error.
+[update_engine] 0x14190 | ota_recovery_cmds
+[update_engine] 0x141a8 | [%s-%d] error dest path is NULL.
+[update_engine] 0x14228 | [%s-%d] error opening %s.
+[update_engine] 0x14328 | start RK_ota_start.
+[update_engine] 0x14350 | download_file error.
+[update_engine] 0x14368 | RK_ota_set_partition failed.
+[update_engine] 0x143a8 | ingore misc.
+[update_engine] 0x143e0 | update %s error.
+[update_engine] 0x144c8 | RK_ota_start is ok!
+[update_engine] 0x144e8 | check version new:%s  old:%s
+[update_engine] 0x181a8 | uboot_a
+[update_engine] 0x18258 | uboot_b
+[update_engine] 0x18308 | boot_a
+[update_engine] 0x183b8 | boot_b
+[check_ota_version] 0xa | ota_package=$1
+[check_ota_version] 0x3f | #check version
+[check_ota_version] 0x4e | if [ "" == "$ota_package" ]; then
+[check_ota_version] 0x71 | echo "use: $0 ota_file"
+[check_ota_version] 0x8a | echo "OTA package does not exist, failed." > $output_file
+[check_ota_version] 0xdf | if [ ! -f $ota_package ]; then
+[check_ota_version] 0x155 | is_pkg_valid=`get_img_info $ota_package | grep failed`           
+[check_ota_version] 0x1da | echo "OTA package check failed." > $output_file          
+[check_ota_version] 0x28f | is_full_ota_pkg=`get_img_info $ota_package | grep "full update pkg"`
+[check_ota_version] 0x2d4 | if [ "" != "$is_full_ota_pkg" ]; then
+[check_ota_version] 0x2fb | #is full ota pkg
+[check_ota_version] 0x30d | echo "OTA package version check passed, success!" > $output_file
+[check_ota_version] 0x36c | ota_base_version=`get_img_info $ota_package | grep pre_version | awk -F= '{print $2}'`
+[check_ota_version] 0x3c4 | system_version=`cat /Version | grep Version | awk '{print $2}'`
+[check_ota_version] 0x406 | echo "system version is $system_version , OTA package base version is $ota_base_version"
+[check_ota_version] 0x460 | if [ "$ota_base_version" == "$system_version" ]; then
+[check_ota_version] 0x57c | oem_img_size=`get_img_info $ota_package | grep "name:oem" | awk -F= '{print $2}'`
+[check_ota_version] 0x648 | rootfs_img_size=`get_img_info $ota_package | grep "name:rootfs" | awk -F= '{print $2}'`
+[check_ota_version] 0x7da | ls /userdata/*.img | grep -v $ota_package | xargs rm -f
+[check_ota_version] 0xb37 | echo "No space for unpack OTA package, check failed." > $output_file
+[check_ota_version] 0xba5 | echo "OTA package base version does not match, check failed." > $output_file
+[check_ota_space] 0xa | OTA_FILE_SIZE=$1
+[check_ota_space] 0x1b | OTA_FILE_PATH=$2
+[check_ota_space] 0x4f | del_list=`ls /userdata/ | grep -v DictPenData | grep -v cfg | grep -v bin | grep -v recovery | grep -v version_ota | grep -v update_ota.img`
+[check_ota_space] 0x1c7 | userdata_remain_space=`df | grep "$OTA_FILE_PATH" | awk '{print $4*1024}'`
+[check_ota_space] 0x212 |     ota_img_space=`du -c /userdisk/update_ota.img*|grep total|awk '{print $1*1024}'`
+[check_ota_space] 0x267 |     userdata_remain_space=$(($userdata_remain_space+$ota_img_space))
+[check_ota_space] 0x2ad | require_space=`awk 'BEGIN{print "'"${OTA_FILE_SIZE}"'"+23*1024*1024}'`
+[check_ota_space] 0x341 | if [ "$OTA_FILE_PATH" == "/userdata" ]; then
+[check_ota_space] 0x37e | elif [ "$OTA_FILE_PATH" == "/backup" ];then
+[check_ota_space] 0x3ba | elif [ "$OTA_FILE_PATH" == "/userdisk" ];then
+[check_ota_space] 0x412 | echo "userdata_remain_space="$userdata_remain_space" OTA_FILE_SIZE="$OTA_FILE_SIZE" require_space="$require_space 
+[check_ota_space] 0x48c | if [ "$OTA_FILE_SIZE" == "" ]; then
+[check_ota_space] 0x4b1 | echo "please input valid ota_file size. eg. $0 16384"
+[ydhal_ota] 0x70d | hal_ota_sender
+[ydhal_ota] 0x741 | ota_action_str
+[ydhal_ota] 0x7d5 | ota_init
+[ydhal_ota] 0x7de | ota_uninit
+[ydhal_ota] 0x7e9 | ota_checkVersion
+[ydhal_ota] 0x80d | ota_startDownload
+[ydhal_ota] 0x81f | ota_getDownloadProgress
+[ydhal_ota] 0x84d | ota_pauseDownloading
+[ydhal_ota] 0x862 | ota_startInstall
+[ydhal_ota] 0x873 | ota_getInstallProgress
+[ydhal_ota] 0x88a | ota_getVersionInfo
+[ydhal_ota] 0x89d | ota_getPackageStatus
+[ydhal_ota] 0x8b2 | ota_getDownloadStatus
+[ydhal_ota] 0x8c8 | ota_setDownloadStatus
+[ydhal_ota] 0x8de | yd_ota_handler_destory
+[ydhal_ota] 0x8f5 | yd_ota_handler_new
+[ydhal_ota] 0x14b0 | ERROR:Json create faild!
+[ydhal_ota] 0x14d0 | ERROR:action %d is greater than OTA_ACTION_MAX!
+[ydhal_ota] 0x1508 | ERROR:profile error, profile %d is greater than OTA_ACTION_MAX in action %d!
+[ydhal_ota] 0x1560 | ERROR:profile error, profile %d is greater than DOWNLOAD_TYPE_MAX in action %d!
+
+== libdmgr ADUPS endpoints / log lines ==
+[libdmgr] 0x242370 | [ADUPS] [%08x] <%s> %s:%d:%s: Download has been cancelled, saved size %u (expect %u)
+[libdmgr] 0x242598 | [ADUPS] [%08x] <%s> %s:%d:%s: The resume offset(%ld) is larger than total file size(%ld)
+[libdmgr] 0x2425f8 | [ADUPS] [%08x] <%s> %s:%d:%s: The fixed resume offset(resume:%ld, fseek:%ld) is larger than total file size(%ld)
+[libdmgr] 0x2426c8 | [ADUPS] [%08x] <%s> %s:%d:%s: Calc download size is %ld
+[libdmgr] 0x242708 | [ADUPS] [%08x] <%s> %s:%d:%s: Expected download size(%ld) is larger than the remains(%ld)
+[libdmgr] 0x2427a0 | [ADUPS] [%08x] <%s> %s:%d:%s: retry_count : %d, retry_time : %d
+[libdmgr] 0x2427e8 | [ADUPS] [%08x] <%s> %s:%d:%s: really_do_download url : 
+[libdmgr] 0x242b58 | core/server_fota.c
+[libdmgr] 0x242db8 | [ADUPS] [%08x] <%s> %s:%d:%s: %d Found new version: %s
+[libdmgr] 0x242ea0 | [ADUPS] [%08x] <%s> %s:%d:%s: Unknown status %d
+[libdmgr] 0x243038 | http://fota4.adups.cn/ota/open/register
+[libdmgr] 0x243060 | http://fota4.adups.cn/ota/open/checkVersion
+[libdmgr] 0x243090 | http://fota4.adups.cn/ota/open/reportDownResult
+[libdmgr] 0x2430c0 | http://fota4.adups.cn/ota/open/reportUpgradeResult
+[libdmgr] 0x243130 | https://fota4.adups.cn/ota/open/register
+[libdmgr] 0x243160 | https://fota4.adups.cn/ota/open/checkVersion
+[libdmgr] 0x243190 | https://fota4.adups.cn/ota/open/reportDownResult
+[libdmgr] 0x2431c8 | https://fota4.adups.cn/ota/open/reportUpgradeResult
+[libdmgr] 0x2441d8 | http://testing.adups.cn/fota-car-sdkserver/open/keepAlive
+[libdmgr] 0x244218 | http://testing.adups.cn/fota-car-sdkserver/open/register/v2
+[libdmgr] 0x244258 | http://testing.adups.cn/fota-car-sdkserver/open/checkVersion/v2
+[libdmgr] 0x244298 | http://testing.adups.cn/fota-car-sdkserver/open/reportDownResult/v2
+[libdmgr] 0x2442e0 | http://testing.adups.cn/fota-car-sdkserver/open/reportUpgradeResult/v2
+[libdmgr] 0x244330 | https://testing.adups.cn/fota-car-sdkserver/open/keepAlive
+[libdmgr] 0x244370 | https://testing.adups.cn/fota-car-sdkserver/open/register/v2
+[libdmgr] 0x2443b0 | https://testing.adups.cn/fota-car-sdkserver/open/checkVersion/v2
+[libdmgr] 0x2443f8 | https://testing.adups.cn/fota-car-sdkserver/open/reportDownResult/v2
+[libdmgr] 0x244440 | https://testing.adups.cn/fota-car-sdkserver/open/reportUpgradeResult/v2
+[libdmgr] 0x244808 | [ADUPS] [%08x] <%s> %s:%d:%s: Found new version: %s
+[libdmgr] 0x244898 | checkVersion
+[libdmgr] 0x2448c0 | reportUpgradeResult
+[libdmgr] 0x246da0 | [ADUPS] [%08x] <%s> %s:%d:%s: Realloc sbuf size %u (total %u)
+[libdmgr] 0x28fcf8 | [ADUPS] [%08x] <%s> %s:%d:%s: do not set download speed limit
+[libdmgr] 0x28fd38 | [ADUPS] [%08x] <%s> %s:%d:%s: set download speed limit : %ld
+
+== ota_mgr control payload keys ==
+[ota_mgr] 0x8f00 | 5 not equal:%s %s
+[ota_mgr] 0x8f13 | process_id
+[ota_mgr] 0x8f1e | yd_ota_mgr.control
+[ota_mgr] 0x8f31 | msg_action_str:%s
+[ota_mgr] 0x8f44 | recevie msg download:%s
+[ota_mgr] 0x8f70 | /userdata/cfg/ota_shm_data
+[ota_mgr] 0x8f8b | /var
+[ota_mgr] 0x8f90 | uninit
+[ota_mgr] 0x8f97 | chk_ver
+[ota_mgr] 0x8f9f | can_chk
+[ota_mgr] 0x8fa7 | start_dl
+[ota_mgr] 0x8fb0 | pause_dl
+[ota_mgr] 0x8fb9 | get_dl_prog
+[ota_mgr] 0x8fc5 | start_inst
+[ota_mgr] 0x8fd0 | get_inst_prog
+[ota_mgr] 0x8fde | get_ver_info
+[ota_mgr] 0x8feb | get_pkg_status
+[ota_mgr] 0x8ffa | set_dl_status
+[ota_mgr] 0x9008 | get_dl_status
+[ota_mgr] 0x9016 | down_resp_can_dl
+[ota_mgr] 0x9046 | <REDACTED-CRED len=25>
+[ota_mgr] 0x9060 | unpack_install_img
+[ota_mgr] 0x9073 | target_segment_file
+[ota_mgr] 0x9087 | get_rkimg_info
+[ota_mgr] 0x9096 | get_ydimg_info
+[ota_mgr] 0x90a5 | segment_download_install_img
+[ota_mgr] 0x90c2 | get_file_size
+
+== ota_download payload keys / update_engine calls ==
+[ota_download] 0x15560 |  %ld
+[ota_download] 0x15568 | update
+[ota_download] 0x15570 | /tmp/install_ota/update_engine --%s="version_a=%s version_b=%s status=%d"
+[ota_download] 0x155c0 | update_version
+[ota_download] 0x155d0 | error pkg version.
+[ota_download] 0x155e8 | /tmp/install_ota/update_engine --misc=other
+[ota_download] 0x15618 | update_engine --misc=display | grep '0]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+[ota_download] 0x15680 | update_engine --misc=display | grep '1]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+[ota_download] 0x156e8 | /tmp/install_ota/update_engine --misc=init
+[ota_download] 0x15718 | /tmp/install_ota/update_engine --misc=other_clear
+[ota_download] 0x15750 | %d.%d.%d%c
+[ota_download] 0x15760 | mv /userdisk/resource/localdict/ota_resource/ota_update.json.bk /userdisk/resource/localdict/ota_resource/ota_update.json
+[ota_download] 0x157e0 | error:can't get slot num!
+[ota_download] 0x15800 | error:slot_str %s is not _a or _b!
+[ota_download] 0x15828 | open foo.lock failed
+[ota_download] 0x15840 | %s %d
+[ota_download] 0x15850 | %s_%d
+[ota_download] 0x15858 | %s %d file:%s i : %d num:%d
+[ota_download] 0x15878 | target segment file failed.
+[ota_download] 0x15898 | echo 1 > /proc/sys/vm/drop_caches
+[ota_download] 0x158c0 | %s %d %d
+[ota_download] 0x158d0 | touch /userdata/cfg/ota_finish
+[ota_download] 0x158f0 | umount /tmp/install_ota 2>&1
+[ota_download] 0x15910 | %s%c
+[ota_download] 0x15918 | ota_mgr need check before download!
+[ota_download] 0x15940 | %d%c
+[ota_download] 0x15948 | %llu%c
+[ota_download] 0x15958 | file_size
+[ota_download] 0x15968 | version_name
+[ota_download] 0x15978 | release_note
+[ota_download] 0x15990 | msg_str:%s
+[ota_download] 0x159a0 | process_id
+[ota_download] 0x159b0 | process_id is not match, ignore action, %s %s!
+[ota_download] 0x159e0 | msg_action_str:%s
+[ota_download] 0x159f8 | /userdata/cfg/ota_shm_data
+[ota_download] 0x15a18 | /tmp/foo.lock
+[ota_download] 0x15a28 | lock failed
+[ota_download] 0x15a38 | Usage:
+[ota_download] 0x15a40 |       ./youdao_ota_download reco
+
+== update_engine misc/partition CLI ==
+[update_engine] 0x12960 | e_package=
+[update_engine] 0x12970 | --misc=init          Linux A/B mode: Initialize misc information.
+[update_engine] 0x129b8 | --misc=now             Linux A/B mode: Setting the current partition to bootable.
+[update_engine] 0x12a10 | --misc=check         Linux A/B mode: Check and recovery other partition.
+[update_engine] 0x12a60 | --misc=clear         Linux A/B mode: Setting the current partition to unbootable.
+[update_engine] 0x12ab8 | --misc=other           Linux A/B mode: Setting another partition to bootable.
+[update_engine] 0x12b08 | --misc=update          Recovery mode: Setting the partition to be upgraded.
+[update_engine] 0x12b58 | --misc=display       Show misc information.
+[update_engine] 0x12b88 | --misc=wipe_userdata   Format data partition.
+[update_engine] 0x12bb8 | --misc=other_clear     Linux A/B mode: Setting the another partition to unbootable.
+[update_engine] 0x12c10 | --update_version=string      Get/Set update info
+[update_engine] 0x132b0 |  the program.
+[update_engine] 0x132c0 | --version_url=url      The path to the file of version.
+[update_engine] 0x13300 | --image_url=url        Path to upgrade firmware.
+[update_engine] 0x13338 | --savepath=url         save the update.img to url.
+[update_engine] 0x13370 | update
+[update_engine] 0x13378 | update_version
+[update_engine] 0x13388 | version_url
+[update_engine] 0x13398 | image_url
+[update_engine] 0x133a8 | check
+[update_engine] 0x133b0 | misc
+[update_engine] 0x133b8 | partition
+[update_engine] 0x133c8 | reboot
+[update_engine] 0x133d0 | help
+[update_engine] 0x133d8 | pipefd
+[update_engine] 0x133e0 | savepath
+[update_engine] 0x133f0 | *** update_engine: Version V1.1.0 ***.
+[update_engine] 0x13418 | Invalid command argument
+[update_engine] 0x13440 | erase misc partion
+[update_engine] 0x13458 | you shou

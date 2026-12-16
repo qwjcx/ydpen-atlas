@@ -1,0 +1,166 @@
+# X-05 live read-only probe; kernel 5.10.160 aarch64
+date=Wed Dec 16 17:22:34 CST 2026
+uptime_s=33241
+uid=0
+## firmware files (sha256, live)
+6521ad171d41587381958dbfd0e98aa55e9334619948f3a720c652d14cce8873  /lib/firmware/aw8680x_flash_boot.bin
+42c120b1b89a37ef13564b208ca01fc019beaeaca4b1215933862f993cbe381c  /lib/firmware/aw8680x_sram.bin
+24fe3338eeeea29b4c39563bb3268181d43873671eae44d64ae5a76f93ec1d5d  /lib/firmware/aw883xx_acf.bin
+d184a2aa99e296d28f7a2e6e5631c2b10c0d9196f917216ad31eb8b62831f8b5  /lib/firmware/bes2600_dpd.bin
+0e8ba8000cb302fbb7103fe1677522a7ab588343cfcfcc51bed24d1242dc26e1  /lib/firmware/best2002_fw_boot_sdio.bin
+4b56e7ad1483328ccfa5e637ee341bbdabfe8fa157fccea9657b51c9181b80d5  /lib/firmware/best2002_fw_sdio.bin
+7e94c6b761c7e611124497be2d21969469baea91f19b02ad69b2d3606ca72d1e  /lib/firmware/best2002_fw_sdio_btrf.bin
+1b2cdd73af48902cf2fd0f75dcb2157e5e2236e569e9ecb5ed06ec464a4712b4  /lib/firmware/best2002_fw_sdio_nosignal.bin
+955e479bb5baf41c06e10ec046b2bc39bed6766b7c963ad6d793bee98cd840e0  /lib/firmware/bes2600_factory.txt
+6f0f322024e524717d64158c9e18041cfffcdfa35a168826c02f4612dfcd2500  /etc/firmware/aw8680x_flash_app.bin
+## key module files (sha256, live)
+4e276e2bec09045df3c68ed7cdeed6422f2c2be780ddf947591c0dcbed4a4629  /system/lib/modules/bes2600.ko
+d59456e96ba9f42df6279fbb28ee5f6f29a9eae920a80d79f066b0df7557d739  /system/lib/modules/hynitron_touch.ko
+30d96a0b820e0e1ea1b5a84880e2c8cae3278835d3fbbd79633ac49958b3f875  /system/lib/modules/gc05a2.ko
+32b8fcd82372f27cdf11657245187808528f583b54a295ab4e10a1f2b64cf281  /system/lib/modules/dw9714.ko
+0ac2682e248c55e047b75cc3ce027074e657f0b96549b7736820d1e3c39d4c2f  /system/lib/modules/gs-da267.ko
+d17dff02f1c6dfade138ad70df245f4df4e7eaa2285cb361b234109413fc3e85  /system/lib/modules/dio4480.ko
+## firmware_class params / sysfs
+path
+/sys/module/firmware_class/parameters/path=
+ls: cannot access '/sys/class/firmware': No such file or directory
+## dmesg ring
+dmesg_lines=4362
+dmesg_firmware_matches=0
+## /proc/modules (peripheral-relevant)
+gs_da267 28672 0 - Live 0xffffffc0008e0000
+dio4480 16384 0 - Live 0xffffffc0008c0000
+hci_uart 20480 1 - Live 0xffffffc00095a000
+bluetooth 327680 27 hci_uart,rfcomm, Live 0xffffffc0007b5000
+bes2600 229376 0 - Live 0xffffffc000767000
+mac80211 348160 1 bes2600, Live 0xffffffc000711000
+libarc4 16384 1 mac80211, Live 0xffffffc00070c000
+cfg80211 258048 2 bes2600,mac80211, Live 0xffffffc0006b7000
+rfkill_rk 28672 1 bes2600, Live 0xffffffc0006aa000
+rfkill 20480 5 bluetooth,cfg80211,rfkill_rk, Live 0xffffffc00069f000
+hynitron_touch 233472 0 - Live 0xffffffc00065f000
+gc05a2 32768 2 - Live 0xffffffc000652000
+dw9714 20480 2 - Live 0xffffffc000648000
+## bes2600 + sdio + rfkill
+/sys/module/bes2600/parameters/fw_type=0
+/sys/module/bes2600/parameters/no_dpd=1
+mmc1:0001:1
+mmc1:0001:2
+mmc1:0001:1 driver=bes2600_wlan vendor=0xbe57 device=0x2002
+mmc1:0001:2 driver=bes2600_wlan vendor=0xbe57 device=0x2002
+rfkill0 name=bt_default type=bluetooth state=0 soft=1
+rfkill1 name=phy0 type=wlan state=1 soft=0
+rfkill2 name=hci0 type=bluetooth state=1 soft=0
+## touch
+1-001a_attrs=driver input modalias name of_node power subsystem supplier:i2c:0-0020 supplier:platform:ff260000.gpio supplier:regulator:regulator.11 uevent 
+tp_suspend
+/sys/kernel/touchscreen/tp_suspend=0
+hynitron_touch_module_attrs=coresize drivers holders initsize initstate notes refcnt sections taint uevent 
+## camera/vcm sysfs
+-- 2-0037 attrs=driver modalias name of_node power subsystem supplier:i2c:0-0020 supplier:platform:ffac0000.gpio supplier:platform:pinctrl supplier:regulator:regulator.14 supplier:regulator:regulator.15 supplier:regulator:regulator.8 uevent video4linux 
+driver=gc05a2 name=gc05a2
+-- 2-000c attrs=dacval driver modalias name of_node power subsystem supplier:platform:vcc_af_2v8 supplier:regulator:regulator.1 uevent video4linux 
+driver=dw9714 name=dw9714
+-- 5-0030 attrs=driver modalias name of_node power sc2356_window_stat subsystem supplier:i2c:0-0020 supplier:platform:ffac0000.gpio supplier:platform:pinctrl supplier:regulator:regulator.14 supplier:regulator:regulator.15 supplier:regulator:regulator.8 uevent video4linux 
+driver=sc2356 name=sc2356
+rockchip,camera-module-name=default
+rockchip,camera-module-lens-name=default
+rockchip,camera-module-name=default
+rockchip,camera-module-lens-name=default
+panel-init-sequence_bytes=379
+panel-exit-sequence_bytes=8
+## audio / smart-PA modules
+module_names=rk817_battery rk817_charger snd_soc_core snd_soc_rk817 
+snd_soc_rk817_pa_mode=7
+rk817_codec_driver=bind rk817-codec uevent unbind 
+## gsensor / iio
+gsensor_attrs=axis_data cali_data log_level primary_offset reg_data report_active report_frequency wake_enable x_threshold y_threshold z_threshold 
+axis_data=x=0;y=0;z=1024
+cali_data=[Cali]( +0,  +0,  +0)
+report_frequency=5 HZ
+wake_enable=0
+report_active=0
+gsensor_chip_id=0x0011
+iio:device0
+iio:device0 name=ff730000.saradc
+## kallsyms keyword counts
+aw8680=0
+aw883=0
+cst3240=1
+hynitron=101
+sc2356=29
+gc05a2=42
+ffffffc00066467c t cst3240_update_judge	[hynitron_touch]
+## i2c clients and drivers
+0-0020 rk817 rk808
+0-0021 husb320 husb320
+0-0026 gs_mir3da mir3da
+1-001a hyn_ts hyn_ts
+2-000c dw9714 dw9714
+2-0037 gc05a2 gc05a2
+5-0030 sc2356 sc2356
+i2c-0 rk3x-i2c 
+i2c-1 rk3x-i2c 
+i2c-2 rk3x-i2c 
+i2c-5 rk3x-i2c 
+dw9714
+gc05a2
+hyn_ts
+mir3da
+rk808
+sc2356
+ls: cannot access '/sys/bus/i2c/devices/0-005c': No such file or directory
+## /data/cfg calibration/firmware data (root only)
+-r-------- 1 root root 16384 Dec 12 10:19 /data/cfg/bes2600_dpd.bin
+-r-------- 1 root root 16384 Dec 12 10:19 /data/cfg/bes2600_dpd_golden.bin
+-rw-r--r-- 1 root root    11 Dec 12 10:19 /data/cfg/bes2600_dpd_time
+-rw-r--r-- 1 root root   600 Dec 16 08:08 /data/cfg/bes2600_factory.txt
+72bd88cd32646b93322ae04d6643ef2fb09a6ae78b7406dfd30ecd38a9fd038a  /data/cfg/bes2600_factory.txt
+cdc3d97f5368cc42a8df88b84216239bdac90e1333fce7b15145782c3c926f30  /data/cfg/bes2600_dpd.bin
+cdc3d97f5368cc42a8df88b84216239bdac90e1333fce7b15145782c3c926f30  /data/cfg/bes2600_dpd_golden.bin
+## rkaiq 3A
+  426 root      0:00 /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  427 root      0:04 /usr/bin/rkaiq_3A_server
+pid=427 cmd=/usr/bin/rkaiq_3A_server 
+10 -> /dev/v4l-subdev0
+11 -> /dev/video0
+12 -> /dev/video1
+13 -> /dev/video26
+14 -> /dev/video25
+3 -> /dev/video28
+30 -> /tmp/aiq1.lock
+31 -> /dev/v4l-subdev7
+32 -> /dev/v4l-subdev9
+33 -> /dev/video34
+34 -> /dev/video35
+35 -> /dev/v4l-subdev8
+36 -> /dev/v4l-subdev5
+37 -> /dev/video11
+38 -> /dev/video12
+39 -> /dev/video33
+4 -> /dev/video35
+40 -> /dev/video32
+5 -> /tmp/aiq0.lock
+6 -> /dev/v4l-subdev2
+7 -> /dev/v4l-subdev3
+8 -> /dev/video27
+9 -> /dev/video28
+ls: cannot access '/tmp/sensor.conf': No such file or directory
+-rw-r--r-- 1 root root 4 Dec 16 08:08 /tmp/.rkaiq_3A
+## misc
+scmi_fw_ver=0x0
+hci0
+ls: cannot access '/proc/config.gz': No such file or directory
+## interrupts (filtered)
+ 64:         21          0          0          0  rockchip_gpio_irq   3 Level     rk817
+ 65:          0          0          0         10     rk817   0 Edge      rk805_pwrkey_fall
+ 66:          0          0          0         11     rk817   1 Edge      rk805_pwrkey_rise
+ 70:          0          0          0          0     rk817   5 Edge      RTC alarm
+ 73:          0          0          0          0     rk817   8 Edge      rk817_plug_in
+ 74:          0          0          0          0     rk817   9 Edge      rk817_plug_out
+ 95:       4560          0          0          0  rockchip_gpio_irq  13 Edge      Hynitron Touch Int
+100:         14          0          0          0  rockchip_gpio_irq   5 Edge      gsensor-irq
+## /proc/devices (filtered)
+247 bes2600_chrdev
+250 iio
+END

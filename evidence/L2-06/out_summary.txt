@@ -1,0 +1,68 @@
+# L2-06 derived summary (recomputed from out_live_runtime.txt)
+tasks_total=172
+real_uid_counts=0:168, 1000:1, 1001:3
+capeff_counts=000001ffffffffff:168, 0000000000000000:4
+capbnd_counts=000001ffffffffff:172
+nonewprivs_counts=0:169, 1:3
+
+non-root tasks (uid != 0):
+  pid=414 ppid=1 uid=1000:1000:1000:1000 gid=1000:1000:1000:1000 capeff=0000000000000000 capbnd=000001ffffffffff nnp=0 comm=dbus-daemon
+  pid=1012 ppid=1 uid=1001:1001:1001:1001 gid=1001:1001:1001:1001 capeff=0000000000000000 capbnd=000001ffffffffff nnp=1 comm=dhcpcd
+  pid=1014 ppid=1012 uid=1001:1001:1001:1001 gid=1001:1001:1001:1001 capeff=0000000000000000 capbnd=000001ffffffffff nnp=1 comm=dhcpcd
+  pid=1016 ppid=1012 uid=1001:1001:1001:1001 gid=1001:1001:1001:1001 capeff=0000000000000000 capbnd=000001ffffffffff nnp=1 comm=dhcpcd
+
+non_kernel_tasks_with_cmdline=80
+guardian_run_processes_in_capture=16
+  1036 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/run_uevent_monitor 
+  1050 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/run_input_event_monitor 
+  1059 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runBluez 
+  1072 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runBlueAlsa 
+  1085 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runBtMgr 
+  1100 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runOtaMgr 
+  137 1 0 000001ffffffffff /usr/bin/guardian_run ubusd 
+  159 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runDictPen 
+  2765 2762 0 000001ffffffffff sh -c echo ==UPTIME==; cat /proc/uptime; grep btime /proc/stat; echo ==PS==; ps -eo pid,ppi
+  2777 2765 0 000001ffffffffff guardian_run ubusd 
+  322 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runSysconfigMgr 
+  323 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runSoundPlayer start 
+  373 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runCapFrame 
+  423 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runWpas 
+  424 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runWifiMgr 
+  746 1 0 000001ffffffffff /usr/bin/guardian_run /usr/bin/runSoundRecord start 
+
+unix sockets with path (type 0001=STREAM 0002=DGRAM; flags; St; inode; owner):
+  ino=2281 type=STREAM flags=00010000 st=01 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=1550 type=STREAM flags=00010000 st=01 path=/var/run/dbus/system_bus_socket owner=414/dbus-daemon
+  ino=3304 type=DGRAM flags=00000000 st=01 path=/var/run/wpa_supplicant/wlan0 owner=545/wpa_supplicant
+  ino=1648 type=STREAM flags=00010000 st=01 path=/tmp/UNIX.domain0 owner=411/rkaiq_3A_server
+  ino=1884 type=STREAM flags=00010000 st=01 path=/var/run/miniapp-dbg.socket owner=222/miniapp
+  ino=9446 type=STREAM flags=00010000 st=01 path=/tmp/UNIX.domain1 owner=411/rkaiq_3A_server
+  ino=3403 type=STREAM flags=00010000 st=01 path=/var/run/dhcpcd/sock owner=1016/dhcpcd
+  ino=3404 type=STREAM flags=00010000 st=01 path=/var/run/dhcpcd/unpriv.sock owner=1016/dhcpcd
+  ino=10546 type=STREAM flags=00010000 st=01 path=/var/run/sdp owner=1623/bluetoothd
+  ino=551656 type=STREAM flags=00010000 st=01 path=/var/run/ubus/ubus.sock owner=2780/ubusd
+  ino=556383 type=STREAM flags=00010000 st=01 path=/var/run/miniapp-dbg.socket owner=2788/miniapp
+  ino=2977 type=DGRAM flags=00000000 st=01 path=/tmp/wpa_ctrl_618-2 owner=618/wifi-manager
+  ino=2978 type=DGRAM flags=00000000 st=01 path=/tmp/wpa_ctrl_618-3 owner=618/wifi-manager
+  ino=3326 type=DGRAM flags=00000000 st=01 path=/dev/log owner=751/syslogd
+  ino=10334 type=STREAM flags=00000000 st=03 path=/var/run/dbus/system_bus_socket owner=414/dbus-daemon
+  ino=10541 type=STREAM flags=00000000 st=03 path=/var/run/dbus/system_bus_socket owner=414/dbus-daemon
+  ino=3459 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=9850 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=2895 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=2543 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=1527 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=10083 type=STREAM flags=00000000 st=03 path=/var/run/dbus/system_bus_socket owner=414/dbus-daemon
+  ino=10574 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=3423 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+  ino=554083 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=2780/ubusd
+  ino=2310 type=STREAM flags=00000000 st=03 path=/var/run/ubus/ubus.sock owner=146/ubusd
+
+stat: 644 0 0 -rw-r--r-- 505 regular file /etc/passwd
+stat: 600 0 0 -rw------- 237 regular file /etc/shadow
+stat: 666 0 0 srw-rw-rw- 0 socket /dev/log
+stat: 666 0 0 srw-rw-rw- 0 socket /var/run/ubus/ubus.sock
+stat: 777 0 0 srwxrwxrwx 0 socket /var/run/dbus/system_bus_socket
+stat: 777 0 0 srwxrwxrwx 0 socket /run/dbus/system_bus_socket
+stat: 755 0 0 srwxr-xr-x 0 socket /var/run/miniapp-dbg.socket
+stat: 755 0 0 srwxr-xr-x 0 socket /run/miniapp-dbg.socket

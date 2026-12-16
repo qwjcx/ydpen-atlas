@@ -1,0 +1,157 @@
+﻿## lifecycle_app_page
+  beforeVueInstantiate                       1 app
+  onNewOptions                               4 index,providers/video-player,screenCast,services/video-service
+  onLoad                                     3 app,index,screenCast
+  onUnload                                   3 app,index,screenCast
+  onShow                                     3 app,index,screenCast
+  onHide                                     3 app,index,screenCast
+  onChangeLocale                             1 app
+  onLaunch                                   1 app
+  onDestroy                                  3 app,providers/video-player,services/video-service
+  created                                    2 index,screenCast
+  mounted                                    2 app,index
+  beforeDestroy                              3 app,index,screenCast
+  beforeCreate                               1 app
+  beforeMount                                1 app
+  watch                                      1 index
+  computed                                   3 back-ec59a8fd,index,screenCast
+  methods                                    3 back-ec59a8fd,index,screenCast
+## page_visibility
+  pageShowing                                2 index,screenCast
+  pageHidden                                 2 index,screenCast
+  isPageActive                               2 index,screenCast
+## service_provider
+  ServiceProvider                            1 providers/video-player
+  Service                                    1 services/video-service
+  onCreate                                   2 providers/video-player,services/video-service
+  onConnected                                3 index,providers/video-player,services/video-service
+  onDisconnected                             2 index,services/video-service
+  onCommand                                  2 providers/video-player,services/video-service
+  hasProvider                                1 services/video-service
+  hasConnection                              1 services/video-service
+  sendMessage                                1 services/video-service
+  connectSignal                              1 index
+## native_proxy_modules
+  $service_proxy                             1 index
+  pm                                         2 index,services/video-service
+  logmanager                                 1 index
+  soundPlayer                                1 index
+  brightness                                 1 index
+  headSetInfo                                1 index
+  cvplayer                                   1 index
+  wifi                                       1 index
+  softvplayer                                1 index
+  buttonEvent                                3 back-ec59a8fd,index,screenCast
+  VideoPlayer                                3 Constant-2d727919,index,services/video-service
+  VideoPlayerTap                             0 
+## manager_getters
+  getVideoManager                            2 index,services/video-service
+  getSoundPlayerManager                      1 index
+  getBrightnessManager                       1 index
+  getCVPlayerManager                         1 index
+  getLogManager                              1 index
+  getButtonEventManager                      3 back-ec59a8fd,index,screenCast
+  getWifiManager                             1 index
+  getGlobalManager                           4 app,globalManager-842ef7f6,index,screenCast
+  getScreenCastManager                       1 screenCast
+## cvplayer_api_atoms
+  CVPlayer                                   1 index
+  getCVPlayerManager                         1 index
+  setDataSource                              1 index
+  setAudioDeviceType                         1 index
+  seekto                                     1 index
+  setRate                                    1 index
+  getRate                                    1 index
+  play                                       2 index,screenCast
+  pause                                      1 index
+  resume                                     1 index
+  stop                                       2 index,screenCast
+  videoCrop                                  1 index
+## softplayer_api_atoms
+  softvplayer                                1 index
+  SoftVPlayer                                1 index
+  softVideoPlayer                            1 index
+  setVideoInfo                               0 
+  setImageDataBuffer                         1 index
+  start                                      1 index
+  stop                                       2 index,screenCast
+  pause                                      1 index
+  resume                                     1 index
+  seek                                       1 index
+  onSizeChange                               0 
+  onDrawFrame                                1 index
+  onPosition                                 1 index
+  onError                                    1 index
+  onInfo                                     1 index
+  onState                                    1 index
+  onComplete                                 1 index
+  onResume                                   1 index
+  onDrawFrame                                1 index
+## softplayer_events
+  onSoftPlayerPosition                       1 index
+  onSoftPlayerError                          1 index
+  onSoftPlayerInfo                           1 index
+  onSoftPlayerState                          1 index
+  onCvplayerState                            1 index
+  onCvplayerInfo                             1 index
+  onCvplayerPosition                         1 index
+  onCvplayerComplete                         1 index
+  onCvplayerResume                           1 index
+  onVideoPlayerAudioTypeChanged              2 index,services/video-service
+  onAudioDeviceTypeChanged                   1 index
+## bridge_bootstrap
+  videoproxy: init proxy                     1 index
+  videoproxy: startVideoPlayer               1 index
+  videoproxy: onConnected!!!                 1 index
+  videoproxy: onDisconnected!!!              1 index
+  videoproxy: package installed!!!           1 index
+  falcon://8001661999525016/video-service    1 index
+  setOnConnectFunc                           1 index
+  setOnDisconnectedFunc                      1 index
+  getWhetherConnect                          1 index
+## navigation
+  navTo                                      2 index,services/video-service
+  falcon://                                  3 index,providers/video-player,services/video-service
+  falcon://8001661999525016/video-service    1 index
+  /wifi                                      1 index
+  screenCast                                 3 app,index,screenCast
+  /index                                     1 services/video-service
+  /video                                     1 providers/video-player
+  multi-instance                             1 index
+  closedOnWifiConnected                      1 index
+  launchMode                                 1 index
+## render
+  canvasRender                               1 index
+  createCanvasContext                        1 index
+  getContext                                 1 index
+  2d                                         1 index
+  getImageData                               1 index
+  setImageDataBuffer                         1 index
+  putImageData                               1 index
+  imageData                                  1 index
+  vWidth                                     1 index
+  vHeight                                    1 index
+  vDuration                                  1 index
+  vState                                     1 index
+  soft                                       1 index
+  hole                                       1 index
+  file:///                                   1 index
+  isLocalVideo                               1 index
+  castUrl                                    1 index
+  videoCastUrl                               1 index
+## rate_ui
+  rateArray                                  1 index
+  0.75                                       1 index
+  1.0                                        1 index
+  1.25                                       1 index
+  1.5                                        1 index
+  VideoRate                                  1 index
+  toggleSelectRate                           1 index
+  selectRate                                 1 index
+  video_player_playbackrate                  1 index
+## telemetry_event_names
+  video_player_playtime                      1 index
+  video_player_playbackrate                  1 index
+  course_study_video_quit_click              1 index
+  course_study_video_tou_screen_click        1 index
+  video_highlights_detail_show               1 index

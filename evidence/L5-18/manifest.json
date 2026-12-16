@@ -1,0 +1,290 @@
+{
+ "bucket": "L5-18",
+ "title": "AI拍照",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001699004677776",
+  "preset_amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8001699004677776.amr (server unpack tree, read-only)",
+  "installed_tree": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001699004677776 (a/ + data/, read-only probe)"
+ },
+ "redaction": [
+  "凭据值仅留前 2 位 + ****（cut.js.bin keyId/secretKey）",
+  "已剔除 /data1 构建路径、RPATH 与本机绝对路径",
+  "无完整设备 SN（日志中 MEB0... 已掩码）",
+  "data/ 只记计数与字节数，不收录图片文件名/内容"
+ ],
+ "entries": [
+  {
+   "alias": "L5-18#1",
+   "eid": "E-b507a58a5723",
+   "file": "evidence/L5-18/atom_tables.json",
+   "bytes": 178164,
+   "sha256": "b507a58a5723b09ef09f24676872d6c5bd60874b9d27e2736891efd3d298acd7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "34 个 js.bin 的 QuickJS atom 表（已脱敏；8432 atom，其中 139 宽字符 atom）"
+  },
+  {
+   "alias": "L5-18#2",
+   "eid": "E-10805f007843",
+   "file": "evidence/L5-18/depgraph.json",
+   "bytes": 6891,
+   "sha256": "10805f00784369a9a302543a82784678be9235eee235773a6e3fdacdf4588b31",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：34 节点 / 92 条边 / 7 根 / 0 悬空"
+  },
+  {
+   "alias": "L5-18#3",
+   "eid": "E-6bc4c4a25ca5",
+   "file": "evidence/L5-18/elf_report.json",
+   "bytes": 284071,
+   "sha256": "6bc4c4a25ca5dd55dddeedc0b779afecdca8bf3a140d6e6d242fff3ad2c5602c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "包内两个 .so 的 ELF64 解析：ELF 头/section/DT_NEEDED/dynsym 全表/JS*Proxy 类成员/导入（RPATH 构建路径已剔除）"
+  },
+  {
+   "alias": "L5-18#4",
+   "eid": "E-da7dc43d0436",
+   "file": "evidence/L5-18/elf_installed_summary.json",
+   "bytes": 3087,
+   "sha256": "da7dc43d04369257b7fe79c755be614f51014e6c6ae15e1da226e54fda8047e1",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备已安装 lib*_713674709.so 的 ELF 摘要：SONAME/NEEDED/RUNPATH 被安装期改写、size/sha256"
+  },
+  {
+   "alias": "L5-18#5",
+   "eid": "E-85bb5ed9c7c7",
+   "file": "evidence/L5-18/so_strings.txt",
+   "bytes": 7904,
+   "sha256": "85bb5ed9c7c76ade94d27f47f33ffda1f1a8abf0c2f9716da0a42edf499cd8e5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的可读字符串（关键词过滤；构建路径行已剔除；keyid 值已掩码）"
+  },
+  {
+   "alias": "L5-18#6",
+   "eid": "E-77eb35ebc63c",
+   "file": "evidence/L5-18/so_endpoints.json",
+   "bytes": 4117,
+   "sha256": "77eb35ebc63caa63722baff78e5be598b5ff8b9caa82f41417632b1f85bc6ec3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "域名/URL/API 路径/协议参数键/JS 侧路径字面量"
+  },
+  {
+   "alias": "L5-18#7",
+   "eid": "E-b8fb3ec327eb",
+   "file": "evidence/L5-18/app_audit.txt",
+   "bytes": 1586,
+   "sha256": "b8fb3ec327eb65ad5343bb934248c1fdb025ee4698604f8ac7dd522f6d13488d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/文件清单 size+md5 对账输出"
+  },
+  {
+   "alias": "L5-18#8",
+   "eid": "E-8c6fb9a079e5",
+   "file": "evidence/L5-18/img_audit.json",
+   "bytes": 17454,
+   "sha256": "8c6fb9a079e56a1a5539629a1d57637b00bf604bf6d72587d98cc0906c98e0f2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "174 张 images/*.png 引用对账（无缺失/无未引用）+ camera.png 图标"
+  },
+  {
+   "alias": "L5-18#9",
+   "eid": "E-42f436f1fe67",
+   "file": "evidence/L5-18/ui_strings.json",
+   "bytes": 5099,
+   "sha256": "42f436f1fe67cb7edc991ce2445bbd9aed527c46419eca483d95220636fa5147",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "15 个模块的宽字符 atom（中文 UI 词条，139 条）"
+  },
+  {
+   "alias": "L5-18#10",
+   "eid": "E-b6e9ef89fa8a",
+   "file": "evidence/L5-18/hook_matrix.json",
+   "bytes": 12137,
+   "sha256": "b6e9ef89fa8aadc97466d9562bea9659910670f92a697a836acd13c3e60998ad",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生命周期/框架 atom → 模块矩阵 + 每模块 atom 计数"
+  },
+  {
+   "alias": "L5-18#11",
+   "eid": "E-dd9755a34b77",
+   "file": "evidence/L5-18/kw_matrix.txt",
+   "bytes": 12299,
+   "sha256": "dd9755a34b77e05d7298c2de6335599147b184ff77635a0bdaaeccfbfc5a010a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "native 桥/导航/服务/生命周期/feature/主题 atom → 模块矩阵"
+  },
+  {
+   "alias": "L5-18#12",
+   "eid": "E-ff27a3f659ee",
+   "file": "evidence/L5-18/stats.json",
+   "bytes": 7233,
+   "sha256": "ff27a3f659ee0de281ee887fd02f003292bea3d41c62e717fef5006dbd03a205",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本桶计数汇总：包/cert/JS 图/图片/原生库"
+  },
+  {
+   "alias": "L5-18#13",
+   "eid": "E-3b48f77ec380",
+   "file": "evidence/L5-18/device_probe.txt",
+   "bytes": 19962,
+   "sha256": "3b48f77ec3808c7d132a8b2ed58e9c68386a5e6b395c8535813267b921071bef",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读 SSH 探针：已安装树计数/md5/字节、进程 maps、数据目录计数（文件名不含 SN）"
+  },
+  {
+   "alias": "L5-18#14",
+   "eid": "E-98f7600df146",
+   "file": "evidence/L5-18/runtime_logs.txt",
+   "bytes": 3168,
+   "sha256": "98f7600df14660dc1c7e8a663aeda4ba164d9476de445fee8c841c9f4d83e824",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备既有轮转日志中的 ai_camera 命中摘录（2026-12-14，已脱敏 MEB0...）"
+  },
+  {
+   "alias": "L5-18#15",
+   "eid": "E-6a2a5b67d236",
+   "file": "evidence/L5-18/installed_compare.txt",
+   "bytes": 417,
+   "sha256": "6a2a5b67d236368d2587984f755811db985c597e52a1f57050ff1865ef3daa65",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "已安装 a/ 212 文件 vs amr：210 md5 相同，仅 2 个 .so 安装期改写"
+  },
+  {
+   "alias": "L5-18#16",
+   "eid": "E-da5c69b896b6",
+   "file": "evidence/L5-18/README.md",
+   "bytes": 7090,
+   "sha256": "da5c69b896b62a6e0a78686f52ecd92265f42303d5ed69288e2fa713e1b7644f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据说明、方法、复现、限制"
+  },
+  {
+   "alias": "L5-18#17",
+   "eid": "E-d88553497f47",
+   "file": "evidence/L5-18/build_depgraph.py",
+   "bytes": 1480,
+   "sha256": "d88553497f4799d16027e73d361a093465814b16a4ee0a97fbfa8defc926868c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图重建脚本"
+  },
+  {
+   "alias": "L5-18#18",
+   "eid": "E-2694a80c267a",
+   "file": "evidence/L5-18/build_evidence.py",
+   "bytes": 10342,
+   "sha256": "2694a80c267af6bb6e2388bc26acdaf8f9c39baae15dacd896108cfd1954d355",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "对账/图片/UI/钩子/关键词/统计生成脚本"
+  },
+  {
+   "alias": "L5-18#19",
+   "eid": "E-1da183e38175",
+   "file": "evidence/L5-18/elf_scan.py",
+   "bytes": 6055,
+   "sha256": "1da183e381758502c16f729f43b9a4eb601d0cb6169c1b280ac840c3866ea6dd",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ELF64 解析脚本（纯标准库；RPATH 剔除）"
+  },
+  {
+   "alias": "L5-18#20",
+   "eid": "E-30e72df96a8b",
+   "file": "evidence/L5-18/fetch_amr.sh",
+   "bytes": 962,
+   "sha256": "30e72df96a8b378d1fba38b2cc5a54fc1b4e2820d1ba6cfa048ce82b8f0a80ee",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "只读取回服务器预设 .amr 并解包到 raw/pkg（host 用占位符）"
+  },
+  {
+   "alias": "L5-18#21",
+   "eid": "E-1f1d8064b1a3",
+   "file": "evidence/L5-18/installed_compare.py",
+   "bytes": 1831,
+   "sha256": "1f1d8064b1a39645b5769388943b5bf6fe280c31a9a8a4cbb2fa9a3c1cf6e96d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "已安装树 md5 清单 vs amr 对比脚本"
+  },
+  {
+   "alias": "L5-18#22",
+   "eid": "E-ab41831c6a81",
+   "file": "evidence/L5-18/make_manifest.py",
+   "bytes": 4641,
+   "sha256": "ab41831c6a8174a1c661074998847689990a2adf72f069f38220974a60d02dbf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest 生成脚本"
+  },
+  {
+   "alias": "L5-18#23",
+   "eid": "E-cd804298c4c9",
+   "file": "evidence/L5-18/parse_atoms.py",
+   "bytes": 2003,
+   "sha256": "cd804298c4c9598cb3295c4a35aae7416645e641af41b05082e276ae5e70a6af",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS atom 表解析脚本"
+  },
+  {
+   "alias": "L5-18#24",
+   "eid": "E-65232658857f",
+   "file": "evidence/L5-18/probe_logs.sh",
+   "bytes": 949,
+   "sha256": "65232658857f359e1183a5bac04faa4be6f7bcbd7161e7277e273e30130da670",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针脚本（maps/日志命中）"
+  },
+  {
+   "alias": "L5-18#25",
+   "eid": "E-33b43ebce799",
+   "file": "evidence/L5-18/probe_tree.sh",
+   "bytes": 1237,
+   "sha256": "33b43ebce799f7bdcdcf7098c1ac461296ebaebcb81b133b31cc80510c41c945",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针脚本（安装树/数据计数/md5）"
+  },
+  {
+   "alias": "L5-18#26",
+   "eid": "E-4401e9399e77",
+   "file": "evidence/L5-18/scrub_atoms.py",
+   "bytes": 1998,
+   "sha256": "4401e9399e77b126731bc9f6ad729146a1b4f6a54addf9fb0b07f82c2c116da5",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "atom 表凭据脱敏脚本（保留前 2 位 + ****）"
+  },
+  {
+   "alias": "L5-18#27",
+   "eid": "E-c49437524a84",
+   "file": "evidence/L5-18/so_strings.py",
+   "bytes": 4668,
+   "sha256": "c49437524a84924fcfe13b253fb45dd1c065baf63250f00a9048373dd06cefdf",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": ".so 字符串/端点抽取脚本"
+  }
+ ]
+}

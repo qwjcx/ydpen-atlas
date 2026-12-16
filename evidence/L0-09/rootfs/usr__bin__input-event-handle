@@ -1,0 +1,107 @@
+#!/bin/sh
+
+action=$1
+
+default_config="/etc/input-event-daemon.conf"
+save_config="/data/cfg/sys_config.conf"
+tmp_config="/tmp/input-event-daemon.conf"
+board=`get_pcba_version`
+
+do_input_init()
+{
+	local save_bright_time=`sys_config bright_time`
+	local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+	if [ "${save_bright_time}" != "${real_bright_time}" ];then
+		do_input_set ${save_bright_time}
+	fi
+}
+
+input_config_check()
+{
+	local def_config=$1
+
+	line1=`cat ${def_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+	line2=`cat ${def_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+	if [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+		[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+		line3=`cat ${def_config} | grep -n "system_sleep_wakeup" | awk -F ":" '{print $1}'`
+	else
+		line3=`cat ${def_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+	fi
+	if [ "" != "$line1" -a "" != "$line2" -a "" != "$line3" ]; then
+		return
+	fi
+	echo "-1"
+	exit 0
+}
+
+
+do_input_set()
+{
+	local screen_down_time=`expr $1 - 30`
+	local screen_off_time=$1
+	if [ "${board}" == "RK3562_Y07_V0" ];then
+		local system_sleep_time=`expr $1 + 3`
+	else
+		local system_sleep_time=`expr $1 + 600`
+	fi
+	local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+
+	if [ "$screen_off_time" != "${real_bright_time}" ];then
+			logger -t [DictPenAction] -p user.info "screen_down_time:"${screen_down_time}
+			logger -t [DictPenAction] -p user.info "screen_off_time:"${screen_off_time}
+			logger -t [DictPenAction] -p user.info "system_sleep_time:"${system_sleep_time}
+
+			#1.check config
+			input_config_check ${default_config}
+
+			#2.write flash
+			sys_config bright_time ${screen_off_time}
+
+			#3.update config
+			cat ${default_config} > ${tmp_config}
+
+			line=`cat ${tmp_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+			contents=`cat ${tmp_config} | grep "hal-screen down" | awk -F= '{print $2}'`
+			contents=${screen_down_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			line=`cat ${tmp_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+			contents=`cat ${tmp_config} | grep "hal-screen off" | awk -F= '{print $2}'`
+			contents=${screen_off_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			if [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+				[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+				line=`cat ${tmp_config} | grep -n "system_sleep_wakeup" | awk -F ":" '{print $1}'`
+				contents=`cat ${tmp_config} | grep "system_sleep_wakeup" | awk -F= '{print $2}'`
+			else
+				line=`cat ${tmp_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+				contents=`cat ${tmp_config} | grep "system_power_off" | awk -F= '{print $2}'`
+			fi
+			contents=${system_sleep_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			cat ${tmp_config} > ${default_config}
+			rm -rf ${tmp_config}
+			sync
+
+			pid=`ps | grep -v "S99input-event-daemon" | grep "input-event-daemon" | grep -v grep| awk '{print $1}'`
+			if [ -n "$pid" ]; then
+				kill -SIGUSR1 ${pid}
+			fi
+	fi
+
+	echo "0"
+}
+
+if [ "init" == "${action}" ] ;then
+	do_input_init
+	exit 0
+elif [ "set" == "$1" ] ;then
+	do_input_set ${2}
+	exit 0
+else
+	echo "-1"
+	exit 0
+fi

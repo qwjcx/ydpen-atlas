@@ -1,0 +1,48 @@
+### NOW
+Wed Dec 16 04:41:58 CST 2026
+22749.14 83827.79
+### THREAD_COUNTS
+T 1 pid=1036 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=1050 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=1059 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=1072 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=1085 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=1100 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=1144 comm=ota_mgr exe=/usr/bin/ota_mgr
+T 1 pid=137 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=146 comm=ubusd exe=/usr/sbin/ubusd
+T 1 pid=159 comm=guardian_run exe=/usr/bin/guardian_run
+T 3 pid=1641 comm=bt-manager exe=/usr/bin/bt-manager
+T 51 pid=222 comm=miniapp exe=/usr/bin/miniapp
+T 1 pid=322 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=323 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=326 comm=runSoundPlayer exe=/usr/bin/busybox
+T 11 pid=343 comm=main exe=/oem/YoudaoDictPen/output/SoundPlayer
+T 2 pid=351 comm=sysconfig-manag exe=/usr/bin/sysconfig-manager
+T 1 pid=373 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=414 comm=dbus-daemon exe=/usr/bin/dbus-daemon
+T 1 pid=423 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=424 comm=guardian_run exe=/usr/bin/guardian_run
+T 3 pid=483 comm=CaptureFrame exe=/usr/bin/CaptureFrame
+T 3 pid=618 comm=wifi-manager exe=/usr/bin/wifi-manager
+T 1 pid=746 comm=guardian_run exe=/usr/bin/guardian_run
+T 1 pid=748 comm=runSoundRecord exe=/usr/bin/busybox
+T 20 pid=780 comm=main exe=/oem/YoudaoDictPen/output/SoundRecord
+PROCS=164 THREADS=283
+### MAPS_IPC
+PID 1057 ueventmon : libblobmsg_json.so,libubox.so,libubus.so,
+PID 1070 input_subsytem_ : libblobmsg_json.so,libubox.so,libubus.so,libydubus_center.so,libydubus_sender.so,
+PID 1144 ota_mgr : libblobmsg_json.so,libubox.so,libubus.so,libydubus_center.so,libydubus_sender.so,
+PID 1158 dnsmasq : libdbus-1.so.3,libubox.so,libubus.so,
+PID 146 ubusd : libblobmsg_json.so,libubox.so,
+PID 1623 bluetoothd : libdbus-1.so.3,
+PID 1641 bt-manager : libblobmsg_json.so,libdbus-1.so.3,libubox.so,libubus.so,libydubus_center.so,libydubus_sender.so,
+PID 222 miniapp : libblobmsg_json.so,libev.so.4,libfalcon.so,libubox.so,libubus.so,libyddal_base_ipc.so,libydubus_center.so,libydubus_sender.so,
+PID 343 main : libblobmsg_json.so,libev.so.4,libubox.so,libubus.so,libyddal_base_ipc.so,libydubus_center.so,libydubus_sender.so,
+PID 351 sysconfig-manag : libblobmsg_json.so,libubox.so,libubus.so,libydubus_center.so,libydubus_sender.so,
+PID 414 dbus-daemon : libdbus-1.so.3,
+PID 483 CaptureFrame : libblobmsg_json.so,libubox.so,libubus.so,libydubus_center.so,libydubus_sender.so,
+PID 618 wifi-manager : libblobmsg_json.so,libubox.so,libubus.so,libydubus_center.so,libydubus_sender.so,
+PID 670 mtp-server : libdbus-1.so.3,
+PID 780 main : libblobmsg_json.so,libev.so.4,libubox.so,libubus.so,libyddal_base_ipc.so,libydubus_center.so,libydubus_sender.so,
+### END

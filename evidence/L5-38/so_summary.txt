@@ -1,0 +1,44 @@
+L5-38 历史记录 — 原生库 ELF 摘要与 JS API 全表（aarch64 ELF64 little-endian ET_DYN）
+
+== libjsapi_history.so ==
+ size=120728 sha256=471b9822fe0b87c00d154c99b1fc904b5dd288e77fb68f3d47a6edd79f1513f8
+ e_type=3 e_machine=183 sections=26 NEEDED=67 SONAME=libjsapi_history.so
+ dynsym=407 exported=301 exported_FUNC=228 imported=105 symtab=0
+ JSAPI classes=1 methods=14
+   JSHistoryProxy (14): OnGCCollect, addHistory, containHistory, initObserver, loadMore, onAddHistoryFinish, onCheckHistoryFinish, onClearHistoryFinish, onLoadHistoryFinish, onRemoveHistoryFinish, removeAll, removeHistory, startUploadHistory, wipeData
+
+== libbusiness_history.so ==
+ size=133024 sha256=c0cfca65c70a88d97cfd801de498163b6dc3226198697ddcd6ac76f934fe8e1c
+ e_type=3 e_machine=183 sections=26 NEEDED=66 SONAME=libbusiness_history.so
+ dynsym=362 exported=247 exported_FUNC=188 imported=114 symtab=0
+ JSAPI classes=0 methods=0
+
+== libjsapi_history_404547366.so ==
+ size=229288 sha256=45d7b385b58f4594558bb1b7f237805018953fa71abee207bcb54b015b936698
+ e_type=3 e_machine=183 sections=26 NEEDED=67 SONAME=libjsapi_history_404547366.so
+ dynsym=407 exported=301 exported_FUNC=228 imported=105 symtab=0
+ JSAPI classes=1 methods=14
+   JSHistoryProxy (14): OnGCCollect, addHistory, containHistory, initObserver, loadMore, onAddHistoryFinish, onCheckHistoryFinish, onClearHistoryFinish, onLoadHistoryFinish, onRemoveHistoryFinish, removeAll, removeHistory, startUploadHistory, wipeData
+
+== libbusiness_history_404547366.so ==
+ size=229248 sha256=25ff57172d6c5228c011c95ffc9fc1d7b6ec548fab6ae5fc9b7a6c3ece358048
+ e_type=3 e_machine=183 sections=26 NEEDED=66 SONAME=libbusiness_history_404547366.so
+ dynsym=362 exported=247 exported_FUNC=188 imported=114 symtab=0
+ JSAPI classes=0 methods=0
+
+== JSHistoryProxy 14 方法分类（按命名） ==
+callback on* 前缀 (5): onAddHistoryFinish, onCheckHistoryFinish, onClearHistoryFinish, onLoadHistoryFinish, onRemoveHistoryFinish
+lifecycle/observer (2): OnGCCollect, initObserver
+request/action (7): addHistory, containHistory, loadMore, removeAll, removeHistory, startUploadHistory, wipeData
+
+== libbusiness_history.so 导出符号中 YHistory* 类方法（Itanium demangle） ==
+ YHistoryDatabase (11): addItemERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_iiSt8functionIFvRK12YQueryResultEE, isOpenedEv, itemCountESt8functionIFvRK12YQueryResultEE, itemInTableERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_St8functionIFvRK12YQueryResultEE, loadAllItemsESt8functionIFvRK12YQueryResultEE, loadItemsEliSt8functionIFvRK12YQueryResultEE, loadNotUploadedItemsElliSt8functionIFvRK12YQueryResultEE, queryNotUploadedItemsCntESt8functionIFvRK12YQueryResultEE, removeAllItemsESt8functionIFvRK12YQueryResultEE, removeItemERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_St8functionIFvRK12YQueryResultEE, updateUploadedStateElSt8functionIFvRK12YQueryResultEE
+ YHistoryDatabasePrivate (2): createTableEv, initDatabaseEv
+ YHistoryModule (7): addHistoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_ii, containHistoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_, loadMoreEv, removeAllEv, removeHistoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_, startUploadHistoryEv, wipeDataEv
+ YHistoryModulePrivate (21): addHistoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_ii, containHistoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_, getUploadUrlB5cxx11Ev, handleLoadNotUploadedItemsERK12YQueryResult, handleQueryNotUploadedItemsCntERK12YQueryResult, handleUploadedStateEv, hasMoreEv, initEv, loadMoreEv, notifyAddHistoryResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_b, notifyCheckHistoryResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_b, notifyClearHistoryResultEb, notifyLoadHistoryResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE, notifyRemoveHistoryResultERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_b, removeAllEv, removeHistoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_, resumeEv, startUploadHistoryEv, uploadNotUploadedDataERK12YQueryResult, waitEv, wipeDataEv
+
+== libjsapi_history.so 关键导入符号 ==
+JS_AddModuleExport, JS_FreeAtom, JS_FreeCString, JS_NewAtom, JS_NewCModule, JS_NewObject, JS_NewStringLen, JS_SetModuleExport, JS_SetPropertyStr, JS_ThrowTypeError, JS_ToCStringLen2, JS_ToInt32, jquick_atomic_dec, jquick_atomic_inc, jquick_mutex_create, jquick_mutex_destroy, jquick_mutex_lock, jquick_mutex_unlock, jquick_thread_get_current, registerCModuleLoader
+
+== libbusiness_history.so 关键导入符号 ==
+_ZN11YDALBASEAPI12YHttpManager17asyncPostMutipartERKSt8functionIFvRKN3cpr8ResponseEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS2_9MultipartENS0_12HttpPriorityEiRKNS2_7CookiesE, _ZN11YDALBASEAPI12YHttpManager8InstanceEv, _ZN11YDALBASEAPI13YHttpCanceler12createIdWrapEv, _ZN11YDALBASEAPI13YHttpCanceler3addERKSt10shared_ptrImE, _ZN11YDALBASEAPI13YHttpCanceler6removeERKSt10shared_ptrImE, _ZN11YDALBASEAPI13YHttpCancelerD1Ev, _ZN12YQueryResultD1Ev, _ZN16YDatabaseManager4openERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvRK12YQueryResultEE, _ZN16YDatabaseManager9startExecERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt8functionIFvRK12YQueryResultEE, _ZN16YDatabaseManager9startExecESt8functionIFvRK12YQueryResultEE, _ZN3cpr9MultipartC1ERKSt16initializer_listINS_4PartEE, _ZNK12YQueryResult10headRecordB5cxx11Ev, _ZNK12YQueryResult5countEv, _ZNK12YQueryResult5valueB5cxx11Eii, _ZNK12YQueryResult5valueEiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE, _ZNK12YQueryResult7isValidEv, _ZNK12YQueryResult7rawDataB5cxx11Ev, _ZNK12YQueryResult9errorCodeEv

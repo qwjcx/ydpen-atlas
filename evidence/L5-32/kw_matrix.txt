@@ -1,0 +1,64 @@
+L5-32 keyword matrix (atom exact match for single tokens; substring for multi-char where noted)
+## lifecycle
+onLaunch	3	app.js.bin, logic.hermes-5273ea37.js.bin, view.dictpen-a4032500.js.bin
+onShow	4	ColumnCardItem-cfa14e9d.js.bin, CommonPageIndex-a1f6e7e5.js.bin, app.js.bin, autoUpdateDataView.js.bin
+onHide	3	CommonPageIndex-a1f6e7e5.js.bin, app.js.bin, autoUpdateDataView.js.bin
+onDestroy	7	app.js.bin, providers/listeningMediaListProvider.js.bin, providers/listeningThirdSourceMediaListProvider.js.bin, providers/myDownloadListeningMediaListProvider.js.bin, providers/myFavoriteListeningMediaListProvider.js.bin, providers/usbListeningMediaListProvider.js.bin, services/listeningService.js.bin
+onError	0	
+beforeVueInstantiate	1	app.js.bin
+onNewOptions	8	CommonPageIndex-a1f6e7e5.js.bin, autoUpdateDataView.js.bin, providers/listeningMediaListProvider.js.bin, providers/listeningThirdSourceMediaListProvider.js.bin, providers/myDownloadListeningMediaListProvider.js.bin, providers/myFavoriteListeningMediaListProvider.js.bin, providers/usbListeningMediaListProvider.js.bin, services/listeningService.js.bin
+onLoad	21	CommonPageIndex-a1f6e7e5.js.bin, MediaplayerConstant-9b31ecab.js.bin, app.js.bin, autoUpdateDataView.js.bin, logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin, logic.hermes-3103471c.js.bin, logic.hermes-5273ea37.js.bin
+onUnload	19	BatchDeleteMixins-a60b76d3.js.bin, BatchDeleteMixins-cd8b8159.js.bin, BatchSelectMixins-6f2e19e2.js.bin, BatchSelectMixins-d03fd1d7.js.bin, CommonPageIndex-a1f6e7e5.js.bin, app.js.bin, autoUpdateDataView.js.bin, view.hermes-756e477e.js.bin
+onChangeLocale	1	app.js.bin
+pageShowing	38	CommonPageIndex-a1f6e7e5.js.bin, filter.hermes-3f4c8101.js.bin, index-48ddbbf7.js.bin, logic-63dcf4e5.js.bin, logic-fc3c643e.js.bin, logic.dictpen-cc813775.js.bin, logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin
+pageHidden	38	CommonPageIndex-a1f6e7e5.js.bin, filter.hermes-3f4c8101.js.bin, index-48ddbbf7.js.bin, logic-63dcf4e5.js.bin, logic-fc3c643e.js.bin, logic.dictpen-cc813775.js.bin, logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin
+## framework
+$falcon	102	BackToolButton-64cf7d16.js.bin, BottomTip-6d205c4e.js.bin, BottomTip-78079e6e.js.bin, BottomTip-8ce7449d.js.bin, Button-2db9cc60.js.bin, CloseToolButton-c19a23be.js.bin, ColumnCardItem-cfa14e9d.js.bin, CommonPageIndex-a1f6e7e5.js.bin
+App	1	app.js.bin
+Page	102	CommonPageIndex-a1f6e7e5.js.bin, LayoutPageLR-b51d5a68.js.bin, LayoutPageLRVS-f00aec71.js.bin, LayoutPageLTD-d5e43528.js.bin, LayoutPageLTDVS-7dbcf9e7.js.bin, PageBackground-84a6998c.js.bin, PlayAlbumPage.js.bin, app.js.bin
+__AppClazz	1	app.js.bin
+__loadModuleDefault	1	app.js.bin
+isSingleJsBundle	1	app.js.bin
+setRootComponent	2	CommonPageIndex-a1f6e7e5.js.bin, autoUpdateDataView.js.bin
+navTo	39	DatabaseErrorComponent-53843b41.js.bin, DatabaseErrorComponent-b1411863.js.bin, NavBarSoundPlayer-b4d62f7e.js.bin, NeedNetworkComponent-4461cc0d.js.bin, NeedNetworkComponent-835e4e90.js.bin, filter.hermes-3f4c8101.js.bin, index-48ddbbf7.js.bin, listeningCommon-19b8938f.js.bin
+## bridge
+$service_proxy	56	MediaplayerConstant-9b31ecab.js.bin, app.js.bin, index-48ddbbf7.js.bin, listeningManager-0bbbafc2.js.bin, logic.hermes-f5c0de52.js.bin, mediaPlayerService-b54d999e.js.bin, parentrcontrolManager-eded9d34.js.bin, pointsManager-824913c2.js.bin
+getYdListenManager	36	autoUpdateDataView.js.bin, filter.hermes-3f4c8101.js.bin, logic-63dcf4e5.js.bin, logic-fc3c643e.js.bin, logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin, logic.hermes-3103471c.js.bin, logic.hermes-639ece97.js.bin
+getYdFavoriteManager	17	logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin, logic.hermes-3103471c.js.bin, logic.hermes-639ece97.js.bin, logic.hermes-b8ace893.js.bin, logic.hermes-f1ac5ec6.js.bin, logic.hermes-f5c0de52.js.bin, view.apollo-202ca82b.js.bin
+getMyDownloadManager	5	logic.hermes-c1ff4dcb.js.bin, logic.hermes-cb3a4c86.js.bin, myDownloadManager-5c21596f.js.bin, services/listeningService.js.bin, view.dictpen-d068185b.js.bin
+getUsbListenManager	4	logic.hermes-5273ea37.js.bin, services/listeningService.js.bin, usbListenManager-a5cda872.js.bin, view.dictpen-a4032500.js.bin
+getListeningManager	7	app.js.bin, listeningManager-0bbbafc2.js.bin, providers/listeningMediaListProvider.js.bin, providers/listeningThirdSourceMediaListProvider.js.bin, providers/myDownloadListeningMediaListProvider.js.bin, providers/myFavoriteListeningMediaListProvider.js.bin, providers/usbListeningMediaListProvider.js.bin
+mediaplayer_service_proxy	1	mediaPlayerService-b54d999e.js.bin
+jsapi	1	storage-96af7bf1.js.bin
+## network
+http	0	
+https	0	
+download	2	ic-options-541b5059.js.bin, ic-options-f92f4b3f.js.bin
+upload	0	
+request	26	filter.hermes-3f4c8101.js.bin, logic-63dcf4e5.js.bin, logic-fc3c643e.js.bin, logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin, logic.hermes-3103471c.js.bin, logic.hermes-6a962148.js.bin, logic.hermes-82487535.js.bin
+fetch	0	
+url	1	logic.hermes-f5c0de52.js.bin
+## storage
+storage	1	storage-96af7bf1.js.bin
+getStorage	0	
+setStorage	8	logic.hermes-2d75c4da.js.bin, logic.hermes-3103471c.js.bin, logic.hermes-b8ace893.js.bin, logic.hermes-f5c0de52.js.bin, view.dictpen-20bb24e3.js.bin, view.dictpen-24438d46.js.bin, view.dictpen-4d6f9f4e.js.bin, view.dictpen-c7d8786c.js.bin
+$storage	0	
+## audio
+play	2	NavBarSoundPlayer-b4d62f7e.js.bin, mediaPlayerService-b54d999e.js.bin
+pause	2	NavBarSoundPlayer-b4d62f7e.js.bin, mediaPlayerService-b54d999e.js.bin
+stop	3	BottomTip-6d205c4e.js.bin, BottomTip-78079e6e.js.bin, BottomTip-8ce7449d.js.bin
+seek	0	
+playMedia	0	
+soundPlayer	0	
+MediaPlayer	30	Constant-f16d80f1.js.bin, NavBarSoundPlayer-b4d62f7e.js.bin, app.js.bin, logic-fc3c643e.js.bin, logic.dictpen-cc813775.js.bin, logic.hermes-26e0f882.js.bin, logic.hermes-2d75c4da.js.bin, logic.hermes-3103471c.js.bin
+## ui
+render	132	AlbumCover-2606f5e9.js.bin, AlbumCover-b2c09629.js.bin, AlbumItem-0a4351f9.js.bin, AlbumItem-d32685a7.js.bin, ApplicationButton-2bf39e1a.js.bin, BackToolButton-64cf7d16.js.bin, BookItem-23bb2fb9.js.bin, BookItem-d6f945af.js.bin
+staticRenderFns	131	AlbumCover-2606f5e9.js.bin, AlbumCover-b2c09629.js.bin, AlbumItem-0a4351f9.js.bin, AlbumItem-d32685a7.js.bin, ApplicationButton-2bf39e1a.js.bin, BackToolButton-64cf7d16.js.bin, BookItem-23bb2fb9.js.bin, BookItem-d6f945af.js.bin
+mounted	79	AlbumCover-2606f5e9.js.bin, AlbumCover-b2c09629.js.bin, BatchSelectMixins-d03fd1d7.js.bin, BottomTip-6d205c4e.js.bin, BottomTip-8ce7449d.js.bin, ChangeStageComponent-499d232d.js.bin, ChangeStageComponent-eeb38870.js.bin, ColumnCardItem-cfa14e9d.js.bin
+computed	113	AlbumItem-0a4351f9.js.bin, AlbumItem-d32685a7.js.bin, ApplicationButton-2bf39e1a.js.bin, BackToolButton-64cf7d16.js.bin, BottomTip-6d205c4e.js.bin, BottomTip-78079e6e.js.bin, BottomTip-8ce7449d.js.bin, Button-2db9cc60.js.bin
+watch	13	BottomTip-6d205c4e.js.bin, BottomTip-78079e6e.js.bin, BottomTip-8ce7449d.js.bin, ColumnCardItem-cfa14e9d.js.bin, LastPlayComponent-2dafa774.js.bin, column-default-deep-b6b8e1ac.js.bin, logic.dictpen-cc813775.js.bin, logic.hermes-639ece97.js.bin
+beforeDestroy	71	AlbumCover-2606f5e9.js.bin, AlbumCover-b2c09629.js.bin, BatchSelectMixins-d03fd1d7.js.bin, BottomTip-6d205c4e.js.bin, BottomTip-8ce7449d.js.bin, ChangeStageComponent-499d232d.js.bin, ChangeStageComponent-eeb38870.js.bin, ColumnCardItem-cfa14e9d.js.bin
+## db
+sqlite	0	
+database	0	
+listening.db	0	

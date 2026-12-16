@@ -1,0 +1,132 @@
+{
+ "rel": "oem/secondary/etc/miniapp/resources/presetpkgs/8001657101235091.amr",
+ "appid_file": "8001657101235091",
+ "file_size": 2588213,
+ "sha256": "44978c783850f019ab57659e99452ddbc805ee8c575b638d08ec18773d0011d2",
+ "zip": {
+  "members": 147,
+  "comment_len": 0,
+  "dup_names": 0,
+  "name_exts": {
+   "png": 127,
+   "bin": 17,
+   "so": 2,
+   "json": 1
+  },
+  "compression_types": [
+   8
+  ],
+  "create_system": [
+   3
+  ],
+  "flag_bits": [
+   2056
+  ],
+  "zip64": false,
+  "dates": [
+   "2026-04-22"
+  ],
+  "has_manifest": true,
+  "has_backslash": false,
+  "abs_or_dotdot": [],
+  "name_topdirs": {
+   "images": 122,
+   "(root)": 19,
+   "assets": 4,
+   "libs": 2
+  },
+  "testzip_bad": null
+ },
+ "manifest": {
+  "len": 19023,
+  "sha256": "d4b33e9e1c0b106ede9ce585580a4beb5643159b652f964d725b376e2cbf1f99",
+  "keys": [
+   "appName",
+   "version",
+   "appid",
+   "icon",
+   "quickjs",
+   "meta",
+   "props",
+   "cert"
+  ],
+  "appid": "8001657101235091",
+  "appName": "小语种翻译",
+  "version": "2.8.10",
+  "icon": "app_icon.png",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "meta": {
+   "otaVersion": "4.8.6"
+  },
+  "appid_match_file": true,
+  "props_keys": [
+   "Icons",
+   "addDesktop",
+   "supportUnInstall"
+  ],
+  "addDesktop": {
+   "keys": 5,
+   "true": [
+    "almond_platform",
+    "apollo_platform",
+    "coco_platform",
+    "hermes_platform",
+    "x3s_platform"
+   ],
+   "false": 0
+  },
+  "icons": {
+   "theme-olive-orange": "assets/images/app_icon/theme-olive/app_icon.png",
+   "theme-popcorn": "assets/images/app_icon/theme-popcorn/app_icon.png",
+   "theme-y02-1": "assets/images/app_icon/theme-popcorn/app_icon.png",
+   "theme-y03": "assets/images/app_icon/theme-y03/app_icon.png",
+   "theme-y07": "assets/images/app_icon/theme-y07/app_icon.png"
+  }
+ },
+ "cert": {
+  "count": 145,
+  "size_sum": 3659156,
+  "exts": {
+   "png": 126,
+   "bin": 17,
+   "so": 2
+  },
+  "topdirs": {
+   "images": 122,
+   "(root)": 17,
+   "assets": 4,
+   "libs": 2
+  },
+  "entry_keysets": [
+   [
+    "md5",
+    "size"
+   ]
+  ],
+  "md5_wellformed": 145,
+  "size_int": 145,
+  "paths_with_arm64": [
+   "libs/arm64-orange/libbusiness_translator.so",
+   "libs/arm64-orange/libjsapi_translator.so"
+  ],
+  "non_js_png_so": []
+ },
+ "coverage": {
+  "cert_paths_missing_in_zip": [],
+  "cert_missing_count": 0,
+  "zip_members_not_in_cert": [
+   "app_icon.png"
+  ],
+  "zip_extra_count": 1
+ },
+ "verify": {
+  "size_mismatch_count": 0,
+  "md5_mismatch_count": 0,
+  "ok_count": 145,
+  "size_mismatch_sample": [],
+  "md5_mismatch_sample": []
+ }
+}

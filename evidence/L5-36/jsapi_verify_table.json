@@ -1,0 +1,147 @@
+{
+ "snapshot": "SNAP-2026-12-15",
+ "appid": "8080282888534774",
+ "confidence": "静态符号与字符串证据；方法名/签名来自 dynsym 与 .rodata，未反编译、未运行",
+ "module_registration": {
+  "module_name_atom": "verify",
+  "default_export_atom": "default",
+  "init_log": "verify_module_init setObjectCreator cppObj:%x ",
+  "init_functions": [
+   "custom_init_jsapis",
+   "registerCModuleLoader",
+   "_verify_proxys (GLOBAL OBJECT)",
+   "_verify_mutex (GLOBAL OBJECT)"
+  ],
+  "js_globals_state": [
+   "_verify_proxys",
+   "_verify_mutex"
+  ]
+ },
+ "jsapi_class": {
+  "class": "JSVerifyProxy",
+  "base": "JQBaseObject",
+  "defined_dynsym_members": [
+   "JSVerifyProxy::startVerify(JQFunctionCallbackInfo&)",
+   "JSVerifyProxy::startMockVerify(JQFunctionCallbackInfo&)",
+   "JSVerifyProxy::unloginPageBackButtonClicked(JQFunctionCallbackInfo&)",
+   "JSVerifyProxy::setVerifyState(int)",
+   "JSVerifyProxy::initObserver()",
+   "JSVerifyProxy::OnGCCollect()",
+   "JSVerifyProxy::~JSVerifyProxy()"
+  ],
+  "signal": "verifyStateChanged (atom; JQSignal<int> / _OnSignalMagic<int> in dynsym)",
+  "js_methods_exposed": [
+   "startVerify",
+   "startMockVerify",
+   "unloginPageBackButtonClicked"
+  ],
+  "internal_state_methods": [
+   "setVerifyState(int)",
+   "initObserver()"
+  ]
+ },
+ "business_classes": {
+  "YDALAPI::YVerifyManager": [
+   "startVerify()",
+   "startMockVerify()",
+   "addJsapiNums()",
+   "removeJsapiNums()",
+   "getJsapiCount() const"
+  ],
+  "YDALAPI::YVerifyManagerPrivate": [
+   "startVerify()",
+   "checkResponse(cpr::Response const&, rapidjson::GenericDocument&)",
+   "getVerifyResult(rapidjson::GenericDocument&)",
+   "licenseVerified()"
+  ],
+  "YDALAPI::YSystemInfoModule": [
+   "Instance()",
+   "getMacInfo()",
+   "getUUIDInfo()",
+   "getSNInfo()",
+   "saveLicense(std::string const&, std::string const&)",
+   "verifyLicense(std::string const&)"
+  ],
+  "YDALAPI::YSettingManagerModule": [
+   "Instance()",
+   "isVerified() const",
+   "licenseFilePath() const"
+  ],
+  "YDALAPI::YEnvironment": [
+   "usingTestUrl(std::string const&)",
+   "enabledMockLoginState()"
+  ],
+  "YDALAPI::YHttpManager": [
+   "Instance()",
+   "asyncGet(callback, url, cpr::Parameters, HttpPriority, int, cpr::Cookies)"
+  ],
+  "YDALAPI::YHttpCommonParams": [
+   "getCommonParams(cpr::Parameters&)"
+  ],
+  "YDALAPI::YOCRManager": [
+   "Instance()",
+   "removeScanImgs()"
+  ]
+ },
+ "endpoints": [
+  {
+   "url": "https://fanyidan.youdao.com/fanyidanapi/activation/v2/verify",
+   "role_inferred": "生产激活校验端点",
+   "lib": "libbusiness_verify.so",
+   "confidence": "URL 字符串【确证】; 生产角色【推断】"
+  },
+  {
+   "url": "https://fanyiegg-test.youdao.com/fanyidanapi/activation/v2/verify",
+   "role_inferred": "测试激活校验端点（对应 YEnvironment::usingTestUrl）",
+   "lib": "libbusiness_verify.so",
+   "confidence": "URL 字符串【确证】; 角色【推断】"
+  }
+ ],
+ "fields_atoms_business": [
+  "uuid",
+  "data",
+  "license",
+  "getVerifyResult",
+  "licenseSaved",
+  "YVerifyManager",
+  "checkResponse",
+  "r.text",
+  "r.url",
+  "r.status_code",
+  "r.error.message"
+ ],
+ "request_error_logs": [
+  "request error",
+  "request result parse error, text:"
+ ],
+ "license_side_effects": {
+  "js_atoms": [
+   "/data/cfg/license",
+   "/userdata/cfg/license",
+   "fileExists",
+   "writeToFile",
+   "open",
+   "closeBootLogo"
+  ],
+  "native_methods": [
+   "YSettingManagerModule::isVerified()",
+   "YSettingManagerModule::licenseFilePath()",
+   "YVerifyManagerPrivate::licenseVerified()",
+   "YSystemInfoModule::saveLicense()",
+   "YSystemInfoModule::verifyLicense()"
+  ]
+ },
+ "runtime_signals_triggering": [
+  "powerButtonLongPress",
+  "onHomeStart",
+  "internetConnectChanged",
+  "isLoginChanged",
+  "wifiConnectedOperateResult",
+  "systemEnvCustomPresetAppInstalled"
+ ],
+ "unknowns": [
+  "请求体/响应体字段级 schema 与签名算法未反编译、未抓包",
+  "cpr HTTP 头/参数键与 YHttpCommonParams 具体内容未见字符串",
+  "getVerifyResult 返回码表未逐项映射到 VerifyState"
+ ]
+}

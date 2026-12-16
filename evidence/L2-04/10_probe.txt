@@ -1,0 +1,33 @@
+### PCBA
+RK3562_Orange_V0
+### SYS_CONFIG
+1
+0
+OVERHEAD_Y01_SKU_CHN_PRO
+### MODEL
+Rockchip RK3562 ORANGE LP4 V10 Board
+### CMDLINE
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+### SOCKET_MODES
+srw-rw-rw- 1 root root  0 Dec 15 21:15 /dev/log
+srwxrwxrwx 1 root root  0 Dec 15 21:15 /var/run/dbus/system_bus_socket
+srwxr-xr-x 1 root root  0 Dec 15 21:15 /var/run/miniapp-dbg.socket
+
+/run/ubus:
+total 0
+drwxr-xr-x 2 root root  60 Dec 15 21:15 .
+drwxr-xr-x 8 root root 320 Dec 15 21:15 ..
+srw-rw-rw- 1 root root   0 Dec 15 21:15 ubus.sock
+
+/var/run/ubus:
+total 0
+drwxr-xr-x 2 root root  60 Dec 15 21:15 .
+drwxr-xr-x 8 root root 320 Dec 15 21:15 ..
+srw-rw-rw- 1 root root   0 Dec 15 21:15 ubus.sock
+
+/var/run/wpa_supplicant:
+total 0
+drwxr-x--- 2 root root  60 Dec 15 21:15 .
+drwxr-xr-x 8 root root 320 Dec 15 21:15 ..
+srwxrwx--- 1 root root   0 Dec 15 21:15 wlan0
+### END

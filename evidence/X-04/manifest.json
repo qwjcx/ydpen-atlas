@@ -1,0 +1,264 @@
+{
+ "bucket": "X-04",
+ "title": "构建与溯源",
+ "rubric": "B",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "updated_at": "2026-12-16",
+ "schema": "X-04 manifest v1",
+ "note": "E-<sha256[:12]> 指向 evidence/X-04/ 下公开脱敏产物；Tier 0 原始探针输出（含未掩码构建路径）未留存/不在公开仓库。",
+ "source": {
+  "scope": "rootfs_x 全树 1,068 个 ELF 的构建元数据 + fw_dump 分区镜像 FIT/内核/U-Boot banner + rootfs manifest.xml + 版本/签名字段面",
+  "inputs": [
+   "inventory.json / rootfs_x (system_a.img erofs 解包树)",
+   "fw_dump 分区镜像 (boot_a/b, uboot_a/b, recovery, system_a)"
+  ],
+  "tools": [
+   "server Python 3.12.3 + pyelftools 0.33 + openssl",
+   "local Node.js v26.15.0"
+  ]
+ },
+ "redaction": [
+  "产品构建根 → <build-root>；CI 根 → <ci-root>；buildroot output → <buildroot-out>",
+  "/home/<user>/ 中的人名/账户名 → <user>；保留上游项目目录 token",
+  "内网仓库 remote 地址不导出（fetch_kind=relative-dot）",
+  "SSH host key 只记文件名/字节数，不读内容；公钥只记 PEM 标签/DER 长/算法/位数",
+  "无本机绝对路径；脚本以参数接收目录"
+ ],
+ "artifacts": [
+  {
+   "alias": "X-04#1",
+   "id": "E-6a5cc1b0d355",
+   "path": "evidence/X-04/01_elf_census.tsv",
+   "sha256": "6a5cc1b0d355f8092053b6beaa28d6e3b2ef882a38b5b289f4a70b748c8b6470",
+   "bytes": 114676,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "1,068 ELF rows from rootfs_x: path, bytes, class, etype, machine, .comment, build-id, .symtab, .debug*, DT_RPATH/DT_RUNPATH kind + build-marker flag, dynsym count"
+  },
+  {
+   "alias": "X-04#2",
+   "id": "E-e2bc85b3d52a",
+   "path": "evidence/X-04/02_elf_summary.json",
+   "sha256": "e2bc85b3d52a758129bcc683f7dc7b155b80f05ee0df5689988331a6c11fc396",
+   "bytes": 12880,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "aggregates of 01: compiler-family histogram, build-id present/distinct/duplicates, symtab/debug, RPATH/RUNPATH, 32-bit and ET_EXEC lists, per-top-dir table"
+  },
+  {
+   "alias": "X-04#3",
+   "id": "E-7a09c1afc93c",
+   "path": "evidence/X-04/03_embedded_paths.json",
+   "sha256": "7a09c1afc93cad53f3243dd723b27ed3a7622882d212f8a1b34dafe7fd1d5f12",
+   "bytes": 12309,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "embedded path-pattern census in ELF bytes (masked: <build-root>, <ci-root>, /home/<user>/; upstream project tokens kept) + rootfs mtime statistics"
+  },
+  {
+   "alias": "X-04#4",
+   "id": "E-e8530e87dd57",
+   "path": "evidence/X-04/04_fit_images.json",
+   "sha256": "e8530e87dd57647701c148b2caf9b144d8b2d55425fee8349be0f11252d42c78",
+   "bytes": 9838,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "FIT parse of boot_a/b, uboot_a/b, recovery: timestamp, image nodes, configurations, signature subnode (has_value), kernel/U-Boot banners; system_a.img tail AVB probe"
+  },
+  {
+   "alias": "X-04#5",
+   "id": "E-85b27bf380ef",
+   "path": "evidence/X-04/05_repo_manifest.json",
+   "sha256": "85b27bf380ef0009acad5dee53a7e241d1f5bfab1d0a5ca3ac9def7933d8a695",
+   "bytes": 3453,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "rootfs manifest.xml (repo manifest): 196 projects by category, upstream histogram, revision stats/duplicates, samples (remote host redacted)"
+  },
+  {
+   "alias": "X-04#6",
+   "id": "E-420bbe6aab02",
+   "path": "evidence/X-04/06_upstream_banners.json",
+   "sha256": "420bbe6aab022249d81dde7dc63b72e66e64f1fad8894a622f1f412ad366fa04",
+   "bytes": 4794,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "upstream version banners in ELF bytes (glibc, OpenSSL, libcurl, FFmpeg, GStreamer, BusyBox, GnuTLS, json-c, expat, libsoup ...) with example files"
+  },
+  {
+   "alias": "X-04#7",
+   "id": "E-fab3ace79410",
+   "path": "evidence/X-04/07_signing_surface.json",
+   "sha256": "fab3ace79410492f32f4fa264cf8391488d482e0847554018c5770521409e8cd",
+   "bytes": 2501,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "CA bundles (bytes/sha256/cert count), public key etc/pubkey.pem (PEM/DER/alg/bits), ELF string refs, SSH host-key presence (contents not exported), preset .amr manifest signature surface"
+  },
+  {
+   "alias": "X-04#8",
+   "id": "E-21c3bab8e864",
+   "path": "evidence/X-04/08_version_surface.json",
+   "sha256": "21c3bab8e8641aa4c5e9713c3e7f514ca264f401d740823da99a049674ca05b8",
+   "bytes": 1687,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "/Version, /etc/os-release (BUILD_INFO path masked), /etc/issue, local_packages.json versions, preset .amr version/otaVersion/quickjs and ZIP mtime dates"
+  },
+  {
+   "alias": "X-04#9",
+   "id": "E-c838a4bba44c",
+   "path": "evidence/X-04/README.md",
+   "sha256": "c838a4bba44cbd5f6b0b4afb79f42bf1703c9ee7ed4162facccd6a2476a33257",
+   "bytes": 4982,
+   "replay": "recorded",
+   "tags": [
+    "Tier1",
+    "recorded"
+   ],
+   "description": "evidence package notes: inputs, tools, replay commands, sanitization rules, limits"
+  },
+  {
+   "alias": "X-04#10",
+   "id": "E-1058b5b73cb6",
+   "path": "evidence/X-04/scripts/elf_census.py",
+   "sha256": "1058b5b73cb6ce5cda260d96183e15cca40465a020aecd30d862ee0bea1660ef",
+   "bytes": 4253,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "ELF build-metadata census (pyelftools): .comment, .note.gnu.build-id, .symtab/.debug*, DT_RPATH/DT_RUNPATH kind + marker flag, dynsym count"
+  },
+  {
+   "alias": "X-04#11",
+   "id": "E-edf7b20f8205",
+   "path": "evidence/X-04/scripts/summarize_census.mjs",
+   "sha256": "edf7b20f8205b3cc0a4428d66989c699a39f9076b39a27c0b0a3d87a73f52488",
+   "bytes": 4857,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "Node summarizer: 01_elf_census.tsv -> 02_elf_summary.json"
+  },
+  {
+   "alias": "X-04#12",
+   "id": "E-7195542ceba5",
+   "path": "evidence/X-04/scripts/build_meta_scan.py",
+   "sha256": "7195542ceba5ec3babbc3ee5f33344d7da1a60cc846ec406023ed8463016f1bd",
+   "bytes": 5315,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "ELF path-pattern + mtime scanner with masking (only masked tokens emitted)"
+  },
+  {
+   "alias": "X-04#13",
+   "id": "E-bf1ee306f51e",
+   "path": "evidence/X-04/scripts/fit_probe.js",
+   "sha256": "bf1ee306f51e0207356ed7b2f7da5fea759b04c4144c190807303cb59efa77d6",
+   "bytes": 4806,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "Node FDT/FIT parser + banner scanner + system_a tail AVB probe"
+  },
+  {
+   "alias": "X-04#14",
+   "id": "E-bbdc0d2ae2b5",
+   "path": "evidence/X-04/scripts/repo_manifest_scan.py",
+   "sha256": "bbdc0d2ae2b5097dbc4cb2db4ee65aad79c802d69c03321737696f02cb1e3ac3",
+   "bytes": 2836,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "repo manifest.xml summarizer (project categories, upstream, revisions; remote host redacted)"
+  },
+  {
+   "alias": "X-04#15",
+   "id": "E-892abd227833",
+   "path": "evidence/X-04/scripts/upstream_banners.py",
+   "sha256": "892abd227833baf5a18659f93d269b04e65e2fec64327e0240026e6a2d7a26bd",
+   "bytes": 2751,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "upstream version-banner regex scanner over ELF bytes"
+  },
+  {
+   "alias": "X-04#16",
+   "id": "E-7c148e6bbbb2",
+   "path": "evidence/X-04/scripts/signing_surface.py",
+   "sha256": "7c148e6bbbb246de7340b03c19d2e6c87ab46c5986468a4576d84b8012b66935",
+   "bytes": 4984,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "CA bundle / public key / host-key presence / .amr manifest signature-surface scanner"
+  },
+  {
+   "alias": "X-04#17",
+   "id": "E-3619bd346fb8",
+   "path": "evidence/X-04/scripts/version_surface.py",
+   "sha256": "3619bd346fb820abb0557f68d565a71bdb85e97f92ad8b12e10b45324b2e11a5",
+   "bytes": 2979,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "Version / os-release (path masked) / local_packages / preset .amr version scanner"
+  },
+  {
+   "alias": "X-04#18",
+   "id": "E-82fdb0a13744",
+   "path": "evidence/X-04/scripts/make_manifest.mjs",
+   "sha256": "82fdb0a13744560d0f2120705cfa8d55f2fa39818ce5819cd727394132028250",
+   "bytes": 5099,
+   "replay": "replay",
+   "tags": [
+    "Tier1",
+    "replay"
+   ],
+   "description": "manifest builder (sha256 -> E-id), Node stdlib"
+  }
+ ]
+}

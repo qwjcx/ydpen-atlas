@@ -1,0 +1,21 @@
+# L1-03 09 recovery ramdisk newc cpio 的 uid/gid 真实分布（replay）
+# 来源: fw_dump/recovery.img ramdisk pos=9980928 size=55272426 -> gzip -> newc cpio
+# 解析口径: newc 头 13 个 8-hex 字段中的第 3、4 个 (ino, mode, uid, gid, ...); 不含 TRAILER!!!
+
+total_entries = 2376
+uid == 0   : 2374 / 2376
+gid == 0   : 2374 / 2376
+uid=0,gid=0: 2374 / 2376
+non-(0,0)  : 2
+
+## (uid,gid) 分布
+  uid=0     gid=0     count=2374
+  uid=33    gid=33    count=1
+  uid=1000  gid=1000  count=1
+
+## 非 (0,0) 条目清单（name | mode | uid | gid | size）
+  run/dbus | 40755 | 1000 | 1000 | 0
+  var/www | 40755 | 33 | 33 | 0
+
+## 逐类（mode & 0170000）非 (0,0) 计数
+  type=40000 count=2

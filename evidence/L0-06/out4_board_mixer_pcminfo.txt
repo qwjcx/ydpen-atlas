@@ -1,0 +1,474 @@
+=== board ===
+Rockchip RK3562 ORANGE LP4 V10 Board
+rockchip,rk3562-orange-v10 rockchip,rk3562 
+pcba=RK3562_Orange_V0
+rockchip-rk817
+=== runtime file identity ===
+-rw-r--r-- 1 root root  2864 Apr 22  2026 /etc/asound.conf
+-rw-r--r-- 1 root root  1157 Apr 22  2026 /etc/asound.state
+-rw-r--r-- 1 root root 27949 Apr 22  2026 /usr/configs/youdao_hal_audio_config.json
+acce250fbf79b0ac6d436b2a9ab9d371  /etc/asound.conf
+acce250fbf79b0ac6d436b2a9ab9d371  /etc/asound.conf.VOrange-dvt
+bfce5f1f2f7e76dbf62ac8190ea555bc  /usr/configs/youdao_hal_audio_config.json
+=== vqefiles ===
+total 52
+drwxr-xr-x 2 root root  343 Apr 22  2026 .
+drwxr-xr-x 9 root root  165 Apr 22  2026 ..
+-rw-r--r-- 1 root root 4133 Apr 22  2026 config_aivqe.json
+-rw-r--r-- 1 root root 4385 Apr 22  2026 config_aivqe_ainr_nn.json
+-rw-r--r-- 1 root root 2230 Apr 22  2026 config_aivqe_legacy.json
+-rw-r--r-- 1 root root  636 Apr 22  2026 config_aoagc.json
+-rw-r--r-- 1 root root  954 Apr 22  2026 config_aovqe.json
+-rw-r--r-- 1 root root 2296 Apr 22  2026 config_wakeup.json
+-rw-r--r-- 1 root root 2440 Apr 22  2026 config_wakeup_mode1_nn.json
+-rw-r--r-- 1 root root 2526 Apr 22  2026 config_wakeup_mode2_nn.json
+-rw-r--r-- 1 root root 2176 Apr 22  2026 rkaudio_effect_eqdrc_48000hz_2ch.bin
+56e227804fb55c692ae2de43c15cab65  /usr/vqefiles/rkaudio_effect_eqdrc_48000hz_2ch.bin
+=== proc environ (ALSA/LD only) ===
+--- pid 343
+LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:
+--- pid 780
+LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:
+=== pcm info ===
+--- pcm0p/info
+card: 0
+device: 0
+subdevice: 0
+stream: PLAYBACK
+id: ff800000.sai-rk817-hifi rk817-hifi-0
+name: ff800000.sai-rk817-hifi rk817-hifi-0
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+--- pcm0c/info
+card: 0
+device: 0
+subdevice: 0
+stream: CAPTURE
+id: ff800000.sai-rk817-hifi rk817-hifi-0
+name: ff800000.sai-rk817-hifi rk817-hifi-0
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+--- pcm1c/info
+card: 0
+device: 1
+subdevice: 0
+stream: CAPTURE
+id: ff830000.pdm-rk817-hifi rk817-hifi-1
+name: ff830000.pdm-rk817-hifi rk817-hifi-1
+subname: subdevice #0
+class: 0
+subclass: 0
+subdevices_count: 1
+subdevices_avail: 1
+=== pcm sub0 status ===
+--- pcm0p
+closed
+closed
+--- pcm0c
+closed
+closed
+--- pcm1c
+closed
+closed
+=== amixer contents (full) ===
+numid=19,iface=MIXER,name='Master / Slave Mode Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Slave'
+  ; Item #1 'Master'
+  : values=1
+numid=49,iface=MIXER,name='Master Playback Volume'
+  ; type=INTEGER,access=rw---RW-,values=2,min=0,max=255,step=0
+  : values=30,30
+  | dBscale-min=-46.08dB,step=0.18dB,mute=0
+numid=46,iface=MIXER,name='Capture MIC Path'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'MIC OFF'
+  ; Item #1 'Main Mic'
+  ; Item #2 'Hands Free Mic'
+  ; Item #3 'BT Sco Mic'
+  : values=0
+numid=45,iface=MIXER,name='Playback Path'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'OFF'
+  ; Item #1 'RCV'
+  ; Item #2 'SPK'
+  ; Item #3 'HP'
+  ; Item #4 'HP_NO_MIC'
+  ; Item #5 'BT'
+  ; Item #6 'SPK_HP'
+  ; Item #7 'RING_SPK'
+  ; Item #8 'RING_HP'
+  ; Item #9 'RING_HP_NO_MIC'
+  ; Item #10 'RING_SPK_HP'
+  : values=0
+numid=42,iface=MIXER,name='Clk Auto Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=13,iface=MIXER,name='Frame Edge Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Rising Edge'
+  ; Item #1 'Dual Edge'
+  : values=1
+numid=21,iface=MIXER,name='Frame Sync Polarity'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Inverted'
+  : values=0
+numid=14,iface=MIXER,name='Frame Sync Pulse Width'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'One Bclk Width'
+  ; Item #1 'One Slot Width'
+  ; Item #2 'Half Frame Width'
+  : values=2
+numid=15,iface=MIXER,name='Frame Width Ratio'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 '1'
+  ; Item #1 '2'
+  ; Item #2 '3'
+  ; Item #3 '4'
+  ; Item #4 '5'
+  ; Item #5 '6'
+  ; Item #6 '7'
+  ; Item #7 '8'
+  : values=0
+numid=7,iface=MIXER,name='Receive Edge Shift'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Shift 1 Edge'
+  : values=1
+numid=10,iface=MIXER,name='Receive First Bit Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'MSB'
+  ; Item #1 'LSB'
+  : values=0
+numid=41,iface=MIXER,name='Receive Frame Shift Select'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=8192,step=0
+  : values=2
+  | dBscale-min=0.00dB,step=81.92dB,mute=0
+numid=16,iface=MIXER,name='Receive Mono Slot Select'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=128,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=1.28dB,mute=0
+numid=17,iface=MIXER,name='Receive Mono Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=35,iface=MIXER,name='Receive PATH0 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=0
+numid=34,iface=MIXER,name='Receive PATH1 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=1
+numid=33,iface=MIXER,name='Receive PATH2 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=2
+numid=32,iface=MIXER,name='Receive PATH3 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=3
+numid=8,iface=MIXER,name='Receive SDIx Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'Auto'
+  ; Item #1 'SDIx1'
+  ; Item #2 'SDIx2'
+  ; Item #3 'SDIx3'
+  ; Item #4 'SDIx4'
+  : values=0
+numid=12,iface=MIXER,name='Receive Slot Bit Width'
+  ; type=ENUMERATED,access=rw------,values=1,items=32
+  ; Item #0 '0'
+  ; Item #1 '0'
+  ; Item #2 '0'
+  ; Item #3 '0'
+  ; Item #4 '0'
+  ; Item #5 '0'
+  ; Item #6 '0'
+  ; Item #7 '8'
+  ; Item #8 '9'
+  ; Item #9 '10'
+  ; Item #10 '11'
+  ; Item #11 '12'
+  ; Item #12 '13'
+  ; Item #13 '14'
+  ; Item #14 '15'
+  ; Item #15 '16'
+  ; Item #16 '17'
+  ; Item #17 '18'
+  ; Item #18 '19'
+  ; Item #19 '20'
+  ; Item #20 '21'
+  ; Item #21 '22'
+  ; Item #22 '23'
+  ; Item #23 '24'
+  ; Item #24 '25'
+  ; Item #25 '26'
+  ; Item #26 '27'
+  ; Item #27 '28'
+  ; Item #28 '29'
+  ; Item #29 '30'
+  ; Item #30 '31'
+  ; Item #31 '32'
+  : values=31
+numid=9,iface=MIXER,name='Receive Store Justified Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right J'
+  ; Item #1 'Left J'
+  : values=0
+numid=11,iface=MIXER,name='Receive Valid Data Justified'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right J'
+  ; Item #1 'Left J'
+  : values=1
+numid=25,iface=MIXER,name='SDI0 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=29,iface=MIXER,name='SDI0 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=24,iface=MIXER,name='SDI1 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=28,iface=MIXER,name='SDI1 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=23,iface=MIXER,name='SDI2 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=27,iface=MIXER,name='SDI2 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=22,iface=MIXER,name='SDI3 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=26,iface=MIXER,name='SDI3 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=20,iface=MIXER,name='Sclk Polarity'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Inverted'
+  : values=0
+numid=31,iface=MIXER,name='Sync In Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'External'
+  ; Item #1 'Internal'
+  : values=0
+numid=30,iface=MIXER,name='Sync Out Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'External'
+  ; Item #1 'Internal'
+  : values=0
+numid=1,iface=MIXER,name='Transmit Edge Shift'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Shift 1 Edge'
+  : values=1
+numid=4,iface=MIXER,name='Transmit First Bit Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'MSB'
+  ; Item #1 'LSB'
+  : values=0
+numid=40,iface=MIXER,name='Transmit Frame Shift Select'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=8192,step=0
+  : values=2
+  | dBscale-min=0.00dB,step=81.92dB,mute=0
+numid=18,iface=MIXER,name='Transmit Mono Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=39,iface=MIXER,name='Transmit PATH0 Sink Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'To SDO0'
+  ; Item #1 'To SDO1'
+  ; Item #2 'To SDO2'
+  ; Item #3 'To SDO3'
+  : values=0
+numid=38,iface=MIXER,name='Transmit PATH1 Sink Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'To SDO0'
+  ; Item #1 'To SDO1'
+  ; Item #2 'To SDO2'
+  ; Item #3 'To SDO3'
+  : values=1
+numid=37,iface=MIXER,name='Transmit PATH2 Sink Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'To SDO0'
+  ; Item #1 'To SDO1'
+  ; Item #2 'To SDO2'
+  ; Item #3 'To SDO3'
+  : values=2
+numid=36,iface=MIXER,name='Transmit PATH3 Sink Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'To SDO0'
+  ; Item #1 'To SDO1'
+  ; Item #2 'To SDO2'
+  ; Item #3 'To SDO3'
+  : values=3
+numid=2,iface=MIXER,name='Transmit SDOx Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'Auto'
+  ; Item #1 'SDOx1'
+  ; Item #2 'SDOx2'
+  ; Item #3 'SDOx3'
+  ; Item #4 'SDOx4'
+  : values=0
+numid=6,iface=MIXER,name='Transmit Slot Bit Width'
+  ; type=ENUMERATED,access=rw------,values=1,items=32
+  ; Item #0 '0'
+  ; Item #1 '0'
+  ; Item #2 '0'
+  ; Item #3 '0'
+  ; Item #4 '0'
+  ; Item #5 '0'
+  ; Item #6 '0'
+  ; Item #7 '8'
+  ; Item #8 '9'
+  ; Item #9 '10'
+  ; Item #10 '11'
+  ; Item #11 '12'
+  ; Item #12 '13'
+  ; Item #13 '14'
+  ; Item #14 '15'
+  ; Item #15 '16'
+  ; Item #16 '17'
+  ; Item #17 '18'
+  ; Item #18 '19'
+  ; Item #19 '20'
+  ; Item #20 '21'
+  ; Item #21 '22'
+  ; Item #22 '23'
+  ; Item #23 '24'
+  ; Item #24 '25'
+  ; Item #25 '26'
+  ; Item #26 '27'
+  ; Item #27 '28'
+  ; Item #28 '29'
+  ; Item #29 '30'
+  ; Item #30 '31'
+  ; Item #31 '32'
+  : values=31
+numid=3,iface=MIXER,name='Transmit Store Justified Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right J'
+  ; Item #1 'Left J'
+  : values=0
+numid=5,iface=MIXER,name='Transmit Valid Data Justified'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right J'
+  ; Item #1 'Left J'
+  : values=1
+numid=43,iface=PCM,name='PCM Read Wait Time MS'
+  ; type=INTEGER,access=rw------,values=1,min=0,max=10000,step=1
+  : values=0
+numid=44,iface=PCM,name='PCM Write Wait Time MS'
+  ; type=INTEGER,access=rw------,values=1,min=0,max=10000,step=1
+  : values=0
+numid=48,iface=PCM,name='PDM Filter Delay Ms'
+  ; type=INTEGER,access=rw------,values=1,min=20,max=1000,step=1
+  : values=20
+numid=47,iface=PCM,name='PDM Start Delay Ms'
+  ; type=INTEGER,access=rw------,values=1,min=0,max=1000,step=1
+  : values=20
+=== dapm rk817 widgets ===
+HiFi Capture
+HiFi Playback
+Voice Capture
+Voice Playback
+bias_level
+0
+Off
+=== SoundPlayer log (filtered) ===
+-rw-r--r-- 1 root root 52646 Dec 16 00:22 /data/applog/SoundPlayer.log
+-rw-r--r-- 1 root root 52646 Dec 16 00:22 /userdata/applog/SoundPlayer.log
+(youdao_hal_config_get:155)config "speaker_card_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "speaker_subdevice_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "speaker_vol_ctl_numid" val is "49", val_len 128, len 2
+12-15 22:22:51.820177 ERROR  343:548622209056 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate shmid : 0
+12-15 22:22:51.820820 ERROR  343:548622209056 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semWrite value : 1
+12-15 22:22:51.821000 ERROR  343:548622209056 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semRead value : 0
+=== SoundRecord log (filtered) ===
+-rw-r--r-- 1 root root 46962 Dec 15 23:55 /data/applog/SoundRecord.log
+-rw-r--r-- 1 root root 46962 Dec 15 23:55 /userdata/applog/SoundRecord.log
+(youdao_hal_config_get:155)config "mic_card_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "mic_subdevice_id" val is "0", val_len 128, len 1
+12-15 22:22:53.779149 ERROR  780:547959579808 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate shmid : 2
+12-15 22:22:53.779339 ERROR  780:547959579808 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semWrite value : 1
+12-15 22:22:53.779400 ERROR  780:547959579808 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semRead value : 0
+12-15 22:22:53.779556 ERROR  780:547959579808 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate shmid : 3
+12-15 22:22:53.779745 ERROR  780:547959579808 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semWrite value : 1
+12-15 22:22:53.779817 ERROR  780:547959579808 [DALShmSync] [YShmSyncPrivate] YShmSyncPrivate::YShmSyncPrivate semRead value : 0
+12-15 22:22:53.781754 WARN   780:547959579808 [YSpeechLongAsr] [getSpeechLongAsrInfoFromConfig] longspeechasr.json read failed
+12-15 22:51:50.827523 WARN   780:547825040512 [YSpeechAsrLocal] [sendAudioStart] SetHeadSilenceLenForForceDisconnect failed
+12-15 22:51:50.827640 WARN   780:547825040512 [YSpeechAsrLocal] [sendAudioStart] SetTailSilenceLenForForceDisconnect failed
+12-15 22:51:50.839581 WARN   780:547850402944 [YRecordAdapter] [open] =lw=test=m_audioDevice.type= not bt mic 
+(hal-audio:youdao_hal_audio_open:1669)Audio open : plug:mic_and_ref!
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+alsa is data mic
+=== dmesg ring head ===
+[ 6579.777622] rk817-bat: smooth: smooth_soc = 49295, dsoc = 49295
+[ 6579.777643] rk817-bat: smooth: delta_cap = -69, dsoc = 49295
+=== getprop-ish /dev/snd perms ===
+sh: head
+: not found

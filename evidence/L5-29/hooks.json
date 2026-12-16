@@ -1,0 +1,210 @@
+{
+ "app_level": [
+  "onLaunch",
+  "onShow",
+  "onHide",
+  "onDestroy",
+  "onLoad",
+  "onUnload",
+  "beforeVueInstantiate"
+ ],
+ "per_module": {
+  "History-9d5b5aa0.js.bin": {
+   "hooks": [],
+   "has_Page": false,
+   "has_App": false,
+   "has_falcon": true,
+   "has_setRootComponent": false,
+   "cmds": [
+    "pageShowing",
+    "backpressed"
+   ],
+   "vue": [
+    "render",
+    "staticRenderFns",
+    "computed",
+    "watch",
+    "mounted",
+    "beforeDestroy",
+    "methods",
+    "_scopeId",
+    "_compiled"
+   ],
+   "scope_ids": 20
+  },
+  "app.js.bin": {
+   "hooks": [
+    "onLaunch",
+    "onShow",
+    "onHide",
+    "onDestroy",
+    "onLoad",
+    "onUnload",
+    "beforeVueInstantiate"
+   ],
+   "has_Page": true,
+   "has_App": true,
+   "has_falcon": true,
+   "has_setRootComponent": false,
+   "cmds": [
+    "pageShowing"
+   ],
+   "vue": [
+    "render",
+    "mounted",
+    "beforeDestroy",
+    "methods"
+   ],
+   "scope_ids": 0
+  },
+  "globalManager-842ef7f6.js.bin": {
+   "hooks": [],
+   "has_Page": false,
+   "has_App": false,
+   "has_falcon": false,
+   "has_setRootComponent": false,
+   "cmds": [],
+   "vue": [],
+   "scope_ids": 0
+  },
+  "history.js.bin": {
+   "hooks": [
+    "onShow",
+    "onHide",
+    "onLoad",
+    "onUnload",
+    "onNewOptions"
+   ],
+   "has_Page": true,
+   "has_App": false,
+   "has_falcon": true,
+   "has_setRootComponent": true,
+   "cmds": [
+    "pageHidden"
+   ],
+   "vue": [],
+   "scope_ids": 0
+  },
+  "index.js.bin": {
+   "hooks": [
+    "onShow",
+    "onHide",
+    "onLoad",
+    "onUnload",
+    "onNewOptions"
+   ],
+   "has_Page": true,
+   "has_App": false,
+   "has_falcon": true,
+   "has_setRootComponent": true,
+   "cmds": [
+    "pageShowing",
+    "pageHidden",
+    "backpressed"
+   ],
+   "vue": [
+    "render",
+    "staticRenderFns",
+    "computed",
+    "watch",
+    "created",
+    "mounted",
+    "beforeDestroy",
+    "methods",
+    "_scopeId",
+    "_compiled"
+   ],
+   "scope_ids": 17
+  },
+  "page.js.bin": {
+   "hooks": [],
+   "has_Page": false,
+   "has_App": false,
+   "has_falcon": false,
+   "has_setRootComponent": false,
+   "cmds": [],
+   "vue": [
+    "render",
+    "staticRenderFns",
+    "_scopeId",
+    "_compiled"
+   ],
+   "scope_ids": 1
+  }
+ },
+ "commands": {
+  "launchApp": [],
+  "loadPage": [],
+  "unloadPage": [],
+  "showApp": [],
+  "hideApp": [],
+  "showPage": [],
+  "hidePage": [],
+  "destroyApp": [],
+  "newPageOptions": [],
+  "pageShowing": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "pageHidden": [
+   "history.js.bin",
+   "index.js.bin"
+  ],
+  "backpressed": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "notCloseApp": []
+ },
+ "vue": {
+  "render": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "index.js.bin",
+   "page.js.bin"
+  ],
+  "staticRenderFns": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin",
+   "page.js.bin"
+  ],
+  "computed": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "watch": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin"
+  ],
+  "created": [
+   "index.js.bin"
+  ],
+  "mounted": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "beforeDestroy": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "updated": [],
+  "methods": [
+   "History-9d5b5aa0.js.bin",
+   "app.js.bin",
+   "index.js.bin"
+  ],
+  "_scopeId": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin",
+   "page.js.bin"
+  ],
+  "_compiled": [
+   "History-9d5b5aa0.js.bin",
+   "index.js.bin",
+   "page.js.bin"
+  ]
+ }
+}

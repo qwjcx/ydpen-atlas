@@ -1,0 +1,152 @@
+{
+  "bucket": "L2-02",
+  "title": "guardian_run守护模型",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "capture": {
+    "binary": {
+      "path": "/usr/bin/guardian_run",
+      "bytes": 10016,
+      "sha256": "ed0c397fe3de65bb4c81f889ec1b0d3da58a3aff47f2cdc632ac9e0cf0b5535d",
+      "origin": "服务器 rootfs_x 解包树（由 SNAP-2026-12-15 rootfs.tar 解出）；原件未入库，分析后已删除本地副本"
+    },
+    "runtime_snapshot": "evidence/L2-04/01_ps.txt（W0 只读采集，2026-12-15 21:40 CST，uptime 约 24 分钟）",
+    "live_probe": "2026-12-16 02:06:30 CST，uptime 13421.43 s（只读复核，非快照时点）",
+    "tools": "Python 3.14.6 + capstone 5.0.7；tar/ssh 只读；无设备写入"
+  },
+  "redaction": "本目录文本不含完整 SN（无 MEB0+数字长串）、hostname、MAC、设备 IP、本机绝对路径、密钥/私钥；ps 摘录里的 SN 引用保持 W0 的 MEB0… 脱敏形式。scripts/redact_scan.py 复扫 0 命中。",
+  "provenance": {
+    "static_sources": [
+      "/usr/bin/guardian_run（sha256 见上）"
+    ],
+    "runtime_sources": [
+      "evidence/L2-04/01_ps.txt",
+      "evidence/L2-04/03_initd.txt",
+      "evidence/L2-04/05_guardian.txt",
+      "evidence/L2-04/08_guardian_disasm.txt"
+    ],
+    "crosscheck": "06_crosscheck.txt：176/176 指令一致、sha256 一致"
+  },
+  "evidence": [
+    {
+      "id": "E-87cbe10e2135",
+      "sha256": "87cbe10e2135f72a77d1b6453e944d7493a22bae39e9f8551eac6a6c6a459fd8",
+      "bytes": 12088,
+      "path": "evidence/L2-02/01_guardian_run_static.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "guardian_run 静态解剖重放输出：ELF64 LE/AArch64、sha256、25 节区、dynsym 导入、DT_NEEDED、GOT 重定位、.plt 桩→libc 符号映射、.text 176 条指令逐条反汇编注释、bl 调用表、主函数控制流、.rodata 字符串。",
+      "command": "python evidence/L2-02/scripts/analyze_guardian.py <local-copy-of-guardian_run> > evidence/L2-02/01_guardian_run_static.txt"
+    },
+    {
+      "id": "E-8670ca50a8d4",
+      "sha256": "8670ca50a8d4ce238d49968a011cf504864cad5908092251174d54d64f8c2dac",
+      "bytes": 3898,
+      "path": "evidence/L2-02/02_runtime_instances.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "由 W0 运行态 ps 采集（evidence/L2-04/01_ps.txt）重放：14 个 guardian_run 实例 PID/PPID/STAT/ARGS，14 个直接子进程，逐实例 /proc 详情（PPid=1、State=S、Uid=0、CapEff full、Threads=1、fd 0/1/2=/dev/null,/dev/console,/dev/console），并给出计数校验。",
+      "command": "python evidence/L2-02/scripts/derive_instances.py > evidence/L2-02/02_runtime_instances.txt"
+    },
+    {
+      "id": "E-90532ef75125",
+      "sha256": "90532ef751254716580115242d55e8165d775ee3c70a7acee4d7e95cfe28ecdc",
+      "bytes": 3405,
+      "path": "evidence/L2-02/03_no_guardian_services.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "由同一 ps 采集按 PPID 链重放 guardian 覆盖划分：156 行进程、41 行处于 guardian_run 祖先链下；列出 10 类系统守护（rkaiq_3A_server、dbus-daemon、syslogd、klogd、dhcpcd×4、watch_ntpd.sh、dnsmasq、crond、input-event-daemon、hciattach）均不在 guardian 链上。",
+      "command": "python evidence/L2-02/scripts/derive_noguardian.py > evidence/L2-02/03_no_guardian_services.txt"
+    },
+    {
+      "id": "E-7dbc0c3fc325",
+      "sha256": "7dbc0c3fc3254ebf12c8ec6a0857aaecdcd021148ce29ec0c0f8e5b3818f8832",
+      "bytes": 4258,
+      "path": "evidence/L2-02/04_live_probe.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "W2 只读复核（设备时间 2026-12-16 02:06:30 CST，/proc/uptime 13421.43 s）：ps 仍为 14 个 guardian_run 且全部 PPID=1；guardian_run sha256 与快照一致；14 份 /proc/<pid>/status 摘录（Uid 0、CapEff full、Threads 1）与 fd0/1/2 链接。不含 SN/hostname/MAC/IP。",
+      "command": "ssh <pen> \"sh -s\" < evidence/L2-02/scripts/collect_probe.sh > evidence/L2-02/04_live_probe.txt"
+    },
+    {
+      "id": "E-2a036e73f48d",
+      "sha256": "2a036e73f48d4464d19358a8d4809de65a1ee76853af1453b46bed3ee874de3e",
+      "bytes": 4463,
+      "path": "evidence/L2-02/05_init_launch_sites.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "由 W0 的 init 脚本摘录（evidence/L2-04/03_initd.txt）重放：S01systeminit / S22-app-launcher / S50launcher 内 guardian_run 拉起行与 stop/killall/guard_list 行，保留采集文件行号与上下文。",
+      "command": "python evidence/L2-02/scripts/derive_launchers.py > evidence/L2-02/05_init_launch_sites.txt"
+    },
+    {
+      "id": "E-01e38719482d",
+      "sha256": "01e38719482d3df6b0a9bbbac3c90bc83be3489cdf4a702f74cfeeca174aa9ed",
+      "bytes": 366,
+      "path": "evidence/L2-02/06_crosscheck.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "独立反汇编交叉校验：本桶 01 与 W0 evidence/L2-04/08_guardian_disasm.txt 的 .text 176 条指令逐条比对（地址/助记符/操作数），mismatch=0；两处记录的二进制 sha256 一致。",
+      "command": "python evidence/L2-02/scripts/crosscheck_disasm.py > evidence/L2-02/06_crosscheck.txt"
+    },
+    {
+      "id": "E-d6e970868adf",
+      "sha256": "d6e970868adfd469d849637ce5825dfb18f5c8a1d4eaaa82ed866e4f7848c813",
+      "bytes": 6379,
+      "path": "evidence/L2-02/scripts/analyze_guardian.py",
+      "tier": "Tier 1",
+      "kind": "tool",
+      "description": "静态分析脚本（capstone 5.0.7；解析 ELF64、dynsym、dynamic、relocations、PLT 桩、.text 反汇编与注释）。不含固件二进制；需传入快照镜像中取出的 guardian_run 副本。",
+      "command": "python evidence/L2-02/scripts/analyze_guardian.py <local-copy-of-guardian_run>"
+    },
+    {
+      "id": "E-86761f2ac89f",
+      "sha256": "86761f2ac89ff569cd0dbb01cb6f841d6d337572e65aa38310c70d9cc42b150c",
+      "bytes": 4581,
+      "path": "evidence/L2-02/scripts/derive_instances.py",
+      "tier": "Tier 1",
+      "kind": "tool",
+      "description": "解析 evidence/L2-04/01_ps.txt 的 PS_FULL 与 PROC_DETAIL，生成 02_runtime_instances.txt。",
+      "command": "python evidence/L2-02/scripts/derive_instances.py"
+    },
+    {
+      "id": "E-a011b33ef14c",
+      "sha256": "a011b33ef14c8614e7d2994aad539bc0deef8efcdde7b5da8a27c213b107e6ce",
+      "bytes": 3109,
+      "path": "evidence/L2-02/scripts/derive_noguardian.py",
+      "tier": "Tier 1",
+      "kind": "tool",
+      "description": "解析 evidence/L2-04/01_ps.txt，按 PPID 链判定是否受 guardian_run 监管，生成 03_no_guardian_services.txt。",
+      "command": "python evidence/L2-02/scripts/derive_noguardian.py"
+    },
+    {
+      "id": "E-c2587519c2ad",
+      "sha256": "c2587519c2adda1ecbc0b5457a7bd6d859554069085ff9684b827bcb105d4fab",
+      "bytes": 1873,
+      "path": "evidence/L2-02/scripts/derive_launchers.py",
+      "tier": "Tier 1",
+      "kind": "tool",
+      "description": "解析 evidence/L2-04/03_initd.txt，抽取三个 init 脚本的 guardian_run 拉起/停止位点，生成 05_init_launch_sites.txt。",
+      "command": "python evidence/L2-02/scripts/derive_launchers.py"
+    },
+    {
+      "id": "E-8db3df876456",
+      "sha256": "8db3df876456f512963c21bb22f484028aec56c8492f36137a2e51e29bdfb9bd",
+      "bytes": 2583,
+      "path": "evidence/L2-02/scripts/crosscheck_disasm.py",
+      "tier": "Tier 1",
+      "kind": "tool",
+      "description": "比对 evidence/L2-04/08_guardian_disasm.txt 与 01_guardian_run_static.txt 的指令与 sha256，生成 06_crosscheck.txt。",
+      "command": "python evidence/L2-02/scripts/crosscheck_disasm.py"
+    },
+    {
+      "id": "E-56a0d97d3d17",
+      "sha256": "56a0d97d3d17984fdabea045ae6436e1864b1d82fe18612b9013de4a0b0d11b4",
+      "bytes": 1122,
+      "path": "evidence/L2-02/scripts/collect_probe.sh",
+      "tier": "Tier 1",
+      "kind": "tool",
+      "description": "只读 ssh 复核脚本（date/uptime/uname、ls+sha256sum guardian_run、ps 过滤 guardian_run、/proc/<pid>/status 与 fd0-2 链接）；不读 SN、不改设备。",
+      "command": "ssh <pen> \"sh -s\" < evidence/L2-02/scripts/collect_probe.sh"
+    }
+  ]
+}

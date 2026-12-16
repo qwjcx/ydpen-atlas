@@ -1,0 +1,27 @@
+# L2-07 证据 07：复现命令与核算笔记（sanitized）
+
+== 环境 ==
+- snapshot: SNAP-2026-12-15；rootfs = system_a.img (sha256 e8823beb7f1a0c5f165ace08db80aef972a6c6c9bc6e2d118644462d8aa808e5) erofs
+- userdata = userdata.img (sha256 574a84d8145e5260aabdc2664adea21fb4ce5b926f8bd23b6a09e211d5f60d8c)，ext4，/dev/mmcblk0p11
+- 工具：服务器 debugfs 1.47.0（-n 只读）、tar、sha256sum、readelf/objdump/strings；本地 Python 3.14 + inventory.json
+
+== 复现 ==
+1) inventory 统计：python evidence/L2-07/scripts/stats_inventory.py   （cwd = 项目根）
+2) userdata 只读抽取：sh evidence/L2-07/scripts/collect_userdata.sh  （在服务器上执行）
+3) rootfs_x 文件核对：sh evidence/L2-07/scripts/collect_rootfs.sh    （在服务器上执行；tar->base64 回传，逐个比对 inventory.json sha256）
+4) 脱敏自检：python evidence/L2-07/scripts/redaction_check.py
+5) 运行态摘录来源：evidence/L2-04/01_ps.txt（E-394a18162f72，SNAP 同一开机周期）
+
+== 核算 ==
+- /rockchip-test：57 个文件（50 个 .sh + LICENSE + autoreboot.service + 2 jpg + 2 rknn），合计 8,965,462 B；
+  其中 rknn 模型 2 个合计 8,822,828 B（vgg16_max_pool_fp16.rknn 4,403,510 + mobilenet_v1.rknn 4,419,318）。
+- 目录：13 个子目录 + rockchip_test.sh + LICENSE。
+- /rockchip-test/rockchip_test.sh：15 个菜单项；菜单 4 调用 npu/npu_test.sh（相对 CURRENT_DIR 变量），但资产目录只存在 npu2/（无 npu/）。
+- 依赖缺失（rootfs 内不存在）：glmark2 / glmark2-es2-wayland、chromium、/oem/SampleVideo_1280x720_5mb.mp4。
+- /etc/debug.cfg 与 /userdata/cfg/debug.cfg sha256 相同：07be96c72d87a33f786f74f3441bd3604e83c34eefafca8f40438d693b6c9053。
+- 读取 debug.cfg 的 rootfs 文件共 16 个（含 13 个 run* 脚本 + S01systeminit + remount_diskpart + libyddal_business_core.so）。
+- ota_shm_data：8192 B，sha256 9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47；非零字节 0。
+
+== 备注 ==
+- 本机 Windows tar.exe 对 fw_dump/rootfs.tar 只枚举到 47061 项（未见 usr/ 子树）；该 tar 的 sha256 与 SHA256SUMS 一致，
+  属工具侧对归档后段的解析限制（推断）。因此 rootfs 文件原文取自服务器 rootfs_x（同一 erofs 解包树），并与 inventory.json 哈希逐项核对。

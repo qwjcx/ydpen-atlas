@@ -1,0 +1,33 @@
+# X-02 ota_shm_data and runtime files (ota_mgr)
+
+## accessor functions (offset taken from the ldrb/strb/ldr/str immediate)
+  0x3744 read u8          offsets=['0x9'] strs=ota_pkg_status :%d
+  0x3784 write u8         offsets=['0x9'] strs=
+  0x37b8 write u8         offsets=['0xb'] strs=
+  0x37ec read u8          offsets=['0xb'] strs=ota_dl_status:%d
+  0x382c write float      offsets=['0xc'] strs=
+  0x3860 read float       offsets=['0xc'] strs=
+  0x3890 write float      offsets=['0x10'] strs=
+  0x38c4 read u8 -> global offsets=['0xa'] strs=
+  0x38fc write u8         offsets=['0xa'] strs=
+
+Derived layout (from accessor usage + 0x556c):
+  +0x000: last-update timestamp (written by 0x556c via 0x3e90 gettimeofday)
+  +0x004: u32 file_size (from version record)
+  +0x008: 0x1000000 capacity constant
+  +0x009: ota_pkg_status (u8; 0x3744 prints 'ota_pkg_status :%d'; power scripts read 1 byte @9)
+  +0x00a: download/install stage byte (0x38c4/0x38fc; copied to global 0x1b204)
+  +0x00b: ota_dl_status (u8; 0x37ec prints 'ota_dl_status:%d'; set_dl_status writes 2 for recovery, 1 for avb_update)
+  +0x00c: float download progress (0x382c write / 0x3860 read)
+  +0x010: float install progress (0x3890 write)
+  +0x01c: 16-byte version string (0x556c copy)
+  +0x02c: 32-byte md5 string (0x556c copy)
+  +0x050/+0x058/+0x060/+0x068: pointers into the mmap region for strings at 0x70+ (0x556c)
+
+## file mapping and locks (ota_mgr)
+  mmap target: /userdata/cfg/ota_shm_data (global ptr @0x1b260; size 0x2000; live fd 4)
+  lock files: /tmp/ota_filelock (0x7158/0x71c0 fcntl wrapper; live fd 3), /tmp/foo.lock (ota_download)
+  SysV shm: /dev/shm/ota_mgr0 via ftok + shmget(0x1b6, 0x70) in 0x54f0; removed by uninit (0x5b60 -> 0x54f0)
+  log redirection: fd 1 and fd 2 -> /userdata/applog/ota.log (live)
+  child log: /userdata/applog/ota_download_<timestamp>.log (format in 0x3188)
+

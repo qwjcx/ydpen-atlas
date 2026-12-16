@@ -1,0 +1,60 @@
+{
+ "nodes": [
+  {
+   "file": "app.js.bin",
+   "bytes": 1465,
+   "sha256": "123e0ede60106c4de3414b10d97fe2a44dd4d7aa5445cfdea003b11c1e686634",
+   "atoms": 50,
+   "wide": 0
+  },
+  {
+   "file": "index.js.bin",
+   "bytes": 1632,
+   "sha256": "0aca455071e4556adb4006093188dfddf6f7c3b7cf09f53872ddf17fc205fbb9",
+   "atoms": 56,
+   "wide": 0
+  },
+  {
+   "file": "page.js.bin",
+   "bytes": 1333,
+   "sha256": "68af022630f218636bbf6017404a404f5de5155da0fb3eb28c183ce66c6150e8",
+   "atoms": 64,
+   "wide": 0
+  },
+  {
+   "file": "services/parentcontrol-service.js.bin",
+   "bytes": 10660,
+   "sha256": "e5fc106a6c2109a5b460bb39904f1736b01c2f280288bebd31056c0bae60eecc",
+   "atoms": 209,
+   "wide": 0
+  }
+ ],
+ "node_count": 4,
+ "edge_count": 0,
+ "resolved_edges": 0,
+ "dangling": 0,
+ "edges": [],
+ "roots": [
+  "app.js.bin",
+  "index.js.bin",
+  "page.js.bin",
+  "services/parentcontrol-service.js.bin"
+ ],
+ "indegree": {
+  "app.js.bin": 0,
+  "index.js.bin": 0,
+  "page.js.bin": 0,
+  "services/parentcontrol-service.js.bin": 0
+ },
+ "pages": [
+  "pages/index/index.js",
+  "pages/page/page.vue"
+ ],
+ "services": [
+  "services/parentcontrol-service.js"
+ ],
+ "service_names": [
+  "parentcontrol-service",
+  "parentcontrol_service"
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "bucket": "L7-01",
+ "title": "域名与端点（rubric E）",
+ "rubric": "E",
+ "snapshot": "SNAP-2026-12-15",
+ "generated_at": "2026-12-16",
+ "schema": "entries v1",
+ "redaction": [
+  "不含完整 SN / 凭据值 / 本机绝对路径（脚本用 __dirname）/ 设备 IP",
+  "不含 Tier 0 原始物（.so/.amr/二进制）；仅登记来源桶与 E-ID"
+ ],
+ "entries": [
+  {
+   "id": "E-14786c17524a",
+   "sha256": "14786c17524af2c00bfe042c181ee5c701a406b8fa8d2236f92f29d76a30e729",
+   "bytes": 3152,
+   "path": "evidence/L7-01/README.md",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "证据包说明：范围、方法、复算命令、口径与限制"
+  },
+  {
+   "id": "E-67fd5891a7a1",
+   "sha256": "67fd5891a7a1db3f5eccb67072c2bc232ebc53d75cf95c9929a9c7b1673f8158",
+   "bytes": 7966,
+   "path": "evidence/L7-01/extract_endpoints.mjs",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "扫描 docs/evidence/numbers 的 URL 与主机并反查 manifest E-ID，产出 endpoints.tsv/hosts.tsv/summary.json（复算）"
+  },
+  {
+   "id": "E-e888e3dbb82c",
+   "sha256": "e888e3dbb82c791ae65e89f15dc1c150f9d5872f85443fe3c37747de4540a3ce",
+   "bytes": 30319,
+   "path": "evidence/L7-01/endpoints.tsv",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "URL 级总表（117 行）：url/proto/host/port/path/query/env/buckets/eids/ev_files/doc_refs"
+  },
+  {
+   "id": "E-24ef4f2f47bc",
+   "sha256": "24ef4f2f47bcd602b9b0c26b7c91354ca2e632f52dffa876ed6d04cfea32e384",
+   "bytes": 19514,
+   "path": "evidence/L7-01/hosts.tsv",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "主机级总表（70 行）：host/env/url_count/buckets/eids/ev_files/doc_refs/in_numbers"
+  },
+  {
+   "id": "E-af968a9098fa",
+   "sha256": "af968a9098fa271aa153151cb090b81a671490d396192ce8bb42fc66883024dd",
+   "bytes": 497,
+   "path": "evidence/L7-01/summary.json",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "自动扫描计数：117 URL / 70 host，按 env 分组"
+  },
+  {
+   "id": "E-2bd0d463b6b4",
+   "sha256": "2bd0d463b6b433718615a6afd19b5ed1ca25be6c84e25ec2cfc03f0588a99375",
+   "bytes": 11419,
+   "path": "evidence/L7-01/curated_meta.json",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "人工整理的 50 个业务主机元数据（env/host/proto/purpose/paths/conf）"
+  },
+  {
+   "id": "E-2f3ab2c9821d",
+   "sha256": "2f3ab2c9821d3837547689c59c97da147b0e1e4811fb44cf7710a37f0392a2e8",
+   "bytes": 1680,
+   "path": "evidence/L7-01/build_curated.mjs",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "合并 curated_meta.json 与 hosts.tsv 的 E-ID/桶，产出 curated_endpoints.tsv（复算）"
+  },
+  {
+   "id": "E-80556e3dbeaa",
+   "sha256": "80556e3dbeaab072e19a6a041eadfb574a34d428426c99b692730c60527d11b2",
+   "bytes": 13753,
+   "path": "evidence/L7-01/curated_endpoints.tsv",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "业务主机精选表（50 行）：env/host/proto/paths/purpose/conf/buckets/eids/eid_count/urls"
+  },
+  {
+   "id": "E-cb768fc49df9",
+   "sha256": "cb768fc49df9879d87b422df737ffeac0c29d41550e3144318fd33e16798595b",
+   "bytes": 2928,
+   "path": "evidence/L7-01/verify_curated.mjs",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "校验 curated 主机存在于 raw 扫描、全部 E-ID 可在 in-scope manifest 解析（复算）"
+  },
+  {
+   "id": "E-616f8f6c25ba",
+   "sha256": "616f8f6c25baf9802d146a44e014839c8779334b086b7405c67b9e5f9fc8bc5e",
+   "bytes": 746,
+   "path": "evidence/L7-01/verify_report.json",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "校验结果：PASS；50 主机、218 E-ID 引用全部解析；明文 http 主机 7 个"
+  },
+  {
+   "id": "E-856505b3c646",
+   "sha256": "856505b3c646f0c4000fe4fc71ee4c779fc04ed030f0e1935c9906b00c6412e8",
+   "bytes": 9633,
+   "path": "evidence/L7-01/eid_index.tsv",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "本卡引用的 E-ID → bucket / 证据文件 / 描述（80 行）"
+  },
+  {
+   "id": "E-1ea0a136660c",
+   "sha256": "1ea0a136660cad1094fd9e45623fb5c471560586b1ddcd68786e7be77a833cc0",
+   "bytes": 940,
+   "path": "evidence/L7-01/spotcheck.txt",
+   "tier": "Tier 1",
+   "replay": "replay",
+   "description": "14 条锚点字符串在原始证据文本中的命中抽查（14/14 HIT）"
+  }
+ ]
+}

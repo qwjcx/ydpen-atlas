@@ -1,0 +1,178 @@
+{
+  "bucket": "L6-08",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "scope_note": "跨模型配置与调用链汇总；字段细节以 L6-01..07 卡为准；进程/线程为本次只读 /proc 采样（非推理样例）",
+  "layers": [
+    "app/JS",
+    "JSAPI .so",
+    "libyddal",
+    "engine .so",
+    "runtime",
+    "hardware/process"
+  ],
+  "npu": {
+    "driver": "rknpu 0.9.1 (L0-01)",
+    "device_nodes": [
+      "/dev/dri/card1",
+      "/dev/dri/renderD129"
+    ],
+    "opp_hz": [
+      300000000,
+      400000000,
+      500000000,
+      600000000,
+      700000000,
+      800000000
+    ],
+    "runtime_map_copy": "oem/YoudaoDictPen/output/libs/librknnrt.so (observed in miniapp and SoundPlayer maps)",
+    "usr_lib_copy": "usr/lib/librknnrt.so (not mapped by these two processes in this sample)"
+  },
+  "engines": [
+    {
+      "id": "OCR",
+      "model_dir": "oem/YoudaoDictPen/output/ocr",
+      "conf": [
+        "oem/YoudaoDictPen/output/ocr/rk3562.cfg"
+      ],
+      "loader_strings": [
+        "libyocr.so",
+        "libYoudaoStitch.so"
+      ],
+      "engine": "libyocr.so",
+      "wrapper": "libYoudaoStitch.so (imports yocr_*; no DT_NEEDED)",
+      "upstream": [
+        "libyddal_business_core.so -> libYoudaoStitch.so -> libyocr.so",
+        "libjsapi_export_core.so NEEDED libyocr.so (no direct import, L3-04)"
+      ],
+      "process": "miniapp",
+      "rknn": "yes (libyocr.so NEEDED librknnrt.so)",
+      "threads": "not verified",
+      "models": "10 *.rknn.encrypt on disk; cfg lists 12 names (2 absent); labels label.skq.23377/23500"
+    },
+    {
+      "id": "ASR",
+      "model_dir": "oem/YoudaoDictPen/output/asr",
+      "conf": [
+        "oem/YoudaoDictPen/output/asr/conf.json"
+      ],
+      "loader_strings": [
+        "libyasr2.so"
+      ],
+      "engine": "libyasr2.so",
+      "wrapper": null,
+      "upstream": [
+        "JSSpeechProxy (libjsapi_record.so, record-service app) -> YSpeechModule/YRecordCenter -> common_soundrecord -> YShmSync/ubus -> SoundRecord process",
+        "SoundRecord imports 12 ydasroffline:: symbols (L3-04)"
+      ],
+      "process": "SoundRecord",
+      "rknn": "no (no librknnrt DT_NEEDED; not mapped in SoundRecord; uses libgomp + ncnn cnnblock)",
+      "threads": "conf system.am_thread_num=3; log shows decode_thread_func (L6-03)",
+      "models": "model-weight.npz (293 npy), cnnblock/model.param+model.model, words.txt, 4gram.bin; TLG.fst/hotwords.txt/homophone TSV absent"
+    },
+    {
+      "id": "TTS",
+      "model_dir": "oem/YoudaoDictPen/output/tts/Fontsyd/model",
+      "conf": [
+        "oem/YoudaoDictPen/output/tts/Fontsyd/model/conf.json"
+      ],
+      "loader_strings": [
+        "libytts.so",
+        "SoundPlayer"
+      ],
+      "engine": "libytts.so",
+      "wrapper": null,
+      "upstream": [
+        "JSSoundPlayerProxy.playTts (libjsapi_export_core.so) -> YDALAPI::YSoundPlayerModule -> common_soundplayer -> YShmSync + ubus -> SoundPlayer process (L3-03/L4-01)",
+        "SoundPlayer imports tts_preInit/tts_init/push_text/tts_get_wave/synth_stop/tts_release (L3-04)"
+      ],
+      "process": "SoundPlayer",
+      "rknn": "yes (libytts.so NEEDED librknnrt.so; SoundPlayer maps both)",
+      "threads": "conf options acoustic_thread=1, vocoder_thread=1; SoundPlayer runtime thread names include sp_read_shm/sp_data_monito",
+      "models": "6 voices x 5 rknn = 30 (all on disk); frontend 69 files; localdict/tts.bin 127 B live"
+    },
+    {
+      "id": "NMT-LLM",
+      "model_dir": "oem/YoudaoDictPen/output/nmt/llmModel",
+      "conf": [
+        "oem/YoudaoDictPen/output/nmt/llmModel/model.cfg"
+      ],
+      "loader_strings": [
+        "libmini-llm.so (/model.cfg)",
+        "libyddal_base_nmt.so (/oem/.../nmt/, /llmModel/)"
+      ],
+      "engine": "libmini-llm.so",
+      "wrapper": "libqwen2translate.so (NEEDED libmini-llm.so; imports 6 MiniLLM symbols per L3-04)",
+      "upstream": [
+        "JSGlobalProxy.translate (core, token hit) / localAiTrans -> libyddal_business_core.so -> libyddal_base_nmt.so -> libqwen2translate.so -> libmini-llm.so",
+        "libyddal_base_nmt.so also NEEDED libmini-nmt.so and libmini-llm.so directly"
+      ],
+      "process": "miniapp",
+      "rknn": "no (libmini-llm.so NEEDED only libstdc++/libm/libgcc_s/libc/ld; no librknnrt mapped in its DT_NEEDED chain)",
+      "threads": "conf num-threads=8 (whether applied unverified); libyddal_base_nmt has localTransThreadFunc",
+      "models": "model.npz 273,048,446 B / 628 npy (24 layers, hidden 1024, vocab 108,968, AWQ 4-bit); tokenizer.txt 2,029,087 B"
+    },
+    {
+      "id": "Transformer-NMT",
+      "model_dir": "oem/YoudaoDictPen/output/nmt/transformer_c2e",
+      "conf": [
+        "oem/YoudaoDictPen/output/nmt/transformer_c2e/model.cfg"
+      ],
+      "loader_strings": [
+        "no ELF literal transformer_c2e/transformer_e2c (0 hits)",
+        "libmini-nmt.so strings: model.npz/YBBENCI/trans.codec; libqwen2translate.so: model.dat/YBBENCI"
+      ],
+      "engine": "libmini-nmt.so; libqwen2translate.so",
+      "wrapper": "libyddal_base_nmt.so (YAsyncLocalTranslator)",
+      "upstream": [
+        "libyddal_base_nmt.so -> libmini-nmt.so (imports Init/Destroy/interrupt/updatePatch/TranslatorParas)",
+        "libyddal_base_nmt.so -> libqwen2translate.so (imports 5 symbols)"
+      ],
+      "process": "miniapp",
+      "rknn": "no DT_NEEDED (libmini-nmt NEEDED 5: z/m/gcc_s/c/ld); strings mention NPU model implementation but no rknnrt/rknn_init strings",
+      "threads": "libyddal_base_nmt.so exports YAsyncLocalTranslatorPrivate::localTransThreadFunc",
+      "models": "c2e 21 files (model.cfg 341 B + model-140000-qsh64.bin 53,283,520 B + vocabs/codec/lang_resource); e2c 3 files (no cfg)"
+    },
+    {
+      "id": "vhuman",
+      "model_dir": "oem/YoudaoDictPen/output/vhuman",
+      "conf": [
+        "oem/YoudaoDictPen/output/vhuman/conf.json"
+      ],
+      "loader_strings": [
+        "libvhumanoffline.so",
+        "libjsapi_export.so (/oem/.../vhuman)"
+      ],
+      "engine": "libvhumanoffline.so",
+      "wrapper": null,
+      "upstream": [
+        "libjsapi_export.so (secondary) vhuman_module_init_jsapis -> JSProxyVHuman -> imports 12 vhumanoffline:: symbols (L6-06/L3-04)"
+      ],
+      "process": "miniapp",
+      "rknn": "yes (libvhumanoffline.so NEEDED librknnrt.so + libgomp; miniapp maps both)",
+      "threads": "conf system.am_thread_num=3; rtmp_stage workers_num=2",
+      "models": "vhuman_96x96_fp16.rknn (24,769,639 B), model-weight-hash.npz (204 npy), frames_weight_h256_w256.npz (150 npy), cnnblock 2 files"
+    },
+    {
+      "id": "localdict",
+      "model_dir": "oem/YoudaoDictPen/output/localdict -> /userdisk/uresource/localdict",
+      "conf": [],
+      "loader_strings": [
+        "libyddal_base_dict.so (receives path; symbol-level)",
+        "libfuzzy_search.so",
+        "libytts.so (tts.bin)",
+        "libyddal_base_nmt.so (patchV2.bin string)"
+      ],
+      "engine": "libyddal_base_dict.so",
+      "wrapper": "libfuzzy_search.so",
+      "upstream": [
+        "libyddal_business_core.so (YDictQueryConnectionPrivate) -> libyddal_base_dict.so (YQueryDictEngine) -> libfuzzy_search.so",
+        "libyddal_base_nmt.so string /oem/.../localdict/patchV2.bin"
+      ],
+      "process": "miniapp (libyddal_base_dict + libfuzzy_search mapped); libfuzzy_search also mapped in SoundRecord/SoundPlayer",
+      "rknn": "no",
+      "threads": "not verified",
+      "models": "no conf; 117 data files (100 .dat + 6 numeric + 6 .verify + 5 other) + tts.bin 127 B; 4 samples decoded (XOR+zlib)"
+    }
+  ]
+}

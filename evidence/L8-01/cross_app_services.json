@@ -1,0 +1,123 @@
+{
+ "note": "Aggregated from evidence/L5-*/ atom tables and cross_app*.json literal falcon://<16-digit appid>/<service> occurrences. Counts = distinct L5 buckets (lexical, not runtime). Page routes named index/unloggedPage are split into page_route_like_targets. L5-35 precise direct service clients for userCenter = 16 buckets; this broader scan finds 21 lexical buckets.",
+ "scanned_files": 45,
+ "distinct_targets": 19,
+ "page_route_like_targets": [
+  {
+   "appid": "8001689142645268",
+   "service": "index",
+   "client_bucket_count": 3,
+   "client_buckets": "L5-06,L5-22,L5-28"
+  },
+  {
+   "appid": "8001736586947101",
+   "service": "index",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-34"
+  },
+  {
+   "appid": "8080252464522508",
+   "service": "index",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-03"
+  },
+  {
+   "appid": "8080282263329158",
+   "service": "unloggedPage",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-34"
+  }
+ ],
+ "service_targets": [
+  {
+   "appid": "8080282263329158",
+   "service": "userCenter",
+   "client_bucket_count": 21,
+   "client_buckets": "L5-01,L5-03,L5-04,L5-06,L5-09,L5-11,L5-12,L5-13,L5-15,L5-16,L5-17,L5-19,L5-20,L5-22,L5-23,L5-27,L5-28,L5-32,L5-34,L5-36,L5-38"
+  },
+  {
+   "appid": "8001671616562847",
+   "service": "parentcontrol-service",
+   "client_bucket_count": 14,
+   "client_buckets": "L5-01,L5-02,L5-05,L5-06,L5-11,L5-12,L5-18,L5-19,L5-22,L5-28,L5-31,L5-32,L5-34,L5-35"
+  },
+  {
+   "appid": "8001650599023931",
+   "service": "mediaPlayerService",
+   "client_bucket_count": 13,
+   "client_buckets": "L5-01,L5-06,L5-09,L5-12,L5-14,L5-19,L5-20,L5-22,L5-28,L5-31,L5-32,L5-34,L5-37"
+  },
+  {
+   "appid": "8080252464522508",
+   "service": "lookup",
+   "client_bucket_count": 11,
+   "client_buckets": "L5-02,L5-03,L5-13,L5-15,L5-19,L5-20,L5-22,L5-24,L5-27,L5-28,L5-38"
+  },
+  {
+   "appid": "8001670662488112",
+   "service": "learningCenter",
+   "client_bucket_count": 8,
+   "client_buckets": "L5-09,L5-12,L5-15,L5-22,L5-28,L5-32,L5-34,L5-36"
+  },
+  {
+   "appid": "8001670668055425",
+   "service": "record-service",
+   "client_bucket_count": 8,
+   "client_buckets": "L5-06,L5-12,L5-14,L5-16,L5-18,L5-19,L5-20,L5-22"
+  },
+  {
+   "appid": "8001691056137658",
+   "service": "points-service",
+   "client_bucket_count": 6,
+   "client_buckets": "L5-09,L5-12,L5-18,L5-20,L5-24,L5-32"
+  },
+  {
+   "appid": "8080212246010681",
+   "service": "wordbook",
+   "client_bucket_count": 6,
+   "client_buckets": "L5-02,L5-03,L5-06,L5-22,L5-27,L5-28"
+  },
+  {
+   "appid": "8001661999525016",
+   "service": "video-service",
+   "client_bucket_count": 5,
+   "client_buckets": "L5-07,L5-13,L5-19,L5-21,L5-32"
+  },
+  {
+   "appid": "8080262605498742",
+   "service": "spell",
+   "client_bucket_count": 4,
+   "client_buckets": "L5-19,L5-22,L5-28,L5-33"
+  },
+  {
+   "appid": "8001657592345846",
+   "service": "appStore",
+   "client_bucket_count": 3,
+   "client_buckets": "L5-19,L5-32,L5-34"
+  },
+  {
+   "appid": "8001691980061853",
+   "service": "alarm-service",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-34"
+  },
+  {
+   "appid": "8001667273038889",
+   "service": "cloudDiskService",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-09"
+  },
+  {
+   "appid": "8080292157485624",
+   "service": "history",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-38"
+  },
+  {
+   "appid": "8001684209830578",
+   "service": "universalscan",
+   "client_bucket_count": 1,
+   "client_buckets": "L5-16"
+  }
+ ]
+}

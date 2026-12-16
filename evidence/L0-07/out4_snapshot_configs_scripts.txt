@@ -1,0 +1,505 @@
+# L0-07 snapshot 关键配置与脚本原文（rootfs_x 逐字节）
+
+===== snapshot file (etc/input-event-daemon_Orange.conf, 761 B, sha256 980fcee259fe60ca60167750cd173f7973c36edc0aee8cde016742cb1bf30d0a) =====
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+30s = hal-screen down
+60s = len_onoff.sh off; hal-screen off; freq_adj low
+600s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+
+[Extend]
+gsensor = /usr/bin/runGsorChger
+
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+
+
+===== snapshot file (etc/input-event-daemon.conf, 675 B, sha256 42f65293015da4b272922d07fe37a36ccb16721d002c51f613a91e9739983607) =====
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/platform-adc-keys-event
+listen = /dev/input/by-path/platform-led_control-event
+listen = /dev/input/by-path/platform-fe5e0000.i2c-event
+listen = /dev/input/by-path/platform-gsensor_wakeup-event
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+30s = hal-screen down
+60s = len_onoff.sh off; hal-screen off
+600s = system_sleep_wakeup
+reset = sleep 0.1; hal-screen reset; system_post_wakeup
+
+
+===== snapshot file (etc/init.d/S99input-event-daemon, 5585 B, sha256 d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e) =====
+#! /bin/sh
+
+[ -f /usr/bin/input-event-daemon ] || exit 0
+
+pcba=`get_pcba_version`
+
+start() {
+	if [ "$pcba" == "Dictpen2.0_V4" ] ;then
+		cp /etc/input-event-daemon_V4.conf /data/cfg/input-event-daemon.conf
+	elif [ "" != "`echo $pcba | grep Cherry_V0`" ] ;then
+		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+	elif [ "" != "`echo $pcba | grep Cherry-3566`" ] || [ `get_pcba_version` == "Kiwi-3566_V0" ] ;then
+		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Almond_V0" ];then
+		echo 25 > /sys/devices/platform/fdd40000.i2c/i2c-0/0-005c/ndt_mod_sleep_cycle
+        cp /etc/input-event-daemon_Almond.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Melon_V0" ];then
+        cp /etc/input-event-daemon_Melon_pro.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Olive_V0" ];then
+        cp /etc/input-event-daemon_Olive.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Orange_V0" ];then
+        cp /etc/input-event-daemon_Orange.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Y02_V0" ];then
+		hw_id=$(cat /sys/devices/platform/ff730000.saradc/iio:device0/in_voltage2_raw)
+		if [ $hw_id -ge 300 ] && [ $hw_id -le 400 ]; then
+			#for Y02 dvt2
+			cp /etc/input-event-daemon_Y02_dvt2.conf /data/cfg/input-event-daemon.conf
+		else
+			cp /etc/input-event-daemon_Y02.conf /data/cfg/input-event-daemon.conf
+		fi
+    elif [ "$pcba" == "RK3562_Y02-1_V0" ];then
+		hw_id=$(cat /sys/devices/platform/ff730000.saradc/iio:device0/in_voltage2_raw)
+		if [ $hw_id -ge 300 ] && [ $hw_id -le 400 ]; then
+			#for Y02 dvt2
+			cp /etc/input-event-daemon_Y02-1_dvt2.conf /data/cfg/input-event-daemon.conf
+		else
+			cp /etc/input-event-daemon_Y02-1.conf /data/cfg/input-event-daemon.conf
+		fi
+    elif [ "$pcba" == "RK3562_Y03_V0" ];then
+        cp /etc/input-event-daemon_Y03.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3326S_Y05_V0" ];then
+        cp /etc/input-event-daemon_Y05.conf /data/cfg/input-event-daemon.conf
+	elif [ "$pcba" == "RK3562_Y07_V0" ];then
+        cp /etc/input-event-daemon_Y07.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "RK3562_Popcorn_V0" ];then
+        cp /etc/input-event-daemon_Popcorn.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Cherry-3566_V0" ];then
+		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Cherry_V0" ];then
+		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+    elif [ "$pcba" == "Apollo_V0" ] || [ "$pcba" == "Apollo_Pro_V0" ]; then
+		cp /etc/input-event-daemon_Apollo.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Cherry_Cvitek_1826_V0" ] || [ "${pcba}" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba}" == "CV1826_Melon_V0" ]; then
+		cp /etc/input-event-daemon_Coco.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Plum_V0" ]; then
+		cp /etc/input-event-daemon_Plum.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Exam_V0" ]; then
+		cp /etc/input-event-daemon_Exam.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "PineApple_V0" ]; then
+		cp /etc/input-event-daemon_Pineapple.conf /data/cfg/input-event-daemon.conf
+    elif [ "${pcba}" == "Y08_CV1813_V0" ]; then
+		cp /etc/input-event-daemon_Y08.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Hermes_V0" ] || [ "${pcba}" == "Hermes_V1" ]; then
+		cp /etc/input-event-daemon_Hermes.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y24_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y24.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Peach_RV1106_V0" ] || [ "${pcba}" == "Peach_Demo_RV1106_V0" ] ; then
+		cp /etc/input-event-daemon_Peach.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Pear_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Pear.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y09_RV1106_V0" ] || [ "${pcba}" == "Y09P_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y09.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y11_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y11.conf /data/cfg/input-event-daemon.conf
+	elif [ "${pcba}" == "Y06_RV1106_V0" ]; then
+		cp /etc/input-event-daemon_Y06.conf /data/cfg/input-event-daemon.conf
+	else
+		cp /etc/input-event-daemon_V0.conf /data/cfg/input-event-daemon.conf
+	fi
+	printf "Starting input-event-daemon: "
+
+	#gsensor
+	num=`cat /proc/bus/input/devices | grep -A9 gsensor_wakeup | grep Handlers | cut -f 2 -d ' ' | cut -f 2 -d =`
+	gsensor=/dev/input/$num
+	ln -s $gsensor /dev/input/by-path/platform-gsensor_wakeup-event
+
+	mount --bind /data/cfg/input-event-daemon.conf /etc/input-event-daemon.conf
+	/usr/bin/input-event-handle init
+
+	#如果充电，开机后亮屏调整充电电流
+    if [ "$pcba" == "Almond_V0" ] || [ "$pcba" == "RK3562_Melon_V0" ] || [ "$pcba" == "RK3562_Olive_V0" ] || [ "$pcba" == "RK3562_Orange_V0" ] || \
+		[ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ];then
+        /usr/bin/runGsorChger
+    else
+	    touch /tmp/.screen_state
+    fi
+
+	input-event-daemon -v
+	echo "done"
+}
+
+
+stop() {
+	umount /etc/input-event-daemon.conf
+	printf "Stopping input-event-daemon: "
+	killall input-event-daemon
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+
+
+===== snapshot file (usr/bin/input-event-handle, 3675 B, sha256 1136b3415a98b1abeb3f5fbe57315b7c2e75657ee65682a4337ccb9574e192c1) =====
+#!/bin/sh
+
+action=$1
+
+default_config="/etc/input-event-daemon.conf"
+save_config="/data/cfg/sys_config.conf"
+tmp_config="/tmp/input-event-daemon.conf"
+board=`get_pcba_version`
+
+do_input_init()
+{
+	local save_bright_time=`sys_config bright_time`
+	local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+	if [ "${save_bright_time}" != "${real_bright_time}" ];then
+		do_input_set ${save_bright_time}
+	fi
+}
+
+input_config_check()
+{
+	local def_config=$1
+
+	line1=`cat ${def_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+	line2=`cat ${def_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+	if [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+		[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+		line3=`cat ${def_config} | grep -n "system_sleep_wakeup" | awk -F ":" '{print $1}'`
+	else
+		line3=`cat ${def_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+	fi
+	if [ "" != "$line1" -a "" != "$line2" -a "" != "$line3" ]; then
+		return
+	fi
+	echo "-1"
+	exit 0
+}
+
+
+do_input_set()
+{
+	local screen_down_time=`expr $1 - 30`
+	local screen_off_time=$1
+	if [ "${board}" == "RK3562_Y07_V0" ];then
+		local system_sleep_time=`expr $1 + 3`
+	else
+		local system_sleep_time=`expr $1 + 600`
+	fi
+	local real_bright_time=`cat ${default_config} | grep "hal-screen off" | awk -F '[^0-9]+' '{OFS=" "; for(i=1; i<=NF; ++i) if ($i != "") print($i)}'`
+
+	if [ "$screen_off_time" != "${real_bright_time}" ];then
+			logger -t [DictPenAction] -p user.info "screen_down_time:"${screen_down_time}
+			logger -t [DictPenAction] -p user.info "screen_off_time:"${screen_off_time}
+			logger -t [DictPenAction] -p user.info "system_sleep_time:"${system_sleep_time}
+
+			#1.check config
+			input_config_check ${default_config}
+
+			#2.write flash
+			sys_config bright_time ${screen_off_time}
+
+			#3.update config
+			cat ${default_config} > ${tmp_config}
+
+			line=`cat ${tmp_config} | grep -n "hal-screen down" | awk -F ":" '{print $1}'`
+			contents=`cat ${tmp_config} | grep "hal-screen down" | awk -F= '{print $2}'`
+			contents=${screen_down_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			line=`cat ${tmp_config} | grep -n "hal-screen off" | awk -F ":" '{print $1}'`
+			contents=`cat ${tmp_config} | grep "hal-screen off" | awk -F= '{print $2}'`
+			contents=${screen_off_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			if [ "${board}" == "RK3562_Orange_V0" ] || [ "${board}" == "RK3562_Y02_V0" ] || [ "${board}" == "RK3562_Y02-1_V0" ] || \
+				[ "${board}" == "RK3562_Y07_V0" ] || [ "${board}" == "RK3562_Y03_V0" ] || [ "${board}" == "RK3326S_Y05_V0" ]; then
+				line=`cat ${tmp_config} | grep -n "system_sleep_wakeup" | awk -F ":" '{print $1}'`
+				contents=`cat ${tmp_config} | grep "system_sleep_wakeup" | awk -F= '{print $2}'`
+			else
+				line=`cat ${tmp_config} | grep -n "system_power_off" | awk -F ":" '{print $1}'`
+				contents=`cat ${tmp_config} | grep "system_power_off" | awk -F= '{print $2}'`
+			fi
+			contents=${system_sleep_time}"s ="${contents}
+			sed -i "${line}c ${contents}" ${tmp_config}
+
+			cat ${tmp_config} > ${default_config}
+			rm -rf ${tmp_config}
+			sync
+
+			pid=`ps | grep -v "S99input-event-daemon" | grep "input-event-daemon" | grep -v grep| awk '{print $1}'`
+			if [ -n "$pid" ]; then
+				kill -SIGUSR1 ${pid}
+			fi
+	fi
+
+	echo "0"
+}
+
+if [ "init" == "${action}" ] ;then
+	do_input_init
+	exit 0
+elif [ "set" == "$1" ] ;then
+	do_input_set ${2}
+	exit 0
+else
+	echo "-1"
+	exit 0
+fi
+
+
+===== snapshot file (usr/bin/runGsorChger, 500 B, sha256 6747cf2557e16730da6abec8b2c3dbb340afef6f0c5c907ceac1c58c786a7b61) =====
+#!/bin/sh
+
+# when hal-screen off
+
+power_state=$(cat /sys/class/power_supply/ac/online)
+
+if [ -e /tmp/.screen_state  ]; then
+	screen_state=$(cat /tmp/.screen_state | cut -d"=" -f2)
+	#echo $screen_state
+	if [ $screen_state == "0"  ]; then
+		if [ $power_state == "1"  ]; then
+			echo 6 > /sys/kernel/rk817_cur/charge_cur
+		fi
+	elif [ $screen_state == "1"  ]; then
+		if [ $power_state == "1"  ]; then
+			echo 1 > /sys/kernel/rk817_cur/charge_cur
+		fi
+	fi
+else
+	echo "screen_on=1" > /tmp/.screen_state
+fi
+
+
+===== snapshot file (usr/bin/runLcdEsd, 46 B, sha256 dc7fc869a4920f334c4c6362d6365ae0f7ae186405a0d90900deadbc99dc7b43) =====
+#!/bin/sh
+hal-screen off
+sleep 1
+hal-screen on
+
+===== snapshot file (usr/bin/input_rule.sh, 302 B, sha256 32cc4829dab0e167484442cbe77acd91dd1616f99e93ec83cb70bd9fcf5455da) =====
+#!/bin/sh
+
+filename=$MDEV
+num=$(basename "$filename" | grep -oE '[0-9]+$')
+
+if [ ! -d /dev/input/by-path ];then
+        mkdir /dev/input/by-path
+fi
+
+linkname=`cat /sys/class/input/event$num/device/name`
+linkname=$(echo $linkname | sed 's/ /-/g')
+ln -s /dev/input/event$num /dev/input/by-path/$linkname
+
+
+===== snapshot file (usr/bin/reset_input-event, 195 B, sha256 d6eaa8083839ea0addfc2c2823a0a5d4c04f9a701c8c554f17a12024bbc0a354) =====
+#!/bin/sh
+
+# if screen switch screen to on ,reactive input-event-deamon
+if [ ! -f /tmp/screen_status ];then
+	system_sleep_wakeup resume
+	send_event touch press -1 -1
+	send_event touch release
+fi
+
+
+===== snapshot file (usr/bin/check_stop_input_deamon_times.sh, 658 B, sha256 471b34d0b512fc122e311de148ca0b64825ca4950876ff5f9be7cfe5223d89c7) =====
+#!/bin/sh
+
+stop_auto_screen_onoff="/tmp/stop_input_event_daemon"
+if [ -f /tmp/stop_input_event_daemon ];then
+	logger -t [DictPenAction] -p local1.notice "/tmp/stop_input_event_daemon file exist"
+	file_modify_time=`stat -c %Y "$stop_auto_screen_onoff"`
+	current_time=`date +%s`
+	delta_time=`expr $current_time - $file_modify_time`
+	logger -t [DictPenAction] -p local1.notice "file times: $delta_time"
+	if [ $delta_time -gt 1200 ];then
+		rm /tmp/stop_input_event_daemon
+		check_run=`ps | grep input-event-daemon | grep -v grep`
+		if [ "$check_run" == "" ];then
+			/etc/init.d/S99input-event-daemon start
+		else
+			killall -USR2 input-event-daemon
+		fi	
+	fi
+fi
+
+
+===== snapshot file (usr/bin/run_input_event_monitor, 302 B, sha256 d74fce2ff3ed0482710229615f25bb9d8c4629672116fb14839aa9ec8f2d7188) =====
+#!/bin/sh
+
+# kill input_subsytem_monitor
+/usr/bin/killall -9 input_subsytem_monitor
+
+if [ -f /data/applog/input_subsytem_monitor.log ] ;then
+	rm -f /data/applog/input_subsytem_monitor.log
+fi
+# start input_subsytem_monitor
+/usr/bin/input_subsytem_monitor >> /data/applog/input_subsytem_monitor.log 2>&1
+
+
+===== snapshot file (etc/init.d/S40load_modules, 413 B, sha256 69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e) =====
+#!/bin/sh
+#
+# Start the network....
+#
+
+# Debian ifupdown needs the /run/network lock directory
+
+case "$1" in
+  start)
+	printf "Starting load modules: "
+	/usr/bin/load_module.sh
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+	;;
+  stop)
+	printf "Stopping modules: "
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+	;;
+  restart|reload)
+	"$0" stop
+	"$0" start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+
+
+===== snapshot file (usr/bin/load_module.sh, 1414 B, sha256 64d338ed4d4bfa6974f204f81bded0425b555bf348a714a0eed93dd27d9f8935) =====
+#!/bin/sh
+
+echo "start load modules-----------------------------------------" > /dev/kmsg
+cd /system/lib/modules
+insmod hynitron_touch.ko
+insmod rk817_battery.ko
+insmod rk817_charger.ko
+insmod rk_fiq_debugger.ko
+insmod typec.ko
+
+insmod rfkill.ko
+insmod rfkill-rk.ko
+insmod bluetooth.ko
+insmod rfcomm.ko
+insmod cfg80211.ko
+insmod libarc4.ko
+insmod mac80211.ko
+insmod video_rkcif.ko
+insmod video_rkisp.ko
+
+insmod usbcore.ko
+insmod udc-core.ko
+insmod libcomposite.ko
+insmod usb_f_fs.ko
+insmod typec.ko
+insmod typec_displayport.ko
+insmod roles.ko
+insmod tcpm.ko
+insmod tcpci.ko
+insmod tcpci_husb311.ko
+insmod tcpci_core_cc.ko
+insmod tcpc_husb320_cc.ko
+insmod husb320.ko
+insmod snd-hwdep.ko
+insmod snd-rawmidi.ko
+insmod snd-seq-midi-event.ko
+insmod snd-seq-midi.ko
+insmod snd-usbmidi-lib.ko
+insmod snd-usb-audio.ko
+insmod usb_f_mtp.ko
+insmod usb_f_uvc.ko
+insmod gspca_main.ko
+insmod dwc3.ko
+insmod dwc3-of-simple.ko
+insmod usbhid.ko
+insmod usbmon.ko
+insmod uvcvideo.ko
+insmod xhci-hcd.ko
+insmod xhci-plat-hcd.ko
+insmod usb_device_notify.ko
+
+insmod hci_uart.ko
+insmod rk_vcodec.ko
+insmod rga3.ko
+insmod dio4480.ko
+
+
+insmod snd-soc-rockchip-sai.ko
+insmod snd-soc-rockchip-multicodecs.ko
+insmod snd-soc-aw883xx.ko
+insmod rknpu.ko
+insmod sc7a20_i2c.ko
+insmod led_control.ko
+insmod rockchip_saradc.ko
+
+insmod gs-da267.ko
+insmod fake_keys.ko
+echo "end load modules-----------------------------------------" > /dev/kmsg
+
+cd -
+

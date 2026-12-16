@@ -1,0 +1,85 @@
+# L6-05 OCR 文件清单与哈希（Tier 1 脱敏摘录）
+snapshot: SNAP-2026-12-15
+来源: evidence/pilot/atlas_sample/D_ocr.txt（静态基线）+ 只读 SSH 复核（recorded，非 replay）
+设备路径（仓库相对口径）: /oem/YoudaoDictPen/output/ocr/
+说明: 本目录 22 个文件 = 10 个 .rknn.encrypt 模型 + 12 个非模型文件；任务简报称「其他 11 个」，与 ls 实测相差 1（version.info 自身亦为目录内文件）。
+
+## 1. ls -l（来自 D_ocr.txt）
+total 148080
+-rw-r--r-- 1 root root    50012 Apr 22  2026 cascade_0507.xml
+-rw-r--r-- 1 root root     1405 Apr 22  2026 conver.list
+-rw-r--r-- 1 root root  1633020 Apr 22  2026 formula_cnn_v1.1.6.bin
+-rw-r--r-- 1 root root     1974 Apr 22  2026 formula_cnn_v1.1.6.param
+-rw-r--r-- 1 root root    74516 Apr 22  2026 formula_decode_table_v1.1.6.txt
+-rw-r--r-- 1 root root 19431894 Apr 22  2026 formula_v1.1.6.npz
+-rw-r--r-- 1 root root   222541 Apr 22  2026 label.skq.23377
+-rw-r--r-- 1 root root    12269 Apr 22  2026 ocr_patch.bin
+-rw-r--r-- 1 root root       99 Apr 22  2026 ocr_patch.bin.md5
+-rw-r--r-- 1 root root  3667546 Apr 22  2026 orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt
+-rw-r--r-- 1 root root  7150209 Apr 22  2026 orange-formula_det-v9.0.1.0.rknn.encrypt
+-rw-r--r-- 1 root root 18293184 Apr 22  2026 orange-parag-fp16-v6.0.2.2.rknn.encrypt
+-rw-r--r-- 1 root root 77503454 Apr 22  2026 orange-rec-32x1280-v9.0.1.2.rknn.encrypt
+-rw-r--r-- 1 root root   576540 Apr 22  2026 orange-rec-32x320-v9.0.1.2.rknn.encrypt
+-rw-r--r-- 1 root root   607517 Apr 22  2026 orange-rec-32x640-v9.0.1.2.rknn.encrypt
+-rw-r--r-- 1 root root 18391006 Apr 22  2026 orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt
+-rw-r--r-- 1 root root   406108 Apr 22  2026 orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt
+-rw-r--r-- 1 root root   413276 Apr 22  2026 orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt
+-rw-r--r-- 1 root root  2568795 Apr 22  2026 orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt
+-rw-r--r-- 1 root root     1030 Apr 22  2026 rk3562.cfg
+-rw-r--r-- 1 root root   572534 Apr 22  2026 stroke_table.txt
+-rw-r--r-- 1 root root     4225 Apr 22  2026 version.info
+
+## 2. sha256（全部 22 个文件）
+605346cab1f26d71071aef15ab6f215fe15254f6323e42d3342fabe11c789796  /oem/YoudaoDictPen/output/ocr/cascade_0507.xml
+51f75d8b4d19928fe3cb2cd3f027ceb6935a1c07d91faac2722cd77c89ea6ebc  /oem/YoudaoDictPen/output/ocr/conver.list
+ab678f78e8f5d25caa3c13804e9bbdbfd57942dd286a3ce61e2a7f5ad6dd04ee  /oem/YoudaoDictPen/output/ocr/formula_cnn_v1.1.6.bin
+c838090f41bd74db8e1e30121f602d20fd9887c3d6c22dd957af4eb802b04821  /oem/YoudaoDictPen/output/ocr/formula_cnn_v1.1.6.param
+8e76e93c96d9fcf7fefb57df67b68a35708dcdf6d1d5b0a6e3fec57f1c689ab5  /oem/YoudaoDictPen/output/ocr/formula_decode_table_v1.1.6.txt
+eee1c6afcb87b3ac132f76d21809ebe13ed161d2a414f98d09ef661d47f4ed83  /oem/YoudaoDictPen/output/ocr/formula_v1.1.6.npz
+e9616c61400fcaf8e87bc5d3c8e0c133f5f7e3f84f6463b24f14ff136adf815a  /oem/YoudaoDictPen/output/ocr/label.skq.23377
+bc85ee280c8eff208c44a2adc46e8d7768fbaee783bf93c40f81b46ae280c44b  /oem/YoudaoDictPen/output/ocr/ocr_patch.bin
+cb33beee2de1ca1d8488bbd3fb6aa395685eeb4fd665cac6fc7a9835fcb47fee  /oem/YoudaoDictPen/output/ocr/ocr_patch.bin.md5
+c1324409ab3e980f79a17390be6e9c2150f691ecb0e9efd0b1be4e591b2dc1d0  /oem/YoudaoDictPen/output/ocr/orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt
+736894caffa18528c2d7af57803cd3e7c90e3ed45f2c84b4fa62d90e7cb320ee  /oem/YoudaoDictPen/output/ocr/orange-formula_det-v9.0.1.0.rknn.encrypt
+50c8d8d044280e0e39f01aab433ab0134c4d9ce8515b1e09bbf8704f6b8658d8  /oem/YoudaoDictPen/output/ocr/orange-parag-fp16-v6.0.2.2.rknn.encrypt
+bccd9acaf724881f0300bc4a136681d289d365575c6d9d5b6af2cfe83427e416  /oem/YoudaoDictPen/output/ocr/orange-rec-32x1280-v9.0.1.2.rknn.encrypt
+06dfac02cc0c3f9bcc32d5d58f33afa5fce03594d27025b5ab936425b9682ddb  /oem/YoudaoDictPen/output/ocr/orange-rec-32x320-v9.0.1.2.rknn.encrypt
+e9e9dd96af5ce4181e42b1d96df66d257c7907fb77a68b52025f0b5c80e6db5a  /oem/YoudaoDictPen/output/ocr/orange-rec-32x640-v9.0.1.2.rknn.encrypt
+1bd37ad1c8db7f968107512cc122430a4036e69328a0c613f48ff297762c8a5b  /oem/YoudaoDictPen/output/ocr/orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt
+d730605bdac51a534dd0a20f7583daf472213305ca8a7033d964c3012e1286d2  /oem/YoudaoDictPen/output/ocr/orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt
+57e5eb0a19cd31eb53a30ca4427dccf7369191a46c909fb293b516f0dfb6e491  /oem/YoudaoDictPen/output/ocr/orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt
+360adc59d2bec2e37fd5a86158554dcffa3e59ed1dc1f4069641a93246f6199f  /oem/YoudaoDictPen/output/ocr/orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt
+d5e42df54b7e76de83b9b7696ebddafc0179fd84e49f3a4da1865b4688525f47  /oem/YoudaoDictPen/output/ocr/rk3562.cfg
+e8a6577bef259db33a67a380f6817255495121364588c63eb63eaa0370eeaa36  /oem/YoudaoDictPen/output/ocr/stroke_table.txt
+04f76804007b283bcc9b77d9708ed34a685b0c8e71be93a19c650ee55aef6ea7  /oem/YoudaoDictPen/output/ocr/version.info
+
+## 3. md5（只读 SSH 复核，全部 22 个文件）
+8aaf2e0cdf285536c9c62dd19b8cc31c  cascade_0507.xml
+9fba389f7ff2504cd0239e472e038845  conver.list
+f19cdb7e695388014ecbd3fe7c33b4f9  formula_cnn_v1.1.6.bin
+ea97ccb9319c9f7190442e0ec66ad8b0  formula_cnn_v1.1.6.param
+259d141cc8fb9a01ef9c98e3eb5428cf  formula_decode_table_v1.1.6.txt
+d8de63c8e3c74d207c83fa479442bc26  formula_v1.1.6.npz
+476ac46279fe9df775ecce2c8ee9c21d  label.skq.23377
+4b6ae9572d3dd223cd528d19044aec16  ocr_patch.bin
+04ea47df5c7b8c0fa2dda0e24f3fac1d  ocr_patch.bin.md5
+639ea47c363ab47fac22ca5dbf7e3b21  orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt
+3f618bba01fd74342c3f36679c588f36  orange-formula_det-v9.0.1.0.rknn.encrypt
+4f3c55819eae0c3689c472ffeda6a736  orange-parag-fp16-v6.0.2.2.rknn.encrypt
+bff68a6f21060c480f9fa230ce8bb43b  orange-rec-32x1280-v9.0.1.2.rknn.encrypt
+0c193d61e8756e32f6b10b0b648efb76  orange-rec-32x320-v9.0.1.2.rknn.encrypt
+eb130b2e7263ff186226a2fe21aeaa99  orange-rec-32x640-v9.0.1.2.rknn.encrypt
+4d50985b213503f95d93e5898c445bc6  orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt
+aa47e4d3740859b83a130ee9d21f7599  orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt
+4a4ddcd2521e28626aa7ab550996ed0b  orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt
+26bf71e29fe59c1f6df2e84cfbdbec6b  orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt
+a45e25fe3dd96eeb08a93118b8409e58  rk3562.cfg
+de019aa4af8bb972e0ce82c464132c52  stroke_table.txt
+353c0262193911880aee06ed8fecaee4  version.info
+
+## 4. 与 version.info 清单比对
+- version.info 内 md5 列表 29 行：lib 2 + header 1 + bin/tools 5 + ocr 目录 21（不含 version.info 自身）。
+- ocr 目录 21 个非 version.info 文件的 md5 与 version.info 全部一致（21/21）。
+- version.info 自身 md5 = 353c0262193911880aee06ed8fecaee4，清单不自列。
+- 字节合计: 22 个文件 151,583,154 B = 144.56 MiB（ls total 148080 KiB）；其中 10 个模型 129,577,635 B，12 个非模型 22,005,519 B。
+- 未复制任何模型权重；仅存清单/哈希/头部摘录。

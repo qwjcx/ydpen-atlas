@@ -1,0 +1,162 @@
+L5-35 个人中心 — 跨 app 消费者（由已入库 atom 表扫描；仅覆盖有 atom 表的桶）
+扫描桶数=26；命中 appid 桶=26
+
+直接连服务 falcon://8080282263329158/userCenter 的桶 (16): L5-01, L5-03, L5-04, L5-06, L5-11, L5-12, L5-13, L5-15, L5-16, L5-19, L5-20, L5-22, L5-23, L5-27, L5-28, L5-38
+导航到 UserCenter 页面路由的桶 (17): L5-01, L5-03, L5-04, L5-06, L5-11, L5-12, L5-13, L5-15, L5-16, L5-19, L5-20, L5-21, L5-22, L5-23, L5-27, L5-28, L5-38
+仅常量表/字面量命中 appid 的桶 (9): L5-02, L5-05, L5-07, L5-18, L5-24, L5-29, L5-30, L5-31, L5-33
+
+== L5-01 ==
+ serviceClients: systemInfoManager-739379ba.js.bin(atoms=149, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: apolloIndex-9752cb87.js.bin, cloudmusicHome-9d2a65d9.js.bin, indexPage-5806af70.js.bin, systemInfoManager-739379ba.js.bin
+ constantTable: Constant-412285aa.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-02 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: Constant-385afca1.js.bin
+ pageRefs: UserCenter
+
+== L5-03 ==
+ serviceClients: mixins-8143986a.js.bin(atoms=254, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: mixins-8143986a.js.bin
+ constantTable: Constant-384d98f1.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-04 ==
+ serviceClients: index.js.bin(atoms=1630, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: index.js.bin
+ constantTable: 
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-05 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: 
+ pageRefs: SupervisionPage, UserCenter
+
+== L5-06 ==
+ serviceClients: userCenterManager-2265f2ef.js.bin(atoms=140, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: userCenterManager-2265f2ef.js.bin
+ constantTable: Constant-9a00ea60.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-07 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: Constant-2d727919.js.bin
+ pageRefs: UserCenter
+
+== L5-11 ==
+ serviceClients: services/parentcontrol-service.js.bin(atoms=209, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: services/parentcontrol-service.js.bin
+ constantTable: 
+ pageRefs: /unloggedPage
+
+== L5-12 ==
+ serviceClients: index.js.bin(atoms=269, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: index.js.bin
+ constantTable: Constant-80a0ddaa.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-13 ==
+ serviceClients: userCenterManager-55ac3ea1.js.bin(atoms=140, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: userCenterManager-55ac3ea1.js.bin
+ constantTable: 
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-15 ==
+ serviceClients: userCenterManager-17be53d7.js.bin(atoms=140, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: userCenterManager-17be53d7.js.bin
+ constantTable: Constant-2a9809ba.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-16 ==
+ serviceClients: StartQuestion-6893d0da.js.bin(atoms=1156, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: StartQuestion-6893d0da.js.bin
+ constantTable: Constant-af66c2f7.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-18 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: 
+ pageRefs: UserCenter
+
+== L5-19 ==
+ serviceClients: userCenterManager-4ce8cda7.js.bin(atoms=139, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: index-d228ca60.js.bin, userCenterManager-4ce8cda7.js.bin
+ constantTable: Constant-9be5de2f.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-20 ==
+ serviceClients: userCenterManager-fb2bbe2b.js.bin(atoms=352, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: apolloIndex-9998b16e.js.bin, indexPage-86648561.js.bin, userCenterManager-fb2bbe2b.js.bin
+ constantTable: Constant-995dda7d.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-21 ==
+ serviceClients: 
+ pageNavModules: textbook_finish_icon-9b93adb2.js.bin
+ constantTable: 
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-22 ==
+ serviceClients: userCenterManager-2812d8a9.js.bin(atoms=140, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: userCenterManager-2812d8a9.js.bin
+ constantTable: Constant-a5d87c7e.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-23 ==
+ serviceClients: index-763c07dc.js.bin(atoms=463, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: index-763c07dc.js.bin, index-b5450c99.js.bin, indexY03-a2166219.js.bin
+ constantTable: 
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-24 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: Constant-5bf601de.js.bin
+ pageRefs: UserCenter
+
+== L5-27 ==
+ serviceClients: userCenterManager-529a8dce.js.bin(atoms=140, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: userCenterManager-529a8dce.js.bin
+ constantTable: 
+ pageRefs: userCenter, UserCenter, /unloggedPage
+
+== L5-28 ==
+ serviceClients: parentrcontrolManager-6ea83efd.js.bin(atoms=207, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: parentrcontrolManager-6ea83efd.js.bin
+ constantTable: Constant-84bdf75f.js.bin
+ pageRefs: UserCenter, /unloggedPage
+
+== L5-29 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: 
+ pageRefs: UserCenter
+
+== L5-30 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: 
+ pageRefs: UserCenter
+
+== L5-31 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: 
+ pageRefs: UserCenter
+
+== L5-33 ==
+ serviceClients: 
+ pageNavModules: 
+ constantTable: Constant-bf9918fe.js.bin
+ pageRefs: UserCenter
+
+== L5-38 ==
+ serviceClients: services/history.js.bin(atoms=169, events=9, commands=isLogin/queryUserInfo/logout)
+ pageNavModules: services/history.js.bin
+ constantTable: Constant-40dbe3c7.js.bin
+ pageRefs: UserCenter, /unloggedPage

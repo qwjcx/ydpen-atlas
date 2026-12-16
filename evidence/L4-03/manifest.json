@@ -1,0 +1,178 @@
+{
+ "bucket": "L4-03",
+ "title": "falcon_API事件样式（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "libfalcon.so",
+  "device_path": "/usr/lib/libfalcon.so",
+  "local_ref": "libs/libfalcon.so",
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "bytes": 10559696,
+  "in_repo": false,
+  "note": "第三方固件库，公开仓库不收录二进制本体"
+ },
+ "toolchain": {
+  "python": "3.14.6",
+  "capstone": "5.0.7"
+ },
+ "upstream": [
+  "evidence/L3-01/manifest.json",
+  "evidence/L3-01/verify_report.json",
+  "evidence/L3-01/jsapi_table.json"
+ ],
+ "entries": [
+  {
+   "id": "E-5d58e0f3df54",
+   "sha256": "5d58e0f3df54df538202eca271ba9569e3144a3ebe65f2c85b213a9e2d44b1f1",
+   "path": "evidence/L4-03/README.md",
+   "bytes": 5202,
+   "description": "证据包说明（复现命令、摘要、边界、脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dda9b78ff2bf",
+   "sha256": "dda9b78ff2bf22d1fced181eb541580349a6d3775bc7022a169b0ad706910c2e",
+   "path": "evidence/L4-03/api_groups.tsv",
+   "bytes": 4943,
+   "description": "261 项 JS API 分组明细",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-af3fb4beca6c",
+   "sha256": "af3fb4beca6c96e256195f5e94687e99462bf0fd0b549b264e45e4130fcf9e7b",
+   "path": "evidence/L4-03/base_elmapi.tsv",
+   "bytes": 196,
+   "description": "BaseElmApi 5 个基础方法与 genTemplate 引用串",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5d7ab23beb55",
+   "sha256": "5d7ab23beb55ed15a07d32879d31b372f9719b24cf0b4fd21544e2ba7bd6309b",
+   "path": "evidence/L4-03/build_manifest.py",
+   "bytes": 2741,
+   "description": "生成本 manifest.json",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-755c2d52992b",
+   "sha256": "755c2d52992b60ecb9be6d57343fd0803ff27a5e94747ee94af7a875956abbc2",
+   "path": "evidence/L4-03/callers.tsv",
+   "bytes": 12805,
+   "description": "关键契约符号的直接/PLT 调用者",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f816c10f8c89",
+   "sha256": "f816c10f8c8939eee47c70ca2e98cc60ea1aa2bb8a0e29598896296290cd0839",
+   "path": "evidence/L4-03/callers_scan.py",
+   "bytes": 5298,
+   "description": "原始 BL 调用者扫描 + PLT 桩映射脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-cea07eca6e84",
+   "sha256": "cea07eca6e84a13f1d5a91129e2afe6539a7613584e0a8440a22929e383363a7",
+   "path": "evidence/L4-03/colors.tsv",
+   "bytes": 5195,
+   "description": "148 个 CSS 具名色：rodata 地址/getColor 映射方式",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-05e33a958f42",
+   "sha256": "05e33a958f42a3952f6f2be55ad26733375c97cec1b2b3b625c25e2ab6d71c0a",
+   "path": "evidence/L4-03/contract_summary.json",
+   "bytes": 3251,
+   "description": "复算汇总与 numbers.json 一致性检查",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ea19e55013d1",
+   "sha256": "ea19e55013d1ea23769ca4d35a89b95fa998af49daad7719a781d0227ee0a309",
+   "path": "evidence/L4-03/contract_symbols.tsv",
+   "bytes": 4332,
+   "description": "契约相关关键符号地址/大小",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-71e42e375196",
+   "sha256": "71e42e375196f86fbb3d7f5f118617f480f9cd50093bf4c3926ec907c443c751",
+   "path": "evidence/L4-03/element_attrs.tsv",
+   "bytes": 2732,
+   "description": "WX 组件 setProperty/parseAttributes 属性字符串（标签映射为推断）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-624bbff1d210",
+   "sha256": "624bbff1d21024a1a20774994b02fe026f4cacf657241586e233f8883418adcc",
+   "path": "evidence/L4-03/element_method_symbols.tsv",
+   "bytes": 5107,
+   "description": "48 条元素特有方法的符号/地址/大小",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-aadf8b1ceaad",
+   "sha256": "aadf8b1ceaadfc4b798c81d5f06bf72d0abf6cf531e0d5be75d1ab8387b1f972",
+   "path": "evidence/L4-03/elements.tsv",
+   "bytes": 1113,
+   "description": "12 个 nvue 元素参考表（标签/ElmApi 类/方法/访问器/dynsym 核对）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-25602e7e61ab",
+   "sha256": "25602e7e61abbdee748a77e3affa80109671ed7e5b85d47ab1325e25bb2e641e",
+   "path": "evidence/L4-03/elements_detail.json",
+   "bytes": 4163,
+   "description": "元素明细（dynsym 成员、accessor、FillTemplate）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a02b6c14aedc",
+   "sha256": "a02b6c14aedc8924f6ced19b52c5f87cc7497772568cf8ac44c42ac077dafe8f",
+   "path": "evidence/L4-03/event_sources.tsv",
+   "bytes": 1440,
+   "description": "事件来源函数的全部字符串引用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e9c566b32614",
+   "sha256": "e9c566b326144487f85869ee8d5df32643829a6a1bb38d572f30ac574b98d12f",
+   "path": "evidence/L4-03/events.tsv",
+   "bytes": 2608,
+   "description": "24 个事件 → 来源函数（去重）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8ec4d032ed15",
+   "sha256": "8ec4d032ed15f043314e331ea5f6f4d750ba15100d12c44a6a53a479c5ffbd8e",
+   "path": "evidence/L4-03/extract_contract.py",
+   "bytes": 23743,
+   "description": "主提取脚本：元素/属性/事件/样式键/颜色/JS API 分组 + 数字复算",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-faaabcdbf0e4",
+   "sha256": "faaabcdbf0e4fe06c1dea1aefc8c0d7afb92b5191a7b6519b96e386521e22213",
+   "path": "evidence/L4-03/style_keys.tsv",
+   "bytes": 2543,
+   "description": "73 个样式键：类别/来源/rodata 地址",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+L6-06 · model-weight-hash.npz 结构（wenet 权重，rehash 文件名）
+文件：oem/YoudaoDictPen/output/vhuman/model-weight-hash.npz；30,729,233 B；sha256 66e3e6c6459a3373eb8d13e1ba3c47229a1b6160b7179b9c26dc9a92cd2f8ec4
+
+一、容器
+- ZIP archive（file 识别为 Zip archive, compression method=store）；成员 204 个，全部 compress_type=0（store）。
+- 成员未压缩合计 30,680,823 B；文件 30,729,233 B；ZIP 目录/开销 48,410 B。
+- 成员全部为 NumPy .npy（v1.0，fortran_order=False），可读 npy 头。
+
+二、dtype 汇总（按 ZIP 成员 file_size，含 128 B npy 头）
+dtype	条目数	字节
+|i1	150	11771767
+<i2	48	16537088
+<f4	6	2371968
+合计	204	30680823
+
+三、shape 汇总（全部 11 种）
+shape	条数
+(256,)	113
+(256, 256)	48
+(256, 2048)	12
+(2048,)	12
+(2048, 256)	12
+(80,)	2
+(256, 1, 3, 3)	1
+(256, 256, 3, 3)	1
+(4864, 256)	1
+(256, 11639)	1
+(11639,)	1
+
+四、与 asr/model-weight.npz 的关系（同快照、同树）
+- vhuman 204 条 vs asr 293 条（asr 见 L6-03）。
+- 对每个成员 npy payload 计算 sha256 做多重集比对：vhuman 204/204 条 payload 在 asr NPZ 中全部存在（overlap 204）。
+- asr 未被 vhuman 包含的 89 条、合计 16,333,422 B；其 dtype 为 |i1 80 条 + <i2 9 条，shape 含 (256,11639)×2、(11639,)×2、(1024,256)×2 等；与 L6-03 的 decoder 组（89 条 / 16,333,422 B）一致。
+- 字节复算：asr 未压缩 47,014,245 − vhuman 未压缩 30,680,823 = 16,333,422 B，与差值相等。
+- 推断：vhuman 权重 = wenet normalize(2) + encoder(200) + ctc(2)，去掉了 decoder/r2l 组（与 conf：do_decoder=false、do_rescore=false、search_type=ctc 相符）。
+
+五、文件名混淆
+- 204/204 个 ZIP 成员名在 .npy 之前为非 ASCII/控制字节（例：前 6 个成员名前 16 字节 hex 依次为 2221252513221c331f6020191622、2221252513221c331f601c27291822、19201627161b25671f1f151919621522262864626731171c1b1d28、19201627161b25671f1f15191962152226286462671c1b14272e6e7079…，均以 2e6e7079=".npy" 结尾）。
+- 成员名中含字面 "quantscale" 的条目数：0。
+- 库字符串含 do_rehash_keys；conf.json options 亦置 do_rehash_keys=true。推断：文件名经该选项映射/重哈希，原始张量名与 *_quantscale_* 文件名在本文件中不可读；加载器如何取回 per-tensor scale【未知】。
+
+六、未展开项
+- 未解码任何权重数值；对各张量的语义命名、scale 存放位置、精度损失、零点处理均未验证。

@@ -1,0 +1,435 @@
+== tooling ==
+/usr/bin/readelf
+/usr/bin/file
+/usr/bin/strings
+/usr/bin/sha256sum
+== ResourceManager elf ==
+oem/YoudaoDictPen/output/ResourceManager: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, stripped
+oem/YoudaoDictPen/output/SoundPlayer:     ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, stripped
+oem/YoudaoDictPen/output/SoundRecord:     ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, stripped
+0d8643f1b1e729d2bac6a4e19433e2d4679f2d937677923fa708fca5a2a46d25  oem/YoudaoDictPen/output/ResourceManager
+cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140  oem/YoudaoDictPen/output/SoundPlayer
+e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6  oem/YoudaoDictPen/output/SoundRecord
+== ResourceManager key strings ==
+Can't find local resource: 
+copy resource failed
+current state: Downloading
+.data.rel.ro
+download
+Downloaded 
+Download failed
+.downloading
+downloadResourceFile
+downloadResourceFile: 
+Download succeed
+/front/getPackageInfoArray
+/front/getPackageList
+Get local resource info failed
+getOnlineResourcePackageInfo
+getOnlineResourcePackageInfo: 
+https://hw-package-manager-test.inner.youdao.com/package
+https://hw-package-manager.youdao.com/package
+mount -o remount,ro /uresource
+mount -o remount,rw /uresource
+N13YDALCOMMONAPI11DownloadingE
+No check md5 task
+/oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf
+/oem/YoudaoDictPen/output/localdict/
+/oem/YoudaoDictPen/output/localsound/
+Offline resource about to delete:
+package_byte_size
+package_format
+package_md5
+package_name
+package_name_array
+package_name_prefix_array
+parsePackageInfo
+parsePackageInfoList
+parsePackageInfoList parse error, info:
+parsePackageInfoList parse inner_version error
+parsePackageInfoList parse isonline error
+parsePackageInfoList parse package_byte_size error
+parsePackageInfoList parse package_format error
+parsePackageInfoList parse package_md5 error
+parsePackageInfoList parse package_name error
+parsePackageInfoList parse resourceClass error
+parsePackageInfo parse data empty error
+parsePackageInfo parse data error
+parsePackageInfo parse error, info:
+parsePackageInfo parse isonline error
+parsePackageInfo parse package_byte_size error
+parsePackageInfo parse package_format error
+parsePackageInfo parse package_md5 error
+parsePackageInfo parse part_byte_size error
+parsePackageInfo parse part_list error
+parsePackageInfo parse part_md5 error
+parsePackageInfo parse part_order error
+parsePackageInfo parse part_url error
+part_md5
+Pop check md5 task failed
+Remount ro failed
+Remount rw failed
+resourceClass
+resourcemanager
+resourcemanager is running already. Lock 
+resourcePath
+setSkuSerial
+skuSerial
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+task.packageName
+updateSkuInfo
+updateSkuInfo:
+updateSkuInfo get_sku failed 
+updateSkuInfo get_system_info failed 
+/uresource/resource
+/userdisk/.cache/
+/userdisk/uresource/
+~YDownloadManager
+YDownloadManager created
+YDownloadManager destroyed
+~YDownloadManagerPrivate
+YDownloadManagerPrivate created
+YDownloadManagerPrivate destroyed
+_ZN11YDALBASEAPI8StrUtils6md5HexERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb
+ZN13YDALCOMMONAPI11CheckUpdate18preparePackageInfoEvEUlbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE_
+ZN13YDALCOMMONAPI11Downloading5entryEvEUlbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE_
+ZN13YDALCOMMONAPI11Downloading5entryEvEUlmmE0_
+*ZN13YDALCOMMONAPI16YDownloadManager20downloadResourceFileERK10UpdateTaskRKSt8functionIFvbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEERKS4_IFvmmEEEUlmmE_
+*ZN13YDALCOMMONAPI8downloadERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_bRKSt8functionIFvmmEEmEUlmmmmlE0_
+*ZN13YDALCOMMONAPI8downloadERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_bRKSt8functionIFvmmEEmEUlS7_lE_
+_ZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE10FindMemberIS5_EENS_21GenericMemberIteratorILb0ES2_S5_EERKNS0_IS2_T_EE
+_ZN9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEixIKcEENS_8internal9DisableIfINS9_15RemoveSfinaeTagIPFRNS9_9SfinaeTagENS9_7NotExprINS9_6IsSameINS9_11RemoveConstIT_E4TypeEcEEEEEE4TypeERS6_E4TypeEPSH_
+_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseArrayILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_
+_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseValueILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_
+_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseNumberILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_
+_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseObjectILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_
+_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseStringILj0ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_b
+_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE9ParseHex4INS_19GenericStringStreamIS2_EEEEjRT_m
+_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_
+_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E11ParseStreamILj0ES2_NS_19GenericStringStreamIS2_EEEERS6_RT1_
+_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_E4BoolEb
+_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_ED1Ev
+_ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4_ED2Ev
+_ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE3PutEc
+_ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE4PushEm
+_ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE7ReserveEm
+_ZN9rapidjson19MemoryPoolAllocatorINS_12CrtAllocatorEE6MallocEm
+_ZN9rapidjson4UTF8IcE6EncodeINS_13GenericReaderIS1_S1_NS_12CrtAllocatorEE11StackStreamIcEEEEvRT_j
+_ZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj0EE11WriteStringEPKcj
+_ZN9rapidjson8internal10GrisuRoundEPcimmmm
+_ZN9rapidjson8internal13WriteExponentEiPc
+_ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED1Ev
+_ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED2Ev
+_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE11ShrinkToFitEv
+_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandIcEEvm
+_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorIS2_EEEEEEvm
+_ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandINS_6WriterINS_19GenericStringBufferINS_4UTF8IcEES2_EES8_S8_S2_Lj0EE5LevelEEEvm
+== loader refs per binary ==
+== oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+Adictpen-dict-ec.dat
+.data
+.data.rel.ro
+dictpen-collins-primary-voice.dat
+dictpen-dict-ec-second.dat
+dictpen-kid-ec-new.dat
+dictpen-multiPhone-voice.dat
+dictpen-oxfordAdvance-nine.dat
+dictpen-oxfordAdvance-nine-sentences-voice.dat
+dictpen-oxfordAdvance-nine-word-voice.dat
+dictpen-phoneme-guide-voice.dat
+dictpen-pinyin-voice.dat
+dictpen-soundeffect-dict-voice.dat
+dictpen-uk-voice.dat
+dictpen-us-voice.dat
+dictpen-xinhua-dict-voice.dat
+dictpen-zh-voice.dat
+localdict/
+/oem/YoudaoDictPen/output
+/oem/YoudaoDictPen/output/
+/oem/YoudaoDictPen/output/configs/zlog_miniapp.conf
+/oem/YoudaoDictPen/output/localsound/slideAudios/scanAudio.mp3
+/oem/YoudaoDictPen/output/ocr
+_ZN13YDALCOMMONAPI25YResourceManagerInterface8InstanceEv
+== oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+.data
+.data.rel.ro
+/oem/YoudaoDictPen/output/localdict/patch.bin
+/oem/YoudaoDictPen/output/localdict/patchV2.bin
+/oem/YoudaoDictPen/output/nmt/
+_ZN13YDALCOMMONAPI25YResourceManagerInterface8InstanceEv
+== oem/YoudaoDictPen/output/libs/libytts.so
+.data
+.data.rel.ro
+engdict.dat
+england_engdict_nowfst.dat
+/oem/YoudaoDictPen/output/libs/cacert.pem
+/oem/YoudaoDictPen/output/localdict/tts.bin
+== oem/YoudaoDictPen/output/libs/libyddal_business.so
+cd /userdisk/corefile && zip -j 
+.data
+.data.rel.ro
+N11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEEE
+N11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateES8_S8_EEE
+/oem/YoudaoDictPen/output/localsound/charging.mp3
+St17_Weak_result_typeIMN7YDALAPI8Internal22YResourceModulePrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKN13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEE
+St17_Weak_result_typeIMN7YDALAPI8Internal22YResourceModulePrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKN13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateESB_SB_EE
+St23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEEEE
+St23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateES9_S9_EEEE
+St23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+St23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateES9_S9_EEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+St24_Weak_result_type_memfunIMN7YDALAPI8Internal22YResourceModulePrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKN13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiELb1EE
+St24_Weak_result_type_memfunIMN7YDALAPI8Internal22YResourceModulePrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKN13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateESB_SB_ELb1EE
+St5_BindIFMN7YDALAPI8Internal22YResourceModulePrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKN13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEPS3_St12_PlaceholderILi1EESK_ILi2EESK_ILi3EESK_ILi4EEEE
+St5_BindIFMN7YDALAPI8Internal22YResourceModulePrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_RKN13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateESB_SB_EPS3_St12_PlaceholderILi1EESK_ILi2EESK_ILi3EESK_ILi4EESK_ILi5EEEE
+/userdata/applog/ /userdata/syslog/ /userdisk/corefile/
+/userdisk/applog.tar
+/userdisk/applog.tar.gz
+/userdisk/corefile/*
+/userdisk/corefile/applog
+/userdisk/corefile/syslog
+/userdisk/corefile/%s.zip
+/userdisk/miniapp/data/migrate.json
+/userdisk/resource/localdict/os_update.json
+== oem/YoudaoDictPen/output/libs/libyddal_common_resourcemanager.so
+Common resouce should be installed in localdict/localsound: 
+.data
+.data.rel.ro
+/localdict/
+/localsound/
+N11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEEE
+N11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateES8_S8_EEE
+*NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN13YDALCOMMONAPI32YResourceManagerInterfacePrivate11bootProcessEvEUlvE_EEEEEE
+ /oem/YoudaoDictPen/output/ResourceManager run > /data/applog/ResourceManager.log 2>&1
+ResourceManager
+St17_Weak_result_typeIMN13YDALCOMMONAPI32YResourceManagerInterfacePrivateEFvPcmEE
+St23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEEEE
+St23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateES9_S9_EEEE
+St23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+St23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateES9_S9_EEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+St24_Weak_result_type_memfunIMN13YDALCOMMONAPI32YResourceManagerInterfacePrivateEFvPcmELb1EE
+St5_BindIFMN13YDALCOMMONAPI32YResourceManagerInterfacePrivateEFvPcmEPS1_St12_PlaceholderILi1EES6_ILi2EEEE
+~YResourceManagerInterface
+YResourceManagerInterface created
+YResourceManagerInterface destroyed
+~YResourceManagerInterfacePrivate
+YResourceManagerInterfacePrivate created
+YResourceManagerInterfacePrivate destroyed
+_ZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_N13YDALCOMMONAPI25YResourceManagerInterface13ResourceStateEiEE10disconnectEj
+== usr/bin/rknn_server
+.data
+.data.rel.ro
+localreserved
+== usr/bin/adbd
+.data
+.data.rel.ro
+localreserved:
+== usr/bin/factory_and_clear
+data_dir_list=`find /userdisk/miniapp/data/mini_app/pkg/ -name data -type d -print`
+data_dir_list=`find /userdisk/secondary/miniapp/data/mini_app/pkg/ -name data -type d -print`
+# delete_file "/userdisk/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+delete_file "/userdisk/miniapp/resources/env.json"
+delete_file "/userdisk/miniapp/resources/mockLogin"
+LOGFILE="/userdisk/factory_and_clear.log"
+miniapp_dir_list=`find /userdisk/miniapp/* -type d -print | grep -v data| grep -v userdata`
+miniapp_dir_list=`find /userdisk/secondary/miniapp/* -type d -print | grep -v data| grep -v userdata`
+userdisk_dir_list=`find /userdisk/* -type d -print | grep -v lost+found | grep -v uresource| grep -v miniapp| grep -v secondary`
+== usr/bin/clear_userdisk
+data_dir_list=`find /userdisk/miniapp/data/mini_app/pkg/ -name data -type d -print`
+    data_dir_list=`find /userdisk/secondary/miniapp/data/mini_app/pkg/ -name data -type d -print`
+    data_dir_list=`find /userdisk/secondary/miniapp/data/mini_app/pkg/ -name data -type d -print|grep -v 8001668165154311|grep -v 8001668587259622|grep -v 8001669424950950|grep -v 8080232418330628`
+miniapp_dir_list=`find /userdisk/miniapp/* -type d -print | grep -v data| grep -v userdata`
+miniapp_dir_list=`find /userdisk/secondary/miniapp/* -type d -print | grep -v data| grep -v userdata`
+    userdisk_dir_list=`find /userdisk/* -type d -print | grep -v lost+found | grep -v resource| grep -v miniapp`
+    userdisk_dir_list=`find /userdisk/* -type d -print | grep -v lost+found | grep -v uresource| grep -v miniapp| grep -v secondary`
+== usr/bin/ota_download
+cp -rf /userdata/syslog /userdata/applog /userdisk/corefile/
+.data
+.data.rel.ro
+get_img_info /userdisk/update_ota.img | grep pre_version | awk -F= '{print $2}'
+get_img_info /userdisk/update_ota.img | grep up_version | awk -F= '{print $2}'
+mkdir -p /userdisk/corefile
+mkdir -p /userdisk/corefile/
+mv /userdisk/resource/localdict/ota_resource/ota_update.json.bk /userdisk/resource/localdict/ota_resource/ota_update.json
+open /userdisk/resource/localdict/ota_resource/ota_update.json.bk file failed.
+rm -f /userdisk/src.img 2>&1
+rm -rf /userdisk/corefile/applog
+rm -rf /userdisk/corefile/syslog
+rm /userdisk/src.img failed [%s]
+rm /userdisk/update_ota.img
+/sbin/resize2fs /dev/block/by-name/userdisk
+update_engine --misc=display > /userdisk/corefile/sys_version
+uresource
+uresource_img_update_in_recovery
+/uresource/%s
+/userdisk/resource/localdict/ota_resource
+/userdisk/resource/localdict/ota_resource/ota_update.json.bk
+/userdisk/resource/localdict/ota_resource/%s
+/userdisk/update_ota.img
+== usr/bin/runResourceManager
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+[ -f /oem/YoudaoDictPen/output/ResourceManager ] || exit 0
+	# kill ResourceManager
+	/oem/YoudaoDictPen/output/ResourceManager > /data/applog/ResourceManager.log 2>&1
+	printf "Stopping ResourceManager: "
+	/usr/bin/killall -9 ResourceManager
+== usr/bin/runSoundPlayer
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+[ -f /oem/YoudaoDictPen/output/SoundPlayer ] || exit 0
+	/oem/YoudaoDictPen/output/SoundPlayer > /data/applog/SoundPlayer.log 2>&1
+== usr/bin/runSoundRecord
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+[ -f /oem/YoudaoDictPen/output/SoundRecord ] || exit 0
+	/oem/YoudaoDictPen/output/SoundRecord > /data/applog/SoundRecord.log 2>&1
+== run* wrappers ==
+-- usr/bin/runResourceManager
+-rwxr-xr-x 1 root root 932 Apr 22  2026 usr/bin/runResourceManager
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/ResourceManager ] || exit 0
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill ResourceManager
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 ResourceManager
+
+	printf "Starting SoundRecord: "
+	/oem/YoudaoDictPen/output/ResourceManager > /data/applog/ResourceManager.log 2>&1
+	echo "done"
+}
+
+stop() {
+	printf "Stopping ResourceManager: "
+	/usr/bin/killall -9 ResourceManager
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+
+-- usr/bin/runSoundPlayer
+-rwxr-xr-x 1 root root 1055 Apr 22  2026 usr/bin/runSoundPlayer
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/SoundPlayer ] || exit 0
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill bluealsa
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 SoundPlayer
+
+	printf "Starting SoundPlayer: "
+	if [ "x`get_pcba_version`" = "xRK3562_Orange_V0" ]; then
+		# orange platform we only use pdm mic link to soc directly
+		export ALSA_LIB_IS_DMIC=true
+	fi
+	/oem/YoudaoDictPen/output/SoundPlayer > /data/applog/SoundPlayer.log 2>&1
+	echo "done"
+}
+
+stop() {
+	printf "Stopping SoundPlayer: "
+	/
+-- usr/bin/runSoundRecord
+-rwxr-xr-x 1 root root 1344 Apr 22  2026 usr/bin/runSoundRecord
+#! /bin/sh
+
+[ -f /oem/YoudaoDictPen/output/SoundRecord ] || exit 0
+
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+start() {
+	# kill SoundRecord
+	if [ "`get_pcba_version`" == "Almond_V0" ]; then
+		export ALSA_LIB_ADD_GAIN=3
+	elif [ "`get_pcba_version`" == "RK3562_Olive_V0" ]; then
+		export ALSA_LIB_ADD_GAIN=1
+		export ALSA_LIB_IS_DMIC=1
+	fi
+	logger -t "alsa-lib-input-gain" -p user.err "ALSA_LIB_ADD_GAIN=${ALSA_LIB_ADD_GAIN}"
+    export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:${LD_LIBRARY_PATH}
+	/usr/bin/killall -9 SoundRecord
+
+	printf "Starting SoundRecord: "
+	
+== init refs ==
+etc/init.d/S01systeminit:584:    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+etc/init.d/S01systeminit:682:        killall runSoundRecord
+etc/init.d/S01systeminit:685:        killall -9 SoundRecord
+etc/init.d/S22-app-launcher:4:    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+etc/init.d/S22-app-launcher:8:    killall SoundPlayer
+etc/init.d/S22-app-launcher:9:    killall SoundRecord
+== counts/sizes of resource dirs ==
+oem/YoudaoDictPen/output/asr 7 75516315 0
+oem/YoudaoDictPen/output/configs 10 2870 0
+oem/YoudaoDictPen/output/libs 41 81859425 8
+oem/YoudaoDictPen/output/localres 1 11538 0
+oem/YoudaoDictPen/output/nmt 27 394350285 0
+oem/YoudaoDictPen/output/ocr 22 151583154 0
+oem/YoudaoDictPen/output/tts 101 424073714 0
+oem/YoudaoDictPen/output/vhuman 7 72666903 0
+oem/secondary/etc/miniapp/resources/fonts 41 89813656 0
+oem/secondary/etc/miniapp/resources/presetpkgs 37 599650135 0
+== locale / tz ==
+drwxr-xr-x 2 root root 4096 Apr 22  2026 usr/share/locale
+drwxr-xr-x 4 root root 4096 Apr 22  2026 usr/share/zoneinfo
+0
+5
+lrwxrwxrwx 1 root root 35 Apr 22  2026 etc/localtime -> ../usr/share/zoneinfo/Asia/Shanghai
+-rw-r--r-- 1 root root 14 Apr 22  2026 etc/timezone
+Asia/Shanghai
+../usr/share/zoneinfo/Asia/Shanghai
+== font_cache ==
+-r--r--r-- 1 root root 33 Apr 22  2026 usr/share/.font_cache
+== local_packages stats ==
+33
+      "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001733817189797.amr"
+        },
+        {
+            "id": "8001730445555047",
+            "Name": "数学同步学",
+            "Category": "MATHBOOK",
+            "SystemApp": true,
+            "Important": false,
+            "Path": "resources/presetpkgs/8001730445555047.amr"
+        }
+    ]
+}
+== end ==

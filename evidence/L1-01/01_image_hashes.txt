@@ -1,0 +1,24 @@
+# 01 镜像哈希（实测重算 vs SHA256SUMS）
+# 工具: python hashlib.sha256, 流式读取
+#
+5a4dacbdf8aaab0b048e3eb0d75445c97d7740e07b5c6cfcff0f538a07fb8eef       4194304  recomputed=yes  match_SHA256SUMS=True  uboot_a.img
+1f53e1dc2895daa317077420715e561815654dc71913e34716222d153d316aca       4194304  recomputed=yes  match_SHA256SUMS=True  uboot_b.img
+a0dedc6d2a410bb40696637546e75d4e4892a7798d20110643c30c2c9ed73f4d       4194304  recomputed=yes  match_SHA256SUMS=True  trust_a.img
+bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8       4194304  recomputed=yes  match_SHA256SUMS=True  trust_b.img
+6c77adc0f911054ec796c0e1f830f6a803db2d46d215a6f9c9ac4b609c85f8db      33554432  recomputed=yes  match_SHA256SUMS=True  boot_a.img
+6c77adc0f911054ec796c0e1f830f6a803db2d46d215a6f9c9ac4b609c85f8db      33554432  recomputed=yes  match_SHA256SUMS=True  boot_b.img
+846b0a123ee46499a1c52da79c489f3911c180ba80a2e1ee90085161070b1a21      67108864  recomputed=yes  match_SHA256SUMS=True  recovery.img
+ad51f3074aea8edc790de7bd697a4de4e4b8ce0e01311609efb1b6e30a50d3e1       4194304  recomputed=yes  match_SHA256SUMS=True  misc.img
+e8823beb7f1a0c5f165ace08db80aef972a6c6c9bc6e2d118644462d8aa808e5    2684354560  recomputed=no(recorded in SHA256SUMS)  system_a.img
+e8823beb7f1a0c5f165ace08db80aef972a6c6c9bc6e2d118644462d8aa808e5    2684354560  recomputed=no(recorded in SHA256SUMS)  system_b.img
+574a84d8145e5260aabdc2664adea21fb4ce5b926f8bd23b6a09e211d5f60d8c     268435456  recomputed=no(recorded in SHA256SUMS)  userdata.img
+fd261f4fe46e37fe54a8e0aafa2cdd80402602e6d14affee91fc53c48c304243    2101015559  recomputed=no(recorded in SHA256SUMS)  rootfs.tar
+
+## 同槽对比较（小镜像用本次重算；system_* 用 SHA256SUMS 记录值）
+  uboot_a == uboot_b : False
+  trust_a == trust_b : False
+  boot_a == boot_b : True
+  system_a == system_b : True
+
+位相同判定: boot_a == boot_b, system_a == system_b; uboot_a != uboot_b, trust_a != trust_b
+4MiB 全零 blob sha256 = bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8 ; trust_b.img sha256 = bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8 ; equal=True

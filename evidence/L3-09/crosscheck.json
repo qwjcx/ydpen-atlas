@@ -1,0 +1,49 @@
+{
+ "inventory_entries_usr_lib": 2417,
+ "inventory_files_usr_lib": 2040,
+ "inventory_links_usr_lib": 377,
+ "probe_entries_usr_lib": 2418,
+ "probe_only": [
+  "usr/lib/terminfo"
+ ],
+ "inventory_only": [],
+ "all_inventory_entries_matched_in_probe": true,
+ "mismatch_counts": {
+  "type": 0,
+  "size": 0,
+  "sha256": 0,
+  "link_target": 0,
+  "mode_files": 0
+ },
+ "probe_file_format_counts": {
+  "text": 1467,
+  "elf": 531,
+  "script": 29,
+  "data": 13
+ },
+ "probe_kind_counts": {
+  "f": 2040,
+  "l": 378
+ },
+ "probe_mode_counts_files": {
+  "0o644": 204,
+  "0o755": 492,
+  "0o555": 50,
+  "0o444": 1294
+ },
+ "probe_suid_count": 0,
+ "probe_sgid_count": 0,
+ "mode_caveat": "rootfs_x extracted tree modes are subject to C-018 (SUID/SGID lost in extraction/inventory); 0 here is not evidence of 0 in system_a.img",
+ "outside_elf_scanned": 492,
+ "outside_elf_by_topdir": {
+  "etc/miniapp": 2,
+  "oem/YoudaoDictPen": 42,
+  "oem/secondary": 1,
+  "opt/unixbench": 18,
+  "usr/bin": 380,
+  "usr/libexec": 9,
+  "usr/sbin": 37,
+  "usr/share": 3
+ },
+ "outside_needed_names_total": 2755
+}

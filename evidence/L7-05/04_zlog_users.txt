@@ -1,0 +1,13 @@
+# binary -> zlog config literal (grep of printable strings; path string as it appears)
+binary	config
+usr/bin/hal-log	usr/configs/zlog_hal_log_test.conf	present=True
+usr/bin/wifi-manager	usr/configs/zlog_wifi_manager.conf	present=True
+usr/bin/input_subsytem_monitor	usr/configs/zlog_input_evt_mon.conf	present=True
+usr/bin/ueventmon	usr/configs/zlog_uevent_monitor.conf	present=True
+usr/bin/bt-manager	usr/configs/zlog_bt_manager.conf	present=True
+usr/lib/libfalcon.so	oem/YoudaoDictPen/output/configs/zlog_miniapp.conf	present=True
+oem/YoudaoDictPen/output/libs/libyddal_business_core.so	oem/YoudaoDictPen/output/configs/zlog_miniapp.conf	present=True
+oem/YoudaoDictPen/output/ResourceManager	oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf	present=True
+oem/YoudaoDictPen/output/SoundPlayer	oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf	present=True
+oem/YoudaoDictPen/output/SoundRecord	oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf	present=True
+# configs with no direct referencing binary found: zlog_dictpen.conf, zlog_service.conf, zlog_player.conf, zlog_recorder.conf, zlog_sysconfig_manager.conf, zlog_hal_bluetooth.conf

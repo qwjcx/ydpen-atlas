@@ -1,0 +1,40 @@
+L5-25 YoudaoOpenEar (appid 8001736586947101) - 预设 .amr 审计
+amr bytes=18722130 sha256=88f4b76b850b15c9b16a7d2f5d0e728ae70fefd0086cadc2e827aa2e81efe099 magic=504b0304
+zip members=316 member_bytes=19351542 compressed_bytes=18666222 compress_types={'8': 316} create_systems={'3': 316}
+zip crc_bad=None has_zip64=False duplicates=[] unsafe_names=[]
+ext_breakdown={'bin': 5, 'png': 305, 'json': 1, 'jpg': 3, 'so': 2} root_breakdown={'(root)': 7, 'images': 304, 'libs': 2, 'assets': 3}
+manifest appName='Youdao OpenEar' version=2.8.10 appid=8001736586947101 icon=app_icon.png quickjs={'version': '20200705', 'bigNum': False} meta={'otaVersion': '4.8.6'}
+manifest props={"AppTitle": {"theme-y02-1": "OpenEar"}, "Icons": {"theme-olive-orange": "assets/images/app_icon/theme-olive/app_icon.png", "theme-popcorn": "assets/images/app_icon/theme-popcorn/app_icon.png", "theme-y02": "assets/images/app_icon/theme-popcorn/app_icon.png", "theme-y02-1": "assets/images/app_icon/theme-popcorn/app_icon.png", "theme-y07": "assets/images/app_icon/theme-y07/app_icon.png"}, "addDesktop": {"orange_platform": true, "popcorn_platform": true, "y02_1_platform": true, "y03_platform": true, "y08_platform": false, "y09p_platform": false}}
+manifest.json bytes=41294 sha256=136e52793250d51dcab9e4c09b86a68c64edc178287676aed47bc5ef60b7707d md5=74be35857ac7f6a7e7c631889ebdac4c
+cert entries=314 size_sum=19296587 keys_ok=True md5_format_ok=True path_relative=True
+cert matched=314 bad=0 not_in_cert=['app_icon.png'] missing_in_zip=[]
+cert ext_breakdown={'bin': 5, 'png': 304, 'jpg': 3, 'so': 2} top_breakdown={'(root)': 5, 'images': 304, 'libs': 2, 'assets': 3}
+js files=5 bytes=362734 atoms=2349 wide_atoms=38 sources_unique=30 masked_atoms=1
+  BackButton-e1e6dce0.js.bin   bytes= 15660 atoms= 190 wide= 0 table_end= 2295 unparsed= 13365 sha256=14cf3ed43baa62ea6ad6c47aaccf466652a161b905182578c42e5732645addaa
+  app.js.bin                   bytes=  8650 atoms=  87 wide= 0 table_end= 1168 unparsed=  7482 sha256=ecc3ab05705e3beec3a47a9403d931dac99b15510b478c7a085be104835385f5
+  index.js.bin                 bytes=313991 atoms=1739 wide=37 table_end=27318 unparsed=286673 sha256=02f803ff95dcb3556a9eecbdc372cef1e1f264d8b742141ab7f47577f0aef7fe
+  page.js.bin                  bytes=  5084 atoms=  86 wide= 0 table_end=  776 unparsed=  4308 sha256=4ff4cf86d97d8c09c2bf86150f7d2052f91f0c6a6d33490b2d67780295b42972
+  useGuidePage.js.bin          bytes= 19349 atoms= 247 wide= 1 table_end= 2457 unparsed= 16892 sha256=dc38cae4454150b24221f006a431218ce2e8f9558fa11a7adb046f1370b0d4d9
+depgraph nodes=5 edges=2 roots=['app.js.bin', 'index.js.bin', 'page.js.bin', 'useGuidePage.js.bin'] indegree={'BackButton-e1e6dce0.js.bin': 2} dangling=[]
+  edge index.js.bin --(./BackButton-e1e6dce0.js)--> BackButton-e1e6dce0.js.bin
+  edge useGuidePage.js.bin --(./BackButton-e1e6dce0.js)--> BackButton-e1e6dce0.js.bin
+pages=['pages/index/index.js', 'pages/page/page.vue', 'pages/page/UseGuidePage.js']
+images count=304 bytes=18783226 ext={'png': 301, 'jpg': 3} ref_atoms=300 ref_raw=304 unref_atoms=4 missing_atoms=0
+images raw_only=['images/29ded4eb09143ce71eeeddf71c6524d4.png', 'images/49714743b85500708ac0bfde6c6d8e0c.png', 'images/550537f37e6b36995015a2c50856cceb.png', 'images/5914b43bb3585e04c7a50e6b1487eb87.png']
+image_refs_by_bin={'BackButton-e1e6dce0.js.bin': 6, 'index.js.bin': 292, 'useGuidePage.js.bin': 2}
+assets count=3 files=[('assets/images/app_icon/theme-olive/app_icon.png', 32306), ('assets/images/app_icon/theme-popcorn/app_icon.png', 32306), ('assets/images/app_icon/theme-y07/app_icon.png', 12495)]
+icon={"manifest_icon": "app_icon.png", "in_zip": true, "bytes": 13661, "sha256": "c5a6d06a3979aaa3f321a600c5a0503cf68ab57be41f5b5915906330a301a6ec"}
+so libbusiness_youdao_openear.so      size= 51096 sha256=44e088f7aa93d55a21e237700b1b04d900526278f71a4582c7802928a811fa7e dynsym=139 exported=83 func=60 imported=55 needed=66 jsapi={}
+so libjsapi_youdao_openear.so         size= 22424 sha256=0ee8ca92645b69fb6699283fee9ff6756cce8b22c2e17e4804cdc177822938ea dynsym=75 exported=28 func=16 imported=46 needed=67 jsapi={'JSYoudaoOpenEarProxy': ['OnGCCollect']}
+installed: listed=316 cert=314 matched=312 mismatched=0 missing_in_installed=['libs/arm64-orange/libbusiness_youdao_openear.so', 'libs/arm64-orange/libjsapi_youdao_openear.so'] extra=['app_icon.png', 'libs/libbusiness_youdao_openear_1115050035.so', 'libs/libjsapi_youdao_openear_1115050035.so', 'manifest.json']
+installed key manifest.json  size=41294 sha256_equal=True sha256=136e52793250d51dcab9e4c09b86a68c64edc178287676aed47bc5ef60b7707d
+installed key app.js.bin     size=8650 sha256_equal=True sha256=ecc3ab05705e3beec3a47a9403d931dac99b15510b478c7a085be104835385f5
+installed key app_icon.png   size=13661 sha256_equal=True sha256=c5a6d06a3979aaa3f321a600c5a0503cf68ab57be41f5b5915906330a301a6ec
+installed key index.js.bin   size=313991 sha256_equal=True sha256=02f803ff95dcb3556a9eecbdc372cef1e1f264d8b742141ab7f47577f0aef7fe
+installed libs=['libjsapi_youdao_openear_1115050035.so', 'libbusiness_youdao_openear_1115050035.so']
+jsapi_dump=[['135664', '7df8ec8ae696d3fe06de8fa544dfaf8c2b15fbb025e7ed6c4197294b7e5e5e11']]
+process_maps=[['260', 'miniapp', '0']]
+endpoint domains=['hardware-os-server.youdao.com', 'www.w3.org/2001/10/synthesis', 'www.w3.org/2001/mstts']
+endpoint urls=['http://www.w3.org/2001/10/synthesis', 'https://www.w3.org/2001/mstts']
+endpoint falcon_uris=[]
+dashboard_paths=['/purchase/earphone/info']

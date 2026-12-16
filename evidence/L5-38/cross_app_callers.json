@@ -1,0 +1,415 @@
+{
+ "scanned": "evidence/<桶>/atom_tables.json（只读）；已扫描桶数=32",
+ "note": "只统计已存在 atom_tables 的桶；未覆盖尚无派生证据的桶。其它桶出现 appid 字面量仅作共享常量表（appid→History 名称映射）项，不代表调用；addHistory 原子在其它桶 0 命中。",
+ "url_pattern": "falcon://8080292157485624/history",
+ "url_match_count": 0,
+ "callers": [],
+ "appid_literal_buckets": 27,
+ "appid_literal_refs": [
+  {
+   "bucket": "L5-01",
+   "title": "网易云音乐",
+   "evidence": "evidence/L5-01/atom_tables.json",
+   "module": "Constant-412285aa.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-02",
+   "title": "播放器",
+   "evidence": "evidence/L5-02/atom_tables.json",
+   "module": "Constant-385afca1.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-03",
+   "title": "背单词",
+   "evidence": "evidence/L5-03/atom_tables.json",
+   "module": "Constant-384d98f1.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-04",
+   "title": "小语种翻译",
+   "evidence": "evidence/L5-04/atom_tables.json",
+   "module": "SoundButton-c6d22f70.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-05",
+   "title": "应用商店",
+   "evidence": "evidence/L5-05/atom_tables.json",
+   "module": "parentrcontrolManager-ea84c46d.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-06",
+   "title": "语文同步学",
+   "evidence": "evidence/L5-06/atom_tables.json",
+   "module": "Constant-9a00ea60.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-07",
+   "title": "视频播放器",
+   "evidence": "evidence/L5-07/atom_tables.json",
+   "module": "Constant-2d727919.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-09",
+   "title": "有道云盘",
+   "evidence": "evidence/L5-09/02_atoms.json",
+   "module": "Constant-489d8b4b.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-12",
+   "title": "学习营",
+   "evidence": "evidence/L5-12/atom_tables.json",
+   "module": "Constant-80a0ddaa.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-13",
+   "title": "全科知识点",
+   "evidence": "evidence/L5-13/atom_tables.json",
+   "module": "multidisciplinaryStudyManager-e66da0f5.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": true,
+   "has_service_proxy": true
+  },
+  {
+   "bucket": "L5-15",
+   "title": "听写",
+   "evidence": "evidence/L5-15/atom_tables.json",
+   "module": "Constant-2a9809ba.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-16",
+   "title": "查词问答",
+   "evidence": "evidence/L5-16/atom_tables.json",
+   "module": "Constant-af66c2f7.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-18",
+   "title": "AI拍照",
+   "evidence": "evidence/L5-18/atom_tables.json",
+   "module": "builtinFeature-8f22f873.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-19",
+   "title": "小P老师",
+   "evidence": "evidence/L5-19/atom_tables.json",
+   "module": "Constant-9be5de2f.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-20",
+   "title": "HiEcho",
+   "evidence": "evidence/L5-20/atom_tables.json",
+   "module": "Constant-995dda7d.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-21",
+   "title": "数学同步学",
+   "evidence": "evidence/L5-21/atom_tables.json",
+   "module": "VerticalScroller-8db4421e.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-22",
+   "title": "新课标学习",
+   "evidence": "evidence/L5-22/atom_tables.json",
+   "module": "Constant-a5d87c7e.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-23",
+   "title": "语文写作",
+   "evidence": "evidence/L5-23/atom_tables.json",
+   "module": "RequestNetwork-fb2be5f8.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-24",
+   "title": "拍照朗读",
+   "evidence": "evidence/L5-24/atom_tables.json",
+   "module": "Constant-5bf601de.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-27",
+   "title": "单词本",
+   "evidence": "evidence/L5-27/atom_tables.json",
+   "module": "wordbookManager-ce913ce5.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-28",
+   "title": "英语同步学",
+   "evidence": "evidence/L5-28/atom_tables.json",
+   "module": "Constant-84bdf75f.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-29",
+   "title": "英语写作",
+   "evidence": "evidence/L5-29/atom_tables.json",
+   "module": "History-9d5b5aa0.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-30",
+   "title": "跟读",
+   "evidence": "evidence/L5-30/atom_tables.json",
+   "module": "systemInfoManager-0a202f7a.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": true,
+   "has_service_proxy": true
+  },
+  {
+   "bucket": "L5-31",
+   "title": "下拉菜单",
+   "evidence": "evidence/L5-31/atom_tables.json",
+   "module": "indexPage-f54f401f.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": true,
+   "has_service_proxy": true
+  },
+  {
+   "bucket": "L5-33",
+   "title": "拼读",
+   "evidence": "evidence/L5-33/atom_tables.json",
+   "module": "Constant-bf9918fe.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-36",
+   "title": "验证引导",
+   "evidence": "evidence/L5-36/atom_tables.json",
+   "module": "systemInfoManager-7599e3d2.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  },
+  {
+   "bucket": "L5-37",
+   "title": "喜马拉雅少儿",
+   "evidence": "evidence/L5-37/atom_tables.json",
+   "module": "baseInfo-c286a1e8.js.bin",
+   "context": [
+    "8080232418330628",
+    "Listening",
+    "8080292157485624",
+    "History",
+    "8080272425914438"
+   ],
+   "has_sendCommand": false,
+   "has_service_proxy": false
+  }
+ ]
+}

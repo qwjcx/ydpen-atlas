@@ -1,0 +1,396 @@
+=== date/uname ===
+Wed Dec 16 00:38:06 CST 2026
+Linux <pen-host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+ 00:38:06  up   2:15,  0 users,  load average: 1.52, 1.29, 1.32
+=== /proc/asound/cards ===
+ 0 [ff800000sairk81]: ff800000_sai-rk - ff800000.sai-rk817-hifi
+                      ff800000.sai-rk817-hifi
+=== /proc/asound/pcm ===
+00-00: ff800000.sai-rk817-hifi rk817-hifi-0 : ff800000.sai-rk817-hifi rk817-hifi-0 : playback 1 : capture 1
+00-01: ff830000.pdm-rk817-hifi rk817-hifi-1 : ff830000.pdm-rk817-hifi rk817-hifi-1 : capture 1
+=== /proc/asound/devices ===
+  0: [ 0]   : control
+  1:        : sequencer
+ 16: [ 0- 0]: digital audio playback
+ 24: [ 0- 0]: digital audio capture
+ 25: [ 0- 1]: digital audio capture
+ 33:        : timer
+=== /proc/asound/version ===
+Advanced Linux Sound Architecture Driver Version k5.10.160.
+=== /proc/asound/modules ===
+cat: /proc/asound/modules: No such file or directory
+=== ls /proc/asound ===
+total 0
+dr-xr-xr-x  11 root root 0 Dec 16 00:38 .
+dr-xr-xr-x 230 root root 0 Dec 15 22:22 ..
+dr-xr-xr-x   6 root root 0 Dec 16 00:38 card0
+-r--r--r--   1 root root 0 Dec 16 00:38 cards
+-r--r--r--   1 root root 0 Dec 16 00:38 devices
+lrwxrwxrwx   1 root root 5 Dec 16 00:38 ff800000sairk81 -> card0
+-r--r--r--   1 root root 0 Dec 16 00:38 hwdep
+-r--r--r--   1 root root 0 Dec 16 00:38 pcm
+dr-xr-xr-x   6 root root 0 Dec 16 00:38 seq
+-r--r--r--   1 root root 0 Dec 16 00:38 timers
+-r--r--r--   1 root root 0 Dec 16 00:38 version
+=== ls /proc/asound/card0 ===
+total 0
+dr-xr-xr-x  6 root root 0 Dec 16 00:38 .
+dr-xr-xr-x 11 root root 0 Dec 16 00:38 ..
+-r--r--r--  1 root root 0 Dec 16 00:38 id
+dr-xr-xr-x  4 root root 0 Dec 16 00:38 pcm0c
+dr-xr-xr-x  4 root root 0 Dec 16 00:38 pcm0p
+dr-xr-xr-x  4 root root 0 Dec 16 00:38 pcm1c
+=== /proc/asound/card0/id ===
+ff800000sairk81
+=== /dev/snd ===
+total 0
+drwxr-xr-x 2 root root     160 Dec 15 22:22 .
+drwxr-xr-x 9 root root    2980 Dec 16 00:22 ..
+crw-rw---- 1 root root 116,  0 Dec 15 22:22 controlC0
+crw-rw---- 1 root root 116, 24 Dec 15 22:22 pcmC0D0c
+crw-rw---- 1 root root 116, 16 Dec 15 22:22 pcmC0D0p
+crw-rw---- 1 root root 116, 25 Dec 15 22:22 pcmC0D1c
+crw-rw---- 1 root root 116,  1 Dec 15 22:22 seq
+crw-rw---- 1 root root 116, 33 Dec 15 22:22 timer
+=== /sys/class/sound ===
+/sys/class/sound/card0 -> /sys/devices/platform/rk817-sound/sound/card0
+/sys/class/sound/controlC0 -> /sys/devices/platform/rk817-sound/sound/card0/controlC0
+/sys/class/sound/pcmC0D0c -> /sys/devices/platform/rk817-sound/sound/card0/pcmC0D0c
+/sys/class/sound/pcmC0D0p -> /sys/devices/platform/rk817-sound/sound/card0/pcmC0D0p
+/sys/class/sound/pcmC0D1c -> /sys/devices/platform/rk817-sound/sound/card0/pcmC0D1c
+/sys/class/sound/seq -> /sys/devices/virtual/sound/seq
+/sys/class/sound/timer -> /sys/devices/virtual/sound/timer
+=== platform devices (audio) ===
+ff040070.mclkout-sai0
+ff040070.mclkout-sai1
+ff040070.mclkout-sai2
+ff800000.sai
+rk817-battery
+rk817-charger
+rk817-codec
+rk817-sound
+=== platform drivers (audio) ===
+rk-multicodecs
+rk817-battery
+rk817-charger
+rk817-codec
+rockchip-sai
+=== /proc/modules audio ===
+rk_vcodec 110592 0 - Live 0xffffffc000958000
+snd_usb_audio 200704 0 - Live 0xffffffc000881000
+snd_usbmidi_lib 24576 1 snd_usb_audio, Live 0xffffffc000875000
+snd_seq_midi 16384 0 - Live 0xffffffc000699000
+snd_seq_midi_event 16384 1 snd_seq_midi, Live 0xffffffc000870000
+snd_rawmidi 28672 2 snd_usbmidi_lib,snd_seq_midi, Live 0xffffffc00085b000
+snd_hwdep 16384 1 snd_usb_audio, Live 0xffffffc000840000
+usbcore 176128 8 xhci_plat_hcd,xhci_hcd,uvcvideo,usbmon,usbhid,gspca_main,snd_usb_audio,snd_usbmidi_lib, Live 0xffffffc000806000
+=== /sys/module audio ===
+/sys/module/rk817_battery
+/sys/module/rk817_charger
+/sys/module/rk_vcodec
+/sys/module/snd
+/sys/module/snd_hwdep
+/sys/module/snd_pcm
+/sys/module/snd_rawmidi
+/sys/module/snd_seq
+/sys/module/snd_seq_midi
+/sys/module/snd_seq_midi_event
+/sys/module/snd_soc_core
+/sys/module/snd_soc_rk817
+/sys/module/snd_soc_rk817
+/sys/module/snd_timer
+/sys/module/snd_usb_audio
+/sys/module/snd_usbmidi_lib
+=== tools ===
+aplay=/usr/bin/aplay
+arecord=/usr/bin/arecord
+amixer=/usr/bin/amixer
+alsactl=/usr/sbin/alsactl
+tinymix=absent
+tinypcminfo=absent
+aplaymidi=absent
+speaker-test=absent
+=== dmesg audio ===
+=== asound.conf ===
+-rw-r--r-- 1 root root 2864 Apr 22  2026 /etc/asound.conf
+# Sync from coco v1.0
+# FIXME, RK eq_drc has been disabled now
+defaults.pcm.rate_converter "speexrate_medium"
+pcm.!default
+{
+    type asym
+    playback.pcm "speaker" 
+    capture.pcm "softvol_cap"
+}
+
+# start for speaker playback >>>
+# start for test resample >>>
+pcm.soft_resample_spk {
+    type rate
+    slave {
+        pcm "rockaa"
+        rate 48000
+    }
+    # converter "samplerate" # or converter "speexrate" higher cpu loading
+    converter "speexrate" # or converter "speexrate" lower cpu loading
+}
+# end for test resample <<<
+
+pcm.speaker {
+    type plug
+    slave.pcm "hook_speaker_ctrl"
+}
+
+pcm.spk_softvol {
+    type softvol
+    slave {
+		pcm "hw:0,0" 
+	}
+    control {
+        name "Master Playback Volume"
+        card 0
+    }
+    min_dB -46.08
+    max_dB -0.18
+    resolution 256
+}
+
+pcm.hook_speaker_ctrl {
+    type hooks
+    #slave.pcm "spk_softvol"
+    slave.pcm "soft_resample_spk"
+    hooks.0 {
+        type ctl_elems
+        hook_args [{
+            name "Playback Path"
+            preserve true
+            value "HP"
+            lock false
+        }]
+    }
+}
+
+pcm.rockaa {
+    type rockaa
+    #slave.pcm "hw:0,0"
+    slave.pcm "spk_softvol"
+#    slave.pcm "hook_speaker_ctrl"
+#    capt_ch_far 1
+    conf_play_name /usr/vqefiles/rkaudio_effect_eqdrc_48000hz_2ch.bin
+#    conf_capt_name /userdata/cfg/rockaa_conf/config_aivqe.json
+#    debug_mode 1
+#    play_in /tmp/dump_playin.pcm
+#    play_out /tmp/dump_playout.pcm
+}
+# end for speaker playback <<<
+
+# start for digital headset >>>
+pcm.dhs_mono2stereo {
+    type route
+    slave {
+        pcm "hw:1,0"
+        channels 2
+    }
+    ttable {
+        0.0 1
+        0.1 1
+    }
+}
+
+pcm.dhs_other2stereo {
+    type route
+    slave {
+        pcm "hw:1,0"
+        channels 2
+    }
+    ttable {
+        0.0 1
+        1.1 1
+    }
+}
+
+pcm.dhs_hwplug {
+    type plug
+    slave.pcm "plughw:1,0"
+}
+
+pcm.tc_digital {
+    type plug
+    slave.pcm "plughw:1,0"
+}
+
+# end for digital headset <<<
+
+# start fot soft capture >>>
+pcm.softvol_cap {
+    type plug
+    slave.pcm "hw:0,1"
+}
+
+pcm.hook_capture_ctrl {
+    type hooks
+    slave.pcm "hw:0,0"
+    #slave.pcm "refmic"
+    hooks.0 {
+        type ctl_elems
+        hook_args [{
+            name "Capture MIC Path"
+            preserve true
+            value "Main Mic"
+            lock false
+        }]
+    }
+}
+
+pcm_slave.ref_rate {
+    pcm "hw:0,0"
+    rate 48000
+}
+
+pcm.ref {
+    type plug
+    slave ref_rate
+}
+
+pcm_slave.adc_rate_plug {
+    #pcm "hw:0,0"
+    pcm "hook_capture_ctrl"
+    rate 48000
+}
+
+pcm.adc_rate {
+    type plug
+    slave adc_rate_plug
+}
+pcm.mic_and_ref {
+    type multi
+    #slaves.a.pcm "hook_capture_ctrl"
+    slaves.a.pcm "plughw:0,1"
+    slaves.a.channels 2
+    slaves.b.pcm "adc_rate"
+    slaves.b.channels 2
+    bindings.0.slave a
+    bindings.0.channel 0
+    bindings.1.slave b
+    bindings.1.channel 0
+}
+# end for soft capture <<<
+
+=== mounts asound ===
+/dev/root /etc/asound.conf erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+26 15 179:9 /etc/asound.conf.VOrange-dvt /etc/asound.conf ro,relatime - erofs /dev/root ro,user_xattr,acl,cache_strategy=readaround
+=== asound.state size ===
+-rw-r--r-- 1 root root 1157 Apr 22  2026 /etc/asound.state
+state.rockchiprk817co {
+	control.1 {
+		iface MIXER
+		name 'Playback Path'
+		value OFF
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 OFF
+			item.1 RCV
+			item.2 SPK
+			item.3 HP
+			item.4 HP_NO_MIC
+			item.5 BT
+			item.6 SPK_HP
+			item.7 RING_SPK
+			item.8 RING_HP
+			item.9 RING_HP_NO_MIC
+			item.10 RING_SPK_HP
+		}
+	}
+	control.2 {
+		iface MIXER
+		name 'Capture MIC Path'
+		value 'MIC OFF'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'MIC OFF'
+			item.1 'Main Mic'
+			item.2 'Hands Free Mic'
+			item.3 'BT Sco Mic'
+		}
+	}
+	control.3 {
+		ifa
+=== hal audio config (head) ===
+-rw-r--r-- 1 root root 27949 Apr 22  2026 /usr/configs/youdao_hal_audio_config.json
+{
+    "Mango_V0": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "analog_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'"
+    },
+    "Mango_V1": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "analog_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'"
+    },
+    "Kiwi-3326_V0": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "analog_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'"
+    },
+    "Kiwi-3326_V1": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "analog_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'"
+    },
+    "Kiwi-3566_V0": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "analog_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'"
+    },
+    "Cherry_V0": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "digital_headset_name_cmd":"aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'",
+        "analog_type_c_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'",
+        "analog_3_5_mm_headset_verify_cmd":"cat /sys/class/switch/h2w/state | awk '{if ($1>0) print \"lo\"; else print \"hi\"}'",
+        "mic_card_id":"0",
+        "mic_subdevice_id":"1",
+        "speaker_card_id":"0",
+        "speaker_subdevice_id":"0",
+        "analog_type_c_hs_card_id":"0",
+        "analog_type_c_hs_subdevice_id":"0",
+        "analog_3_5_mm_hs_card_id":"0",
+        "analog_3_5_mm_hs_subdevice_id":"0",
+        "digital_hs_card_id":"1",
+        "digital_hs_subdevice_id":"0",
+        "analog_type_c_hs_vol_ctl_numid":"5",
+        "analog_3_5_mm_hs_vol_ctl_numid":"5",
+        "speaker_vol_ctl_numid":"3",
+        "cvitek_platform_flag":"false",
+        "enable_cvitek_hpf":"false",
+        "enable_rk_aac":"false",
+        "enable_cvitek_sw_dcb":"false",
+        "enable_cvitek_eqdrc":"false",
+        "enable_awinic_alg":"false"
+    },
+    "Dictpen2.0_V4": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "analog_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'"
+    },
+    "Exam_V0": {
+        "digital_headset_verify_path":"/sys/class/sound/card1",
+        "digital_headset_name_cmd":"aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'",
+        "analog_type_c_headset_verify_cmd":"cat /sys/kernel/debug/gpio  | grep gpio-63 | awk '{print $6}'",
+        "analog_3_5_mm_headset_verify_cmd":"cat /sys/class/switch/h2w/state | awk '{if ($1>0) print \"lo\"; else print \"hi\"}'",
+        "mic_card_id":"0",
+        "mic_subdevice_id":"1",
+        "speaker_card_id":"0",
+        "speaker_subdevice_id":"0",
+        "analog_type_c_hs_card_id":"0",
+        "analog_type_c_hs_subdevice_id":"0",
+        "analog_3_5_mm_hs_card_id":"0",
+  
+=== /dev/shm sound sems ===
+head: invalid trailing option -- 
+Try 'head --help' for more information.
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.Miniapp2SoundRecordSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.Miniapp2SoundRecordSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundPlayerSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundPlayerSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundRecord2MiniappSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundRecord2MiniappSemWrite
+=== /proc/device-tree audio nodes ===

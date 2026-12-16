@@ -1,0 +1,188 @@
+{
+ "bucket": "L0-04",
+ "title": "摄像头A·扫描头",
+ "rubric": "C",
+ "snapshot": "SNAP-2026-12-15",
+ "captured_at": "2026-12-15T21:40+08:00",
+ "capture_condition": "设备运行态，Linux 5.10.160 #6 SMP aarch64，RK3562 ORANGE LP4 V10；root 只读 SSH（2222）执行 probe_camera*.sh；未写设备、未开关流、未调用 miniapp API；退出码 0。",
+ "replay_command": "Get-Content -Raw probe_cameraN.sh | ssh -i <key> -p 2222 root@<pen-ip> \"sh -s\"  (cwd=evidence/L0-04)",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+ "redaction": "无设备 SN、无完整密钥、无本机绝对路径、无厂商构建路径；out4 与 out6 已做行级过滤。 [2026-12-15 G6 fix: F_proc.txt SN->MEB0..., IP-><pen-ip>, sha 更新]",
+ "entries": [
+  {
+   "id": "E-0dc3f949be6d",
+   "sha256": "0dc3f949be6dfc93cd0fff7cca0015832b751452c524d093f494f379277412bf",
+   "path": "evidence/L0-04/EVIDENCE.md",
+   "kind": "doc",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "本桶证据说明：采集条件、复现命令、脱敏与局限"
+  },
+  {
+   "id": "E-747cf23594cf",
+   "sha256": "747cf23594cf666006b9e7eda8b237dccb068f5173d976247b909140b3da062f",
+   "path": "evidence/L0-04/out1_v4l_sysfs.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "probe_camera.sh 输出：36 个 video4linux 节点→platform/驱动/dev、i2c 设备、media 设备、工具、/proc/modules、dmesg camera 行、DT 顶层"
+  },
+  {
+   "id": "E-d2d042675ebc",
+   "sha256": "d2d042675ebcdc039c1a8b64b925b7bc7d9a0e94f38d6b5fdd0363d8bd15b76d",
+   "path": "evidence/L0-04/out2_media_dt_fd.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "probe_camera2.sh 输出：sc2356 DT 属性、v4l2-ctl --list-devices、media0-3 拓扑、CaptureFrame/rkaiq_3A_server 打开的视频节点 fd"
+  },
+  {
+   "id": "E-f77042483f8b",
+   "sha256": "f77042483f8ba3b6c2b9165cfd351f2433062c1629a2b2772102658d71013dd3",
+   "path": "evidence/L0-04/out3_dt_entities_libdir.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "probe_camera3.sh 输出：DT 字符串属性、sc2356_window_stat、platform 驱动绑定、v4l-subdev、media 实体、库目录"
+  },
+  {
+   "id": "E-67b03982de4c",
+   "sha256": "67b03982de4cc894a6a41e8cd6d3e165f119179ea085d4eeb0014c3af75e7224",
+   "path": "evidence/L0-04/out4_entities_libstrings.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "probe_camera4.sh 输出（已删除 1 行厂商构建路径）：media0/media2 实体→节点、libjsapi_export_core.so 符号/字符串、runtime PM"
+  },
+  {
+   "id": "E-82aa6fe7b835",
+   "sha256": "82aa6fe7b835b1e5102ce25d539e757a2b02a425e28b6ac4728e3ca00f93d371",
+   "path": "evidence/L0-04/out5_captureframe_sensor.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "probe_camera5.sh 输出：runCapFrame、CaptureFrame 元数据/哈希/字符串、gc05a2 DT facing 对照"
+  },
+  {
+   "id": "E-4ea7e015446a",
+   "sha256": "4ea7e015446a4db6091ff54b5c9f374b7fc0166f92c081f5ff92b74660e88913",
+   "path": "evidence/L0-04/out6_lib_strings_sanitized.txt",
+   "kind": "excerpt",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "probe_camera6.sh 的脱敏摘录：CaptureFrame 共享内存/OID 字符串，libjsapi 中 HeadCamera 相关字符串（删除 1 行厂商构建路径）"
+  },
+  {
+   "id": "E-f95166c8c987",
+   "sha256": "f95166c8c98784ed1ef75ef9fa56da010250d916707853d25ed2cf8bb8ed9c5f",
+   "path": "evidence/L0-04/out7_captureframe_libs_ipc.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "probe_camera7.sh 输出：CaptureFrame 映射的库、so 依赖字符串、IPC 线索"
+  },
+  {
+   "id": "E-20fa0ba76201",
+   "sha256": "20fa0ba76201dd4c7ec83736b2da6ba8597e9cb53fa33e9d3c6197d79767e98a",
+   "path": "evidence/L0-04/probe_camera.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 1（v4l2/i2c/media/dmesg/DT）"
+  },
+  {
+   "id": "E-46d183ecf620",
+   "sha256": "46d183ecf6203f1a3446b1ab9f600b73f059573fac160d0bdba4937527df63e9",
+   "path": "evidence/L0-04/probe_camera2.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 2（DT 属性/media 拓扑/fd）"
+  },
+  {
+   "id": "E-80b5f7133a01",
+   "sha256": "80b5f7133a01f9ee548f20e6d6409e47cbf5b2b4e7d7e1b9a90fcb7600c9487f",
+   "path": "evidence/L0-04/probe_camera3.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 3（sc2356 DT 属性/window_stat/实体/库目录）"
+  },
+  {
+   "id": "E-5acda56519ca",
+   "sha256": "5acda56519ca808a5978c8040dafb8fcc399438b178a1408a5e91d6013c76dab",
+   "path": "evidence/L0-04/probe_camera4.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 4（media 实体→节点/libjsapi 符号字符串/PM）"
+  },
+  {
+   "id": "E-6746e694a92c",
+   "sha256": "6746e694a92cdcbd7a89a6d6f4e7a1228ba4064afe7b03f3201037c90715cd2d",
+   "path": "evidence/L0-04/probe_camera5.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 5（runCapFrame/CaptureFrame/gc05a2 facing）"
+  },
+  {
+   "id": "E-8ac7c267a4a4",
+   "sha256": "8ac7c267a4a4ff4b542c0f154a7a289ce861d296a9e917e3bdc4a5103d4afef6",
+   "path": "evidence/L0-04/probe_camera6.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 6（CaptureFrame/libjsapi 共享内存字符串检索；输出见 out6）"
+  },
+  {
+   "id": "E-af9dd1f577f9",
+   "sha256": "af9dd1f577f94cf8624680139c0093a0a03cf0ddb5490041945d7d09cd0479be",
+   "path": "evidence/L0-04/probe_camera7.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 7（CaptureFrame 映射库/IPC 字符串）"
+  },
+  {
+   "id": "E-4d13f83041c0",
+   "sha256": "4d13f83041c020171cd8fd95b6a2629ea71c42fb3c5a56bac2c70e2eefc22fcf",
+   "path": "evidence/pilot/atlas_sample/C_hw.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "项目既有原料：video4linux 节点名×2、i2c 设备、dmesg camera 行、input 设备、DT 顶层；本桶未改动",
+   "owned_by_bucket": false
+  },
+  {
+   "id": "E-b47926050533",
+   "sha256": "b479260505331f5ca2a666cbb8f5b7fe259ff8150deeb15593d68d88b90581ba",
+   "path": "evidence/pilot/atlas_sample/F_proc.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "项目既有原料：ps -ef、init.d、run scripts（含 runCapFrame）、dmesg head；本桶未改动",
+   "owned_by_bucket": false
+  },
+  {
+   "id": "E-374f25a7750c",
+   "sha256": "374f25a7750cfc87548b330283d6e053f6d223a1511ff40523cfb4313be5e515",
+   "path": "report/preflight.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "P0.5 预检原始输出（时间 2026-12-15 21:23 CST）；本桶未改动",
+   "owned_by_bucket": false
+  },
+  {
+   "id": "E-2a3e7a9b23a0",
+   "sha256": "2a3e7a9b23a0a9cafde4a94efefdc23e9504ee92889cc2bd0e501db921a0e939",
+   "path": "report/preflight.md",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "P0.5 预检报告；本桶未改动",
+   "owned_by_bucket": false
+  }
+ ]
+}

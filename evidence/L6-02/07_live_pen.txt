@@ -1,0 +1,63 @@
+## 07_live_pen (read-only ssh, 2026-12-16 session; host/serial not recorded)
+
+=== mounts (relevant)
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+
+=== /userdata top-level entries (names only)
+DictPenData
+applog
+cfg
+lib
+local
+miniapp
+recovery
+rockchip-test
+shm
+syslog
+
+=== NMT-like files under /userdata (maxdepth 5)
+/userdata/local/tmp/find_nmt.sh
+/userdata/local/tmp/probe_nmt_dir.sh
+/userdata/local/tmp/read_nmt_cfg.sh
+/userdata/local/tmp/deep_nmt.sh
+
+=== NMT-like files under /userdisk (maxdepth 5)
+
+=== NMT-like files under /mnt (maxdepth 5)
+
+=== /oem/YoudaoDictPen/output/nmt files (relative path + bytes)
+llmModel/model.cfg 64
+llmModel/model.npz 273048446
+llmModel/tokenizer.txt 2029087
+transformer_c2e/bpe_exclude.voc 114
+transformer_c2e/checklist 1307
+transformer_c2e/cnen.codec.bin 1195957
+transformer_c2e/en.vocab.bin 1859622
+transformer_c2e/lang_resource/Dic/jieba.dict.utf8.bin 1617607
+transformer_c2e/lang_resource/HONORIFICS 366
+transformer_c2e/lang_resource/chnWordSegVocab 1798807
+transformer_c2e/lang_resource/default_emoji 181974
+transformer_c2e/lang_resource/default_linuxpath_suffix 44
+transformer_c2e/lang_resource/default_placeholder_url_domainName_suffix 44
+transformer_c2e/lang_resource/default_placeholder_url_prefix 32
+transformer_c2e/lang_resource/default_postfix 17
+transformer_c2e/lang_resource/default_prefix.en 263
+transformer_c2e/lang_resource/default_url_domainName_suffix 19
+transformer_c2e/lang_resource/default_url_prefix 32
+transformer_c2e/lang_resource/default_winpath_suffix 79
+transformer_c2e/lang_resource/engBiWord.dic 5876
+transformer_c2e/lang_resource/engWord.dic 28045
+transformer_c2e/model-140000-qsh64.bin 53283520
+transformer_c2e/model.cfg 341
+transformer_c2e/truecase.vocab.bin 6714
+transformer_e2c/checklist 92
+transformer_e2c/model.bin 57735936
+transformer_e2c/model.dat 1555880
+
+=== processes mapping NMT libraries
+pid=222 comm=miniapp
+  /oem/YoudaoDictPen/output/libs/libmini-nmt.so
+  /oem/YoudaoDictPen/output/libs/libqwen2translate.so
+  /oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so
+=== observed nmt model files in /userdata or /userdisk: none (only 4 prior probe scripts under /userdata/local/tmp)

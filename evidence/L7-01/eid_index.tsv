@@ -1,0 +1,82 @@
+bucket	eid	file	description
+L1-04	E-54b02927eb7d	evidence/L1-04/sources/rootfs/etc/hosts	rootfs.tar 抽出的运行态副本：etc/hosts
+L3-04	E-9300e8f51f9c	strings_ver_ytts.txt	版本/错误/标识关键词字符串摘录（ytts，已脱敏）
+L3-06	E-9bdc221e53e9	out6_key_strings.txt	69 个 ELF 的音频关键字符串摘录（每文件≤160 条，已脱敏）
+L3-08	E-e997aa566a24	out/dict_path_strings.txt	业务库 dict/opencc/path 字符串（脱敏）
+L3-08	E-fd4f8f71beba	out/dict_path_strings2.txt	business_core/base_core 可读字符串（脱敏）
+L5-01	E-866703600541	stats.json	本桶计数汇总
+L5-01	E-e7da5fe98fac	so_endpoints.json	libbusiness/libjsapi 字符串提取：URL、/music/yun API 路径、websocket 串、协议键（已去构建路径）
+L5-02	E-240bbdaea3f1	so_strings_filtered.txt	两个 .so 中 mediaplayer/subtitle/AI/精讲/字幕/resume 等关键词字符串摘录
+L5-02	E-350a455b8031	so_strings_scan.txt	两个 .so 的 URL/路径扫描（已脱敏构建路径）：2 个域名、9 个 /cloud 或 /database 路径
+L5-03	E-a899182b96c8	so_strings_evidence.txt	.so 端点/DB schema/路径/标志位/凭据形态（已脱敏）
+L5-04	E-220901704b5d	atom_tables.json	17 个 js.bin 的 QuickJS atom 表（8176 atom / 1191 宽 atom）
+L5-04	E-4fd28037a58a	so_strings_scan.txt	两个 .so 的 ASCII 字符串扫描：URL/域名/API 路径/模型名
+L5-04	E-8ee622ef4e0b	endpoint_ctx.txt	端点/数据库字符串在 .so 中的字节上下文（构建路径已脱敏）
+L5-04	E-9c728d838327	so_kw_scan.txt	libbusiness_translator.so 关键词字符串命中计数（sign/salt/token/nmt 等）
+L5-04	E-d45bb0d07a2e	js_report.txt	UI 词条/图片/vue/导航/URL atom 扫描汇总输出
+L5-05	E-20cce7fd9a28	README.md	证据说明、方法、复现命令、关键结论、脱敏与限制
+L5-05	E-95b1fbfaffa0	endpoints.json	端点字符串→capstone xref 函数结构化表（14 串/32 引用）
+L5-05	E-b5688349bb1e	endpoints_xref.txt	服务器端 capstone ADRP+ADD xref 原始输出
+L5-05	E-c878871ba834	so_strings_filtered.txt	两个 .so 的关键词过滤字符串（去 _Z 符号、构建路径）
+L5-06	E-148f9d56d623	README.md	方法、复现命令、关键结论、脱敏与限制
+L5-06	E-e58511d4a240	atom_tables.json	88 个 js.bin 的 QuickJS atom 表（20,335 atom；宽字符 393 条/去重 272 条；脱敏钩子 0 命中）
+L5-06	E-f4a2b091630d	so_strings_filtered.txt	两个 .so 的域名（4）/SQL（38）/路径/文件名摘录（已去构建路径）
+L5-10	E-cfa08922ca5c	04_strings.json	脱敏字符串分类：4 个 API 主机 + ASR 参数名 + 日志模板；构建路径替换、凭据值不落盘
+L5-11	E-2b2bbcff2808	so_literals.txt	精选字面量：URL、API、DDL、日志、字段名（已脱敏）
+L5-11	E-71ae8dfbc154	so_strings.json	两个 .so 可读 ASCII 串（已剔除构建路径与 3 条 key= 值）
+L5-11	E-b0aa10d29d3b	app_stats.json	本桶计数汇总（数字口径来源）
+L5-12	E-4c4107085a00	so_endpoints.json	两个 .so 的可读串提取：URL、39 条 /studygroup API、47 张表、注册串、init 导出、签名符号名
+L5-13	E-14c9f2e1291b	README.md	方法、复现命令、关键结论、脱敏与限制
+L5-13	E-3d0357708da2	device_probe.txt	设备只读探针输出（安装树/哈希/数据目录/db schema/进程 maps；主机名已掩码）
+L5-13	E-60fece3679a1	so_strings_filtered.txt	两个 .so 的 URL/SQL/路径(构建路径已掩码)/中文串摘录
+L5-13	E-74b798c529b4	endpoints_so.json	两个 .so 的 URL 字符串表（各 4/2 条，含 W3C 命名空间）
+L5-15	E-1c95879081c1	so_strings.json	.so 可打印字符串摘要：URL/路径/SQL/模块初始化/JSAPI 串（已脱敏）
+L5-15	E-eef815190004	so_strings.txt	.so 字符串摘要的可读文本（已脱敏）
+L5-16	E-ad51043f8c4b	atom_tables.json	12 个 js.bin 的 QuickJS atom 表（3499 atom，45 宽字符）
+L5-17	E-88965069ac97	so_strings_evidence.txt	.rodata 脱敏摘录：3 端点+2 主机+1 CDN、5 USE_* 开关、5 表 SQL、路径、错误串；凭据形态串只记长度/字符集
+L5-18	E-77eb35ebc63c	so_endpoints.json	域名/URL/API 路径/协议参数键/JS 侧路径字面量
+L5-18	E-85bb5ed9c7c7	so_strings.txt	两个 .so 的可读字符串（关键词过滤；构建路径行已剔除；keyid 值已掩码）
+L5-18	E-c49437524a84	so_strings.py	.so 字符串/端点抽取脚本
+L5-19	E-3356e6bfcb42	README.md	方法、复现命令、关键结论、脱敏与限制
+L5-19	E-5dae35cd5b18	atom_tables.json	168 个 js.bin 的 QuickJS atom 表（34,610 atom；宽 1,194 条/去重 1,049；凭据 atom 已掩码）
+L5-19	E-6024ba2b2242	so_strings_probe.json	两个 .so 的 URL、绝对路径与协议关键词字符串（已过滤构建路径）
+L5-19	E-64d2b743e7ea	so_strings_filtered.txt	两个 .so 的 URL/SQL/路径/文件名/模块桥提示（已去构建路径）
+L5-20	E-435a55d2cf53	so_strings_probe.json	两个 .so 的 URL、绝对路径与协议关键词字符串（已过滤构建路径）
+L5-20	E-473630410b24	srv_so_ctx_probe.py	服务器端端点/URL 邻近字符串采集脚本
+L5-20	E-4d3c314ec5d8	atom_tables.json	57 个 js.bin 的 QuickJS atom 表（13,678 atom；宽 220 条/去重 121；凭据模式已掩码）
+L5-20	E-5555726dee81	so_strings_filtered.txt	两个 .so 的 URL/SQL/路径/文件名/模块桥提示（构建路径行已去除）
+L5-20	E-bb4c5145ba4a	README.md	方法、复现命令、关键结论、脱敏与限制
+L5-20	E-bbb62a96a2c7	so_strings_all_libjsapi_hiecho.txt	libjsapi 可读字符串（去 mangled；凭据已掩码）
+L5-20	E-d3842428de9f	so_strings_all_libbusiness_hiecho.txt	libbusiness 可读字符串（去 mangled；构建路径行已去除；凭据已掩码）
+L5-20	E-e6c9bd1cfda5	so_path_context.json	端点/URL 邻近 ±700B 字符串上下文（凭据已掩码）
+L5-21	E-3e3de8cc3113	atom_urls.json	atom 中的 URL / falcon 协议串（含跨应用 video-service）
+L5-21	E-7cf09723b444	so_strings_filtered.txt	精选 .rodata 字符串（端点、API 路径、参数名、错误串）；构建路径与高熵/凭据候选已剔除
+L5-21	E-7e22b429d58e	atom_tables.json	13 个 *.js.bin 的 QuickJS 原子表（3,392 atom，宽字符 51 条/去重 48）
+L5-22	E-1e05f0db7a77	so_endpoints.json	端点/路径抽取：prod/test 域名、20 条 front/* 路径、用户态存储路径、JS 侧路径
+L5-22	E-57cc0d75f8ce	so_strings.py	原生库可读串与端点抽取脚本（argv: 解包目录）
+L5-22	E-5f7f56dd0ddb	so_strings.txt	.so 可读串摘录（剔除构建路径行；keyid 值掩码）
+L5-22	E-7b048d72a3d7	atom_tables.json	115 个 js.bin 的 QuickJS atom 表（27,736 atom；24+ hex 与 20+ 混合字母数字已掩码）
+L5-23	E-4a582c3d6c70	elf_summary.json	两个 .so 的 ELF 元数据、NEEDED、dynsym 计数、URL/路径/桥提示与导入名
+L5-23	E-d6ccb01c717a	atom_tables.json	30 个 js.bin 的 QuickJS atom 表（7,792 atom；UTF-16 宽 atom 171/去重 104；凭据样式置 [REDACTED-CRED]）
+L5-23	E-e11286a89aef	so_strings_libbusiness_chinese_article.txt	libbusiness 字符串筛选：5 host、8 端点、错误/字段关键词（凭据与构建路径已去）
+L5-23	E-f53d414b1c71	README.md	方法、复现命令、产物表、关键结论、限制与脱敏说明
+L5-24	E-2b55b3fec395	README.md	证据说明、方法、复现命令、关键结论、限制
+L5-24	E-2fb87784dd35	so_strings_filtered.txt	两个 .so 中与 photograph/tts/jsapi/url 相关字符串（已去构建路径）
+L5-24	E-e46e1587c635	so_strings_scan.txt	strings_scan.py 对两个 .so 的域名/URL/疑似凭据（已掩码）输出
+L5-25	E-277729af5f85	README.md	证据包说明：来源、文件索引、复现步骤、方法口径、脱敏与限制
+L5-25	E-3b5e5bfb708b	amr_analysis.json	8001736586947101.amr 只读解剖：ZIP/manifest/cert/5 个 js.bin 的 atom 表与宽 atom/依赖图/页面/304 图片引用对账/资产/关键词/端点/脱敏计数
+L5-25	E-43ffda260a30	summary.json	静态解剖汇总：manifest/cert/js/依赖图/图片/资产/ELF 摘要/设备对比/关键词计数
+L5-25	E-748ddad8da49	audit.txt	关键数字对账文本：哈希、ZIP、cert、js.bin、.so、设备安装对比
+L5-25	E-f17008f9836d	sensitive_scan.txt	敏感字面量扫描计数：疑似凭据 1 条已 [REDACTED]、IPv4/email/私钥/长 hex atom 均 0
+L5-27	E-09d672efffff	stats.json	汇总计数（文件/字节/atom/宽字符/依赖边/页面/JSAPI/端点/服务命令与事件/调用方）
+L5-27	E-26fa4a80888b	analyze.js	静态解剖主脚本（可复算 atom 表/depgraph/pages/hooks/jsapi/cross-app/endpoints/ELF 摘要/stats）
+L5-27	E-2d142271a174	endpoints.json	JS atom URL（仅 Vue 文案）与 .so URL / 协议片段
+L5-27	E-61b1e9f0f192	README.md	方法、复现命令、关键结论、脱敏与限制
+L5-27	E-c45d866c98d0	so_strings_filtered.txt	两个 amr .so 的脱敏非 mangled 字符串摘录（端点/SQL/路径/同步日志/PDF 导出/JSAPI 日志）
+L5-28	E-2e6d50ea8d07	README.md	证据包说明与复现步骤
+L5-28	E-7ff1057ddc7e	so_endpoints.json	.so 与 JS 的域名/URL/API 路径/参数与 SQL 表名
+L5-28	E-9380ca9edcc0	so_strings.txt	两个 .so 的关键词过滤可读串（构建路径行已剔除）
+L5-28	E-fae9b72b6d09	atom_tables.json	113 个 js.bin 的 QuickJS atom 表（24532 atom，宽 617；已脱敏）
+L5-29	E-ef34f539bd40	so_endpoints.json	端点主机/路径、参数键、字段名（key=***/keyid=***）
+L6-04	E-f50f6a9d28a7	evidence/L6-04/07_ytts_strings.txt	libytts.so 配置键/模型名/rknn API/端点字符串（构建路径已去除）
+L7-02	E-6ff709587147	evidence/L7-02/notes.md	证据说明：方法、命令、置信度、脱敏规则、未能复核项。

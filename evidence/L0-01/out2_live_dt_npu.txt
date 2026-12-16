@@ -1,0 +1,327 @@
+===== dt_node_props =====
+---- gpu@ff320000
+  #cooling-cells:    
+  clock-names: clk_mali clk_gpu clk_gpu_brg aclk_gpu 
+  clocks:                   k      i
+  compatible: arm,mali-bifrost 
+  downdifferential:    
+  dynamic-power-coefficient:   4
+  interrupt-names: GPU MMU JOB 
+  interrupts:        K          M          L   
+  mali-supply:    
+  name: gpu 
+  operating-points-v2:    l
+  phandle:    >
+  power-domains:    @   
+  reg:     2        @ 
+  status: disabled 
+  upthreshold:    (
+---- npu@ff300000
+  assigned-clock-rates: #F 
+  assigned-clocks:       
+  clock-names: scmi_clk aclk hclk 
+  clocks:                   o
+  compatible: rockchip,rk3562-rknpu 
+  interrupts:        w   
+  iommus:    h
+  name: npu 
+  operating-points-v2:    g
+  power-domains:    @   
+  reg:     0         
+  reset-names: srst_a srst_h 
+  resets:       d      e
+  rknpu-supply:    
+  status: okay 
+---- rga@ff440000
+  clock-names: aclk_rga2 hclk_rga2 clk_rga2 
+  clocks:      B     C     D
+  compatible: rockchip,rga2_core0 
+  interrupt-names: rga2_irq 
+  interrupts:        ~   
+  iommus:    y
+  name: rga 
+  power-domains:    @   
+  reg:     D         
+  status: okay 
+---- rkvdec@ff340100
+  assigned-clock-rates: ={ 
+  assigned-clocks:      J     H
+  clock-names: aclk_vcodec hclk_vcodec clk_hevc_cabac 
+  clocks:      J     K     H
+  compatible: rockchip,rkv-decoder-rk3562 rockchip,rkv-decoder-v2 
+  interrupt-names: irq_dec 
+  interrupts:        z   
+  iommus:    p
+  name: rkvdec 
+  power-domains:    @   
+  reg:     4            4         
+  reg-names: regs link 
+  reset-names: video_a video_h video_hevc_cabac 
+  resets:                   
+  rockchip,normal-rates: =    { 
+  rockchip,resetgroup-node:     
+  rockchip,srv:    q
+  rockchip,task-capacity:    
+  rockchip,taskqueue-node:     
+  status: okay 
+---- jpegd@ff450000
+  clock-names: aclk_vcodec hclk_vcodec 
+  clocks:      E     F
+  compatible: rockchip,rkv-jpeg-decoder-v1 
+  interrupts:        y   
+  iommus:    z
+  name: jpegd 
+  power-domains:    @   
+  reg:     E         
+  reset-names: video_a video_h 
+  resets:             
+  rockchip,disable-auto-freq: 
+  rockchip,resetgroup-node:    
+  rockchip,srv:    q
+  rockchip,taskqueue-node:    
+  status: okay 
+---- vop@ff400000
+  assigned-clock-parents:       
+  assigned-clocks:      h
+  clock-names: aclk_vop hclk_vop dclk_vp0 
+  clocks:      f     g     h
+  compatible: rockchip,rk3562-vop 
+  interrupts:           
+  iommus:    t
+  name: vop 
+  power-domains:    @   
+  reg:     @              @P        
+  reg-names: regs gamma_lut 
+  reset-names: axi ahb dclk_vp0 
+  resets:                   
+  rockchip,grf:    u
+  status: okay 
+---- dsi@ffb10000
+  #address-cells:    
+  #size-cells:     
+  clock-names: pclk 
+  clocks:       N
+  compatible: rockchip,rk3562-mipi-dsi 
+  interrupts:           
+  name: dsi 
+  phy-names: dphy 
+  phys:    D
+  reg:              
+  reset-names: apb 
+  resets:      
+  rockchip,grf:    
+  rockchip,lane-rate:   
+  status: okay 
+---- isp@ff3f0000
+  clock-names: aclk_isp hclk_isp clk_isp_core 
+  clocks:      T     U     V
+  compatible: rockchip,rk3562-rkisp 
+  interrupt-names: mipi_irq mi_irq isp_irq 
+  interrupts:        X          Y          Z   
+  iommus:    s
+  memory-region:    2
+  name: isp 
+  phandle:    9
+  power-domains:    @   
+  reg:     ?         
+  status: okay 
+---- rkcif@ff3e0000
+  clock-names: aclk_cif hclk_cif dclk_cif csirx0_data csirx1_data csirx2_data csirx3_data 
+  clocks:      W     X     Y     Z     [     \     ]
+  compatible: rockchip,rk3562-cif 
+  interrupt-names: cif-intr 
+  interrupts:        c   
+  iommus:    1
+  memory-region:    2
+  name: rkcif 
+  phandle:    0
+  power-domains:    @   
+  reg:     >         
+  reg-names: cif_regs 
+  reset-names: rst_cif_a rst_cif_h rst_cif_d rst_cif_i0 rst_cif_i1 rst_cif_i2 rst_cif_i3 
+  resets:                                           
+  rockchip,grf:    
+  status: okay 
+---- dmc
+  #cooling-cells:    
+  auto-freq-en:     
+  auto-min-freq:  
+  center-supply:    #
+  clock-names: dmc_clk 
+  clocks:       
+  compatible: rockchip,rk3562-dmc 
+  devfreq-events:    !
+  downdifferential:    
+  interrupt-names: complete 
+  interrupts:        v   
+  name: dmc 
+  operating-points-v2:    "
+  status: okay 
+  system-status-level:                                       @                 
+  upthreshold:    (
+---- dfi@ff4c0000
+  compatible: rockchip,rk3562-dfi 
+  name: dfi 
+  phandle:    !
+  reg:     L         
+  rockchip,pmugrf:    {
+  status: okay 
+---- otp@ff930000
+  #address-cells:    
+  #size-cells:    
+  clock-names: usr sbpi apb arb phy 
+  clocks:                               
+  compatible: rockchip,rk3562-otp 
+  name: otp 
+  reg:             @ 
+  reset-names: usr sbpi apb arb phy 
+  resets:                          
+---- clock-controller@ff100000
+  #clock-cells:    
+  #reset-cells:    
+  assigned-clock-rates: Fq ; 
+  assigned-clocks:             
+  compatible: rockchip,rk3562-cru 
+  name: clock-controller 
+  phandle:    
+  reg:              
+  rockchip,grf:    
+---- power-management@ff258000
+  compatible: rockchip,rk3562-pmu syscon simple-mfd 
+  name: power-management 
+  reg:     %        
+---- interrupt-controller@fe901000
+  #address-cells:     
+  #interrupt-cells:    
+  compatible: arm,gic-400 
+  interrupt-controller: 
+  interrupts:         
+  name: interrupt-controller 
+  phandle:    
+  reg:                               @             `         
+---- bus-soc
+  compatible: rockchip,rk3562-bus 
+  name: bus-soc 
+  rockchip,busfreq-policy: smc 
+  rockchip,soc-bus-table:         <binary blob, elided>
+===== dt_aliases =====
+csi2dphy0: /csi2-dphy0 
+csi2dphy3: /csi2-dphy3 
+gpio0: /pinctrl/gpio@ff260000 
+gpio1: /pinctrl/gpio@ff620000 
+gpio2: /pinctrl/gpio@ff630000 
+gpio3: /pinctrl/gpio@ffac0000 
+gpio4: /pinctrl/gpio@ffad0000 
+i2c0: /i2c@ff200000 
+i2c1: /i2c@ffa00000 
+i2c2: /i2c@ffa10000 
+i2c3: /i2c@ffa20000 
+i2c4: /i2c@ffa30000 
+i2c5: /i2c@ffa40000 
+mmc0: /mmc@ff870000 
+mmc1: /mmc@ff890000 
+name: aliases 
+rkcif_mipi_lvds0: /rkcif-mipi-lvds 
+rkcif_mipi_lvds2: /rkcif-mipi-lvds2 
+serial0: /serial@ff210000 
+serial1: /serial@ff670000 
+spi0: /spi@ff220000 
+===== dt_memory =====
+memory reg hex:  00 00 00 00 00 00 00 00 00 00 00 00 40 00 00 00 
+---- reserved-memory
+#address-cells
+#size-cells
+atf-shm@0
+drm-cubic-lut@00000000
+drm-logo@00000000
+isp@9000000
+name
+ramoops@110000
+ranges
+atf-shm@0: reghex= 00 00 00 00 00 00 00 00 00 00 00 00 00 11 00 00  no-map=yes reusable=no
+drm-cubic-lut@00000000: reghex= 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  no-map=no reusable=no
+drm-logo@00000000: reghex= 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  no-map=no reusable=no
+isp@9000000: reghex= 00 00 00 00 09 00 00 00 00 00 00 00 07 00 00 00  no-map=no reusable=yes
+ramoops@110000: reghex= 00 00 00 00 00 11 00 00 00 00 00 00 00 0e 00 00  no-map=no reusable=no
+===== dt_opp_tables =====
+---- cpu0-opp-table
+  opp-1008000000: opp-hz-raw=000000003c14dc00 microvolt-raw=000cf850000cf85000118c30
+  opp-1200000000: opp-hz-raw=0000000047868c00 microvolt-raw=000e1d48000e1d4800118c30
+  opp-1416000000: opp-hz-raw=0000000054667200 microvolt-raw=000f4240000f424000118c30
+  opp-408000000: opp-hz-raw=0000000018519600 microvolt-raw=000c96a8000c96a800118c30
+  opp-600000000: opp-hz-raw=0000000023c34600 microvolt-raw=000c96a8000c96a800118c30
+  opp-816000000: opp-hz-raw=0000000030a32c00 microvolt-raw=000c96a8000c96a800118c30
+---- gpu-opp-table
+  opp-300000000: opp-hz-raw=0000000011e1a300 microvolt-raw=000c96a8000c96a8000f4240
+  opp-400000000: opp-hz-raw=0000000017d78400 microvolt-raw=000c96a8000c96a8000f4240
+  opp-500000000: opp-hz-raw=000000001dcd6500 microvolt-raw=000c96a8000c96a8000f4240
+  opp-600000000: opp-hz-raw=0000000023c34600 microvolt-raw=000c96a8000c96a8000f4240
+  opp-700000000: opp-hz-raw=0000000029b92700 microvolt-raw=000dbba0000dbba0000f4240
+---- npu-opp-table
+  opp-300000000: opp-hz-raw=0000000011e1a300 microvolt-raw=000c96a8000c96a8000f4240
+  opp-400000000: opp-hz-raw=0000000017d78400 microvolt-raw=000c96a8000c96a8000f4240
+  opp-500000000: opp-hz-raw=000000001dcd6500 microvolt-raw=000c96a8000c96a8000f4240
+  opp-600000000: opp-hz-raw=0000000023c34600 microvolt-raw=000d59f8000d59f8000f4240
+  opp-700000000: opp-hz-raw=0000000029b92700 microvolt-raw=000e1d48000e1d48000f4240
+  opp-800000000: opp-hz-raw=000000002faf0800 microvolt-raw=000ee098000ee098000f4240
+---- dmc-opp-table
+  opp-1560000000: opp-hz-raw=000000005cfbb600 microvolt-raw=000dbba0000dbba0000e7ef0
+===== rknpu_debugfs =====
+delayms: 6000 
+freq: 300000000 
+load: NPU load:  0% 
+power: on 
+reset: on 
+version: RKNPU driver: v0.9.1 
+volt: 825000 
+===== dri =====
+card0: dev=226:0 device=display-subsystem
+card0-DSI-1: dev= device=card0
+card0-Writeback-1: dev= device=card0
+card1: dev=226:1 device=ff300000.npu
+renderD128: dev=226:128 device=display-subsystem
+renderD129: dev=226:129 device=ff300000.npu
+===== platform_key =====
+ff100000.clock-controller absent
+ff258000.power-management present driver=
+ff300000.npu present driver=RKNPU
+ff300000.npu/drm present driver=
+ff320000.gpu absent
+ff340100.rkvdec present driver=mpp_rkvdec2
+ff3e0000.rkcif present driver=rkcifhw
+ff3f0000.isp present driver=rkisp_hw
+ff400000.vop present driver=rockchip-vop2
+ff440000.rga present driver=rga2
+ff450000.jpegd present driver=mpp_jpgdec
+ff210000.serial absent
+===== gpu_node =====
+gpu compatible: arm,mali-bifrost 
+gpu status: disabled 
+===== iommus =====
+ff30a000.iommu
+ff340800.iommu
+ff407e00.iommu
+ff440f00.iommu
+ff450480.iommu
+===== dmesg_soc_lines =====
+[ 5529.766557] RKNPU ff300000.npu: RKNPU: set rknpu freq: 800000000, volt: 900000
+[ 5529.779984] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+[ 5561.922755] RKNPU: allocate iova start: 0x00000000f4270000, size: 401408
+[ 5561.923012] RKNPU: allocate size: 200704 with cache size: 200704
+[ 5565.127092] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_disable] Crtc atomic disable vp0
+[ 5565.204195] RKNPU ff300000.npu: RKNPU: set rknpu freq: 300000000, volt: 825000
+[ 7153.614620] RKNPU ff300000.npu: RKNPU: set rknpu freq: 800000000, volt: 900000
+[ 7153.629177] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+[ 7164.036986] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_disable] Crtc atomic disable vp0
+[ 7164.113423] RKNPU ff300000.npu: RKNPU: set rknpu freq: 300000000, volt: 825000
+===== thermal_trips =====
+trip_point_0_hyst: type= temp=
+trip_point_0_temp: type= temp=
+trip_point_0_type: type= temp=
+trip_point_1_hyst: type= temp=
+trip_point_1_temp: type= temp=
+trip_point_1_type: type= temp=
+trip_point_2_hyst: type= temp=
+trip_point_2_temp: type= temp=
+trip_point_2_type: type= temp=
+===== end =====

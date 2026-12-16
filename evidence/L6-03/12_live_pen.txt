@@ -1,0 +1,144 @@
+=== kernel release ===
+5.10.160
+=== mounts (oem/userdata/userdisk) ===
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+=== /oem/YoudaoDictPen/output/asr ===
+total 71452
+drwxr-xr-x  3 root root      229 Apr 22  2026 .
+drwxr-xr-x 10 root root      276 Apr 22  2026 ..
+-rw-r--r--  1 root root 23562001 Apr 22  2026 cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+-rw-r--r--  1 root root  2371161 Apr 22  2026 cnn.onnx
+drwxr-xr-x  2 root root       73 Apr 22  2026 cnnblock
+-rw-r--r--  1 root root     2302 Apr 22  2026 conf.json
+-rw-r--r--  1 root root 47084051 Apr 22  2026 model-weight.npz
+-rw-r--r--  1 root root   125831 Apr 22  2026 words.txt
+=== cnnblock ===
+total 2328
+drwxr-xr-x 2 root root      73 Apr 22  2026 .
+drwxr-xr-x 3 root root     229 Apr 22  2026 ..
+-rw-r--r-- 1 root root 2370568 Apr 22  2026 model.model
+-rw-r--r-- 1 root root     401 Apr 22  2026 model.param
+=== configs/speechasr ===
+total 12
+drwxr-xr-x 2 root root  53 Apr 22  2026 .
+drwxr-xr-x 5 root root 303 Apr 22  2026 ..
+-rw-r--r-- 1 root root  79 Apr 22  2026 speechasr.json
+=== md5 of asr/ files ===
+56f1d5b29aae116946dfe7d3cfb70449  cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+518d2ce9cadd272051873e7ed0610240  cnn.onnx
+b3cdb19568f0e9fe9f0a37312f65142c  conf.json
+01927d2d7649635a95fce68cc197c83e  model-weight.npz
+cc4a1c0e4197806f4a74edb9d3d65594  words.txt
+52a4f2f9e1ef81287024803a00beccbe  cnnblock/model.model
+7dded648b39066a0c2d79c9bdf66deb4  cnnblock/model.param
+=== SoundRecord process / maps ===
+pid=780
+7f939d0000-7f949d4000 r-xp 00000000 b3:09 9624960                        /oem/YoudaoDictPen/output/libs/libyasr2.so
+7f949d4000-7f949e4000 ---p 01004000 b3:09 9624960                        /oem/YoudaoDictPen/output/libs/libyasr2.so
+7f949e4000-7f94a7c000 r--p 01004000 b3:09 9624960                        /oem/YoudaoDictPen/output/libs/libyasr2.so
+7f94a7c000-7f94aa4000 rw-p 0109c000 b3:09 9624960                        /oem/YoudaoDictPen/output/libs/libyasr2.so
+Name:	main
+VmSize:	 1808828 kB
+VmRSS:	   76616 kB
+=== /userdata top ===
+total 16
+drwxr-xr-x 12 root root 1024 Dec 15 10:13 .
+drwxr-xr-x 24 root root  663 Apr 22  2026 ..
+-rw-r--r--  1 root root   14 Dec 15 22:22 .activation
+-rw-r--r--  1 root root    0 Nov 26 13:36 .disable_app_whitelist_clean
+drwxr-xr-x  5 root root 1024 Dec 15 22:22 DictPenData
+drwxr-xr-x  2 root root 1024 Dec 16 02:07 applog
+drwxr-xr-x  2 root root 1024 Dec 16 02:07 cfg
+drwx------  3 root root 1024 Nov 27 19:34 lib
+drwxrwxr-x  3 root root 1024 Dec 15 10:05 local
+drwxr-xr-x  4 root root 1024 Nov 18  2024 miniapp
+drwxr-xr-x  2 root root 1024 Nov 27 19:33 recovery
+drwxr-xr-x  2 root root 1024 Dec 15 10:13 rockchip-test
+drwxr-xr-x  2 root root 1024 Nov 27 19:33 shm
+drwxr-xr-x  2 root root 1024 Dec 16 05:18 syslog
+=== /userdisk top (names only) ===
+8001788800000010.amr
+Favorite
+IMG_20261011_212510_014_CHATY.amr
+Music
+a.tar
+antishutdown.enabled
+antishutdown.log
+antishutdown.sh
+antishutdown_off.sh
+applog.tar.gz
+apps.txt
+atlas_sample
+atlas_sample.tar
+check_fb.sh
+corefile
+database
+deploy_boot.sh
+deploy_node_proxy.sh
+dump_jsapi.sh
+dump_manifest.sh
+engine_tree.txt
+factory_and_clear.log
+find_main_pkg.sh
+fw_dump
+hello.sh
+hist_cap.log
+home_key_router
+install_antishutdown.sh
+install_config_app.sh
+jsapi_dump
+list_apps.sh
+list_manifests.sh
+list_oem_pkgs.sh
+list_pkgs.sh
+littlep_all.tar.gz
+lost+found
+m1_snapshot.sh
+manifests.txt
+miniapp
+mitm
+=== installed pkg count ===
+38
+=== asr-named files under userdata + installed pkg (maxdepth 6) ===
+/userdata/local/tmp/find_asr.sh
+/userdata/local/tmp/deep_asr.sh
+=== installed pkg model-like files >100k ===
+=== SoundRecord.log loader counts ===
+-rw-r--r-- 1 root root 46962 Dec 15 23:55 /userdata/applog/SoundRecord.log
+Start LoadConf : 1
+End LoadConf : 1
+Start InitASREngine : 1
+End InitASREngine : 1
+InitASR time_use : 1
+WenetEncoderBlock InitSubsamplingModel : 1
+WenetDecoderBlock InitSubsamplingModel : 1
+LoadNcnnParam : 1
+LoadNcnnModel : 1
+Loading ngram language model : 1
+wenet input finished : 5
+ASRStart : 2
+ASREnd : 10
+empty file path : 2
+=== loader lifecycle lines (bounded; no utterance text) ===
+97:[INFO] 2026-12-15 14:46:05 Start LoadConf. /oem/YoudaoDictPen/output/asr/
+98:[INFO] 2026-12-15 14:46:05 End LoadConf.
+99:[INFO] 2026-12-15 14:46:05 End InitMem.
+100:[INFO] 2026-12-15 14:46:05 Start InitASREngine.
+101:[INFO] transformer-model-stats={model-type=t2t, num-encoder-layers=12, num-decoder-layers=2, num-heads=0, attention-type=dot_product}
+104:[INFO] success load model
+105:[INFO] 2026-12-15 14:46:06 WenetEncoderBlock InitSubsamplingModel /oem/YoudaoDictPen/output/asr/cnnblock
+106:[INFO] 2026-12-15 14:46:06 LoadNcnnParam: load /oem/YoudaoDictPen/output/asr/cnnblock/model.param
+107:[INFO] 2026-12-15 14:46:06 load_ncnn_param.status = 0
+108:[INFO] 2026-12-15 14:46:06 LoadNcnnModel: load /oem/YoudaoDictPen/output/asr/cnnblock/model.model
+109:[INFO] 2026-12-15 14:46:06 load_ncnn_model.status = 0
+111:[INFO] 2026-12-15 14:46:06 WenetDecoderBlock InitSubsamplingModel /oem/YoudaoDictPen/output/asr/
+113:[FATL] 2026-12-15 14:46:06 empty file path
+114:[FATL] 2026-12-15 14:46:06 empty file path
+115:[INFO] 2026-12-15 14:46:06 SearchType::kPrefixBeamSearch
+116:[INFO] 2026-12-15 14:46:06 Loading ngram language model from /oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+117:[INFO] 2026-12-15 14:46:06 start decode_thread_func
+118:[INFO] 2026-12-15 14:46:06 decode_ready=false
+119:[INFO] 2026-12-15 14:46:06 accept_sample_ready=false
+120:[INFO] 2026-12-15 14:46:06 End InitASREngine.
+121:[INFO] 2026-12-15 14:46:06 InitASR time_use = 1425

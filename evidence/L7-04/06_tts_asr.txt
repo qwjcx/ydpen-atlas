@@ -1,0 +1,587 @@
+# L7-04 evidence - TTS and ASR protocol strings (WS/HTTP/handshake/payload fields)
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== ddal_business YStreamTTS / message fields ==
+[ddal_business] 0x187c72 | YStreamTTS
+[ddal_business] 0x187c7d | trySendText
+[ddal_business] 0x187c89 |  sendTextMessage === startTextMsg: 
+[ddal_business] 0x187cad | onConnected
+[ddal_business] 0x187cb9 | getNextData
+[ddal_business] 0x187cc5 | wss://speech-stream-tts.inner.youdao.com/stream_tts
+[ddal_business] 0x187cf9 | wss://openapi.youdao.com/stream_tts/stream_tts
+[ddal_business] 0x187d28 | connectServer
+[ddal_business] 0x187d36 | it's good weather today.
+[ddal_business] 0x187d4f | %s=%s
+[ddal_business] 0x187d55 | STREAM_TTS
+[ddal_business] 0x187d60 | %s?%s
+[ddal_business] 0x187d66 | onError
+[ddal_business] 0x187d6e | onDisconnected
+[ddal_business] 0x187d81 | requestId
+[ddal_business] 0x187d8b | messageId
+[ddal_business] 0x187d95 | sessionId
+[ddal_business] 0x187d9f | extraInfo
+[ddal_business] 0x187da9 | voice
+[ddal_business] 0x187daf | onTextMessageReceived
+[ddal_business] 0x187dc9 | result.code: 
+[ddal_business] 0x187dd7 | result.msg: 
+[ddal_business] 0x187de4 | result.requestId: 
+[ddal_business] 0x187df7 | result.messageId: 
+[ddal_business] 0x187e0a | result.sessionId: 
+[ddal_business] 0x187e1d | result.taskId: 
+[ddal_business] 0x187e2d | result.finish: 
+[ddal_business] 0x187e3d | result.hasError: 
+[ddal_business] 0x187e4f | result.errorCode: 
+[ddal_business] 0x187e62 | result.text: 
+[ddal_business] 0x187e70 | ws parse error
+[ddal_business] 0x187e7f | createSendText
+[ddal_business] 0x18824e | requestStreamTts
+[ddal_business] 0x18825f | <BUILD_PATH>
+[ddal_business] 0x1882bf | YStreamTTSModule
+[ddal_business] 0x1882d0 | request_tts_interrupted
+[ddal_business] 0x1882e8 | request_tts_start
+[ddal_business] 0x1882fa | onRequestTTSDataError
+[ddal_business] 0x188310 | request_tts_error
+[ddal_business] 0x188322 | onRequestTTSDataReady
+[ddal_business] 0x188338 | request_tts_progress
+[ddal_business] 0x18834d | request_tts_end
+[ddal_business] 0x18835d | onClassifyTextDataError
+[ddal_business] 0x188375 | classify_text_error
+[ddal_business] 0x188389 | onClassifyTextDataReady
+[ddal_business] 0x1883a1 | classify_text_end
+[ddal_business] 0x1883b3 | requestClassifyText
+[ddal_business] 0x1883c7 | classify_text_start
+[ddal_business] 0x1883db | stop
+[ddal_business] 0x1883e0 | play_interrupted
+[ddal_business] 0x1883f1 | play_start
+[ddal_business] 0x1883fc | play_error
+[ddal_business] 0x188407 | playNext
+[ddal_business] 0x188410 | playNext === playing === 
+[ddal_business] 0x18842a | playNext === pre play is last === 
+[ddal_business] 0x18844d | play_end
+[ddal_business] 0x188456 | playNext === next ok.
+[ddal_business] 0x18846c |  index=
+[ddal_business] 0x188474 |  text=
+[ddal_business] 0x18847b | play_progress
+[ddal_business] 0x188489 | {"text": "%s"}
+[ddal_business] 0x188498 | playNext === next has error.
+[ddal_business] 0x1884b5 | connect error
+[ddal_business] 0x1884c3 | server error
+[ddal_business] 0x1884d0 | disconnected
+[ddal_business] 0x1884dd | wrong uuid
+[ddal_business] 0x1884e8 | {"errorCode": %d, "errorMsg": "%s" }
+[ddal_business] 0x18850d | playNext === next is not finished.
+[ddal_business] 0x188530 | onTTSDataReady
+[ddal_business] 0x18853f | onTTSDataError
+[ddal_business] 0x18854e | onMediaPlayEndChange
+[ddal_business] 0x188563 | onMediaPlayEndChangeEx === has error or interrupted. error.errorType=
+[ddal_business] 0x1885a9 | , error.errorCode=
+[ddal_business] 0x1885bc | playTts
+[ddal_business] 0x1885c4 | thread start play tts is running
+[ddal_business] 0x1885e5 | requestTts
+[ddal_business] 0x1885f0 | classify_text
+[ddal_business] 0x1885fe | St24_Weak_result_type_memfunIMN7YDALAPI10YTTSPLAYER8Internal23YStreamTTSModulePrivateEFvNSt7__cxx1112basic_stringIcSt11char_traits
+[ddal_business] 0x189805 | salt
+[ddal_business] 0x18980a | curtime
+[ddal_business] 0x189815 | signType
+[ddal_business] 0x189820 | deviceSn
+[ddal_business] 0x189829 | deviceSku
+
+== app tts hits (scan) ==
+[export_secondary] 0x15506 | streamtts_module_init_jsapis
+[export_secondary] 0x1d209 | _streamtts_mutex
+[export_secondary] 0x71a40 | streamTTS
+[export_secondary] 0x71a4a | streamtts_module_init_jsapis:register streamtts module 
+[export_secondary] 0x71ad3 | JSStreamTTSProxy OnGCCollect() 
+[export_secondary] 0x71af5 | StreamTTS
+[export_secondary] 0x71aff | playTts
+[export_secondary] 0x71b07 | requestTts
+[export_secondary] 0x71b12 | onRequestTtsResult
+[export_secondary] 0x71b25 | streamtts_module_init setObjectCreator cppObj:%x 
+[export_secondary] 0x71c3a | <REDACTED-CRED len=18>
+[export_secondary] 0x72082 | <REDACTED-CRED len=57>
+[export_secondary] 0x73c27 | send_pcm_data
+[export_secondary] 0x73f87 | <REDACTED-CRED len=11>
+[export_secondary] 0x73f96 | send_mp3_from_file
+[export_secondary] 0x73fb8 | audioModule.uninit()
+[export_secondary] 0x73ff3 | /tmp/vhuman_tmp_pcm_file.pcm
+[export_secondary] 0x74010 | ffmpeg -y -i %s -acodec pcm_s16le -f u16le -ac 1 -ar 16000 %s
+[export_secondary] 0x7407a | sendPCMFile
+[export_secondary] 0x74086 | send_pcm_from_file
+[export_secondary] 0x74257 | voice_pcm.size()
+[export_secondary] 0x742ed | onFrameAudio
+[export_secondary] 0x742fa | g.audioThreadContext is null
+[export_secondary] 0x750ec | JSCVPlayerProxy::setAudioDeviceType %d, %s
+[export_secondary] 0x75251 | setAudioDeviceType
+[export_secondary] 0x75773 | onVideoPlayerAudioTypeChanged
+[export_secondary] 0x757aa | onVideoPlayerAudioTypeChanged type:%d macAddress %s, 
+[app_hiecho] 0x222f4 | <BUILD_PATH>
+[app_hiecho] 0x3d74c | ttsAudios/
+[app_hiecho] 0x3f387 | clearTTSFiles
+[app_hiecho] 0x3f3b6 | writeTTSAudio
+[app_hiecho] 0x3f443 | /zhiyun/tts
+[app_hiecho] 0x3f486 | tts_audio.mp3
+[app_hiecho] 0x3f69f | tts_sentence
+[app_littlep] 0xc2696 | zhiyunTTSSupport
+[app_littlep] 0xc2cc1 | ttsBase64
+[app_littlep] 0xc2ccb | tts_file_path
+[app_littlep] 0xc2cd9 | TTS audio saved to: 
+[app_littlep] 0xc2cee | Failed to save TTS audio file: 
+[app_littlep] 0xc2d0e | tts_base64
+[app_littlep] 0xc2d19 | not can save TTS audio file: 
+[app_littlep] 0xca295 | tts/
+[app_littlep] 0xca4e6 | ttsText
+[app_littlep] 0xca714 | ttsUrl
+[app_littlep] 0xca71b | data:audio
+[app_littlep] 0xca7ef | ttsIsLocal
+[app_littlep] 0xca7fa | ttsOriginalUrl
+[app_littlep] 0xcaad5 | TTS download completed: 
+[app_littlep] 0xcaaee | TTS download failed: 
+[app_littlep] 0xcab81 | Base64 audio saved successfully: 
+[app_littlep] 0xcaba3 | Failed to save base64 audio: 
+[app_littlep] 0xcabc1 | Exception processing base64 audio: 
+[app_universal_scan] 0x31c6e | notifyTtsResult
+[app_universal_scan] 0x31c7e | =universalscan=notifyTtsResult=resultType=
+[app_universal_scan] 0x31d8a | getOnlineTTS
+[app_universal_scan] 0x31d97 | =universalscan=cpp=getOnlineTTS === called=internetConnect=
+[app_universal_scan] 0x31ddd | voiceName
+[app_universal_scan] 0x31f04 | dayi_tts_audio.mp3
+[app_universal_scan] 0x327fd | https://fanyi.youdao.com/translate_a?keyfrom=%s&version=2.1&client=%s&i=%s&from=%s&to=%s&doctype=json&salt=%s&sign=%s&imei=%s
+[app_universal_scan] 0x32915 | YTTSManager
+[app_universal_scan] 0x329eb | ttsAudios
+[app_universal_scan] 0x34f08 | sendAudioData
+[app_universal_scan] 0x34f16 | not connected, skip audio data: 
+[app_universal_scan] 0x34ff2 | salt=%s
+[app_universal_scan] 0x352a4 | /oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+[app_universal_scan] 0x352df | getAppKeyAndSecretFromConfig
+[app_universal_scan] 0x352fc | speechasr.json read failed
+[app_universal_scan] 0x35317 | appKey
+[app_universal_scan] 0x3531e | appSecret
+[app_universal_scan] 0x35328 | m_AppKey:
+[app_universal_scan] 0x35332 |  m_AppSecret:
+[app_universal_scan] 0x35340 | speechasr.jsonParse failed
+[app_photograph_reading] 0x2d6ea | requestStreamTts
+[app_photograph_reading] 0x2d785 | YTTSCreaterModule
+[app_photograph_reading] 0x2d797 | [request_tts] requestStreamTts === start 
+[app_photograph_reading] 0x2d7de | request_tts_interrupted
+[app_photograph_reading] 0x2d7f9 | request_tts_start
+[app_photograph_reading] 0x2d816 | [request_tts] call requestStreamTts 
+[app_photograph_reading] 0x2d83b |  TTS_METHOD_STREAM_TTS=
+[app_photograph_reading] 0x2d853 | youdao_stream_tts
+[app_photograph_reading] 0x2d865 | onRequestTTSDataError
+[app_photograph_reading] 0x2d87b | request_tts_error
+[app_photograph_reading] 0x2d88d | onRequestTTSDataReady
+[app_photograph_reading] 0x2d8a3 | request_tts_progress
+[app_photograph_reading] 0x2d8b8 | request_tts_end
+[app_photograph_reading] 0x2d8d3 | [request_tts] uuid=
+[app_photograph_reading] 0x2d8e7 | thread start play tts is running
+[app_photograph_reading] 0x2e466 | YYouDaoStreamTTS
+[app_photograph_reading] 0x2e477 | YYouDaoStreamTTS::onBinaryMessageReceived len: 
+[app_photograph_reading] 0x2e5d2 | Starting TTS timeout monitor
+[app_photograph_reading] 0x2e607 | Stopping TTS timeout monitor
+[app_photograph_reading] 0x2e624 | YYouDaoStreamTTS::stop
+[app_photograph_reading] 0x2e671 | wss://hardware-wrapper-server.youdao.com/ws/tts
+[app_photograph_reading] 0x2e6a1 | ttsSource
+[app_photograph_reading] 0x2e6b5 | voiceEncoding
+[app_photograph_reading] 0x2e6e0 | YYouDaoStreamTTS::connectServer==:
+[app_photograph_reading] 0x2e735 | TTS request timeout after 30 seconds
+[app_photograph_reading] 0x2e7cb | YYouDaoStreamTTS::onTextMessageReceived len: 
+[app_photograph_reading] 0x2e84d | ttsAudioFrame
+[app_photograph_reading] 0x2e866 | Invalid ttsAudioFrame JSON structure
+[app_photograph_reading] 0x2e895 | payloadAudio
+[app_photograph_reading] 0x2e8a2 | audio
+[app_photograph_reading] 0x2e8a8 | Invalid ttsAudioFrame structure
+[app_photograph_reading] 0x2e8cf | Invalid payloadAudio structure
+[app_photograph_reading] 0x2e927 | YYouDaoStreamTTS::onTextMessageReceived error: code=
+[app_record] 0x242d7 | YCaptModulePrivate onAsrResult
+[app_record] 0x24357 | YCaptModulePrivate onWavFileSaved
+[app_record] 0x25f5e | setPoemReciteAppKeyAndSecret
+[app_record] 0x25f7b | YPoemReciteModulePrivate::setPoemReciteAppKeyAndSecret()
+[app_record] 0x263c3 | YRecordModulePrivate::notifyRecordResult audioData:
+[app_record] 0x26631 | <REDACTED-CRED len=52>
+[app_record] 0x26802 | startSpeechService
+[app_record] 0x2688d | YSpeechModule
+[app_record] 0x2689b | YSpeechModulePrivate::startSpeechService()
+[app_record] 0x268c6 | stopSpeechService
+[app_record] 0x268d8 | YSpeechModulePrivate::stopSpeechService()
+[app_record] 0x26902 | setSpeechParam
+[app_record] 0x26911 | YSpeechModulePrivate::setSpeechParam()
+[app_record] 0x26938 | setSpeechAsrTransParam
+[app_record] 0x2694f | YSpeechModulePrivate::setSpeechAsrTransParam()
+[app_record] 0x2697e | setSpeechXunfeiAsrTransParam
+[app_record] 0x2699b | YSpeechModulePrivate::setSpeechXunfeiAsrTransParam()
+[app_record] 0x269d0 | setUseYDOnlineASR
+[app_record] 0x269e2 | YSpeechModulePrivate::setUseYDOnlineASR()
+[app_record] 0x26a0c | startSpeech
+[app_record] 0x26a18 | YSpeechModulePrivate::startSpeech()
+[app_record] 0x26a3c | startSpeechAsrTrans
+[app_record] 0x26a50 | YSpeechModulePrivate::startSpeechAsrTrans()
+[app_record] 0x26a7c | startSpeechXunfeiAsrTrans
+[app_record] 0x26a96 | YSpeechModulePrivate::startSpeechXunfeiAsrTrans()
+[app_record] 0x26ac8 | stopSpeech
+[app_record] 0x26ad3 | YSpeechModulePrivate::stopSpeech()
+[app_record] 0x26af6 | YSpeechModulePrivate::breakStreamResult
+[app_record] 0x26b1e | sendSpeechTextData
+[app_record] 0x26b31 | YSpeechModulePrivate::sendSpeechTextData()
+[app_record] 0x26b5c | YSpeechModulePrivate::queryResourceDetail
+[app_record] 0x26bc4 | getShortAsrOneTime
+[app_record] 0x26bd7 | YSpeechModulePrivate::getShortAsrOneTime fileName:
+[app_record] 0x26c0a |  langType:
+[app_record] 0x26c15 |  appKey:
+[app_record] 0x26c1e |  appSecret
+[app_record] 0x26c3a | curTime:
+[app_record] 0x26c43 | langType
+[app_record] 0x26c53 | salt
+[app_record] 0x26c58 | curtime
+[app_record] 0x26c65 | signType
+[app_record] 0x26c83 | channel
+[app_record] 0x26c8b | https://openapi.youdao.com/asrapi
+[app_record] 0x26cad | ~YSpeechModulePrivate
+[app_record] 0x26cc3 | destory YSpeechModulePrivate
+[app_record] 0x26ceb | speechFeedback response:
+[app_record] 0x26d3b | YSpeechModulePrivate::onAsrResult asrResult:
+[app_record] 0x26d68 | onAsrTransResult
+[app_record] 0x26d79 | YSpeechModulePrivate::onAsrTransResult asrResult:
+[app_record] 0x26dab | onAsrXunfeiTransResult
+[app_record] 0x26dc2 | YSpeechModulePrivate::onAsrXunfeiTransResult asrResult:
+[app_record] 0x26dfa | onAsrLocalResult
+[app_record] 0x26e0b | YSpeechModulePrivate::onAsrLocalResult asrResult:
+[app_record] 0x26e3d | onAsrLongResult
+[app_record] 0x26e4d | YSpeechModulePrivate::onLongAsrResult asrResult:
+[app_record] 0x26e7e | onAsrShortResult
+[app_record] 0x26e8f | YSpeechModulePrivate::onShortAsrResult asrResult:
+[app_record] 0x26ec1 | onSpeechResult
+[app_record] 0x26ed0 | YSpeechModulePrivate::onSpeechResult speechResult:
+[app_record] 0x26f03 | onGenieAsrResult
+[app_record] 0x26f14 | YSpeechModulePrivate::onGenieAsrResult speechResult:
+[app_record] 0x26f49 | onGenieAsrQuestion
+[app_record] 0x26f5c | YSpeechModulePrivate::onGenieAsrQuestion speechQuestion:
+[app_record] 0x26f95 | YSpeechModulePrivate::onSpeechResult onShortAsrOneTime
+[app_record] 0x26fcc | create YSpeechModulePrivate
+[app_record] 0x26fe8 | init YSpeechModulePrivate
+[app_record] 0x27002 | speechFeedback
+[app_record] 0x2715f | YSpeechModulePrivate::isTheLastQueryResourceResult Parse failed! 
+[app_record] 0x271a1 | YSpeechModulePrivate::onSpeechResult onQueryResourceResult
+[app_record] 0x271dc | YSpeechModulePrivate::processIpcMsg
+[app_record] 0x27223 | AsrTransServiceState
+[app_record] 0x2724a | StartGenieSpeech
+[app_record] 0x2725b | StopGenieSpeech
+[app_record] 0x27288 | @@@@ #### YSpeechModulePrivate::onSoundRecordStatusChanged:
+
+== photograph-reading /ws/tts fields ==
+
+== app_record /asrapi block ==
+[app_record] 0x26bc4 | getShortAsrOneTime
+[app_record] 0x26bd7 | YSpeechModulePrivate::getShortAsrOneTime fileName:
+[app_record] 0x26c0a |  langType:
+[app_record] 0x26c15 |  appKey:
+[app_record] 0x26c1e |  appSecret
+[app_record] 0x26c29 |  format:
+[app_record] 0x26c32 | q size:
+[app_record] 0x26c3a | curTime:
+[app_record] 0x26c43 | langType
+[app_record] 0x26c4c | appKey
+[app_record] 0x26c53 | salt
+[app_record] 0x26c58 | curtime
+[app_record] 0x26c60 | sign
+[app_record] 0x26c65 | signType
+[app_record] 0x26c71 | format
+[app_record] 0x26c78 | rate
+[app_record] 0x26c7d | 16000
+[app_record] 0x26c83 | channel
+[app_record] 0x26c8b | https://openapi.youdao.com/asrapi
+[app_record] 0x26cad | ~YSpeechModulePrivate
+[app_record] 0x26cc3 | destory YSpeechModulePrivate
+[app_record] 0x26ce0 | operator()
+[app_record] 0x26ceb | speechFeedback response:
+[app_record] 0x26d04 | r.status_code
+[app_record] 0x26d12 | r.text
+[app_record] 0x26d19 | (int)r.error.code
+[app_record] 0x26d2b | r.error.message
+[app_record] 0x26d3b | YSpeechModulePrivate::onAsrResult asrResult:
+[app_record] 0x26d68 | onAsrTransResult
+[app_record] 0x26d79 | YSpeechModulePrivate::o
+
+== ddal_common_soundrecord speech parameter block ==
+[ddal_common_soundrecord] 0x14c00 | YSoundRecordInterfacePrivate::startFollow() 
+[ddal_common_soundrecord] 0x14c2d | setAccent
+[ddal_common_soundrecord] 0x14c37 | YSoundRecordInterfacePrivate::setAccent()
+[ddal_common_soundrecord] 0x14c61 | setThresholdScore
+[ddal_common_soundrecord] 0x14c73 | YSoundRecordInterfacePrivate::setThresholdScore()
+[ddal_common_soundrecord] 0x14ca5 | setSpeechInfo
+[ddal_common_soundrecord] 0x14cb3 | YSoundRecordInterfacePrivate::setSpeechInfo()
+[ddal_common_soundrecord] 0x14ce1 | speechInfo
+[ddal_common_soundrecord] 0x14cec | sendSpeechTextData
+[ddal_common_soundrecord] 0x14cff | YSoundRecordInterfacePrivate::sendSpeechTextData()
+[ddal_common_soundrecord] 0x14d32 | genieConfig
+[ddal_common_soundrecord] 0x14d3e | breakStreamResult
+[ddal_common_soundrecord] 0x14d50 | YSoundRecordInterfacePrivate::breakStreamResult()
+[ddal_common_soundrecord] 0x14d82 | stopSpeech
+[ddal_common_soundrecord] 0x14d8d | YSoundRecordInterfacePrivate::stopSpeech()
+[ddal_common_soundrecord] 0x14db8 | speechType
+[ddal_common_soundrecord] 0x14dc3 | startSpeechAsrTrans
+[ddal_common_soundrecord] 0x14dd7 | YSoundRecordInterfacePrivate::startSpeechAsrTrans()
+[ddal_common_soundrecord] 0x14e0b | fromLanguage
+[ddal_common_soundrecord] 0x14e18 | toLanguage
+[ddal_common_soundrecord] 0x14e23 | startSpeech
+[ddal_common_soundrecord] 0x14e2f | YSoundRecordInterfacePrivate::startSpeech()
+[ddal_common_soundrecord] 0x14e5b | language
+[ddal_common_soundrecord] 0x14e64 | forceOffline
+[ddal_common_soundrecord] 0x14e71 | setSpeechAsrTransParam
+[ddal_common_soundrecord] 0x14e88 | YSoundRecordInterfacePrivate::setSpeechAsrTransParam()
+[ddal_common_soundrecord] 0x14ebf | appKey
+[ddal_common_soundrecord] 0x14ec6 | appSecret
+[ddal_common_soundrecord] 0x14ed0 | stopRecord
+[ddal_common_soundrecord] 0x14edb | YSoundRecordInterfacePrivate::stopRecord()
+[ddal_common_soundrecord] 0x14f06 | saveFileName
+[ddal_common_soundrecord] 0x14f13 | startRecord
+[ddal_common_soundrecord] 0x14f1f | YSoundRecordInterfacePrivate::startRecord()
+[ddal_common_soundrecord] 0x14f4b | setUseYDOnlineCAPT
+[ddal_common_soundrecord] 0x14f5e | setUseYDOnlineCAPT close_onlineasr:
+[ddal_common_soundrecord] 0x14f82 | nowLang
+[ddal_common_soundrecord] 0x14f8a | zhiyunAppkey
+[ddal_common_soundrecord] 0x14f97 | zhiyunAppsecret
+[ddal_common_soundrecord] 0x14fa7 | closeOnlineasr
+[ddal_common_soundrecord] 0x14fb6 | setUseLLM
+[ddal_common_soundrecord] 0x14fc0 | usellm
+[ddal_common_soundrecord] 0x14fc7 | startSpeechXunfeiAsrTrans
+[ddal_common_soundrecord] 0x14fe1 | YSoundRecordInterfacePrivate::startSpeechXunfeiAsrTrans()
+[ddal_common_soundrecord] 0x1501b | fanyiStatus
+[ddal_common_soundrecord] 0x15027 | setUseYDOnlineASR
+[ddal_common_soundrecord] 0x15039 | YSoundRecordInterfacePrivate::setUseYDOnlineASR()
+[ddal_common_soundrecord] 0x1506b | langType
+[ddal_common_soundrecord] 0x15074 | setSpeechXunfeiAsrTransParam
+[ddal_common_soundrecord] 0x15091 | YSoundRecordInterfacePrivate::setSpeechXunfeiAsrTransParam()
+[ddal_common_soundrecord] 0x150ce | setSpeechParam
+[ddal_common_soundrecord] 0x150dd | YSoundRecordInterfacePrivate::setSpeechParam()
+[ddal_common_soundrecord] 0x1510c | wavLength
+[ddal_common_soundrecord] 0x15116 | isSaveWavFile
+[ddal_common_soundrecord] 0x15124 | version
+[ddal_common_soundrecord] 0x1512c | signType
+[ddal_common_soundrecord] 0x15135 | fileMaxNum
+[ddal_common_soundrecord] 0x15140 | YSoundRecordInterfacePrivate
+[ddal_common_soundrecord] 0x1515d | @@@ YSoundRecordInterfacePrivate::YSoundRecordInterfacePrivate()
+[ddal_common_soundrecord] 0x1519e | /userdata/shm/<REDACTED-CRED len=19>
+[ddal_common_soundrecord] 0x151c0 | /userdata/shm/<REDACTED-CRED len=19>
+[ddal_common_soundrecord] 0x151e2 | - ! & , . ? _ + * 1 2 3 4 5 a ai an ang ao ba bai ban bang bao bei ben beng bi bian biao bie b
+
+== SoundRecord + libyasr2 online ASR strings ==
+[libyasr2] 0x13a6ce | EVP_PKEY_CTX_set_rsa_pss_saltlen
+[libyasr2] 0x148f71 | ossl_rsa_pss_params_30_set_saltlen
+[libyasr2] 0x1490c6 | ossl_rsa_pss_params_30_saltlen
+[libyasr2] 0x14911d | EVP_PKEY_CTX_get_rsa_pss_saltlen
+[libyasr2] 0x1499c8 | EVP_PKEY_CTX_set_rsa_pss_keygen_saltlen
+[libyasr2] 0x153d2f | ossl_blake2b_param_set_salt
+[libyasr2] 0x153dc8 | ossl_blake2s_param_set_salt
+[libyasr2] 0xd816e8 | audio.end
+[libyasr2] 0xd8170e | asr.result
+[libyasr2] 0xd81737 | asr_result
+[libyasr2] 0xda40b0 | websocketpp.transport
+[libyasr2] 0xda40c6 | websocketpp
+[libyasr2] 0xda4122 | websocketpp.transport.asio
+[libyasr2] 0xda413d | websocketpp.transport.asio.socket
+[libyasr2] 0xda4178 | websocketpp.processor
+[libyasr2] 0xda41e6 | WaitASREnd wait time use=
+[libyasr2] 0xda4200 | WaitASREnd m_ConnectionMetadataPtr = nullptr.
+[libyasr2] 0xda441a | wss://openapi.youdao.com/stream_shortasropenapi?appKey=
+[libyasr2] 0xda4452 | &salt=
+[libyasr2] 0xda4459 | &curtime=
+[libyasr2] 0xda4463 | &sign=
+[libyasr2] 0xda446a | &version=v1&channel=1&format=wav&signType=v4&rate=16000&langType=
+[libyasr2] 0xda4688 | Websocket Success Close.
+[libyasr2] 0xda46bb | WebsocketClient::Connect url=
+[libyasr2] 0xda46f9 | Websocket Success Connect.
+[libyasr2] 0xda4714 | Websocket Connect Failed.
+[libyasr2] 0xda51dd | The WebSocket protocol version in use does not support this feature
+[libyasr2] 0xda5b54 | void picosha2::detail::hash256_block(RaIter1, RaIter2, RaIter2) [with RaIter1 = long unsigned int*; RaIter2 = unsigned char*]
+[libyasr2] 0xda5c28 | Sec-WebSocket-Origin
+[libyasr2] 0xda5c8f | Sec-WebSocket-Key
+[libyasr2] 0xda61e2 | Sec-WebSocket-Version
+[libyasr2] 0xda61f8 | WebSocket Connection 
+[libyasr2] 0xda66cf | Call to log_http_result for WebSocket
+[libyasr2] 0xda6786 | Sec-WebSocket-Extensions
+[libyasr2] 0xda7682 | Sec-WebSocket-Accept
+[libyasr2] 0xda7697 | Sec-WebSocket-Protocol
+[libyasr2] 0xda76b8 | websocket
+[libyasr2] 0xda76c5 | Sec-WebSocket-Location
+[libyasr2] 0xdac436 | release websocket_client->reset().
+[libyasr2] 0xdf30f0 | %s Salt Length: 0x
+[libyasr2] 0xdf3398 | saltLength
+[libyasr2] 0xdf3a58 | rsa_pss_saltlen
+[libyasr2] 0xdf3af0 | rsa_pss_keygen_saltlen
+[libyasr2] 0xdfd670 |   Minimum Salt Length: %d%s
+[libyasr2] 0xdff0c8 | PSS saltlen can only be specified if PSS padding has been specified first
+[libyasr2] 0xdff118 | Cannot use autodetected salt length
+[libyasr2] 0xdff280 | minimum salt length: %d, actual salt length: %d
+[libyasr2] 0xdff3f0 | minimum salt length set to %d, but the digest only gives %d
+[libyasr2] 0xdff430 | minimum salt length set to %d, but theactual salt length is only set to %d
+[libyasr2] 0xdff538 | rsa_pss_compute_saltlen
+[libyasr2] 0xe169e8 | hexsalt
+[libyasr2] 0xe175d8 | invalid salt length
+[libyasr2] 0xe17b38 | unsupported salt type
+[libyasr2] 0xe1ac38 | invalid pss saltlen
+[libyasr2] 0xe1ae70 | pss saltlen too small
+[libyasr2] 0xe1af10 | salt length check failed
+[libyasr2] 0xe1af30 | salt length recovery failed
+[libyasr2] 0xe1f638 | missing salt
+[SoundRecord] 0xa28b | libavformat.so.58
+[SoundRecord] 0x425d1 | setSpeechAsrTransParam
+[SoundRecord] 0x425e8 | YSoundRecordPrivate::setSpeechAsrTransParam()
+[SoundRecord] 0x42616 | setSpeechXunfeiAsrTransParam
+[SoundRecord] 0x42633 | YSoundRecordPrivate::setSpeechXunfeiAsrTransParam()
+[SoundRecord] 0x42667 | startSpeechAsrTrans
+[SoundRecord] 0x4267b | YSoundRecordPrivate::startSpeechAsrTrans()
+[SoundRecord] 0x426a6 | startSpeechXunfeiAsrTrans
+[SoundRecord] 0x426c0 | YSoundRecordPrivate::startSpeechXunfeiAsrTrans()
+[SoundRecord] 0x42777 | startSpeechAsrTransService
+[SoundRecord] 0x42792 | stopSpeechAsrTransService
+[SoundRecord] 0x427ac | fetchSpeechAsrTransServiceState
+[SoundRecord] 0x42b5f | setUseYDOnlineASR
+[SoundRecord] 0x42b71 | YSoundRecordPrivate::setUseYDOnlineASR()
+[SoundRecord] 0x42bce | YSoundRecordPrivate::SPEECHASR->sendAudioStart(taskId, genieConfig);
+[SoundRecord] 0x42e76 | appKey
+[SoundRecord] 0x42e7d | appSecret
+[SoundRecord] 0x42efb | appkey
+[SoundRecord] 0x42f19 | langType
+[SoundRecord] 0x42f39 | zhiyunAppkey
+[SoundRecord] 0x42f46 | zhiyunAppsecret
+[SoundRecord] 0x42f76 | signType
+[SoundRecord] 0x43126 | setPoemReciteAppKeyAndSecret
+[SoundRecord] 0x43993 | <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+[SoundRecord] 0x43a71 | <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+[SoundRecord] 0x45eb0 | onAsrResultChanged
+[SoundRecord] 0x46465 | setAppKeyAndSecret
+[SoundRecord] 0x46478 | set AppKey and AppSecret failed check your param!
+[SoundRecord] 0x4653f | appKey=%s
+[SoundRecord] 0x46549 | salt=%s
+[SoundRecord] 0x46551 | curtime=%s
+[SoundRecord] 0x4655c | sign=%s
+[SoundRecord] 0x46567 | signType=%s
+[SoundRecord] 0x46573 | langType=%s
+[SoundRecord] 0x4657f | format=%s
+[SoundRecord] 0x465a5 | rate=%s
+[SoundRecord] 0x465b9 | wss://openapi.youdao.com/stream_lipo
+[SoundRecord] 0x4662d | YPoemRecitePrivate::sendAudioStop
+[SoundRecord] 0x466ab | getAppKeyAndSecretFromConfig
+[SoundRecord] 0x466e4 | m_AppKey:
+[SoundRecord] 0x466ee |  m_AppSecret:
+[SoundRecord] 0x46d58 | ~YSpeechAsrPrivate
+[SoundRecord] 0x46d6b | YSpeechAsrPrivate::~YSpeechAsrPrivate()
+[SoundRecord] 0x46d93 | ~YSpeechAsr
+[SoundRecord] 0x46d9f | YSpeechAsr::~YSpeechAsr()
+[SoundRecord] 0x46dc9 | sign_type=%s
+[SoundRecord] 0x46e40 | wss://chat-dictpen.youdao.com/ws/chat
+[SoundRecord] 0x46e66 | wss://chat.youdao.com/ws/chat
+[SoundRecord] 0x46eff | YSpeechAsrPrivate::sendAsrForTextData
+[SoundRecord] 0x46f60 | YSpeechAsrPrivate::breakStreamResult taskId 
+[SoundRecord] 0x46fb9 | YSpeechAsrPrivate::sendAudioStop
+[SoundRecord] 0x46feb | YSpeechAsr onConnected
+[SoundRecord] 0x47002 | YSpeechAsr onDisconnected
+[SoundRecord] 0x4701c | YSpeechAsr onError : 
+[SoundRecord] 0x47032 | YSpeechAsr onError m_reconnectTimer->start()
+[SoundRecord] 0x4705f | /oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+[SoundRecord] 0x4709a | speechasr.jsonParse failed
+[SoundRecord] 0x470da | YSpeechAsrPrivate::onTextMessageReceived data:
+[SoundRecord] 0x47109 | @@@@ YSpeechAsrPrivate::onTextMessageReceived len : 
+[SoundRecord] 0x47180 | YSpeechAsrPrivate::sendTextData:
+[SoundRecord] 0x4722d | YSpeechAsrPrivate::sendTextData
+[SoundRecord] 0x4724d | YSpeechAsrSeflWkp::assistant->sendAudioStart
+[SoundRecord] 0x47286 | YSpeechAsrPrivate::sendTextStart
+[SoundRecord] 0x472a7 | YSpeechAsrPrivate::sendAudioStart
+[SoundRecord] 0x472e2 | audio_format
+[SoundRecord] 0x47337 | sendAudioData binaryData 
+[SoundRecord] 0x47359 | YSpeechAsrPrivate::sendAudioData compare_and_swap warning A: m_inputlenth 
+[SoundRecord] 0x473ae | YSpeechAsrPrivate::sendAudioData compare_and_swap warning B: m_inputlenth 
+[SoundRecord] 0x473f9 | YSpeechAsrPrivate::sendAudioData:
+[SoundRecord] 0x47a7a | ~YSpeechAsrGeniePrivate
+[SoundRecord] 0x47a92 | YSpeechAsrGeniePrivate::~YSpeechAsrGeniePrivate()
+[SoundRecord] 0x47ac4 | ~YSpeechAsrGenie
+[SoundRecord] 0x47ad5 | YSpeechAsrGenie::~YSpeechAsrGenie()
+[SoundRecord] 0x47b00 | AsrGenieAnswer
+[SoundRecord] 0x47b18 | AsrGenieQuestion
+[SoundRecord] 0x47c0e | ~YSpeechAsrLocalPrivate
+[SoundRecord] 0x47c26 | YSpeechAsrLocalPrivate::~YSpeechAsrLocalPrivate()
+[SoundRecord] 0x47c58 | ~YSpeechAsrLocal
+[SoundRecord] 0x47c69 | YSpeechAsrLocal::~YSpeechAsrLocal()
+[SoundRecord] 0x47c8d | YSpeechAsrLocalPrivate::sendAudioStop
+[SoundRecord] 0x47d30 | YSpeechAsrLocalPrivate::setUseYDOnlineASR 
+[SoundRecord] 0x47d99 | YSpeechAsrLocalPrivate::onTextMessageReceived data:
+[SoundRecord] 0x47dcd | YSpeechAsrLocalPrivate::onTextMessageReceived len : 
+[SoundRecord] 0x47fa8 | ~YSpeechAsrSeflWkp
+[SoundRecord] 0x48023 | YSpeechAsrSeflWkpPrivate
+[SoundRecord] 0x4803c | YSpeechAsrSeflWkp::~YSpeechAsrSeflWkp()
+[SoundRecord] 0x48081 | YSpeechAsrSeflWkp::notifyWkpStatus
+[SoundRecord] 0x4811c | YSpeechAsrTransPrivate::sendAudioData m_isConnected == false
+[SoundRecord] 0x48159 | YSpeechAsrTransPrivate::sendAudioData compare_and_swap warning A: m_inputlenth 
+[SoundRecord] 0x481a9 | YSpeechAsrTransPrivate::sendAudioData compare_and_swap warning B: m_inputlenth 
+[SoundRecord] 0x481f9 | YSpeechAsrTransPrivate::sendAudioData  outLen:
+[SoundRecord] 0x48228 |  YSpeechAsrTransPrivate::sendAudioStop
+[SoundRecord] 0x4824f | YSpeechAsrTransPrivate::sendAudioStop m_isConnected == false
+[SoundRecord] 0x4829c | ~YSpeechAsrTransPrivate
+[SoundRecord] 0x482b4 |  YSpeechAsrTransPrivate::~ YSpeechAsrTransPrivate()
+[SoundRecord] 0x482e8 | ~YSpeechAsrTrans
+[SoundRecord] 0x482f9 | YSpeechAsrTrans::~YSpeechAsrTrans()
+[SoundRecord] 0x4831d |  YSpeechAsrTransPrivate::onTextMessageReceived len : 
+[SoundRecord] 0x4836f |  YSpeechAsrTransPrivate::setParam appKey:
+[SoundRecord] 0x48399 |  appSecret:
+[SoundRecord] 0x48455 | YSpeechAsrTransPrivate::sendDialogId() 
+[SoundRecord] 0x4847d | YSpeechAsrTransPrivate::sendAudioStart m_isConnected == false
+[SoundRecord] 0x484bb | YSpeechAsrTrans onDisconnected
+[SoundRecord] 0x484da | YSpeechAsrTrans onError : 
+[SoundRecord] 0x484f5 | YSpeechAsrTrans onError m_reconnectTimer->start()
+[SoundRecord] 0x48527 | YSpeechAsrTrans onConnected
+[SoundRecord] 0x48543 | wss://openapi.youdao.com/stream_speech_trans
+[SoundRecord] 0x48570 | wss://test-stream-speech-trans.site.youdao.com/stream_speech_trans
+[SoundRecord] 0x48a40 |  YSpeechLongAsrPrivate::onTextMessageReceived len : 
+[SoundRecord] 0x48a75 |  YSpeechLongAsrPrivate::sendAudioStop
+[SoundRecord] 0x48a9b | YSpeechLongAsrPrivate::sendAudioStop m_isConnected == false
+[SoundRecord] 0x48ad7 | YSpeechLongAsrPrivate::setSpeechInfo speechInfo:
+[SoundRecord] 0x48b83 |  YSpeechLongAsrPrivate::setParam appKey:
+[SoundRecord] 0x48bac | langType:
+[SoundRecord] 0x48bd9 | signType:
+[SoundRecord] 0x48c2d |  YSpeechLongAsrPrivate::sendWavHead 
+[SoundRecord] 0x48c9e | YSpeechLongAsrPrivate::sendWavHead m_isConnected == false
+[SoundRecord] 0x48cd8 | YSpeechLongAsrPrivate::sendAudioData m_isConnected == false
+[SoundRecord] 0x48d14 | YSpeechLongAsrPrivate::sendDialogId() 
+[SoundRecord] 0x48d3b | YSpeechLongAsrPrivate::sendAudioStart m_isConnected == false
+[SoundRecord] 0x48d78 | YSpeechLongAsr onDisconnected
+[SoundRecord] 0x48d96 | YSpeechLongAsr onError : 
+[SoundRecord] 0x48db0 | YSpeechLongAsr onError m_reconnectTimer->start()
+[SoundRecord] 0x48de1 | YSpeechLongAsr onConnected
+[SoundRecord] 0x48dfc | /oem/YoudaoDictPen/output/configs/speechasr/longspeechasr.json
+[SoundRecord] 0x48e5a | longspeechasr.json read failed
+[SoundRecord] 0x48e79 | m_config_appKey: 
+[SoundRecord] 0x48e8b | m_config_appSecret: 
+[SoundRecord] 0x48eb9 | longspeechasr.json Parse failed
+[SoundRecord] 0x48ed9 | wss://openapi.youdao.com/stream_asropenapi
+[SoundRecord] 0x48f04 | wss://asrlitedoc.inner.youdao.com/stream_asropenapi
+[SoundRecord] 0x493bc | YSpeechShortAsrPrivate::setSpeechInfo speechInfo:
+[SoundRecord] 0x4941b | =lw==call=sendAudioData
+[SoundRecord] 0x49465 | asrAudioFrame
+[SoundRecord] 0x494a2 | xunfei_asr_v1
+[SoundRecord] 0x495d0 | =lw==call=sendAudioStop
+[SoundRecord] 0x495e8 | =lw==call=sendAudioStart
+[SoundRecord] 0x49642 | asrAudioResult
+[SoundRecord] 0x49651 | asrAudioAllResult
+[SoundRecord] 0x496a0 | @@@@ YSpeechShortAsrPrivate::onTextMessageReceived xunfei len : 
+[SoundRecord] 0x496f8 | YSpeechShortAsrPrivate::sendTextData:
+[SoundRecord] 0x4975b | xunfei_asr_v0
+[SoundRecord] 0x49791 | wss://hardware-wrapper-server-test.youdao.com/ws/asr
+[SoundRecord] 0x497c6 | wss://hardware-wrapper-server.youdao.com/ws/asr
+[SoundRecord] 0x49d49 | YSpeechXunFeiAsrTransPrivate::setSpeechInfo speechInfo:
+[SoundRecord] 0x49d81 | YSpeechXunFeiAsrTransPrivate::sendAsrForTextData
+[SoundRecord] 0x49dc7 | xunfei_asr_v3
+[SoundRecord] 0x49dd5 | ~YSpeechXunFeiAsrTransPrivate
+[SoundRecord] 0x49df3 | YSpeechXunFeiAsrTransPrivate::~YSpeechXunFeiAsrTransPrivate()
+[SoundRecord] 0x49e31 | ~YSpeechXunFeiAsrTrans
+[SoundRecord] 0x49e48 | YSpeechXunFeiAsrTrans::~YSpeechXunFeiAsrTrans()
+[SoundRecord] 0x49e8d | @@@@ YSpeechXunFeiAsrTransPrivate::onTextMessageReceived xunfei len : 
+[SoundRecord] 0x49ed4 | AsrXunfeiTrans
+[SoundRecord] 0x49ee3 | YSpeechXunFeiAsrTransPrivate::sendTextData:
+[SoundRecord] 0x49f1f | wss://hardware-wrapper-server-test.youdao.com/ws/speech
+[SoundRecord] 0x49f57 | wss://hardware-wrapper-server.youdao.com/ws/speech
+[SoundRecord] 0x4a56e | sign
+[SoundRecord] 0x4a57e | signParams
+[SoundRecord] 0x4a58d | signSrc
+
+== small snippets: ddal_business_core ASR interface symbol names are in 10_symbols.txt ==

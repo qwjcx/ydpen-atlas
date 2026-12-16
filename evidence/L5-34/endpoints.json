@@ -1,0 +1,121 @@
+{
+ "urls": [
+  {
+   "source": "native:libbusiness_settings.so",
+   "url": "https://ai-bookcenter-edit-test.corp.youdao.com/",
+   "class": "test endpoint"
+  },
+  {
+   "source": "native:libbusiness_settings.so",
+   "url": "https://ai-bookcenter.youdao.com/",
+   "class": "service endpoint (prod inferred)"
+  },
+  {
+   "source": "native:libbusiness_settings.so",
+   "url": "http://www.w3.org/2001/10/synthesis",
+   "class": "xml-namespace (non-endpoint)"
+  },
+  {
+   "source": "native:libbusiness_settings.so",
+   "url": "https://www.w3.org/2001/mstts",
+   "class": "xml-namespace (non-endpoint)"
+  },
+  {
+   "source": "native:libbusiness_settings.so",
+   "url": "https://hardware-listen.youdao.com/apollo/sync/time",
+   "class": "service endpoint (prod inferred)"
+  },
+  {
+   "source": "native:libjsapi_settings.so",
+   "url": "http://www.w3.org/2001/10/synthesis",
+   "class": "xml-namespace (non-endpoint)"
+  },
+  {
+   "source": "native:libjsapi_settings.so",
+   "url": "https://www.w3.org/2001/mstts",
+   "class": "xml-namespace (non-endpoint)"
+  },
+  {
+   "source": "js-atom",
+   "url": "https://bit.ly/2ZqJzkp",
+   "class": "doc-link / privacy-policy (non-service)",
+   "modules": [
+    "app.js.bin"
+   ]
+  },
+  {
+   "source": "js-atom",
+   "url": "https://www.umeng.com/policy了解【友盟+】隐私权政策。",
+   "class": "doc-link / privacy-policy (non-service)",
+   "modules": [
+    "userAgreementApollo.js.bin"
+   ]
+  }
+ ],
+ "native_config_paths": [
+  {
+   "lib": "libjsapi_settings.so",
+   "path": "/etc/miniapp/resources/.screen.backup.json"
+  },
+  {
+   "lib": "libjsapi_settings.so",
+   "path": "/etc/miniapp/resources/cfg.json"
+  },
+  {
+   "lib": "libjsapi_settings.so",
+   "path": "/userdata/.testOptionsOn"
+  },
+  {
+   "lib": "libjsapi_settings.so",
+   "path": "/userdisk/applog.tar"
+  },
+  {
+   "lib": "libjsapi_settings.so",
+   "path": "/userdisk/applog.tar.gz"
+  }
+ ],
+ "js_test_url_env_flags_count": 91,
+ "js_test_url_env_flags_sample": [
+  "global_use_test_url",
+  "USE_TEST_URL",
+  "appStore_use_test_url",
+  "USE_TEST_URL_APPSTORE",
+  "iot_use_test_url",
+  "USE_TEST_URL_YDIOT",
+  "userCenter_use_test_url",
+  "USE_TEST_URL_USERCENTER",
+  "settings_use_test_url",
+  "USE_TEST_URL_SETTINGS",
+  "resourceManager_use_test_url",
+  "USE_TEST_URL_RM",
+  "studyGroup_use_test_url",
+  "USE_TEST_URL_STUDYGROUP",
+  "USE_TEST_URL_STUDYGROUP_SHOWALL",
+  "mediaplayer_use_test_url",
+  "USE_TEST_URL_MEDIAPLAYER",
+  "listening_use_test_url",
+  "USE_HARDWARE_LISTEN_TEST_URL",
+  "listening_ai_book_use_test_url",
+  "USE_AI_BOOKCENTER_TEST_URL",
+  "use_hardware_clouddisk_test_url",
+  "USE_HARDWARE_CLOUDDISK_TEST_URL",
+  "cloudDisk_use_test_url",
+  "USE_TEST_URL_CLOUDDISK",
+  "dictation_use_test_url",
+  "USE_TEST_URL_DICTATION",
+  "zanzan_use_test_url",
+  "USE_TEST_URL_ZANZAN",
+  "fenji_lesson_use_test_url",
+  "USE_TEST_URL_FENJI_LESSON",
+  "ai_speaking_use_test_url",
+  "USE_TEST_URL_AI_SPEAKING",
+  "listening_test_use_test_url",
+  "USE_TEST_URL_LISTENING_TEST",
+  "logspy_use_test_url",
+  "USE_TEST_URL_LOGSPY",
+  "gradingTest_use_test_url",
+  "USE_TEST_URL_GRADINGTEST",
+  "USE_TEST_URL_NO_PUBLISH_GRADINGTEST"
+ ],
+ "note": "native URLs extracted from printable rodata only; no build paths or credentials retained"
+}

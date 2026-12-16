@@ -1,0 +1,1034 @@
+{
+ "amr": {
+  "file": "oem/secondary/etc/miniapp/resources/presetpkgs/8001666679481944.amr",
+  "bytes": 668185,
+  "sha256": "2874f4b15a4427e29c0d5ec0ab50ac60dccd7e0f055beda114b86be552051b34",
+  "magic": "504b0304",
+  "zip_comment": "",
+  "members": 314,
+  "member_bytes": 1131331,
+  "compressed_bytes": 613987,
+  "compress_types": {
+   "8": 314
+  },
+  "create_systems": {
+   "3": 314
+  },
+  "duplicates": [],
+  "unsafe_names": [],
+  "testzip_bad": null,
+  "has_zip64": false,
+  "top_dirs": {
+   "(root)": 56,
+   "images/": 258
+  }
+ },
+ "manifest": {
+  "appName": "有道输入法",
+  "version": "2.8.10",
+  "appid": "8001666679481944",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "meta": {
+   "otaVersion": "4.8.6"
+  },
+  "props": {
+   "supportUnInstall": false,
+   "addDesktop": {
+    "coco_platform": false,
+    "almond_platform": false,
+    "x3s_platform": false,
+    "apollo_platform": false,
+    "plum_platform": false,
+    "melon_platform": false,
+    "exam_platform": false,
+    "olive_platform": false,
+    "hermes_platform": false,
+    "hermes_plus_platform": false,
+    "y03_platform": false,
+    "y06_platform": false,
+    "y05_platform": false
+   },
+   "page_rotation": {
+    "index": "inherit"
+   }
+  },
+  "cert": {
+   "entries": 313,
+   "size_sum": 1091468,
+   "keys_ok": true,
+   "md5_format_ok": true,
+   "path_relative": true,
+   "missing_in_zip": [],
+   "not_in_cert": [],
+   "members_without_cert_other_than_manifest": [],
+   "matched": 313,
+   "bad": [],
+   "ext_breakdown": {
+    "bin": 55,
+    "png": 258
+   },
+   "top_breakdown": {
+    "(root)": 55,
+    "images": 258
+   }
+  },
+  "manifest_json_sha256": "6cd636d8ccd18fda79eed548a3e5d3e9f27e6cc00dc9bd8dab415a983de36189",
+  "manifest_json_bytes": 39863,
+  "top_keys": [
+   "appName",
+   "version",
+   "appid",
+   "quickjs",
+   "meta",
+   "props"
+  ]
+ },
+ "js": {
+  "files": 55,
+  "bytes": 625180,
+  "atoms": 7748,
+  "wide_atoms": 129,
+  "files_with_wide": 10,
+  "masked_atoms": 0
+ },
+ "depgraph": {
+  "nodes": 55,
+  "edges": 107,
+  "roots": [
+   "app.js.bin"
+  ],
+  "dangling": [
+   [
+    "app-f6c5992e.js.bin",
+    "./"
+   ]
+  ],
+  "indegree_top": [
+   [
+    "app-f6c5992e.js.bin",
+    17
+   ],
+   [
+    "InputPage-7470766b.js.bin",
+    7
+   ],
+   [
+    "caps_lock_key-a669357c.js.bin",
+    5
+   ],
+   [
+    "InputPage-edcb4340.js.bin",
+    4
+   ],
+   [
+    "CloseButton-ac311cdb.js.bin",
+    4
+   ],
+   [
+    "globalManager-ca9f5bf5.js.bin",
+    4
+   ],
+   [
+    "func_btn_clicked-2eff266d.js.bin",
+    3
+   ],
+   [
+    "func_btn-13aa3b94.js.bin",
+    3
+   ],
+   [
+    "RecordingStatus-773e3275.js.bin",
+    3
+   ],
+   [
+    "lookupServiceManager-112dc69e.js.bin",
+    3
+   ]
+  ]
+ },
+ "images": {
+  "present": 258,
+  "present_bytes": 466288,
+  "referenced_unique": 258,
+  "ref_tokens": 258,
+  "missing": 0,
+  "unreferenced": 0,
+  "per_module": {
+   "CapsLockButton-9f89d45c.js.bin": 2,
+   "CapsLockButton-c58e9ce6.js.bin": 4,
+   "CloseButton-ac311cdb.js.bin": 2,
+   "DeleteButton-68a83f31.js.bin": 2,
+   "DeleteButton-ae5ec681.js.bin": 2,
+   "EnterButton-1d881847.js.bin": 1,
+   "EnterButton-aa5d626d.js.bin": 2,
+   "HighlightChar-29942482.js.bin": 3,
+   "HighlightChar-cb321415.js.bin": 3,
+   "InputPage-7470766b.js.bin": 2,
+   "InputPage-edcb4340.js.bin": 2,
+   "KeyboardBottomBar-91bbf8d2.js.bin": 5,
+   "LanguageButton-55b1e280.js.bin": 2,
+   "MICButton-a4ec6a54.js.bin": 3,
+   "MICButton-ad2ac690.js.bin": 1,
+   "ModeButton-91539221.js.bin": 6,
+   "NumberKeyboard-b9891f44.js.bin": 16,
+   "RecordButton-70130ef3.js.bin": 2,
+   "RecordingStatus-773e3275.js.bin": 94,
+   "RecordingText-16b3407b.js.bin": 2,
+   "SpacingButton-d94c10f4.js.bin": 3,
+   "SpacingButton-f528e045.js.bin": 5,
+   "TypeSwitchButton-0cae036f.js.bin": 3,
+   "TypeSwitchView-4f115b9f.js.bin": 20,
+   "VolumeAdjustToast-7cf77445.js.bin": 4,
+   "WordsPanel-395c1d56.js.bin": 6,
+   "WordsPanel-a1ae7812.js.bin": 3,
+   "app-f6c5992e.js.bin": 41,
+   "caps_lock_key-a669357c.js.bin": 2,
+   "char_clicked-b3876ae2.js.bin": 3,
+   "char_symbol_bg-e9e37161.js.bin": 1,
+   "func_btn-13aa3b94.js.bin": 4,
+   "func_btn-f071a235.js.bin": 1,
+   "func_btn_bottom-2c108854.js.bin": 3,
+   "func_btn_clicked-2eff266d.js.bin": 1,
+   "show_number-5fca6848.js.bin": 2
+  }
+ },
+ "ui_wide_modules": 10,
+ "ui_wide_count": 129,
+ "vue_files_unique": 86,
+ "scope_ids": 84,
+ "themes": [
+  "theme-almond",
+  "theme-apollo",
+  "theme-coco",
+  "theme-exam",
+  "theme-hermes",
+  "theme-hermes-plus",
+  "theme-melon",
+  "theme-olive",
+  "theme-orange",
+  "theme-peach",
+  "theme-pear",
+  "theme-pineapple",
+  "theme-plum",
+  "theme-popcorn",
+  "theme-x3s",
+  "theme-y02-1",
+  "theme-y03",
+  "theme-y03-270",
+  "theme-y05",
+  "theme-y06",
+  "theme-y07",
+  "theme-y07-270",
+  "theme-y08",
+  "theme-y09",
+  "theme-y09p",
+  "theme-y11",
+  "theme-y5"
+ ],
+ "getters": {
+  "getGlobalManager": [
+   "InputPage-7470766b",
+   "InputPage-edcb4340",
+   "RecordingStatus-773e3275",
+   "app-f6c5992e",
+   "globalManager-ca9f5bf5"
+  ],
+  "getLookUpManager": [
+   "InputPage-7470766b",
+   "InputPage-edcb4340",
+   "app-f6c5992e",
+   "lookupServiceManager-112dc69e"
+  ],
+  "getBrightnessManager": [
+   "RecordingStatus-773e3275",
+   "app-f6c5992e",
+   "brightnessManager-b52588bb"
+  ],
+  "getSoundPlayerManager": [
+   "RecordingStatus-773e3275"
+  ],
+  "getRecordManager": [
+   "RecordingStatus-773e3275",
+   "recordManager-d6bdad2b"
+  ],
+  "getVolumeManager": [
+   "VolumeAdjustToast-7cf77445"
+  ],
+  "getLogManager": [
+   "app-f6c5992e",
+   "logManager-54f7d441"
+  ],
+  "getButtonEventManager": [
+   "app-f6c5992e",
+   "buttonEventManager-acde0c27"
+  ]
+ },
+ "events": [
+  "AsrTransServiceStateChanged",
+  "asrFollowResultChanged",
+  "asrResultChanged",
+  "asrTransResultChanged",
+  "asrXunfeiTransResultChanged",
+  "backButtonClicked",
+  "backgroundClicked",
+  "badwordsSentChanged",
+  "capsLockButtonCheckedChanged",
+  "capsLockButtonClicked",
+  "captResultChanged",
+  "closeButtonClicked",
+  "confirmButtonClicked",
+  "delClicked",
+  "deleteButtonClicked",
+  "editFinishedClicked",
+  "editPageClicked",
+  "enterButtonClicked",
+  "expandButtonClicked",
+  "functionKeyClicked",
+  "functionKeyboardKeyClicked",
+  "genieAsrQuestionChanged",
+  "genieAsrResultChanged",
+  "ignoreButtonClicked",
+  "ignoreClicked",
+  "inputCharsClicked",
+  "inputPageBgClicked",
+  "keyClicked",
+  "langButtonClicked",
+  "localAsrResultChanged",
+  "longAsrResultChanged",
+  "longServiceStateChanged",
+  "micButtonClicked",
+  "modeButtonClicked",
+  "modelLoadCaptStateChanged",
+  "moreWordsShowingChanged",
+  "numberKeyboardKeyClicked",
+  "onAsrFollowResultChanged",
+  "onAsrResultChanged",
+  "onAsrTransResultChanged",
+  "onAsrTransServiceStateChanged",
+  "onAsrXunfeiTransResultChanged",
+  "onBadwordsSentChanged",
+  "onCaptResultChanged",
+  "onGenieAsrQuestionChanged",
+  "onGenieAsrResultChanged",
+  "onLocalAsrResultChanged",
+  "onLongAsrResultChanged",
+  "onLongServiceStateChanged",
+  "onModelLoadCaptStateChanged",
+  "onPoemReciteResultChanged",
+  "onServiceCaptStateChanged",
+  "onServiceStateChanged",
+  "onShortAsrResultChanged",
+  "onShortServiceStateChanged",
+  "onSpeechResultChanged",
+  "onWavFileSavedChanged",
+  "onWordScoreChanged",
+  "onlyCharKeyboardKeyClicked",
+  "poemReciteResultChanged",
+  "record: asrFollowResultChanged",
+  "record: onCaptResultChanged",
+  "record: onPoemReciteResultChanged",
+  "recordButtonClicked",
+  "recordingButtonClicked",
+  "recordingStatusKeyClicked",
+  "recordingTextChanged",
+  "recordingTextClicked",
+  "retractButtonClicked",
+  "returnButtonClicked",
+  "returnClicked",
+  "screenStatusChanged",
+  "serviceCaptStateChanged",
+  "serviceStateChanged",
+  "shortAsrResultChanged",
+  "shortServiceStateChanged",
+  "showLessButtonClicked",
+  "showMoreButtonClicked",
+  "spaceButtonClicked",
+  "spacingButtonClicked",
+  "speechResultChanged",
+  "submitClicked",
+  "switchButtonClicked",
+  "switchSymbolsButtonClicked",
+  "switchToClicked",
+  "switchToTypeClicked",
+  "symbolKeyboardKeyClicked",
+  "textChanged",
+  "toastChanged",
+  "toolButtonClicked",
+  "topAppChanged",
+  "topPanelShowingStatusChanged",
+  "typeSwitchButtonClicked",
+  "wavFileSavedChanged",
+  "wordScoreChanged"
+ ],
+ "dollars": [
+  "$am",
+  "$app",
+  "$attrs",
+  "$createElement",
+  "$dom",
+  "$emit",
+  "$falcon",
+  "$listeners",
+  "$meta",
+  "$nextTick",
+  "$npage",
+  "$options",
+  "$page",
+  "$refs",
+  "$root",
+  "$service_proxy"
+ ],
+ "pages_candidates": [
+  "./app-f6c5992e.js"
+ ],
+ "platform_jsapi": {
+  "dynsym_total": 3189,
+  "classes": {
+   "JSGlobalProxy": {
+    "methods": 174,
+    "symbols": 175
+   },
+   "JSBrightnessProxy": {
+    "methods": 16,
+    "symbols": 16
+   },
+   "JSButtonEventModuleProxy": {
+    "methods": 53,
+    "symbols": 53
+   },
+   "JSSoundPlayerProxy": {
+    "methods": 23,
+    "symbols": 23
+   },
+   "JSVolumenessProxy": {
+    "methods": 10,
+    "symbols": 10
+   },
+   "JSLogManagerProxy": {
+    "methods": 11,
+    "symbols": 11
+   }
+  }
+ },
+ "installed_verify": {
+  "cert_entries": 313,
+  "installed_md5_lines": 314,
+  "matched": 313,
+  "mismatched": [],
+  "missing": [],
+  "extra_not_in_cert": [],
+  "manifest_md5_in_pen": "421d688db79a1c0825628f7572809396",
+  "manifest_sha256_in_pen": "6cd636d8ccd18fda79eed548a3e5d3e9f27e6cc00dc9bd8dab415a983de36189",
+  "app_js_sha256_in_pen": "ab58ee4eb2c24eef7b06dc79fa869e480330b6203c14465524b69f53a59e4fb4"
+ },
+ "modules": [
+  {
+   "name": "CapsLockButton-9f89d45c",
+   "atoms": 108,
+   "wide": 0,
+   "bytes": 3183,
+   "masked": 0,
+   "deps": 5,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "703ceb127827d6b441764f2da1b42e1d26d759534c8ab77f964f840221edcc42"
+  },
+  {
+   "name": "CapsLockButton-c58e9ce6",
+   "atoms": 107,
+   "wide": 0,
+   "bytes": 3977,
+   "masked": 0,
+   "deps": 2,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "9be62e27bd7dd80b44de455e4a6261399a904504c0d261de0d36d97d411af455"
+  },
+  {
+   "name": "CloseButton-ac311cdb",
+   "atoms": 80,
+   "wide": 0,
+   "bytes": 5175,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 4,
+   "vue_files": 1,
+   "sha256": "56f55af8f777c03201fc662681213db0b890e0b80a35da7c2747aab4163d114a"
+  },
+  {
+   "name": "Constant-63e5a7e6",
+   "atoms": 6,
+   "wide": 0,
+   "bytes": 192,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "f64435f0afb0e1e10db48ed64fa11f6de9beb748800378c3c6bcb60811e465ff"
+  },
+  {
+   "name": "DeleteButton-68a83f31",
+   "atoms": 110,
+   "wide": 0,
+   "bytes": 3316,
+   "masked": 0,
+   "deps": 3,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "312bcc67555eca1b4c3276c60af24c8451510af3063f9a6895431b4b977216e1"
+  },
+  {
+   "name": "DeleteButton-ae5ec681",
+   "atoms": 107,
+   "wide": 0,
+   "bytes": 3284,
+   "masked": 0,
+   "deps": 4,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "bf3ebe83dac77831d417105b4dc0fc0eceedc75bc0e7fdfeb0f2d3efae449f7d"
+  },
+  {
+   "name": "DragBorder-67122526",
+   "atoms": 128,
+   "wide": 0,
+   "bytes": 6034,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "0531ec3be01d810ed7948d5673b3d5740c4a98299fc12a99e4124951ae098577"
+  },
+  {
+   "name": "DragInputBorder-03858d1c",
+   "atoms": 117,
+   "wide": 0,
+   "bytes": 4036,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "4cd24fba24478b7723945af3db43ec7e8aec9fd421caa45ff50c3d10e05c10fc"
+  },
+  {
+   "name": "EnterButton-1d881847",
+   "atoms": 123,
+   "wide": 1,
+   "bytes": 6029,
+   "masked": 0,
+   "deps": 2,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "814ab34d9066c064b99f416184f0c7b67cc05e3e1acb0de826cb78b42efb9c9d"
+  },
+  {
+   "name": "EnterButton-aa5d626d",
+   "atoms": 122,
+   "wide": 1,
+   "bytes": 6393,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "8f51649cc3a5bb482b9368cbd9b69f46eded90f952daa553cec5f58e9e2fce2b"
+  },
+  {
+   "name": "HighlightChar-29942482",
+   "atoms": 116,
+   "wide": 0,
+   "bytes": 5370,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "4b3304600cd79fecf53473118bcf930dbbf8178dd62d119fb125882f2cad5d98"
+  },
+  {
+   "name": "HighlightChar-cb321415",
+   "atoms": 115,
+   "wide": 0,
+   "bytes": 5412,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "0b7dd30c89ecdee21f1bcd18a9381281961344919f3ad77b9d29cbdfe8c37781"
+  },
+  {
+   "name": "HorizontalScroller-b1932e8e",
+   "atoms": 45,
+   "wide": 0,
+   "bytes": 1224,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 1,
+   "sha256": "298b124f4eef31ac21883eba3fdfdd5badd57bc5820b2e2cec93e1c5223029ef"
+  },
+  {
+   "name": "InputChars-65040f69",
+   "atoms": 94,
+   "wide": 0,
+   "bytes": 4727,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "baa46650114fd458fc97b7a69c87ef0822491d0c987ec57fb635d11d70a180db"
+  },
+  {
+   "name": "InputChars-c6c6f3a7",
+   "atoms": 105,
+   "wide": 0,
+   "bytes": 4409,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "52d686289fb22ce418c9f2ee43169a77bfbcbd5c4c64d0a5df250d9f1fa44905"
+  },
+  {
+   "name": "InputPage-7470766b",
+   "atoms": 476,
+   "wide": 5,
+   "bytes": 32113,
+   "masked": 0,
+   "deps": 20,
+   "indeg": 7,
+   "vue_files": 3,
+   "sha256": "ed02d6679ef8e563455b9bee5575f3a416d6da8a288fc986acbffc435f756bec"
+  },
+  {
+   "name": "InputPage-edcb4340",
+   "atoms": 540,
+   "wide": 31,
+   "bytes": 33654,
+   "masked": 0,
+   "deps": 17,
+   "indeg": 4,
+   "vue_files": 3,
+   "sha256": "18ffed76eafe8248313e7ac965a4fbddbb94799e46d2d630a2081cf65f96725b"
+  },
+  {
+   "name": "KeyboardBottomBar-91bbf8d2",
+   "atoms": 129,
+   "wide": 0,
+   "bytes": 6503,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 3,
+   "vue_files": 1,
+   "sha256": "370e4ee3364eb1cdf1bb46835b53d2a06b94552b074e434fb8409eddcec0d2a6"
+  },
+  {
+   "name": "LanguageButton-55b1e280",
+   "atoms": 88,
+   "wide": 0,
+   "bytes": 3698,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "ce45343759ae047f3822ae90405570783f50442fdd0a284c28468509a965281f"
+  },
+  {
+   "name": "MICButton-a4ec6a54",
+   "atoms": 95,
+   "wide": 0,
+   "bytes": 4321,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "8808d6c0369bbe5c2be172eea6606ddbfbb185c46efaa1e2024a1898a851cfe9"
+  },
+  {
+   "name": "MICButton-ad2ac690",
+   "atoms": 82,
+   "wide": 0,
+   "bytes": 6245,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "256aa981fa24bfd62ae41d92d81b38506bbe2df8edcb39c1a167366e3207dcc8"
+  },
+  {
+   "name": "ModeButton-91539221",
+   "atoms": 141,
+   "wide": 0,
+   "bytes": 7236,
+   "masked": 0,
+   "deps": 5,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "859dfdf7ec06df8bce4db28aebf2c179ee0129889c2b0ee7ea20f17d559cf42d"
+  },
+  {
+   "name": "NumberKeyboard-b9891f44",
+   "atoms": 148,
+   "wide": 0,
+   "bytes": 8010,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "04d7920b7aafd36c7054bac34ed3287c2165ad08c5675a69980326ad80a61d71"
+  },
+  {
+   "name": "OnlyCharKeyboard-cc06ae71",
+   "atoms": 211,
+   "wide": 0,
+   "bytes": 11236,
+   "masked": 0,
+   "deps": 5,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "b93023a11a0379751b9b163a889f05fd13180ba6a426dd8ded11436dde91300a"
+  },
+  {
+   "name": "RecordButton-70130ef3",
+   "atoms": 95,
+   "wide": 0,
+   "bytes": 4816,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "a86d76122d4abdaf837ac5bd6a8c2ad5c936030fdaa0d68155a66bc4fc54f7e5"
+  },
+  {
+   "name": "RecordingStatus-773e3275",
+   "atoms": 549,
+   "wide": 8,
+   "bytes": 54464,
+   "masked": 0,
+   "deps": 5,
+   "indeg": 3,
+   "vue_files": 8,
+   "sha256": "5f2d7cad0007770e68e41654deeb36da195580e8f51a902477a24c78b0e18e50"
+  },
+  {
+   "name": "RecordingText-16b3407b",
+   "atoms": 123,
+   "wide": 0,
+   "bytes": 7475,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "f0115c3f6088bcd5870da79dd121dd59a8b1f9869f945f7b3d827ebaa81e2b62"
+  },
+  {
+   "name": "RecordingText-26ee3d64",
+   "atoms": 123,
+   "wide": 0,
+   "bytes": 13620,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "6df3f601996a70b3358d2e5ee6295ad77ea2521762cb35cc22de68315e67e1f1"
+  },
+  {
+   "name": "RecordingText-85dbd463",
+   "atoms": 149,
+   "wide": 0,
+   "bytes": 9353,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "455f7f5bace22943b81aa6ca509753e798d6d60b1a77935c1c945a3a54170208"
+  },
+  {
+   "name": "SpacingButton-d94c10f4",
+   "atoms": 120,
+   "wide": 1,
+   "bytes": 5579,
+   "masked": 0,
+   "deps": 2,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "4274e77798454c3f300cb3758398f50fb2f7b5471b1ebceef666ccfc5691ebe4"
+  },
+  {
+   "name": "SpacingButton-f528e045",
+   "atoms": 120,
+   "wide": 0,
+   "bytes": 4748,
+   "masked": 0,
+   "deps": 2,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "cbb397bd546a19916ecd6312d72939cfbbf047d257bda65caf32575856dda268"
+  },
+  {
+   "name": "SymbolKeyboard-174c684c",
+   "atoms": 239,
+   "wide": 37,
+   "bytes": 11758,
+   "masked": 0,
+   "deps": 5,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "e2c8fb921233a8036c890f0de954e7e1eaeaf1f00ef4f1a9612fced67a417e6d"
+  },
+  {
+   "name": "Toast-47a64e36",
+   "atoms": 183,
+   "wide": 6,
+   "bytes": 18934,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "cdb11a3e326c41da20f5dcf2f2889b29f008b09365bc022e471e89470c887095"
+  },
+  {
+   "name": "Toast-ec6a0027",
+   "atoms": 184,
+   "wide": 6,
+   "bytes": 19181,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "8b093f57f7fbc87424d708c98f40f229d2c963f496e23075bcf8da7abf9b9160"
+  },
+  {
+   "name": "TypeSwitchButton-0cae036f",
+   "atoms": 123,
+   "wide": 0,
+   "bytes": 5881,
+   "masked": 0,
+   "deps": 3,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "23eda9e6b84582c8f033674ca60de60bcd3f65919a135b5b58bc289cd319fac8"
+  },
+  {
+   "name": "TypeSwitchView-4f115b9f",
+   "atoms": 202,
+   "wide": 0,
+   "bytes": 14816,
+   "masked": 0,
+   "deps": 2,
+   "indeg": 1,
+   "vue_files": 6,
+   "sha256": "040a9d401aee451f8cb50367d26a5222af6259cfe414395480b2e76719ed5c83"
+  },
+  {
+   "name": "VolumeAdjustToast-7cf77445",
+   "atoms": 162,
+   "wide": 0,
+   "bytes": 13211,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 2,
+   "sha256": "b823c632fdf7667bf3e12552a5ecb9efe225ee10664559b43825a852ab8e3463"
+  },
+  {
+   "name": "WordsPanel-395c1d56",
+   "atoms": 217,
+   "wide": 0,
+   "bytes": 28820,
+   "masked": 0,
+   "deps": 2,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "ed86a79d8d4e2e3c66c77659c0826a1d5ad349247e61f1bafb9c7f97989ea9c1"
+  },
+  {
+   "name": "WordsPanel-a1ae7812",
+   "atoms": 210,
+   "wide": 0,
+   "bytes": 18304,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 1,
+   "vue_files": 1,
+   "sha256": "ea1516c1142881ea62cac11ec2da9dd99194414d8c206dfe4864bb0eabb65f07"
+  },
+  {
+   "name": "app-f6c5992e",
+   "atoms": 1124,
+   "wide": 33,
+   "bytes": 181722,
+   "masked": 0,
+   "deps": 12,
+   "indeg": 17,
+   "vue_files": 25,
+   "sha256": "8088eadbea523d58efb252d76be38b5e68bdec9c21afde9c62bbe8455abfddaf"
+  },
+  {
+   "name": "app",
+   "atoms": 25,
+   "wide": 0,
+   "bytes": 14651,
+   "masked": 0,
+   "deps": 1,
+   "indeg": 0,
+   "vue_files": 0,
+   "sha256": "ab58ee4eb2c24eef7b06dc79fa869e480330b6203c14465524b69f53a59e4fb4"
+  },
+  {
+   "name": "brightnessManager-b52588bb",
+   "atoms": 7,
+   "wide": 0,
+   "bytes": 179,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "a0289438753dfb3dae8a130602d189e3664874ecd6a19b4cbef919f5604ca33d"
+  },
+  {
+   "name": "buttonEventManager-acde0c27",
+   "atoms": 7,
+   "wide": 0,
+   "bytes": 183,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 0,
+   "sha256": "4411d10fa360d88d15a670e46c6323120b72582c61721779c5efb5599c830f3f"
+  },
+  {
+   "name": "caps_lock_key-a669357c",
+   "atoms": 6,
+   "wide": 0,
+   "bytes": 176,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 5,
+   "vue_files": 0,
+   "sha256": "8f04b895ab8fb3a638fad43a33517b6c6fe5dbde1b41f830d372e823326fbe1f"
+  },
+  {
+   "name": "char_clicked-b3876ae2",
+   "atoms": 9,
+   "wide": 0,
+   "bytes": 237,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "1c28afd758fda136941116c1d98b811f2884d868afa18041b3a1770fd1f7fecc"
+  },
+  {
+   "name": "char_symbol_bg-e9e37161",
+   "atoms": 4,
+   "wide": 0,
+   "bytes": 117,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "10ea0ce1c5f528d3ca20b53417b42b6a53a48c39906267a0f701f59ee86b31c1"
+  },
+  {
+   "name": "func_btn-13aa3b94",
+   "atoms": 11,
+   "wide": 0,
+   "bytes": 293,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 3,
+   "vue_files": 0,
+   "sha256": "11e2d1a83b2782ebd19de521f3a99ffa5b20108303ce1a4dea46ad7f6c8858b5"
+  },
+  {
+   "name": "func_btn-f071a235",
+   "atoms": 4,
+   "wide": 0,
+   "bytes": 111,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "e6448ed3d00d9a4f4b8a6c86502814e8f2c1d4c94c4b634e4b595c631f1e944f"
+  },
+  {
+   "name": "func_btn_bottom-2c108854",
+   "atoms": 8,
+   "wide": 0,
+   "bytes": 238,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "5eba0531b32317f274233085c048c7a1aead2f060a6381a0e5081d978b50f1b0"
+  },
+  {
+   "name": "func_btn_clicked-2eff266d",
+   "atoms": 4,
+   "wide": 0,
+   "bytes": 119,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 3,
+   "vue_files": 0,
+   "sha256": "44889fcb309696dbad1f11118917bab3ac83c99bf059195976312cc66fcc2e0d"
+  },
+  {
+   "name": "globalManager-ca9f5bf5",
+   "atoms": 6,
+   "wide": 0,
+   "bytes": 156,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 4,
+   "vue_files": 0,
+   "sha256": "1dd824cb806a93a60037f56252082d33c0dbdb6fc2c28169545397e6658d134b"
+  },
+  {
+   "name": "logManager-54f7d441",
+   "atoms": 7,
+   "wide": 0,
+   "bytes": 165,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 0,
+   "sha256": "b008c8b443bd1a6b098c3abbdb1c77126b54656ee8047f81ef10227d9c16d3db"
+  },
+  {
+   "name": "lookupServiceManager-112dc69e",
+   "atoms": 110,
+   "wide": 0,
+   "bytes": 7894,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 3,
+   "vue_files": 0,
+   "sha256": "179ea3bebae1eff57deb061d0d3714546d99084d2ae3ca0b17a919f9327ccb82"
+  },
+  {
+   "name": "recordManager-d6bdad2b",
+   "atoms": 218,
+   "wide": 0,
+   "bytes": 12028,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 1,
+   "vue_files": 0,
+   "sha256": "3b895fc73759d6876ef9edb89b4b684274e1815e41f1d4a561ce9d573343a9ab"
+  },
+  {
+   "name": "show_number-5fca6848",
+   "atoms": 6,
+   "wide": 0,
+   "bytes": 174,
+   "masked": 0,
+   "deps": 0,
+   "indeg": 2,
+   "vue_files": 0,
+   "sha256": "0a93481d050a3c34a28725634ea2bd9a96ec6f4045a5d1366cc933b624be3e81"
+  }
+ ]
+}

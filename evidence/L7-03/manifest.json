@@ -1,0 +1,204 @@
+{
+  "bucket": "L7-03",
+  "snapshot": "SNAP-2026-12-15",
+  "schema": "L7-03 manifest v1",
+  "note": "E-<sha256[:12]> 指向 evidence/L7-03/ 下的公开脱敏加工产物；Tier 0 原始 ELF/AMR 未落盘，仅以服务端只读扫描派生文本。",
+  "updated_at": "2026-12-15",
+  "artifacts": [
+    {
+      "alias": "L7-03#1",
+      "id": "E-0d2170be8d33",
+      "path": "evidence/L7-03/scan_switches.py",
+      "sha256": "0d2170be8d339330968f8733b42ce8821eb3e890ab7350a47937ee3f88de4797",
+      "bytes": 5349,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only scanner: rootfs_x ELF + .amr members for USE_* env switches, switch tokens, test/corp URLs (QuickJS atom length repair; sn= redacted)."
+    },
+    {
+      "alias": "L7-03#2",
+      "id": "E-8d3faa0eb875",
+      "path": "evidence/L7-03/switch_hits.json",
+      "sha256": "8d3faa0eb875b28828fc59f2776600bedf9a724842f831133c9b8261bc360693",
+      "bytes": 52880,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "scanner output: inverted maps env_switches/tokens/test_urls/plain_http_urls/corp_strings with source list (relative paths only)."
+    },
+    {
+      "alias": "L7-03#3",
+      "id": "E-a5a298dc7049",
+      "path": "evidence/L7-03/summarize_scan.js",
+      "sha256": "a5a298dc7049c0033ac0c4c1d9d92af97c254853a2046dc43e0c612cbee7b5eb",
+      "bytes": 1079,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "local summarizer for switch_hits.json -> switch_summary.txt."
+    },
+    {
+      "alias": "L7-03#4",
+      "id": "E-75c232941a49",
+      "path": "evidence/L7-03/switch_summary.txt",
+      "sha256": "75c232941a4926e01efb90eb4cbadff084de798c04a2253f6cf988260d4858b2",
+      "bytes": 25266,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "human-readable rollup of env names, tokens, test URLs, plain-http URLs and corp strings."
+    },
+    {
+      "alias": "L7-03#5",
+      "id": "E-c3de90b2995e",
+      "path": "evidence/L7-03/build_matrix.js",
+      "sha256": "c3de90b2995eadbe6520bfc6e763911471f46e60e0c6ff5a420ec673ff5cf114",
+      "bytes": 5466,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "builds per-library switch matrix from switch_hits.json + docs/L5-00 appid->name table."
+    },
+    {
+      "alias": "L7-03#6",
+      "id": "E-e1325137263c",
+      "path": "evidence/L7-03/switch_matrix.tsv",
+      "sha256": "e1325137263c2eccbaa8c97f91722e3c6b71ff5c05214b1e86019232bb132335",
+      "bytes": 11102,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "51 rows: per-app/per-lib env switches, switch tokens, test URLs and corp hosts."
+    },
+    {
+      "alias": "L7-03#7",
+      "id": "E-a547041bbb8d",
+      "path": "evidence/L7-03/switch_matrix_summary.json",
+      "sha256": "a547041bbb8dddf9ca198f8a047910fc22888262ccab1a535d56be50f4f0c8c1",
+      "bytes": 26941,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "summary stats, token file counts, per-app and system-lib detail."
+    },
+    {
+      "alias": "L7-03#8",
+      "id": "E-4d15dbfe585d",
+      "path": "evidence/L7-03/disasm_env_switch.py",
+      "sha256": "4d15dbfe585d01c25e176f5ab90a2394b5bf8607978d0395fb0f1e8270f971cf",
+      "bytes": 7916,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "AArch64 capstone disassembler (ELF64 dynsym + PLT relocation annotation) for YEnvironment/JSGlobalProxy/YMathBookCommon switch functions."
+    },
+    {
+      "alias": "L7-03#9",
+      "id": "E-8b55a3106797",
+      "path": "evidence/L7-03/disasm_env_switch.txt",
+      "sha256": "8b55a3106797ddb829f11266a2d92f49a64ed5247ccf5818360b14cf15cf2392",
+      "bytes": 32704,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "disassembly: usingTestUrl/usingDevUrl/contains/value/setValue, isUsingTestMode, getMathBookTestUrl/formatMathBookUrl/shouldUseTestServer."
+    },
+    {
+      "alias": "L7-03#10",
+      "id": "E-c7805a0ad11b",
+      "path": "evidence/L7-03/probe_pen_env.sh",
+      "sha256": "c7805a0ad11babdbf3b5cb87bc57eefc6b70d4ff49a77545e362aee1f9c17250",
+      "bytes": 889,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only pen probe script: scan /proc/*/environ for USE_* names (values never printed)."
+    },
+    {
+      "alias": "L7-03#11",
+      "id": "E-defc2576dfb9",
+      "path": "evidence/L7-03/pen_env_probe.txt",
+      "sha256": "defc2576dfb97ce5ea82380e35d385aabea14a754cb38c03c0da1cd67e97f38c",
+      "bytes": 200,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "pen probe output: 159 readable processes, 0 with USE_* vars; pid1 matched names empty."
+    },
+    {
+      "alias": "L7-03#12",
+      "id": "E-e6b5ee1bf2bc",
+      "path": "evidence/L7-03/probe_pen_syscfg.sh",
+      "sha256": "e6b5ee1bf2bcfc347dfe0fe7fc287baff41d3d2fa692ab939c02b6be7f6b0683",
+      "bytes": 701,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "read-only pen probe script: list sys_config.conf and debug.cfg keys with values masked."
+    },
+    {
+      "alias": "L7-03#13",
+      "id": "E-056ba9772810",
+      "path": "evidence/L7-03/pen_sys_config_probe.txt",
+      "sha256": "056ba9772810fcadc60c6d73432a74ee3e3a2b4277aa4eeafff4f8d011009803",
+      "bytes": 1113,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "pen probe output: sys_config.conf 231 B / 15 keys, 0 test|env|url keys; debug.cfg 112 B save_* keys only."
+    },
+    {
+      "alias": "L7-03#14",
+      "id": "E-82fbe24813e1",
+      "path": "evidence/L7-03/notes.md",
+      "sha256": "82fbe24813e14f5572f1d34eebec583622c786bfa7d306e63c848d8c46900201",
+      "bytes": 5940,
+      "replay": "recorded",
+      "tags": [
+        "Tier1",
+        "recorded"
+      ],
+      "description": "method, scope, redaction, limitations, replay commands and cross-card relations."
+    },
+    {
+      "alias": "L7-03#15",
+      "id": "E-9c1799af61f2",
+      "path": "evidence/L7-03/make_manifest.js",
+      "sha256": "9c1799af61f2d5f90e3160575a7a7f5b12c123545724027309cb020b4f28b219",
+      "bytes": 3249,
+      "replay": "replay",
+      "tags": [
+        "Tier1",
+        "replay"
+      ],
+      "description": "manifest generator: sha256/E-id computation for evidence/L7-03 artifacts."
+    }
+  ]
+}

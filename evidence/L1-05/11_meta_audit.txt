@@ -1,0 +1,47 @@
+# L1-05 / 11 meta 快照原始行（fw_dump/meta，recorded）
+
+[1] cmdline.txt
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+[2] uname / version
+Linux YoudaoDictionaryPen-057 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+
+[3] mounts.txt（原样）
+/dev/mmcblk0p9 on / type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=442032k,nr_inodes=110508,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /dev/shm type tmpfs (rw,relatime,mode=777)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p11 on /userdata type ext4 (rw,relatime)
+/dev/mmcblk0p9 on /etc/asound.conf type erofs (ro,relatime,user_xattr,acl,cache_strategy=readaround)
+/dev/mmcblk0p12 on /userdisk type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p12 on /etc/hosts type ext4 (rw,relatime)
+/dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)
+
+[4] dmesg.txt 相关行（带行号）
+    5: [    0.157950] printk: bootconsole [uart8250] enabled
+   35: [    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+   80: [    0.307469] ramoops: dmesg-0	0x18000@0x0000000000110000
+   81: [    0.307954] ramoops: dmesg-1	0x18000@0x0000000000128000
+   82: [    0.313569] ramoops: console	0x80000@0x0000000000140000
+   83: [    0.314067] ramoops: pmsg	0x30000@0x00000000001c0000
+   84: [    0.314799] printk: console [ramoops-1] enabled
+   85: [    0.315218] pstore: Registered ramoops as persistent store backend
+   86: [    0.315790] ramoops: using 0xe0000@0x110000, ecc: 0
+   93: [    0.356633] fiq_debugger fiq_debugger.0: IRQ fiq not found
+   94: [    0.357156] fiq_debugger fiq_debugger.0: IRQ wakeup not found
+   95: [    0.357693] fiq_debugger_probe: could not install nmi irq handler
+   96: [    0.358330] printk: console [ttyFIQ0] enabled
+   97: [    0.359132] printk: bootconsole [uart8250] disabled
+   98: [    0.359746] Registered fiq debugger ttyFIQ0
+  304: [    0.677008] pstore: Using crash dump compression: deflate
+  853: [    4.821237] youdao,usb_device_notify adb_mtp_notify: usb_device_notify_probe

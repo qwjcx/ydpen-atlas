@@ -1,0 +1,42 @@
+## 01_inventory (SNAP-2026-12-15, inventory.json; paths relative rootfs_x)
+
+# nmt/ 子目录统计（t=file）
+llmModel: files=3 bytes=275077597
+transformer_c2e: files=21 bytes=59980780
+transformer_e2c: files=3 bytes=59291908
+nmt total files=27 bytes=394350285
+transformer_c2e/lang_resource files=14 bytes=3633205
+
+# 条目（nmt 27 文件 + 2 库，共 29）
+# path	type	bytes	mode	sha256
+oem/YoudaoDictPen/output/libs/libmini-nmt.so	f	2981024	0o644	33c1b9e0afed40a0800b9ce907ada69fc264dd1528b07183e8678c55af165984
+oem/YoudaoDictPen/output/libs/libyddal_base_nmt.so	f	153512	0o755	9bbc147ccc7f11d99e2d0d28871d4794c4d16b6c439649f839c057f57993c9b3
+oem/YoudaoDictPen/output/nmt/llmModel/model.cfg	f	64	0o644	72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1
+oem/YoudaoDictPen/output/nmt/llmModel/model.npz	f	273048446	0o644	4aebd2fbbb7808afea6acfdd495f842a9d42d4b93fd11afebfeb56c2e901bafb
+oem/YoudaoDictPen/output/nmt/llmModel/tokenizer.txt	f	2029087	0o644	b709b23575b3ade39f7cd9e5b02c9d45ccd79882495ac1a3b555e2adec9598f1
+oem/YoudaoDictPen/output/nmt/transformer_c2e/bpe_exclude.voc	f	114	0o644	2a89871cc4cb60f0af1cf56e8ecacbcdb1c37a6319e733b59812e539541b6e53
+oem/YoudaoDictPen/output/nmt/transformer_c2e/checklist	f	1307	0o644	36ad937f276e8b878c7c4b349074e85e3f737789a6e1eaed839c985c2292f16a
+oem/YoudaoDictPen/output/nmt/transformer_c2e/cnen.codec.bin	f	1195957	0o644	e340e583ea9aea0959eb056aaa4ad5ee4d4cd94a825c18367755b53904edccb8
+oem/YoudaoDictPen/output/nmt/transformer_c2e/en.vocab.bin	f	1859622	0o644	e4dc58cd466e2fd1955e30274b4c92d5c4a506e0495deb69064e54104a325a6d
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/chnWordSegVocab	f	1798807	0o644	9904bd026067201b821de344ba1da385a1e93223daaf2bce721ab3f267d9e04f
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_emoji	f	181974	0o644	2ebb8f3d649dd3324c2e60255cd2a066740bef7fd3a3faf1f0e43d33c727937a
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_linuxpath_suffix	f	44	0o644	eee9022f5998914456e53ca5cb029bfcdea731d7970978b89e6dd32daecfadf0
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_placeholder_url_domainName_suffix	f	44	0o644	ef6546bd07abec46085092776a9993a9e5299b3df4c4a17cd38058a4cb6c665b
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_placeholder_url_prefix	f	32	0o644	ebbc2ac13ea9a9ff6525fd6e5c0010147724e9e1e86d10350884d0098ccf664b
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_postfix	f	17	0o644	a3b86a8a80e0a82f091bd9c498aa937ab0804487a3f49a1e0588017a15c6ae24
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_prefix.en	f	263	0o644	589a163c3e64188eb0a26ad1b72f1466fa40bf02d8f92fc8976e0ae0d889a112
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_url_domainName_suffix	f	19	0o644	d2789eb222aab09fffb6ea436ef0ac8bce768cdc144666a53ef6b3a33025e83a
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_url_prefix	f	32	0o644	ebbc2ac13ea9a9ff6525fd6e5c0010147724e9e1e86d10350884d0098ccf664b
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/default_winpath_suffix	f	79	0o644	cee7de5774e717fa51f0b1edc4a3a747c71ad414ec233179aac64550e25f4e7c
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/Dic/jieba.dict.utf8.bin	f	1617607	0o644	e0ce9d1ff3b3790f1044469465bc480923b5473561499ed3e7f2f7b4c7a0ff38
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/engBiWord.dic	f	5876	0o644	f142eea16c288fe8b8b87053acd2122ac7a7e1c808f123b79e845d1ebda02177
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/engWord.dic	f	28045	0o644	79bab0f6e7a7bd68b6c6f416e1250b67b2eed4bdb70bb65d721d51c1c257ace8
+oem/YoudaoDictPen/output/nmt/transformer_c2e/lang_resource/HONORIFICS	f	366	0o644	b8d272faf1f807e881b6258ce3d6bee690b9cd42c0005c0dad727b099e3df787
+oem/YoudaoDictPen/output/nmt/transformer_c2e/model-140000-qsh64.bin	f	53283520	0o644	22c5c9028fc4198abdb9729709e2bdbe95a9926b60ffe802a9b10f024916bea3
+oem/YoudaoDictPen/output/nmt/transformer_c2e/model.cfg	f	341	0o644	555e58a823191c5226d00cdeba3797f0e236abd8ac27c8b41f60dbe896f8d86c
+oem/YoudaoDictPen/output/nmt/transformer_c2e/truecase.vocab.bin	f	6714	0o644	8f08820984a128dccea16387b710a557486417eade895bc24db37a9ba6e97c7d
+oem/YoudaoDictPen/output/nmt/transformer_e2c/checklist	f	92	0o644	4c9bd50914b0f43bd555870b2426e0baff24c7f34361d7f951ad08294da70386
+oem/YoudaoDictPen/output/nmt/transformer_e2c/model.bin	f	57735936	0o644	e4ae8c5955bbe0fe366430b768e15059d3888d0108f497ae408ee907ac462dc5
+oem/YoudaoDictPen/output/nmt/transformer_e2c/model.dat	f	1555880	0o644	e7b8ab7dc479a609e28af6bf00e7460942628d5858b9090056ac81f3da707b63
+
+# libmini-nmt.so / libyddal_base_nmt.so 位于 output/libs，不入 nmt/ 目录计数

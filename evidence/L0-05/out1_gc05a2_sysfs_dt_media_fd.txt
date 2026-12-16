@@ -1,0 +1,1539 @@
+��=== date/uptime/uname ===
+
+Wed Dec 16 00:39:06 CST 2026
+
+8177.05 29435.46
+
+Linux <pen-host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+
+=== i2c devices ===
+
+lrwxrwxrwx 1 root root 0 Dec 16 00:39 2-000c -> ../../../devices/platform/ffa10000.i2c/i2c-2/2-000c
+
+lrwxrwxrwx 1 root root 0 Dec 16 00:39 2-0037 -> ../../../devices/platform/ffa10000.i2c/i2c-2/2-0037
+
+-- 2-0037
+
+driver
+
+modalias
+
+name
+
+of_node
+
+power
+
+subsystem
+
+supplier:i2c:0-0020
+
+supplier:platform:ffac0000.gpio
+
+supplier:platform:pinctrl
+
+supplier:regulator:regulator.14
+
+supplier:regulator:regulator.15
+
+supplier:regulator:regulator.8
+
+uevent
+
+video4linux
+
+name: gc05a2
+
+modalias: of:Ngc05a2T(null)Cgalaxycore,gc05a2
+
+driver: gc05a2
+
+runtime: active / auto
+
+-- 2-000c
+
+dacval
+
+driver
+
+modalias
+
+name
+
+of_node
+
+power
+
+subsystem
+
+supplier:platform:vcc_af_2v8
+
+supplier:regulator:regulator.1
+
+uevent
+
+video4linux
+
+name: dw9714
+
+modalias: of:Ndw9714T(null)Cdongwoon,dw9714
+
+driver: dw9714
+
+runtime: active / auto
+
+=== DT i2c@ffa10000 ===
+
+#address-cells
+
+#size-cells
+
+clock-frequency
+
+clock-names
+
+clocks
+
+compatible
+
+dw9714@c
+
+gc05a2@37
+
+interrupts
+
+name
+
+pinctrl-0
+
+pinctrl-names
+
+reg
+
+status
+
+compatible=rockchip,rk3562-i2c rockchip,rk3399-i2c 
+
+clock-frequency= ��
+
+status=okay 
+
+=== gc05a2@37 ===
+
+avdd-supply
+
+clock-names
+
+clocks
+
+compatible
+
+dovdd-supply
+
+dvdd-supply
+
+lens-focus
+
+name
+
+pinctrl-0
+
+pinctrl-names
+
+port
+
+pwdn-gpios
+
+reg
+
+rockchip,camera-module-facing
+
+rockchip,camera-module-index
+
+rockchip,camera-module-lens-name
+
+rockchip,camera-module-name
+
+status
+
+compatible=galaxycore,gc05a2 
+
+status=okay 
+
+rockchip,camera-module-facing=back 
+
+rockchip,camera-module-index=   
+
+rockchip,camera-module-name=default 
+
+rockchip,camera-module-lens-name=default 
+
+clock-names=xvclk 
+
+pinctrl-names=default 
+
+reg= 00 00 00 37
+
+clocks= 00 00 00 02 00 00 00 14
+
+pwdn-gpios= 00 00 00 52 00 00 00 11 00 00 00 00
+
+reset-gpios=
+
+avdd-supply= 00 00 00 ae
+
+dovdd-supply= 00 00 00 af
+
+dvdd-supply= 00 00 00 b0
+
+pinctrl-0= 00 00 00 ad
+
+=== dw9714@c ===
+
+avdd-supply
+
+compatible
+
+name
+
+phandle
+
+reg
+
+rockchip,camera-module-facing
+
+rockchip,camera-module-index
+
+rockchip,vcm-max-current
+
+rockchip,vcm-rated-current
+
+rockchip,vcm-start-current
+
+rockchip,vcm-step-mode
+
+status
+
+ssh : sh: can't open /proc/device-tree/i2c@ffa10000/dw9714@c/clock-names: no such file
+
+@b(WMOn L�:1 W[&{: 129
+
+
+
+
+
+ 
+
+compatible=dongwoon,dw9714 
+
+status=okay 
+
+clock-names=
+
+=== video nodes B ===
+
+video11 dev=81:11 name=stream_cif_mipi_id0 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video12 dev=81:12 name=stream_cif_mipi_id1 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video13 dev=81:13 name=stream_cif_mipi_id2 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video14 dev=81:14 name=stream_cif_mipi_id3 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video15 dev=81:15 name=rkcif_scale_ch0 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video16 dev=81:16 name=rkcif_scale_ch1 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video17 dev=81:17 name=rkcif_scale_ch2 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video18 dev=81:18 name=rkcif_scale_ch3 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video19 dev=81:19 name=rkcif_tools_id0 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video20 dev=81:20 name=rkcif_tools_id1 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video21 dev=81:21 name=rkcif_tools_id2 platform=rkcif-mipi-lvds2 driver=rkcif
+
+video29 dev=81:29 name=rkisp_mainpath platform=rkisp-vir1 driver=rkisp
+
+video30 dev=81:30 name=rkisp_selfpath platform=rkisp-vir1 driver=rkisp
+
+video31 dev=81:31 name=rkisp_iqtool platform=rkisp-vir1 driver=rkisp
+
+video32 dev=81:32 name=rkisp_rawrd0_m platform=rkisp-vir1 driver=rkisp
+
+video33 dev=81:33 name=rkisp_rawrd2_s platform=rkisp-vir1 driver=rkisp
+
+video34 dev=81:34 name=rkisp-statistics platform=rkisp-vir1 driver=rkisp
+
+video35 dev=81:35 name=rkisp-input-params platform=rkisp-vir1 driver=rkisp
+
+=== counts ===
+
+36
+
+36
+
+=== media/subdev ===
+
+/dev/media0
+
+/dev/media1
+
+/dev/media2
+
+/dev/media3
+
+/dev/v4l-subdev0
+
+/dev/v4l-subdev1
+
+/dev/v4l-subdev10
+
+/dev/v4l-subdev2
+
+/dev/v4l-subdev3
+
+/dev/v4l-subdev4
+
+/dev/v4l-subdev5
+
+/dev/v4l-subdev6
+
+/dev/v4l-subdev7
+
+/dev/v4l-subdev8
+
+/dev/v4l-subdev9
+
+=== media1 ===
+
+Media controller API version 5.10.160
+
+
+
+Media device information
+
+------------------------
+
+driver          rkcif
+
+model           rkcif-mipi-lvds2
+
+serial          
+
+bus info        
+
+hw revision     0x0
+
+driver version  5.10.160
+
+
+
+Device topology
+
+- entity 1: stream_cif_mipi_id0 (1 pad, 11 links)
+
+            type Node subtype V4L flags 0
+
+            device node name /dev/video11
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 [ENABLED]
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 5: stream_cif_mipi_id1 (1 pad, 11 links)
+
+            type Node subtype V4L flags 0
+
+            device node name /dev/video12
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 [ENABLED]
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 9: stream_cif_mipi_id2 (1 pad, 11 links)
+
+            type Node subtype V4L flags 0
+
+            device node name /dev/video13
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 [ENABLED]
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 13: stream_cif_mipi_id3 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video14
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 [ENABLED]
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 17: rkcif_scale_ch0 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video15
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 [ENABLED]
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 21: rkcif_scale_ch1 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video16
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 [ENABLED]
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 25: rkcif_scale_ch2 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video17
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 [ENABLED]
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 29: rkcif_scale_ch3 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video18
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 [ENABLED]
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 33: rkcif_tools_id0 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video19
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 [ENABLED]
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 37: rkcif_tools_id1 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video20
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 [ENABLED]
+
+		<- "rockchip-mipi-csi2":11 []
+
+
+
+- entity 41: rkcif_tools_id2 (1 pad, 11 links)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video21
+
+	pad0: Sink
+
+		<- "rockchip-mipi-csi2":1 []
+
+		<- "rockchip-mipi-csi2":2 []
+
+		<- "rockchip-mipi-csi2":3 []
+
+		<- "rockchip-mipi-csi2":4 []
+
+		<- "rockchip-mipi-csi2":5 []
+
+		<- "rockchip-mipi-csi2":6 []
+
+		<- "rockchip-mipi-csi2":7 []
+
+		<- "rockchip-mipi-csi2":8 []
+
+		<- "rockchip-mipi-csi2":9 []
+
+		<- "rockchip-mipi-csi2":10 []
+
+		<- "rockchip-mipi-csi2":11 [ENABLED]
+
+
+
+- entity 45: rockchip-mipi-csi2 (12 pads, 122 links)
+
+             type V4L2 subdev subtype Unknown flags 0
+
+             device node name /dev/v4l-subdev5
+
+	pad0: Sink
+
+		[fmt:SGRBG10_1X10/2592x1944 field:none
+
+		 crop.bounds:(0,0)/2592x1944
+
+		 crop:(0,0)/2592x1944]
+
+		<- "rockchip-csi2-dphy3":1 [ENABLED]
+
+	pad1: Source
+
+		-> "stream_cif_mipi_id0":0 [ENABLED]
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad2: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 [ENABLED]
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad3: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 [ENABLED]
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad4: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 [ENABLED]
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad5: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 [ENABLED]
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad6: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 [ENABLED]
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad7: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 [ENABLED]
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad8: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 [ENABLED]
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad9: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 [ENABLED]
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 []
+
+	pad10: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 [ENABLED]
+
+		-> "rkcif_tools_id2":0 []
+
+	pad11: Source
+
+		-> "stream_cif_mipi_id0":0 []
+
+		-> "stream_cif_mipi_id1":0 []
+
+		-> "stream_cif_mipi_id2":0 []
+
+		-> "stream_cif_mipi_id3":0 []
+
+		-> "rkcif_scale_ch0":0 []
+
+		-> "rkcif_scale_ch1":0 []
+
+		-> "rkcif_scale_ch2":0 []
+
+		-> "rkcif_scale_ch3":0 []
+
+		-> "rkcif_tools_id0":0 []
+
+		-> "rkcif_tools_id1":0 []
+
+		-> "rkcif_tools_id2":0 [ENABLED]
+
+
+
+- entity 58: rockchip-csi2-dphy3 (2 pads, 2 links)
+
+             type V4L2 subdev subtype Unknown flags 0
+
+             device node name /dev/v4l-subdev6
+
+	pad0: Sink
+
+		[fmt:SGRBG10_1X10/2592x1944@10000/300000 field:none]
+
+		<- "m01_b_gc05a2 2-0037":0 [ENABLED]
+
+	pad1: Source
+
+		-> "rockchip-mipi-csi2":0 [ENABLED]
+
+
+
+- entity 63: m01_b_gc05a2 2-0037 (1 pad, 1 link)
+
+             type V4L2 subdev subtype Sensor flags 0
+
+             device node name /dev/v4l-subdev7
+
+	pad0: Source
+
+		[fmt:SGRBG10_1X10/2592x1944@10000/300000 field:none]
+
+		-> "rockchip-csi2-dphy3":0 [ENABLED]
+
+
+
+- entity 67: m01_b_dw9714 2-000c (0 pad, 0 link)
+
+             type V4L2 subdev subtype Lens flags 0
+
+             device node name /dev/v4l-subdev8
+
+
+
+=== media3 ===
+
+Media controller API version 5.10.160
+
+
+
+Media device information
+
+------------------------
+
+driver          rkisp-vir1
+
+model           rkisp1
+
+serial          
+
+bus info        
+
+hw revision     0x0
+
+driver version  5.10.160
+
+
+
+Device topology
+
+- entity 1: rkisp-isp-subdev (4 pads, 8 links)
+
+            type V4L2 subdev subtype Unknown flags 0
+
+            device node name /dev/v4l-subdev9
+
+	pad0: Sink
+
+		[fmt:SGRBG10_1X10/2592x1944 field:none
+
+		 crop.bounds:(0,0)/2592x1944
+
+		 crop:(0,0)/2592x1944]
+
+		<- "rkisp_rawrd0_m":0 []
+
+		<- "rkisp_rawrd2_s":0 [ENABLED]
+
+		<- "rkcif-mipi-lvds2":0 [ENABLED]
+
+	pad1: Sink
+
+		<- "rkisp-input-params":0 [ENABLED]
+
+	pad2: Source
+
+		[fmt:YUYV8_2X8/2592x1944 field:none colorspace:smpte170m quantization:full-range
+
+		 crop.bounds:(0,0)/2592x1944
+
+		 crop:(0,0)/2592x1944]
+
+		-> "rkisp_mainpath":0 [ENABLED]
+
+		-> "rkisp_selfpath":0 [ENABLED]
+
+		-> "rkisp_iqtool":0 [ENABLED]
+
+	pad3: Source
+
+		-> "rkisp-statistics":0 [ENABLED]
+
+
+
+- entity 6: rkisp_mainpath (1 pad, 1 link)
+
+            type Node subtype V4L flags 0
+
+            device node name /dev/video29
+
+	pad0: Sink
+
+		<- "rkisp-isp-subdev":2 [ENABLED]
+
+
+
+- entity 12: rkisp_selfpath (1 pad, 1 link)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video30
+
+	pad0: Sink
+
+		<- "rkisp-isp-subdev":2 [ENABLED]
+
+
+
+- entity 18: rkisp_iqtool (1 pad, 1 link)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video31
+
+	pad0: Sink
+
+		<- "rkisp-isp-subdev":2 [ENABLED]
+
+
+
+- entity 24: rkisp_rawrd0_m (1 pad, 1 link)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video32
+
+	pad0: Source
+
+		-> "rkisp-isp-subdev":0 []
+
+
+
+- entity 30: rkisp_rawrd2_s (1 pad, 1 link)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video33
+
+	pad0: Source
+
+		-> "rkisp-isp-subdev":0 [ENABLED]
+
+
+
+- entity 36: rkisp-statistics (1 pad, 1 link)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video34
+
+	pad0: Sink
+
+		<- "rkisp-isp-subdev":3 [ENABLED]
+
+
+
+- entity 42: rkisp-input-params (1 pad, 1 link)
+
+             type Node subtype V4L flags 0
+
+             device node name /dev/video35
+
+	pad0: Source
+
+		-> "rkisp-isp-subdev":1 [ENABLED]
+
+
+
+- entity 48: rkcif-mipi-lvds2 (1 pad, 1 link)
+
+             type V4L2 subdev subtype Unknown flags 0
+
+             device node name /dev/v4l-subdev10
+
+	pad0: Source
+
+		[fmt:SGRBG10_1X10/2592x1944@10000/300000 field:none]
+
+		-> "rkisp-isp-subdev":0 [ENABLED]
+
+
+
+=== v4l2-ctl list-devices ===
+
+rkisp-statistics (platform: rkisp):
+
+	/dev/video27
+
+	/dev/video28
+
+	/dev/video34
+
+	/dev/video35
+
+
+
+rkcif-mipi-lvds (platform:rkcif):
+
+	/dev/media0
+
+	/dev/media1
+
+
+
+rkcif (platform:rkcif-mipi-lvds):
+
+	/dev/video0
+
+	/dev/video1
+
+	/dev/video2
+
+	/dev/video3
+
+	/dev/video4
+
+	/dev/video5
+
+	/dev/video6
+
+	/dev/video7
+
+	/dev/video8
+
+	/dev/video9
+
+	/dev/video10
+
+
+
+rkcif (platform:rkcif-mipi-lvds2):
+
+	/dev/video11
+
+	/dev/video12
+
+	/dev/video13
+
+	/dev/video14
+
+	/dev/video15
+
+	/dev/video16
+
+	/dev/video17
+
+	/dev/video18
+
+	/dev/video19
+
+	/dev/video20
+
+	/dev/video21
+
+
+
+rkisp_mainpath (platform:rkisp-vir0):
+
+	/dev/video22
+
+	/dev/video23
+
+	/dev/video24
+
+	/dev/video25
+
+	/dev/video26
+
+	/dev/media2
+
+
+
+rkisp_mainpath (platform:rkisp-vir1):
+
+	/dev/video29
+
+	/dev/video30
+
+	/dev/video31
+
+	/dev/video32
+
+	/dev/video33
+
+	/dev/media3
+
+
+
+=== modules ===
+
+dw9714 20480 2 - Live 0xffffffc000655000
+
+gc05a2 32768 2 - Live 0xffffffc000648000
+
+=== sys/module ===
+
+/sys/module/dw9714
+
+/sys/module/gc05a2
+
+/sys/module/video_rkcif
+
+/sys/module/video_rkisp
+
+=== i2c drivers ===
+
+dw9714
+
+gc05a2
+
+2-0037
+
+bind
+
+module
+
+uevent
+
+unbind
+
+2-000c
+
+bind
+
+module
+
+uevent
+
+unbind
+
+=== platform drivers ===
+
+bind rkcif-mipi-lvds rkcif-mipi-lvds2 uevent unbind 
+
+bind rkisp-vir0 rkisp-vir1 uevent unbind 
+
+=== video fd holders ===
+
+411 rkaiq_3A_server /dev/v4l-subdev0
+
+411 rkaiq_3A_server /dev/v4l-subdev2
+
+411 rkaiq_3A_server /dev/v4l-subdev3
+
+411 rkaiq_3A_server /dev/v4l-subdev5
+
+411 rkaiq_3A_server /dev/v4l-subdev7
+
+411 rkaiq_3A_server /dev/v4l-subdev8
+
+411 rkaiq_3A_server /dev/v4l-subdev9
+
+411 rkaiq_3A_server /dev/video0
+
+411 rkaiq_3A_server /dev/video1
+
+411 rkaiq_3A_server /dev/video11
+
+411 rkaiq_3A_server /dev/video12
+
+411 rkaiq_3A_server /dev/video25
+
+411 rkaiq_3A_server /dev/video26
+
+411 rkaiq_3A_server /dev/video27
+
+411 rkaiq_3A_server /dev/video28
+
+411 rkaiq_3A_server /dev/video32
+
+411 rkaiq_3A_server /dev/video33
+
+411 rkaiq_3A_server /dev/video34
+
+411 rkaiq_3A_server /dev/video35
+
+483 CaptureFrame /dev/v4l-subdev2
+
+483 CaptureFrame /dev/video22
+
+483 CaptureFrame /dev/video23
+
+=== ps camera procs ===
+
+  137     1 /usr/bin/guardian_run ubusd
+
+  159     1 /usr/bin/guardian_run /usr/bin/runDictPen
+
+  322     1 /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+
+  323     1 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+
+  373     1 /usr/bin/guardian_run /usr/bin/runCapFrame
+
+  407     1 /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+
+  411   407 /usr/bin/rkaiq_3A_server
+
+  413   407 logger -t rkaiq_3A
+
+  423     1 /usr/bin/guardian_run /usr/bin/runWpas
+
+  424     1 /usr/bin/guardian_run /usr/bin/runWifiMgr
+
+  483   379 /usr/bin/CaptureFrame
+
+  746     1 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+
+ 1036     1 /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+
+ 1050     1 /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+
+ 1059     1 /usr/bin/guardian_run /usr/bin/runBluez
+
+ 1072     1 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+
+ 1085     1 /usr/bin/guardian_run /usr/bin/runBtMgr
+
+ 1100     1 /usr/bin/guardian_run /usr/bin/runOtaMgr
+
+=== video29 attrs ===
+
+dev
+
+dev_debug
+
+device
+
+index
+
+name
+
+power
+
+subsystem
+
+uevent
+
+=== v4l2-ctl --info video29 (read-only) ===
+
+Driver Info:
+
+	Driver name      : rkisp_v8
+
+	Card type        : rkisp_mainpath
+
+	Bus info         : platform:rkisp-vir1
+
+	Driver version   : 2.5.0
+
+	Capabilities     : 0x84201000
+
+		Video Capture Multiplanar
+
+		Streaming
+
+		Extended Pix Format
+
+		Device Capabilities
+
+	Device Caps      : 0x04201000
+
+		Video Capture Multiplanar
+
+		Streaming
+
+		Extended Pix Format
+
+Media Driver Info:
+
+	Driver name      : rkisp-vir1
+
+	Model            : rkisp1
+
+	Serial           : 
+
+	Bus info         : 
+
+	Media version    : 5.10.160
+
+	Hardware revision: 0x00000000 (0)
+
+	Driver version   : 5.10.160
+
+Interface Info:
+
+	ID               : 0x03000007
+
+	Type             : V4L Video
+
+=== v4l2-ctl --info video11 (read-only) ===
+
+Driver Info:
+
+	Driver name      : rkcif
+
+	Card type        : rkcif
+
+	Bus info         : platform:rkcif-mipi-lvds2
+
+	Driver version   : 5.10.160
+
+	Capabilities     : 0x84201000
+
+		Video Capture Multiplanar
+
+		Streaming
+
+		Extended Pix Format
+
+		Device Capabilities
+
+	Device Caps      : 0x04201000
+
+		Video Capture Multiplanar
+
+		Streaming
+
+		Extended Pix Format
+
+Media Driver Info:
+
+	Driver name      : rkcif
+
+	Model            : rkcif-mipi-lvds2
+
+	Serial           : 
+
+	Bus info         : 
+
+	Media version    : 5.10.160
+
+	Hardware revision: 0x00000000 (0)
+
+	Driver version   : 5.10.160
+
+Interface Info:
+
+	ID               : 0x03000002
+
+	Type             : V4L Video
+
+=== DONE ===
+
+

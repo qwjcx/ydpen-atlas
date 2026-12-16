@@ -1,0 +1,206 @@
+{
+ "bucket": "L1-05",
+ "title": "调试与日志接口",
+ "rubric": "F",
+ "snapshot": "SNAP-2026-12-15",
+ "generated_at": "2026-12-16",
+ "capture": {
+  "source": "fw_dump/meta (SNAP-2026-12-15) + server extracted system_a rootfs_x (inventory.json consistent) + evidence/L2-04 recorded runtime files",
+  "method": "只读 cat/grep/stat/sha256sum/strings/readelf + capstone 5.0.7 静态反汇编；未改设备、未做动态开关实验",
+  "verification": "rootfs_x 关键文件 sha256/大小/权限与 inventory.json 对照（见 10_inventory_anchor.txt）"
+ },
+ "redaction": "构建路径→<build-path>；adbd_auth 口令 MD5→<md5-redacted>；不含完整 SN/密钥/本机绝对路径/设备 IP",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为文件整文件哈希；path 相对仓库根",
+ "evidence": [
+  {
+   "id": "E-518d635043a7",
+   "sha256": "518d635043a7fbbec9466be288633662b1ece1577300e59b0282d66447e88298",
+   "bytes": 1592,
+   "path": "evidence/L1-05/EVIDENCE.md",
+   "tier": "Tier 1",
+   "kind": "doc",
+   "replay": "recorded",
+   "description": "本桶证据说明：采集条件、方法、脱敏、局限"
+  },
+  {
+   "id": "E-82852737125c",
+   "sha256": "82852737125c166b18340b958980d12caf9550a29bfd574f48d41405d99e6f70",
+   "bytes": 3818,
+   "path": "evidence/L1-05/01_debug_uart_console.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "S01DisableDebugUart/rcS/inittab 原文、cmdline 8 token、dmesg console/fiq 行、devmem 写 0xff080018=0x110000"
+  },
+  {
+   "id": "E-4f6f63ad910e",
+   "sha256": "4f6f63ad910ea662a3906e7b51cea05e6bb711d4c1211aab679eeead2ef5b3f1",
+   "bytes": 6371,
+   "path": "evidence/L1-05/02_syslog_klogd.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "S22syslogd/S23klogd/start_logging/tar_syslog/syslog.conf 原文；ps 参数；/dev/log 与 /userdata/syslog 列表"
+  },
+  {
+   "id": "E-7d190b76950a",
+   "sha256": "7d190b76950a08b6e0083e1675a89b9ffd5f2a85faf0fd668e60a21db13a7f72",
+   "bytes": 8741,
+   "path": "evidence/L1-05/03_zlog.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "15 份 zlog 配置全文（usr 11 + oem 4）、libzlog 映射 8 次、7 个 /tmp/zlog_*.lock、LOG_LOCAL7 路由"
+  },
+  {
+   "id": "E-875207ef83bd",
+   "sha256": "875207ef83bd02ec32fe12d12217f5d60b44372cb5f2bef377f45334bcd6eb05",
+   "bytes": 3564,
+   "path": "evidence/L1-05/04_debug_cfg.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "etc/debug.cfg 原文、S01systeminit 640-660 复制逻辑、13 个 run* save_core 消费点、remount_diskpart"
+  },
+  {
+   "id": "E-333553a44e59",
+   "sha256": "333553a44e59183085fb3fcab3eefed80a9a32413797578e04c73b08a1b89e62",
+   "bytes": 5011,
+   "path": "evidence/L1-05/05_adb_control.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": ".usb_config 默认值、S98usbdevice 关键段、adbd_auth.sh（哈希脱敏）、adbd 字符串、youdao_set_adb 命令模板"
+  },
+  {
+   "id": "E-90cd35e6e9bf",
+   "sha256": "90cd35e6e9bf4c19ca8c3251d570e164de9f57fc1969eb0b382817e56aff458b",
+   "bytes": 19093,
+   "path": "evidence/L1-05/06_adb_disasm.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "derived",
+   "description": "capstone 反汇编：JSystemInfoProxy set/getAdbEnable → YSystemInfoModule → YSystemInfoAdapter → youdao_set_adb（GOT 符号已解析）"
+  },
+  {
+   "id": "E-7abf99be8818",
+   "sha256": "7abf99be8818db604c2e45aacdcfa75e361def343e175eaf30935e36b3f43958",
+   "bytes": 3289,
+   "path": "evidence/L1-05/07_miniapp_dbg_socket.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "/var/run/miniapp-dbg.socket 运行态（inode 2671、miniapp fd 73、0755）、miniapp_cli 与 libfalcon 字符串与用法"
+  },
+  {
+   "id": "E-9bb56432f999",
+   "sha256": "9bb56432f9990164e0ffd98934e153d18be14ab26e010c1854231e4c4ffa3e75",
+   "bytes": 2975,
+   "path": "evidence/L1-05/08_pstore.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "fstab pstore、dmesg ramoops 4 区、S99collect_panic 原文、syslog 目录无 kernel_panic_* 子目录"
+  },
+  {
+   "id": "E-2c0184aa475d",
+   "sha256": "2c0184aa475df3921150ce7746ce027b20dfbb173912576c4cc7e4e749011ad6",
+   "bytes": 5664,
+   "path": "evidence/L1-05/09_rockchip_test.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "rockchip_test.sh 原文与 15 模块菜单、目录统计 57 文件/50 sh/17 目录、S99-auto-reboot、S99_run_test_scripts"
+  },
+  {
+   "id": "E-fc6a1bfda39d",
+   "sha256": "fc6a1bfda39d877bf24d1483ba575d80e49a4dff4be519ce92e44587a628c2ca",
+   "bytes": 5737,
+   "path": "evidence/L1-05/10_inventory_anchor.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "derived",
+   "description": "关键文件 sha256/权限/大小 锚点、计数与工具版本、inventory.json 对照"
+  },
+  {
+   "id": "E-c23868a2d575",
+   "sha256": "c23868a2d575c7a693f9089397a017d003d8aedaa702d6d35f1d0be26953d0a5",
+   "bytes": 3142,
+   "path": "evidence/L1-05/11_meta_audit.txt",
+   "tier": "Tier 1",
+   "kind": "output",
+   "replay": "recorded",
+   "description": "fw_dump/meta cmdline/uname/version/mounts 原文与 dmesg 相关行（带行号）"
+  },
+  {
+   "id": "E-ebbffd3101f7",
+   "sha256": "ebbffd3101f77f9813a4bb367cec84f72c4c840480c932082926b83aa0a58ab0",
+   "bytes": 4241,
+   "path": "evidence/L1-05/scripts/collect.sh",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "只读采集：rootfs_x 关键文件哈希/原文/计数/字符串/符号（ROOTFS_X 环境变量）"
+  },
+  {
+   "id": "E-6175f58c983b",
+   "sha256": "6175f58c983bd32c16de2024f335c7563254ad320bbe1f5b6b4db7ee1b56c555",
+   "bytes": 1421,
+   "path": "evidence/L1-05/scripts/collect_extra.sh",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "只读采集补集：fstab、etc/default、引用方、debug.cfg 消费点、rockchip-test 目录、miniapp_cli 用法"
+  },
+  {
+   "id": "E-b885edbdb226",
+   "sha256": "b885edbdb226a92b3e809c034e3d99d9fd1c70891cc71393a9206c45e956c09e",
+   "bytes": 4079,
+   "path": "evidence/L1-05/scripts/disasm_adb2.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "capstone 5.0.7：libjsapi_export_core.so 与 libyddal_business_core.so 的 ADB 开关函数反汇编（含 PLT/字符串注释）"
+  },
+  {
+   "id": "E-0d3623c9cfba",
+   "sha256": "0d3623c9cfba7c9ee0f8bf8ffe76687bb8d4fcae827e2330fb3670eef147c4ac",
+   "bytes": 3534,
+   "path": "evidence/L1-05/scripts/disasm_hal_adb.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "capstone 5.0.7：libydhal_base.so youdao_set_adb 与 libyddal_adapter_core.so setAdbStatus 反汇编"
+  },
+  {
+   "id": "E-6e11a1b3251e",
+   "sha256": "6e11a1b3251eff3757562fd6181b8d692458133016262bbf3447d4c28cef33a6",
+   "bytes": 3035,
+   "path": "evidence/L1-05/scripts/resolve_stub_adb.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "解析 setAdbEnable 路径上的 GOT stub 符号（.rela.dyn）"
+  },
+  {
+   "id": "E-480a0ae9accc",
+   "sha256": "480a0ae9accc58f9806c1b97b64a667edc788bb35640e963a7707bc1e554fe2d",
+   "bytes": 20494,
+   "path": "evidence/L1-05/scripts/build_evidence.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "把原始采集输出切分/脱敏为 01-11 证据文件"
+  },
+  {
+   "id": "E-82dab3d3e703",
+   "sha256": "82dab3d3e7034f90972ce3fe8a07189bcf46b8f185544c3be26a653f1c1c6f04",
+   "bytes": 4502,
+   "path": "evidence/L1-05/scripts/make_manifest.py",
+   "tier": "Tier 1",
+   "kind": "script",
+   "replay": "replay",
+   "description": "生成本 manifest（sha256 → E-<sha256[:12]>）"
+  }
+ ]
+}

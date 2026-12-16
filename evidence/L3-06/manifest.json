@@ -1,0 +1,890 @@
+{
+ "bucket": "L3-06",
+ "title": "音频前端（rubric B）",
+ "snapshot": "SNAP-2026-12-15",
+ "source": {
+  "name": "rootfs_x (system_a erofs unpack) + pen runtime (read-only /proc)",
+  "in_repo": false,
+  "note": "固件二进制不随公开仓库分发；本包仅保留元数据/哈希/符号名/脱敏字符串摘录"
+ },
+ "toolchain": {
+  "python_local": "3.14.6",
+  "python_server": "3.12.3",
+  "server_kernel": "Linux 6.8.0-151-generic"
+ },
+ "entries": [
+  {
+   "id": "E-17b0948205d3",
+   "sha256": "17b0948205d363caa729d7078fb74756fbaa5471483d82f801bf042230d585ea",
+   "path": "evidence/L3-06/README.md",
+   "bytes": 5503,
+   "description": "证据包说明（目录、重放步骤、脱敏与限制）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-10aa4e85564d",
+   "sha256": "10aa4e85564de640b1f080818f4f35bbb908506006f2003fed24d6f2e54be2c5",
+   "path": "evidence/L3-06/asound_strings.py",
+   "bytes": 1337,
+   "description": "libasound/speexrate 定制字符串抽取（产出 out11）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0d5cadb5f9ad",
+   "sha256": "0d5cadb5f9ad2f64f56a8ef45e3368f78b7bf10fabfe3bec898519b4d71e14c4",
+   "path": "evidence/L3-06/build_outputs.py",
+   "bytes": 5906,
+   "description": "构建 out2/out3/out4 与 exports/（需临时 _work/ 二进制）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-47de41060f33",
+   "sha256": "47de41060f338c00f46f88d331354b4b3236be779b52aa426b2e376b8b6986ca",
+   "path": "evidence/L3-06/dump_imports.py",
+   "bytes": 429,
+   "description": "SoundPlayer/SoundRecord 导入符号转储（辅助）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c389bf41be61",
+   "sha256": "c389bf41be619159ffb82856eddffd6ccd062e9f0cf84826255cf6bf2f67f382",
+   "path": "evidence/L3-06/dump_imports2.py",
+   "bytes": 580,
+   "description": "两守护进程音频相关导入筛选（辅助）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-58f0ba1f45ac",
+   "sha256": "58f0ba1f45ac7dd51119529bb8614646e5c6317ca1c6f5e5852288278c6183e0",
+   "path": "evidence/L3-06/dump_needed.py",
+   "bytes": 1429,
+   "description": "关键二进制 NEEDED 明细（产出 out8）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-7ae87eaeecfc",
+   "sha256": "7ae87eaeecfc9f0278379fa73d4cb6f0a6e0e47710b14bcead383c9745c2a61f",
+   "path": "evidence/L3-06/elfscan_server.py",
+   "bytes": 5265,
+   "description": "服务器端只读 ELF 扫描脚本（产出 raw/*）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2e2acbe9787b",
+   "sha256": "2e2acbe9787b3d3a5b091f5f06210a19c1b94bd1f4c181809332305309947177",
+   "path": "exports/alsa-lib_libasound_module_conf_pulse.so.exports.tsv",
+   "bytes": 171,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_conf_pulse.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dd29a64445d1",
+   "sha256": "dd29a64445d1b5ddddf1d6c895c76d9317fe952e712ae2b73968e44782404f2c",
+   "path": "exports/alsa-lib_libasound_module_ctl_arcam_av.so.exports.tsv",
+   "bytes": 464,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_ctl_arcam_av.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8220652475d6",
+   "sha256": "8220652475d6afe327f1ec6eb9a84d5e090934499976ad7268b009f1d2f239fc",
+   "path": "exports/alsa-lib_libasound_module_ctl_bluealsa.so.exports.tsv",
+   "bytes": 1022,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_ctl_bluealsa.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b3dfdbe0c319",
+   "sha256": "b3dfdbe0c319effcc1de27e0f8e7323a54b17b1a76e4f871d132ef5f0df73dfc",
+   "path": "exports/alsa-lib_libasound_module_ctl_oss.so.exports.tsv",
+   "bytes": 140,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_ctl_oss.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9727ce4aee3a",
+   "sha256": "9727ce4aee3ab6d1a57c4a5affd0aabe8f80931820ec6efcacbf0b9d7e715998",
+   "path": "exports/alsa-lib_libasound_module_ctl_pulse.so.exports.tsv",
+   "bytes": 498,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_ctl_pulse.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-873b3c86fd9c",
+   "sha256": "873b3c86fd9c6f6d989866ab48228e39898a965e3849d2c562926a9ac8b93a02",
+   "path": "exports/alsa-lib_libasound_module_pcm_a52.so.exports.tsv",
+   "bytes": 137,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_a52.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3bc629b93dd3",
+   "sha256": "3bc629b93dd33aec92789154282aa83fb78e703ad0d33d74a5db252dd8820517",
+   "path": "exports/alsa-lib_libasound_module_pcm_bluealsa.so.exports.tsv",
+   "bytes": 1333,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_bluealsa.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-aa74ab874f69",
+   "sha256": "aa74ab874f699d3bde1cfc743bd584445b9cf0a392fa0622c890ea9cc970b6a1",
+   "path": "exports/alsa-lib_libasound_module_pcm_oss.so.exports.tsv",
+   "bytes": 136,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_oss.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fbf6b1b83b84",
+   "sha256": "fbf6b1b83b84c248772ae3e6de85ddcedf6d74e061fcc705f2f9f098bdd1bbe2",
+   "path": "exports/alsa-lib_libasound_module_pcm_pulse.so.exports.tsv",
+   "bytes": 494,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_pulse.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-834b4553f831",
+   "sha256": "834b4553f831c9deea6a03ac1028a15beb1dd555d29c2b8bdf4bb49cb3ddceef",
+   "path": "exports/alsa-lib_libasound_module_pcm_rockaa.so.exports.tsv",
+   "bytes": 142,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_rockaa.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c3df68b05992",
+   "sha256": "c3df68b0599275111907c9c18a9d4b7a9ae82bc563e38d2318babe94986d98d1",
+   "path": "exports/alsa-lib_libasound_module_pcm_upmix.so.exports.tsv",
+   "bytes": 139,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_upmix.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-207324d81b25",
+   "sha256": "207324d81b250c8f5f63c91c82bba2b3a38b7ed2f084c2311c4b6efebba9ffe4",
+   "path": "exports/alsa-lib_libasound_module_pcm_vdownmix.so.exports.tsv",
+   "bytes": 145,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_pcm_vdownmix.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e96277f6ebfe",
+   "sha256": "e96277f6ebfecc1a897bc40c9ecfc4a11a7079270c658baacb17b02d226d2a59",
+   "path": "exports/alsa-lib_libasound_module_rate_lavrate.so.exports.tsv",
+   "bytes": 349,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_rate_lavrate.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4a686b2d5d31",
+   "sha256": "4a686b2d5d3193b308f4a3f0dd9b876c394595ab1339009635bae85d1feee06e",
+   "path": "exports/alsa-lib_libasound_module_rate_speexrate.so.exports.tsv",
+   "bytes": 1346,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：alsa-lib_libasound_module_rate_speexrate.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dd8be37f979c",
+   "sha256": "dd8be37f979c2ac9aa1c3f704a1034f0c2bde87b6e1abfc6bff1943a1f8783e0",
+   "path": "exports/hal-audio.exports.tsv",
+   "bytes": 64,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：hal-audio",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f3f8b4845632",
+   "sha256": "f3f8b4845632d48723906013cf1da6d610eefc2ff26132e11ddafd2b5c5d5a73",
+   "path": "exports/libFLAC++.so.6.3.0.exports.tsv",
+   "bytes": 31956,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libFLAC++.so.6.3.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0e5e1ea5a3fd",
+   "sha256": "0e5e1ea5a3fd7bb7077d1916e4c527a503a79a81108ff460f890ac0329709f06",
+   "path": "exports/libFLAC.so.8.3.0.exports.tsv",
+   "bytes": 19572,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libFLAC.so.8.3.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ba7b1e0ed66b",
+   "sha256": "ba7b1e0ed66b76cafe3e34a71a1b5da7a5e780b367ee2b8972e6dac130eff1ea",
+   "path": "exports/libasound.so.2.0.0.exports.tsv",
+   "bytes": 104497,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libasound.so.2.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-85a1afcd6537",
+   "sha256": "85a1afcd653748c1df9c300e1a89561e900854c95765dd120b61305a41b707ec",
+   "path": "exports/libatopology.so.2.0.0.exports.tsv",
+   "bytes": 5821,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libatopology.so.2.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-92486163e161",
+   "sha256": "92486163e1615113bfcc01a3e980311990014c6e1c6adaf3bb823c3e87e57e96",
+   "path": "exports/libavcodec.so.58.134.100.exports.tsv",
+   "bytes": 11993,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libavcodec.so.58.134.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fd219a3e75c1",
+   "sha256": "fd219a3e75c18d443b301c0e0632af492a2a41e37ea36a78aef077682cb30511",
+   "path": "exports/libavdevice.so.58.13.100.exports.tsv",
+   "bytes": 997,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libavdevice.so.58.13.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b97f94009f75",
+   "sha256": "b97f94009f75bd62f549a6870345573b98fdb62153ec353c2e40ea5da4118c0c",
+   "path": "exports/libavfilter.so.7.110.100.exports.tsv",
+   "bytes": 3521,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libavfilter.so.7.110.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a4346784522d",
+   "sha256": "a4346784522d3a0e70d2472d5a36b05701be5fc6c46a08eacfd23ce8ba22b35a",
+   "path": "exports/libavformat.so.58.76.100.exports.tsv",
+   "bytes": 8326,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libavformat.so.58.76.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-55b11d830962",
+   "sha256": "55b11d83096224bb4609bc49168b61805f7bb7b11e4387d94fe3330e83386b2c",
+   "path": "exports/libavresample.so.4.0.0.exports.tsv",
+   "bytes": 1060,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libavresample.so.4.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9450340cbce4",
+   "sha256": "9450340cbce4dedff8925402059c5b1c947a619ea2f3af94956282b1be9d191f",
+   "path": "exports/libavutil.so.56.70.100.exports.tsv",
+   "bytes": 25376,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libavutil.so.56.70.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bc8766c332ff",
+   "sha256": "bc8766c332ff2639b7c2e4533549a8eed1ebc54989580bd476a14a6aba5ab0a2",
+   "path": "exports/libbf.so.exports.tsv",
+   "bytes": 2048,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libbf.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bf010caed14b",
+   "sha256": "bf010caed14bd8d87dae64fd007eddeb714823da8c1d5727cbfce60b0b1cb0c8",
+   "path": "exports/libfaad.so.2.0.0.exports.tsv",
+   "bytes": 621,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libfaad.so.2.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5430caa56044",
+   "sha256": "5430caa56044b86d9ded3b91411cedb0f813c61fd1c257ba942522878d3d7431",
+   "path": "exports/libfaad_drm.so.2.0.0.exports.tsv",
+   "bytes": 663,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libfaad_drm.so.2.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0691d1d41efb",
+   "sha256": "0691d1d41efb01ae89a4b1e461a819499da00bc2124d69344c7c85851abd77a3",
+   "path": "exports/libfluidsynth.so.3.0.3.exports.tsv",
+   "bytes": 22224,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libfluidsynth.so.3.0.3",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-752d3972db6b",
+   "sha256": "752d3972db6b6eadb4fdd20d749c512bacfeb2aec25b19a81d0b97d900f19bd9",
+   "path": "exports/libfspTst_RK3326_Release.so.exports.tsv",
+   "bytes": 21146,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libfspTst_RK3326_Release.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9bf0602e1de9",
+   "sha256": "9bf0602e1de91eba7c159b0e655f89bb072b7ee1379534c6698dc08ca85010f8",
+   "path": "exports/libmad.so.0.2.1.exports.tsv",
+   "bytes": 1921,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libmad.so.0.2.1",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-906a6ce58736",
+   "sha256": "906a6ce5873632caa9e7eeb69cc14abd4fb353b181a2ece030c81fa5e859938b",
+   "path": "exports/libmp3lame.so.0.0.0.exports.tsv",
+   "bytes": 11014,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libmp3lame.so.0.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a91b087041b0",
+   "sha256": "a91b087041b08844aba1be0c9b6dee5f528067b43eac7ecc63fb38d004213b0a",
+   "path": "exports/libmpg123.so.0.44.12.exports.tsv",
+   "bytes": 4926,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libmpg123.so.0.44.12",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-2df4fc23ca83",
+   "sha256": "2df4fc23ca839b48397fd908c0083a2c9f50269eac2af8b9d0b5a28b4b4d9e43",
+   "path": "exports/libogg.so.0.8.5.exports.tsv",
+   "bytes": 3004,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libogg.so.0.8.5",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5ae43bb7cabd",
+   "sha256": "5ae43bb7cabd2d6f76132300ac9bbe4c5a8ea32e08407ab0ed63bacccd67cbaf",
+   "path": "exports/libopus.so.0.8.0.exports.tsv",
+   "bytes": 3583,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libopus.so.0.8.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f9b3687b6740",
+   "sha256": "f9b3687b6740f9e52d0bbcf687076f3c2c6ff2d8bb28819f92a89e9cd260acab",
+   "path": "exports/libout123.so.0.2.2.exports.tsv",
+   "bytes": 1250,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libout123.so.0.2.2",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b478397d76bd",
+   "sha256": "b478397d76bd7570dbe6b51a8e26aa88ee7eb3e65f395f11c77de985f1ecffac",
+   "path": "exports/libpulse-simple.so.0.1.1.exports.tsv",
+   "bytes": 355,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libpulse-simple.so.0.1.1",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3fe23a4b32e9",
+   "sha256": "3fe23a4b32e93b74d5d39cd5f7337f63f751b1c8f3e952cff355c98a0db0fc07",
+   "path": "exports/libpulse.so.0.23.0.exports.tsv",
+   "bytes": 19488,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libpulse.so.0.23.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0466547ecabb",
+   "sha256": "0466547ecabb5d225d3f36e5376500bdc423424a943d62c968f1b7e44ea65221",
+   "path": "exports/librkaudio_effect_eqdrc.so.exports.tsv",
+   "bytes": 3943,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：librkaudio_effect_eqdrc.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-86e7106c7bb1",
+   "sha256": "86e7106c7bb189ce934cbe91c4aacfc1824408e7d69889eb230353d89e80d993",
+   "path": "exports/librockaa.so.exports.tsv",
+   "bytes": 6685,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：librockaa.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-da366ed527e2",
+   "sha256": "da366ed527e2aa4d1f6682b004474ad8e9cfb2ab10b0e3478189b5c307eda2df",
+   "path": "exports/libsbc.so.1.3.0.exports.tsv",
+   "bytes": 736,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libsbc.so.1.3.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8efe3b52150e",
+   "sha256": "8efe3b52150e3d7ed738f74b050b4754e8781d24819a911dde05d4d99c8a2a18",
+   "path": "exports/libsndfile.so.1.0.31.exports.tsv",
+   "bytes": 1689,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libsndfile.so.1.0.31",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5e9795804c16",
+   "sha256": "5e9795804c16df65d38178408aeb32892f771de0cbe8b86fdf114f3884023b5b",
+   "path": "exports/libsox.so.3.0.0.exports.tsv",
+   "bytes": 4144,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libsox.so.3.0.0",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f5c29da8c555",
+   "sha256": "f5c29da8c555fc390efda44ec22eed4581e04ee742072cd2e54119ba59fc97b9",
+   "path": "exports/libspeex.so.1.5.1.exports.tsv",
+   "bytes": 2738,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libspeex.so.1.5.1",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d47f889f8b24",
+   "sha256": "d47f889f8b24905021d0fe8ed40ca8b4d612c401c2768474bf34e44cf997bfa9",
+   "path": "exports/libswresample.so.3.9.100.exports.tsv",
+   "bytes": 1036,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libswresample.so.3.9.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-af985f20f685",
+   "sha256": "af985f20f68560219b82f6db6167dfa9c62b96861485ed8a9d7a08d93ff2c5e4",
+   "path": "exports/libswscale.so.5.9.100.exports.tsv",
+   "bytes": 1584,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libswscale.so.5.9.100",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8d311272891f",
+   "sha256": "8d311272891f32915828b96e6de94abfbb2f004026b7d26d82e1fc6a958e73a6",
+   "path": "exports/libvorbis.so.0.4.9.exports.tsv",
+   "bytes": 5223,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libvorbis.so.0.4.9",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9f219f690dfd",
+   "sha256": "9f219f690dfdef4fb119bc67ca16e2be895d93a578edccad9ac1ef4d264146ca",
+   "path": "exports/libvorbisenc.so.2.0.12.exports.tsv",
+   "bytes": 326,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libvorbisenc.so.2.0.12",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6a173894d09c",
+   "sha256": "6a173894d09cf3e4b2827a692369007d8e184e6bb8dcc67e7844b3b8a9a07563",
+   "path": "exports/libvorbisfile.so.3.3.8.exports.tsv",
+   "bytes": 1435,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libvorbisfile.so.3.3.8",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e9fd5332971c",
+   "sha256": "e9fd5332971c33b48336dd91f3afc68ad503c9b9f764b959065258f25908c0e7",
+   "path": "exports/libyddal_base.so.exports.tsv",
+   "bytes": 387630,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libyddal_base.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1f0aa1aa3f3d",
+   "sha256": "1f0aa1aa3f3dab56f71b70a1c6150e8bfc65dbf9e1b47ad4e3970ac6b488da8a",
+   "path": "exports/libydhal_devices.so.exports.tsv",
+   "bytes": 7677,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：libydhal_devices.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-281753e3522c",
+   "sha256": "281753e3522c6afe5be4e2106c73b6a17db7f74f30e62efdf8ce2555ac201b3c",
+   "path": "exports/oem_SoundPlayer.exports.tsv",
+   "bytes": 22232,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_SoundPlayer",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bc318c75540f",
+   "sha256": "bc318c75540f5028bc35d40c4be09206192c11581e65b531b3e7e718c3c74998",
+   "path": "exports/oem_SoundRecord.exports.tsv",
+   "bytes": 18731,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_SoundRecord",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d0e495533e1c",
+   "sha256": "d0e495533e1ca2a87c8e024aee4153b6412647be82fde2485ff114b96fcfac32",
+   "path": "exports/oem_libyddal_adapter.so.exports.tsv",
+   "bytes": 58233,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyddal_adapter.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e5296af62c56",
+   "sha256": "e5296af62c56ba64a6b799b329d785b528399857473e28aec58b9b586269bd62",
+   "path": "exports/oem_libyddal_adapter_core.so.exports.tsv",
+   "bytes": 131831,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyddal_adapter_core.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8fe4e4adff41",
+   "sha256": "8fe4e4adff41e6e499ca08063d7141b3498568c3b1513bc116026893ab446f69",
+   "path": "exports/oem_libyddal_business_core.so.exports.tsv",
+   "bytes": 486666,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyddal_business_core.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d7033af052b6",
+   "sha256": "d7033af052b6192a9d22d374c3e35864b3b03a1eb73149349c321805be405adb",
+   "path": "exports/oem_libyddal_common_soundplayer.so.exports.tsv",
+   "bytes": 12821,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyddal_common_soundplayer.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9ebe54bd11e4",
+   "sha256": "9ebe54bd11e4e1c8802b779041a60d16dd159d173908ea5b40821bb815854f91",
+   "path": "exports/oem_libyddal_common_soundrecord.so.exports.tsv",
+   "bytes": 28760,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyddal_common_soundrecord.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-993762e2696e",
+   "sha256": "993762e2696e661555a1d08817d14733e1463d084b60212e3649bfbe6f79c0cd",
+   "path": "exports/oem_libyddal_common_videoplayer.so.exports.tsv",
+   "bytes": 4806,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyddal_common_videoplayer.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-82456aea97e2",
+   "sha256": "82456aea97e27f12f7d7230579c5083464b94f09ba02a0f20c27c49a5111c2c5",
+   "path": "exports/oem_libyoudao_afe_lim.so.exports.tsv",
+   "bytes": 1591,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyoudao_afe_lim.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0697e60429d3",
+   "sha256": "0697e60429d3798f78bba0796340f76483587d3e1fbf1f2ecd4332887152cbe9",
+   "path": "exports/oem_libyoudao_player_lim.so.exports.tsv",
+   "bytes": 1623,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libyoudao_player_lim.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f8716ac782dd",
+   "sha256": "f8716ac782dd1c490b948e5433c444746d29706a5942a5e70e677aa81af4160c",
+   "path": "exports/oem_libytts.so.exports.tsv",
+   "bytes": 738,
+   "description": "完整定义导出表（bind/type/shndx/value/size/name）：oem_libytts.so",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4b08a1c43d68",
+   "sha256": "4b08a1c43d68ff81c2d81d34a7188452838ded010be991f06e77bcae7eb44cd5",
+   "path": "evidence/L3-06/extract_strings.py",
+   "bytes": 2992,
+   "description": "脱敏字符串抽取（产出 out5/out6）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f8475a21ebc8",
+   "sha256": "f8475a21ebc8535fd06403fe6120f7df62bacb67fa83b9e3504aa6215fc9fe7a",
+   "path": "evidence/L3-06/import_usage.py",
+   "bytes": 1978,
+   "description": "导入符号调用者分析（产出 out10）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c99383726fe8",
+   "sha256": "c99383726fe841b713ffc13af18126279b0da06080727d20347dfa67534e3cec",
+   "path": "evidence/L3-06/key_exports.py",
+   "bytes": 3022,
+   "description": "关键库导出分组（产出 out13）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8b2e1dee540f",
+   "sha256": "8b2e1dee540f6efe3972b2da5055ffce137f5fc8a3d29e368cc0c6995e5f15c9",
+   "path": "evidence/L3-06/list_audio_elfs.py",
+   "bytes": 1046,
+   "description": "音频 ELF 清单（产出 out14）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c706f2ceecf9",
+   "sha256": "c706f2ceecf9aaeb8c6ca7b4c60da9e41e75d7fb24b1b7bddbbb3b2dd08406ba",
+   "path": "evidence/L3-06/make_manifest.py",
+   "bytes": 4830,
+   "description": "本 manifest 生成脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-31adda741f2e",
+   "sha256": "31adda741f2e8a39f56b5059d1e380f17aa72c8a2046796df8308335587dabbd",
+   "path": "evidence/L3-06/out10_import_usage.txt",
+   "bytes": 15587,
+   "description": "按导入符号统计的音频 API 调用者（snd_pcm/avcodec/opus/speex/FLAC/mad/rockaa 等）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c8cd9a438167",
+   "sha256": "c8cd9a438167b4f3edbad2bc06818cee38a080e01d033f23c368cdf7fc268405",
+   "path": "evidence/L3-06/out11_asound_custom_strings.txt",
+   "bytes": 1530,
+   "description": "定制 libasound 的 ALSA_LIB_* 字符串与 speexrate 插件字符串",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c92f1e776c4a",
+   "sha256": "c92f1e776c4ad09719de8c79aa91e2d4a117ed7ea70b6fb399e1dcd4bc29a8c0",
+   "path": "evidence/L3-06/out12_pen_runtime_maps.txt",
+   "bytes": 2083,
+   "description": "笔只读运行态：两守护进程 maps 音频库、/proc/asound/pcm、PCM status（recorded）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-73774e81fc69",
+   "sha256": "73774e81fc69ca16226d7c7144281752ba9fca9a6ec8a412eb7229df27bab11c",
+   "path": "evidence/L3-06/out12b_pen_ps.txt",
+   "bytes": 549,
+   "description": "笔只读运行态：音频守护进程 ps 链（recorded）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-68fb56721214",
+   "sha256": "68fb5672121447d8e8aeccb8747dac02ccf5678457ff1d5c57ae31e37edebbfe",
+   "path": "evidence/L3-06/out13_key_exports.txt",
+   "bytes": 5618,
+   "description": "关键库导出分组明细",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a8f7cb885fc7",
+   "sha256": "a8f7cb885fc7bea7e2ab38eb2bfc20bbe1003f42d68e732de83be428d06752b1",
+   "path": "evidence/L3-06/out14_audio_elf_list.txt",
+   "bytes": 10548,
+   "description": "74 个音频路径 ELF 清单与本地解析标记",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-629c78fa1e50",
+   "sha256": "629c78fa1e50f5a2c23250590abaed2d82575cc8c07e6960a7be1f01dc8649d2",
+   "path": "evidence/L3-06/out1_audio_inventory.tsv",
+   "bytes": 81761,
+   "description": "inventory.json 中音频正则命中的 689 项（585 文件 + 104 链接）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a329d15cfb50",
+   "sha256": "a329d15cfb50e4e96d2f84c26ea7d4a34ecbbdf6e77f0d805eb1154ac4fd52fb",
+   "path": "evidence/L3-06/out2_elf_metadata.tsv",
+   "bytes": 19344,
+   "description": "74 个音频路径 ELF 的 ELF 元数据与 NEEDED/dynsym 计数（含 inventory 哈希一致性）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f201ff9ab3f5",
+   "sha256": "f201ff9ab3f55291df14b81d68b3b4bede55d00ca8ac01cbaecc0f834b7cb85d",
+   "path": "evidence/L3-06/out3_reverse_deps.tsv",
+   "bytes": 28781,
+   "description": "59 个音频 SONAME 的反向依赖表（DT_NEEDED 去重计数）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-713c085ec612",
+   "sha256": "713c085ec612388ebf05be268b7eb7179437f2069df63688e5dd471e0851b9d1",
+   "path": "evidence/L3-06/out4_exports_summary.tsv",
+   "bytes": 20513,
+   "description": "本地解析 69 个 ELF（62 唯一 sha256）的导出/导入计数与 NEEDED",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-145302a97fec",
+   "sha256": "145302a97fec5b6ed1dfe984b12af5cdf748c7679d020a059f4b603afc97bfd8",
+   "path": "evidence/L3-06/out5_version_strings.txt",
+   "bytes": 37649,
+   "description": "69 个 ELF 的版本/版权字符串（构建路径已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9bdc221e53e9",
+   "sha256": "9bdc221e53e9bc8f763078fda040954766103123164bad3cd095e2b430d8ad1f",
+   "path": "evidence/L3-06/out6_key_strings.txt",
+   "bytes": 171817,
+   "description": "69 个 ELF 的音频关键字符串摘录（每文件≤160 条，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6eda4d1fca13",
+   "sha256": "6eda4d1fca1301c8791e21e3c88a5e31566242b727ef19e3b057e3cee2bf8307",
+   "path": "evidence/L3-06/out7_needed_graph.tsv",
+   "bytes": 6570,
+   "description": "74 个音频路径 ELF 的 NEEDED 音频依赖子图",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-adea8eb5b2a2",
+   "sha256": "adea8eb5b2a2a19906bbc76735ec73c7363543766edff3ab2b83c3e28e05852a",
+   "path": "evidence/L3-06/out8_needed_detail.txt",
+   "bytes": 10290,
+   "description": "13 个关键二进制的完整 NEEDED 列表",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b6b0f1ee921d",
+   "sha256": "b6b0f1ee921da368a0eba709e0c0fe84423273656dbc392769f528ee3422bed2",
+   "path": "evidence/L3-06/out9_exports_groups.txt",
+   "bytes": 51318,
+   "description": "libasound 导出分组计数；厂商库全量导出；编解码库导出概览",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a66a95b5cbe7",
+   "sha256": "a66a95b5cbe72bdfa9055ea32b3a7d886cc256a430104f2603eaf257965fec45",
+   "path": "evidence/L3-06/print_sets.py",
+   "bytes": 1401,
+   "description": "依赖集合/目录分布打印（辅助）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1345b668d550",
+   "sha256": "1345b668d5509a0b4a633f12cd8d8e4f13ab17972b967a27d5af4c245682ba17",
+   "path": "evidence/L3-06/probe_extra.py",
+   "bytes": 913,
+   "description": "libbf/hal-audio/libfspTst/libyddal_base/adapter 字符串探查（辅助）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-45513097c376",
+   "sha256": "45513097c376f846578a18319314d1cf820ac6eb905805f5851672b5265898b2",
+   "path": "evidence/L3-06/probe_pen.sh",
+   "bytes": 950,
+   "description": "笔只读探针脚本（产出 out12）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c8a93a597652",
+   "sha256": "c8a93a59765207ec0ee9323060823f88faf9a1d5c5464d2c6052a5e3a2e2b1ca",
+   "path": "evidence/L3-06/query_inv2.py",
+   "bytes": 820,
+   "description": "inventory 额外音频路径查询（辅助）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9d6df1e034fd",
+   "sha256": "9d6df1e034fd104065126fe9ea1eee8aff9c8753460ef15d9252bc72307b5d56",
+   "path": "raw/audio_exports.json",
+   "bytes": 515254,
+   "description": "服务器端 74 个音频路径 ELF 的导出/导入/NEEDED 原样 JSON",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fd6b1e70251f",
+   "sha256": "fd6b1e70251f5f3901781df3548fc0690014fe7879217dfdc11440384094948b",
+   "path": "raw/elfscan_all.tsv",
+   "bytes": 221867,
+   "description": "服务器端全树 1069 个 ELF 的 NEEDED/dynsym 计数（底表）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-0d8ebd06d6c2",
+   "sha256": "0d8ebd06d6c21a2410e4086ac23c0a0f6909d0bf8e150be54837b4bcae47c151",
+   "path": "evidence/L3-06/scan_inventory.py",
+   "bytes": 1366,
+   "description": "inventory 音频条目筛选脚本（产出 out1）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-613f5615f5ec",
+   "sha256": "613f5615f5ec915d2e464984f45ceb5fe2286c6d7257e224d6d666de26497ebc",
+   "path": "evidence/L3-06/summarize_exports.py",
+   "bytes": 3002,
+   "description": "导出分组/厂商库全量导出汇总（产出 out9）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

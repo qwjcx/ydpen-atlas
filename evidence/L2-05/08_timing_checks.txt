@@ -1,0 +1,14 @@
+# L2-05 证据 08 · dmesg 时间戳与 /proc/<pid>/stat starttime 口径复算
+# snapshot: SNAP-2026-12-15
+# 公式: Δ = dmesg_ts + script_sleep - starttime_ticks/100；若两时钟同源，Δ 应为 0。
+# 依据: evidence/L2-05/05_dmesg_checkpoints.txt、06_boot_timeline.txt、04_s01systeminit_flow.txt
+
+event	dmesg_s	ticks_pid	ticks	tick_s	sleep_s	Δ_s
+S01systeminit:657 kmsg "S01systeminit start miniapp" → runDictPen guardian starttime	0.962182	PID 156	68	0.68	0.0	0.282182
+runDictPen kmsg "before miniapp" → miniapp starttime	1.043290	PID 214	76	0.76	0.0	0.283290
+kmsg "start miniapp over" + sleep 0.3 → runSysconfigMgr guardian starttime	1.999528	PID 321	202	2.02	0.3	0.279528
+kmsg "start early app over" → runCapFrame guardian starttime	2.412209	PID 371	214	2.14	0.0	0.272209
+
+Δ mean = 0.279302 s; min = 0.272209 s; max = 0.283290 s
+# 结论: 4 组独立事件一致显示 dmesg(printk) 时间戳比 starttime tick 时钟晚约 0.27–0.28 s；
+#       混合两套时间时应以 starttime 为准或给 dmesg 值减 ~0.28 s 后再排时序。机制未在本卡确认。

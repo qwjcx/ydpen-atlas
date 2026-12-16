@@ -1,0 +1,23 @@
+# 01_inventory (SNAP-2026-12-15, inventory.json; paths relative to rootfs_x)
+# inventory root label: rootfs_x
+
+# asr/ files (t=file): count=7 bytes=75516315
+# path	type	bytes	mode	sha256
+oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin	f	23562001	0o644	3c2b285ef0163974f3068497959d677aed8b7cc41cfbc28e4daeafc9b20be4a8
+oem/YoudaoDictPen/output/asr/cnn.onnx	f	2371161	0o644	8d09d16313d94f6c779481edeabb01bc7850cfcb4fc66a7bdd904e8ee620ab6e
+oem/YoudaoDictPen/output/asr/cnnblock/model.model	f	2370568	0o644	2bd6bbb1f2215fb0ca25ba21ea3346dffdd287497fbe8b7f320a3b5aa9f6c048
+oem/YoudaoDictPen/output/asr/cnnblock/model.param	f	401	0o644	1e7b818d87ec1ebce130f03c104277c83af326598747434beccbfc803588678b
+oem/YoudaoDictPen/output/asr/conf.json	f	2302	0o644	1e210e300889329ae3b009cc1aaadc2bcfe8ecb44fbdde0b3c7573bea71ddaa0
+oem/YoudaoDictPen/output/asr/model-weight.npz	f	47084051	0o644	9af88bcd3377a47c4bf13b1ab1a8b92c128dbfd3a2286253735ea0bf747060d9
+oem/YoudaoDictPen/output/asr/words.txt	f	125831	0o644	6b4be0f6383e6a8718f8b2ccd4274aaca517d441edf3789886335e5fff6e2e7f
+
+# cnnblock/ files: count=2 bytes=2370969
+# related files (not counted in asr/ 7)
+# path	type	bytes	mode	sha256
+oem/YoudaoDictPen/output/SoundRecord	f	374864	0o755	e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6
+oem/YoudaoDictPen/output/configs/poemrecite/poemrecite.json	f	87	0o644	98cec8c5a72c6bc5e67deb7f8b252aa01899216a22ca6e2e88620808caedab5a
+oem/YoudaoDictPen/output/configs/speechasr/speechasr.json	f	79	0o644	1eb60e3bb7204e8fae416e44c9d42fcac6381f5ceab4e6b395d34b9747fe4b6a
+oem/YoudaoDictPen/output/libs/libyasr2.so	f	17578016	0o644	1ea0f5db6023d323b8d8ac9352f37e53ef4575f88623a58a386746fd211b0f27
+
+# related bytes: libyasr2=17578016 SoundRecord=374864 speechasr.json=79
+# numbers.json l3_04_engine_data_dir_files.asr=7 matches this inventory count

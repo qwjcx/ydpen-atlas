@@ -1,0 +1,222 @@
+L5-27 单词本 — 两个 amr .so 的非修饰字符串摘录（Tier 1；构建路径已剔除；按主题分组）
+来源：libbusiness_wordbook.so (637,872 B, sha256 aa460c9c95c2e820…) 与 libjsapi_wordbook.so (255,896 B, sha256 28e8347076a71675…)；仅保留可打印 ASCII>=4 且去重后的非 mangled 串。
+
+== 端点与 URL（business） ==
+
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+http://wordbook-test.inner.youdao.com/
+https://dict.youdao.com/wordbook/
+https://dict.youdao.com/wordbook/dictpen/client/pdf
+http://wordbook-test.youdao.com/dictpen/client/pdf
+
+== 同步/上报路径片段（business） ==
+
+dictpen/sync
+dictpen/report
+dictpen/report/batch
+/wordbooks.pdf
+
+== SQL 语句与表名（business） ==
+
+table_wordbook
+InvalidId
+table_scanInfo
+dict_type, src_lang, dst_lang, wordgroup_type, lang_type, item_state, sync_state, timestamp, example
+select * from sqlite_master where type = 'table' order by name
+ item_state = '%d' 
+ sync_state = '%d' 
+ timestamp = '%lld' 
+ timestamp <= :uppertimestamp
+ wordgroup_type = '%d' 
+ wordgroup_type != '%d' 
+ timestamp > :lowwertimestamp
+get tag %s and timestamp %s from table %s
+table_syncInfo
+
+== 数据库路径与配置文件（business） ==
+
+/userdisk/resource/osconfig/database/wordbook.db
+/userdisk/resource/localdict/database/wordbook.db
+/userdisk/miniapp/config/wordbookTag.json
+/userdisk/database/wordbook.db
+/userdisk/database/wordbook_x3s_bak.db
+/userdisk/Favorite/WordBook.txt
+
+== 同步/迁移过程日志串（business） ==
+
+wordbook batch insert batch:
+notifySyncState
+++++ notify sync state: 
+++++ create sync info table: 
+dict_type, src_lang, dst_lang, wordgroup_type, lang_type, item_state, sync_state, timestamp, example
+ sync_state = '%d' 
+++++ update syncInfo error, errCode: 
+update syncInfo error
+++++ update syncInfo successfully...
+update syncInfo successfully
+++++ get old data from syncInfo error, errCode: 
+get old data from syncInfo error
+old syncInfo has no data...
+old syncInfo has no data
+get tag %s and timestamp %s from table %s
+++++ notify sync result %s: %s +++ 
+notifySyncResult
+++++ notifySyncResult start sync...........
+startSync
+++++ start sync...........
+prepareSync
+++++ prepare sync ++++
+++++ prepareSync start sync...........
+enter into dataMigration
+++++ create new syncinfo table error, errCode: 
+create new syncinfo table error
+prepareUnsyncData
+query unsync word failed
+parseSyncResponse
+++++ parse sync result failed ++++
+++++ sync result failed error ++++
+response without tag
+table_syncInfo
+/userdisk/miniapp/config/wordbookTag.json
+modifyWordBookTag
+dataMigrationTag
+modify wordbook tag successfully...
+OtaTag: 
+, SkuTag: 
+need data migration
+backup wordbook db
+dictpen/sync
+
+== PDF/导出/朗读（business） ==
+
+exportWordCard
+is exporting
+export wordbook successfully!!!
+requestPdf network error code: 
+requestPdf text: 
+downloadPdf network error code: 
+downloadPdf text: 
+downloadPdf process  total: 
+, canAutoPlay: 
+/wordbooks.pdf
+downloadPdf
+downloadPdf  pdfPath:
+downloadPdf  pdfUrl:
+requestPdf
+requestPdf  body-data :
+https://dict.youdao.com/wordbook/dictpen/client/pdf
+http://wordbook-test.youdao.com/dictpen/client/pdf
+autoPronounce
+canAutoPlay==false
+autoPronounce, word: 
+autoPronounce, empty example 
+autoPronounce, enSent: 
+autoPronounce, sentence-eng: 
+query wordbook error or no record to export
+create exporting thread: 
+/userdisk/Favorite/WordBook.txt
+
+== JS 暴露方法名/回调名（jsapi） ==
+
+wordbook
+Wordbook
+switchType
+switchLang
+addToWordBook
+deleteFromWordBook
+loadMore
+reload
+wipeData
+containsItem
+queryWordCountInDatabase
+startSync
+autoPronounce
+canAutoPlay
+setCanAutoPlay
+increaseScanWordCount
+exportWordCard
+getSyncTime
+handleLoginStatusChanged
+wordCount
+startSyncQueryLoop
+stopSyncQueryLoop
+checkNeedDataMirgration
+dataMigration
+modifyWordBookTag
+requestPdf
+downloadPdf
+loadItems
+batchDeleteFromWordBook
+addWordFinish
+deleteWordFinish
+batchDeleteWordFinish
+reloadWordFinish
+checkWordFinish
+getWordCountFinish
+syncFinish
+syncState
+wordCardSoundFinished
+loadItemsFinished
+loadIncItemsFinished
+dataMigrationFinished
+requestPdfFinished
+downloadPdfFinished
+downloadPdfProcess
+
+== JSAPI 注册（jsapi） ==
+
+JS_NewCModule
+custom_init_jsapis
+registerCModuleLoader
+default
+
+== JSAPI 日志与类型校验（jsapi） ==
+
+++++ %s ++++
+Word group type should be number
+++++ load more word++++
+++++ reload word++++
+++++ wipe data ++++
+++++ query word count++++
+++++ start sync: handlClick: %d ++++
+++++ login changed: %d++++
+++++ increase scan word count ++++
+++++ export words++++
+++++ startSyncQueryLoop++++
+++++ stopSyncQueryLoop++++
+++++ checkNeedDataMirgration:%d++++
+++++ dataMigration++++
+param should be bool type
+language type should be string
+add word book parameter type error
+++++ add to wordbook %s, %s, %s++++
+delete from word book parameter type error
+++++ delete from word book: %s, %s, %s++++
+check word book parameter type error
+++++ check word book: %s, %s, %s++++
+auto pronounce param should be string type
+param should be isString type
+++++ loadItems: %lld, %lld, %d, %d, %s, %s, %d, %d, %d, %d++++
+startSyncQueryLoop
+stopSyncQueryLoop
+checkNeedDataMirgration
+dataMigration
+dataMigrationFinished
+++++ WordCardSoundFinished ++++
+++++ load wordbook %s++++
+++++ reload wordbook %s++++
+++++ onLoadItemsFinished: %d ++++
+++++ onLoadIncItemsFinished: %d ++++
+++++ get word count: %d++++
+++++ sync state %d++++
+++++ sync finish %s, %d, %d++++
+++++ onDataMigrationFinished ++++
+++++ onRequestPdfFinished ++++
+++++ onDownloadPdfFinished ++++
+++++ onDownloadPdfProcess ++++
+batchDeleteFromWordBook arg should be array
+++++ add to wordbook: %s, %s, %s, %s, %d++++
+++++ delete from wordbook: %s, %s, %s, %s, %d++++
+++++ batch delete from wordbook: %s, %s, %s, %s, %d++++
+++++ check wordbook: %s, %s, %s, %s++++

@@ -1,0 +1,1121 @@
+{
+ "meta": {
+  "schema": "L7-03 switch scan v1",
+  "source": "rootfs_x (server, read-only)",
+  "elf_scanned": 1068,
+  "amr_scanned": 39,
+  "amr_so_members": 67,
+  "amr_bin_members": 2020,
+  "env_names": 167,
+  "test_urls": 47,
+  "plain_http_urls": 8,
+  "corp_strings": 3,
+  "cap_sources_per_key": 60
+ },
+ "rows": 51,
+ "apps_with_hits": 29,
+ "sys_libs_with_hits": 8,
+ "relevant_env_names": 73,
+ "relevant_env_list": [
+  "USE_AI_BOOKCENTER_ONLINE_TEST_DATA",
+  "USE_AI_BOOKCENTER_PUBLISH_TEST_DATA",
+  "USE_AI_BOOKCENTER_TEST_URL",
+  "USE_DEV_URL",
+  "USE_DEV_URL_",
+  "USE_ENTRANCE_EXAM_SPRINT_MIXED_ONLINE_OFFINE_DATA",
+  "USE_ENTRANCE_EXAM_SPRINT_OFFLINE_DATA",
+  "USE_ENTRANCE_EXAM_SPRINT_PACAKGE_TEST_DATA",
+  "USE_ENTRANCE_EXAM_SPRINT_TEST_URL",
+  "USE_HARDWARE_CLOUDDISK_TEST_URL",
+  "USE_HARDWARE_LISTEN_ONLINE_TEST_DATA",
+  "USE_HARDWARE_LISTEN_TEST_FAVORITE_URL",
+  "USE_HARDWARE_LISTEN_TEST_RECOMMEND_URL",
+  "USE_HARDWARE_LISTEN_TEST_URL",
+  "USE_HARDWARE_LISTEN_TEST_URL_TMP",
+  "USE_HARDWARE_ORDER_TEST_URL",
+  "USE_LISTENING_TEST_URL",
+  "USE_LOCAL_DATA",
+  "USE_MATH_BOOK_TEST_URL",
+  "USE_NOT_ONLINE_DATA_OF_ALBUM_LIST",
+  "USE_NOT_ONLINE_DATA_OF_FIRST_CAT",
+  "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_HAOBABA_TEXTBOOK",
+  "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_READBOOK",
+  "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_TEXTBOOK",
+  "USE_NOT_ONLINE_DATA_OF_SECOND_CAT",
+  "USE_NO_CACHE_MEDIAPLAYER",
+  "USE_OFFLINE_BOOK",
+  "USE_TEST_TRANS_URL",
+  "USE_TEST_URL",
+  "USE_TEST_URL_",
+  "USE_TEST_URL_AITUTOR",
+  "USE_TEST_URL_AI_CAMERA",
+  "USE_TEST_URL_AI_CAMERA_USING_ARTICLE",
+  "USE_TEST_URL_AI_MISTAKEBOOK",
+  "USE_TEST_URL_AI_SPEAKING",
+  "USE_TEST_URL_APPSTORE",
+  "USE_TEST_URL_BAIDUDISK",
+  "USE_TEST_URL_CHINESE_BOOK",
+  "USE_TEST_URL_CLOUDDISK",
+  "USE_TEST_URL_COPY_PICUTE_TO_MTP_MUSIC_DIR",
+  "USE_TEST_URL_DICTATION",
+  "USE_TEST_URL_ECHOTEACHER",
+  "USE_TEST_URL_FENJI_LESSON",
+  "USE_TEST_URL_FENJI_LISTENING",
+  "USE_TEST_URL_GRADINGTEST",
+  "USE_TEST_URL_HIECHO",
+  "USE_TEST_URL_HOMESCHOOLCOM",
+  "USE_TEST_URL_LEARNINGCENTER",
+  "USE_TEST_URL_LEFTLEARN",
+  "USE_TEST_URL_LISTENING_TEST",
+  "USE_TEST_URL_LITTLEP",
+  "USE_TEST_URL_LOGSPY",
+  "USE_TEST_URL_MEDIAPLAYER",
+  "USE_TEST_URL_MULTIDISCIPLINARY",
+  "USE_TEST_URL_NO_PUBLISH_GRADINGTEST",
+  "USE_TEST_URL_OCR_INNER_UPLOAD",
+  "USE_TEST_URL_PHONE",
+  "USE_TEST_URL_PHOTOGRAPHREADING",
+  "USE_TEST_URL_POINTSSERVICE",
+  "USE_TEST_URL_PRONCORRECTION",
+  "USE_TEST_URL_READING",
+  "USE_TEST_URL_RECITER_PLUS_EASY_OPTION",
+  "USE_TEST_URL_RM",
+  "USE_TEST_URL_SETTINGS",
+  "USE_TEST_URL_STREAM_TTS",
+  "USE_TEST_URL_STUDYGROUP",
+  "USE_TEST_URL_STUDYGROUP_SHOWALL",
+  "USE_TEST_URL_TAKE_PHOTO_WITH_MAX_SIZE",
+  "USE_TEST_URL_UNIVERSALSCAN",
+  "USE_TEST_URL_USERCENTER",
+  "USE_TEST_URL_YDIOT",
+  "USE_TEST_URL_ZANZAN",
+  "USE_TEST_UVC_SCREEN_CAST"
+ ],
+ "token_stats": {
+  "usingTestUrl": {
+   "files": 37,
+   "sample": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so",
+    "amr:8080282888534774!libs/arm64-orange/libbusiness_verify.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so"
+   ]
+  },
+  "usingDevUrl": {
+   "files": 26,
+   "sample": [
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so",
+    "amr:8001667273038889!libs/arm64-orange/libbusiness_clouddisk.so",
+    "amr:8001707294117702!libs/arm64-orange/libbusiness_littlep.so"
+   ]
+  },
+  "TestUrl": {
+   "files": 38,
+   "sample": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so",
+    "amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so",
+    "amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so",
+    "amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so",
+    "amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so",
+    "amr:8080282888534774!libs/arm64-orange/libbusiness_verify.so",
+    "amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so",
+    "amr:8001699004677776!libs/arm64-orange/libjsapi_ai_camera.so",
+    "amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so",
+    "amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so",
+    "amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so"
+   ]
+  },
+  "isUsingTestMode": {
+   "files": 8,
+   "sample": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8001699004677776!builtinFeature-8f22f873.js.bin",
+    "amr:8001699004677776!index.js.bin",
+    "amr:8001673244388308!ApolloHome-42fbf09e.js.bin",
+    "amr:8001673244388308!Y06Home-6a232181.js.bin",
+    "amr:8001673244388308!index-d083075b.js.bin",
+    "amr:8001735023580768!detailMixin-9250948c.js.bin",
+    "amr:8001650599023931!index.js.bin"
+   ]
+  },
+  "TestMode": {
+   "files": 9,
+   "sample": [
+    "rootfs:etc/miniapp/jsapis/libjsapi_export_core.so",
+    "amr:8001699004677776!builtinFeature-8f22f873.js.bin",
+    "amr:8001699004677776!index.js.bin",
+    "amr:8001673244388308!ApolloHome-42fbf09e.js.bin",
+    "amr:8001673244388308!Y06Home-6a232181.js.bin",
+    "amr:8001673244388308!index-d083075b.js.bin",
+    "amr:8001735023580768!detailMixin-9250948c.js.bin",
+    "amr:8001650599023931!index.js.bin",
+    "rootfs:usr/bin/rtlbtmp"
+   ]
+  },
+  "isCheckSign": {
+   "files": 3,
+   "sample": [
+    "amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so",
+    "amr:8001684209830578!StartQuestion-6893d0da.js.bin",
+    "amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so"
+   ]
+  },
+  "shouldUseTestServer": {
+   "files": 1,
+   "sample": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "interfaceTestServerMap": {
+   "files": 1,
+   "sample": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "getMathBookTestUrl": {
+   "files": 1,
+   "sample": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "TestServer": {
+   "files": 1,
+   "sample": [
+    "amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so"
+   ]
+  },
+  "testUrl": {
+   "files": 1,
+   "sample": [
+    "amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so"
+   ]
+  }
+ },
+ "test_url_count": 47,
+ "plain_http_count": 8,
+ "corp_count": 3,
+ "apps": {
+  "8001650599023931": {
+   "name": "播放器",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_mediaplayer.so",
+     "env": [
+      "USE_NO_CACHE_MEDIAPLAYER"
+     ],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-cloud-disk-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001654057944134": {
+   "name": "背单词",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_reciter.so",
+     "env": [
+      "USE_TEST_URL"
+     ],
+     "tok": [
+      "isCheckSign"
+     ],
+     "urls": [],
+     "corp": []
+    }
+   ]
+  },
+  "8001657101235091": {
+   "name": "小语种翻译",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_translator.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://fanyiegg-test.youdao.com/fanyidanapi",
+      "https://lunafeedback-test.inner.youdao.com/feedback/add"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001657592345846": {
+   "name": "应用商店",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_appstore.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "http://hardware-app-test2.youdao.com",
+      "http://hardware-app-test2.youdao.com/",
+      "https://dictpen-appstore.inner.youdao.com/",
+      "https://dictpen-appstore.inner.youdao.com/front/control_page_s"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001660789649766": {
+   "name": "语文同步学",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_chinesebook.so",
+     "env": [
+      "USE_OFFLINE_BOOK",
+      "USE_TEST_URL_CHINESE_BOOK"
+     ],
+     "tok": [
+      "TestUrl",
+      "isCheckSign",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://ai-bookcenter-test.youdao.com/",
+      "https://hardware-listen-test.youdao.com/"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001667273038889": {
+   "name": "有道云盘",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_clouddisk.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-cloud-disk-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001670668055425": {
+   "name": "录音服务",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_record.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://lunafeedback-test.inner.youdao.com/feedback/add"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001671616562847": {
+   "name": "家长管控",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_parentcontrol.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "http://hardware-app-test2.youdao.com/",
+      "https://hardware-push-server-test.youdao.com/"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001673244388308": {
+   "name": "学习营",
+   "libs": [
+    {
+     "lib": "ApolloHome-42fbf09e.js.bin",
+     "env": [],
+     "tok": [
+      "TestMode",
+      "isUsingTestMode"
+     ],
+     "urls": [],
+     "corp": []
+    },
+    {
+     "lib": "index-d083075b.js.bin",
+     "env": [],
+     "tok": [
+      "TestMode",
+      "isUsingTestMode"
+     ],
+     "urls": [],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libbusiness_studygroup.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-listen-test.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "Y06Home-6a232181.js.bin",
+     "env": [],
+     "tok": [
+      "TestMode",
+      "isUsingTestMode"
+     ],
+     "urls": [],
+     "corp": []
+    }
+   ]
+  },
+  "8001679380845889": {
+   "name": "听写",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_dictation.so",
+     "env": [
+      "USE_OFFLINE_BOOK"
+     ],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://ai-bookcenter-test.youdao.com/"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libjsapi_dictation.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-os-server-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001680774523517": {
+   "name": "aitutor（库名推断）",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_aitutor.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "http://zj180x.corp.youdao.com:23959",
+      "https://dictpen-server-test.youdao.com",
+      "https://hardware-os-server-test.youdao.com"
+     ],
+     "corp": [
+      "zj180x.corp.youdao.com"
+     ]
+    }
+   ]
+  },
+  "8001684209830578": {
+   "name": "查词问答",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_universal_scan.so",
+     "env": [
+      "USE_TEST_URL"
+     ],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "StartQuestion-6893d0da.js.bin",
+     "env": [],
+     "tok": [
+      "isCheckSign"
+     ],
+     "urls": [
+      "http://zj181x.corp.youdao.com",
+      "http://zj181x.corp.youdao.com:15937/universalScan/first/scan/",
+      "http://zj181x.corp.youdao.com:15937/universalScan/subsequent/scan/",
+      "http://zj181x.corp.youdao.com:15937/universalScan/type?isCheckSign=0"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001699004677776": {
+   "name": "AI拍照",
+   "libs": [
+    {
+     "lib": "builtinFeature-8f22f873.js.bin",
+     "env": [],
+     "tok": [
+      "TestMode",
+      "isUsingTestMode"
+     ],
+     "urls": [],
+     "corp": []
+    },
+    {
+     "lib": "index.js.bin",
+     "env": [],
+     "tok": [
+      "TestMode",
+      "isUsingTestMode"
+     ],
+     "urls": [],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libbusiness_ai_camera.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com",
+      "https://writingai-test.inner.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libjsapi_ai_camera.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001707294117702": {
+   "name": "小P老师",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_littlep.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libjsapi_littlep.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "VideoHistroy.js.bin",
+     "env": [],
+     "tok": [],
+     "urls": [
+      "https://video-turtor-test.inner.youdao.com/pen/generate"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001712908385557": {
+   "name": "Hi Echo",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_hiecho.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libjsapi_hiecho.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "testUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://echo-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001730445555047": {
+   "name": "数学同步学",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_mathbook.so",
+     "env": [
+      "USE_MATH_BOOK_TEST_URL",
+      "USE_TEST_URL"
+     ],
+     "tok": [
+      "TestServer",
+      "TestUrl",
+      "getMathBookTestUrl",
+      "interfaceTestServerMap",
+      "shouldUseTestServer"
+     ],
+     "urls": [
+      "https://hardware-os-server-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001732611320145": {
+   "name": "新课标学习",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_newtextbook.so",
+     "env": [
+      "USE_OFFLINE_BOOK"
+     ],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://textbook-server-test.youdao.com/"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001733817189797": {
+   "name": "语文写作",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_chinese_article.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-os-server-test.youdao.com",
+      "https://writingai-dev.inner.youdao.com",
+      "https://writingai-test.inner.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8001735023580768": {
+   "name": "拍照朗读",
+   "libs": [
+    {
+     "lib": "detailMixin-9250948c.js.bin",
+     "env": [],
+     "tok": [
+      "TestMode",
+      "isUsingTestMode"
+     ],
+     "urls": [],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libjsapi_photograph_reading.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080212246010681": {
+   "name": "单词本",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_wordbook.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "http://wordbook-test.inner.youdao.com/",
+      "http://wordbook-test.youdao.com/dictpen/client/pdf"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080212335092787": {
+   "name": "英语同步学",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_textbook.so",
+     "env": [
+      "USE_OFFLINE_BOOK"
+     ],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://textbook-server-test.youdao.com/"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080212680903142": {
+   "name": "英语写作",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_article.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://writingai-dev.inner.youdao.com",
+      "https://writingai-test.inner.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080222437664451": {
+   "name": "dictpen_home（库名推断）",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libjsapi_dictpen_home.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://dictpen-server-test.youdao.com",
+      "https://stitch-demo.inner.youdao.com/upload"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080232418330628": {
+   "name": "听力精选",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_listening.so",
+     "env": [
+      "USE_AI_BOOKCENTER_ONLINE_TEST_DATA",
+      "USE_AI_BOOKCENTER_PUBLISH_TEST_DATA",
+      "USE_AI_BOOKCENTER_TEST_URL",
+      "USE_HARDWARE_CLOUDDISK_TEST_URL",
+      "USE_HARDWARE_LISTEN_ONLINE_TEST_DATA",
+      "USE_HARDWARE_LISTEN_TEST_FAVORITE_URL",
+      "USE_HARDWARE_LISTEN_TEST_RECOMMEND_URL",
+      "USE_HARDWARE_LISTEN_TEST_URL",
+      "USE_HARDWARE_LISTEN_TEST_URL_TMP",
+      "USE_HARDWARE_ORDER_TEST_URL",
+      "USE_LISTENING_TEST_URL",
+      "USE_LOCAL_DATA",
+      "USE_NOT_ONLINE_DATA_OF_ALBUM_LIST",
+      "USE_NOT_ONLINE_DATA_OF_FIRST_CAT",
+      "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_HAOBABA_TEXTBOOK",
+      "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_READBOOK",
+      "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_TEXTBOOK",
+      "USE_NOT_ONLINE_DATA_OF_SECOND_CAT",
+      "USE_TEST_URL"
+     ],
+     "tok": [],
+     "urls": [
+      "http://zj184x.corp.youdao.com:10030",
+      "https://ai-bookcenter-test.youdao.com",
+      "https://hardware-cloud-disk-test.youdao.com",
+      "https://hardware-listen-test.youdao.com",
+      "https://hardware-listen-test.youdao.com/listenResource/book/list/page",
+      "https://hardware-listen-test.youdao.com/listenResource/book/list/pages",
+      "https://hardware-listen-test.youdao.com/listenResource/category/first/gets",
+      "https://hardware-listen-test.youdao.com/listenResource/category/second/get",
+      "https://hardware-order-test.youdao.com"
+     ],
+     "corp": [
+      "zj184x.corp.youdao.com"
+     ]
+    }
+   ]
+  },
+  "8080252464522508": {
+   "name": "lookup（库名推断）",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_lookup.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "http://dict-voice-test.youdao.com/",
+      "https://dictpen-server-test.youdao.com",
+      "https://dictpen-server-test.youdao.com/aibookcenter",
+      "https://hardware-common-test.youdao.com",
+      "https://hardware-os-server-test.youdao.com"
+     ],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libjsapi_lookup.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-os-server-test.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080272425914438": {
+   "name": "设置",
+   "libs": [
+    {
+     "lib": "debugmodeMixin-a03a0bee.js.bin",
+     "env": [
+      "USE_AI_BOOKCENTER_TEST_URL",
+      "USE_ENTRANCE_EXAM_SPRINT_MIXED_ONLINE_OFFINE_DATA",
+      "USE_ENTRANCE_EXAM_SPRINT_OFFLINE_DATA",
+      "USE_ENTRANCE_EXAM_SPRINT_PACAKGE_TEST_DATA",
+      "USE_ENTRANCE_EXAM_SPRINT_TEST_URL",
+      "USE_HARDWARE_CLOUDDISK_TEST_URL",
+      "USE_HARDWARE_LISTEN_TEST_URL",
+      "USE_LOCAL_DATA",
+      "USE_NOT_ONLINE_DATA_OF_ALBUM_LIST",
+      "USE_NOT_ONLINE_DATA_OF_FIRST_CAT",
+      "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_HAOBABA_TEXTBOOK",
+      "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_READBOOK",
+      "USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_TEXTBOOK",
+      "USE_NOT_ONLINE_DATA_OF_SECOND_CAT",
+      "USE_NO_CACHE_MEDIAPLAYER",
+      "USE_TEST_URL",
+      "USE_TEST_URL_AITUTOR",
+      "USE_TEST_URL_AI_CAMERA",
+      "USE_TEST_URL_AI_CAMERA_USING_ARTICLE",
+      "USE_TEST_URL_AI_MISTAKEBOOK",
+      "USE_TEST_URL_AI_SPEAKING",
+      "USE_TEST_URL_APPSTORE",
+      "USE_TEST_URL_BAIDUDISK",
+      "USE_TEST_URL_CHINESE_BOOK",
+      "USE_TEST_URL_CLOUDDISK",
+      "USE_TEST_URL_COPY_PICUTE_TO_MTP_MUSIC_DIR",
+      "USE_TEST_URL_DICTATION",
+      "USE_TEST_URL_ECHOTEACHER",
+      "USE_TEST_URL_FENJI_LESSON",
+      "USE_TEST_URL_FENJI_LISTENING",
+      "USE_TEST_URL_GRADINGTEST",
+      "USE_TEST_URL_HIECHO",
+      "USE_TEST_URL_HOMESCHOOLCOM",
+      "USE_TEST_URL_LEARNINGCENTER",
+      "USE_TEST_URL_LEFTLEARN",
+      "USE_TEST_URL_LISTENING_TEST",
+      "USE_TEST_URL_LITTLEP",
+      "USE_TEST_URL_LOGSPY",
+      "USE_TEST_URL_MEDIAPLAYER",
+      "USE_TEST_URL_MULTIDISCIPLINARY",
+      "USE_TEST_URL_NO_PUBLISH_GRADINGTEST",
+      "USE_TEST_URL_OCR_INNER_UPLOAD",
+      "USE_TEST_URL_PHONE",
+      "USE_TEST_URL_PHOTOGRAPHREADING",
+      "USE_TEST_URL_POINTSSERVICE",
+      "USE_TEST_URL_PRONCORRECTION",
+      "USE_TEST_URL_READING",
+      "USE_TEST_URL_RECITER_PLUS_EASY_OPTION",
+      "USE_TEST_URL_RM",
+      "USE_TEST_URL_SETTINGS",
+      "USE_TEST_URL_STREAM_TTS",
+      "USE_TEST_URL_STUDYGROUP",
+      "USE_TEST_URL_STUDYGROUP_SHOWALL",
+      "USE_TEST_URL_TAKE_PHOTO_WITH_MAX_SIZE",
+      "USE_TEST_URL_UNIVERSALSCAN",
+      "USE_TEST_URL_USERCENTER",
+      "USE_TEST_URL_YDIOT",
+      "USE_TEST_URL_ZANZAN",
+      "USE_TEST_UVC_SCREEN_CAST"
+     ],
+     "tok": [],
+     "urls": [],
+     "corp": []
+    },
+    {
+     "lib": "libs/arm64-orange/libbusiness_settings.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://ai-bookcenter-edit-test.corp.youdao.com/"
+     ],
+     "corp": [
+      "ai-bookcenter-edit-test.corp.youdao.com"
+     ]
+    }
+   ]
+  },
+  "8080282263329158": {
+   "name": "个人中心",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_user_center.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingDevUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://hardware-app-test2.youdao.com/"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080282888534774": {
+   "name": "验证引导",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_verify.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "https://fanyiegg-test.youdao.com/fanyidanapi/activation/v2/verify"
+     ],
+     "corp": []
+    }
+   ]
+  },
+  "8080292157485624": {
+   "name": "历史记录",
+   "libs": [
+    {
+     "lib": "libs/arm64-orange/libbusiness_history.so",
+     "env": [],
+     "tok": [
+      "TestUrl",
+      "usingTestUrl"
+     ],
+     "urls": [
+      "http://hardware-app-test2.youdao.com"
+     ],
+     "corp": []
+    }
+   ]
+  }
+ },
+ "sys_libs": [
+  {
+   "lib": "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "env": [],
+   "tok": [
+    "TestMode",
+    "TestUrl",
+    "isUsingTestMode",
+    "usingTestUrl"
+   ],
+   "urls": [
+    "https://hardware-os-server-test.youdao.com/mobile/network/auth/realname/status",
+    "https://hardware-os-server-test.youdao.com/mobile/network/auth/realname/url",
+    "https://hardware-os-server-test.youdao.com/mobile/network/card/details"
+   ],
+   "corp": []
+  },
+  {
+   "lib": "oem/YoudaoDictPen/output/ResourceManager",
+   "env": [],
+   "tok": [
+    "TestUrl",
+    "usingDevUrl",
+    "usingTestUrl"
+   ],
+   "urls": [
+    "https://hw-package-manager-test.inner.youdao.com/package"
+   ],
+   "corp": []
+  },
+  {
+   "lib": "oem/YoudaoDictPen/output/SoundPlayer",
+   "env": [],
+   "tok": [
+    "TestUrl",
+    "usingDevUrl",
+    "usingTestUrl"
+   ],
+   "urls": [
+    "https://dictpen-server-test.youdao.com"
+   ],
+   "corp": []
+  },
+  {
+   "lib": "oem/YoudaoDictPen/output/SoundRecord",
+   "env": [
+    "USE_TEST_TRANS_URL",
+    "USE_TEST_URL"
+   ],
+   "tok": [],
+   "urls": [],
+   "corp": []
+  },
+  {
+   "lib": "oem/YoudaoDictPen/output/libs/libyddal_base_core.so",
+   "env": [
+    "USE_DEV_URL",
+    "USE_DEV_URL_",
+    "USE_TEST_URL",
+    "USE_TEST_URL_"
+   ],
+   "tok": [
+    "TestUrl",
+    "usingDevUrl",
+    "usingTestUrl"
+   ],
+   "urls": [],
+   "corp": []
+  },
+  {
+   "lib": "oem/YoudaoDictPen/output/libs/libyddal_business.so",
+   "env": [],
+   "tok": [
+    "TestUrl",
+    "usingDevUrl",
+    "usingTestUrl"
+   ],
+   "urls": [
+    "https://hardware-iot-test.youdao.com/app/store/log/report",
+    "https://hardware-iot-test.youdao.com/app/store/version/info/batch"
+   ],
+   "corp": []
+  },
+  {
+   "lib": "oem/YoudaoDictPen/output/libs/libyddal_business_core.so",
+   "env": [
+    "USE_TEST_URL"
+   ],
+   "tok": [
+    "TestUrl",
+    "usingDevUrl",
+    "usingTestUrl"
+   ],
+   "urls": [
+    "https://fanyiegg-test.youdao.com/fanyidanapi/report/ziplog4DictPen",
+    "https://hardware-app-test2.youdao.com/",
+    "https://hardware-os-server-test.youdao.com",
+    "https://hd-learning-record-server-test.youdao.com/"
+   ],
+   "corp": []
+  },
+  {
+   "lib": "usr/bin/rtlbtmp",
+   "env": [],
+   "tok": [
+    "TestMode"
+   ],
+   "urls": [],
+   "corp": []
+  }
+ ]
+}

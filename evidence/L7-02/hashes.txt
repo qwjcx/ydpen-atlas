@@ -1,0 +1,9 @@
+# L7-02 raw artifact identity (paths relative to the workspace root; device paths are on the pen)
+# columns: relative_path | sha256 | size_bytes | device_path | device_sha256_match
+evidence/pilot/atlas_sample/E_libyddal_business_core.so | c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983 | 1716232 | /oem/YoudaoDictPen/output/libs/libyddal_business_core.so | yes
+libs/libfalcon.so | 96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5 | 10559696 | /usr/lib/libfalcon.so | yes
+libs/libjsapi_export_core.so | 88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535 | 1210280 | /etc/miniapp/jsapis/libjsapi_export_core.so | yes
+libs/apps/jsapi_dump/8080292001695606__libjsapi_xmly_arm64-orange_20250609_111742_1071317784.so | 5bff20d800c20e1a335eff23dcde46117e5edb4e828c6524728c90ecc2ef2a67 | 1831448 | /userdisk/jsapi_dump/8080292001695606__libjsapi_xmly_arm64-orange_20250609_111742_1071317784.so | yes
+# method: Get-FileHash <local> -Algorithm SHA256 ; ssh ... 'sha256sum <device path>' (read-only, no device state changed)
+# tools: Python 3.14.6 (Windows), capstone 5.0.7 (pip, only for disasm_signparams.py), OpenSSH client via PowerShell
+# historical-note copies under libs/apps/jsapi_dump/ carry different directory names than the device; sha256 proves identity.

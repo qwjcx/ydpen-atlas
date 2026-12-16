@@ -1,0 +1,283 @@
+{
+ "bucket": "L5-10",
+ "title": "录音服务",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-15",
+ "source": {
+  "amr": "oem/secondary/etc/miniapp/resources/presetpkgs/8001670668055425.amr",
+  "appid": "8001670668055425",
+  "amr_bytes": 127150,
+  "amr_sha256": "7079c0630a18416299509a6467d6898844d1ae9b8c45c8ac18f18c01c1d14675",
+  "tier0_note": "原始 .amr、笔上 .so 与临时解包树属 Tier 0 固件内容，公开仓库不收录"
+ },
+ "redaction": [
+  "不含完整 SN / 主机名替换为 <pen-host>",
+  "不含设备 IP",
+  "不含本机绝对路径与构建路径（RPATH/RUNPATH→<redacted-build-path>，日志路径→<build-path>）",
+  "凭据仅记键名/形态，不抄值",
+  "仅静态包内容与只读探针（清单/哈希/maps 路径），无用户内容"
+ ],
+ "entries": [
+  {
+   "alias": "L5-10#1",
+   "eid": "E-906e14e9c479",
+   "file": "evidence/L5-10/01_stats.json",
+   "bytes": 3822,
+   "sha256": "906e14e9c479fae71daae4f9e505a7f3c6afdc6b31588f80bf1c28449c3dc3a9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "包级统计 + manifest/cert 复算（ZIP 7 成员、解包 411,084 B、cert 6/6 一致）"
+  },
+  {
+   "alias": "L5-10#2",
+   "eid": "E-00c6feb50603",
+   "file": "evidence/L5-10/02_atoms.json",
+   "bytes": 6999,
+   "sha256": "00c6feb506037cfc1beb8111d160b877fc20ee1b94a962ef42c5ec2721f271c8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "4 个 *.js.bin 的 QuickJS atom 表（345 atom、0 宽字符 atom）"
+  },
+  {
+   "alias": "L5-10#3",
+   "eid": "E-a921811293b7",
+   "file": "evidence/L5-10/03_elf.json",
+   "bytes": 175526,
+   "sha256": "a921811293b73b2bcc54f42632749c2bc6382a3c9fa42baf4f252a2477688889",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两枚 .so 的 ELF64 解析（dynsym/导出/导入/NEEDED/JS*Proxy 类；RPATH/RUNPATH 已脱敏）"
+  },
+  {
+   "alias": "L5-10#4",
+   "eid": "E-cfa08922ca5c",
+   "file": "evidence/L5-10/04_strings.json",
+   "bytes": 55091,
+   "sha256": "cfa08922ca5c547469251dac5ae2412d8e2ec4c4b34e200aeb9e5ddf6b5fb0fc",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脱敏字符串分类：4 个 API 主机 + ASR 参数名 + 日志模板；构建路径替换、凭据值不落盘"
+  },
+  {
+   "alias": "L5-10#5",
+   "eid": "E-fb6b2822db44",
+   "file": "evidence/L5-10/05_depgraph.json",
+   "bytes": 1794,
+   "sha256": "fb6b2822db440c5a7d7a362eb8485444f469ef65801820539aff0b4e837e88b2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "依赖图两口径：W5 原口径 0 边/4 根；扩展口径 1 边/3 根（app.js.bin → services/record-service.js.bin）"
+  },
+  {
+   "alias": "L5-10#6",
+   "eid": "E-f288d43d1668",
+   "file": "evidence/L5-10/06_jsapi.json",
+   "bytes": 10595,
+   "sha256": "f288d43d166821d7a8cd516d87bb03b5fd2bef4c1a309beae89372bccb12c6d9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSAPI 4 类 78 成员项（8 生命周期项 + 70 API 项）+ JS atom 共现（37 个唯一方法名）+ 业务层导出按类聚合"
+  },
+  {
+   "alias": "L5-10#7",
+   "eid": "E-f40c982954b4",
+   "file": "evidence/L5-10/07_pages_lifecycle.json",
+   "bytes": 9707,
+   "sha256": "f40c982954b4cb644143146732bba154750691ce9462cf6d2ec78a5c1efa77d4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "2 条页面路由、模块/生命周期钩子、UI 字面量、服务模块 175 atom 全表与 action/event 候选"
+  },
+  {
+   "alias": "L5-10#8",
+   "eid": "E-a900e656cb29",
+   "file": "evidence/L5-10/08_installed_compare.json",
+   "bytes": 4428,
+   "sha256": "a900e656cb2900615208614732e434e78650ae13fec8359706e81fb803048734",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "预设包 vs 笔上已安装态：4 个 js.bin md5 全同、manifest 逐字节同、2 个 .so 字节/哈希不同但导出符号与 JSAPI 一致"
+  },
+  {
+   "alias": "L5-10#9",
+   "eid": "E-7d4cca938789",
+   "file": "evidence/L5-10/09_device_probe.txt",
+   "bytes": 5098,
+   "sha256": "7d4cca938789c386a04dcc3acedef8ffc52226492e89b77385f1fa4ad08d98de",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "笔只读探针 1：安装树 7 文件/大小/md5/sha256、data 空、pid 222 maps（主机名已替换）"
+  },
+  {
+   "alias": "L5-10#10",
+   "eid": "E-c897ec276a08",
+   "file": "evidence/L5-10/10_installed_manifest_probe.txt",
+   "bytes": 2293,
+   "sha256": "c897ec276a083ef863f25ba3f16a82b88879b8dd08b78340158e77213baff1f1",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "笔只读探针 2：已安装 manifest.json 内容（1,280 B，与预设逐字节一致）"
+  },
+  {
+   "alias": "L5-10#11",
+   "eid": "E-6c9a2ea0c4ab",
+   "file": "evidence/L5-10/11_runtime_maps_probe.txt",
+   "bytes": 2762,
+   "sha256": "6c9a2ea0c4aba3eb596f1d4455a087a35a3d6c94ef9c0aeb79bb5f1d687dfa43",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "笔只读探针 3：miniapp pid 222 已加载 app 级 .so 22 枚（10 business + 12 jsapi，跨 12 app；含录音服务两枚）"
+  },
+  {
+   "alias": "L5-10#12",
+   "eid": "E-d00421f412d7",
+   "file": "evidence/L5-10/11_inbound_scan.json",
+   "bytes": 8504,
+   "sha256": "d00421f412d700b7f70f7cf76c29a1530cf17ff55e708ec1a5665c46912a2f66",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "39 个预设 .amr 反查：36 含 appid 字面量、15 含 record-service 字面量（含自身 → 14 个外部 app）"
+  },
+  {
+   "alias": "L5-10#13",
+   "eid": "E-647d3f2731e4",
+   "file": "evidence/L5-10/01_stats.py",
+   "bytes": 2952,
+   "sha256": "647d3f2731e4bdb89046cd9029c288fe75f66102a0820bb5c765eacd3d9ffb38",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 包级统计 + manifest/cert 复算"
+  },
+  {
+   "alias": "L5-10#14",
+   "eid": "E-7622f94417fe",
+   "file": "evidence/L5-10/02_atoms.py",
+   "bytes": 1756,
+   "sha256": "7622f94417fe55fb7b40b50dedcfb4709c1137b8947d0db2508dae24812310c4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: QuickJS atom 表解析"
+  },
+  {
+   "alias": "L5-10#15",
+   "eid": "E-1c3b03dd7c4a",
+   "file": "evidence/L5-10/03_elf.py",
+   "bytes": 5339,
+   "sha256": "1c3b03dd7c4a22ee67ff2caffb7b7598db4606f32b1fbf3859a0b37acd7bd7e3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: ELF64 dynsym/NEEDED/JS*Proxy 解析（路径脱敏）"
+  },
+  {
+   "alias": "L5-10#16",
+   "eid": "E-8d22d5a71181",
+   "file": "evidence/L5-10/04_strings.py",
+   "bytes": 3626,
+   "sha256": "8d22d5a71181f08a77281e46e172b02a5aa331019ffc3b348f03174b081b3d24",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 脱敏字符串/端点/参数名提取"
+  },
+  {
+   "alias": "L5-10#17",
+   "eid": "E-362b6069c749",
+   "file": "evidence/L5-10/05_depgraph.py",
+   "bytes": 2964,
+   "sha256": "362b6069c749815d6af806caf86dffa5b7f75fdb144aa1bb00d22299f50d42ed",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 依赖图两口径重建"
+  },
+  {
+   "alias": "L5-10#18",
+   "eid": "E-6ce17291ca6a",
+   "file": "evidence/L5-10/06_jsapi.py",
+   "bytes": 4149,
+   "sha256": "6ce17291ca6ac856e31e45b3ca2d50dff597b8fd8eb153d5359365770527fc17",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: JSAPI 类表 + JS atom 共现 + 业务导出分组"
+  },
+  {
+   "alias": "L5-10#19",
+   "eid": "E-b43bda47a533",
+   "file": "evidence/L5-10/07_pages_lifecycle.py",
+   "bytes": 5748,
+   "sha256": "b43bda47a533423a235a27d91422d12577b3d55aa51a84f377a1acfd47cea30d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 页面/钩子/UI/服务 atom 提取"
+  },
+  {
+   "alias": "L5-10#20",
+   "eid": "E-6b730184a141",
+   "file": "evidence/L5-10/08_installed_compare.py",
+   "bytes": 4484,
+   "sha256": "6b730184a1419683a16a4d7b300790d169fb574724e1829074e7881afcd6cb61",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 预设 vs 已安装对照"
+  },
+  {
+   "alias": "L5-10#21",
+   "eid": "E-95296f9cd5a1",
+   "file": "evidence/L5-10/09_device_probe.sh",
+   "bytes": 1866,
+   "sha256": "95296f9cd5a1487f18d6444387777524c4cae3b76d1aeec513a4731d82edd454",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 笔只读探针 1"
+  },
+  {
+   "alias": "L5-10#22",
+   "eid": "E-12422ed9cf66",
+   "file": "evidence/L5-10/10_installed_manifest_probe.sh",
+   "bytes": 428,
+   "sha256": "12422ed9cf66d55c90cc144265a36ea0f7252f72a4e916f53cee69eac2fcd5a4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 笔只读探针 2"
+  },
+  {
+   "alias": "L5-10#23",
+   "eid": "E-8bd1e68c31d9",
+   "file": "evidence/L5-10/11_runtime_maps_probe.sh",
+   "bytes": 675,
+   "sha256": "8bd1e68c31d9a0cac43f9df6c508dcc3f941a9fbce223013736cd95a9e5bcdd9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 笔只读探针 3"
+  },
+  {
+   "alias": "L5-10#24",
+   "eid": "E-785a870dc5b2",
+   "file": "evidence/L5-10/11_inbound_scan.py",
+   "bytes": 1788,
+   "sha256": "785a870dc5b214c527d2eb4eec5b98c1ff971ca9f1b44d3d51b79465abc41d95",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 39 预设 amr 反查"
+  },
+  {
+   "alias": "L5-10#25",
+   "eid": "E-8dbf0a216577",
+   "file": "evidence/L5-10/93_manifest.py",
+   "bytes": 4380,
+   "sha256": "8dbf0a216577e71644465bc92da5af52045911d3939914e1ff05c3c47e4ae331",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "script: 生成本 manifest"
+  },
+  {
+   "alias": "L5-10#26",
+   "eid": "E-e4996da6d4bf",
+   "file": "evidence/L5-10/README.md",
+   "bytes": 2298,
+   "sha256": "e4996da6d4bfbdc0664805d1aa423339958adeab5a63e1b4cd48a479765fe4c1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "复现与脱敏说明"
+  }
+ ]
+}

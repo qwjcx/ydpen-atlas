@@ -1,0 +1,271 @@
+{
+ "libjsapi": "libjsapi_chinesebook.so",
+ "JSChineseBookProxy": {
+  "js_facing_count": 44,
+  "callback_count": 36,
+  "js_facing": {
+   "addRecord": "(JQFunctionCallbackInfo&)",
+   "addScore": "(JQFunctionCallbackInfo&)",
+   "checkNeedImportBooks": "(JQFunctionCallbackInfo&)",
+   "clearSearchCache": "(JQFunctionCallbackInfo&)",
+   "clearStrokesImage": "(JQFunctionCallbackInfo&)",
+   "delRecords": "(JQFunctionCallbackInfo&)",
+   "deleteFile": "(JQFunctionCallbackInfo&)",
+   "getAllBlockIdListByUnit": "(JQFunctionCallbackInfo&)",
+   "getBlockInfoByid": "(JQFunctionCallbackInfo&)",
+   "getBlockListByPartName": "(JQFunctionCallbackInfo&)",
+   "getBookInfo": "(JQFunctionCallbackInfo&)",
+   "getBookList": "(JQFunctionCallbackInfo&)",
+   "getBookPayInfo": "(JQFunctionCallbackInfo&)",
+   "getChineseBookInitState": "(JQFunctionCallbackInfo&)",
+   "getDiskSize": "(JQFunctionCallbackInfo&)",
+   "getEntranceExamSprintInfo": "(JQFunctionCallbackInfo&)",
+   "getFirstBlockInfo": "(JQFunctionCallbackInfo&)",
+   "getGradeList": "(JQFunctionCallbackInfo&)",
+   "getLrcSentences": "(JQFunctionCallbackInfo&)",
+   "getOnlineJsonInfo": "(JQAsyncCallbackInfo&)",
+   "getPartInfoByKey": "(JQFunctionCallbackInfo&)",
+   "getPayCode": "(JQFunctionCallbackInfo&)",
+   "getPayStatus": "(JQFunctionCallbackInfo&)",
+   "getPracticeList": "(JQFunctionCallbackInfo&)",
+   "getPriceInfo": "(JQFunctionCallbackInfo&)",
+   "getRecitationList": "(JQFunctionCallbackInfo&)",
+   "getRecordSizeByPath": "(JQFunctionCallbackInfo&)",
+   "getRecordsByPartKey": "(JQFunctionCallbackInfo&)",
+   "getUnitOrderList": "(JQFunctionCallbackInfo&)",
+   "getWordList": "(JQFunctionCallbackInfo&)",
+   "httpGetAllBookList": "(JQFunctionCallbackInfo&)",
+   "launchImportBooks": "(JQFunctionCallbackInfo&)",
+   "pauseAllDownloadBook": "(JQFunctionCallbackInfo&)",
+   "pauseDownload": "(JQFunctionCallbackInfo&)",
+   "pay": "(JQFunctionCallbackInfo&)",
+   "queryStroke": "(JQFunctionCallbackInfo&)",
+   "removeAllBooks": "(JQFunctionCallbackInfo&)",
+   "removeBook": "(JQFunctionCallbackInfo&)",
+   "resumeUnzip": "(JQFunctionCallbackInfo&)",
+   "search": "(JQFunctionCallbackInfo&)",
+   "selectBookFinished": "(JQFunctionCallbackInfo&)",
+   "selectUnitFinished": "(JQFunctionCallbackInfo&)",
+   "startDownload": "(JQFunctionCallbackInfo&)",
+   "updateBook": "(JQFunctionCallbackInfo&)"
+  },
+  "callbacks": {
+   "JSChineseBookProxy": "()",
+   "OnGCCollect": "()",
+   "initObserver": "()",
+   "onAddRecordFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onAddScoreFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onDelRecords": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onDownloadBookFinished": "(int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onDownloadProgress": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, int)",
+   "onGetAllBlockIdListByUnitFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::a",
+   "onGetBlockInfoByidFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetBlockListByPartNameFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetBookInfoFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetBookListFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetBookPayInfoFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetChineseBookInitStateFinished": "(int, int)",
+   "onGetEntranceExamSprintInfo": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetFirstBlockInfoFinished": "(bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetGradeListFinished": "(bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetLrcSentencesFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetPartInfoByKeyFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, s",
+   "onGetPayCodeFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetPayStatusFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetPracticeListFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetRecitationListFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetRecordsByPartKey": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetUnitOrderListFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onGetWordListFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onHttpGetAllBookListFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onLaunchImportBooksFinished": "(int, int)",
+   "onPayFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onPrinceInfoFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onQueryStrokeFinished": "(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onRemoveAllBooksFinished": "(bool)",
+   "onRemoveBookFinished": "(bool)",
+   "onSearchFinished": "(int, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)",
+   "onUpdateBookInfoFinished": "(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)"
+  }
+ },
+ "JSMediaListProxy": {
+  "method_names": [
+   "JSMediaListProxy",
+   "OnGCCollect",
+   "SetAddToFavorite",
+   "SetClearMediaList",
+   "SetDelMedia",
+   "SetDelMedias",
+   "SetDownloadMediaLrcFile",
+   "SetEntryAlbum",
+   "SetGetCurrentAlbum",
+   "SetGetCurrentMediaCount",
+   "SetGetFavoriteState",
+   "SetLoadFirstMedia",
+   "SetLoadLastMedia",
+   "SetLoadMedia",
+   "SetLoadMore",
+   "SetNext",
+   "SetNotifyMediaPlayAction",
+   "SetPrevious",
+   "SetRandom",
+   "SetRemoveFromFavorite",
+   "addToFavorite",
+   "clearMediaList",
+   "delMedia",
+   "delMedias",
+   "downloadSubtitleFile",
+   "entryAlbum",
+   "getCurrentAlbum",
+   "getCurrentMediaCount",
+   "getFavoriteState",
+   "loadFirstMedia",
+   "loadLastMedia",
+   "loadMedia",
+   "loadMore",
+   "next",
+   "notifyMediaPlayAction",
+   "previous",
+   "random",
+   "registerMediaListMethods",
+   "removeFromFavorite"
+  ],
+  "method_count": 39,
+  "js_async_signatures": {
+   "downloadSubtitleFile": "(JQAsyncCallbackInfo&)",
+   "getCurrentMediaCount": "(JQAsyncCallbackInfo&)",
+   "getFavoriteState": "(JQAsyncCallbackInfo&, std::function<void (std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocat",
+   "notifyMediaPlayAction": "(JQAsyncCallbackInfo&)",
+   "previous": "(JQAsyncCallbackInfo&, std::function<void (std::function<void (YDALAPI::MediaPlayer::MediaList::MediaStatus const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > cons"
+  }
+ },
+ "module_init_exports": [
+  {
+   "name": "custom_init_jsapis",
+   "size": 32
+  },
+  {
+   "name": "chinesebook_module_init_jsapis",
+   "size": 20
+  },
+  {
+   "name": "chinesebook_medialist_module_init_jsapis",
+   "size": 20
+  }
+ ],
+ "plain_objects": [
+  {
+   "name": "_chinesebook_proxys",
+   "size": 24
+  }
+ ],
+ "libbusiness_namespaces_top": [
+  [
+   "std",
+   643
+  ],
+  [
+   "YDALAPI",
+   297
+  ],
+  [
+   "nlohmann",
+   122
+  ],
+  [
+   "rapidjson",
+   62
+  ],
+  [
+   "void std",
+   48
+  ],
+  [
+   "YDALBASEAPI",
+   28
+  ],
+  [
+   "YChineseBookCommon",
+   21
+  ],
+  [
+   "cpr",
+   16
+  ],
+  [
+   "void YDALBASEAPI",
+   14
+  ],
+  [
+   "void rapidjson",
+   10
+  ],
+  [
+   "bool std",
+   9
+  ],
+  [
+   "YSearchData",
+   8
+  ],
+  [
+   "__gnu_cxx",
+   7
+  ],
+  [
+   "void nlohmann",
+   5
+  ],
+  [
+   "bool rapidjson",
+   5
+  ],
+  [
+   "bool nlohmann",
+   5
+  ],
+  [
+   "YChineseBookEntity",
+   4
+  ],
+  [
+   "YChineseBookRecord",
+   2
+  ],
+  [
+   "YQueryResult",
+   2
+  ],
+  [
+   "YChineseBookScore",
+   2
+  ],
+  [
+   "unsigned int rapidjson",
+   1
+  ],
+  [
+   "unsigned int std",
+   1
+  ],
+  [
+   "int __gnu_cxx",
+   1
+  ]
+ ],
+ "libbusiness_func_total": 1313,
+ "ydalapi_class_counts": [
+  [
+   "YDALAPI",
+   297
+  ],
+  [
+   "YDALBASEAPI",
+   28
+  ],
+  [
+   "YChineseBookCommon",
+   21
+  ]
+ ]
+}

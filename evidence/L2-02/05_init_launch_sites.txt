@@ -1,0 +1,147 @@
+# guardian_run launch/stop sites in init scripts (evidence/L2-04/03_initd.txt)
+
+===== /etc/init.d/S01systeminit (696 captured lines)
+   L641   # Load default env variables from profiles(e.g. /etc/profile.d/weston.sh)
+   L642   
+>> L643   kill_services()
+   L644   {
+   L645       service_name=$1
+   ----
+   L646       service_state=`ps | grep $service_name | grep -v grep`
+   L647       if [ "" != "$service_state" ] ;then
+>> L648           killall -9 $service_name
+   L649       fi
+   L650   }
+   ----
+   L700   function application_init_with_fb()
+   L701   {
+>> L702       /usr/bin/guardian_run /usr/bin/runDictPen &
+   L703       wait_miniapp_finish
+   L704       echo "S01systeminit start miniapp over" >/dev/kmsg
+   ----
+   L705       sleep 0.3
+>> L706       /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+   L707       #sleep 0.1
+   L708       /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+   ----
+   L709       sleep 0.1
+   L710   }
+   ----
+   L717   	echo_console "Starting front camera capture frame service: " | tee /dev/console
+   L718   	touch /tmp/.3A_not_init
+>> L719   	/usr/bin/guardian_run /usr/bin/runCapFrame &
+   L720   	/usr/bin/load_3A_server.sh &
+   L721   	echo_console "done" | tee /dev/console
+   ----
+   L724   capture_frame_stop() {
+   L725       echo_console "Stopping front camera capture frame service: " | tee /dev/console
+>> L726       echo >/tmp/guard_list
+   L727       kill_services runCapFrame
+   L728       umount /userdata
+   ----
+   L729       echo_console "done" | tee /dev/console
+   ----
+   L763           fi
+   L764           # run ubusd
+>> L765           /usr/bin/guardian_run ubusd &
+   L766           export LC_ALL='zh_CN.utf8'
+   L767           mkdir -p /data/cfg
+   ----
+   L792           # io -4 0xff010110 0xffff0000
+   L793           /usr/bin/runDbus start
+>> L794           /usr/bin/guardian_run /usr/bin/runWpas &
+   L795           /usr/bin/guardian_run /usr/bin/runWifiMgr &
+   L796           ;;
+   ----
+   L797       stop)
+   ----
+matching_lines=11
+
+===== /etc/init.d/S22-app-launcher (18 captured lines)
+   L823     start)
+   L824   	freq_adj high
+>> L825       /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+   L826       ;;
+   L827     stop)
+   ----
+>> L828       killall guardian_run
+   L829       killall SoundPlayer
+   L830       killall SoundRecord
+   ----
+matching_lines=2
+
+===== /etc/init.d/S50launcher (90 captured lines)
+   L844   #
+   L845   
+>> L846   guardian_run_service()
+   L847   {
+   L848   	service_name=$1
+   ----
+   L849   	if [ -f "$service_name" ] ; then
+>> L850   		/usr/bin/guardian_run $service_name &
+   L851   		sleep 0.01
+   L852   	fi
+   ----
+   L857   	# delete ota log file
+   L858   	rm -rf /data/applog/ota.log
+>> L859   	guardian_run_service /usr/bin/run_uevent_monitor
+   L860   	guardian_run_service /usr/bin/run_input_event_monitor
+   L861   	#guardian_run_service /usr/bin/runWpas
+   ----
+   L862   	guardian_run_service /usr/bin/runBluez
+   ----
+   L863   	guardian_run_service /usr/bin/runBlueAlsa
+   ----
+   L864   	#guardian_run_service /usr/bin/runWifiMgr
+   ----
+   L865   	guardian_run_service /usr/bin/runBtMgr
+   ----
+   L866   	guardian_run_service /usr/bin/runOtaMgr
+   ----
+   L867       /usr/bin/en_swap.sh
+   ----
+   L868   	echo "done"
+   ----
+   L869   }
+   L870   
+>> L871   kill_services()
+   L872   {
+   L873   	service_name=$1
+   ----
+   L874   	service_state=`ps | grep $service_name | grep -v grep`
+   L875   	if [ "" != "$service_state" ] ;then
+>> L876   		killall -9 $service_name
+   L877   	fi
+   L878   }
+   ----
+   L882   	printf "Disconnect network .... "
+   L883   	wpa_cli -i wlan0 disconnect
+>> L884   	echo > /tmp/guard_list
+   L885   	kill_services guardian_run
+   L886   	killall sysconfig-manager
+   ----
+   L887   	sleep 0.1
+   ----
+   L896   	killall input_subsytem_monitor
+   L897   	sleep 0.1
+>> L898   	kill_services input_subsytem_monitor
+   L899   	kill_services ueventmon
+   L900   	kill_services ota_mgr
+   ----
+   L901   	kill_services bt-manager
+   ----
+   L902   	kill_services wifi-manager
+   ----
+   L903   	kill_services bluealsa
+   ----
+   L904   	kill_services bluetoothd
+   ----
+   L905   	kill_services wpa_supplicant
+   ----
+   L906   	kill_services CaptureFrame
+   ----
+   L907   	bt_init.sh stop
+   ----
+   L908   	sync
+   ----
+matching_lines=23

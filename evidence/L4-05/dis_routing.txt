@@ -1,0 +1,2115 @@
+===== hidden URI handler (service form; refs arg0 must be falcon://{appid}/{serviceName} or {serviceName} @0x5e48f0) @0x5e488c (0x1f4 bytes)
+  0x5e488c  nop    
+  0x5e4890  stp    x29, x30, [sp, #-0xe0]!
+  0x5e4894  adrp   x1, #0xa20000
+  0x5e4898  cmp    w3, #0
+  0x5e489c  mov    x29, sp
+  0x5e48a0  ldr    x1, [x1, #0xa8]
+  0x5e48a4  stp    x19, x20, [sp, #0x10]
+  0x5e48a8  add    x20, sp, #0x88
+  0x5e48ac  stp    x21, x22, [sp, #0x20]
+  0x5e48b0  add    x21, sp, #0x68
+  0x5e48b4  mov    x22, x0
+  0x5e48b8  stp    x23, x24, [sp, #0x30]
+  0x5e48bc  stp    x25, x26, [sp, #0x40]
+  0x5e48c0  ldr    x2, [x1]
+  0x5e48c4  str    x2, [sp, #0xd8]
+  0x5e48c8  mov    x2, #0
+  0x5e48cc  stp    x21, xzr, [sp, #0x58]
+  0x5e48d0  strb   wzr, [sp, #0x68]
+  0x5e48d4  stp    x20, xzr, [sp, #0x78]
+  0x5e48d8  strb   wzr, [sp, #0x88]
+  0x5e48dc  b.le   #0x5e48ec
+  0x5e48e0  ldr    x1, [x4, #8]
+  0x5e48e4  cmn    w1, #7
+  0x5e48e8  b.eq   #0x5e4960
+  0x5e48ec  adrp   x1, #0x883000
+  0x5e48f0  add    x1, x1, #0xcd0
+  0x5e48f4  mov    x0, x22
+  0x5e48f8  bl     #0x2764f0  ; JS_ThrowTypeError
+  0x5e48fc  mov    x22, x0
+  0x5e4900  mov    x19, x1
+  0x5e4904  ldr    x0, [sp, #0x78]
+  0x5e4908  cmp    x0, x20
+  0x5e490c  b.eq   #0x5e4914
+  0x5e4910  bl     #0x27b330  ; _ZdlPv
+  0x5e4914  ldr    x0, [sp, #0x58]
+  0x5e4918  cmp    x0, x21
+  0x5e491c  b.eq   #0x5e4924
+  0x5e4920  bl     #0x27b330  ; _ZdlPv
+  0x5e4924  adrp   x2, #0xa20000
+  0x5e4928  ldr    x2, [x2, #0xa8]
+  0x5e492c  ldr    x0, [sp, #0xd8]
+  0x5e4930  ldr    x1, [x2]
+  0x5e4934  subs   x0, x0, x1
+  0x5e4938  mov    x1, #0
+  0x5e493c  b.ne   #0x5e4a9c
+  0x5e4940  mov    x0, x22
+  0x5e4944  mov    x1, x19
+  0x5e4948  ldp    x19, x20, [sp, #0x10]
+  0x5e494c  ldp    x21, x22, [sp, #0x20]
+  0x5e4950  ldp    x23, x24, [sp, #0x30]
+  0x5e4954  ldp    x25, x26, [sp, #0x40]
+  0x5e4958  ldp    x29, x30, [sp], #0xe0
+  0x5e495c  ret    
+  0x5e4960  ldp    x2, x3, [x4]
+  0x5e4964  mov    w19, w5
+  0x5e4968  mov    w4, #0
+  0x5e496c  mov    x1, #0
+  0x5e4970  bl     #0x275b00  ; JS_ToCStringLen2
+  0x5e4974  mov    x23, x0
+  0x5e4978  cbz    x0, #0x5e48ec
+  0x5e497c  mov    x2, x0
+  0x5e4980  adrp   x1, #0x883000
+  0x5e4984  mov    w0, #0x80
+  0x5e4988  add    x1, x1, #0xc80
+  0x5e498c  bl     #0x28a980  ; YLog_print
+  0x5e4990  add    x25, sp, #0x98
+  0x5e4994  mov    x1, x23
+  0x5e4998  mov    x0, x25
+  0x5e499c  bl     #0x5e3b40  ; 0x5e3b40
+  0x5e49a0  mov    x1, x23
+  0x5e49a4  mov    x0, x22
+  0x5e49a8  bl     #0x2857a0  ; JS_FreeCString
+  0x5e49ac  add    x23, sp, #0x78
+  0x5e49b0  add    x24, sp, #0x58
+  0x5e49b4  mov    x2, x23
+  0x5e49b8  mov    x1, x24
+  0x5e49bc  mov    x0, x25
+  0x5e49c0  mov    x3, #0
+  0x5e49c4  bl     #0x28b730  ; _ZN6falcon17ParseFalconSchemaERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_S8_PSt3mapIS5_S5_St4lessIS5_ESaISt4pairIS6_S5_EEE
+  0x5e49c8  tst    w0, #0xff
+  0x5e49cc  ldr    x0, [sp, #0x98]
+  0x5e49d0  b.eq   #0x5e49f8
+  0x5e49d4  ldr    x1, [sp, #0x60]
+  0x5e49d8  cbz    x1, #0x5e49e4
+  0x5e49dc  ldr    x1, [sp, #0x80]
+  0x5e49e0  cbnz   x1, #0x5e4a50
+  0x5e49e4  add    x1, sp, #0xa8
+  0x5e49e8  cmp    x0, x1
+  0x5e49ec  b.eq   #0x5e48ec
+  0x5e49f0  bl     #0x27b330  ; _ZdlPv
+  0x5e49f4  b      #0x5e48ec  ; 0x5e48ec
+  0x5e49f8  mov    x2, x0
+  0x5e49fc  adrp   x1, #0x883000
+  0x5e4a00  mov    w0, #0x80
+  0x5e4a04  add    x1, x1, #0xca0
+  0x5e4a08  bl     #0x28a980  ; YLog_print
+  0x5e4a0c  add    x26, sp, #0xb8
+  0x5e4a10  mov    x0, x22
+  0x5e4a14  mov    x8, x26
+  0x5e4a18  bl     #0x27f070  ; _ZN6JQuick8getAppidB5cxx11EP9JSContext
+  0x5e4a1c  mov    x1, x26
+  0x5e4a20  mov    x0, x24
+  0x5e4a24  bl     #0x5e3180  ; 0x5e3180
+  0x5e4a28  ldr    x0, [sp, #0xb8]
+  0x5e4a2c  add    x1, sp, #0xc8
+  0x5e4a30  cmp    x0, x1
+  0x5e4a34  b.eq   #0x5e4a3c
+  0x5e4a38  bl     #0x27b330  ; _ZdlPv
+  0x5e4a3c  mov    x1, x25
+  0x5e4a40  mov    x0, x23
+  0x5e4a44  bl     #0x289750  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_
+  0x5e4a48  ldr    x0, [sp, #0x98]
+  0x5e4a4c  b      #0x5e49d4  ; 0x5e49d4
+  0x5e4a50  add    x1, sp, #0xa8
+  0x5e4a54  cmp    x0, x1
+  0x5e4a58  b.ne   #0x5e4aa0
+  0x5e4a5c  cbz    w19, #0x5e4a74
+  0x5e4a60  cmp    w19, #1
+  0x5e4a64  b.eq   #0x5e4a88
+  0x5e4a68  mov    x22, #0
+  0x5e4a6c  mov    x19, #3
+  0x5e4a70  b      #0x5e4904  ; 0x5e4904
+  0x5e4a74  bl     #0x281cd0  ; _ZN6falcon12ServiceStack8instanceEv
+  0x5e4a78  mov    x2, x23
+  0x5e4a7c  mov    x1, x24
+===== hidden URI handler (page form; refs arg0 must be falcon://{appid}/{pageName} or {pageName} @0x5e4dac) @0x5e4c00 (0x380 bytes)
+  0x5e4c00  b      #0x27b330  ; _ZdlPv
+  0x5e4c04  nop    
+  0x5e4c08  nop    
+  0x5e4c0c  nop    
+  0x5e4c10  stp    x29, x30, [sp, #-0x30]!
+  0x5e4c14  adrp   x2, #0xa1f000
+  0x5e4c18  adrp   x1, #0x883000
+  0x5e4c1c  mov    x29, sp
+  0x5e4c20  stp    x19, x20, [sp, #0x10]
+  0x5e4c24  mov    x19, x0
+  0x5e4c28  add    x1, x1, #0xd10
+  0x5e4c2c  ldr    x0, [x2, #0xa08]
+  0x5e4c30  ldr    x2, [x19, #0x10]
+  0x5e4c34  add    x0, x0, #0x10
+  0x5e4c38  ldr    x2, [x2, #0x18]
+  0x5e4c3c  str    x0, [x19]
+  0x5e4c40  mov    w0, #0x40
+  0x5e4c44  bl     #0x28a980  ; YLog_print
+  0x5e4c48  ldr    x19, [x19, #0x10]
+  0x5e4c4c  cbz    x19, #0x5e4c80
+  0x5e4c50  str    x21, [sp, #0x20]
+  0x5e4c54  ldr    x21, [x19, #8]
+  0x5e4c58  add    x0, x21, #8
+  0x5e4c5c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x5e4c60  mov    w20, w0
+  0x5e4c64  add    x0, x21, #0xc
+  0x5e4c68  cmp    w20, #1
+  0x5e4c6c  b.eq   #0x5e4c8c
+  0x5e4c70  bl     #0x288ce0  ; jquick_atomic_dec
+  0x5e4c74  cmp    w0, #1
+  0x5e4c78  b.eq   #0x5e4cbc
+  0x5e4c7c  ldr    x21, [sp, #0x20]
+  0x5e4c80  ldp    x19, x20, [sp, #0x10]
+  0x5e4c84  ldp    x29, x30, [sp], #0x30
+  0x5e4c88  ret    
+  0x5e4c8c  str    xzr, [x21, #0x10]
+  0x5e4c90  bl     #0x288ce0  ; jquick_atomic_dec
+  0x5e4c94  cmp    w0, #1
+  0x5e4c98  b.eq   #0x5e4cbc
+  0x5e4c9c  ldr    x1, [x19]
+  0x5e4ca0  mov    x0, x19
+  0x5e4ca4  ldp    x19, x20, [sp, #0x10]
+  0x5e4ca8  ldr    x21, [sp, #0x20]
+  0x5e4cac  ldp    x29, x30, [sp], #0x30
+  0x5e4cb0  ldr    x1, [x1, #8]
+  0x5e4cb4  mov    x16, x1
+  0x5e4cb8  br     x16
+  0x5e4cbc  ldr    x1, [x21]
+  0x5e4cc0  adrp   x0, #0xa20000
+  0x5e4cc4  ldr    x0, [x0, #0x108]
+  0x5e4cc8  ldr    x1, [x1, #8]
+  0x5e4ccc  cmp    x1, x0
+  0x5e4cd0  mov    x0, x21
+  0x5e4cd4  b.ne   #0x5e4cec
+  0x5e4cd8  bl     #0x27b330  ; _ZdlPv
+  0x5e4cdc  cmp    w20, #1
+  0x5e4ce0  b.eq   #0x5e4c9c
+  0x5e4ce4  ldr    x21, [sp, #0x20]
+  0x5e4ce8  b      #0x5e4c80  ; 0x5e4c80
+  0x5e4cec  blr    x1
+  0x5e4cf0  b      #0x5e4cdc  ; 0x5e4cdc
+  0x5e4cf4  nop    
+  0x5e4cf8  nop    
+  0x5e4cfc  nop    
+  0x5e4d00  stp    x29, x30, [sp, #-0x20]!
+  0x5e4d04  mov    x29, sp
+  0x5e4d08  str    x19, [sp, #0x10]
+  0x5e4d0c  mov    x19, x0
+  0x5e4d10  bl     #0x27ec80  ; _ZN6falcon10ServiceAppD1Ev
+  0x5e4d14  mov    x0, x19
+  0x5e4d18  ldr    x19, [sp, #0x10]
+  0x5e4d1c  ldp    x29, x30, [sp], #0x20
+  0x5e4d20  b      #0x27b330  ; _ZdlPv
+  0x5e4d24  nop    
+  0x5e4d28  nop    
+  0x5e4d2c  nop    
+  0x5e4d30  stp    x29, x30, [sp, #-0x120]!
+  0x5e4d34  adrp   x1, #0xa20000
+  0x5e4d38  mov    x29, sp
+  0x5e4d3c  ldr    x2, [x1, #0xa8]
+  0x5e4d40  stp    x19, x20, [sp, #0x10]
+  0x5e4d44  mov    w19, w3
+  0x5e4d48  stp    x21, x22, [sp, #0x20]
+  0x5e4d4c  add    x1, sp, #0x70
+  0x5e4d50  add    x21, sp, #0xa8
+  0x5e4d54  stp    x23, x24, [sp, #0x30]
+  0x5e4d58  add    x22, sp, #0xc8
+  0x5e4d5c  cmp    w19, #0
+  0x5e4d60  stp    x25, x26, [sp, #0x40]
+  0x5e4d64  mov    x23, x0
+  0x5e4d68  stp    x27, x28, [sp, #0x50]
+  0x5e4d6c  ldr    x3, [x2]
+  0x5e4d70  str    x3, [sp, #0x118]
+  0x5e4d74  mov    x3, #0
+  0x5e4d78  str    wzr, [sp, #0x70]
+  0x5e4d7c  stp    xzr, x1, [sp, #0x78]
+  0x5e4d80  stp    x1, xzr, [sp, #0x88]
+  0x5e4d84  stp    x21, xzr, [sp, #0x98]
+  0x5e4d88  strb   wzr, [sp, #0xa8]
+  0x5e4d8c  stp    x22, xzr, [sp, #0xb8]
+  0x5e4d90  strb   wzr, [sp, #0xc8]
+  0x5e4d94  b.le   #0x5e4da8
+  0x5e4d98  ldr    x1, [x4, #8]
+  0x5e4d9c  mov    x20, x4
+  0x5e4da0  cmn    w1, #7
+  0x5e4da4  b.eq   #0x5e4e7c
+  0x5e4da8  adrp   x1, #0x883000
+  0x5e4dac  add    x1, x1, #0xd30
+  0x5e4db0  mov    x0, x23
+  0x5e4db4  bl     #0x2764f0  ; JS_ThrowTypeError
+  0x5e4db8  mov    x24, x0
+  0x5e4dbc  mov    x23, x1
+  0x5e4dc0  ldr    x19, [sp, #0x78]
+  0x5e4dc4  cbz    x19, #0x5e4e1c
+  0x5e4dc8  ldr    x0, [x19, #0x18]
+  0x5e4dcc  bl     #0x5e3100  ; 0x5e3100
+  0x5e4dd0  ldr    x0, [x19, #0x40]
+  0x5e4dd4  add    x2, x19, #0x50
+  0x5e4dd8  ldr    x20, [x19, #0x10]
+  0x5e4ddc  cmp    x0, x2
+  0x5e4de0  b.eq   #0x5e4de8
+  0x5e4de4  bl     #0x27b330  ; _ZdlPv
+  0x5e4de8  ldr    x0, [x19, #0x20]
+  0x5e4dec  add    x1, x19, #0x30
+  0x5e4df0  cmp    x0, x1
+  0x5e4df4  b.eq   #0x5e4e10
+  0x5e4df8  bl     #0x27b330  ; _ZdlPv
+  0x5e4dfc  mov    x0, x19
+  0x5e4e00  bl     #0x27b330  ; _ZdlPv
+  0x5e4e04  cbz    x20, #0x5e4e1c
+  0x5e4e08  mov    x19, x20
+  0x5e4e0c  b      #0x5e4dc8  ; 0x5e4dc8
+  0x5e4e10  mov    x0, x19
+  0x5e4e14  bl     #0x27b330  ; _ZdlPv
+  0x5e4e18  cbnz   x20, #0x5e4e08
+  0x5e4e1c  ldr    x0, [sp, #0xb8]
+  0x5e4e20  cmp    x0, x22
+  0x5e4e24  b.eq   #0x5e4e2c
+  0x5e4e28  bl     #0x27b330  ; _ZdlPv
+  0x5e4e2c  ldr    x0, [sp, #0x98]
+  0x5e4e30  cmp    x0, x21
+  0x5e4e34  b.eq   #0x5e4e3c
+  0x5e4e38  bl     #0x27b330  ; _ZdlPv
+  0x5e4e3c  adrp   x0, #0xa20000
+  0x5e4e40  ldr    x0, [x0, #0xa8]
+  0x5e4e44  ldr    x2, [sp, #0x118]
+  0x5e4e48  ldr    x1, [x0]
+  0x5e4e4c  subs   x2, x2, x1
+  0x5e4e50  mov    x1, #0
+  0x5e4e54  b.ne   #0x5e4fb4
+  0x5e4e58  mov    x0, x24
+  0x5e4e5c  mov    x1, x23
+  0x5e4e60  ldp    x19, x20, [sp, #0x10]
+  0x5e4e64  ldp    x21, x22, [sp, #0x20]
+  0x5e4e68  ldp    x23, x24, [sp, #0x30]
+  0x5e4e6c  ldp    x25, x26, [sp, #0x40]
+  0x5e4e70  ldp    x27, x28, [sp, #0x50]
+  0x5e4e74  ldp    x29, x30, [sp], #0x120
+  0x5e4e78  ret    
+  0x5e4e7c  ldp    x2, x3, [x4]
+  0x5e4e80  mov    x1, #0
+  0x5e4e84  mov    w4, #0
+  0x5e4e88  bl     #0x275b00  ; JS_ToCStringLen2
+  0x5e4e8c  mov    x24, x0
+  0x5e4e90  cbz    x0, #0x5e4da8
+  0x5e4e94  mov    x2, x0
+  0x5e4e98  adrp   x1, #0x883000
+  0x5e4e9c  mov    w0, #0x80
+  0x5e4ea0  add    x1, x1, #0xc80
+  0x5e4ea4  bl     #0x28a980  ; YLog_print
+  0x5e4ea8  add    x27, sp, #0xd8
+  0x5e4eac  mov    x1, x24
+  0x5e4eb0  mov    x0, x27
+  0x5e4eb4  bl     #0x5e3b40  ; 0x5e3b40
+  0x5e4eb8  mov    x1, x24
+  0x5e4ebc  mov    x0, x23
+  0x5e4ec0  bl     #0x2857a0  ; JS_FreeCString
+  0x5e4ec4  add    x24, sp, #0x68
+  0x5e4ec8  add    x26, sp, #0xb8
+  0x5e4ecc  add    x25, sp, #0x98
+  0x5e4ed0  mov    x3, x24
+  0x5e4ed4  mov    x2, x26
+  0x5e4ed8  mov    x1, x25
+  0x5e4edc  mov    x0, x27
+  0x5e4ee0  bl     #0x28b730  ; _ZN6falcon17ParseFalconSchemaERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_S8_PSt3mapIS5_S5_St4lessIS5_ESaISt4pairIS6_S5_EEE
+  0x5e4ee4  tst    w0, #0xff
+  0x5e4ee8  ldr    x0, [sp, #0xd8]
+  0x5e4eec  b.eq   #0x5e4f5c
+  0x5e4ef0  ldr    x1, [sp, #0xa0]
+  0x5e4ef4  cbz    x1, #0x5e4f48
+  0x5e4ef8  ldr    x1, [sp, #0xc0]
+  0x5e4efc  cbz    x1, #0x5e4f48
+  0x5e4f00  add    x1, sp, #0xe8
+  0x5e4f04  cmp    x0, x1
+  0x5e4f08  b.ne   #0x5e4fb8
+  0x5e4f0c  cmp    w19, #1
+  0x5e4f10  b.eq   #0x5e4f2c
+  0x5e4f14  ldp    x4, x5, [x20, #0x10]
+  0x5e4f18  mov    x0, x23
+  0x5e4f1c  mov    x3, x24
+  0x5e4f20  mov    x1, x4
+  0x5e4f24  mov    x2, x5
+  0x5e4f28  bl     #0x2895e0  ; _ZN6falcon18JSValue2DictionaryEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  0x5e4f2c  mov    x2, x24
+  0x5e4f30  mov    x1, x26
+  0x5e4f34  mov    x0, x25
+  0x5e4f38  bl     #0x289810  ; _ZN6JQuick8startAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_RKSt3mapIS5_S5_St4lessIS5_ESaISt4pairIS6_S5_EEE
+  0x5e4f3c  mov    x24, #0
+  0x5e4f40  mov    x23, #3
+  0x5e4f44  b      #0x5e4dc0  ; 0x5e4dc0
+  0x5e4f48  add    x1, sp, #0xe8
+  0x5e4f4c  cmp    x0, x1
+  0x5e4f50  b.eq   #0x5e4da8
+  0x5e4f54  bl     #0x27b330  ; _ZdlPv
+  0x5e4f58  b      #0x5e4da8  ; 0x5e4da8
+  0x5e4f5c  mov    x2, x0
+  0x5e4f60  adrp   x1, #0x883000
+  0x5e4f64  mov    w0, #0x80
+  0x5e4f68  add    x1, x1, #0xca0
+  0x5e4f6c  bl     #0x28a980  ; YLog_print
+  0x5e4f70  add    x28, sp, #0xf8
+  0x5e4f74  mov    x0, x23
+  0x5e4f78  mov    x8, x28
+  0x5e4f7c  bl     #0x27f070  ; _ZN6JQuick8getAppidB5cxx11EP9JSContext
+===== hidden URI handler (service form 2 @0x5e509c) @0x5e5040 (0x1c0 bytes)
+  0x5e5040  cmp    w19, #0
+  0x5e5044  stp    x23, x24, [sp, #0x30]
+  0x5e5048  add    x23, sp, #0xb8
+  0x5e504c  add    x24, sp, #0xd8
+  0x5e5050  stp    x25, x26, [sp, #0x40]
+  0x5e5054  mov    x22, x0
+  0x5e5058  stp    x27, x28, [sp, #0x50]
+  0x5e505c  ldr    x3, [x2]
+  0x5e5060  str    x3, [sp, #0x128]
+  0x5e5064  mov    x3, #0
+  0x5e5068  str    wzr, [sp, #0x80]
+  0x5e506c  stp    xzr, x1, [sp, #0x88]
+  0x5e5070  stp    x1, xzr, [sp, #0x98]
+  0x5e5074  stp    x23, xzr, [sp, #0xa8]
+  0x5e5078  strb   wzr, [sp, #0xb8]
+  0x5e507c  stp    x24, xzr, [sp, #0xc8]
+  0x5e5080  strb   wzr, [sp, #0xd8]
+  0x5e5084  b.le   #0x5e5098
+  0x5e5088  ldr    x1, [x4, #8]
+  0x5e508c  mov    x20, x4
+  0x5e5090  cmn    w1, #7
+  0x5e5094  b.eq   #0x5e516c
+  0x5e5098  adrp   x1, #0x883000
+  0x5e509c  add    x1, x1, #0xcd0
+  0x5e50a0  mov    x0, x22
+  0x5e50a4  bl     #0x2764f0  ; JS_ThrowTypeError
+  0x5e50a8  mov    x22, x0
+  0x5e50ac  mov    x21, x1
+  0x5e50b0  ldr    x19, [sp, #0x88]
+  0x5e50b4  cbz    x19, #0x5e510c
+  0x5e50b8  ldr    x0, [x19, #0x18]
+  0x5e50bc  bl     #0x5e3100  ; 0x5e3100
+  0x5e50c0  ldr    x0, [x19, #0x40]
+  0x5e50c4  add    x2, x19, #0x50
+  0x5e50c8  ldr    x20, [x19, #0x10]
+  0x5e50cc  cmp    x0, x2
+  0x5e50d0  b.eq   #0x5e50d8
+  0x5e50d4  bl     #0x27b330  ; _ZdlPv
+  0x5e50d8  ldr    x0, [x19, #0x20]
+  0x5e50dc  add    x1, x19, #0x30
+  0x5e50e0  cmp    x0, x1
+  0x5e50e4  b.eq   #0x5e5100
+  0x5e50e8  bl     #0x27b330  ; _ZdlPv
+  0x5e50ec  mov    x0, x19
+  0x5e50f0  bl     #0x27b330  ; _ZdlPv
+  0x5e50f4  cbz    x20, #0x5e510c
+  0x5e50f8  mov    x19, x20
+  0x5e50fc  b      #0x5e50b8  ; 0x5e50b8
+  0x5e5100  mov    x0, x19
+  0x5e5104  bl     #0x27b330  ; _ZdlPv
+  0x5e5108  cbnz   x20, #0x5e50f8
+  0x5e510c  ldr    x0, [sp, #0xc8]
+  0x5e5110  cmp    x0, x24
+  0x5e5114  b.eq   #0x5e511c
+  0x5e5118  bl     #0x27b330  ; _ZdlPv
+  0x5e511c  ldr    x0, [sp, #0xa8]
+  0x5e5120  cmp    x0, x23
+  0x5e5124  b.eq   #0x5e512c
+  0x5e5128  bl     #0x27b330  ; _ZdlPv
+  0x5e512c  adrp   x0, #0xa20000
+  0x5e5130  ldr    x0, [x0, #0xa8]
+  0x5e5134  ldr    x2, [sp, #0x128]
+  0x5e5138  ldr    x1, [x0]
+  0x5e513c  subs   x2, x2, x1
+  0x5e5140  mov    x1, #0
+  0x5e5144  b.ne   #0x5e52e0
+  0x5e5148  mov    x0, x22
+  0x5e514c  mov    x1, x21
+  0x5e5150  ldp    x19, x20, [sp, #0x10]
+  0x5e5154  ldp    x21, x22, [sp, #0x20]
+  0x5e5158  ldp    x23, x24, [sp, #0x30]
+  0x5e515c  ldp    x25, x26, [sp, #0x40]
+  0x5e5160  ldp    x27, x28, [sp, #0x50]
+  0x5e5164  ldp    x29, x30, [sp], #0x130
+  0x5e5168  ret    
+  0x5e516c  ldp    x2, x3, [x4]
+  0x5e5170  mov    w21, w5
+  0x5e5174  mov    w4, #0
+  0x5e5178  mov    x1, #0
+  0x5e517c  bl     #0x275b00  ; JS_ToCStringLen2
+  0x5e5180  mov    x25, x0
+  0x5e5184  cbz    x0, #0x5e5098
+  0x5e5188  mov    x2, x0
+  0x5e518c  adrp   x1, #0x883000
+  0x5e5190  mov    w0, #0x80
+  0x5e5194  add    x1, x1, #0xc80
+  0x5e5198  bl     #0x28a980  ; YLog_print
+  0x5e519c  add    x28, sp, #0xe8
+  0x5e51a0  mov    x1, x25
+  0x5e51a4  mov    x0, x28
+  0x5e51a8  bl     #0x5e3b40  ; 0x5e3b40
+  0x5e51ac  mov    x1, x25
+  0x5e51b0  mov    x0, x22
+  0x5e51b4  bl     #0x2857a0  ; JS_FreeCString
+  0x5e51b8  add    x25, sp, #0x78
+  0x5e51bc  add    x26, sp, #0xc8
+  0x5e51c0  add    x27, sp, #0xa8
+  0x5e51c4  mov    x3, x25
+  0x5e51c8  mov    x2, x26
+  0x5e51cc  mov    x1, x27
+  0x5e51d0  mov    x0, x28
+  0x5e51d4  bl     #0x28b730  ; _ZN6falcon17ParseFalconSchemaERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERS5_S8_PSt3mapIS5_S5_St4lessIS5_ESaISt4pairIS6_S5_EEE
+  0x5e51d8  tst    w0, #0xff
+  0x5e51dc  ldr    x0, [sp, #0xe8]
+  0x5e51e0  b.eq   #0x5e5234
+  0x5e51e4  ldr    x1, [sp, #0xb0]
+  0x5e51e8  cbz    x1, #0x5e5220
+  0x5e51ec  ldr    x1, [sp, #0xd0]
+  0x5e51f0  cbz    x1, #0x5e5220
+  0x5e51f4  add    x1, sp, #0xf8
+  0x5e51f8  cmp    x0, x1
+  0x5e51fc  b.ne   #0x5e52e4
+===== falcon::navToApp (thunk -> JQuick::startApp) @0x33a5b0 (0x10 bytes)
+  0x33a5b0  b      #0x289810  ; _ZN6JQuick8startAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_RKSt3mapIS5_S5_St4lessIS5_ESaISt4pairIS6_S5_EEE
+  0x33a5b4  nop    
+  0x33a5b8  nop    
+  0x33a5bc  nop    
+===== falcon::navToPage (tail -> FalconApp::launchPage) @0x33a5c0 (0x40 bytes)
+  0x33a5c0  ldr    x0, [x0]
+  0x33a5c4  mov    x5, x4
+  0x33a5c8  cbz    x0, #0x33a5d4
+  0x33a5cc  mov    w4, #1
+  0x33a5d0  b      #0x283a10  ; _ZN6falcon9FalconApp10launchPageERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEESH_bl
+  0x33a5d4  ret    
+  0x33a5d8  nop    
+  0x33a5dc  nop    
+  0x33a5e0  cbz    x0, #0x33a918
+  0x33a5e4  stp    x29, x30, [sp, #-0x60]!
+  0x33a5e8  mov    x29, sp
+  0x33a5ec  stp    x23, x24, [sp, #0x30]
+  0x33a5f0  mov    x24, x0
+  0x33a5f4  stp    x19, x20, [sp, #0x10]
+  0x33a5f8  stp    x25, x26, [sp, #0x40]
+  0x33a5fc  ldr    x25, [x24, #0x18]
+===== FalconStack::startAppNotShowPage (w5=0 -> startAppInternal) @0x2e1b30 (0x10 bytes)
+  0x2e1b30  mov    w5, #0
+  0x2e1b34  b      #0x277290  ; _ZN6falcon11FalconStack16startAppInternalERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEElb
+  0x2e1b38  nop    
+  0x2e1b3c  nop    
+===== FalconStack::startApp (w5=1 -> startAppInternal) @0x2e1b40 (0x10 bytes)
+  0x2e1b40  mov    w5, #1
+  0x2e1b44  b      #0x277290  ; _ZN6falcon11FalconStack16startAppInternalERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEElb
+  0x2e1b48  nop    
+  0x2e1b4c  nop    
+===== JSNavigator::init @0x33af20 (0x244 bytes)
+  0x33af20  stp    x29, x30, [sp, #-0x50]!
+  0x33af24  mov    x29, sp
+  0x33af28  stp    x19, x20, [sp, #0x10]
+  0x33af2c  mov    x20, x0
+  0x33af30  mov    x19, x1
+  0x33af34  stp    x21, x22, [sp, #0x20]
+  0x33af38  mov    x0, #0x10
+  0x33af3c  stp    x23, x24, [sp, #0x30]
+  0x33af40  str    x25, [sp, #0x40]
+  0x33af44  str    x1, [x20, #8]
+  0x33af48  bl     #0x273340  ; _Znwm
+  0x33af4c  mov    x21, x0
+  0x33af50  mov    x1, x20
+  0x33af54  bl     #0x2792a0  ; _ZN6falcon18JSNavigatorHandlerC1EPNS_11JSNavigatorE
+  0x33af58  str    x21, [x20, #0x10]
+  0x33af5c  mov    x0, x19
+  0x33af60  adrp   x25, #0x85e000
+  0x33af64  add    x25, x25, #0x5b0
+  0x33af68  bl     #0x27cdf0  ; JS_GetGlobalObject
+  0x33af6c  mov    x23, x1
+  0x33af70  mov    x24, x0
+  0x33af74  mov    x0, x19
+  0x33af78  bl     #0x282470  ; JS_NewObject
+  0x33af7c  mov    x22, x0
+  0x33af80  ldr    x2, [x20, #0x10]
+  0x33af84  mov    x21, x1
+  0x33af88  bl     #0x27e970  ; JS_SetOpaque
+  0x33af8c  ldr    x0, [x20, #8]
+  0x33af90  mov    x2, x23
+  0x33af94  mov    x4, x22
+  0x33af98  mov    x5, x21
+  0x33af9c  mov    x1, x24
+  0x33afa0  adrp   x3, #0x85e000
+  0x33afa4  add    x3, x3, #0x5a0
+  0x33afa8  bl     #0x281c60  ; JS_SetPropertyStr
+  0x33afac  adrp   x1, #0xa20000
+  0x33afb0  mov    x2, x25
+  0x33afb4  mov    w5, #0
+  0x33afb8  mov    w4, #0
+  0x33afbc  ldr    x1, [x1, #0x798]
+  0x33afc0  mov    w3, #1
+  0x33afc4  mov    x0, x19
+  0x33afc8  bl     #0x2725e0  ; JS_NewCFunction2
+  0x33afcc  mov    x4, x0
+  0x33afd0  mov    x5, x1
+  0x33afd4  mov    x3, x25
+  0x33afd8  mov    x1, x22
+  0x33afdc  mov    x2, x21
+  0x33afe0  mov    x0, x19
+  0x33afe4  bl     #0x281c60  ; JS_SetPropertyStr
+  0x33afe8  adrp   x1, #0xa1d000
+  0x33afec  adrp   x25, #0x858000
+  0x33aff0  add    x25, x25, #0xac0
+  0x33aff4  mov    w5, #0
+  0x33aff8  ldr    x1, [x1, #0xc38]
+  0x33affc  mov    x2, x25
+  0x33b000  mov    w4, #0
+  0x33b004  mov    w3, #1
+  0x33b008  mov    x0, x19
+  0x33b00c  bl     #0x2725e0  ; JS_NewCFunction2
+  0x33b010  mov    x4, x0
+  0x33b014  mov    x5, x1
+  0x33b018  mov    x3, x25
+  0x33b01c  mov    x1, x22
+  0x33b020  mov    x2, x21
+  0x33b024  mov    x0, x19
+  0x33b028  bl     #0x281c60  ; JS_SetPropertyStr
+  0x33b02c  adrp   x1, #0xa1c000
+  0x33b030  adrp   x25, #0x85e000
+  0x33b034  add    x25, x25, #0x5c0
+  0x33b038  mov    w5, #0
+  0x33b03c  ldr    x1, [x1, #0x900]
+  0x33b040  mov    x2, x25
+  0x33b044  mov    w4, #0
+  0x33b048  mov    w3, #1
+  0x33b04c  mov    x0, x19
+  0x33b050  bl     #0x2725e0  ; JS_NewCFunction2
+  0x33b054  mov    x4, x0
+  0x33b058  mov    x5, x1
+  0x33b05c  mov    x3, x25
+  0x33b060  mov    x1, x22
+  0x33b064  mov    x2, x21
+  0x33b068  mov    x0, x19
+  0x33b06c  bl     #0x281c60  ; JS_SetPropertyStr
+  0x33b070  adrp   x1, #0xa1c000
+  0x33b074  adrp   x25, #0x85e000
+  0x33b078  add    x25, x25, #0x5d0
+  0x33b07c  mov    w5, #0
+  0x33b080  ldr    x1, [x1, #0x4b8]
+  0x33b084  mov    x2, x25
+  0x33b088  mov    w4, #0
+  0x33b08c  mov    w3, #1
+  0x33b090  mov    x0, x19
+  0x33b094  bl     #0x2725e0  ; JS_NewCFunction2
+  0x33b098  mov    x4, x0
+  0x33b09c  mov    x5, x1
+  0x33b0a0  mov    x3, x25
+  0x33b0a4  mov    x1, x22
+  0x33b0a8  mov    x2, x21
+  0x33b0ac  mov    x0, x19
+  0x33b0b0  bl     #0x281c60  ; JS_SetPropertyStr
+  0x33b0b4  adrp   x1, #0xa1f000
+  0x33b0b8  adrp   x25, #0x85e000
+  0x33b0bc  add    x25, x25, #0x5e0
+  0x33b0c0  mov    w5, #0
+  0x33b0c4  ldr    x1, [x1, #0xfa0]
+  0x33b0c8  mov    x2, x25
+  0x33b0cc  mov    w4, #0
+  0x33b0d0  mov    w3, #1
+  0x33b0d4  mov    x0, x19
+  0x33b0d8  bl     #0x2725e0  ; JS_NewCFunction2
+  0x33b0dc  mov    x4, x0
+  0x33b0e0  mov    x5, x1
+  0x33b0e4  mov    x3, x25
+  0x33b0e8  mov    x1, x22
+  0x33b0ec  mov    x2, x21
+  0x33b0f0  mov    x0, x19
+  0x33b0f4  bl     #0x281c60  ; JS_SetPropertyStr
+  0x33b0f8  cmn    w23, #0xc
+  0x33b0fc  ldr    x0, [x20, #8]
+  0x33b100  b.ls   #0x33b118
+  0x33b104  ldr    w1, [x24]
+  0x33b108  sub    w1, w1, #1
+  0x33b10c  str    w1, [x24]
+  0x33b110  cmp    w1, #0
+  0x33b114  b.le   #0x33b130
+  0x33b118  ldp    x19, x20, [sp, #0x10]
+  0x33b11c  ldp    x21, x22, [sp, #0x20]
+  0x33b120  ldp    x23, x24, [sp, #0x30]
+  0x33b124  ldr    x25, [sp, #0x40]
+  0x33b128  ldp    x29, x30, [sp], #0x50
+  0x33b12c  ret    
+  0x33b130  mov    x1, x24
+  0x33b134  mov    x2, x23
+  0x33b138  ldp    x19, x20, [sp, #0x10]
+  0x33b13c  ldp    x21, x22, [sp, #0x20]
+  0x33b140  ldp    x23, x24, [sp, #0x30]
+  0x33b144  ldr    x25, [sp, #0x40]
+  0x33b148  ldp    x29, x30, [sp], #0x50
+  0x33b14c  b      #0x27b130  ; __JS_FreeValue
+  0x33b150  mov    x19, x0
+  0x33b154  mov    x0, x21
+  0x33b158  bl     #0x27b330  ; _ZdlPv
+  0x33b15c  mov    x0, x19
+  0x33b160  bl     #0x27db30  ; _Unwind_Resume
+===== JSNavigatorHandler::wrap_navToApp @0x33b2f0 (0x584 bytes)
+  0x33b2f0  stp    x29, x30, [sp, #-0xe0]!
+  0x33b2f4  adrp   x1, #0xa20000
+  0x33b2f8  cmp    w3, #0
+  0x33b2fc  mov    x29, sp
+  0x33b300  ldr    x1, [x1, #0xa8]
+  0x33b304  stp    x21, x22, [sp, #0x20]
+  0x33b308  add    x21, sp, #0xa8
+  0x33b30c  stp    x23, x24, [sp, #0x30]
+  0x33b310  ldr    x2, [x1]
+  0x33b314  str    x2, [sp, #0xd8]
+  0x33b318  mov    x2, #0
+  0x33b31c  stp    x21, xzr, [sp, #0x98]
+  0x33b320  strb   wzr, [sp, #0xa8]
+  0x33b324  b.le   #0x33b38c
+  0x33b328  ldr    x2, [x4, #8]
+  0x33b32c  stp    x19, x20, [sp, #0x10]
+  0x33b330  mov    x1, x21
+  0x33b334  mov    x20, x4
+  0x33b338  cmn    w2, #7
+  0x33b33c  b.eq   #0x33b394
+  0x33b340  ldp    x19, x20, [sp, #0x10]
+  0x33b344  mov    x23, #0
+  0x33b348  cmp    x1, x21
+  0x33b34c  b.eq   #0x33b358
+  0x33b350  mov    x0, x1
+  0x33b354  bl     #0x27b330  ; _ZdlPv
+  0x33b358  adrp   x0, #0xa20000
+  0x33b35c  ldr    x0, [x0, #0xa8]
+  0x33b360  ldr    x2, [sp, #0xd8]
+  0x33b364  ldr    x1, [x0]
+  0x33b368  subs   x2, x2, x1
+  0x33b36c  mov    x1, #0
+  0x33b370  b.ne   #0x33b7ac
+  0x33b374  mov    x0, x23
+  0x33b378  mov    x1, #1
+  0x33b37c  ldp    x21, x22, [sp, #0x20]
+  0x33b380  ldp    x23, x24, [sp, #0x30]
+  0x33b384  ldp    x29, x30, [sp], #0xe0
+  0x33b388  ret    
+  0x33b38c  mov    x1, x21
+  0x33b390  b      #0x33b344  ; 0x33b344
+  0x33b394  mov    w19, w3
+  0x33b398  mov    x23, x0
+  0x33b39c  ldp    x2, x3, [x4]
+  0x33b3a0  mov    x1, #0
+  0x33b3a4  mov    w4, #0
+  0x33b3a8  stp    x25, x26, [sp, #0x40]
+  0x33b3ac  str    x27, [sp, #0x50]
+  0x33b3b0  bl     #0x275b00  ; JS_ToCStringLen2
+  0x33b3b4  mov    x22, x0
+  0x33b3b8  bl     #0x2866b0  ; strlen
+  0x33b3bc  ldr    x2, [sp, #0xa0]
+  0x33b3c0  add    x25, sp, #0x98
+  0x33b3c4  mov    x4, x0
+  0x33b3c8  mov    x3, x22
+  0x33b3cc  mov    x0, x25
+  0x33b3d0  mov    x1, #0
+  0x33b3d4  bl     #0x27a3f0  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm
+  0x33b3d8  mov    x1, x22
+  0x33b3dc  mov    x0, x23
+  0x33b3e0  bl     #0x2857a0  ; JS_FreeCString
+  0x33b3e4  ldr    x0, [sp, #0xa0]
+  0x33b3e8  cbz    x0, #0x33b7bc
+  0x33b3ec  add    x22, sp, #0xc8
+  0x33b3f0  stp    x22, xzr, [sp, #0xb8]
+  0x33b3f4  cmp    w19, #1
+  0x33b3f8  strb   wzr, [sp, #0xc8]
+  0x33b3fc  b.eq   #0x33b63c
+  0x33b400  ldr    x0, [x20, #0x18]
+  0x33b404  mov    x24, x22
+  0x33b408  cmn    w0, #7
+  0x33b40c  b.eq   #0x33b730
+  0x33b410  ldr    x26, [sp, #0x98]
+  0x33b414  bl     #0x276180  ; jquick_get_current_time
+  0x33b418  mov    x4, x0
+  0x33b41c  adrp   x5, #0x85e000
+  0x33b420  adrp   x1, #0x85e000
+  0x33b424  mov    x3, x24
+  0x33b428  mov    x2, x26
+  0x33b42c  add    x5, x5, #0x5f0
+  0x33b430  add    x1, x1, #0x640
+  0x33b434  mov    w6, #0x44
+  0x33b438  mov    w0, #0x80
+  0x33b43c  bl     #0x28a980  ; YLog_print
+  0x33b440  ldr    x2, [sp, #0x98]
+  0x33b444  adrp   x1, #0x85e000
+  0x33b448  add    x1, x1, #0x688
+  0x33b44c  mov    w0, #0x40
+  0x33b450  ldr    x3, [sp, #0xb8]
+  0x33b454  bl     #0x28a980  ; YLog_print
+  0x33b458  add    x1, sp, #0x70
+  0x33b45c  str    wzr, [sp, #0x70]
+  0x33b460  stp    xzr, x1, [sp, #0x78]
+  0x33b464  cmp    w19, #2
+  0x33b468  add    x26, sp, #0x68
+  0x33b46c  stp    x1, xzr, [sp, #0x88]
+  0x33b470  b.le   #0x33b480
+  0x33b474  ldr    x0, [x20, #0x28]
+  0x33b478  cmn    w0, #1
+  0x33b47c  b.eq   #0x33b778
+  0x33b480  add    x23, sp, #0x60
+  0x33b484  mov    x8, x23
+  0x33b488  bl     #0x272ed0  ; _ZN6JQuick6Looper13getMainLooperEv
+  0x33b48c  mov    x0, #0x28
+  0x33b490  bl     #0x273340  ; _Znwm
+  0x33b494  mov    x1, x23
+  0x33b498  mov    x24, x0
+  0x33b49c  bl     #0x28b7b0  ; _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  0x33b4a0  ldr    x0, [x24, #8]
+  0x33b4a4  add    x0, x0, #8
+  0x33b4a8  bl     #0x272100  ; jquick_atomic_inc
+  0x33b4ac  ldr    x0, [x24, #8]
+  0x33b4b0  add    x0, x0, #0xc
+  0x33b4b4  bl     #0x272100  ; jquick_atomic_inc
+  0x33b4b8  ldr    x19, [sp, #0x60]
+  0x33b4bc  cbz    x19, #0x33b4ec
+  0x33b4c0  ldr    x20, [x19, #8]
+  0x33b4c4  add    x0, x20, #8
+  0x33b4c8  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b4cc  add    x1, x20, #0xc
+  0x33b4d0  mov    w27, w0
+  0x33b4d4  cmp    w0, #1
+  0x33b4d8  b.eq   #0x33b694
+  0x33b4dc  mov    x0, x1
+  0x33b4e0  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b4e4  cmp    w0, #1
+  0x33b4e8  b.eq   #0x33b6a8
+  0x33b4ec  adrp   x0, #0xa20000
+  0x33b4f0  mov    x8, x23
+  0x33b4f4  mov    x3, x26
+  0x33b4f8  mov    x1, x25
+  0x33b4fc  ldr    x0, [x0, #0x138]
+  0x33b500  add    x2, sp, #0xb8
+  0x33b504  bl     #0x287350  ; _ZN6JQuick4bindIPFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_RKSt3mapIS6_S6_St4lessIS6_ESaISt4pairIS7_S6_EEEES6_S6_SF_EENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESM_RKT0_RKT1_RKT2_
+  0x33b508  mov    x0, #0x18
+  0x33b50c  bl     #0x273340  ; _Znwm
+  0x33b510  adrp   x1, #0xa1b000
+  0x33b514  mov    x19, x0
+  0x33b518  ldr    x20, [sp, #0x60]
+  0x33b51c  mov    w0, #1
+  0x33b520  ldr    x1, [x1, #0x8e8]
+  0x33b524  strb   w0, [x19, #8]
+  0x33b528  str    x20, [x19, #0x10]
+  0x33b52c  add    x1, x1, #0x10
+  0x33b530  str    x1, [x19]
+  0x33b534  cbz    x20, #0x33b550
+  0x33b538  ldr    x0, [x20, #8]
+  0x33b53c  add    x0, x0, #8
+  0x33b540  bl     #0x272100  ; jquick_atomic_inc
+  0x33b544  ldr    x0, [x20, #8]
+  0x33b548  add    x0, x0, #0xc
+  0x33b54c  bl     #0x272100  ; jquick_atomic_inc
+  0x33b550  mov    x1, x19
+  0x33b554  mov    x0, x24
+  0x33b558  bl     #0x271020  ; _ZN6JQuick7Handler3runEPNS_4TaskE
+  0x33b55c  ldr    x19, [sp, #0x60]
+  0x33b560  cbz    x19, #0x33b58c
+  0x33b564  ldr    x23, [x19, #8]
+  0x33b568  add    x0, x23, #8
+  0x33b56c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b570  mov    w20, w0
+  0x33b574  add    x0, x23, #0xc
+  0x33b578  cmp    w20, #1
+  0x33b57c  b.eq   #0x33b6e4
+  0x33b580  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b584  cmp    w0, #1
+  0x33b588  b.eq   #0x33b6f4
+  0x33b58c  ldr    x19, [x24, #8]
+  0x33b590  mov    x23, #1
+  0x33b594  add    x0, x19, #8
+  0x33b598  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b59c  add    x1, x19, #0xc
+  0x33b5a0  mov    w20, w0
+  0x33b5a4  cmp    w0, #1
+  0x33b5a8  b.eq   #0x33b644
+  0x33b5ac  mov    x0, x1
+  0x33b5b0  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b5b4  cmp    w0, #1
+  0x33b5b8  b.eq   #0x33b658
+  0x33b5bc  ldr    x19, [sp, #0x78]
+  0x33b5c0  cbz    x19, #0x33b618
+  0x33b5c4  ldr    x0, [x19, #0x18]
+  0x33b5c8  bl     #0x33a5e0  ; 0x33a5e0
+  0x33b5cc  ldr    x0, [x19, #0x40]
+  0x33b5d0  add    x1, x19, #0x50
+  0x33b5d4  ldr    x20, [x19, #0x10]
+  0x33b5d8  cmp    x0, x1
+  0x33b5dc  b.eq   #0x33b5e4
+  0x33b5e0  bl     #0x27b330  ; _ZdlPv
+  0x33b5e4  ldr    x0, [x19, #0x20]
+  0x33b5e8  add    x1, x19, #0x30
+  0x33b5ec  cmp    x0, x1
+  0x33b5f0  b.eq   #0x33b60c
+  0x33b5f4  bl     #0x27b330  ; _ZdlPv
+  0x33b5f8  mov    x0, x19
+  0x33b5fc  bl     #0x27b330  ; _ZdlPv
+  0x33b600  cbz    x20, #0x33b618
+  0x33b604  mov    x19, x20
+  0x33b608  b      #0x33b5c4  ; 0x33b5c4
+  0x33b60c  mov    x0, x19
+  0x33b610  bl     #0x27b330  ; _ZdlPv
+  0x33b614  cbnz   x20, #0x33b604
+  0x33b618  ldr    x0, [sp, #0xb8]
+  0x33b61c  cmp    x0, x22
+  0x33b620  b.eq   #0x33b628
+  0x33b624  bl     #0x27b330  ; _ZdlPv
+  0x33b628  ldp    x19, x20, [sp, #0x10]
+  0x33b62c  ldp    x25, x26, [sp, #0x40]
+  0x33b630  ldr    x27, [sp, #0x50]
+  0x33b634  ldr    x1, [sp, #0x98]
+  0x33b638  b      #0x33b348  ; 0x33b348
+  0x33b63c  mov    x24, x22
+  0x33b640  b      #0x33b410  ; 0x33b410
+  0x33b644  str    xzr, [x19, #0x10]
+  0x33b648  mov    x0, x1
+  0x33b64c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b650  cmp    w0, #1
+  0x33b654  b.ne   #0x33b680
+  0x33b658  ldr    x1, [x19]
+  0x33b65c  adrp   x0, #0xa20000
+  0x33b660  ldr    x0, [x0, #0x108]
+  0x33b664  ldr    x1, [x1, #8]
+  0x33b668  cmp    x1, x0
+  0x33b66c  mov    x0, x19
+  0x33b670  b.ne   #0x33b794
+  0x33b674  bl     #0x27b330  ; _ZdlPv
+  0x33b678  cmp    w20, #1
+  0x33b67c  b.ne   #0x33b5bc
+  0x33b680  ldr    x1, [x24]
+  0x33b684  mov    x0, x24
+  0x33b688  ldr    x1, [x1, #8]
+  0x33b68c  blr    x1
+  0x33b690  b      #0x33b5bc  ; 0x33b5bc
+  0x33b694  str    xzr, [x20, #0x10]
+  0x33b698  mov    x0, x1
+  0x33b69c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b6a0  cmp    w0, #1
+  0x33b6a4  b.ne   #0x33b6d0
+  0x33b6a8  ldr    x1, [x20]
+  0x33b6ac  adrp   x0, #0xa20000
+  0x33b6b0  ldr    x0, [x0, #0x108]
+  0x33b6b4  ldr    x1, [x1, #8]
+  0x33b6b8  cmp    x1, x0
+  0x33b6bc  mov    x0, x20
+  0x33b6c0  b.ne   #0x33b7a4
+  0x33b6c4  bl     #0x27b330  ; _ZdlPv
+  0x33b6c8  cmp    w27, #1
+  0x33b6cc  b.ne   #0x33b4ec
+  0x33b6d0  ldr    x1, [x19]
+  0x33b6d4  mov    x0, x19
+  0x33b6d8  ldr    x1, [x1, #8]
+  0x33b6dc  blr    x1
+  0x33b6e0  b      #0x33b4ec  ; 0x33b4ec
+  0x33b6e4  str    xzr, [x23, #0x10]
+  0x33b6e8  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33b6ec  cmp    w0, #1
+  0x33b6f0  b.ne   #0x33b71c
+  0x33b6f4  ldr    x1, [x23]
+  0x33b6f8  adrp   x0, #0xa20000
+  0x33b6fc  ldr    x0, [x0, #0x108]
+  0x33b700  ldr    x1, [x1, #8]
+  0x33b704  cmp    x1, x0
+  0x33b708  mov    x0, x23
+  0x33b70c  b.ne   #0x33b79c
+  0x33b710  bl     #0x27b330  ; _ZdlPv
+  0x33b714  cmp    w20, #1
+  0x33b718  b.ne   #0x33b58c
+  0x33b71c  ldr    x1, [x19]
+  0x33b720  mov    x0, x19
+  0x33b724  ldr    x1, [x1, #8]
+  0x33b728  blr    x1
+  0x33b72c  b      #0x33b58c  ; 0x33b58c
+  0x33b730  ldp    x2, x3, [x20, #0x10]
+  0x33b734  mov    x0, x23
+  0x33b738  mov    w4, #0
+  0x33b73c  mov    x1, #0
+  0x33b740  bl     #0x275b00  ; JS_ToCStringLen2
+  0x33b744  mov    x24, x0
+  0x33b748  bl     #0x2866b0  ; strlen
+  0x33b74c  ldr    x2, [sp, #0xc0]
+  0x33b750  mov    x4, x0
+  0x33b754  mov    x3, x24
+  0x33b758  add    x0, sp, #0xb8
+  0x33b75c  mov    x1, #0
+  0x33b760  bl     #0x27a3f0  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm
+  0x33b764  mov    x1, x24
+  0x33b768  mov    x0, x23
+  0x33b76c  bl     #0x2857a0  ; JS_FreeCString
+  0x33b770  ldr    x24, [sp, #0xb8]
+  0x33b774  b      #0x33b410  ; 0x33b410
+  0x33b778  ldp    x4, x5, [x20, #0x20]
+  0x33b77c  mov    x0, x23
+  0x33b780  mov    x3, x26
+  0x33b784  mov    x1, x4
+  0x33b788  mov    x2, x5
+  0x33b78c  bl     #0x277030  ; _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  0x33b790  b      #0x33b480  ; 0x33b480
+  0x33b794  blr    x1
+  0x33b798  b      #0x33b678  ; 0x33b678
+  0x33b79c  blr    x1
+  0x33b7a0  b      #0x33b714  ; 0x33b714
+  0x33b7a4  blr    x1
+  0x33b7a8  b      #0x33b6c8  ; 0x33b6c8
+  0x33b7ac  stp    x19, x20, [sp, #0x10]
+  0x33b7b0  stp    x25, x26, [sp, #0x40]
+  0x33b7b4  str    x27, [sp, #0x50]
+  0x33b7b8  bl     #0x2895c0  ; __stack_chk_fail
+  0x33b7bc  ldp    x19, x20, [sp, #0x10]
+  0x33b7c0  ldp    x25, x26, [sp, #0x40]
+  0x33b7c4  ldr    x27, [sp, #0x50]
+  0x33b7c8  ldr    x1, [sp, #0x98]
+  0x33b7cc  b      #0x33b344  ; 0x33b344
+  0x33b7d0  mov    x19, x0
+  0x33b7d4  ldr    x0, [sp, #0x98]
+  0x33b7d8  cmp    x0, x21
+  0x33b7dc  b.eq   #0x33b7e4
+  0x33b7e0  bl     #0x27b330  ; _ZdlPv
+  0x33b7e4  mov    x0, x19
+  0x33b7e8  bl     #0x27db30  ; _Unwind_Resume
+  0x33b7ec  mov    x19, x0
+  0x33b7f0  ldr    x0, [sp, #0xb8]
+  0x33b7f4  cmp    x0, x22
+  0x33b7f8  b.eq   #0x33b7d4
+  0x33b7fc  bl     #0x27b330  ; _ZdlPv
+  0x33b800  b      #0x33b7d4  ; 0x33b7d4
+  0x33b804  mov    x1, x0
+  0x33b808  mov    x0, x19
+  0x33b80c  mov    x19, x1
+  0x33b810  bl     #0x27b330  ; _ZdlPv
+  0x33b814  ldr    x0, [sp, #0x60]
+  0x33b818  cbnz   x0, #0x33b838
+  0x33b81c  mov    x0, x24
+  0x33b820  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33b824  ldr    x0, [sp, #0x78]
+  0x33b828  bl     #0x33a5e0  ; 0x33a5e0
+  0x33b82c  b      #0x33b7f0  ; 0x33b7f0
+  0x33b830  mov    x19, x0
+  0x33b834  b      #0x33b814  ; 0x33b814
+  0x33b838  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33b83c  b      #0x33b81c  ; 0x33b81c
+  0x33b840  mov    x19, x0
+  0x33b844  b      #0x33b81c  ; 0x33b81c
+  0x33b848  mov    x19, x0
+  0x33b84c  mov    x0, x24
+  0x33b850  bl     #0x27b330  ; _ZdlPv
+  0x33b854  ldr    x0, [sp, #0x60]
+  0x33b858  cbz    x0, #0x33b824
+  0x33b85c  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33b860  b      #0x33b824  ; 0x33b824
+  0x33b864  mov    x19, x0
+  0x33b868  b      #0x33b854  ; 0x33b854
+  0x33b86c  mov    x19, x0
+  0x33b870  b      #0x33b824  ; 0x33b824
+===== JSNavigatorHandler::wrap_navToPage @0x33b880 (0x6ec bytes)
+  0x33b880  stp    x29, x30, [sp, #-0x110]!
+  0x33b884  adrp   x1, #0xa20000
+  0x33b888  mov    x29, sp
+  0x33b88c  ldr    x1, [x1, #0xa8]
+  0x33b890  stp    x19, x20, [sp, #0x10]
+  0x33b894  mov    w20, w3
+  0x33b898  stp    x21, x22, [sp, #0x20]
+  0x33b89c  mov    x22, x4
+  0x33b8a0  stp    x23, x24, [sp, #0x30]
+  0x33b8a4  mov    x23, x0
+  0x33b8a8  ldr    x2, [x1]
+  0x33b8ac  str    x2, [sp, #0x108]
+  0x33b8b0  mov    x2, #0
+  0x33b8b4  bl     #0x27fb20  ; _ZN6falcon14getJSNavigatorEP9JSContext
+  0x33b8b8  cbz    x0, #0x33bc50
+  0x33b8bc  mov    x19, x0
+  0x33b8c0  ldr    x0, [x0]
+  0x33b8c4  ldr    x0, [x0]
+  0x33b8c8  cbz    x0, #0x33bc50
+  0x33b8cc  add    x21, sp, #0xd8
+  0x33b8d0  stp    x25, x26, [sp, #0x40]
+  0x33b8d4  cmp    w20, #0
+  0x33b8d8  stp    x21, xzr, [sp, #0xc8]
+  0x33b8dc  strb   wzr, [sp, #0xd8]
+  0x33b8e0  b.le   #0x33b8f0
+  0x33b8e4  ldr    x0, [x22, #8]
+  0x33b8e8  cmn    w0, #7
+  0x33b8ec  b.eq   #0x33bde4
+  0x33b8f0  ldr    x0, [x19]
+  0x33b8f4  add    x25, sp, #0xe8
+  0x33b8f8  mov    x8, x25
+  0x33b8fc  ldr    x0, [x0]
+  0x33b900  bl     #0x27e4f0  ; _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  0x33b904  ldr    x26, [sp, #0xc8]
+  0x33b908  ldr    x24, [sp, #0xe8]
+  0x33b90c  bl     #0x276180  ; jquick_get_current_time
+  0x33b910  mov    x4, x0
+  0x33b914  adrp   x5, #0x85e000
+  0x33b918  adrp   x1, #0x85e000
+  0x33b91c  mov    x3, x26
+  0x33b920  mov    x2, x24
+  0x33b924  add    x5, x5, #0x5f0
+  0x33b928  add    x1, x1, #0x6a8
+  0x33b92c  mov    w6, #0x6c
+  0x33b930  mov    w0, #0x80
+  0x33b934  bl     #0x28a980  ; YLog_print
+  0x33b938  ldr    x0, [sp, #0xe8]
+  0x33b93c  add    x24, sp, #0xf8
+  0x33b940  cmp    x0, x24
+  0x33b944  b.eq   #0x33b94c
+  0x33b948  bl     #0x27b330  ; _ZdlPv
+  0x33b94c  ldr    x0, [x19]
+  0x33b950  mov    x8, x25
+  0x33b954  ldr    x0, [x0]
+  0x33b958  bl     #0x27e4f0  ; _ZNK6falcon9FalconApp10getAppNameB5cxx11Ev
+  0x33b95c  ldr    x3, [sp, #0xc8]
+  0x33b960  adrp   x1, #0x85e000
+  0x33b964  add    x1, x1, #0x6f0
+  0x33b968  mov    w0, #0x40
+  0x33b96c  ldr    x2, [sp, #0xe8]
+  0x33b970  bl     #0x28a980  ; YLog_print
+  0x33b974  ldr    x0, [sp, #0xe8]
+  0x33b978  cmp    x0, x24
+  0x33b97c  b.eq   #0x33b984
+  0x33b980  bl     #0x27b330  ; _ZdlPv
+  0x33b984  add    x1, sp, #0x70
+  0x33b988  str    wzr, [sp, #0x70]
+  0x33b98c  stp    xzr, x1, [sp, #0x78]
+  0x33b990  cmp    w20, #1
+  0x33b994  add    x24, sp, #0x68
+  0x33b998  stp    x1, xzr, [sp, #0x88]
+  0x33b99c  b.le   #0x33bda4
+  0x33b9a0  ldr    x0, [x22, #0x18]
+  0x33b9a4  cmn    w0, #1
+  0x33b9a8  b.eq   #0x33be40
+  0x33b9ac  add    x0, sp, #0xa0
+  0x33b9b0  str    wzr, [sp, #0xa0]
+  0x33b9b4  stp    xzr, x0, [sp, #0xa8]
+  0x33b9b8  cmp    w20, #2
+  0x33b9bc  add    x3, sp, #0x98
+  0x33b9c0  stp    x0, xzr, [sp, #0xb8]
+  0x33b9c4  b.eq   #0x33b9d4
+  0x33b9c8  ldr    x0, [x22, #0x28]
+  0x33b9cc  cmn    w0, #1
+  0x33b9d0  b.eq   #0x33be28
+  0x33b9d4  add    x25, sp, #0x60
+  0x33b9d8  mov    x8, x25
+  0x33b9dc  bl     #0x272ed0  ; _ZN6JQuick6Looper13getMainLooperEv
+  0x33b9e0  mov    x0, #0x28
+  0x33b9e4  bl     #0x273340  ; _Znwm
+  0x33b9e8  mov    x1, x25
+  0x33b9ec  mov    x20, x0
+  0x33b9f0  bl     #0x28b7b0  ; _ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE
+  0x33b9f4  ldr    x0, [x20, #8]
+  0x33b9f8  add    x0, x0, #8
+  0x33b9fc  bl     #0x272100  ; jquick_atomic_inc
+  0x33ba00  ldr    x0, [x20, #8]
+  0x33ba04  add    x0, x0, #0xc
+  0x33ba08  bl     #0x272100  ; jquick_atomic_inc
+  0x33ba0c  ldr    x22, [sp, #0x60]
+  0x33ba10  cbz    x22, #0x33ba68
+  0x33ba14  ldr    x23, [x22, #8]
+  0x33ba18  add    x0, x23, #8
+  0x33ba1c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33ba20  add    x1, x23, #0xc
+  0x33ba24  mov    w26, w0
+  0x33ba28  cmp    w0, #1
+  0x33ba2c  b.eq   #0x33bd7c
+  0x33ba30  mov    x0, x1
+  0x33ba34  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33ba38  cmp    w0, #1
+  0x33ba3c  b.ne   #0x33ba68
+  0x33ba40  ldr    x1, [x23]
+  0x33ba44  adrp   x0, #0xa20000
+  0x33ba48  ldr    x0, [x0, #0x108]
+  0x33ba4c  ldr    x1, [x1, #8]
+  0x33ba50  cmp    x1, x0
+  0x33ba54  mov    x0, x23
+  0x33ba58  b.ne   #0x33be6c
+  0x33ba5c  bl     #0x27b330  ; _ZdlPv
+  0x33ba60  cmp    w26, #1
+  0x33ba64  b.eq   #0x33bd90
+  0x33ba68  ldr    x0, [x19]
+  0x33ba6c  ldr    x19, [x0]
+  0x33ba70  str    x19, [sp, #0x50]
+  0x33ba74  cbz    x19, #0x33ba90
+  0x33ba78  ldr    x0, [x19, #8]
+  0x33ba7c  add    x0, x0, #8
+  0x33ba80  bl     #0x272100  ; jquick_atomic_inc
+  0x33ba84  ldr    x0, [x19, #8]
+  0x33ba88  add    x0, x0, #0xc
+  0x33ba8c  bl     #0x272100  ; jquick_atomic_inc
+  0x33ba90  bl     #0x276180  ; jquick_get_current_time
+  0x33ba94  mov    x6, x0
+  0x33ba98  adrp   x0, #0xa1d000
+  0x33ba9c  mov    x8, x25
+  0x33baa0  mov    x3, x24
+  0x33baa4  ldr    x0, [x0, #0x760]
+  0x33baa8  add    x5, sp, #0x58
+  0x33baac  add    x4, sp, #0x98
+  0x33bab0  add    x2, sp, #0xc8
+  0x33bab4  add    x1, sp, #0x50
+  0x33bab8  str    x6, [sp, #0x58]
+  0x33babc  bl     #0x286b00  ; _ZN6JQuick4bindIPFvNS_2spIN6falcon9FalconAppEEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt3mapISA_SA_St4lessISA_ESaISt4pairISB_SA_EEESL_lES4_SA_SJ_SJ_xEENS_8FunctionIFNS_15FunctionWrapperIT_E10ResultTypeEvEEESQ_RKT0_RKT1_RKT2_RKT3_RKT4_
+  0x33bac0  mov    x0, #0x18
+  0x33bac4  bl     #0x273340  ; _Znwm
+  0x33bac8  adrp   x1, #0xa1b000
+  0x33bacc  mov    x19, x0
+  0x33bad0  ldr    x22, [sp, #0x60]
+  0x33bad4  mov    w0, #1
+  0x33bad8  ldr    x1, [x1, #0x8e8]
+  0x33badc  strb   w0, [x19, #8]
+  0x33bae0  str    x22, [x19, #0x10]
+  0x33bae4  add    x1, x1, #0x10
+  0x33bae8  str    x1, [x19]
+  0x33baec  cbz    x22, #0x33bb08
+  0x33baf0  ldr    x0, [x22, #8]
+  0x33baf4  add    x0, x0, #8
+  0x33baf8  bl     #0x272100  ; jquick_atomic_inc
+  0x33bafc  ldr    x0, [x22, #8]
+  0x33bb00  add    x0, x0, #0xc
+  0x33bb04  bl     #0x272100  ; jquick_atomic_inc
+  0x33bb08  mov    x1, x19
+  0x33bb0c  mov    x0, x20
+  0x33bb10  mov    w3, #-1
+  0x33bb14  mov    x2, #0
+  0x33bb18  bl     #0x287940  ; _ZN6JQuick7Handler11postDelayedEPNS_4TaskExi
+  0x33bb1c  ldr    x19, [sp, #0x60]
+  0x33bb20  cbz    x19, #0x33bb78
+  0x33bb24  ldr    x22, [x19, #8]
+  0x33bb28  add    x0, x22, #8
+  0x33bb2c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bb30  mov    w23, w0
+  0x33bb34  add    x0, x22, #0xc
+  0x33bb38  cmp    w23, #1
+  0x33bb3c  b.eq   #0x33bd34
+  0x33bb40  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bb44  cmp    w0, #1
+  0x33bb48  b.ne   #0x33bb78
+  0x33bb4c  ldr    x1, [x22]
+  0x33bb50  adrp   x0, #0xa20000
+  0x33bb54  ldr    x0, [x0, #0x108]
+  0x33bb58  ldr    x1, [x1, #8]
+  0x33bb5c  cmp    x1, x0
+  0x33bb60  mov    x0, x22
+  0x33bb64  b.ne   #0x33be74
+  0x33bb68  bl     #0x27b330  ; _ZdlPv
+  0x33bb6c  cmp    w23, #1
+  0x33bb70  b.eq   #0x33bd44
+  0x33bb74  nop    
+  0x33bb78  ldr    x19, [sp, #0x50]
+  0x33bb7c  cbz    x19, #0x33bbd0
+  0x33bb80  ldr    x22, [x19, #8]
+  0x33bb84  add    x0, x22, #8
+  0x33bb88  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bb8c  mov    w23, w0
+  0x33bb90  add    x0, x22, #0xc
+  0x33bb94  cmp    w23, #1
+  0x33bb98  b.eq   #0x33bd58
+  0x33bb9c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bba0  cmp    w0, #1
+  0x33bba4  b.ne   #0x33bbd0
+  0x33bba8  ldr    x1, [x22]
+  0x33bbac  adrp   x0, #0xa20000
+  0x33bbb0  ldr    x0, [x0, #0x108]
+  0x33bbb4  ldr    x1, [x1, #8]
+  0x33bbb8  cmp    x1, x0
+  0x33bbbc  mov    x0, x22
+  0x33bbc0  b.ne   #0x33be5c
+  0x33bbc4  bl     #0x27b330  ; _ZdlPv
+  0x33bbc8  cmp    w23, #1
+  0x33bbcc  b.eq   #0x33bd68
+  0x33bbd0  ldr    x19, [x20, #8]
+  0x33bbd4  mov    x22, #1
+  0x33bbd8  add    x0, x19, #8
+  0x33bbdc  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bbe0  add    x1, x19, #0xc
+  0x33bbe4  mov    w23, w0
+  0x33bbe8  cmp    w0, #1
+  0x33bbec  b.eq   #0x33bd0c
+  0x33bbf0  mov    x0, x1
+  0x33bbf4  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bbf8  cmp    w0, #1
+  0x33bbfc  b.eq   #0x33bdb8
+  0x33bc00  ldr    x19, [sp, #0xa8]
+  0x33bc04  cbz    x19, #0x33bc98
+  0x33bc08  ldr    x0, [x19, #0x18]
+  0x33bc0c  bl     #0x33a5e0  ; 0x33a5e0
+  0x33bc10  ldr    x0, [x19, #0x40]
+  0x33bc14  add    x1, x19, #0x50
+  0x33bc18  ldr    x20, [x19, #0x10]
+  0x33bc1c  cmp    x0, x1
+  0x33bc20  b.eq   #0x33bc28
+  0x33bc24  bl     #0x27b330  ; _ZdlPv
+  0x33bc28  ldr    x0, [x19, #0x20]
+  0x33bc2c  add    x1, x19, #0x30
+  0x33bc30  cmp    x0, x1
+  0x33bc34  b.eq   #0x33bc8c
+  0x33bc38  bl     #0x27b330  ; _ZdlPv
+  0x33bc3c  mov    x0, x19
+  0x33bc40  bl     #0x27b330  ; _ZdlPv
+  0x33bc44  cbz    x20, #0x33bc98
+  0x33bc48  mov    x19, x20
+  0x33bc4c  b      #0x33bc08  ; 0x33bc08
+  0x33bc50  mov    x22, #0
+  0x33bc54  adrp   x0, #0xa20000
+  0x33bc58  ldr    x0, [x0, #0xa8]
+  0x33bc5c  ldr    x2, [sp, #0x108]
+  0x33bc60  ldr    x1, [x0]
+  0x33bc64  subs   x2, x2, x1
+  0x33bc68  mov    x1, #0
+  0x33bc6c  b.ne   #0x33be7c
+  0x33bc70  mov    x0, x22
+  0x33bc74  mov    x1, #1
+  0x33bc78  ldp    x19, x20, [sp, #0x10]
+  0x33bc7c  ldp    x21, x22, [sp, #0x20]
+  0x33bc80  ldp    x23, x24, [sp, #0x30]
+  0x33bc84  ldp    x29, x30, [sp], #0x110
+  0x33bc88  ret    
+  0x33bc8c  mov    x0, x19
+  0x33bc90  bl     #0x27b330  ; _ZdlPv
+  0x33bc94  cbnz   x20, #0x33bc48
+  0x33bc98  ldr    x19, [sp, #0x78]
+  0x33bc9c  cbz    x19, #0x33bcf4
+  0x33bca0  ldr    x0, [x19, #0x18]
+  0x33bca4  bl     #0x33a5e0  ; 0x33a5e0
+  0x33bca8  ldr    x0, [x19, #0x40]
+  0x33bcac  add    x1, x19, #0x50
+  0x33bcb0  ldr    x20, [x19, #0x10]
+  0x33bcb4  cmp    x0, x1
+  0x33bcb8  b.eq   #0x33bcc0
+  0x33bcbc  bl     #0x27b330  ; _ZdlPv
+  0x33bcc0  ldr    x0, [x19, #0x20]
+  0x33bcc4  add    x1, x19, #0x30
+  0x33bcc8  cmp    x0, x1
+  0x33bccc  b.eq   #0x33bce8
+  0x33bcd0  bl     #0x27b330  ; _ZdlPv
+  0x33bcd4  mov    x0, x19
+  0x33bcd8  bl     #0x27b330  ; _ZdlPv
+  0x33bcdc  cbz    x20, #0x33bcf4
+  0x33bce0  mov    x19, x20
+  0x33bce4  b      #0x33bca0  ; 0x33bca0
+  0x33bce8  mov    x0, x19
+  0x33bcec  bl     #0x27b330  ; _ZdlPv
+  0x33bcf0  cbnz   x20, #0x33bce0
+  0x33bcf4  ldr    x0, [sp, #0xc8]
+  0x33bcf8  cmp    x0, x21
+  0x33bcfc  b.eq   #0x33bd04
+  0x33bd00  bl     #0x27b330  ; _ZdlPv
+  0x33bd04  ldp    x25, x26, [sp, #0x40]
+  0x33bd08  b      #0x33bc54  ; 0x33bc54
+  0x33bd0c  str    xzr, [x19, #0x10]
+  0x33bd10  mov    x0, x1
+  0x33bd14  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bd18  cmp    w0, #1
+  0x33bd1c  b.eq   #0x33bdb8
+  0x33bd20  ldr    x1, [x20]
+  0x33bd24  mov    x0, x20
+  0x33bd28  ldr    x1, [x1, #8]
+  0x33bd2c  blr    x1
+  0x33bd30  b      #0x33bc00  ; 0x33bc00
+  0x33bd34  str    xzr, [x22, #0x10]
+  0x33bd38  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bd3c  cmp    w0, #1
+  0x33bd40  b.eq   #0x33bb4c
+  0x33bd44  ldr    x1, [x19]
+  0x33bd48  mov    x0, x19
+  0x33bd4c  ldr    x1, [x1, #8]
+  0x33bd50  blr    x1
+  0x33bd54  b      #0x33bb78  ; 0x33bb78
+  0x33bd58  str    xzr, [x22, #0x10]
+  0x33bd5c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bd60  cmp    w0, #1
+  0x33bd64  b.eq   #0x33bba8
+  0x33bd68  ldr    x1, [x19]
+  0x33bd6c  mov    x0, x19
+  0x33bd70  ldr    x1, [x1, #8]
+  0x33bd74  blr    x1
+  0x33bd78  b      #0x33bbd0  ; 0x33bbd0
+  0x33bd7c  str    xzr, [x23, #0x10]
+  0x33bd80  mov    x0, x1
+  0x33bd84  bl     #0x288ce0  ; jquick_atomic_dec
+  0x33bd88  cmp    w0, #1
+  0x33bd8c  b.eq   #0x33ba40
+  0x33bd90  ldr    x1, [x22]
+  0x33bd94  mov    x0, x22
+  0x33bd98  ldr    x1, [x1, #8]
+  0x33bd9c  blr    x1
+  0x33bda0  b      #0x33ba68  ; 0x33ba68
+  0x33bda4  add    x0, sp, #0xa0
+  0x33bda8  str    wzr, [sp, #0xa0]
+  0x33bdac  stp    xzr, x0, [sp, #0xa8]
+  0x33bdb0  stp    x0, xzr, [sp, #0xb8]
+  0x33bdb4  b      #0x33b9d4  ; 0x33b9d4
+  0x33bdb8  ldr    x1, [x19]
+  0x33bdbc  adrp   x0, #0xa20000
+  0x33bdc0  ldr    x0, [x0, #0x108]
+  0x33bdc4  ldr    x1, [x1, #8]
+  0x33bdc8  cmp    x1, x0
+  0x33bdcc  mov    x0, x19
+  0x33bdd0  b.ne   #0x33be64
+  0x33bdd4  bl     #0x27b330  ; _ZdlPv
+  0x33bdd8  cmp    w23, #1
+  0x33bddc  b.ne   #0x33bc00
+  0x33bde0  b      #0x33bd20  ; 0x33bd20
+  0x33bde4  ldp    x2, x3, [x22]
+  0x33bde8  mov    x0, x23
+  0x33bdec  mov    w4, #0
+  0x33bdf0  mov    x1, #0
+  0x33bdf4  bl     #0x275b00  ; JS_ToCStringLen2
+  0x33bdf8  mov    x24, x0
+  0x33bdfc  bl     #0x2866b0  ; strlen
+  0x33be00  ldr    x2, [sp, #0xd0]
+  0x33be04  mov    x4, x0
+  0x33be08  mov    x3, x24
+  0x33be0c  add    x0, sp, #0xc8
+  0x33be10  mov    x1, #0
+  0x33be14  bl     #0x27a3f0  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm
+  0x33be18  mov    x1, x24
+  0x33be1c  mov    x0, x23
+  0x33be20  bl     #0x2857a0  ; JS_FreeCString
+  0x33be24  b      #0x33b8f0  ; 0x33b8f0
+  0x33be28  ldp    x4, x5, [x22, #0x20]
+  0x33be2c  mov    x0, x23
+  0x33be30  mov    x1, x4
+  0x33be34  mov    x2, x5
+  0x33be38  bl     #0x277030  ; _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  0x33be3c  b      #0x33b9d4  ; 0x33b9d4
+  0x33be40  ldp    x4, x5, [x22, #0x10]
+  0x33be44  mov    x3, x24
+  0x33be48  mov    x0, x23
+  0x33be4c  mov    x1, x4
+  0x33be50  mov    x2, x5
+  0x33be54  bl     #0x277030  ; _ZN6falcon12JSValueToMapEP9JSContext7JSValueRSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4lessIS9_ESaISt4pairIKS9_S9_EEE
+  0x33be58  b      #0x33b9ac  ; 0x33b9ac
+  0x33be5c  blr    x1
+  0x33be60  b      #0x33bbc8  ; 0x33bbc8
+  0x33be64  blr    x1
+  0x33be68  b      #0x33bdd8  ; 0x33bdd8
+  0x33be6c  blr    x1
+  0x33be70  b      #0x33ba60  ; 0x33ba60
+  0x33be74  blr    x1
+  0x33be78  b      #0x33bb6c  ; 0x33bb6c
+  0x33be7c  stp    x25, x26, [sp, #0x40]
+  0x33be80  bl     #0x2895c0  ; __stack_chk_fail
+  0x33be84  ldr    x1, [sp, #0xe8]
+  0x33be88  mov    x19, x0
+  0x33be8c  cmp    x1, x24
+  0x33be90  b.eq   #0x33be9c
+  0x33be94  mov    x0, x1
+  0x33be98  bl     #0x27b330  ; _ZdlPv
+  0x33be9c  ldr    x0, [sp, #0xc8]
+  0x33bea0  cmp    x0, x21
+  0x33bea4  b.eq   #0x33beac
+  0x33bea8  bl     #0x27b330  ; _ZdlPv
+  0x33beac  mov    x0, x19
+  0x33beb0  bl     #0x27db30  ; _Unwind_Resume
+  0x33beb4  mov    x19, x0
+  0x33beb8  b      #0x33be9c  ; 0x33be9c
+  0x33bebc  ldr    x2, [sp, #0xe8]
+  0x33bec0  add    x1, sp, #0xf8
+  0x33bec4  mov    x19, x0
+  0x33bec8  cmp    x2, x1
+  0x33becc  b.eq   #0x33be9c
+  0x33bed0  mov    x0, x2
+  0x33bed4  bl     #0x27b330  ; _ZdlPv
+  0x33bed8  b      #0x33be9c  ; 0x33be9c
+  0x33bedc  mov    x1, x0
+  0x33bee0  mov    x0, x19
+  0x33bee4  mov    x19, x1
+  0x33bee8  bl     #0x27b330  ; _ZdlPv
+  0x33beec  ldr    x0, [sp, #0x60]
+  0x33bef0  cbz    x0, #0x33bef8
+  0x33bef4  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33bef8  ldr    x0, [sp, #0x50]
+  0x33befc  cbz    x0, #0x33bf04
+  0x33bf00  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33bf04  mov    x0, x20
+  0x33bf08  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33bf0c  ldr    x0, [sp, #0xa8]
+  0x33bf10  bl     #0x33a5e0  ; 0x33a5e0
+  0x33bf14  ldr    x0, [sp, #0x78]
+  0x33bf18  bl     #0x33a5e0  ; 0x33a5e0
+  0x33bf1c  b      #0x33be9c  ; 0x33be9c
+  0x33bf20  mov    x19, x0
+  0x33bf24  b      #0x33bf0c  ; 0x33bf0c
+  0x33bf28  mov    x19, x0
+  0x33bf2c  b      #0x33beec  ; 0x33beec
+  0x33bf30  mov    x19, x0
+  0x33bf34  b      #0x33bf04  ; 0x33bf04
+  0x33bf38  mov    x19, x0
+  0x33bf3c  b      #0x33bf4c  ; 0x33bf4c
+  0x33bf40  mov    x19, x0
+  0x33bf44  mov    x0, x20
+  0x33bf48  bl     #0x27b330  ; _ZdlPv
+  0x33bf4c  ldr    x0, [sp, #0x60]
+  0x33bf50  cbz    x0, #0x33bf0c
+  0x33bf54  bl     #0x270f70  ; _ZN6JQuick8REF_BASE5UNREFEv
+  0x33bf58  b      #0x33bf0c  ; 0x33bf0c
+  0x33bf5c  mov    x19, x0
+  0x33bf60  b      #0x33bef8  ; 0x33bef8
+  0x33bf64  mov    x19, x0
+  0x33bf68  b      #0x33bf14  ; 0x33bf14
+===== FalconApp::launchPage (head: default index / launchMode / appid set) @0x327720 (0x400 bytes)
+  0x327720  sub    sp, sp, #0x200
+  0x327724  adrp   x6, #0xa20000
+  0x327728  stp    x29, x30, [sp]
+  0x32772c  mov    x29, sp
+  0x327730  ldr    x6, [x6, #0xa8]
+  0x327734  stp    x19, x20, [sp, #0x10]
+  0x327738  mov    x19, x0
+  0x32773c  and    w0, w4, #0xff
+  0x327740  stp    x21, x22, [sp, #0x20]
+  0x327744  mov    x20, x1
+  0x327748  stp    x23, x24, [sp, #0x30]
+  0x32774c  add    x21, sp, #0x188
+  0x327750  stp    x25, x26, [sp, #0x40]
+  0x327754  add    x25, sp, #0x168
+  0x327758  stp    x27, x28, [sp, #0x50]
+  0x32775c  add    x27, sp, #0x178
+  0x327760  stp    x2, x3, [sp, #0x78]
+  0x327764  str    x5, [sp, #0x88]
+  0x327768  str    w0, [sp, #0xc8]
+  0x32776c  ldr    x0, [x6]
+  0x327770  str    x0, [sp, #0x1f8]
+  0x327774  mov    x0, #0
+  0x327778  bl     #0x277890  ; _ZN13BootTimeTrack8InstanceEv
+  0x32777c  mov    x23, x0
+  0x327780  mov    w3, #0x3a4c
+  0x327784  mov    x4, #2
+  0x327788  mov    x0, x27
+  0x32778c  mov    w2, #0x2d
+  0x327790  mov    x1, #3
+  0x327794  str    x21, [sp, #0x68]
+  0x327798  stp    x25, x4, [sp, #0x158]
+  0x32779c  strh   w3, [sp, #0x168]
+  0x3277a0  strb   wzr, [sp, #0x16a]
+  0x3277a4  str    x21, [sp, #0x178]
+  0x3277a8  bl     #0x27c580  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc
+  0x3277ac  ldr    x0, [sp, #0x178]
+  0x3277b0  mov    w2, #0x3632
+  0x3277b4  mov    w1, #0x36
+  0x3277b8  mov    x6, #0xf
+  0x3277bc  strh   w2, [x0]
+  0x3277c0  strb   w1, [x0, #2]
+  0x3277c4  ldp    x3, x4, [sp, #0x158]
+  0x3277c8  ldp    x1, x2, [sp, #0x178]
+  0x3277cc  ldr    x0, [sp, #0x168]
+  0x3277d0  cmp    x3, x25
+  0x3277d4  csel   x0, x0, x6, ne
+  0x3277d8  add    x5, x4, x2
+  0x3277dc  cmp    x5, x0
+  0x3277e0  b.ls   #0x3277f8
+  0x3277e4  ldr    x0, [sp, #0x188]
+  0x3277e8  cmp    x1, x21
+  0x3277ec  csel   x0, x0, x6, ne
+  0x3277f0  cmp    x5, x0
+  0x3277f4  b.ls   #0x328030
+  0x3277f8  add    x0, sp, #0x158
+  0x3277fc  bl     #0x280140  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm
+  0x327800  mov    x1, x0
+  0x327804  add    x24, sp, #0x1a8
+  0x327808  str    x24, [sp, #0x198]
+  0x32780c  ldr    x2, [x1], #0x10
+  0x327810  cmp    x2, x1
+  0x327814  b.eq   #0x328058
+  0x327818  str    x2, [sp, #0x198]
+  0x32781c  ldr    x2, [x0, #0x10]
+  0x327820  str    x2, [sp, #0x1a8]
+  0x327824  ldr    x2, [x0, #8]
+  0x327828  str    x2, [sp, #0x1a0]
+  0x32782c  stp    x1, xzr, [x0]
+  0x327830  strb   wzr, [x0, #0x10]
+  0x327834  mov    x0, #0x3fffffffffffffff
+  0x327838  ldr    x1, [sp, #0x1a0]
+  0x32783c  sub    x0, x0, x1
+  0x327840  cmp    x0, #0xc
+  0x327844  b.ls   #0x328ad4
+  0x327848  add    x26, sp, #0x198
+  0x32784c  adrp   x1, #0x85d000
+  0x327850  mov    x0, x26
+  0x327854  add    x1, x1, #0x900
+  0x327858  mov    x2, #0xd
+  0x32785c  bl     #0x280140  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm
+  0x327860  add    x21, sp, #0x1c8
+  0x327864  str    x21, [sp, #0x1b8]
+  0x327868  mov    x1, x0
+  0x32786c  ldr    x2, [x0], #0x10
+  0x327870  cmp    x2, x0
+  0x327874  b.eq   #0x32827c
+  0x327878  str    x2, [sp, #0x1b8]
+  0x32787c  ldr    x2, [x1, #0x10]
+  0x327880  str    x2, [sp, #0x1c8]
+  0x327884  ldr    x2, [x1, #8]
+  0x327888  str    x2, [sp, #0x1c0]
+  0x32788c  stp    x0, xzr, [x1]
+  0x327890  add    x22, sp, #0x1b8
+  0x327894  mov    x0, x23
+  0x327898  strb   wzr, [x1, #0x10]
+  0x32789c  mov    x1, x22
+  0x3278a0  bl     #0x280cb0  ; _ZN13BootTimeTrack5trackENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  0x3278a4  ldr    x0, [sp, #0x1b8]
+  0x3278a8  cmp    x0, x21
+  0x3278ac  b.eq   #0x3278b4
+  0x3278b0  bl     #0x27b330  ; _ZdlPv
+  0x3278b4  ldr    x0, [sp, #0x198]
+  0x3278b8  cmp    x0, x24
+  0x3278bc  b.eq   #0x3278c4
+  0x3278c0  bl     #0x27b330  ; _ZdlPv
+  0x3278c4  ldr    x1, [sp, #0x68]
+  0x3278c8  ldr    x0, [sp, #0x178]
+  0x3278cc  cmp    x0, x1
+  0x3278d0  b.eq   #0x3278d8
+  0x3278d4  bl     #0x27b330  ; _ZdlPv
+  0x3278d8  ldr    x0, [sp, #0x158]
+  0x3278dc  cmp    x0, x25
+  0x3278e0  b.eq   #0x3278e8
+  0x3278e4  bl     #0x27b330  ; _ZdlPv
+  0x3278e8  ldrb   w0, [x19, #0xfa]
+  0x3278ec  str    w0, [sp, #0x70]
+  0x3278f0  cbnz   w0, #0x327ff4
+  0x3278f4  ldrb   w0, [x19, #0xf9]
+  0x3278f8  cbz    w0, #0x328068
+  0x3278fc  ldr    x0, [x19, #0x110]
+  0x327900  cbz    x0, #0x327ff4
+  0x327904  add    x0, x19, #0x140
+  0x327908  str    x0, [sp, #0xb8]
+  0x32790c  bl     #0x280f40  ; _ZN6falcon18FalconPageAnimator3endEv
+  0x327910  ldr    x23, [x20, #8]
+  0x327914  cbnz   x23, #0x32828c
+  0x327918  adrp   x0, #0x856000
+  0x32791c  add    x0, x0, #0x2f0
+  0x327920  add    x1, sp, #0x148
+  0x327924  mov    x4, #5
+  0x327928  mov    x3, x1
+  0x32792c  str    x1, [sp, #0xa0]
+  0x327930  ldr    w2, [x0]
+  0x327934  ldrb   w0, [x0, #4]
+  0x327938  stp    x1, x4, [sp, #0x138]
+  0x32793c  str    w2, [sp, #0x148]
+  0x327940  strb   w0, [sp, #0x14c]
+  0x327944  strb   wzr, [sp, #0x14d]
+  0x327948  ldr    x2, [x19, #0x30]
+  0x32794c  adrp   x1, #0x85d000
+  0x327950  mov    w0, #0x40
+  0x327954  add    x1, x1, #0x910
+  0x327958  bl     #0x28a980  ; YLog_print
+  0x32795c  add    x0, sp, #0x138
+  0x327960  adrp   x1, #0x856000
+  0x327964  add    x1, x1, #0x2f0
+  0x327968  str    x0, [sp, #0x98]
+  0x32796c  bl     #0x284230  ; _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc
+  0x327970  cbz    w0, #0x3279d0
+  0x327974  adrp   x0, #0x85d000
+  0x327978  add    x0, x0, #0x930
+  0x32797c  mov    x1, #0xa
+  0x327980  stp    x21, x1, [sp, #0x1b8]
+  0x327984  mov    x1, x22
+  0x327988  ldr    x2, [x0]
+  0x32798c  str    x2, [sp, #0x1c8]
+  0x327990  ldrh   w2, [x0, #8]
+  0x327994  strb   wzr, [sp, #0x1d2]
+  0x327998  ldr    x20, [sp, #0x80]
+  0x32799c  strh   w2, [x21, #8]
+  0x3279a0  mov    x0, x20
+  0x3279a4  bl     #0x289100  ; _ZNKSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESt10_Select1stIS8_ESt4lessIS5_ESaIS8_EE4findERS7_
+  0x3279a8  add    x1, x20, #8
+  0x3279ac  cmp    x0, x1
+  0x3279b0  b.eq   #0x3279d0
+  0x3279b4  add    x0, x0, #0x40
+  0x3279b8  adrp   x1, #0x85d000
+  0x3279bc  add    x1, x1, #0x940
+  0x3279c0  bl     #0x284230  ; _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc
+  0x3279c4  cmp    w0, #0
+  0x3279c8  cset   w0, eq
+  0x3279cc  str    w0, [sp, #0x70]
+  0x3279d0  add    x23, sp, #0x100
+  0x3279d4  mov    x0, #0x10
+  0x3279d8  mov    x1, x23
+  0x3279dc  mov    x2, #0
+  0x3279e0  str    x23, [sp, #0xc0]
+  0x3279e4  str    x0, [sp, #0x100]
+  0x3279e8  mov    x0, x22
+  0x3279ec  str    x21, [sp, #0x1b8]
+  0x3279f0  bl     #0x27e6b0  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm
+  0x3279f4  adrp   x1, #0x85d000
+  0x3279f8  add    x1, x1, #0x950
+  0x3279fc  ldr    x2, [sp, #0x100]
+  0x327a00  str    x0, [sp, #0x1b8]
+  0x327a04  str    x2, [sp, #0x1c8]
+  0x327a08  add    x20, sp, #0x1e8
+  0x327a0c  ldp    x2, x3, [x1]
+  0x327a10  stp    x2, x3, [x0]
+  0x327a14  mov    x1, x23
+  0x327a18  ldr    x0, [sp, #0x100]
+  0x327a1c  str    x0, [sp, #0x1c0]
+  0x327a20  ldr    x4, [sp, #0x1b8]
+  0x327a24  mov    x3, #0x10
+  0x327a28  mov    x2, #0
+  0x327a2c  strb   wzr, [x4, x0]
+  0x327a30  add    x0, sp, #0x1d8
+  0x327a34  str    x3, [sp, #0x100]
+  0x327a38  str    x20, [sp, #0x1d8]
+  0x327a3c  bl     #0x27e6b0  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm
+  0x327a40  adrp   x1, #0x85d000
+  0x327a44  add    x1, x1, #0x968
+  0x327a48  ldr    x2, [sp, #0x100]
+  0x327a4c  str    x0, [sp, #0x1d8]
+  0x327a50  str    x2, [sp, #0x1e8]
+  0x327a54  add    x6, sp, #0xf0
+  0x327a58  ldp    x2, x3, [x1]
+  0x327a5c  stp    x2, x3, [x0]
+  0x327a60  add    x5, sp, #0xe8
+  0x327a64  ldr    x0, [sp, #0x100]
+  0x327a68  str    x0, [sp, #0x1e0]
+  0x327a6c  ldr    x1, [sp, #0x1d8]
+  0x327a70  add    x4, sp, #0xe0
+  0x327a74  add    x2, sp, #0x1f8
+  0x327a78  mov    w7, #0
+  0x327a7c  mov    x3, #0
+  0x327a80  str    x6, [sp, #0xa8]
+  0x327a84  strb   wzr, [x1, x0]
+  0x327a88  mov    x1, x22
+  0x327a8c  mov    x0, x23
+  0x327a90  bl     #0x277ea0  ; _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_SaIS5_ENSt8__detail9_IdentityESt8equal_toIS5_ESt4hashIS5_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb1ELb1ELb1EEEEC1IPKS5_EET_SM_mRKSC_RKSA_RKS6_St17integral_constantIbLb1EE
+  0x327a94  ldr    x0, [sp, #0x1d8]
+  0x327a98  cmp    x0, x20
+  0x327a9c  b.eq   #0x327aa4
+  0x327aa0  bl     #0x27b330  ; _ZdlPv
+  0x327aa4  ldr    x0, [sp, #0x1b8]
+  0x327aa8  cmp    x0, x21
+  0x327aac  b.eq   #0x327ab4
+  0x327ab0  bl     #0x27b330  ; _ZdlPv
+  0x327ab4  ldr    w0, [sp, #0x70]
+  0x327ab8  cbnz   w0, #0x328378
+  0x327abc  ldr    x0, [x19, #0x120]
+  0x327ac0  cbz    x0, #0x327aec
+  0x327ac4  mov    x8, x22
+  0x327ac8  bl     #0x2819b0  ; _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  0x327acc  ldp    x1, x0, [sp, #0x138]
+  0x327ad0  ldp    x20, x2, [sp, #0x1b8]
+  0x327ad4  cmp    x2, x0
+  0x327ad8  b.eq   #0x328758
+  0x327adc  cmp    x20, x21
+  0x327ae0  b.eq   #0x327aec
+  0x327ae4  mov    x0, x20
+  0x327ae8  bl     #0x27b330  ; _ZdlPv
+  0x327aec  ldr    x3, [x19, #0x128]
+  0x327af0  add    x23, x19, #0x128
+  0x327af4  ldr    x2, [x23, #8]
+  0x327af8  sub    x0, x2, x3
+  0x327afc  asr    x0, x0, #3
+  0x327b00  str    x0, [sp, #0x90]
+  0x327b04  str    w0, [sp, #0xcc]
+  0x327b08  cbz    w0, #0x3288fc
+  0x327b0c  sub    w20, w0, #1
+  0x327b10  ldr    x0, [x3, x20, lsl #3]
+  0x327b14  mov    w28, w20
+  0x327b18  mov    x8, x22
+  0x327b1c  bl     #0x2819b0  ; _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+===== FalconApp::launchPage (multi-instance branch: MultiPage eldest) @0x328360 (0x170 bytes)
+  0x328360  b      #0x3282c4  ; 0x3282c4
+  0x328364  mov    x0, x27
+  0x328368  mov    x2, #0
+  0x32836c  mov    x1, #0
+  0x328370  bl     #0x27a3f0  ; _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm
+  0x328374  b      #0x327c58  ; 0x327c58
+  0x328378  adrp   x1, #0x85d000
+  0x32837c  add    x1, x1, #0x980
+  0x328380  mov    w0, #0x40
+  0x328384  bl     #0x28a980  ; YLog_print
+  0x328388  ldr    x0, [x19, #0x128]
+  0x32838c  add    x23, x19, #0x128
+  0x328390  ldr    x1, [x23, #8]
+  0x328394  sub    x1, x1, x0
+  0x328398  asr    x1, x1, #3
+  0x32839c  cbz    w1, #0x327b6c
+  0x3283a0  adrp   x2, #0xa20000
+  0x3283a4  sub    w1, w1, #1
+  0x3283a8  adrp   x3, #0x85d000
+  0x3283ac  add    x3, x3, #0x998
+  0x3283b0  ldr    x2, [x2, #0x108]
+  0x3283b4  lsl    x20, x1, #3
+  0x3283b8  mov    w28, #0
+  0x3283bc  stp    x3, x2, [sp, #0xd0]
+  0x3283c0  b      #0x3283e4  ; 0x3283e4
+  0x3283c4  cmp    x3, x24
+  0x3283c8  b.eq   #0x3283d4
+  0x3283cc  mov    x0, x3
+  0x3283d0  bl     #0x27b330  ; _ZdlPv
+  0x3283d4  sub    x20, x20, #8
+  0x3283d8  cmn    x20, #8
+  0x3283dc  b.eq   #0x327b6c
+  0x3283e0  ldr    x0, [x23]
+  0x3283e4  mov    x8, x26
+  0x3283e8  ldr    x0, [x0, x20]
+  0x3283ec  bl     #0x2819b0  ; _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  0x3283f0  ldp    x1, x0, [sp, #0x138]
+  0x3283f4  ldp    x3, x2, [sp, #0x198]
+  0x3283f8  cmp    x2, x0
+  0x3283fc  b.ne   #0x3283c4
+  0x328400  cbz    x2, #0x328418
+  0x328404  mov    x0, x3
+  0x328408  str    x3, [sp, #0x70]
+  0x32840c  bl     #0x28a0b0  ; memcmp
+  0x328410  ldr    x3, [sp, #0x70]
+  0x328414  cbnz   w0, #0x3283c4
+  0x328418  cmp    x3, x24
+  0x32841c  b.eq   #0x328428
+  0x328420  mov    x0, x3
+  0x328424  bl     #0x27b330  ; _ZdlPv
+  0x328428  add    w28, w28, #1
+  0x32842c  cmp    w28, #3
+  0x328430  b.ls   #0x3283d4
+  0x328434  ldr    x3, [x23]
+  0x328438  ldr    x2, [x19, #0x130]
+  0x32843c  add    x0, x3, x20
+  0x328440  ldr    x3, [x3, x20]
+  0x328444  str    x3, [sp, #0x70]
+  0x328448  add    x1, x0, #8
+  0x32844c  cmp    x1, x2
+  0x328450  b.eq   #0x328460
+  0x328454  sub    x2, x2, x1
+  0x328458  bl     #0x271b90  ; memmove
+  0x32845c  ldr    x2, [x23, #8]
+  0x328460  sub    x2, x2, #8
+  0x328464  ldr    x0, [sp, #0x70]
+  0x328468  str    x2, [x23, #8]
+  0x32846c  mov    x8, x22
+  0x328470  add    x0, x0, #8
+  0x328474  str    x0, [sp, #0x90]
+  0x328478  bl     #0x27e4d0  ; _ZNK6JQuick10WXInstance13getInstanceIdB5cxx11Ev
+  0x32847c  ldr    x1, [sp, #0xd0]
+  0x328480  mov    w2, #4
+  0x328484  ldr    x3, [sp, #0x1b8]
+  0x328488  mov    w0, #0x40
+  0x32848c  bl     #0x28a980  ; YLog_print
+  0x328490  ldr    x0, [sp, #0x1b8]
+  0x328494  cmp    x0, x21
+  0x328498  b.eq   #0x3284a0
+  0x32849c  bl     #0x27b330  ; _ZdlPv
+  0x3284a0  ldr    x0, [sp, #0x70]
+  0x3284a4  ldr    x1, [x0]
+  0x3284a8  ldr    x1, [x1, #0x28]
+  0x3284ac  blr    x1
+  0x3284b0  ldr    x0, [sp, #0x90]
+  0x3284b4  bl     #0x277cb0  ; _ZNK6JQuick10WXInstance18getRenderContainerEv
+  0x3284b8  bl     #0x287410  ; _ZN7greenui4View16removeFromParentEv
+  0x3284bc  ldr    x0, [sp, #0x70]
+  0x3284c0  bl     #0x276cf0  ; _ZN6falcon10FalconPage9onDestroyEv
+  0x3284c4  ldr    x0, [sp, #0x90]
+  0x3284c8  bl     #0x288a10  ; _ZN6JQuick10WXInstance7destroyEv
+  0x3284cc  ldr    x0, [sp, #0x90]
+===== FalconApp::getCurrentPageName @0x323c60 (0x70 bytes)
+  0x323c60  stp    x29, x30, [sp, #-0x30]!
+  0x323c64  adrp   x1, #0xa20000
+  0x323c68  mov    x29, sp
+  0x323c6c  ldr    x1, [x1, #0xa8]
+  0x323c70  ldr    x0, [x0, #0x120]
+  0x323c74  str    x19, [sp, #0x10]
+  0x323c78  mov    x19, x8
+  0x323c7c  ldr    x2, [x1]
+  0x323c80  str    x2, [sp, #0x28]
+  0x323c84  mov    x2, #0
+  0x323c88  cbz    x0, #0x323cbc
+  0x323c8c  bl     #0x2819b0  ; _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  0x323c90  adrp   x0, #0xa20000
+  0x323c94  ldr    x0, [x0, #0xa8]
+  0x323c98  ldr    x2, [sp, #0x28]
+  0x323c9c  ldr    x1, [x0]
+  0x323ca0  subs   x2, x2, x1
+  0x323ca4  mov    x1, #0
+  0x323ca8  b.ne   #0x323ccc
+  0x323cac  mov    x0, x19
+  0x323cb0  ldr    x19, [sp, #0x10]
+  0x323cb4  ldp    x29, x30, [sp], #0x30
+  0x323cb8  ret    
+  0x323cbc  add    x0, x8, #0x10
+  0x323cc0  stp    x0, xzr, [x8]
+  0x323cc4  strb   wzr, [x8, #0x10]
+  0x323cc8  b      #0x323c90  ; 0x323c90
+  0x323ccc  bl     #0x2895c0  ; __stack_chk_fail
+===== FalconApp::safeGetTopPage @0x324c30 (0x48 bytes)
+  0x324c30  stp    x29, x30, [sp, #-0x20]!
+  0x324c34  mov    x29, sp
+  0x324c38  ldp    x1, x0, [x0, #0x128]
+  0x324c3c  stp    x19, x20, [sp, #0x10]
+  0x324c40  mov    x19, #0
+  0x324c44  cmp    x0, x1
+  0x324c48  b.eq   #0x324c68
+  0x324c4c  ldur   x19, [x0, #-8]
+  0x324c50  ldr    x0, [x19, #0x10]
+  0x324c54  add    x0, x0, #8
+  0x324c58  bl     #0x272100  ; jquick_atomic_inc
+  0x324c5c  ldr    x0, [x19, #0x10]
+  0x324c60  add    x0, x0, #0xc
+  0x324c64  bl     #0x272100  ; jquick_atomic_inc
+  0x324c68  mov    x0, x19
+  0x324c6c  ldp    x19, x20, [sp, #0x10]
+  0x324c70  ldp    x29, x30, [sp], #0x20
+  0x324c74  ret    
+===== FalconApp::hasPage @0x324c80 (0x10 bytes)
+  0x324c80  ldp    x1, x0, [x0, #0x128]
+  0x324c84  cmp    x1, x0
+  0x324c88  cset   w0, ne
+  0x324c8c  ret    
+===== FalconApp::popPage @0x323fe0 (0x278 bytes)
+  0x323fe0  stp    x29, x30, [sp, #-0x60]!
+  0x323fe4  adrp   x1, #0xa20000
+  0x323fe8  mov    x29, sp
+  0x323fec  ldr    x1, [x1, #0xa8]
+  0x323ff0  ldrb   w2, [x0, #0xfa]
+  0x323ff4  ldr    x3, [x1]
+  0x323ff8  str    x3, [sp, #0x58]
+  0x323ffc  mov    x3, #0
+  0x324000  cbnz   w2, #0x324124
+  0x324004  stp    x19, x20, [sp, #0x10]
+  0x324008  add    x20, x0, #0x128
+  0x32400c  mov    x19, x0
+  0x324010  ldr    x1, [x20, #8]
+  0x324014  ldr    x2, [x0, #0x128]
+  0x324018  sub    x3, x1, x2
+  0x32401c  cmp    x3, #8
+  0x324020  b.ls   #0x324148
+  0x324024  cmp    x2, x1
+  0x324028  b.eq   #0x3241dc
+  0x32402c  stp    x21, x22, [sp, #0x20]
+  0x324030  add    x22, x0, #0x140
+  0x324034  mov    x0, x22
+  0x324038  str    x23, [sp, #0x30]
+  0x32403c  bl     #0x280f40  ; _ZN6falcon18FalconPageAnimator3endEv
+  0x324040  ldr    x1, [x19, #0x130]
+  0x324044  mov    x0, x1
+  0x324048  ldr    x21, [x0, #-8]!
+  0x32404c  str    x0, [x20, #8]
+  0x324050  ldr    x2, [x19, #0x128]
+  0x324054  cmp    x0, x2
+  0x324058  b.eq   #0x324210
+  0x32405c  ldur   x20, [x1, #-0x10]
+  0x324060  str    x20, [x19, #0x120]
+  0x324064  cbz    x20, #0x3240bc
+  0x324068  ldr    x0, [x19, #0x100]
+  0x32406c  cbz    x0, #0x3240a0
+  0x324070  bl     #0x277710  ; _ZN7greenui7NWindow12getDecorViewEv
+  0x324074  mov    x20, x0
+  0x324078  ldr    x0, [x19, #0x120]
+  0x32407c  ldr    x1, [x20]
+  0x324080  add    x0, x0, #8
+  0x324084  ldr    x23, [x1, #0x188]
+  0x324088  bl     #0x277cb0  ; _ZNK6JQuick10WXInstance18getRenderContainerEv
+  0x32408c  mov    w2, #0
+  0x324090  mov    x1, x0
+  0x324094  mov    x0, x20
+  0x324098  blr    x23
+  0x32409c  ldr    x20, [x19, #0x120]
+  0x3240a0  ldrb   w0, [x19, #0x108]
+  0x3240a4  cbz    w0, #0x3240bc
+  0x3240a8  ldr    x1, [x20]
+  0x3240ac  mov    x0, x20
+  0x3240b0  ldr    x1, [x1, #0x20]
+  0x3240b4  blr    x1
+  0x3240b8  ldr    x20, [x19, #0x120]
+  0x3240bc  mov    x0, x21
+  0x3240c0  bl     #0x287970  ; _ZN6falcon10FalconPage17getAnimationParamEv
+  0x3240c4  mov    x4, x0
+  0x3240c8  mov    x5, x1
+  0x3240cc  add    x23, x21, #8
+  0x3240d0  lsr    x6, x4, #0x20
+  0x3240d4  mov    x1, x20
+  0x3240d8  mov    x0, x22
+  0x3240dc  add    x3, sp, #0x48
+  0x3240e0  mov    x2, x21
+  0x3240e4  stp    w4, w6, [sp, #0x48]
+  0x3240e8  str    w5, [sp, #0x50]
+  0x3240ec  bl     #0x28af70  ; _ZN6falcon18FalconPageAnimator7popPageEPNS_10FalconPageES2_RK14AnimationParam
+  0x3240f0  ldr    x20, [x23, #8]
+  0x3240f4  add    x0, x20, #8
+  0x3240f8  bl     #0x288ce0  ; jquick_atomic_dec
+  0x3240fc  mov    w19, w0
+  0x324100  cmp    w0, #1
+  0x324104  b.eq   #0x324188
+  0x324108  add    x0, x20, #0xc
+  0x32410c  bl     #0x288ce0  ; jquick_atomic_dec
+  0x324110  cmp    w0, #1
+  0x324114  b.eq   #0x3241e4
+  0x324118  ldp    x19, x20, [sp, #0x10]
+  0x32411c  ldp    x21, x22, [sp, #0x20]
+  0x324120  ldr    x23, [sp, #0x30]
+  0x324124  adrp   x0, #0xa20000
+  0x324128  ldr    x0, [x0, #0xa8]
+  0x32412c  ldr    x2, [sp, #0x58]
+  0x324130  ldr    x1, [x0]
+  0x324134  subs   x2, x2, x1
+  0x324138  mov    x1, #0
+  0x32413c  b.ne   #0x324248
+  0x324140  ldp    x29, x30, [sp], #0x60
+  0x324144  ret    
+  0x324148  ldr    x2, [x0]
+  0x32414c  adrp   x1, #0x320000
+  0x324150  add    x1, x1, #0xe50
+  0x324154  ldr    x2, [x2, #0x10]
+  0x324158  cmp    x2, x1
+  0x32415c  adrp   x1, #0xa20000
+  0x324160  ldr    x1, [x1, #0xa8]
+  0x324164  b.ne   #0x32421c
+  0x324168  ldr    x3, [sp, #0x58]
+  0x32416c  ldr    x2, [x1]
+  0x324170  subs   x3, x3, x2
+  0x324174  mov    x2, #0
+  0x324178  b.ne   #0x32424c
+  0x32417c  ldp    x19, x20, [sp, #0x10]
+  0x324180  ldp    x29, x30, [sp], #0x60
+  0x324184  b      #0x320cb0  ; 0x320cb0
+  0x324188  str    xzr, [x20, #0x10]
+  0x32418c  add    x0, x20, #0xc
+  0x324190  bl     #0x288ce0  ; jquick_atomic_dec
+  0x324194  cmp    w0, #1
+  0x324198  b.eq   #0x3241e4
+  0x32419c  adrp   x0, #0xa20000
+  0x3241a0  ldr    x0, [x0, #0xa8]
+  0x3241a4  ldr    x2, [sp, #0x58]
+  0x3241a8  ldr    x1, [x0]
+  0x3241ac  subs   x2, x2, x1
+  0x3241b0  mov    x1, #0
+  0x3241b4  b.ne   #0x324254
+  0x3241b8  ldr    x1, [x21, #8]
+  0x3241bc  mov    x0, x23
+  0x3241c0  ldp    x19, x20, [sp, #0x10]
+  0x3241c4  ldr    x1, [x1, #8]
+  0x3241c8  ldp    x21, x22, [sp, #0x20]
+  0x3241cc  mov    x16, x1
+  0x3241d0  ldr    x23, [sp, #0x30]
+  0x3241d4  ldp    x29, x30, [sp], #0x60
+  0x3241d8  br     x16
+  0x3241dc  ldp    x19, x20, [sp, #0x10]
+  0x3241e0  b      #0x324124  ; 0x324124
+  0x3241e4  ldr    x1, [x20]
+  0x3241e8  adrp   x0, #0xa20000
+  0x3241ec  ldr    x0, [x0, #0x108]
+  0x3241f0  ldr    x1, [x1, #8]
+  0x3241f4  cmp    x1, x0
+  0x3241f8  mov    x0, x20
+  0x3241fc  b.ne   #0x324240
+  0x324200  bl     #0x27b330  ; _ZdlPv
+  0x324204  cmp    w19, #1
+  0x324208  b.ne   #0x324118
+  0x32420c  b      #0x32419c  ; 0x32419c
+  0x324210  mov    x20, #0
+  0x324214  str    xzr, [x19, #0x120]
+  0x324218  b      #0x3240bc  ; 0x3240bc
+  0x32421c  ldr    x4, [sp, #0x58]
+  0x324220  ldr    x3, [x1]
+  0x324224  subs   x4, x4, x3
+  0x324228  mov    x3, #0
+  0x32422c  b.ne   #0x32424c
+  0x324230  ldp    x19, x20, [sp, #0x10]
+  0x324234  mov    x16, x2
+  0x324238  ldp    x29, x30, [sp], #0x60
+  0x32423c  br     x16
+  0x324240  blr    x1
+  0x324244  b      #0x324204  ; 0x324204
+  0x324248  stp    x19, x20, [sp, #0x10]
+  0x32424c  stp    x21, x22, [sp, #0x20]
+  0x324250  str    x23, [sp, #0x30]
+  0x324254  bl     #0x2895c0  ; __stack_chk_fail
+===== FalconApp::handleBackPress @0x324930 (0x15c bytes)
+  0x324930  stp    x29, x30, [sp, #-0x50]!
+  0x324934  adrp   x2, #0xa20000
+  0x324938  adrp   x1, #0x85d000
+  0x32493c  add    x1, x1, #0x698
+  0x324940  mov    x29, sp
+  0x324944  ldr    x2, [x2, #0xa8]
+  0x324948  stp    x19, x20, [sp, #0x10]
+  0x32494c  mov    x19, x0
+  0x324950  ldr    x3, [x2]
+  0x324954  str    x3, [sp, #0x48]
+  0x324958  mov    x3, #0
+  0x32495c  mov    w0, #0x80
+  0x324960  bl     #0x28a980  ; YLog_print
+  0x324964  ldp    x0, x1, [x19, #0x128]
+  0x324968  cmp    x1, x0
+  0x32496c  b.eq   #0x324a50
+  0x324970  ldrb   w0, [x19, #0x118]
+  0x324974  cbz    w0, #0x3249d4
+  0x324978  ldur   x0, [x1, #-8]
+  0x32497c  bl     #0x274d30  ; _ZNK6falcon10FalconPage11supportBackEv
+  0x324980  ands   w20, w0, #0xff
+  0x324984  b.ne   #0x324a58
+  0x324988  ldr    x0, [x19, #0x130]
+  0x32498c  add    x8, sp, #0x28
+  0x324990  ldur   x0, [x0, #-8]
+  0x324994  bl     #0x2819b0  ; _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  0x324998  ldr    x2, [sp, #0x28]
+  0x32499c  adrp   x1, #0x85d000
+  0x3249a0  add    x1, x1, #0x6b8
+  0x3249a4  mov    w0, #0x40
+  0x3249a8  bl     #0x28a980  ; YLog_print
+  0x3249ac  ldr    x0, [sp, #0x28]
+  0x3249b0  add    x1, sp, #0x38
+  0x3249b4  cmp    x0, x1
+  0x3249b8  b.eq   #0x3249c0
+  0x3249bc  bl     #0x27b330  ; _ZdlPv
+  0x3249c0  ldr    x0, [x19, #0x130]
+  0x3249c4  mov    w20, #1
+  0x3249c8  ldur   x0, [x0, #-8]
+  0x3249cc  bl     #0x274d00  ; _ZN6falcon10FalconPage13onBackPressedEv
+  0x3249d0  b      #0x324a24  ; 0x324a24
+  0x3249d4  ldur   x0, [x1, #-8]
+  0x3249d8  add    x20, sp, #0x28
+  0x3249dc  mov    x8, x20
+  0x3249e0  bl     #0x2819b0  ; _ZNK6falcon10FalconPage11getPageNameB5cxx11Ev
+  0x3249e4  mov    x0, x20
+  0x3249e8  adrp   x1, #0x856000
+  0x3249ec  add    x1, x1, #0x2f0
+  0x3249f0  bl     #0x284230  ; _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc
+  0x3249f4  ldr    x2, [sp, #0x28]
+  0x3249f8  add    x1, sp, #0x38
+  0x3249fc  mov    w20, w0
+  0x324a00  cmp    x2, x1
+  0x324a04  b.eq   #0x324a10
+  0x324a08  mov    x0, x2
+  0x324a0c  bl     #0x27b330  ; _ZdlPv
+  0x324a10  ldr    x1, [x19, #0x130]
+  0x324a14  cbnz   w20, #0x324978
+  0x324a18  ldur   x0, [x1, #-8]
+  0x324a1c  mov    w20, #1
+  0x324a20  bl     #0x274d00  ; _ZN6falcon10FalconPage13onBackPressedEv
+  0x324a24  adrp   x1, #0xa20000
+  0x324a28  ldr    x1, [x1, #0xa8]
+  0x324a2c  ldr    x0, [sp, #0x48]
+  0x324a30  ldr    x2, [x1]
+  0x324a34  subs   x0, x0, x2
+  0x324a38  mov    x2, #0
+  0x324a3c  b.ne   #0x324a64
+  0x324a40  mov    w0, w20
+  0x324a44  ldp    x19, x20, [sp, #0x10]
+  0x324a48  ldp    x29, x30, [sp], #0x50
+  0x324a4c  ret    
+  0x324a50  mov    w20, #0
+  0x324a54  b      #0x324a24  ; 0x324a24
+  0x324a58  mov    x0, x19
+  0x324a5c  bl     #0x2769a0  ; _ZN6falcon9FalconApp7popPageEv
+  0x324a60  b      #0x324a24  ; 0x324a24
+  0x324a64  bl     #0x2895c0  ; __stack_chk_fail
+  0x324a68  ldr    x2, [sp, #0x28]
+  0x324a6c  add    x1, sp, #0x38
+  0x324a70  mov    x19, x0
+  0x324a74  cmp    x2, x1
+  0x324a78  b.eq   #0x324a84
+  0x324a7c  mov    x0, x2
+  0x324a80  bl     #0x27b330  ; _ZdlPv
+  0x324a84  mov    x0, x19
+  0x324a88  bl     #0x27db30  ; _Unwind_Resume
+===== last-page branch target (sets [app+0xfa]=1) @0x320cb0 (0x40 bytes)
+  0x320cb0  stp    x29, x30, [sp, #-0x50]!
+  0x320cb4  adrp   x1, #0x85d000
+  0x320cb8  add    x1, x1, #0x600
+  0x320cbc  mov    x29, sp
+  0x320cc0  stp    x21, x22, [sp, #0x20]
+  0x320cc4  mov    x22, x0
+  0x320cc8  mov    w0, #0x40
+  0x320ccc  stp    x19, x20, [sp, #0x10]
+  0x320cd0  ldr    x2, [x22, #0x30]
+  0x320cd4  bl     #0x28a980  ; YLog_print
+  0x320cd8  mov    w1, #1
+  0x320cdc  strb   w1, [x22, #0xfa]
+  0x320ce0  strb   w1, [x22, #0x198]
+  0x320ce4  add    x0, x22, #0x140
+  0x320ce8  bl     #0x280f40  ; _ZN6falcon18FalconPageAnimator3endEv
+  0x320cec  ldp    x19, x0, [x22, #0x128]
+===== FalconPage::onBackPressed (loads [page+0x1c0], virtual call vtable+0x10) @0x332a60 (0x1c bytes)
+  0x332a60  ldr    x0, [x0, #0x1c0]
+  0x332a64  cbz    x0, #0x332a78
+  0x332a68  ldr    x1, [x0]
+  0x332a6c  ldr    x1, [x1, #0x10]
+  0x332a70  mov    x16, x1
+  0x332a74  br     x16
+  0x332a78  ret    

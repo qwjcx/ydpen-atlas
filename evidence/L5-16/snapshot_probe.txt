@@ -1,0 +1,19 @@
+# L5-16 snapshot_probe (recorded) - server unpacked rootfs_x, read-only, 2026-12-16
+## presetpkgs listing (oem/secondary/etc/miniapp/resources/presetpkgs)
+entry count (.amr): 37
+-rw-r--r-- 1 root root  3907732 Apr 22  2026 8001684209830578.amr
+## sha256sum
+c1b78bd77f9c0a41fce441520f24bbbfadcea095846438e4510bc8ae25d329f9  8001684209830578.amr
+## inventory.json cross-check
+oem/secondary/etc/miniapp/resources/presetpkgs/8001684209830578.amr  type=f size=3907732 mode=0o644  h=c1b78bd77f9c0a41fce441520f24bbbfadcea095846438e4510bc8ae25d329f9
+## local_packages.json entry (oem/secondary/etc/miniapp/resources/local_packages.json)
+{"id":"8001684209830578","Name":"查词问答","Category":"SCAN_QA","SystemApp":true,"Important":false,"Path":"resources/presetpkgs/8001684209830578.amr"}
+## local_packages.json counts
+"id" occurrences: 33
+## etc/miniapp layout
+etc/miniapp: jsapis, messageknife, resources
+## grep 8001684209830578 in oem/secondary/etc/miniapp/ -> only local_packages.json
+## referenced paths checked in snapshot (ls only; speechasr.json content NOT read)
+oem/YoudaoDictPen/output/configs/speechasr/speechasr.json  exists, 79 B
+oem/YoudaoDictPen/output/localres/recording.json  exists, 11538 B
+oem/YoudaoDictPen/output/localsound/speech_no_result.mp3  NOT FOUND in rootfs_x

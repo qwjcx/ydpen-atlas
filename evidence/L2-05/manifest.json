@@ -1,0 +1,165 @@
+{
+  "bucket": "L2-05",
+  "title": "启动时序与自启",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "capture": {
+    "method": "静态：fw_dump/rootfs.tar 单成员抽取 + fw_dump/meta/dmesg.txt；运行态：复用 evidence/L2-04/01_ps.txt（btime=1797340550，单次开机）；live：ssh -p 2222 root@<pen-ip> 只读脚本 collect_live_hooks.sh（二次开机，btime=1797344569，项目期钩子已生效）",
+    "btime_runtime_snapshot": 1797340550,
+    "btime_live_hook_boot": 1797344569,
+    "note": "live 采集发生在项目期钩子安装并重启之后，只用于项目期自启钩子与 init.d 哈希对照，不混入原厂启动时序结论。所有路径为工作区相对路径。"
+  },
+  "redaction": "scripts/redact_scan.py 对本卡与全部入库文件扫描：设备/内网/服务器 IP、完整 SN、MAC、本机绝对路径、私钥、公钥 blob、真实 hostname 均 0 命中。",
+  "evidence": [
+    {
+      "id": "E-e20462ae63ab",
+      "sha256": "e20462ae63ab1ac9eec982357f0a5ae4a4c6b3481f605432f1669e26222d9327",
+      "bytes": 6301,
+      "path": "evidence/L2-05/01_initd_order_rcs.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "fw_dump 快照：/etc/inittab、/etc/init.d/rcS 原文、设备 init.d 列表、20 个 S??* 的字节数/sha256/rcS 调用方式（按 glob 字节序）",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-ead5beafac22",
+      "sha256": "ead5beafac2254a0954cf23ab733cf0fa60aca884d125fb9a847b74064f0c49d",
+      "bytes": 8784,
+      "path": "evidence/L2-05/02_s99_scripts.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "S99-auto-reboot / S99_run_test_scripts / S99collect_panic / S99crond / S99input-event-daemon 原文（rootfs.tar）",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-25ca7a67b18b",
+      "sha256": "25ca7a67b18b4fa694eff53960144b2c5b22389b40e48074ed29c186aa953465",
+      "bytes": 7295,
+      "path": "evidence/L2-05/03_launch_chain_scripts.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "rcS 链路其余直接拉起服务的脚本原文：S01DisableDebugUart、S22-app-launcher、S22syslogd、S23klogd、S41dhcpcd、S49ntp、S50launcher、S80dnsmasq",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-3943acfa7123",
+      "sha256": "3943acfa71239c0b94a1e68fae6d633962da27c16dc4034ce4b329068aa45526",
+      "bytes": 6578,
+      "path": "evidence/L2-05/04_s01systeminit_flow.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "S01systeminit 启动主流程节选（含 MINIAPP_WAIT_DELAY=9000000、wait_miniapp_finish、application_init_with_fb、capture_frame_start、start 分支），带原文件行号",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-18e5907daf66",
+      "sha256": "18e5907daf66f3d2226465db5f72db81eb851970efbec38d23129f41e83c0744",
+      "bytes": 2797,
+      "path": "evidence/L2-05/05_dmesg_checkpoints.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "dmesg 启动检查点原文（≤30 s；内核 probe、init 交接、S01systeminit kmsg、[test_start_up_time] 应用里程碑），MAC 已脱敏",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-ff4bce163d39",
+      "sha256": "ff4bce163d3979e5a31fbbbb715ed1ad2bc1e7c264b6e3ff87d1f8d61fbf0d75",
+      "bytes": 4646,
+      "path": "evidence/L2-05/06_boot_timeline.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "开机时间线合并表：dmesg 检查点 + 应用里程碑 + 进程 starttime（源 evidence/L2-04/01_ps.txt，btime=1797340550，USER_HZ=100）",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-6c311d9c8ed0",
+      "sha256": "6c311d9c8ed03da0dca6709ddcbd7d9765452d2a0659ee7da606da90b562282c",
+      "bytes": 9918,
+      "path": "evidence/L2-05/07_project_hooks_live.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "项目期自启钩子 live 只读采集：二次开机 btime=1797344569 下钩子进程 starttime、init.d sha256 对照、power_lost_test.sh/skip_login.sh/ssh_boot.sh/install_boot.sh/antishutdown*.sh/mitm_boot.sh/mitm_watchdog.sh 原文（脱敏）",
+      "command": "ssh -i <key> -p 2222 root@<pen-ip> 'sh -s' < evidence/L2-05/scripts/collect_live_hooks.sh | python evidence/L2-05/scripts/process_live_capture.py <raw>"
+    },
+    {
+      "id": "E-c12a94792a1e",
+      "sha256": "c12a94792a1ef18dc6c5c2a2914871740bc905d785d79a9734a341011240d1c1",
+      "bytes": 1091,
+      "path": "evidence/L2-05/08_timing_checks.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "dmesg 时间戳与 starttime tick 口径差复算（4 组事件，Δ mean 0.279302 s）",
+      "command": "python evidence/L2-05/scripts/build_static_evidence.py"
+    },
+    {
+      "id": "E-9dcb19e9d1c7",
+      "sha256": "9dcb19e9d1c7d99fd7baf860237d71a64b8b1882aba15756e01a9dd36db8b40e",
+      "bytes": 1928,
+      "path": "evidence/L2-05/09_userdata_img_hook.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "fw_dump/userdata.img（sha256 574a84d8…）经 debugfs -c 只读读取 /rockchip-test/power_lost_test.sh：快照时已是 748 B 项目期钩子，mtime 2026-12-15 14:22:25 UTC",
+      "command": "sh evidence/L2-05/scripts/collect_userdata_img.sh <server-data>/fw_dump/userdata.img"
+    },
+    {
+      "id": "E-b6202ae853dc",
+      "sha256": "b6202ae853dc227261f7fdc3271b589c130e98961eea951d4fef860720bb3c2f",
+      "bytes": 10753,
+      "path": "evidence/L2-05/scripts/build_static_evidence.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "静态证据构建：从 fw_dump/rootfs.tar 与 meta/dmesg.txt、evidence/L2-04/01_ps.txt 生成 01–06、08",
+      "command": ""
+    },
+    {
+      "id": "E-649e64ede788",
+      "sha256": "649e64ede788c692f1281701a5e2a57ea69925b801cc620381545a4dbd1e7ca7",
+      "bytes": 1319,
+      "path": "evidence/L2-05/scripts/collect_live_hooks.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "live 只读采集脚本（经既有调试 SSH 入口，sh -s 管道执行）：钩子文件、init.d sha256、钩子进程 starttime",
+      "command": ""
+    },
+    {
+      "id": "E-db1c78bc3212",
+      "sha256": "db1c78bc3212a16aff510df9c33359962c53a176988fdde525f21ffd71b828fa",
+      "bytes": 402,
+      "path": "evidence/L2-05/scripts/collect_userdata_img.sh",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "服务器端只读：debugfs -c 从 userdata.img 读取 power_lost_test.sh 原文",
+      "command": ""
+    },
+    {
+      "id": "E-29160884cac3",
+      "sha256": "29160884cac3e91effdbb88b455ba361311e9a2263e0f17118d9a92397557d03",
+      "bytes": 5838,
+      "path": "evidence/L2-05/scripts/make_manifest.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "生成本 manifest（sha256 → E-<sha256[:12]>）",
+      "command": ""
+    },
+    {
+      "id": "E-8c8005d86e79",
+      "sha256": "8c8005d86e79e435cc1134934cd4d68d63a5a64c5faeabe032aedb10d02ceb16",
+      "bytes": 3917,
+      "path": "evidence/L2-05/scripts/process_live_capture.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "live 采集加工：UTF-16→UTF-8、去 SSH 会话噪声（ticks≥2000）、IP/MAC/SN 脱敏，生成 07",
+      "command": ""
+    },
+    {
+      "id": "E-90f752e4e991",
+      "sha256": "90f752e4e991f536e402d49229c7fb6fdfce3b47fc16014d7575e10b8b27149b",
+      "bytes": 2107,
+      "path": "evidence/L2-05/scripts/redact_scan.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "脱敏扫描（文档+本桶证据；0 命中）",
+      "command": ""
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+ "bucket": "L8-03",
+ "source": "private raw vault (relative names vault_evidence_raw/<id>/)",
+ "generated": "2026-12-16",
+ "method": "scripts/raw_cred_metadata.py; metadata only, no values stored",
+ "checks": [
+  {
+   "bucket": "L5-18",
+   "artifact": "cut.js.bin",
+   "atoms": 430,
+   "window": [
+    {
+     "idx_0based": 332,
+     "what": "appId label"
+    },
+    {
+     "idx_0based": 333,
+     "value_len": 16,
+     "flags": "lower,digit,hex"
+    },
+    {
+     "idx_0based": 334,
+     "what": "dictpen_keyid label"
+    },
+    {
+     "idx_0based": 335,
+     "what": "keyId label"
+    },
+    {
+     "idx_0based": 336,
+     "value_len": 32,
+     "flags": "lower,upper,digit"
+    },
+    {
+     "idx_0based": 337,
+     "value_len": 13,
+     "flags": "lower,upper,digit,@,#"
+    },
+    {
+     "idx_0based": 338,
+     "what": "secretKey label"
+    }
+   ]
+  },
+  {
+   "bucket": "L5-18",
+   "artifact": "libbusiness_ai_camera.so",
+   "keyid_eq": [
+    {
+     "value_len": 11,
+     "flags": "lower,symbol"
+    }
+   ]
+  },
+  {
+   "bucket": "L5-23",
+   "artifact": "index-763c07dc.js.bin",
+   "atoms": 463,
+   "atoms_451": {
+    "len": 13,
+    "flags": "lower,upper,digit,@"
+   },
+   "note": "vault raw atoms_raw.json 已将同位置替换为 [REDACTED-CRED]，长度取自 .amr 原始成员复核"
+  },
+  {
+   "bucket": "L5-23",
+   "artifact": "libbusiness_chinese_article.so",
+   "hits": [
+    {
+     "offset": "0x7a837",
+     "len": 13,
+     "flags": "lower,upper,digit,@"
+    }
+   ]
+  },
+  {
+   "bucket": "L5-25",
+   "artifact": "index.js.bin",
+   "atoms": 1739,
+   "atoms_1482": {
+    "len": 13,
+    "flags": "lower,upper,digit,@"
+   }
+  },
+  {
+   "bucket": "L5-29",
+   "artifact": "libbusiness_article.so",
+   "tokens": [
+    {
+     "kind": "key= form",
+     "value_len": 31,
+     "total_len": 35,
+     "offset": "0x62802"
+    },
+    {
+     "kind": "standalone high-entropy",
+     "value_len": 32,
+     "offset": "0x6347c"
+    },
+    {
+     "kind": "standalone high-entropy",
+     "value_len": 16,
+     "offset": "0x6349d"
+    }
+   ]
+  },
+  {
+   "bucket": "L5-29",
+   "artifact": "libjsapi_article.so",
+   "tokens": [
+    {
+     "kind": "standalone high-entropy",
+     "value_len": 16,
+     "offset": "0x17bbd"
+    }
+   ]
+  },
+  {
+   "bucket": "L5-35",
+   "artifact": "libbusiness_user_center.so",
+   "hits": [
+    {
+     "offset": "0x13fca",
+     "len": 13,
+     "flags": "lower,upper,digit,@,#"
+    },
+    {
+     "offset": "0x14195",
+     "len": 16,
+     "flags": "lower,upper,digit,symbol"
+    }
+   ],
+   "installed_copy": "same lengths/offsets"
+  },
+  {
+   "bucket": "L5-38",
+   "artifact": "libbusiness_history.so",
+   "hits": [
+    {
+     "offset": "0x19939",
+     "len": 13,
+     "flags": "lower,upper,digit,@,#"
+    },
+    {
+     "other_looksSecret_hits": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+L5-06 语文同步学 · 设备只读探针记录（recorded；未改动设备状态）
+=====================================================================
+主机：词典笔（root@<pen-ip>:2222）；方式：本地脚本经 ssh 'sh -s' 以 stdin 送入，
+脚本见 device_probe_phase1.sh；只读命令：ls / find / ps / cat /proc/<pid>/maps /
+md5sum / sha256sum / sed / wc / du。未写设备、未启动应用、未抓包。
+
+1) 包目录
+- /userdisk/secondary/miniapp/data/mini_app/pkg/ 下共 38 个 appid 目录；
+  8001660789649766 在列。
+- 安装树 /userdisk/secondary/miniapp/data/mini_app/pkg/8001660789649766/{a,data}
+- a/：590 文件（88 *.bin + 1 manifest.json + 499 *.png + 2 *.so），du 18M
+- a/ 下另有 images/、libs/、providers/、assets/ 子目录（manifest 在 a/ 根）
+
+2) 与预设 .amr 的哈希对账
+- a/manifest.json md5 35cc4baf8dfd9bec61cc960affd273c2
+  = rootfs_x 预设 8001660789649766.amr 内 manifest.json md5（一致）
+- a/app.js.bin md5 e88b42a2f0423a6b5a28d2020d2776a0 = manifest cert 内 app.js.bin md5（一致）
+- 文件总数 590 = .amr 成员数 590（manifest.json 与 app_icon.png 不在 cert，见 app_audit.txt）
+
+3) 动态库（与预设包不一致）
+- a/libs/ 仅 2 个文件（设备安装名带 _80922518 后缀，不在 arm64-orange 子目录）：
+  * libbusiness_chinesebook_80922518.so  1,195,112 B
+    sha256 6b288c196e36574c6c6a729fc171a977eb3bc10e5c93faadc0ba3ba3bd47ff69
+  * libjsapi_chinesebook_80922518.so      967,160 B
+    sha256 aa6fb3ff61a907c4b773124aadc99d5582663875c42193ba40e3f1c5a3efc3cd
+- 预设 .amr 内（libs/arm64-orange/，在 cert 内）：
+  * libbusiness_chinesebook.so 940,976 B  sha256 6aa36e12e86d…
+  * libjsapi_chinesebook.so     550,808 B  sha256 3cbe86c95166…
+- /userdisk/jsapi_dump/8001660789649766__libjsapi_chinesebook_80922518.so
+  sha256 与设备安装的 libjsapi_chinesebook_80922518.so 一致（aa6fb3ff61a9…）
+
+4) 数据目录（只列名/大小，未读内容）
+- data/ChineseBook/database/chinese_book.db  53,248 B（mtime 2025-12-05 10:03，设备时钟）
+
+5) 运行时
+- /usr/bin/miniapp：pid 222（ps）
+- /proc/222/maps：libquickjs.so（4 段）、libfalcon.so（4 段）在映；
+  grep chinese 无命中 → 本应用库未映射（应用未打开）
+- /userdisk/applog 为空；/var/log 仅见 flag/lock 类文件与 system_status 等，
+  未见本应用明文运行日志 → 无运行期页面/生命周期/native 调用证据

@@ -1,0 +1,256 @@
+=== TIMELINE (ticks/100 s after boot; btime=1797340550; HZ assumed 100) ===
+  0.65s PID   136 /usr/bin/guardian_run ubusd
+  0.67s PID   146 ubusd
+  0.68s PID   156 /usr/bin/guardian_run /usr/bin/runDictPen
+  0.68s PID   159 /bin/sh /usr/bin/runDictPen
+  0.76s PID   214 /usr/bin/miniapp
+  2.02s PID   321 /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  2.02s PID   322 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  2.02s PID   324 /bin/sh /usr/bin/runSysconfigMgr
+  2.02s PID   325 /bin/sh /usr/bin/runSoundPlayer start
+  2.06s PID   342 /oem/YoudaoDictPen/output/SoundPlayer
+  2.07s PID   350 /usr/bin/sysconfig-manager MEB0… OVERHEAD_Y01_SKU_CHN_PRO
+  2.14s PID   371 /usr/bin/guardian_run /usr/bin/runCapFrame
+  2.14s PID   375 /bin/sh /usr/bin/runCapFrame
+  2.21s PID   410 /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  2.22s PID   411 /usr/bin/rkaiq_3A_server
+  2.22s PID   414 dbus-daemon --system
+  2.23s PID   417 /usr/bin/guardian_run /usr/bin/runWpas
+  2.23s PID   418 /usr/bin/guardian_run /usr/bin/runWifiMgr
+  2.24s PID   422 /bin/sh /usr/bin/runWpas
+  2.24s PID   425 /bin/sh /usr/bin/runWifiMgr
+  2.39s PID   483 /usr/bin/CaptureFrame
+  2.51s PID   545 /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  2.71s PID   609 /usr/bin/wifi-manager 1
+  4.40s PID   757 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  4.40s PID   759 /bin/sh /usr/bin/runSoundRecord start
+  4.40s PID   766 /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+  4.41s PID   771 /sbin/klogd -n
+  4.45s PID   798 /oem/YoudaoDictPen/output/SoundRecord
+  4.88s PID  1025 dhcpcd: [manager] [ip4]
+  4.93s PID  1046 /bin/sh /usr/bin/watch_ntpd.sh
+  4.94s PID  1049 /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+  4.94s PID  1052 /bin/sh /usr/bin/run_uevent_monitor
+  4.96s PID  1061 /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+  4.96s PID  1064 /usr/bin/ueventmon
+  4.96s PID  1065 /bin/sh /usr/bin/run_input_event_monitor
+  4.97s PID  1076 /usr/bin/guardian_run /usr/bin/runBluez
+  4.98s PID  1080 /bin/sh /usr/bin/runBluez
+  4.99s PID  1087 /usr/bin/input_subsytem_monitor
+  5.00s PID  1090 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+  5.00s PID  1092 /bin/sh /usr/bin/runBlueAlsa
+  5.02s PID  1105 /usr/bin/guardian_run /usr/bin/runBtMgr
+  5.02s PID  1108 /bin/sh /usr/bin/runBtMgr
+  5.04s PID  1126 /usr/bin/guardian_run /usr/bin/runOtaMgr
+  5.04s PID  1129 /bin/sh /usr/bin/runOtaMgr
+  5.08s PID  1158 /usr/bin/ota_mgr
+  5.10s PID  1165 /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-q
+  5.13s PID  1172 /usr/sbin/dnsmasq
+  5.31s PID  1285 crond
+  5.55s PID  1403 input-event-daemon -v
+  7.07s PID  1619 hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+  7.30s PID  1658 /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+  7.54s PID  1688 /usr/bin/bt-manager 0
+
+=== SOCKETS / FILES / DEVS per process ===
+PID 136 /usr/bin/guardian_run ubusd
+    dev ['/dev/console', '/dev/null']
+PID 146 ubusd
+    sock unix:/var/run/ubus/ubus.sock fds 10,11,12,13
+    dev ['/dev/console', '/dev/null', '/dev/urandom']
+PID 156 /usr/bin/guardian_run /usr/bin/runDictPen
+    dev ['/dev/console', '/dev/null']
+PID 159 /bin/sh /usr/bin/runDictPen
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/DictPen_20261215_211552.log', '/usr/bin/runDictPen']
+PID 214 /usr/bin/miniapp
+    sock inode 13905 fds 75
+    sock tcp-listen:00000000:245B fds 61
+    sock unix:(anon) fds 10,62
+    sock unix:/var/run/miniapp-dbg.socket fds 73
+    dev ['/dev/dri/card0', '/dev/dri/card1', '/dev/input/event0', '/dev/input/event2', '/dev/input/event3', '/dev/input/event4', '/dev/null', '/dev/urandom']
+    file ['/dmabuf:', '/tmp/zlog_miniapp.lock', '/userdata/applog/DictPen_20261215_211552.log', '/userdisk/database/parentcontrol.db', '/userdisk/database/studytimespan.db']
+PID 321 /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+    dev ['/dev/console', '/dev/null']
+PID 322 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+    dev ['/dev/console', '/dev/null']
+PID 324 /bin/sh /usr/bin/runSysconfigMgr
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/runSysconfigMgr']
+PID 325 /bin/sh /usr/bin/runSoundPlayer start
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/SoundPlayer.log', '/usr/bin/runSoundPlayer']
+PID 342 /oem/YoudaoDictPen/output/SoundPlayer
+    sock unix:(anon) fds 3
+    dev ['/dev/null', '/dev/urandom']
+    file ['/tmp/zlog_soundplayer.lock', '/userdata/applog/SoundPlayer.log', '/userdisk/uresource/localsound/charging.mp3']
+PID 350 /usr/bin/sysconfig-manager MEB0… OVERHEAD_Y01_SKU_CHN_PRO
+    sock unix:(anon) fds 7
+    dev ['/dev/console', '/dev/null']
+PID 371 /usr/bin/guardian_run /usr/bin/runCapFrame
+    dev ['/dev/console', '/dev/null']
+PID 375 /bin/sh /usr/bin/runCapFrame
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/Capframe_20261215_211553.log', '/usr/bin/runCapFrame']
+PID 410 /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+    dev ['/dev/null']
+PID 411 /usr/bin/rkaiq_3A_server
+    sock unix:/tmp/UNIX.domain0 fds 15
+    sock unix:/tmp/UNIX.domain1 fds 49
+    dev ['/dev/null', '/dev/v4l-subdev0', '/dev/v4l-subdev2', '/dev/v4l-subdev3', '/dev/v4l-subdev5', '/dev/v4l-subdev7', '/dev/v4l-subdev8', '/dev/v4l-subdev9', '/dev/video0', '/dev/video1', '/dev/video11', '/dev/video12', '/dev/video25', '/dev/video26', '/dev/video27', '/dev/video28', '/dev/video32', '/dev/video33', '/dev/video34', '/dev/video35']
+    file ['/dmabuf:', '/tmp/aiq0.lock', '/tmp/aiq1.lock']
+PID 414 dbus-daemon --system
+    sock unix:(anon) fds 6,7
+    sock unix:/var/run/dbus/system_bus_socket fds 10,4,8,9
+    dev ['/dev/null']
+PID 417 /usr/bin/guardian_run /usr/bin/runWpas
+    dev ['/dev/console', '/dev/null']
+PID 418 /usr/bin/guardian_run /usr/bin/runWifiMgr
+    dev ['/dev/console', '/dev/null']
+PID 422 /bin/sh /usr/bin/runWpas
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/runWpas']
+PID 425 /bin/sh /usr/bin/runWifiMgr
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/runWifiMgr']
+PID 483 /usr/bin/CaptureFrame
+    dev ['/dev/input/event3', '/dev/null', '/dev/v4l-subdev2', '/dev/video22', '/dev/video23']
+    file ['/userdata/applog/Capframe_20261215_211553.log']
+PID 545 /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplic
+    sock inode 2636 fds 10
+    sock inode 2637 fds 11
+    sock inode 3430 fds 6
+    sock inode 3431 fds 7
+    sock inode 3433 fds 8
+    sock inode 891 fds 4
+    sock inode 892 fds 5
+    sock unix:/var/run/wpa_supplicant/wlan0 fds 12
+    dev ['/dev/console', '/dev/null', '/dev/rfkill']
+PID 609 /usr/bin/wifi-manager 1
+    sock unix:(anon) fds 10,6
+    sock unix:/tmp/wpa_ctrl_609-2 fds 3
+    sock unix:/tmp/wpa_ctrl_609-3 fds 5
+    dev ['/dev/null']
+    file ['/tmp/zlog_wifi_manager.lock']
+PID 757 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+    dev ['/dev/console', '/dev/null']
+PID 759 /bin/sh /usr/bin/runSoundRecord start
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/SoundRecord.log', '/usr/bin/runSoundRecord']
+PID 766 /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+    sock unix:/dev/log fds 0
+    dev ['/dev/null']
+    file ['/userdata/applog/YD_PEN_APP.log', '/userdata/syslog/cron.log', '/userdata/syslog/messages', '/userdata/syslog/rk817_battery.log']
+PID 771 /sbin/klogd -n
+    sock unix:(anon) fds 3
+    dev ['/dev/null']
+PID 798 /oem/YoudaoDictPen/output/SoundRecord
+    sock unix:(anon) fds 15,5
+    dev ['/dev/null', '/dev/urandom']
+    file ['/tmp/zlog_soundrecord.lock', '/userdata/applog/SoundRecord.log']
+PID 1025 dhcpcd: [manager] [ip4]
+    sock inode 2764 fds 12
+    sock inode 2765 fds 15
+    sock inode 2766 fds 16
+    sock inode 2767 fds 17
+    sock unix:(anon) fds 1,10,11,13
+    dev ['/dev/null', '/dev/urandom']
+    file ['/run/dhcpcd/pid']
+PID 1026 dhcpcd: [privileged proxy]
+    sock inode 3576 fds 3
+    sock unix:(anon) fds 1,11,2,4
+    dev ['/dev/null']
+PID 1027 dhcpcd: [network proxy]
+    sock udp:00000000:0044 fds 3
+    sock unix:(anon) fds 1,2,4,5
+    dev ['/dev/null']
+PID 1028 dhcpcd: [control proxy]
+    sock unix:(anon) fds 1,12,15,2
+    sock unix:/var/run/dhcpcd/sock fds 3
+    sock unix:/var/run/dhcpcd/unpriv.sock fds 6
+    dev ['/dev/null']
+PID 1046 /bin/sh /usr/bin/watch_ntpd.sh
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/watch_ntpd.sh']
+PID 1049 /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+    dev ['/dev/console', '/dev/null']
+PID 1052 /bin/sh /usr/bin/run_uevent_monitor
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/ueventmon.log', '/usr/bin/run_uevent_monitor']
+PID 1061 /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+    dev ['/dev/console', '/dev/null']
+PID 1064 /usr/bin/ueventmon
+    sock inode 9592 fds 9
+    sock unix:(anon) fds 5,8
+    dev ['/dev/null']
+    file ['/tmp/zlog_udev_mon.lock', '/userdata/applog/ueventmon.log']
+PID 1065 /bin/sh /usr/bin/run_input_event_monitor
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/input_subsytem_monitor.log', '/usr/bin/run_input_event_monitor']
+PID 1076 /usr/bin/guardian_run /usr/bin/runBluez
+    dev ['/dev/console', '/dev/null']
+PID 1080 /bin/sh /usr/bin/runBluez
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/runBluez']
+PID 1087 /usr/bin/input_subsytem_monitor
+    sock unix:(anon) fds 5,8
+    dev ['/dev/input/event5', '/dev/null']
+    file ['/tmp/zlog_input_evt_mon.lock', '/userdata/applog/input_subsytem_monitor.log']
+PID 1090 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+    dev ['/dev/console', '/dev/null']
+PID 1092 /bin/sh /usr/bin/runBlueAlsa
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/runBlueAlsa']
+PID 1105 /usr/bin/guardian_run /usr/bin/runBtMgr
+    dev ['/dev/console', '/dev/null']
+PID 1108 /bin/sh /usr/bin/runBtMgr
+    dev ['/dev/console', '/dev/null']
+    file ['/usr/bin/runBtMgr']
+PID 1126 /usr/bin/guardian_run /usr/bin/runOtaMgr
+    dev ['/dev/console', '/dev/null']
+PID 1129 /bin/sh /usr/bin/runOtaMgr
+    dev ['/dev/console', '/dev/null']
+    file ['/userdata/applog/ota.log', '/usr/bin/runOtaMgr']
+PID 1158 /usr/bin/ota_mgr
+    sock unix:(anon) fds 8
+    dev ['/dev/null']
+    file ['/tmp/ota_filelock', '/userdata/applog/ota.log', '/userdata/cfg/ota_shm_data']
+PID 1165 /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume
+    sock unix:(anon) fds 6
+    dev ['/dev/null']
+PID 1172 /usr/sbin/dnsmasq
+    sock inode 3701 fds 5
+    sock tcp-listen:00000000:0035 fds 7
+    sock udp:00000000:0035 fds 6
+    sock udp:00000000:0043 fds 4
+    sock unix:(anon) fds 11
+    dev ['/dev/null']
+    file ['/tmp/dnsmasq.leases']
+PID 1285 crond
+    sock unix:(anon) fds 3
+    dev ['/dev/null']
+PID 1403 input-event-daemon -v
+    dev ['/dev/console', '/dev/input/event1', '/dev/input/event2', '/dev/input/event3', '/dev/input/event4', '/dev/input/event9']
+PID 1619 hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+    dev ['/dev/ttyS1']
+PID 1658 /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+    sock inode 3994 fds 4
+    sock inode 3997 fds 7
+    sock inode 3998 fds 8
+    sock inode 9898 fds 12
+    sock inode 9899 fds 13
+    sock inode 9900 fds 14
+    sock inode 9901 fds 15
+    sock inode 9902 fds 16
+    sock inode 9903 fds 17
+    sock inode 9904 fds 18
+    sock inode 9905 fds 19
+    sock inode 9908 fds 20
+    sock unix:(anon) fds 5,6
+    sock unix:/var/run/sdp fds 9
+    dev ['/dev/null', '/dev/rfkill']
+PID 1688 /usr/bin/bt-manager 0
+    sock unix:(anon) fds 12,5,6
+    dev ['/dev/null']
+    file ['/tmp/zlog_bt_manager.lock']
+

@@ -1,0 +1,718 @@
+{
+ "bucket": "L3-04",
+ "title": "引擎库(8) · libyocr/libytts/libyasr2/libmini-nmt/libqwen2translate/libmini-llm/libvhumanoffline/libfuzzy_search",
+ "snapshot": "SNAP-2026-12-15",
+ "source_dir": "oem/YoudaoDictPen/output/libs (rootfs_x extracted tree)",
+ "toolchain": {
+  "server_python": "3.12.3",
+  "pyelftools": "0.33",
+  "demangler": "c++filt (binutils)",
+  "local_python": "3.14"
+ },
+ "redaction": "二进制不入库；字符串摘录删除构建机绝对路径/用户名/地址；设备映射隐藏主机名",
+ "entry_count": 78,
+ "entries": [
+  {
+   "id": "E-a9cb0a249752",
+   "sha256": "a9cb0a249752b59b8a06fca5719c771bbdb2e436e5b5071c26389ebe2b6524a2",
+   "path": "evidence/L3-04/README.md",
+   "bytes": 5984,
+   "description": "证据包说明：工具链、文件清单、复算命令、口径与脱敏",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-954ec8d4840d",
+   "sha256": "954ec8d4840d94232634633bc70a2ab7ca09405d93795b91ad4e504be51f31f7",
+   "path": "evidence/L3-04/analyze_engines.py",
+   "bytes": 8928,
+   "description": "8 引擎 ELF/dynsym/分组/关键 API/字符串提取脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-77cf326d9212",
+   "sha256": "77cf326d9212bced9342c105bd629786b5994b9e5aeaddf0ae71fc01c6927a99",
+   "path": "evidence/L3-04/build_manifest.py",
+   "bytes": 4003,
+   "description": "证据文件",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ec6a231642d1",
+   "sha256": "ec6a231642d1e33cc2d3565dd349b90d4057e85f5990cddbc4a931b7fa1db230",
+   "path": "evidence/L3-04/build_summary.py",
+   "bytes": 1960,
+   "description": "生成 engine_summary.json 的本地汇总脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9398658cfcba",
+   "sha256": "9398658cfcbae711a24254a4f489175953356639a607d8ca855767b84f2c83c2",
+   "path": "evidence/L3-04/dynsym_fuzzy_search.tsv",
+   "bytes": 58077,
+   "description": "引擎 .dynsym 有名符号全表（fuzzy_search）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f6cb4f435c18",
+   "sha256": "f6cb4f435c187a51ed1efb4a085251be852f39bc8cb89a127f70774d21b5863b",
+   "path": "evidence/L3-04/dynsym_mini-llm.tsv",
+   "bytes": 402199,
+   "description": "引擎 .dynsym 有名符号全表（mini-llm）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8f4e774db7ba",
+   "sha256": "8f4e774db7ba0a306063cd4072e087613f235166cc49d69f14dffcd65062d4d9",
+   "path": "evidence/L3-04/dynsym_mini-nmt.tsv",
+   "bytes": 16030,
+   "description": "引擎 .dynsym 有名符号全表（mini-nmt）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bbfe658ebc12",
+   "sha256": "bbfe658ebc123a98eb850160f8798a665eebb1e84fa7025221e10a75a945cc93",
+   "path": "evidence/L3-04/dynsym_qwen2translate.tsv",
+   "bytes": 281767,
+   "description": "引擎 .dynsym 有名符号全表（qwen2translate）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c8fc26036b9e",
+   "sha256": "c8fc26036b9ea58069c9714303c4881573db22ab4565bf69a400f2938e30ce89",
+   "path": "evidence/L3-04/dynsym_vhumanoffline.tsv",
+   "bytes": 27447,
+   "description": "引擎 .dynsym 有名符号全表（vhumanoffline）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6401509abaa9",
+   "sha256": "6401509abaa97ef041cbec46f3079adf11e5af5f3627e842ef6fccdd96413046",
+   "path": "evidence/L3-04/dynsym_yasr2.tsv",
+   "bytes": 3113841,
+   "description": "引擎 .dynsym 有名符号全表（yasr2）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c4e8cafc9d15",
+   "sha256": "c4e8cafc9d159c85641160d4855cdea969fbb58227c33967fb518741daf74bfa",
+   "path": "evidence/L3-04/dynsym_yocr.tsv",
+   "bytes": 520261,
+   "description": "引擎 .dynsym 有名符号全表（yocr）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-7af45804c7f9",
+   "sha256": "7af45804c7f9afa162b259a536ca3ee3d989fc941e9fde9949757d0eea986fa6",
+   "path": "evidence/L3-04/dynsym_ytts.tsv",
+   "bytes": 65505,
+   "description": "引擎 .dynsym 有名符号全表（ytts）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4f67c0dc4114",
+   "sha256": "4f67c0dc4114a58265a2c8a386259986556439021d667c4ce88c6dd29f9abaec",
+   "path": "evidence/L3-04/engine_summary.json",
+   "bytes": 2456,
+   "description": "卡内数字的可复算汇总（目录/8 库/符号总计）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5172d5af18f3",
+   "sha256": "5172d5af18f38969517ce70c818c6430e9d27759a3aec4a9bce8b8268aee8643",
+   "path": "evidence/L3-04/engines_elf_meta.json",
+   "bytes": 99551,
+   "description": "8 引擎 ELF 元数据、dynsym 计数、分组、关键 API（脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-abf1c82bb1d5",
+   "sha256": "abf1c82bb1d5b573aeb515ab28fb3e31393a2c479584776077219e4c140d097c",
+   "path": "evidence/L3-04/exports_grouped_fuzzy_search.tsv",
+   "bytes": 11582,
+   "description": "引擎已定义符号分组表（fuzzy_search）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9346625a582a",
+   "sha256": "9346625a582aa3f93aaff8158636bbf3f35b25116a99c7b7f1ec063bc3cd5474",
+   "path": "evidence/L3-04/exports_grouped_mini-llm.tsv",
+   "bytes": 28513,
+   "description": "引擎已定义符号分组表（mini-llm）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-13eec6caf82f",
+   "sha256": "13eec6caf82f9095c6ef0a02124a047174b8fb0d0619901e320fa12ed2e636e8",
+   "path": "evidence/L3-04/exports_grouped_mini-nmt.tsv",
+   "bytes": 987,
+   "description": "引擎已定义符号分组表（mini-nmt）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-7880e8fdb111",
+   "sha256": "7880e8fdb11181d9701b7b985875dcb07fe785cdc94bcf5bb958d1446c6cd96e",
+   "path": "evidence/L3-04/exports_grouped_qwen2translate.tsv",
+   "bytes": 27737,
+   "description": "引擎已定义符号分组表（qwen2translate）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-936d387930c7",
+   "sha256": "936d387930c7a02f85be1d6f76b3bf95fe7d04018f10c45d6e8dbe7be8e46849",
+   "path": "evidence/L3-04/exports_grouped_vhumanoffline.tsv",
+   "bytes": 1524,
+   "description": "引擎已定义符号分组表（vhumanoffline）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-516a61db04fe",
+   "sha256": "516a61db04fe983e72d424f222aa726e22744cd6760020159691aa071c216b93",
+   "path": "evidence/L3-04/exports_grouped_yasr2.tsv",
+   "bytes": 182974,
+   "description": "引擎已定义符号分组表（yasr2）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-13c79f7a2128",
+   "sha256": "13c79f7a2128437196dc5f8bb8555fffee2b242a9fc25573f7f89296fcb45b53",
+   "path": "evidence/L3-04/exports_grouped_yocr.tsv",
+   "bytes": 48766,
+   "description": "引擎已定义符号分组表（yocr）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6e8c4d3fa62b",
+   "sha256": "6e8c4d3fa62be8682752f3289ff4d87d991e1b38a1849905ee93abdd72d04d71",
+   "path": "evidence/L3-04/exports_grouped_ytts.tsv",
+   "bytes": 478,
+   "description": "引擎已定义符号分组表（ytts）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dc3399f6877b",
+   "sha256": "dc3399f6877bea6f504b8a04544fb960bc984fc85f541650d8e36c3b9cc32bec",
+   "path": "evidence/L3-04/extract_public_api.py",
+   "bytes": 1829,
+   "description": "从 dynsym TSV 生成人工口径 public_api.tsv",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-003ef37cd2af",
+   "sha256": "003ef37cd2af3f118b5649474b043abf5f425a954bbd971914e7c5d0ca96b578",
+   "path": "evidence/L3-04/libs_identify.json",
+   "bytes": 48000,
+   "description": "output/libs 49 项目录项的识别摘要 JSON",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b2fafd55a262",
+   "sha256": "b2fafd55a26298cb5bf928a5ca7b8b2c2ba02f247fdad35350137f15266f78e9",
+   "path": "evidence/L3-04/live_libs.sh",
+   "bytes": 668,
+   "description": "设备只读 /proc/*/maps 映射脚本（8 引擎）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-336ba9b56381",
+   "sha256": "336ba9b56381086e5568c997813a2049f25b00b3c82f5b8ec0b9ecf12999c088",
+   "path": "evidence/L3-04/live_libs_maps.txt",
+   "bytes": 3277,
+   "description": "设备只读采样输出：3 进程映射 8 引擎（主机名隐藏）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-fef781994edd",
+   "sha256": "fef781994edde2126ecd807695c00f07002649612883412a5cb42b0da66f63aa",
+   "path": "evidence/L3-04/live_related.sh",
+   "bytes": 465,
+   "description": "设备只读旁证映射脚本（Stitch/rknnrt/opencc）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-da8d90d727f9",
+   "sha256": "da8d90d727f96bf7ee20ae78a0cc1b5091ad38bbd360c9efe891ef4ac26c7837",
+   "path": "evidence/L3-04/live_related_maps.txt",
+   "bytes": 1645,
+   "description": "设备只读旁证输出（miniapp 映射 libYoudaoStitch 等）",
+   "tier": "Tier 1",
+   "replay": false
+  },
+  {
+   "id": "E-6f2be688d973",
+   "sha256": "6f2be688d973c2593a9171a3e91315d33dfe61d9a1d19f71a2ee15db21ce3cdf",
+   "path": "evidence/L3-04/probe_strings.py",
+   "bytes": 406,
+   "description": "候选库识别用字符串抽样脚本（只读）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b4ba9c1d5fa0",
+   "sha256": "b4ba9c1d5fa0dea583fabe74ddaf60d854be8bde176e44c2e02a3a88fe7fde94",
+   "path": "evidence/L3-04/public_api.tsv",
+   "bytes": 40751,
+   "description": "8 引擎公开入口表（185 行：地址/大小/修饰名/去修饰名）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a836c440b7a4",
+   "sha256": "a836c440b7a4e8455f112b47e4b4ba1000b7cbb233c48176401ad73f34990b91",
+   "path": "evidence/L3-04/revdeps_fuzzy_search.tsv",
+   "bytes": 1082,
+   "description": "DT_NEEDED 反向依赖表（fuzzy_search）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1553282f158b",
+   "sha256": "1553282f158b366b95f8cae707404768fdc72efe00cb50777e3853e4a7738d1a",
+   "path": "evidence/L3-04/revdeps_imports_fuzzy_search.txt",
+   "bytes": 563,
+   "description": "NEEDED 消费者实际导入符号交集（fuzzy_search）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-68310903294f",
+   "sha256": "68310903294f7e8c453366059e57f39031031d191d696934e32a553e04a952e7",
+   "path": "evidence/L3-04/revdeps_imports_mini-llm.txt",
+   "bytes": 568,
+   "description": "NEEDED 消费者实际导入符号交集（mini-llm）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f990bc450a57",
+   "sha256": "f990bc450a5711a3e3a22b7e96551f90827672e9584a8b0cc9152e70b416537c",
+   "path": "evidence/L3-04/revdeps_imports_mini-nmt.txt",
+   "bytes": 662,
+   "description": "NEEDED 消费者实际导入符号交集（mini-nmt）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-6cf24ca13d93",
+   "sha256": "6cf24ca13d93bb8ce7ef924805452a5756802d2ee33082f88552520271f372b5",
+   "path": "evidence/L3-04/revdeps_imports_qwen2translate.txt",
+   "bytes": 557,
+   "description": "NEEDED 消费者实际导入符号交集（qwen2translate）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a1f1120cd7ec",
+   "sha256": "a1f1120cd7ecd39d7291d90f65a65b86dd971671fdaf1dcb36a93c2dd73dfc8c",
+   "path": "evidence/L3-04/revdeps_imports_vhumanoffline.txt",
+   "bytes": 1426,
+   "description": "NEEDED 消费者实际导入符号交集（vhumanoffline）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4739b9cc7a28",
+   "sha256": "4739b9cc7a28ba509e561490f47928e629d7ceb74e638820828072e3d97030d4",
+   "path": "evidence/L3-04/revdeps_imports_yasr2.txt",
+   "bytes": 1303,
+   "description": "NEEDED 消费者实际导入符号交集（yasr2）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d2fd87328755",
+   "sha256": "d2fd87328755058c462e442f15880985b3beff1032bdc85088037d0be26f8615",
+   "path": "evidence/L3-04/revdeps_imports_ytts.txt",
+   "bytes": 488,
+   "description": "NEEDED 消费者实际导入符号交集（ytts）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1570c6850c78",
+   "sha256": "1570c6850c788304672e3e5148da67843f8e8b34e341c548b528fe41fbb3fdf0",
+   "path": "evidence/L3-04/revdeps_mini-llm.tsv",
+   "bytes": 893,
+   "description": "DT_NEEDED 反向依赖表（mini-llm）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4f46f6d5a210",
+   "sha256": "4f46f6d5a210c3f020cf3c0f181f35f3e28192469c7d303906b776e9ddb80bb0",
+   "path": "evidence/L3-04/revdeps_mini-nmt.tsv",
+   "bytes": 905,
+   "description": "DT_NEEDED 反向依赖表（mini-nmt）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-09a620c9749e",
+   "sha256": "09a620c9749e5c1defda5513b048b599dc85f413c713f41d4c1d303c43152624",
+   "path": "evidence/L3-04/revdeps_qwen2translate.tsv",
+   "bytes": 855,
+   "description": "DT_NEEDED 反向依赖表（qwen2translate）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d4271367cdba",
+   "sha256": "d4271367cdba018f721861896b22384678d9fffc310874fd0dd3da7230f02f50",
+   "path": "evidence/L3-04/revdeps_scan.py",
+   "bytes": 6561,
+   "description": "全树 ELF DT_NEEDED 扫描与反依赖脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-96b2507f8f4b",
+   "sha256": "96b2507f8f4beaea4837931f7c54da3766cf6bb78a12120c26292101d060f1e5",
+   "path": "evidence/L3-04/revdeps_summary.json",
+   "bytes": 6097,
+   "description": "8 引擎 NEEDED 消费者与字符串提及汇总",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-181b5053a0f6",
+   "sha256": "181b5053a0f6f6b38fdd89c101b98e46c049add3ca0f212358ee5cae0f84e0af",
+   "path": "evidence/L3-04/revdeps_vhumanoffline.tsv",
+   "bytes": 1036,
+   "description": "DT_NEEDED 反向依赖表（vhumanoffline）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5cb57f3c745b",
+   "sha256": "5cb57f3c745b36cbe9dca499a7bc9468731a6ffb73f967736969fd5f3b590034",
+   "path": "evidence/L3-04/revdeps_yasr2.tsv",
+   "bytes": 1052,
+   "description": "DT_NEEDED 反向依赖表（yasr2）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fd2a9df8cb44",
+   "sha256": "fd2a9df8cb44639186ef6b2ca7322ddb2106cd694fc702c38137bc27dc57e9b8",
+   "path": "evidence/L3-04/revdeps_yocr.tsv",
+   "bytes": 454,
+   "description": "DT_NEEDED 反向依赖表（yocr）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1290f578173d",
+   "sha256": "1290f578173da093aa995624d38147768193ecb5152b7e025b2c1fbf0873a67d",
+   "path": "evidence/L3-04/revdeps_ytts.tsv",
+   "bytes": 445,
+   "description": "DT_NEEDED 反向依赖表（ytts）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ca29383578ea",
+   "sha256": "ca29383578ea68f87cd572140e9c8219a6ac66429f82fcac01ba249c91d82398",
+   "path": "evidence/L3-04/rootfs_elf_needed.tsv",
+   "bytes": 129927,
+   "description": "全树 1,068 个 ELF 的 soname 与 DT_NEEDED 全表",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-882ff97d8472",
+   "sha256": "882ff97d8472e89354210ef76113bce5e7f06ef30764088b3e590695b4749bb2",
+   "path": "evidence/L3-04/same_basename_copies.tsv",
+   "bytes": 26,
+   "description": "全树同名引擎库副本表（仅表头=无副本）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-46ae1dd59db3",
+   "sha256": "46ae1dd59db3825023250660f5e5efd207948121953771e23814e4ebb445a6db",
+   "path": "evidence/L3-04/sanitize_meta.py",
+   "bytes": 643,
+   "description": "元数据 sample_key_strings 脱敏脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1557afffdacf",
+   "sha256": "1557afffdacf7840e0c28b7a83467e366720a43132dde7f1534979337cfb30d5",
+   "path": "evidence/L3-04/sanitize_strings.py",
+   "bytes": 742,
+   "description": "字符串摘录脱敏脚本（删除构建机路径等行）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-4ae3f77c4004",
+   "sha256": "4ae3f77c4004efa20e9c54ca7d4854dbe9dfd4f4a56d6c4892fc3bacbdd0658e",
+   "path": "evidence/L3-04/scan_libs.py",
+   "bytes": 4416,
+   "description": "目录盘点脚本：lstat/哈希/SONAME/NEEDED/dynsym 摘要",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-dd90d9efa828",
+   "sha256": "dd90d9efa8285471555172a6260ef2194c240379600119f548835ffc60af9ed6",
+   "path": "evidence/L3-04/strings_model_fuzzy_search.txt",
+   "bytes": 262,
+   "description": "模型/数据关键词字符串摘录（fuzzy_search，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e5bc77b02373",
+   "sha256": "e5bc77b023732c51dc13564e5e0e48bbe2fad8e1d0322d31ebeb7dbbe4efcc90",
+   "path": "evidence/L3-04/strings_model_mini-llm.txt",
+   "bytes": 37303,
+   "description": "模型/数据关键词字符串摘录（mini-llm，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-76a932acb3d3",
+   "sha256": "76a932acb3d3a52fc2120a0d2e9e3708ce49e345d6d6409432d3ad41215957bf",
+   "path": "evidence/L3-04/strings_model_mini-nmt.txt",
+   "bytes": 251,
+   "description": "模型/数据关键词字符串摘录（mini-nmt，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fef0cff7251c",
+   "sha256": "fef0cff7251c70f5289c52f6a36496265a260366df335122b896695a60f2b188",
+   "path": "evidence/L3-04/strings_model_qwen2translate.txt",
+   "bytes": 11791,
+   "description": "模型/数据关键词字符串摘录（qwen2translate，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a11d89834e0d",
+   "sha256": "a11d89834e0dc27ee22ee7483ac138487430b7c8746718b1e00f1d080eabc3ca",
+   "path": "evidence/L3-04/strings_model_vhumanoffline.txt",
+   "bytes": 7564,
+   "description": "模型/数据关键词字符串摘录（vhumanoffline，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-105e76070344",
+   "sha256": "105e76070344b409b5fa6c3f932553035a048ba817763d39091c6d7f3c03a916",
+   "path": "evidence/L3-04/strings_model_yasr2.txt",
+   "bytes": 55348,
+   "description": "模型/数据关键词字符串摘录（yasr2，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9810ba489733",
+   "sha256": "9810ba4897339f20e8516aa470906a0f4a16c0a0a6933ec65ac74d01503cf8dc",
+   "path": "evidence/L3-04/strings_model_yocr.txt",
+   "bytes": 11700,
+   "description": "模型/数据关键词字符串摘录（yocr，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-7d30902ac75e",
+   "sha256": "7d30902ac75e31d343eeecaa7f5974577978ec29e4c5182cd642f7e9d27de26d",
+   "path": "evidence/L3-04/strings_model_ytts.txt",
+   "bytes": 10042,
+   "description": "模型/数据关键词字符串摘录（ytts，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3d6e4f2fd210",
+   "sha256": "3d6e4f2fd21056b0a7893f56d4ca9fe67523445d9a932787db8e0f051b890849",
+   "path": "evidence/L3-04/strings_ver_fuzzy_search.txt",
+   "bytes": 3503,
+   "description": "版本/错误/标识关键词字符串摘录（fuzzy_search，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9df46d7d3f7e",
+   "sha256": "9df46d7d3f7e0bb61dd5f9daf7d23b689beebbec66b8bf1ca84577f48a8de011",
+   "path": "evidence/L3-04/strings_ver_mini-llm.txt",
+   "bytes": 68178,
+   "description": "版本/错误/标识关键词字符串摘录（mini-llm，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b54c9a592f28",
+   "sha256": "b54c9a592f28e34b04c1e595bbec1bc04c4b82b036e1b3909c9630e0ccbbf2fb",
+   "path": "evidence/L3-04/strings_ver_mini-nmt.txt",
+   "bytes": 582,
+   "description": "版本/错误/标识关键词字符串摘录（mini-nmt，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-336cb2e23e8c",
+   "sha256": "336cb2e23e8c260919e51f24ef51d71d945f50a830db1bc8bdf73a3ecbb040f6",
+   "path": "evidence/L3-04/strings_ver_qwen2translate.txt",
+   "bytes": 47145,
+   "description": "版本/错误/标识关键词字符串摘录（qwen2translate，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-17459171c839",
+   "sha256": "17459171c8398aefa6c62380b4eac0dae3afc19139e58c429a7fe315a77234cb",
+   "path": "evidence/L3-04/strings_ver_vhumanoffline.txt",
+   "bytes": 10168,
+   "description": "版本/错误/标识关键词字符串摘录（vhumanoffline，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-98632e5cd10c",
+   "sha256": "98632e5cd10cf88580c326dfc68ea49cb327f30f265b659889111d7cc9647e80",
+   "path": "evidence/L3-04/strings_ver_yasr2.txt",
+   "bytes": 23315,
+   "description": "版本/错误/标识关键词字符串摘录（yasr2，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e11a6240c2ca",
+   "sha256": "e11a6240c2ca7ee900cba601d423bc40d4c611b3acb3971be382cf6fb8208bdf",
+   "path": "evidence/L3-04/strings_ver_yocr.txt",
+   "bytes": 5505,
+   "description": "版本/错误/标识关键词字符串摘录（yocr，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-9300e8f51f9c",
+   "sha256": "9300e8f51f9caa6e71f48e4d34c87905c62df3ca9370e4410ae77d0ab90214be",
+   "path": "evidence/L3-04/strings_ver_ytts.txt",
+   "bytes": 4263,
+   "description": "版本/错误/标识关键词字符串摘录（ytts，已脱敏）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-628fd5cb9c0a",
+   "sha256": "628fd5cb9c0a29adc72a1c90efa2452b98da9d437202f5a5910dcd0961c57ed2",
+   "path": "evidence/L3-04/symbol_users_fuzzy_search.tsv",
+   "bytes": 602,
+   "description": "全树 ELF UND∩导出的符号级消费者表（fuzzy_search）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-8d9d11eef6c7",
+   "sha256": "8d9d11eef6c7ff9f4d4511d8c3a3f39be956b53afbd4cd32ffbf000f2bd019c5",
+   "path": "evidence/L3-04/symbol_users_mini-llm.tsv",
+   "bytes": 370,
+   "description": "全树 ELF UND∩导出的符号级消费者表（mini-llm）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1d2a420c59d0",
+   "sha256": "1d2a420c59d08a19f5e666a904d748f8a3afb42914b06894a3df2c66c82c5b31",
+   "path": "evidence/L3-04/symbol_users_mini-nmt.tsv",
+   "bytes": 464,
+   "description": "全树 ELF UND∩导出的符号级消费者表（mini-nmt）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bf2b4ae72f67",
+   "sha256": "bf2b4ae72f67f60ee5838d382cc734a3b208d13989bffaf85011c982d1c9011a",
+   "path": "evidence/L3-04/symbol_users_qwen2translate.tsv",
+   "bytes": 408,
+   "description": "全树 ELF UND∩导出的符号级消费者表（qwen2translate）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-f269d9f15048",
+   "sha256": "f269d9f150483a7ed196287efe0f87b8fce4e79977a50773b658475872f5f5f3",
+   "path": "evidence/L3-04/symbol_users_scan.py",
+   "bytes": 2430,
+   "description": "全树 ELF UND 符号 ∩ 引擎导出符号扫描脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-16b80d35e6ea",
+   "sha256": "16b80d35e6ea1fe4c643e6af6424a210ca9a2332562eb90f8c2eddd11abd74a1",
+   "path": "evidence/L3-04/symbol_users_summary.json",
+   "bytes": 69233,
+   "description": "8 引擎符号级消费者汇总（含非 NEEDED）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-86aee11a27da",
+   "sha256": "86aee11a27da7722fc65f7584cbf9ee46df58dbb7c4158c7b6af679f66dd9515",
+   "path": "evidence/L3-04/symbol_users_vhumanoffline.tsv",
+   "bytes": 924,
+   "description": "全树 ELF UND∩导出的符号级消费者表（vhumanoffline）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-af5ed3943a7b",
+   "sha256": "af5ed3943a7bf0ececc7046c0af1ceee46741ff6250bb7056106855b39df013f",
+   "path": "evidence/L3-04/symbol_users_yasr2.tsv",
+   "bytes": 47428,
+   "description": "全树 ELF UND∩导出的符号级消费者表（yasr2）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5dc1ef595f60",
+   "sha256": "5dc1ef595f60f8266ebc4819b5c16f56d6317d7cfd767f709919216b815fa387",
+   "path": "evidence/L3-04/symbol_users_yocr.tsv",
+   "bytes": 1079,
+   "description": "全树 ELF UND∩导出的符号级消费者表（yocr）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-105f7318ed62",
+   "sha256": "105f7318ed6286ab0c672fec1373911bd3f07ee5869b35f5c251dfced56bbe74",
+   "path": "evidence/L3-04/symbol_users_ytts.tsv",
+   "bytes": 360,
+   "description": "全树 ELF UND∩导出的符号级消费者表（ytts）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

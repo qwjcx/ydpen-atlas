@@ -1,0 +1,44 @@
+# server rootfs_x read-only loader probe (relative paths only)
+## usr/lib/libfalcon.so: JQuick::__load_custom_jsapis related strings
+  _ZN6JQuick20__load_custom_jsapisEPKc
+  libjsapi_proxy.so
+  "Falcon __load_custom_jsapis"
+  /etc/miniapp/jsapis
+  custom_init_jsapis
+  "custom_init_jsapis before"
+  "custom_init_jsapis after"
+  ERROR:%s:dlsym in custom_init_jsapis
+  PrivateJSApiEntry::init do load jsapis
+  libjsapi_
+  PrivateJSApiEntry::deinit do unload jsapis
+## usr/lib/libfalcon.so: dynsym symbol _ZN6JQuick20__load_custom_jsapisEPKc
+  present: True
+## usr/bin/miniapp: DT_NEEDED
+  libfalcon.so
+  libexpat.so.1
+  libpng16.so.16
+  libjpeg.so.8
+  libqrencode.so.4
+  libz.so.1
+  libquickjs.so
+  libJQuickBase.so
+  libyddal_base_log.so
+  libydhal_logging.so
+  libjsapi_proxy.so
+  libsqlite3.so.0
+  libcpr.so
+  libydhal_devices.so
+  libdrm.so.2
+  libcurl.so.4
+  libgstsdp-1.0.so.0
+  libgstapp-1.0.so.0
+  libgstvideo-1.0.so.0
+  libgstbase-1.0.so.0
+  libgstreamer-1.0.so.0
+  libgobject-2.0.so.0
+  libglib-2.0.so.0
+  libstdc++.so.6
+  libm.so.6
+  libgcc_s.so.1
+  libc.so.6
+## usr/lib/libjsapi_proxy.so exists: True

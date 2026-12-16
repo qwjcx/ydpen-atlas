@@ -1,0 +1,622 @@
+{
+  "bucket": "L6-05",
+  "snapshot": "SNAP-2026-12-15",
+  "source": "只读 SSH: grep -a -o \"{'attrs':.{0,1500}\" <model> 提取 RKNN 明文 attrs JSON；编译器串同源",
+  "compiler": "1.5.1b18+b8dfa714 (compiler version: 1.5.1b18 (3aa716819@2023-07-03T11:20:50))",
+  "caveat": "shape/dtype 为 RKNN 图描述明文 attrs；attr dtype=float32 + quant_tab.qtype=asymmetric_quantized 的含义按 RKNN 工具链惯例推断为 INT8 不对称量化，未经 rknn_query 实测。未执行任何推理，无输入输出样例。",
+  "models": [
+    {
+      "file": "orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt",
+      "cfg_key": "det_model",
+      "role": "检测（cfg 命名 det）",
+      "input": {
+        "name": "img",
+        "shape": [
+          1,
+          3,
+          160,
+          832
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          109.078,
+          118.473,
+          121.231
+        ],
+        "std": [
+          58.395,
+          57.12,
+          57.535
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          160,
+          832,
+          2
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -2.1070826053619385
+          ],
+          "max": [
+            2.498878240585327
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -0.31098416447639465
+          ],
+          "max": [
+            1.1409443616867065
+          ]
+        }
+      },
+      "header_type_hints": "{\"output\":{\"dtype\":\"int8\",\"layout\":\"NCHW\"}}; {\"img\":{\"dtype\":\"int8\",\"layout\":\"NHWC\"}}"
+    },
+    {
+      "file": "orange-formula_det-v9.0.1.0.rknn.encrypt",
+      "cfg_key": "formula_model",
+      "role": "公式检测（cfg formula_model）",
+      "input": {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          96,
+          1280
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          0
+        ],
+        "std": [
+          255,
+          255,
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output0",
+        "shape": [
+          1,
+          5,
+          2520
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "",
+          "qtype": "",
+          "min": [],
+          "max": []
+        },
+        "out": {
+          "dtype": "float16",
+          "qmethod": "",
+          "qtype": "",
+          "min": [],
+          "max": []
+        }
+      }
+    },
+    {
+      "file": "orange-parag-fp16-v6.0.2.2.rknn.encrypt",
+      "cfg_key": "paragraph_model",
+      "role": "段落（cfg paragraph_model；名含 fp16）",
+      "input": {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          160,
+          832
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          0
+        ],
+        "std": [
+          1,
+          1,
+          1
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          2730,
+          6
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "",
+          "qtype": "",
+          "min": [],
+          "max": []
+        },
+        "out": {
+          "dtype": "float16",
+          "qmethod": "",
+          "qtype": "",
+          "min": [],
+          "max": []
+        }
+      }
+    },
+    {
+      "file": "orange-rec-32x1280-v9.0.1.2.rknn.encrypt",
+      "cfg_key": "ocr_model_pro[0]",
+      "role": "识别（pro，宽度档 1280）",
+      "input": {
+        "name": "input",
+        "shape": [
+          1,
+          1,
+          32,
+          1280
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          23377,
+          1,
+          320
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -125.5303726196289
+          ],
+          "max": [
+            186.1743927001953
+          ]
+        }
+      }
+    },
+    {
+      "file": "orange-rec-32x640-v9.0.1.2.rknn.encrypt",
+      "cfg_key": "ocr_model_pro[1]",
+      "role": "识别（pro，宽度档 640）",
+      "input": {
+        "name": "input",
+        "shape": [
+          1,
+          1,
+          32,
+          640
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          23377,
+          1,
+          160
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -111.4687728881836
+          ],
+          "max": [
+            184.8183135986328
+          ]
+        }
+      }
+    },
+    {
+      "file": "orange-rec-32x320-v9.0.1.2.rknn.encrypt",
+      "cfg_key": "ocr_model_pro[2]",
+      "role": "识别（pro，宽度档 320）",
+      "input": {
+        "name": "input",
+        "shape": [
+          1,
+          1,
+          32,
+          320
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          23377,
+          1,
+          80
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -109.98621368408203
+          ],
+          "max": [
+            178.79275512695312
+          ]
+        }
+      }
+    },
+    {
+      "file": "orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt",
+      "cfg_key": "ocr_model_std_lite[0]",
+      "role": "识别（std_lite/flow，宽度档 1600）",
+      "input": {
+        "name": "input",
+        "shape": [
+          1,
+          1,
+          32,
+          1600
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          23247,
+          1,
+          200
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -40.444087982177734
+          ],
+          "max": [
+            52.81390380859375
+          ]
+        }
+      }
+    },
+    {
+      "file": "orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt",
+      "cfg_key": "ocr_model_std_lite[1]",
+      "role": "识别（std_lite/flow，宽度档 640）",
+      "input": {
+        "name": "input",
+        "shape": [
+          1,
+          1,
+          32,
+          640
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          23247,
+          1,
+          80
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -40.444087982177734
+          ],
+          "max": [
+            52.293670654296875
+          ]
+        }
+      }
+    },
+    {
+      "file": "orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt",
+      "cfg_key": "ocr_model_std_lite[2]",
+      "role": "识别（std_lite/flow，宽度档 320）",
+      "input": {
+        "name": "input",
+        "shape": [
+          1,
+          1,
+          32,
+          320
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "output",
+        "shape": [
+          1,
+          23247,
+          1,
+          40
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -36.21504592895508
+          ],
+          "max": [
+            52.296043395996094
+          ]
+        }
+      }
+    },
+    {
+      "file": "orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt",
+      "cfg_key": "torn_line",
+      "role": "断裂行判定（cfg torn_line；单标量输出）",
+      "input": {
+        "name": "net_input",
+        "shape": [
+          1,
+          1,
+          32,
+          640
+        ],
+        "dtype": "float32",
+        "layout": "nchw",
+        "range": [
+          0,
+          1
+        ],
+        "mean": [
+          0
+        ],
+        "std": [
+          255
+        ],
+        "rgb2bgr": false
+      },
+      "output": {
+        "name": "net_output",
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "float32",
+        "layout": "nchw"
+      },
+      "quant": {
+        "in": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            0
+          ],
+          "max": [
+            1
+          ]
+        },
+        "out": {
+          "dtype": "float32",
+          "qmethod": "layer",
+          "qtype": "asymmetric_quantized",
+          "min": [
+            -5.960464477539063e-8
+          ],
+          "max": [
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

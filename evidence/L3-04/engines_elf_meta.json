@@ -1,0 +1,4274 @@
+{
+ "libyocr.so": {
+  "file": "libyocr.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libyocr.so",
+  "size": 9865008,
+  "mode": "0o644",
+  "sha256": "8aa3cac221f04d7ad6315e419ac4241a9dc8b95f0acb3f40761739b862d43786",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 533024,
+  "e_flags": 0,
+  "phnum": 8,
+  "shnum": 28,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": true,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".note.gnu.build-id",
+    "addr": "0x200",
+    "size": 36
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0x228",
+    "size": 13108
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0x3560",
+    "size": 49560
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0xf6f8",
+    "size": 139352
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x31750",
+    "size": 4130
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x32778",
+    "size": 464
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x32948",
+    "size": 277968
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x76718",
+    "size": 28848
+   },
+   {
+    "name": ".init",
+    "addr": "0x7d7c8",
+    "size": 20
+   },
+   {
+    "name": ".plt",
+    "addr": "0x7d7e0",
+    "size": 19008
+   },
+   {
+    "name": ".text",
+    "addr": "0x82220",
+    "size": 8310724
+   },
+   {
+    "name": ".fini",
+    "addr": "0x86f1e4",
+    "size": 16
+   },
+   {
+    "name": ".rodata",
+    "addr": "0x86f200",
+    "size": 45968
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0x87a590",
+    "size": 86828
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0x88f8c0",
+    "size": 671684
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x933884",
+    "size": 49394
+   },
+   {
+    "name": ".tbss",
+    "addr": "0x950000",
+    "size": 2228228
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x950000",
+    "size": 216
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x9500d8",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x9500e0",
+    "size": 144360
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x9734c8",
+    "size": 672
+   },
+   {
+    "name": ".got",
+    "addr": "0x973768",
+    "size": 2776
+   },
+   {
+    "name": ".got.plt",
+    "addr": "0x974fe8",
+    "size": 9784
+   },
+   {
+    "name": ".data",
+    "addr": "0x977620",
+    "size": 2264
+   },
+   {
+    "name": ".bss",
+    "addr": "0x977f00",
+    "size": 1368
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 48
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 258
+   }
+  ],
+  "soname": "libyocr.so",
+  "needed": [
+   "libopencv_core.so.3.4",
+   "libopencv_imgproc.so.3.4",
+   "librknnrt.so",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgomp.so.1",
+   "libgcc_s.so.1",
+   "libpthread.so.0",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": true,
+  "dt_flags": null,
+  "dt_flags_1": null,
+  "bind_now": false,
+  "version_needs": {
+   "libgomp.so.1": [
+    "GOMP_4.0",
+    "OMP_1.0",
+    "GOMP_1.0"
+   ],
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libpthread.so.0": [
+    "GLIBC_2.17"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_4.2.0",
+    "GCC_3.0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.17"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.17"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.20",
+    "CXXABI_1.3.8",
+    "GLIBCXX_3.4.19",
+    "CXXABI_1.3.9",
+    "GLIBCXX_3.4.18",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.14",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.21",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4"
+   ]
+  },
+  "dynsym": {
+   "total": 2062,
+   "named": 2062,
+   "named_defined": 1730,
+   "named_undef": 332,
+   "by_bind": {
+    "STB_GLOBAL": 1056,
+    "STB_WEAK": 954,
+    "STB_LOOS": 52
+   },
+   "by_type": {
+    "STT_FUNC": 1740,
+    "STT_OBJECT": 310,
+    "STT_NOTYPE": 10,
+    "STT_TLS": 2
+   },
+   "defined_by_bind": {
+    "STB_WEAK": 949,
+    "STB_GLOBAL": 729,
+    "STB_LOOS": 52
+   },
+   "defined_by_type": {
+    "STT_FUNC": 1464,
+    "STT_OBJECT": 257,
+    "STT_NOTYPE": 7,
+    "STT_TLS": 2
+   },
+   "defined_cpp_mangled": 1279,
+   "defined_c_like": 451
+  },
+  "group_count": 300,
+  "top_groups": [
+   [
+    "sgemm",
+    413
+   ],
+   [
+    "std::__detail",
+    173
+   ],
+   [
+    "cvflann::anyimpl",
+    117
+   ],
+   [
+    "dictpen::inference",
+    70
+   ],
+   [
+    "(other)",
+    65
+   ],
+   [
+    "nlohmann::detail",
+    40
+   ],
+   [
+    "std::__cxx11",
+    36
+   ],
+   [
+    "std::vector<std",
+    35
+   ],
+   [
+    "typeinfo for std::__detail",
+    32
+   ],
+   [
+    "std::_Function_base",
+    32
+   ],
+   [
+    "std::_Function_handler<bool ",
+    32
+   ],
+   [
+    "typeinfo name for std::__detail",
+    32
+   ]
+  ],
+  "api_count_matched": 236,
+  "key_api": [
+   {
+    "addr": "0x7d7c8",
+    "name": "_init",
+    "demangled": "_init",
+    "type": "STT_FUNC",
+    "size": 0
+   },
+   {
+    "addr": "0x977ef8",
+    "name": "__bss_start",
+    "demangled": "__bss_start",
+    "type": "STT_NOTYPE",
+    "size": 0
+   },
+   {
+    "addr": "0x977ef8",
+    "name": "__bss_start__",
+    "demangled": "__bss_start__",
+    "type": "STT_NOTYPE",
+    "size": 0
+   },
+   {
+    "addr": "0xbace0",
+    "name": "_ZN4YOCR7releaseEv",
+    "demangled": "YOCR::release()",
+    "type": "STT_FUNC",
+    "size": 296
+   },
+   {
+    "addr": "0xd7428",
+    "name": "_Z9init_langB5cxx11i",
+    "demangled": "init_lang[abi:cxx11](int)",
+    "type": "STT_FUNC",
+    "size": 460
+   },
+   {
+    "addr": "0x977fe1",
+    "name": "CaffeParaIsFromAssets",
+    "demangled": "CaffeParaIsFromAssets",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0xb0cc8",
+    "name": "_ZN12RecognizeCnnD0Ev",
+    "demangled": "RecognizeCnn::~RecognizeCnn()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xb0b80",
+    "name": "_ZN12RecognizeCnnD1Ev",
+    "demangled": "RecognizeCnn::~RecognizeCnn()",
+    "type": "STT_FUNC",
+    "size": 324
+   },
+   {
+    "addr": "0xb0b80",
+    "name": "_ZN12RecognizeCnnD2Ev",
+    "demangled": "RecognizeCnn::~RecognizeCnn()",
+    "type": "STT_FUNC",
+    "size": 324
+   },
+   {
+    "addr": "0xaa4c8",
+    "name": "_ZN12RecognizeSkqD0Ev",
+    "demangled": "RecognizeSkq::~RecognizeSkq()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xaa368",
+    "name": "_ZN12RecognizeSkqD1Ev",
+    "demangled": "RecognizeSkq::~RecognizeSkq()",
+    "type": "STT_FUNC",
+    "size": 348
+   },
+   {
+    "addr": "0xaa368",
+    "name": "_ZN12RecognizeSkqD2Ev",
+    "demangled": "RecognizeSkq::~RecognizeSkq()",
+    "type": "STT_FUNC",
+    "size": 348
+   },
+   {
+    "addr": "0x7bbc50",
+    "name": "blas_arm_get_cpu_type",
+    "demangled": "blas_arm_get_cpu_type",
+    "type": "STT_FUNC",
+    "size": 2564
+   },
+   {
+    "addr": "0xb2658",
+    "name": "_ZN13Recognize2xfcD0Ev",
+    "demangled": "Recognize2xfc::~Recognize2xfc()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xb2510",
+    "name": "_ZN13Recognize2xfcD1Ev",
+    "demangled": "Recognize2xfc::~Recognize2xfc()",
+    "type": "STT_FUNC",
+    "size": 324
+   },
+   {
+    "addr": "0xb2510",
+    "name": "_ZN13Recognize2xfcD2Ev",
+    "demangled": "Recognize2xfc::~Recognize2xfc()",
+    "type": "STT_FUNC",
+    "size": 324
+   },
+   {
+    "addr": "0xb44d0",
+    "name": "_ZN13RecognizeNcnnD0Ev",
+    "demangled": "RecognizeNcnn::~RecognizeNcnn()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xb4300",
+    "name": "_ZN13RecognizeNcnnD1Ev",
+    "demangled": "RecognizeNcnn::~RecognizeNcnn()",
+    "type": "STT_FUNC",
+    "size": 460
+   },
+   {
+    "addr": "0xb4300",
+    "name": "_ZN13RecognizeNcnnD2Ev",
+    "demangled": "RecognizeNcnn::~RecognizeNcnn()",
+    "type": "STT_FUNC",
+    "size": 460
+   },
+   {
+    "addr": "0xad9c0",
+    "name": "_ZN13RecognizeSkq2D0Ev",
+    "demangled": "RecognizeSkq2::~RecognizeSkq2()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xad878",
+    "name": "_ZN13RecognizeSkq2D1Ev",
+    "demangled": "RecognizeSkq2::~RecognizeSkq2()",
+    "type": "STT_FUNC",
+    "size": 324
+   },
+   {
+    "addr": "0xad878",
+    "name": "_ZN13RecognizeSkq2D2Ev",
+    "demangled": "RecognizeSkq2::~RecognizeSkq2()",
+    "type": "STT_FUNC",
+    "size": 324
+   },
+   {
+    "addr": "0xbae08",
+    "name": "_ZN4YOCR10get_scoresEv",
+    "demangled": "YOCR::get_scores()",
+    "type": "STT_FUNC",
+    "size": 204
+   },
+   {
+    "addr": "0xa7ae8",
+    "name": "_ZN15RecognizeCommonD0Ev",
+    "demangled": "RecognizeCommon::~RecognizeCommon()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xa7978",
+    "name": "_ZN15RecognizeCommonD1Ev",
+    "demangled": "RecognizeCommon::~RecognizeCommon()",
+    "type": "STT_FUNC",
+    "size": 364
+   },
+   {
+    "addr": "0xa7978",
+    "name": "_ZN15RecognizeCommonD2Ev",
+    "demangled": "RecognizeCommon::~RecognizeCommon()",
+    "type": "STT_FUNC",
+    "size": 364
+   },
+   {
+    "addr": "0xba630",
+    "name": "_ZN4YOCR12setThreadNumEi",
+    "demangled": "YOCR::setThreadNum(int)",
+    "type": "STT_FUNC",
+    "size": 480
+   },
+   {
+    "addr": "0xba810",
+    "name": "_ZN4YOCR13release_recogEv",
+    "demangled": "YOCR::release_recog()",
+    "type": "STT_FUNC",
+    "size": 1140
+   },
+   {
+    "addr": "0x7bc658",
+    "name": "blas_arm_get_fp16_support",
+    "demangled": "blas_arm_get_fp16_support",
+    "type": "STT_FUNC",
+    "size": 108
+   },
+   {
+    "addr": "0xb0738",
+    "name": "_ZN12RecognizeCnnC1EPKcS1_",
+    "demangled": "RecognizeCnn::RecognizeCnn(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1092
+   },
+   {
+    "addr": "0xb0738",
+    "name": "_ZN12RecognizeCnnC2EPKcS1_",
+    "demangled": "RecognizeCnn::RecognizeCnn(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1092
+   },
+   {
+    "addr": "0xab120",
+    "name": "_ZN12RecognizeSkqC1EPKcS1_",
+    "demangled": "RecognizeSkq::RecognizeSkq(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 852
+   },
+   {
+    "addr": "0xab120",
+    "name": "_ZN12RecognizeSkqC2EPKcS1_",
+    "demangled": "RecognizeSkq::RecognizeSkq(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 852
+   },
+   {
+    "addr": "0xa8750",
+    "name": "_ZN17RecognizeZeroCopyD0Ev",
+    "demangled": "RecognizeZeroCopy::~RecognizeZeroCopy()",
+    "type": "STT_FUNC",
+    "size": 76
+   },
+   {
+    "addr": "0xa85e0",
+    "name": "_ZN17RecognizeZeroCopyD1Ev",
+    "demangled": "RecognizeZeroCopy::~RecognizeZeroCopy()",
+    "type": "STT_FUNC",
+    "size": 364
+   },
+   {
+    "addr": "0xa85e0",
+    "name": "_ZN17RecognizeZeroCopyD2Ev",
+    "demangled": "RecognizeZeroCopy::~RecognizeZeroCopy()",
+    "type": "STT_FUNC",
+    "size": 364
+   },
+   {
+    "addr": "0xbac88",
+    "name": "_ZN4YOCR14release_detectEv",
+    "demangled": "YOCR::release_detect()",
+    "type": "STT_FUNC",
+    "size": 84
+   },
+   {
+    "addr": "0x7bc6c8",
+    "name": "blas_arm_get_i8i32_support",
+    "demangled": "blas_arm_get_i8i32_support",
+    "type": "STT_FUNC",
+    "size": 320
+   },
+   {
+    "addr": "0xd6cc8",
+    "name": "_Z13get_time_cost7timevalS_",
+    "demangled": "get_time_cost(timeval, timeval)",
+    "type": "STT_FUNC",
+    "size": 100
+   },
+   {
+    "addr": "0xd8cf0",
+    "name": "_Z6decodeRSt6vectorIiSaIiEE",
+    "demangled": "decode(std::vector<int, std::allocator<int> >&)",
+    "type": "STT_FUNC",
+    "size": 508
+   },
+   {
+    "addr": "0xb1ff0",
+    "name": "_ZN13Recognize2xfcC1EPKcS1_",
+    "demangled": "Recognize2xfc::Recognize2xfc(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1312
+   },
+   {
+    "addr": "0xb1ff0",
+    "name": "_ZN13Recognize2xfcC2EPKcS1_",
+    "demangled": "Recognize2xfc::Recognize2xfc(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1312
+   },
+   {
+    "addr": "0xb3ab8",
+    "name": "_ZN13RecognizeNcnnC1EPKcS1_",
+    "demangled": "RecognizeNcnn::RecognizeNcnn(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 2120
+   },
+   {
+    "addr": "0xb3ab8",
+    "name": "_ZN13RecognizeNcnnC2EPKcS1_",
+    "demangled": "RecognizeNcnn::RecognizeNcnn(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 2120
+   },
+   {
+    "addr": "0xae4f8",
+    "name": "_ZN13RecognizeSkq2C1EPKcS1_",
+    "demangled": "RecognizeSkq2::RecognizeSkq2(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1188
+   },
+   {
+    "addr": "0xae4f8",
+    "name": "_ZN13RecognizeSkq2C2EPKcS1_",
+    "demangled": "RecognizeSkq2::RecognizeSkq2(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1188
+   },
+   {
+    "addr": "0xa7388",
+    "name": "_ZN15RecognizeCommonC1EPKcS1_",
+    "demangled": "RecognizeCommon::RecognizeCommon(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1520
+   },
+   {
+    "addr": "0xa7388",
+    "name": "_ZN15RecognizeCommonC2EPKcS1_",
+    "demangled": "RecognizeCommon::RecognizeCommon(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1520
+   },
+   {
+    "addr": "0xab478",
+    "name": "_ZN12RecognizeSkqC1ERKS_PKcS3_",
+    "demangled": "RecognizeSkq::RecognizeSkq(RecognizeSkq const&, char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 792
+   },
+   {
+    "addr": "0xab478",
+    "name": "_ZN12RecognizeSkqC2ERKS_PKcS3_",
+    "demangled": "RecognizeSkq::RecognizeSkq(RecognizeSkq const&, char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 792
+   },
+   {
+    "addr": "0xbeca0",
+    "name": "_ZN4YOCR18set_interrupt_flagEb",
+    "demangled": "YOCR::set_interrupt_flag(bool)",
+    "type": "STT_FUNC",
+    "size": 100
+   },
+   {
+    "addr": "0xa7bc8",
+    "name": "_ZN9Recognize13getOutputAddrEv",
+    "demangled": "Recognize::getOutputAddr()",
+    "type": "STT_FUNC",
+    "size": 36
+   },
+   {
+    "addr": "0xa7ba0",
+    "name": "_ZN9Recognize13setOutputAddrEm",
+    "demangled": "Recognize::setOutputAddr(unsigned long)",
+    "type": "STT_FUNC",
+    "size": 36
+   },
+   {
+    "addr": "0xaa298",
+    "name": "_ZNK12RecognizeSkq9getScoresEv",
+    "demangled": "RecognizeSkq::getScores() const",
+    "type": "STT_FUNC",
+    "size": 204
+   },
+   {
+    "addr": "0xa1698",
+    "name": "_Z17load_encrypt_fileB5cxx11PKc",
+    "demangled": "load_encrypt_file[abi:cxx11](char const*)",
+    "type": "STT_FUNC",
+    "size": 10344
+   },
+   {
+    "addr": "0x866048",
+    "name": "_Z17load_the_npy_fileP8_IO_FILE",
+    "demangled": "load_the_npy_file(_IO_FILE*)",
+    "type": "STT_FUNC",
+    "size": 304
+   },
+   {
+    "addr": "0xb59a0",
+    "name": "_Z26yocr_get_running_interruptv",
+    "demangled": "yocr_get_running_interrupt()",
+    "type": "STT_FUNC",
+    "size": 188
+   },
+   {
+    "addr": "0xb4ef8",
+    "name": "_Z26yocr_release_dictpen_modelv",
+    "demangled": "yocr_release_dictpen_model()",
+    "type": "STT_FUNC",
+    "size": 224
+   },
+   {
+    "addr": "0xb58a0",
+    "name": "_Z26yocr_set_running_interruptb",
+    "demangled": "yocr_set_running_interrupt(bool)",
+    "type": "STT_FUNC",
+    "size": 252
+   },
+   {
+    "addr": "0xa9288",
+    "name": "_ZN17RecognizeZeroCopyC1EPKcS1_",
+    "demangled": "RecognizeZeroCopy::RecognizeZeroCopy(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1640
+   },
+   {
+    "addr": "0xa9288",
+    "name": "_ZN17RecognizeZeroCopyC2EPKcS1_",
+    "demangled": "RecognizeZeroCopy::RecognizeZeroCopy(char const*, char const*)",
+    "type": "STT_FUNC",
+    "size": 1640
+   },
+   {
+    "addr": "0xc1068",
+    "name": "_ZN4YOCR17load_CaffePara_FCEiii",
+    "demangled": "YOCR::load_CaffePara_FC(int, int, int)",
+    "type": "STT_FUNC",
+    "size": 628
+   },
+   {
+    "addr": "0xc12e0",
+    "name": "_ZN4YOCR19load_CaffePara_LSTMEi",
+    "demangled": "YOCR::load_CaffePara_LSTM(int)",
+    "type": "STT_FUNC",
+    "size": 1260
+   },
+   {
+    "addr": "0x86b9a8",
+    "name": "_ZN7dictpen9inference5ShapeC1Ev",
+    "demangled": "dictpen::inference::Shape::Shape()",
+    "type": "STT_FUNC",
+    "size": 116
+   },
+   {
+    "addr": "0x86b9a8",
+    "name": "_ZN7dictpen9inference5ShapeC2Ev",
+    "demangled": "dictpen::inference::Shape::Shape()",
+    "type": "STT_FUNC",
+    "size": 116
+   },
+   {
+    "addr": "0x869e68",
+    "name": "_ZN7dictpen9inference7sigmoidEf",
+    "demangled": "dictpen::inference::sigmoid(float)",
+    "type": "STT_FUNC",
+    "size": 84
+   },
+   {
+    "addr": "0xb4678",
+    "name": "_ZNK13RecognizeNcnn9getScoresEv",
+    "demangled": "RecognizeNcnn::getScores() const",
+    "type": "STT_FUNC",
+    "size": 56
+   },
+   {
+    "addr": "0xaf448",
+    "name": "_ZNK13RecognizeSkq29getScoresEv",
+    "demangled": "RecognizeSkq2::getScores() const",
+    "type": "STT_FUNC",
+    "size": 56
+   },
+   {
+    "addr": "0xbed08",
+    "name": "_ZNK4YOCR18get_interrupt_flagEv",
+    "demangled": "YOCR::get_interrupt_flag() const",
+    "type": "STT_FUNC",
+    "size": 60
+   },
+   {
+    "addr": "0xbec38",
+    "name": "_ZN4YOCR20reset_interrupt_flagEv",
+    "demangled": "YOCR::reset_interrupt_flag()",
+    "type": "STT_FUNC",
+    "size": 100
+   },
+   {
+    "addr": "0xafac8",
+    "name": "_ZNK12RecognizeCnn11doInferenceEv",
+    "demangled": "RecognizeCnn::doInference() const",
+    "type": "STT_FUNC",
+    "size": 124
+   },
+   {
+    "addr": "0xa9d00",
+    "name": "_ZNK12RecognizeSkq11doInferenceEv",
+    "demangled": "RecognizeSkq::doInference() const",
+    "type": "STT_FUNC",
+    "size": 124
+   },
+   {
+    "addr": "0x866b20",
+    "name": "_Z18load_the_npz_arrayP8_IO_FILEjj",
+    "demangled": "load_the_npz_array(_IO_FILE*, unsigned int, unsigned int)",
+    "type": "STT_FUNC",
+    "size": 556
+   },
+   {
+    "addr": "0xb1430",
+    "name": "_ZNK13Recognize2xfc11doInferenceEv",
+    "demangled": "Recognize2xfc::doInference() const",
+    "type": "STT_FUNC",
+    "size": 124
+   },
+   {
+    "addr": "0xb4520",
+    "name": "_ZNK13RecognizeNcnn11doInferenceEv",
+    "demangled": "RecognizeNcnn::doInference() const",
+    "type": "STT_FUNC",
+    "size": 180
+   },
+   {
+    "addr": "0xad6f8",
+    "name": "_ZNK13RecognizeSkq211doInferenceEv",
+    "demangled": "RecognizeSkq2::doInference() const",
+    "type": "STT_FUNC",
+    "size": 124
+   },
+   {
+    "addr": "0x86b730",
+    "name": "_ZNK7dictpen9inference5Shape3endEv",
+    "demangled": "dictpen::inference::Shape::end() const",
+    "type": "STT_FUNC",
+    "size": 60
+   },
+   {
+    "addr": "0x86b968",
+    "name": "_ZN7dictpen9inference5Shape5clearEv",
+    "demangled": "dictpen::inference::Shape::clear()",
+    "type": "STT_FUNC",
+    "size": 64
+   },
+   {
+    "addr": "0x86aac0",
+    "name": "_ZN7dictpen9inference6add_v0EPfPKfi",
+    "demangled": "dictpen::inference::add_v0(float*, float const*, int)",
+    "type": "STT_FUNC",
+    "size": 484
+   },
+   {
+    "addr": "0xa4660",
+    "name": "_ZN9Recognize16loadAlphaBetCharEPKc",
+    "demangled": "Recognize::loadAlphaBetChar(char const*)",
+    "type": "STT_FUNC",
+    "size": 2380
+   }
+  ],
+  "strings": {
+   "ascii_runs": 26670,
+   "utf8_runs": 12991,
+   "unique_clean": 4462,
+   "model_kw": 216,
+   "ver_kw": 127
+  },
+  "sample_key_strings": [
+   ".gnu.version",
+   ".gnu.version_r",
+   ".note.gnu.build-id",
+   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/youdao",
+   "[OCR ERROR] Current version unsupport dynamic models.",
+   "[yocr_ncnn]: Load patch failed with patch path %s",
+   "[yocr_ncnn]: Load patch successful.",
+   "[yocr_ncnn]: Patch with start %d, middle %d",
+   "[yocr_ncnn]: detect already inited",
+   "[yocr_ncnn]: early stop",
+   "[yocr_ncnn]: featureEx empty image",
+   "[yocr_ncnn]: featureEx empty model",
+   "[yocr_ncnn]: featureEx_formula empty image",
+   "[yocr_ncnn]: featureEx_formula empty model",
+   "[yocr_ncnn]: formula mode"
+  ]
+ },
+ "libytts.so": {
+  "file": "libytts.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libytts.so",
+  "size": 8328928,
+  "mode": "0o644",
+  "sha256": "1e758e85b05f217901eb2bdf35eda1bc52fd66310f3695500ea9bb827f199c30",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 346064,
+  "e_flags": 0,
+  "phnum": 7,
+  "shnum": 27,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": false,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": "0x1c8",
+    "size": 2932
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0xd40",
+    "size": 76
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0xd90",
+    "size": 11232
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0x3970",
+    "size": 16947
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x7ba4",
+    "size": 936
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x7f50",
+    "size": 448
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x8110",
+    "size": 297216
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x50a10",
+    "size": 9456
+   },
+   {
+    "name": ".init",
+    "addr": "0x52f00",
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": "0x52f20",
+    "size": 6320
+   },
+   {
+    "name": ".text",
+    "addr": "0x547d0",
+    "size": 5340368
+   },
+   {
+    "name": ".fini",
+    "addr": "0x56c4a0",
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": "0x56c4c0",
+    "size": 1847105
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0x72f404",
+    "size": 62276
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0x73e748",
+    "size": 426400
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x7a68e8",
+    "size": 191123
+   },
+   {
+    "name": ".tbss",
+    "addr": "0x7e5960",
+    "size": 256
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x7e5960",
+    "size": 984
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x7e5d38",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x7e5d40",
+    "size": 85304
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x7faa78",
+    "size": 672
+   },
+   {
+    "name": ".got",
+    "addr": "0x7fad18",
+    "size": 13024
+   },
+   {
+    "name": ".data",
+    "addr": "0x7fe000",
+    "size": 11836
+   },
+   {
+    "name": ".bss",
+    "addr": "0x800e40",
+    "size": 41968
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 247
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 230
+   }
+  ],
+  "soname": "libytts.so",
+  "needed": [
+   "librknnrt.so",
+   "libcurl.so.4",
+   "libssl.so.1.1",
+   "libcrypto.so.1.1",
+   "libpcre32.so.0",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": true,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "bind_now": true,
+  "version_needs": {
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.27",
+    "GLIBC_2.17",
+    "GLIBC_2.29"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.14",
+    "CXXABI_1.3.8",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.29",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.26",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.18",
+    "CXXABI_1.3.9",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4",
+    "GLIBCXX_3.4.21"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.32",
+    "GLIBC_2.34",
+    "GLIBC_2.33",
+    "GLIBC_2.17"
+   ]
+  },
+  "dynsym": {
+   "total": 465,
+   "named": 465,
+   "named_defined": 10,
+   "named_undef": 455,
+   "by_bind": {
+    "STB_GLOBAL": 460,
+    "STB_WEAK": 5
+   },
+   "by_type": {
+    "STT_FUNC": 414,
+    "STT_NOTYPE": 3,
+    "STT_OBJECT": 48
+   },
+   "defined_by_bind": {
+    "STB_GLOBAL": 10
+   },
+   "defined_by_type": {
+    "STT_FUNC": 10
+   },
+   "defined_cpp_mangled": 10,
+   "defined_c_like": 0
+  },
+  "group_count": 5,
+  "top_groups": [
+   [
+    "(other)",
+    6
+   ],
+   [
+    "push_text",
+    1
+   ],
+   [
+    "tts_init",
+    1
+   ],
+   [
+    "tts_preInit",
+    1
+   ],
+   [
+    "wavfile_open",
+    1
+   ]
+  ],
+  "api_count_matched": 5,
+  "key_api": [
+   {
+    "addr": "0x197010",
+    "name": "_Z10synth_stopv",
+    "demangled": "synth_stop()",
+    "type": "STT_FUNC",
+    "size": 168
+   },
+   {
+    "addr": "0x196ff0",
+    "name": "_Z11tts_releasev",
+    "demangled": "tts_release()",
+    "type": "STT_FUNC",
+    "size": 24
+   },
+   {
+    "addr": "0x19c770",
+    "name": "_Z12tts_get_wavePsif",
+    "demangled": "tts_get_wave(short*, int, float)",
+    "type": "STT_FUNC",
+    "size": 2000
+   },
+   {
+    "addr": "0x1970c0",
+    "name": "_Z19tts_release_backendv",
+    "demangled": "tts_release_backend()",
+    "type": "STT_FUNC",
+    "size": 164
+   },
+   {
+    "addr": "0x198270",
+    "name": "_Z13wavfile_closeP8_IO_FILE",
+    "demangled": "wavfile_close(_IO_FILE*)",
+    "type": "STT_FUNC",
+    "size": 184
+   }
+  ],
+  "strings": {
+   "ascii_runs": 8512,
+   "utf8_runs": 6153,
+   "unique_clean": 4450,
+   "model_kw": 192,
+   "ver_kw": 79
+  },
+  "sample_key_strings": [
+   "    Copyright (c) Olli Parviainen",
+   "    LICENSE:",
+   "    Lesser General Public License for more details.",
+   "    License along with this library; if not, write to the Free Software",
+   "    License version 2.1 as published by the Free Software Foundation.",
+   "  -license : Display the program license text (LGPL)",
+   " FST version: ",
+   " inflate 1.2.13 Copyright 1995-2022 Mark Adler ",
+   "\" version: \"",
+   ", version: ",
+   ".gnu.version",
+   ".gnu.version_r",
+   "/oem/YoudaoDictPen/output/libs/cacert.pem",
+   "/oem/YoudaoDictPen/output/localdict/tts.bin"
+  ]
+ },
+ "libyasr2.so": {
+  "file": "libyasr2.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libyasr2.so",
+  "size": 17578016,
+  "mode": "0o644",
+  "sha256": "1ea0f5db6023d323b8d8ac9352f37e53ef4575f88623a58a386746fd211b0f27",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 0,
+  "e_flags": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": false,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": "0x190",
+    "size": 88932
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0x15cf8",
+    "size": 102892
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0x2eee8",
+    "size": 336528
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0x81178",
+    "size": 908832
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x15ef98",
+    "size": 28044
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x165d28",
+    "size": 624
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x165f98",
+    "size": 912456
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x244be0",
+    "size": 155112
+   },
+   {
+    "name": ".init",
+    "addr": "0x26a9c8",
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": "0x26a9e0",
+    "size": 103440
+   },
+   {
+    "name": ".text",
+    "addr": "0x283df0",
+    "size": 11459088
+   },
+   {
+    "name": ".fini",
+    "addr": "0xd71800",
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": "0xd71820",
+    "size": 779687
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0xe2fdc8",
+    "size": 245116
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0xe6bb48",
+    "size": 1513760
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0xfdd468",
+    "size": 155270
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x1014088",
+    "size": 848
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x10143d8",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x10143e0",
+    "size": 558176
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x109c840",
+    "size": 608
+   },
+   {
+    "name": ".got",
+    "addr": "0x109caa0",
+    "size": 62816
+   },
+   {
+    "name": ".data",
+    "addr": "0x10ac000",
+    "size": 159848
+   },
+   {
+    "name": ".bss",
+    "addr": "0x10d3070",
+    "size": 86456
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 86
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 224
+   }
+  ],
+  "soname": "libyasr2.so",
+  "needed": [
+   "libgomp.so.1",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "bind_now": true,
+  "version_needs": {
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libgomp.so.1": [
+    "GOMP_4.0",
+    "OMP_1.0"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.27",
+    "GLIBC_2.17",
+    "GLIBC_2.29"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_4.5.0",
+    "GCC_3.0"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.14",
+    "CXXABI_1.3.8",
+    "GLIBCXX_3.4.17",
+    "GLIBCXX_3.4.19",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.29",
+    "GLIBCXX_3.4.23",
+    "GLIBCXX_3.4.22",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.26",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.18",
+    "CXXABI_1.3.9",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.20",
+    "CXXABI_1.3.2",
+    "GLIBCXX_3.4.21",
+    "GLIBCXX_3.4"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.25",
+    "GLIBC_2.34",
+    "GLIBC_2.32",
+    "GLIBC_2.28",
+    "GLIBC_2.33",
+    "GLIBC_2.17"
+   ]
+  },
+  "dynsym": {
+   "total": 14019,
+   "named": 14019,
+   "named_defined": 13414,
+   "named_undef": 605,
+   "by_bind": {
+    "STB_GLOBAL": 8771,
+    "STB_WEAK": 5101,
+    "STB_LOOS": 147
+   },
+   "by_type": {
+    "STT_FUNC": 11882,
+    "STT_OBJECT": 2134,
+    "STT_NOTYPE": 3
+   },
+   "defined_by_bind": {
+    "STB_GLOBAL": 8172,
+    "STB_WEAK": 5095,
+    "STB_LOOS": 147
+   },
+   "defined_by_type": {
+    "STT_FUNC": 11332,
+    "STT_OBJECT": 2082
+   },
+   "defined_cpp_mangled": 5955,
+   "defined_c_like": 7459
+  },
+  "group_count": 1051,
+  "top_groups": [
+   [
+    "ossl",
+    1614
+   ],
+   [
+    "EVP",
+    852
+   ],
+   [
+    "X509",
+    562
+   ],
+   [
+    "(other)",
+    545
+   ],
+   [
+    "SSL",
+    459
+   ],
+   [
+    "lm::ngram",
+    336
+   ],
+   [
+    "boost::asio",
+    334
+   ],
+   [
+    "OSSL",
+    300
+   ],
+   [
+    "std::_Sp_counted_ptr_inplace<fst",
+    282
+   ],
+   [
+    "std::_Sp_counted_ptr<fst",
+    282
+   ],
+   [
+    "ASN1",
+    218
+   ],
+   [
+    "i2d",
+    188
+   ]
+  ],
+  "api_count_matched": 4016,
+  "key_api": [
+   {
+    "addr": "0xb31840",
+    "name": "bn_init",
+    "demangled": "bn_init",
+    "type": "STT_FUNC",
+    "size": 28
+   },
+   {
+    "addr": "0xb2a400",
+    "name": "BIO_gets",
+    "demangled": "BIO_gets",
+    "type": "STT_FUNC",
+    "size": 680
+   },
+   {
+    "addr": "0xb41d50",
+    "name": "DSO_load",
+    "demangled": "DSO_load",
+    "type": "STT_FUNC",
+    "size": 560
+   },
+   {
+    "addr": "0xc9b380",
+    "name": "MD4_Init",
+    "demangled": "MD4_Init",
+    "type": "STT_FUNC",
+    "size": 44
+   },
+   {
+    "addr": "0xc9bb90",
+    "name": "MD5_Init",
+    "demangled": "MD5_Init",
+    "type": "STT_FUNC",
+    "size": 44
+   },
+   {
+    "addr": "0xc5b060",
+    "name": "CMAC_Init",
+    "demangled": "CMAC_Init",
+    "type": "STT_FUNC",
+    "size": 656
+   },
+   {
+    "addr": "0xc5cc20",
+    "name": "CONF_load",
+    "demangled": "CONF_load",
+    "type": "STT_FUNC",
+    "size": 156
+   },
+   {
+    "addr": "0xb3e5f0",
+    "name": "DH_get0_g",
+    "demangled": "DH_get0_g",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb3e5d0",
+    "name": "DH_get0_p",
+    "demangled": "DH_get0_p",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb3e5e0",
+    "name": "DH_get0_q",
+    "demangled": "DH_get0_q",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb836d0",
+    "name": "HMAC_Init",
+    "demangled": "HMAC_Init",
+    "type": "STT_FUNC",
+    "size": 96
+   },
+   {
+    "addr": "0xc9cc60",
+    "name": "MDC2_Init",
+    "demangled": "MDC2_Init",
+    "type": "STT_FUNC",
+    "size": 40
+   },
+   {
+    "addr": "0xbb1ff0",
+    "name": "SHA1_Init",
+    "demangled": "SHA1_Init",
+    "type": "STT_FUNC",
+    "size": 56
+   },
+   {
+    "addr": "0xc43820",
+    "name": "UTF8_getc",
+    "demangled": "UTF8_getc",
+    "type": "STT_FUNC",
+    "size": 376
+   },
+   {
+    "addr": "0xcd5970",
+    "name": "BF_set_key",
+    "demangled": "BF_set_key",
+    "type": "STT_FUNC",
+    "size": 308
+   },
+   {
+    "addr": "0xb2e300",
+    "name": "BIO_accept",
+    "demangled": "BIO_accept",
+    "type": "STT_FUNC",
+    "size": 504
+   },
+   {
+    "addr": "0xc4fdc0",
+    "name": "BN_CTX_get",
+    "demangled": "BN_CTX_get",
+    "type": "STT_FUNC",
+    "size": 500
+   },
+   {
+    "addr": "0xb327a0",
+    "name": "BN_set_bit",
+    "demangled": "BN_set_bit",
+    "type": "STT_FUNC",
+    "size": 196
+   },
+   {
+    "addr": "0xb3d8f0",
+    "name": "DH_OpenSSL",
+    "demangled": "DH_OpenSSL",
+    "type": "STT_FUNC",
+    "size": 12
+   },
+   {
+    "addr": "0xb3d3d0",
+    "name": "DH_get_nid",
+    "demangled": "DH_get_nid",
+    "type": "STT_FUNC",
+    "size": 20
+   },
+   {
+    "addr": "0xb40240",
+    "name": "DSA_get0_g",
+    "demangled": "DSA_get0_g",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb40220",
+    "name": "DSA_get0_p",
+    "demangled": "DSA_get0_p",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb40230",
+    "name": "DSA_get0_q",
+    "demangled": "DSA_get0_q",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xc5cad0",
+    "name": "NCONF_load",
+    "demangled": "NCONF_load",
+    "type": "STT_FUNC",
+    "size": 88
+   },
+   {
+    "addr": "0xb96a60",
+    "name": "OBJ_create",
+    "demangled": "OBJ_create",
+    "type": "STT_FUNC",
+    "size": 280
+   },
+   {
+    "addr": "0xba79e0",
+    "name": "RSA_get0_d",
+    "demangled": "RSA_get0_d",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xba79d0",
+    "name": "RSA_get0_e",
+    "demangled": "RSA_get0_e",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xba79c0",
+    "name": "RSA_get0_n",
+    "demangled": "RSA_get0_n",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xba79f0",
+    "name": "RSA_get0_p",
+    "demangled": "RSA_get0_p",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xba7a00",
+    "name": "RSA_get0_q",
+    "demangled": "RSA_get0_q",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xadcef0",
+    "name": "SSL_accept",
+    "demangled": "SSL_accept",
+    "type": "STT_FUNC",
+    "size": 60
+   },
+   {
+    "addr": "0xad8a80",
+    "name": "SSL_get_fd",
+    "demangled": "SSL_get_fd",
+    "type": "STT_FUNC",
+    "size": 4
+   },
+   {
+    "addr": "0xad8b00",
+    "name": "SSL_set_fd",
+    "demangled": "SSL_set_fd",
+    "type": "STT_FUNC",
+    "size": 164
+   },
+   {
+    "addr": "0xbc0020",
+    "name": "UI_OpenSSL",
+    "demangled": "UI_OpenSSL",
+    "type": "STT_FUNC",
+    "size": 12
+   },
+   {
+    "addr": "0xbbedc0",
+    "name": "UI_process",
+    "demangled": "UI_process",
+    "type": "STT_FUNC",
+    "size": 504
+   },
+   {
+    "addr": "0xb26610",
+    "name": "async_init",
+    "demangled": "async_init",
+    "type": "STT_FUNC",
+    "size": 108
+   },
+   {
+    "addr": "0xc53d90",
+    "name": "bn_get_top",
+    "demangled": "bn_get_top",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb319b0",
+    "name": "BN_get_word",
+    "demangled": "BN_get_word",
+    "type": "STT_FUNC",
+    "size": 48
+   },
+   {
+    "addr": "0xb32460",
+    "name": "BN_set_word",
+    "demangled": "BN_set_word",
+    "type": "STT_FUNC",
+    "size": 96
+   },
+   {
+    "addr": "0xc61f80",
+    "name": "DES_set_key",
+    "demangled": "DES_set_key",
+    "type": "STT_FUNC",
+    "size": 88
+   },
+   {
+    "addr": "0xb3e550",
+    "name": "DH_get0_key",
+    "demangled": "DH_get0_key",
+    "type": "STT_FUNC",
+    "size": 28
+   },
+   {
+    "addr": "0xb3e4a0",
+    "name": "DH_get0_pqg",
+    "demangled": "DH_get0_pqg",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb3e570",
+    "name": "DH_set0_key",
+    "demangled": "DH_set0_key",
+    "type": "STT_FUNC",
+    "size": 92
+   },
+   {
+    "addr": "0xb3e4b0",
+    "name": "DH_set0_pqg",
+    "demangled": "DH_set0_pqg",
+    "type": "STT_FUNC",
+    "size": 100
+   },
+   {
+    "addr": "0xb40c50",
+    "name": "DSA_OpenSSL",
+    "demangled": "DSA_OpenSSL",
+    "type": "STT_FUNC",
+    "size": 16
+   },
+   {
+    "addr": "0xb5ba10",
+    "name": "ENGINE_init",
+    "demangled": "ENGINE_init",
+    "type": "STT_FUNC",
+    "size": 260
+   },
+   {
+    "addr": "0xc8eda0",
+    "name": "EVP_PBE_get",
+    "demangled": "EVP_PBE_get",
+    "type": "STT_FUNC",
+    "size": 64
+   },
+   {
+    "addr": "0xb86b90",
+    "name": "OPENSSL_die",
+    "demangled": "OPENSSL_die",
+    "type": "STT_FUNC",
+    "size": 28
+   },
+   {
+    "addr": "0xcb5560",
+    "name": "RC2_set_key",
+    "demangled": "RC2_set_key",
+    "type": "STT_FUNC",
+    "size": 708
+   },
+   {
+    "addr": "0xcb6000",
+    "name": "RC4_set_key",
+    "demangled": "RC4_set_key",
+    "type": "STT_FUNC",
+    "size": 508
+   },
+   {
+    "addr": "0xbb2df0",
+    "name": "SHA224_Init",
+    "demangled": "SHA224_Init",
+    "type": "STT_FUNC",
+    "size": 60
+   },
+   {
+    "addr": "0xbb2e30",
+    "name": "SHA256_Init",
+    "demangled": "SHA256_Init",
+    "type": "STT_FUNC",
+    "size": 60
+   },
+   {
+    "addr": "0xbb44b0",
+    "name": "SHA384_Init",
+    "demangled": "SHA384_Init",
+    "type": "STT_FUNC",
+    "size": 72
+   },
+   {
+    "addr": "0xbb4500",
+    "name": "SHA512_Init",
+    "demangled": "SHA512_Init",
+    "type": "STT_FUNC",
+    "size": 72
+   },
+   {
+    "addr": "0xad8a10",
+    "name": "SSL_get_rfd",
+    "demangled": "SSL_get_rfd",
+    "type": "STT_FUNC",
+    "size": 112
+   },
+   {
+    "addr": "0xad8a90",
+    "name": "SSL_get_wfd",
+    "demangled": "SSL_get_wfd",
+    "type": "STT_FUNC",
+    "size": 112
+   },
+   {
+    "addr": "0xafed40",
+    "name": "SSL_in_init",
+    "demangled": "SSL_in_init",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xad8930",
+    "name": "SSL_set_bio",
+    "demangled": "SSL_set_bio",
+    "type": "STT_FUNC",
+    "size": 216
+   },
+   {
+    "addr": "0xad8ca0",
+    "name": "SSL_set_rfd",
+    "demangled": "SSL_set_rfd",
+    "type": "STT_FUNC",
+    "size": 240
+   },
+   {
+    "addr": "0xad8bb0",
+    "name": "SSL_set_wfd",
+    "demangled": "SSL_set_wfd",
+    "type": "STT_FUNC",
+    "size": 240
+   },
+   {
+    "addr": "0xadbc70",
+    "name": "SSL_version",
+    "demangled": "SSL_version",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xc53da0",
+    "name": "bn_get_dmax",
+    "demangled": "bn_get_dmax",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xc9b0c0",
+    "name": "ossl_sa_get",
+    "demangled": "ossl_sa_get",
+    "type": "STT_FUNC",
+    "size": 112
+   },
+   {
+    "addr": "0xc9b130",
+    "name": "ossl_sa_set",
+    "demangled": "ossl_sa_set",
+    "type": "STT_FUNC",
+    "size": 592
+   },
+   {
+    "addr": "0xb295a0",
+    "name": "BIO_get_data",
+    "demangled": "BIO_get_data",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb295c0",
+    "name": "BIO_get_init",
+    "demangled": "BIO_get_init",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb2a8a0",
+    "name": "BIO_get_line",
+    "demangled": "BIO_get_line",
+    "type": "STT_FUNC",
+    "size": 448
+   },
+   {
+    "addr": "0xb2dfb0",
+    "name": "BIO_get_port",
+    "demangled": "BIO_get_port",
+    "type": "STT_FUNC",
+    "size": 348
+   },
+   {
+    "addr": "0xb29590",
+    "name": "BIO_set_data",
+    "demangled": "BIO_set_data",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb295b0",
+    "name": "BIO_set_init",
+    "demangled": "BIO_set_init",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xb2aeb0",
+    "name": "BIO_set_next",
+    "demangled": "BIO_set_next",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0xc4fbd0",
+    "name": "BN_CTX_start",
+    "demangled": "BN_CTX_start",
+    "type": "STT_FUNC",
+    "size": 332
+   },
+   {
+    "addr": "0xb32640",
+    "name": "BN_GENCB_set",
+    "demangled": "BN_GENCB_set",
+    "type": "STT_FUNC",
+    "size": 16
+   },
+   {
+    "addr": "0xb32280",
+    "name": "BN_get_flags",
+    "demangled": "BN_get_flags",
+    "type": "STT_FUNC",
+    "size": 12
+   },
+   {
+    "addr": "0xb32270",
+    "name": "BN_set_flags",
+    "demangled": "BN_set_flags",
+    "type": "STT_FUNC",
+    "size": 16
+   },
+   {
+    "addr": "0xcdb480",
+    "name": "CAST_set_key",
+    "demangled": "CAST_set_key",
+    "type": "STT_FUNC",
+    "size": 2504
+   },
+   {
+    "addr": "0xc5ccc0",
+    "name": "CONF_load_fp",
+    "demangled": "CONF_load_fp",
+    "type": "STT_FUNC",
+    "size": 152
+   },
+   {
+    "addr": "0xb3e640",
+    "name": "DH_set_flags",
+    "demangled": "DH_set_flags",
+    "type": "STT_FUNC",
+    "size": 16
+   },
+   {
+    "addr": "0xb413f0",
+    "name": "DSA_SIG_get0",
+    "demangled": "DSA_SIG_get0",
+    "type": "STT_FUNC",
+    "size": 28
+   },
+   {
+    "addr": "0xb41410",
+    "name": "DSA_SIG_set0",
+    "demangled": "DSA_SIG_set0",
+    "type": "STT_FUNC",
+    "size": 88
+   }
+  ],
+  "strings": {
+   "ascii_runs": 49195,
+   "utf8_runs": 37590,
+   "unique_clean": 27217,
+   "model_kw": 812,
+   "ver_kw": 546
+  },
+  "sample_key_strings": [
+   " FST version: ",
+   " and the model is configured to reject these models.  Run build_binary -s to disable this check.",
+   " but the code expects version ",
+   " but this implementation expects version ",
+   " from ARPA is expensive.  Save time by building a binary format.",
+   " in the model.  This is a bug in IRSTLM; you can set config.positive_log_probability = SILENT or pass -i to build_binary to substitute 0.0 for the log probability.  Error",
+   " so you'll have to use the ARPA to rebuild your binary",
+   "\" version: \"",
+   "%*sVersion   : ",
+   "%*sVersion: %ld (0x%lX)",
+   "%*sVersion: <unsupported>",
+   "%8sVersion: %ld (0x%lx)",
+   "%8sVersion: Unknown (%ld)",
+   "%s version %s",
+   "%s: HTTP CONNECT failed, bad HTTP version %.*s"
+  ]
+ },
+ "libmini-nmt.so": {
+  "file": "libmini-nmt.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libmini-nmt.so",
+  "size": 2981024,
+  "mode": "0o644",
+  "sha256": "33c1b9e0afed40a0800b9ce907ada69fc264dd1528b07183e8678c55af165984",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 0,
+  "e_flags": 0,
+  "phnum": 7,
+  "shnum": 27,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": false,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": "0x1c8",
+    "size": 1304
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0x6e0",
+    "size": 100
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0x748",
+    "size": 4632
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0x1960",
+    "size": 2987
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x250c",
+    "size": 386
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x2690",
+    "size": 256
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x2790",
+    "size": 125568
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x21210",
+    "size": 6936
+   },
+   {
+    "name": ".init",
+    "addr": "0x22d28",
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": "0x22d40",
+    "size": 2720
+   },
+   {
+    "name": ".text",
+    "addr": "0x237e0",
+    "size": 2302768
+   },
+   {
+    "name": ".fini",
+    "addr": "0x255b10",
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": "0x255b30",
+    "size": 60543
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0x2647b0",
+    "size": 51228
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0x270fd0",
+    "size": 285072
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x2b6960",
+    "size": 77801
+   },
+   {
+    "name": ".tbss",
+    "addr": "0x2d9da0",
+    "size": 6720
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x2d9da0",
+    "size": 456
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x2d9f68",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x2d9f70",
+    "size": 45952
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x2e52f0",
+    "size": 576
+   },
+   {
+    "name": ".got",
+    "addr": "0x2e5530",
+    "size": 6864
+   },
+   {
+    "name": ".data",
+    "addr": "0x2e7000",
+    "size": 1224
+   },
+   {
+    "name": ".bss",
+    "addr": "0x2e7500",
+    "size": 27072
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 43
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 230
+   }
+  ],
+  "soname": "libmini-nmt.so",
+  "needed": [
+   "libz.so.1",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "bind_now": true,
+  "version_needs": {
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_4.2.0",
+    "GCC_3.3",
+    "GCC_3.0"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.29",
+    "GLIBC_2.17",
+    "GLIBC_2.27"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.33",
+    "GLIBC_2.18",
+    "GLIBC_2.32",
+    "GLIBC_2.34",
+    "GLIBC_2.17"
+   ]
+  },
+  "dynsym": {
+   "total": 190,
+   "named": 190,
+   "named_defined": 14,
+   "named_undef": 176,
+   "by_bind": {
+    "STB_WEAK": 12,
+    "STB_GLOBAL": 178
+   },
+   "by_type": {
+    "STT_NOTYPE": 11,
+    "STT_FUNC": 174,
+    "STT_OBJECT": 5
+   },
+   "defined_by_bind": {
+    "STB_GLOBAL": 14
+   },
+   "defined_by_type": {
+    "STT_FUNC": 14
+   },
+   "defined_cpp_mangled": 14,
+   "defined_c_like": 0
+  },
+  "group_count": 7,
+  "top_groups": [
+   [
+    "TranslatorParas",
+    5
+   ],
+   [
+    "(other)",
+    4
+   ],
+   [
+    "updatePatch",
+    1
+   ],
+   [
+    "Init",
+    1
+   ],
+   [
+    "CheckData",
+    1
+   ],
+   [
+    "saveChannelStats",
+    1
+   ],
+   [
+    "TryCombineResult",
+    1
+   ]
+  ],
+  "api_count_matched": 2,
+  "key_api": [
+   {
+    "addr": "0x118f50",
+    "name": "_Z7Destroyv",
+    "demangled": "Destroy()",
+    "type": "STT_FUNC",
+    "size": 12
+   },
+   {
+    "addr": "0x118f30",
+    "name": "_Z15getPatchVersionv",
+    "demangled": "getPatchVersion()",
+    "type": "STT_FUNC",
+    "size": 12
+   }
+  ],
+  "strings": {
+   "ascii_runs": 2839,
+   "utf8_runs": 1673,
+   "unique_clean": 1321,
+   "model_kw": 14,
+   "ver_kw": 19
+  },
+  "sample_key_strings": [
+   " 2017/10/17",
+   " is the minimum required ynmt lib, ",
+   ". Please update your ynmt lib to the neweast version.",
+   ".gnu.version",
+   ".gnu.version_r",
+   "GCC: (Buildroot -gaa40c48fff-dirty) 11.3.0",
+   "N6youdao8mini_nmt14MiniNmtIOErrorE",
+   "N6youdao8mini_nmt16MiniNmtExceptionE",
+   "No, I will take him to my office in Youdao.",
+   "Oops........This is YNMT.",
+   "VERSION",
+   "YNMT offline by An Yang and Chong Ruan.",
+   "Youdao offline NMT iOS version, released on 2017-10-17.",
+   "_Z15getPatchVersionv",
+   "basic_filebuf::_M_convert_to_external conversion error"
+  ]
+ },
+ "libqwen2translate.so": {
+  "file": "libqwen2translate.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libqwen2translate.so",
+  "size": 383064,
+  "mode": "0o644",
+  "sha256": "9775a5942e2e9d50dcdd5b46382f46c70487f9f9081013c430706e71c998dcce",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 0,
+  "e_flags": 0,
+  "phnum": 7,
+  "shnum": 27,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": false,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": "0x1c8",
+    "size": 4508
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0x1368",
+    "size": 3424
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0x20c8",
+    "size": 14496
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0x5968",
+    "size": 62248
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x14c90",
+    "size": 1208
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x15148",
+    "size": 304
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x15278",
+    "size": 4992
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x165f8",
+    "size": 8664
+   },
+   {
+    "name": ".init",
+    "addr": "0x187d0",
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": "0x187f0",
+    "size": 5248
+   },
+   {
+    "name": ".text",
+    "addr": "0x19c70",
+    "size": 218784
+   },
+   {
+    "name": ".fini",
+    "addr": "0x4f310",
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": "0x4f330",
+    "size": 15599
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0x53020",
+    "size": 2908
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0x53b80",
+    "size": 22692
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x59424",
+    "size": 8372
+   },
+   {
+    "name": ".tbss",
+    "addr": "0x6bae0",
+    "size": 568
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x6bae0",
+    "size": 40
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x6bb08",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x6bb10",
+    "size": 744
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x6bdf8",
+    "size": 608
+   },
+   {
+    "name": ".got",
+    "addr": "0x6c058",
+    "size": 4008
+   },
+   {
+    "name": ".data",
+    "addr": "0x6d000",
+    "size": 128
+   },
+   {
+    "name": ".bss",
+    "addr": "0x6d080",
+    "size": 2040
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 43
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 230
+   }
+  ],
+  "soname": "libqwen2translate.so",
+  "needed": [
+   "libmini-llm.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": true,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "bind_now": true,
+  "version_needs": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.32",
+    "GLIBC_2.17"
+   ],
+   "libstdc++.so.6": [
+    "CXXABI_1.3.7",
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4.18",
+    "GLIBCXX_3.4.29",
+    "GLIBCXX_3.4.26",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.11",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.14",
+    "GLIBCXX_3.4.21",
+    "GLIBCXX_3.4"
+   ]
+  },
+  "dynsym": {
+   "total": 601,
+   "named": 601,
+   "named_defined": 461,
+   "named_undef": 140,
+   "by_bind": {
+    "STB_GLOBAL": 201,
+    "STB_WEAK": 313,
+    "STB_LOOS": 87
+   },
+   "by_type": {
+    "STT_FUNC": 455,
+    "STT_OBJECT": 109,
+    "STT_NOTYPE": 3,
+    "STT_TLS": 34
+   },
+   "defined_by_bind": {
+    "STB_WEAK": 309,
+    "STB_LOOS": 87,
+    "STB_GLOBAL": 65
+   },
+   "defined_by_type": {
+    "STT_FUNC": 337,
+    "STT_TLS": 34,
+    "STT_OBJECT": 90
+   },
+   "defined_cpp_mangled": 461,
+   "defined_c_like": 0
+  },
+  "group_count": 70,
+  "top_groups": [
+   [
+    "youdao::mini_llm::utility",
+    159
+   ],
+   [
+    "void youdao::mini_llm",
+    43
+   ],
+   [
+    "guard variable for youdao::mini_llm",
+    37
+   ],
+   [
+    "std::_Sp_counted_ptr_inplace<std",
+    24
+   ],
+   [
+    "std::_Rb_tree<std",
+    15
+   ],
+   [
+    "std::_Sp_counted_ptr_inplace<youdao",
+    12
+   ],
+   [
+    "std::__cxx11",
+    10
+   ],
+   [
+    "void std::vector<youdao",
+    10
+   ],
+   [
+    "int youdao::mini_llm",
+    9
+   ],
+   [
+    "std::vector<std",
+    7
+   ],
+   [
+    "std::vector<youdao",
+    7
+   ],
+   [
+    "void std::vector<std",
+    7
+   ]
+  ],
+  "api_count_matched": 40,
+  "key_api": [
+   {
+    "addr": "0x1a950",
+    "name": "_ZN14Qwen2TranslateD1Ev",
+    "demangled": "Qwen2Translate::~Qwen2Translate()",
+    "type": "STT_FUNC",
+    "size": 240
+   },
+   {
+    "addr": "0x1a950",
+    "name": "_ZN14Qwen2TranslateD2Ev",
+    "demangled": "Qwen2Translate::~Qwen2Translate()",
+    "type": "STT_FUNC",
+    "size": 240
+   },
+   {
+    "addr": "0x1aa40",
+    "name": "_ZN14Qwen2Translate7SessionD1Ev",
+    "demangled": "Qwen2Translate::Session::~Session()",
+    "type": "STT_FUNC",
+    "size": 108
+   },
+   {
+    "addr": "0x1aa40",
+    "name": "_ZN14Qwen2Translate7SessionD2Ev",
+    "demangled": "Qwen2Translate::Session::~Session()",
+    "type": "STT_FUNC",
+    "size": 108
+   },
+   {
+    "addr": "0x1aab0",
+    "name": "_ZN14Qwen2Translate7Session9interruptEv",
+    "demangled": "Qwen2Translate::Session::interrupt()",
+    "type": "STT_FUNC",
+    "size": 64
+   },
+   {
+    "addr": "0x1d340",
+    "name": "_ZN6youdao8mini_llm7utility8resource7destroyEv",
+    "demangled": "youdao::mini_llm::utility::resource::destroy()",
+    "type": "STT_FUNC",
+    "size": 216
+   },
+   {
+    "addr": "0x229f0",
+    "name": "_ZN6youdao8mini_llm7utility9RC4Cipher4initEPKhmm",
+    "demangled": "youdao::mini_llm::utility::RC4Cipher::init(unsigned char const*, unsigned long, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 532
+   },
+   {
+    "addr": "0x23be0",
+    "name": "_ZNK6youdao8mini_llm7utility4flat3VecIjvE3getERjm",
+    "demangled": "youdao::mini_llm::utility::flat::Vec<unsigned int, void>::get(unsigned int&, unsigned long) const",
+    "type": "STT_FUNC",
+    "size": 80
+   },
+   {
+    "addr": "0x1f0c0",
+    "name": "_ZN6youdao8mini_llm7utility12FileAssemble4openERSi",
+    "demangled": "youdao::mini_llm::utility::FileAssemble::open(std::basic_istream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 4
+   },
+   {
+    "addr": "0x3bd20",
+    "name": "_ZN6youdao8mini_llm7utility9TextPatch8readFileERSi",
+    "demangled": "youdao::mini_llm::utility::TextPatch::readFile(std::basic_istream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 6296
+   },
+   {
+    "addr": "0x29b60",
+    "name": "_ZN6youdao8mini_llm7utility12FileAssemble4loadISiEEiRT_",
+    "demangled": "int youdao::mini_llm::utility::FileAssemble::load<std::basic_istream<char, std::char_traits<char> > >(std::basic_istream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 3128
+   },
+   {
+    "addr": "0x2f430",
+    "name": "_ZNK6youdao8mini_llm7utility12OfflinePatch10getVersionEv",
+    "demangled": "youdao::mini_llm::utility::OfflinePatch::getVersion() const",
+    "type": "STT_FUNC",
+    "size": 340
+   },
+   {
+    "addr": "0x269b0",
+    "name": "_ZNK6youdao8mini_llm7utility4flat11FlatBuilder4saveERSob",
+    "demangled": "youdao::mini_llm::utility::flat::FlatBuilder::save(std::basic_ostream<char, std::char_traits<char> >&, bool) const",
+    "type": "STT_FUNC",
+    "size": 3104
+   },
+   {
+    "addr": "0x34820",
+    "name": "_ZN6youdao8mini_llm7utility12WFirstRWLock12release_readEv",
+    "demangled": "youdao::mini_llm::utility::WFirstRWLock::release_read()",
+    "type": "STT_FUNC",
+    "size": 100
+   },
+   {
+    "addr": "0x34890",
+    "name": "_ZN6youdao8mini_llm7utility12WFirstRWLock13release_writeEv",
+    "demangled": "youdao::mini_llm::utility::WFirstRWLock::release_write()",
+    "type": "STT_FUNC",
+    "size": 108
+   },
+   {
+    "addr": "0x1d210",
+    "name": "_ZN6youdao8mini_llm7utility8resource11getBasePathB5cxx11Ev",
+    "demangled": "youdao::mini_llm::utility::resource::getBasePath[abi:cxx11]()",
+    "type": "STT_FUNC",
+    "size": 300
+   },
+   {
+    "addr": "0x2f3e0",
+    "name": "_ZNK6youdao8mini_llm7utility15FiltSrcWordDict10getVersionEv",
+    "demangled": "youdao::mini_llm::utility::FiltSrcWordDict::getVersion() const",
+    "type": "STT_FUNC",
+    "size": 24
+   },
+   {
+    "addr": "0x357e0",
+    "name": "_ZN6youdao8mini_llm7utility13UnicodeEncode9encodeU32B5cxx11EDi",
+    "demangled": "youdao::mini_llm::utility::UnicodeEncode::encodeU32[abi:cxx11](char32_t)",
+    "type": "STT_FUNC",
+    "size": 876
+   },
+   {
+    "addr": "0x2f180",
+    "name": "_ZNK6youdao8mini_llm7utility17PatchSentenceDict15getPatchVersionEv",
+    "demangled": "youdao::mini_llm::utility::PatchSentenceDict::getPatchVersion() const",
+    "type": "STT_FUNC",
+    "size": 24
+   },
+   {
+    "addr": "0x28300",
+    "name": "_ZN6youdao8mini_llm7utility8resource21FileAssembleSingleton6getPtrEv",
+    "demangled": "youdao::mini_llm::utility::resource::FileAssembleSingleton::getPtr()",
+    "type": "STT_FUNC",
+    "size": 708
+   },
+   {
+    "addr": "0x2a800",
+    "name": "_ZNK6youdao8mini_llm7utility12legacy_patch12OfflinePatch10getVersionEv",
+    "demangled": "youdao::mini_llm::utility::legacy_patch::OfflinePatch::getVersion() const",
+    "type": "STT_FUNC",
+    "size": 8
+   },
+   {
+    "addr": "0x4f270",
+    "name": "_ZN6youdao8mini_llm7utility13string_encode7PackStrILm0EE10uncomp_chsEPcm",
+    "demangled": "youdao::mini_llm::utility::string_encode::PackStr<0ul>::uncomp_chs(char*, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 108
+   },
+   {
+    "addr": "0x25840",
+    "name": "_ZN6youdao8mini_llm7utility4flat4impl8TypeNameISt4pairIjjEE3getB5cxx11Ev",
+    "demangled": "youdao::mini_llm::utility::flat::impl::TypeName<std::pair<unsigned int, unsigned int> >::get[abi:cxx11]()",
+    "type": "STT_FUNC",
+    "size": 1188
+   },
+   {
+    "addr": "0x523f0",
+    "name": "_ZZN6youdao8mini_llm7utility13UnicodeEncode12getMaxEncodeEhE10max_encode",
+    "demangled": "youdao::mini_llm::utility::UnicodeEncode::getMaxEncode(unsigned char)::max_encode",
+    "type": "STT_OBJECT",
+    "size": 20
+   },
+   {
+    "addr": "0x415a0",
+    "name": "_ZN6youdao8mini_llm7utility4flat4impl8TypeNameINS2_3VecIivEEE3getB5cxx11Ev",
+    "demangled": "youdao::mini_llm::utility::flat::impl::TypeName<youdao::mini_llm::utility::flat::Vec<int, void> >::get[abi:cxx11]()",
+    "type": "STT_FUNC",
+    "size": 716
+   },
+   {
+    "addr": "0x27f00",
+    "name": "_ZN6youdao8mini_llm7utility4flat4impl8TypeNameINS2_3VecIjvEEE3getB5cxx11Ev",
+    "demangled": "youdao::mini_llm::utility::flat::impl::TypeName<youdao::mini_llm::utility::flat::Vec<unsigned int, void> >::get[abi:cxx11]()",
+    "type": "STT_FUNC",
+    "size": 796
+   },
+   {
+    "addr": "0x6d188",
+    "name": "_ZZN6youdao8mini_llm7utility8resource21FileAssembleSingleton6getPtrEvE4sptr",
+    "demangled": "youdao::mini_llm::utility::resource::FileAssembleSingleton::getPtr()::sptr",
+    "type": "STT_OBJECT",
+    "size": 16
+   },
+   {
+    "addr": "0x6d180",
+    "name": "_ZGVZN6youdao8mini_llm7utility8resource21FileAssembleSingleton6getPtrEvE4sptr",
+    "demangled": "guard variable for youdao::mini_llm::utility::resource::FileAssembleSingleton::getPtr()::sptr",
+    "type": "STT_OBJECT",
+    "size": 8
+   },
+   {
+    "addr": "0x6d1d0",
+    "name": "_ZZN6youdao8mini_llm7utility19FastBasicSerializer11getInstanceEvE10m_instance",
+    "demangled": "youdao::mini_llm::utility::FastBasicSerializer::getInstance()::m_instance",
+    "type": "STT_OBJECT",
+    "size": 3
+   },
+   {
+    "addr": "0x6d1c8",
+    "name": "_ZGVZN6youdao8mini_llm7utility19FastBasicSerializer11getInstanceEvE10m_instance",
+    "demangled": "guard variable for youdao::mini_llm::utility::FastBasicSerializer::getInstance()::m_instance",
+    "type": "STT_OBJECT",
+    "size": 8
+   },
+   {
+    "addr": "0x36260",
+    "name": "_ZN6youdao8mini_llm7utility13UnicodeEncode9decodeU32INS2_12InpStrStreamEEEDiRT_",
+    "demangled": "char32_t youdao::mini_llm::utility::UnicodeEncode::decodeU32<youdao::mini_llm::utility::UnicodeEncode::InpStrStream>(youdao::mini_llm::utility::UnicodeEncode::InpStrStream&)",
+    "type": "STT_FUNC",
+    "size": 484
+   },
+   {
+    "addr": "0x42d30",
+    "name": "_ZN6youdao8mini_llm7utility4flat4impl8TypeNameINS2_15CompUnicodeTrieIjEEE3getB5cxx11Ev",
+    "demangled": "youdao::mini_llm::utility::flat::impl::TypeName<youdao::mini_llm::utility::flat::CompUnicodeTrie<unsigned int> >::get[abi:cxx11]()",
+    "type": "STT_FUNC",
+    "size": 700
+   },
+   {
+    "addr": "0x32150",
+    "name": "_ZN6youdao8mini_llm7utility17PatchSentenceDict4initERKSt6vectorINS1_8OnePatchESaIS4_EEi",
+    "demangled": "youdao::mini_llm::utility::PatchSentenceDict::init(std::vector<youdao::mini_llm::utility::OnePatch, std::allocator<youdao::mini_llm::utility::OnePatch> > const&, int)",
+    "type": "STT_FUNC",
+    "size": 1092
+   },
+   {
+    "addr": "0x325a0",
+    "name": "_ZN6youdao8mini_llm7utility15FiltSrcWordDict4initERKSt6vectorINS1_11OneFiltWordESaIS4_EEi",
+    "demangled": "youdao::mini_llm::utility::FiltSrcWordDict::init(std::vector<youdao::mini_llm::utility::OneFiltWord, std::allocator<youdao::mini_llm::utility::OneFiltWord> > const&, int)",
+    "type": "STT_FUNC",
+    "size": 1092
+   },
+   {
+    "addr": "0x20c30",
+    "name": "_ZN6youdao8mini_llm7utility12angouka_lite9TripleDES21DES_set_key_uncheckedERA8_KhRNS3_6DES_ksE",
+    "demangled": "youdao::mini_llm::utility::angouka_lite::TripleDES::DES_set_key_unchecked(unsigned char const (&) [8], youdao::mini_llm::utility::angouka_lite::TripleDES::DES_ks&)",
+    "type": "STT_FUNC",
+    "size": 444
+   },
+   {
+    "addr": "0x6d798",
+    "name": "_ZZN6youdao8mini_llm7utility13UnicodeEncode9decodeU32INS2_12InpStrStreamEEEDiRT_E14tail_len_table",
+    "demangled": "youdao::mini_llm::utility::UnicodeEncode::decodeU32<youdao::mini_llm::utility::UnicodeEncode::InpStrStream>(youdao::mini_llm::utility::UnicodeEncode::InpStrStream&)::tail_len_table",
+    "type": "STT_OBJECT",
+    "size": 24
+   },
+   {
+    "addr": "0x6d790",
+    "name": "_ZGVZN6youdao8mini_llm7utility13UnicodeEncode9decodeU32INS2_12InpStrStreamEEEDiRT_E14tail_len_table",
+    "demangled": "guard variable for youdao::mini_llm::utility::UnicodeEncode::decodeU32<youdao::mini_llm::utility::UnicodeEncode::InpStrStream>(youdao::mini_llm::utility::UnicodeEncode::InpStrStream&)::tail_len_table",
+    "type": "STT_OBJECT",
+    "size": 8
+   },
+   {
+    "addr": "0x4fca0",
+    "name": "_ZZN6youdao8mini_llm7utility12angouka_lite9TripleDES21DES_set_key_uncheckedERA8_KhRNS3_6DES_ksEE7des_skb",
+    "demangled": "youdao::mini_llm::utility::angouka_lite::TripleDES::DES_set_key_unchecked(unsigned char const (&) [8], youdao::mini_llm::utility::angouka_lite::TripleDES::DES_ks&)::des_skb",
+    "type": "STT_OBJECT",
+    "size": 2048
+   },
+   {
+    "addr": "0x4fc90",
+    "name": "_ZZN6youdao8mini_llm7utility12angouka_lite9TripleDES21DES_set_key_uncheckedERA8_KhRNS3_6DES_ksEE7shifts2",
+    "demangled": "youdao::mini_llm::utility::angouka_lite::TripleDES::DES_set_key_unchecked(unsigned char const (&) [8], youdao::mini_llm::utility::angouka_lite::TripleDES::DES_ks&)::shifts2",
+    "type": "STT_OBJECT",
+    "size": 16
+   },
+   {
+    "addr": "0x4cc70",
+    "name": "_ZN6youdao8mini_llm7utility4flat11FlatBuilder9serializeIZNS1_19FiltSrcWordDictImpl10saveBinaryB5cxx11ERKSt6vectorINS1_11OneFiltWordESaIS7_EEiE11ValueHolderNS1_18DefaultTrieNodeMapEEEiRSoRKNS1_4TrieIDiT_T0_EE",
+    "demangled": "int youdao::mini_llm::utility::flat::FlatBuilder::serialize<youdao::mini_llm::utility::FiltSrcWordDictImpl::saveBinary[abi:cxx11](std::vector<youdao::mini_llm::utility::OneFiltWord, std::allocator<youdao::mini_llm::utility::OneFiltWord> > const&, int)::ValueHolder, youdao::mini_llm::utility::DefaultTrieNodeMap>(std::basic_ostream<char, std::char_traits<char> >&, youdao::mini_llm::utility::Trie<char32_t, youdao::mini_llm::utility::FiltSrcWordDictImpl::saveBinary[abi:cxx11](std::vector<youdao::mini_llm::utility::OneFiltWord, std::allocator<youdao::mini_llm::utility::OneFiltWord> > const&, int)::ValueHolder, youdao::mini_llm::utility::DefaultTrieNodeMap> const&)",
+    "type": "STT_FUNC",
+    "size": 3396
+   }
+  ],
+  "strings": {
+   "ascii_runs": 920,
+   "utf8_runs": 850,
+   "unique_clean": 838,
+   "model_kw": 92,
+   "ver_kw": 380
+  },
+  "sample_key_strings": [
+   ".gnu.version",
+   ".gnu.version_r",
+   "GCC: (Buildroot -gbf9bdb1caa-dirty) 11.3.0",
+   "St15_Sp_counted_ptrIPN6youdao8mini_llm7utility8resource21FileAssembleSingletonELN9__gnu_cxx12_Lock_policyE2EE",
+   "St23_Sp_counted_ptr_inplaceIN6youdao8mini_llm7utility4TrieIDiNS2_19BinaryUnicodeTrieCKIDiE15ValueHolderTypeENS2_18DefaultTrieNodeMapEE8TrieNodeESaIS9_ELN9__gnu_cxx12_Lock_policyE2EE",
+   "St23_Sp_counted_ptr_inplaceIN6youdao8mini_llm7utility4TrieIDiZNS2_19FiltSrcWordDictImpl10saveBinaryB5cxx11ERKSt6vectorINS2_11OneFiltWordESaIS6_EEiE11ValueHolderNS2_18DefaultTrieNodeMapEE8TrieNodeESaISE_ELN9__gnu_cxx12_Lock_policyE2EE",
+   "VERSION",
+   "ZN27Qwen2TranslateSessionHandleC4ERK20Qwen2TranslateHandleN14Qwen2Translate7Session9DirectionENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKSt8functionIFvPKcmEEEUlSE_mE_",
+   "ZN6youdao8mini_llm7utility14TriePathDecompIDiNS1_19BinaryUnicodeTrieCKIDiE15ValueHolderTypeEEC4INS1_18DefaultTrieNodeMapEEERKNS1_4TrieIDiS5_T_EEEUlPSt4pairIKDiSE_INS6_8OptionalINS6_4EdgeEEES5_EESL_RKS5_E_",
+   "ZN6youdao8mini_llm7utility17BinaryUnicodeTrieIDiE9serializeINS1_19BinaryUnicodeTrieCKIDiE15ValueHolderTypeELi1EEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS1_14TriePathDecompIDiT_EEEUlRKDiRKS7_PZNS4_IS7_Li1EEESD_SI_E6BinarySO_SO_E_",
+   "ZN6youdao8mini_llm7utility4flat11FlatBuilder9serializeIZNS1_19FiltSrcWordDictImpl10saveBinaryB5cxx11ERKSt6vectorINS1_11OneFiltWordESaIS7_EEiE11ValueHolderNS1_18DefaultTrieNodeMapEEEiRSoRKNS1_4TrieIDiT_T0_EEEUlPSt4pairIKDiS6_ISL_INSt7__cxx1112basic_stringIDiSt11char_traitsIDiESaIDiEEEjESaIST_EEESX_RKSC_E_",
+   "_ZGVZN27Qwen2TranslateSessionHandle9getPromptEN14Qwen2Translate7Session9DirectionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7c2e_cmdB5cxx11",
+   "_ZGVZN27Qwen2TranslateSessionHandle9getPromptEN14Qwen2Translate7Session9DirectionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7e2c_cmdB5cxx11",
+   "_ZGVZN27Qwen2TranslateSessionHandle9getPromptEN14Qwen2Translate7Session9DirectionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE8ass_headB5cxx11",
+   "_ZGVZN6youdao8mini_llm7utility13UnicodeEncode9decodeU32INS2_12InpStrStreamEEEDiRT_E14tail_len_table"
+  ]
+ },
+ "libmini-llm.so": {
+  "file": "libmini-llm.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libmini-llm.so",
+  "size": 530352,
+  "mode": "0o644",
+  "sha256": "4560701c18a0c17907f1e49283ad1d37d7e2d188ad12f7aa2ecaae5d85d73bd2",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 0,
+  "e_flags": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": false,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": "0x190",
+    "size": 8464
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0x22a0",
+    "size": 6688
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0x3cc0",
+    "size": 25992
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0xa248",
+    "size": 119389
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x274a6",
+    "size": 2166
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x27d20",
+    "size": 448
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x27ee0",
+    "size": 20784
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x2d010",
+    "size": 7656
+   },
+   {
+    "name": ".init",
+    "addr": "0x2edf8",
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": "0x2ee10",
+    "size": 5104
+   },
+   {
+    "name": ".text",
+    "addr": "0x30200",
+    "size": 260128
+   },
+   {
+    "name": ".fini",
+    "addr": "0x6fa20",
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": "0x6fa40",
+    "size": 17305
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0x73ddc",
+    "size": 4428
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0x74f28",
+    "size": 29220
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x7c14c",
+    "size": 9500
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x8e6a8",
+    "size": 32
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x8e6c8",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x8e6d0",
+    "size": 5400
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x8fbe8",
+    "size": 576
+   },
+   {
+    "name": ".got",
+    "addr": "0x8fe28",
+    "size": 4568
+   },
+   {
+    "name": ".data",
+    "addr": "0x91000",
+    "size": 32
+   },
+   {
+    "name": ".bss",
+    "addr": "0x91020",
+    "size": 112
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 43
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 224
+   }
+  ],
+  "soname": "libmini-llm.so",
+  "needed": [
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "bind_now": true,
+  "version_needs": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.29"
+   ],
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.32",
+    "GLIBC_2.34",
+    "GLIBC_2.17"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.20",
+    "GLIBCXX_3.4.19",
+    "CXXABI_1.3.3",
+    "GLIBCXX_3.4.18",
+    "CXXABI_1.3.11",
+    "CXXABI_1.3.2",
+    "GLIBCXX_3.4.29",
+    "GLIBCXX_3.4.15",
+    "GLIBCXX_3.4.9",
+    "GLIBCXX_3.4.11",
+    "CXXABI_1.3",
+    "GLIBCXX_3.4.21",
+    "GLIBCXX_3.4.14",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.22",
+    "CXXABI_1.3.13",
+    "GLIBCXX_3.4"
+   ]
+  },
+  "dynsym": {
+   "total": 1080,
+   "named": 1080,
+   "named_defined": 891,
+   "named_undef": 189,
+   "by_bind": {
+    "STB_GLOBAL": 269,
+    "STB_WEAK": 798,
+    "STB_LOOS": 13
+   },
+   "by_type": {
+    "STT_FUNC": 784,
+    "STT_OBJECT": 291,
+    "STT_TLS": 2,
+    "STT_NOTYPE": 3
+   },
+   "defined_by_bind": {
+    "STB_WEAK": 793,
+    "STB_GLOBAL": 85,
+    "STB_LOOS": 13
+   },
+   "defined_by_type": {
+    "STT_FUNC": 627,
+    "STT_OBJECT": 264
+   },
+   "defined_cpp_mangled": 891,
+   "defined_c_like": 0
+  },
+  "group_count": 96,
+  "top_groups": [
+   [
+    "youdao::mini_llm::model_file",
+    132
+   ],
+   [
+    "std::_Sp_counted_ptr_inplace<std",
+    78
+   ],
+   [
+    "std::__future_base",
+    67
+   ],
+   [
+    "std::_Function_handler<std",
+    62
+   ],
+   [
+    "std::_Sp_counted_ptr_inplace<youdao",
+    42
+   ],
+   [
+    "typeinfo name for youdao::mini_llm",
+    41
+   ],
+   [
+    "typeinfo for youdao::mini_llm",
+    41
+   ],
+   [
+    "typeinfo name for std::__future_base",
+    30
+   ],
+   [
+    "typeinfo for std::__future_base",
+    30
+   ],
+   [
+    "youdao::mini_llm::prepost",
+    26
+   ],
+   [
+    "youdao::mini_llm::layer",
+    25
+   ],
+   [
+    "std::vector<std",
+    16
+   ]
+  ],
+  "api_count_matched": 43,
+  "key_api": [
+   {
+    "addr": "0x6d4d0",
+    "name": "_ZN6youdao8mini_llm7prepost8TiktokenD0Ev",
+    "demangled": "youdao::mini_llm::prepost::Tiktoken::~Tiktoken()",
+    "type": "STT_FUNC",
+    "size": 320
+   },
+   {
+    "addr": "0x6d230",
+    "name": "_ZN6youdao8mini_llm7prepost8TiktokenD1Ev",
+    "demangled": "youdao::mini_llm::prepost::Tiktoken::~Tiktoken()",
+    "type": "STT_FUNC",
+    "size": 328
+   },
+   {
+    "addr": "0x6d230",
+    "name": "_ZN6youdao8mini_llm7prepost8TiktokenD2Ev",
+    "demangled": "youdao::mini_llm::prepost::Tiktoken::~Tiktoken()",
+    "type": "STT_FUNC",
+    "size": 328
+   },
+   {
+    "addr": "0x309e0",
+    "name": "_ZN6youdao8mini_llm8GPTModel7Session5resetEm",
+    "demangled": "youdao::mini_llm::GPTModel::Session::reset(unsigned long)",
+    "type": "STT_FUNC",
+    "size": 176
+   },
+   {
+    "addr": "0x6d610",
+    "name": "_ZN6youdao8mini_llm7prepost13BertTokenizerD0Ev",
+    "demangled": "youdao::mini_llm::prepost::BertTokenizer::~BertTokenizer()",
+    "type": "STT_FUNC",
+    "size": 320
+   },
+   {
+    "addr": "0x6d380",
+    "name": "_ZN6youdao8mini_llm7prepost13BertTokenizerD1Ev",
+    "demangled": "youdao::mini_llm::prepost::BertTokenizer::~BertTokenizer()",
+    "type": "STT_FUNC",
+    "size": 328
+   },
+   {
+    "addr": "0x6d380",
+    "name": "_ZN6youdao8mini_llm7prepost13BertTokenizerD2Ev",
+    "demangled": "youdao::mini_llm::prepost::BertTokenizer::~BertTokenizer()",
+    "type": "STT_FUNC",
+    "size": 328
+   },
+   {
+    "addr": "0x67460",
+    "name": "_ZNK6youdao8mini_llm7prepost9Tokenizer7is_stopEi",
+    "demangled": "youdao::mini_llm::prepost::Tokenizer::is_stop(int) const",
+    "type": "STT_FUNC",
+    "size": 244
+   },
+   {
+    "addr": "0x500f0",
+    "name": "_ZNK6youdao8mini_llm10ThreadPool13getNumWorkersEv",
+    "demangled": "youdao::mini_llm::ThreadPool::getNumWorkers() const",
+    "type": "STT_FUNC",
+    "size": 16
+   },
+   {
+    "addr": "0x38530",
+    "name": "_ZN6youdao8mini_llm5layer12MLPGLULayers7ContextD1Ev",
+    "demangled": "youdao::mini_llm::layer::MLPGLULayers::Context::~Context()",
+    "type": "STT_FUNC",
+    "size": 252
+   },
+   {
+    "addr": "0x38530",
+    "name": "_ZN6youdao8mini_llm5layer12MLPGLULayers7ContextD2Ev",
+    "demangled": "youdao::mini_llm::layer::MLPGLULayers::Context::~Context()",
+    "type": "STT_FUNC",
+    "size": 252
+   },
+   {
+    "addr": "0x6d9b0",
+    "name": "_ZN6youdao8mini_llm7prepost20HuggingfaceTokenizerD0Ev",
+    "demangled": "youdao::mini_llm::prepost::HuggingfaceTokenizer::~HuggingfaceTokenizer()",
+    "type": "STT_FUNC",
+    "size": 596
+   },
+   {
+    "addr": "0x6d750",
+    "name": "_ZN6youdao8mini_llm7prepost20HuggingfaceTokenizerD1Ev",
+    "demangled": "youdao::mini_llm::prepost::HuggingfaceTokenizer::~HuggingfaceTokenizer()",
+    "type": "STT_FUNC",
+    "size": 604
+   },
+   {
+    "addr": "0x6d750",
+    "name": "_ZN6youdao8mini_llm7prepost20HuggingfaceTokenizerD2Ev",
+    "demangled": "youdao::mini_llm::prepost::HuggingfaceTokenizer::~HuggingfaceTokenizer()",
+    "type": "STT_FUNC",
+    "size": 604
+   },
+   {
+    "addr": "0x67350",
+    "name": "_ZNK6youdao8mini_llm7prepost8Tiktoken6decodeB5cxx11Ei",
+    "demangled": "youdao::mini_llm::prepost::Tiktoken::decode[abi:cxx11](int) const",
+    "type": "STT_FUNC",
+    "size": 272
+   },
+   {
+    "addr": "0x583c0",
+    "name": "_ZN6youdao8mini_llm6kernel7att_bmm5LVBmm3runEmmmPiPKsPKPKa",
+    "demangled": "youdao::mini_llm::kernel::att_bmm::LVBmm::run(unsigned long, unsigned long, unsigned long, int*, short const*, signed char const* const*)",
+    "type": "STT_FUNC",
+    "size": 916
+   },
+   {
+    "addr": "0x38630",
+    "name": "_ZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7ContextD1Ev",
+    "demangled": "youdao::mini_llm::layer::SelfAttLayers::KVCache::Context::~Context()",
+    "type": "STT_FUNC",
+    "size": 372
+   },
+   {
+    "addr": "0x38630",
+    "name": "_ZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7ContextD2Ev",
+    "demangled": "youdao::mini_llm::layer::SelfAttLayers::KVCache::Context::~Context()",
+    "type": "STT_FUNC",
+    "size": 372
+   },
+   {
+    "addr": "0x62020",
+    "name": "_ZN6youdao8mini_llm10model_file5ShapeC1ESt16initializer_listImE",
+    "demangled": "youdao::mini_llm::model_file::Shape::Shape(std::initializer_list<unsigned long>)",
+    "type": "STT_FUNC",
+    "size": 184
+   },
+   {
+    "addr": "0x62020",
+    "name": "_ZN6youdao8mini_llm10model_file5ShapeC2ESt16initializer_listImE",
+    "demangled": "youdao::mini_llm::model_file::Shape::Shape(std::initializer_list<unsigned long>)",
+    "type": "STT_FUNC",
+    "size": 184
+   },
+   {
+    "addr": "0x57020",
+    "name": "_ZN6youdao8mini_llm6kernel7att_bmm5QKDot7run_dotEmmmmPiPKsPKaPKb",
+    "demangled": "youdao::mini_llm::kernel::att_bmm::QKDot::run_dot(unsigned long, unsigned long, unsigned long, unsigned long, int*, short const*, signed char const*, bool const*)",
+    "type": "STT_FUNC",
+    "size": 824
+   },
+   {
+    "addr": "0x725c9",
+    "name": "_ZZN6youdao8mini_llm10model_file10TensorInfo9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::TensorInfo::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x678c0",
+    "name": "_ZNK6youdao8mini_llm7prepost20HuggingfaceTokenizer6decodeB5cxx11Ei",
+    "demangled": "youdao::mini_llm::prepost::HuggingfaceTokenizer::decode[abi:cxx11](int) const",
+    "type": "STT_FUNC",
+    "size": 628
+   },
+   {
+    "addr": "0x5a910",
+    "name": "_ZN6youdao8mini_llm10model_file4cnpy20load_tensor_from_npyEP8_IO_FILEba",
+    "demangled": "youdao::mini_llm::model_file::cnpy::load_tensor_from_npy(_IO_FILE*, bool, signed char)",
+    "type": "STT_FUNC",
+    "size": 6096
+   },
+   {
+    "addr": "0x7380a",
+    "name": "_ZZN6youdao8mini_llm10model_file13GenericTensorIaE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericTensor<signed char>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x7380d",
+    "name": "_ZZN6youdao8mini_llm10model_file13GenericTensorIfE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericTensor<float>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x7380c",
+    "name": "_ZZN6youdao8mini_llm10model_file13GenericTensorIiE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericTensor<int>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x7380b",
+    "name": "_ZZN6youdao8mini_llm10model_file13GenericTensorIsE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericTensor<short>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x3d460",
+    "name": "_ZN6youdao8mini_llm5layer12MLPGLULayers7ContextC1ERKSt10shared_ptrIS2_Em",
+    "demangled": "youdao::mini_llm::layer::MLPGLULayers::Context::Context(std::shared_ptr<youdao::mini_llm::layer::MLPGLULayers> const&, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 1804
+   },
+   {
+    "addr": "0x3d460",
+    "name": "_ZN6youdao8mini_llm5layer12MLPGLULayers7ContextC2ERKSt10shared_ptrIS2_Em",
+    "demangled": "youdao::mini_llm::layer::MLPGLULayers::Context::Context(std::shared_ptr<youdao::mini_llm::layer::MLPGLULayers> const&, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 1804
+   },
+   {
+    "addr": "0x724f9",
+    "name": "_ZZN6youdao8mini_llm10model_file18GenericQuantTensorIaE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericQuantTensor<signed char>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x724fa",
+    "name": "_ZZN6youdao8mini_llm10model_file18GenericQuantTensorIiE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericQuantTensor<int>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x724f8",
+    "name": "_ZZN6youdao8mini_llm10model_file18GenericQuantTensorIsE9getTypeIdEvE7s_dummy",
+    "demangled": "youdao::mini_llm::model_file::GenericQuantTensor<short>::getTypeId()::s_dummy",
+    "type": "STT_OBJECT",
+    "size": 1
+   },
+   {
+    "addr": "0x3db70",
+    "name": "_ZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7ContextC1ERKSt10shared_ptrIS3_Em",
+    "demangled": "youdao::mini_llm::layer::SelfAttLayers::KVCache::Context::Context(std::shared_ptr<youdao::mini_llm::layer::SelfAttLayers::KVCache> const&, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 2004
+   },
+   {
+    "addr": "0x3db70",
+    "name": "_ZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7ContextC2ERKSt10shared_ptrIS3_Em",
+    "demangled": "youdao::mini_llm::layer::SelfAttLayers::KVCache::Context::Context(std::shared_ptr<youdao::mini_llm::layer::SelfAttLayers::KVCache> const&, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 2004
+   },
+   {
+    "addr": "0x91060",
+    "name": "_ZZN6youdao8mini_llm10model_file19FastBasicSerializer11getInstanceEvE10m_instance",
+    "demangled": "youdao::mini_llm::model_file::FastBasicSerializer::getInstance()::m_instance",
+    "type": "STT_OBJECT",
+    "size": 3
+   },
+   {
+    "addr": "0x91058",
+    "name": "_ZGVZN6youdao8mini_llm10model_file19FastBasicSerializer11getInstanceEvE10m_instance",
+    "demangled": "guard variable for youdao::mini_llm::model_file::FastBasicSerializer::getInstance()::m_instance",
+    "type": "STT_OBJECT",
+    "size": 8
+   },
+   {
+    "addr": "0x531d0",
+    "name": "_ZN6youdao8mini_llm6kernel9attention14DecoderSelfAttEmmmPKPaS5_PKiS7_S7_PiS3_PKaSA_S3_S3_",
+    "demangled": "youdao::mini_llm::kernel::attention::DecoderSelfAtt(unsigned long, unsigned long, unsigned long, signed char* const*, signed char* const*, int const*, int const*, int const*, int*, signed char*, signed char const*, signed char const*, signed char*, signed char*)",
+    "type": "STT_FUNC",
+    "size": 9388
+   },
+   {
+    "addr": "0x6ba10",
+    "name": "_ZN6youdao8mini_llm7prepost8Tiktoken10load_vocabERSt14basic_ifstreamIcSt11char_traitsIcEE",
+    "demangled": "youdao::mini_llm::prepost::Tiktoken::load_vocab(std::basic_ifstream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 1992
+   },
+   {
+    "addr": "0x3e650",
+    "name": "_ZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7Context7forwardERNS0_10ThreadPoolEPiPKiPam",
+    "demangled": "youdao::mini_llm::layer::SelfAttLayers::KVCache::Context::forward(youdao::mini_llm::ThreadPool&, int*, int const*, signed char*, unsigned long)",
+    "type": "STT_FUNC",
+    "size": 5532
+   },
+   {
+    "addr": "0x68830",
+    "name": "_ZN6youdao8mini_llm7prepost9Tokenizer12load_specialERSt14basic_ifstreamIcSt11char_traitsIcEE",
+    "demangled": "youdao::mini_llm::prepost::Tokenizer::load_special(std::basic_ifstream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 2136
+   },
+   {
+    "addr": "0x6c380",
+    "name": "_ZN6youdao8mini_llm7prepost20HuggingfaceTokenizer10load_vocabERSt14basic_ifstreamIcSt11char_traitsIcEE",
+    "demangled": "youdao::mini_llm::prepost::HuggingfaceTokenizer::load_vocab(std::basic_ifstream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 3628
+   },
+   {
+    "addr": "0x4b600",
+    "name": "_ZN6youdao8mini_llm19GPTAutoCachePredict7forwardERSt6vectorIiSaIiEERaRKS2_ImSaImEERKSt10shared_ptrIKbERd",
+    "demangled": "youdao::mini_llm::GPTAutoCachePredict::forward(std::vector<int, std::allocator<int> >&, signed char&, std::vector<unsigned long, std::allocator<unsigned long> > const&, std::shared_ptr<bool const> const&, double&)",
+    "type": "STT_FUNC",
+    "size": 1016
+   }
+  ],
+  "strings": {
+   "ascii_runs": 1491,
+   "utf8_runs": 1412,
+   "unique_clean": 1334,
+   "model_kw": 362,
+   "ver_kw": 614
+  },
+  "sample_key_strings": [
+   "*NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN6youdao8mini_llm10ThreadPoolC4EmEUlvE_EEEEEE",
+   ".gnu.version",
+   ".gnu.version_r",
+   "GCC: (Buildroot -gbf9bdb1caa-dirty) 11.3.0",
+   "N6youdao8mini_llm10model_file10TensorInfoE",
+   "N6youdao8mini_llm10model_file13GenericTensorIaEE",
+   "N6youdao8mini_llm10model_file13GenericTensorIfEE",
+   "N6youdao8mini_llm10model_file13GenericTensorIiEE",
+   "N6youdao8mini_llm10model_file13GenericTensorIsEE",
+   "N6youdao8mini_llm10model_file18GenericQuantTensorIaEE",
+   "N6youdao8mini_llm10model_file18GenericQuantTensorIiEE",
+   "N6youdao8mini_llm10model_file18GenericQuantTensorIsEE",
+   "NSt13__future_base11_Task_stateISt5_BindIFZN6youdao8mini_llm5layer12MLPGLULayers7Context7forwardERNS3_10ThreadPoolEmPKiPiPaEUlvE_vEESaIiEFSt4pairISt6vectorIaSaIaEEdEvEEE",
+   "NSt13__future_base11_Task_stateISt5_BindIFZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7Context7forwardERNS3_10ThreadPoolEPiPKiPamEUlvE0_vEESaIiEFdvEEE",
+   "NSt13__future_base11_Task_stateISt5_BindIFZN6youdao8mini_llm5layer13SelfAttLayers7KVCache7Context7forwardERNS3_10ThreadPoolEPiPKiPamEUlvE1_vEESaIiEFSt4pairISt6vectorIaSaIaEEdEvEEE"
+  ]
+ },
+ "libvhumanoffline.so": {
+  "file": "libvhumanoffline.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libvhumanoffline.so",
+  "size": 17453864,
+  "mode": "0o644",
+  "sha256": "0f50711fc20bed0f60a614204823d824ece99e7a41e1be09f0f3d809bed72b7c",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 0,
+  "e_flags": 0,
+  "phnum": 7,
+  "shnum": 27,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": false,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": "0x1c8",
+    "size": 2632
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0xc10",
+    "size": 108
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0xc80",
+    "size": 9432
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0x3158",
+    "size": 5857
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x483a",
+    "size": 786
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x4b50",
+    "size": 368
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x4cc0",
+    "size": 623304
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x9cf88",
+    "size": 8976
+   },
+   {
+    "name": ".init",
+    "addr": "0x9f298",
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": "0x9f2b0",
+    "size": 5968
+   },
+   {
+    "name": ".text",
+    "addr": "0xa0a00",
+    "size": 13292224
+   },
+   {
+    "name": ".fini",
+    "addr": "0xd4dcc0",
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": "0xd4dd00",
+    "size": 1149609
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0xe667ac",
+    "size": 338340
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0xeb9150",
+    "size": 1521568
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x102c8f0",
+    "size": 194877
+   },
+   {
+    "name": ".tbss",
+    "addr": "0x106d0e0",
+    "size": 32
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x106d0e0",
+    "size": 696
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x106d398",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x106d3a0",
+    "size": 219960
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x10a2ed8",
+    "size": 880
+   },
+   {
+    "name": ".got",
+    "addr": "0x10a3248",
+    "size": 11704
+   },
+   {
+    "name": ".data",
+    "addr": "0x10a6000",
+    "size": 60200
+   },
+   {
+    "name": ".bss",
+    "addr": "0x10b4b40",
+    "size": 146928
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 86
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 230
+   }
+  ],
+  "soname": "libvhumanoffline.so",
+  "needed": [
+   "librknnrt.so",
+   "libgomp.so.1",
+   "libjpeg.so.8",
+   "libpng16.so.16",
+   "libgstbase-1.0.so.0",
+   "libgstreamer-1.0.so.0",
+   "libgobject-2.0.so.0",
+   "libglib-2.0.so.0",
+   "libgstapp-1.0.so.0",
+   "libgstriff-1.0.so.0",
+   "libgstpbutils-1.0.so.0",
+   "libgstvideo-1.0.so.0",
+   "libgstaudio-1.0.so.0",
+   "libavcodec.so.58",
+   "libavformat.so.58",
+   "libavutil.so.56",
+   "libswscale.so.5",
+   "libavresample.so.4",
+   "libz.so.1",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": true,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "bind_now": true,
+  "version_needs": {
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libgomp.so.1": [
+    "GOMP_4.0",
+    "OMP_1.0"
+   ],
+   "libm.so.6": [
+    "GLIBC_2.27",
+    "GLIBC_2.29",
+    "GLIBC_2.17"
+   ],
+   "libjpeg.so.8": [
+    "LIBJPEG_8.0"
+   ],
+   "libgcc_s.so.1": [
+    "GCC_4.5.0",
+    "GCC_3.3",
+    "GCC_4.2.0",
+    "GCC_3.0"
+   ],
+   "libpng16.so.16": [
+    "PNG16_0"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.32",
+    "GLIBC_2.34",
+    "GLIBC_2.33",
+    "GLIBC_2.17"
+   ]
+  },
+  "dynsym": {
+   "total": 390,
+   "named": 390,
+   "named_defined": 16,
+   "named_undef": 374,
+   "by_bind": {
+    "STB_WEAK": 15,
+    "STB_GLOBAL": 375
+   },
+   "by_type": {
+    "STT_NOTYPE": 11,
+    "STT_FUNC": 374,
+    "STT_OBJECT": 5
+   },
+   "defined_by_bind": {
+    "STB_GLOBAL": 16
+   },
+   "defined_by_type": {
+    "STT_FUNC": 16
+   },
+   "defined_cpp_mangled": 16,
+   "defined_c_like": 0
+  },
+  "group_count": 15,
+  "top_groups": [
+   [
+    "vhumanoffline::AcceptWaveform",
+    2
+   ],
+   [
+    "vhumanoffline::SetSuccessCallback",
+    1
+   ],
+   [
+    "vhumanoffline::StartVideoEngine",
+    1
+   ],
+   [
+    "vhumanoffline::EndVideoEngine",
+    1
+   ],
+   [
+    "vhumanoffline::SetErrorCallback",
+    1
+   ],
+   [
+    "vhumanoffline::SetEncOutputDumpFile",
+    1
+   ],
+   [
+    "vhumanoffline::StartPushWavform",
+    1
+   ],
+   [
+    "vhumanoffline::SetFrameCallback",
+    1
+   ],
+   [
+    "vhumanoffline::SetLogCallback",
+    1
+   ],
+   [
+    "vhumanoffline::InitVHuman",
+    1
+   ],
+   [
+    "vhumanoffline::WaitASREnd",
+    1
+   ],
+   [
+    "vhumanoffline::VHumanReleaseAll",
+    1
+   ]
+  ],
+  "api_count_matched": 6,
+  "key_api": [
+   {
+    "addr": "0xa45a8",
+    "name": "_ZN13vhumanoffline11HardReleaseEv",
+    "demangled": "vhumanoffline::HardRelease()",
+    "type": "STT_FUNC",
+    "size": 432
+   },
+   {
+    "addr": "0xa3bcc",
+    "name": "_ZN13vhumanoffline16StartVideoEngineEv",
+    "demangled": "vhumanoffline::StartVideoEngine()",
+    "type": "STT_FUNC",
+    "size": 116
+   },
+   {
+    "addr": "0xa723c",
+    "name": "_ZN13vhumanoffline16VHumanReleaseAllEv",
+    "demangled": "vhumanoffline::VHumanReleaseAll()",
+    "type": "STT_FUNC",
+    "size": 1084
+   },
+   {
+    "addr": "0xa64dc",
+    "name": "_ZN13vhumanoffline14AcceptWaveformEPKci",
+    "demangled": "vhumanoffline::AcceptWaveform(char const*, int)",
+    "type": "STT_FUNC",
+    "size": 12
+   },
+   {
+    "addr": "0xa6204",
+    "name": "_ZN13vhumanoffline14AcceptWaveformEPKsi",
+    "demangled": "vhumanoffline::AcceptWaveform(short const*, int)",
+    "type": "STT_FUNC",
+    "size": 728
+   },
+   {
+    "addr": "0xa421c",
+    "name": "_ZN13vhumanoffline16SetFrameCallbackESt8functionIFvRKNS_18VhumanCallbackArgsEEE",
+    "demangled": "vhumanoffline::SetFrameCallback(std::function<void (vhumanoffline::VhumanCallbackArgs const&)>)",
+    "type": "STT_FUNC",
+    "size": 236
+   }
+  ],
+  "strings": {
+   "ascii_runs": 31987,
+   "utf8_runs": 26705,
+   "unique_clean": 18215,
+   "model_kw": 208,
+   "ver_kw": 169
+  },
+  "sample_key_strings": [
+   "    CMake build tool:            /usr/bin/make",
+   "    JPEG 2000:                   build (ver 2.4.0)",
+   "    Protobuf:                    build (3.19.1)",
+   "    TIFF:                        build (ver 42 - 4.2.0)",
+   "    Timestamp:                   2023-07-28T04:37:20Z",
+   "    WEBP:                        build (ver encoder: 0x020f)",
+   "  Python (for build):            /usr/bin/python2.7",
+   "  Version control:               unknown"
+  ]
+ },
+ "libfuzzy_search.so": {
+  "file": "libfuzzy_search.so",
+  "path_rel": "oem/YoudaoDictPen/output/libs/libfuzzy_search.so",
+  "size": 130032,
+  "mode": "0o644",
+  "sha256": "2bf7806f3720fbd4f7411d5e36bf913499fbd2ecb07ea44343e49418f37f991d",
+  "elf_class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 28368,
+  "e_flags": 0,
+  "phnum": 7,
+  "shnum": 27,
+  "has_symtab": false,
+  "has_debug": false,
+  "has_build_id": true,
+  "has_interp": false,
+  "sections": [
+   {
+    "name": "",
+    "addr": "0x0",
+    "size": 0
+   },
+   {
+    "name": ".note.gnu.build-id",
+    "addr": "0x1c8",
+    "size": 36
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": "0x1f0",
+    "size": 1012
+   },
+   {
+    "name": ".dynsym",
+    "addr": "0x5e8",
+    "size": 5208
+   },
+   {
+    "name": ".dynstr",
+    "addr": "0x1a40",
+    "size": 13799
+   },
+   {
+    "name": ".gnu.version",
+    "addr": "0x5028",
+    "size": 434
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": "0x51e0",
+    "size": 240
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": "0x52d0",
+    "size": 2064
+   },
+   {
+    "name": ".rela.plt",
+    "addr": "0x5ae0",
+    "size": 3024
+   },
+   {
+    "name": ".init",
+    "addr": "0x66b0",
+    "size": 20
+   },
+   {
+    "name": ".plt",
+    "addr": "0x66d0",
+    "size": 2048
+   },
+   {
+    "name": ".text",
+    "addr": "0x6ed0",
+    "size": 83460
+   },
+   {
+    "name": ".fini",
+    "addr": "0x1b4d4",
+    "size": 16
+   },
+   {
+    "name": ".rodata",
+    "addr": "0x1b4f0",
+    "size": 1824
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": "0x1bc10",
+    "size": 692
+   },
+   {
+    "name": ".eh_frame",
+    "addr": "0x1bec8",
+    "size": 7072
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": "0x1da68",
+    "size": 2472
+   },
+   {
+    "name": ".init_array",
+    "addr": "0x2eb10",
+    "size": 24
+   },
+   {
+    "name": ".fini_array",
+    "addr": "0x2eb28",
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": "0x2eb30",
+    "size": 464
+   },
+   {
+    "name": ".dynamic",
+    "addr": "0x2ed00",
+    "size": 512
+   },
+   {
+    "name": ".got",
+    "addr": "0x2ef00",
+    "size": 232
+   },
+   {
+    "name": ".got.plt",
+    "addr": "0x2efe8",
+    "size": 1032
+   },
+   {
+    "name": ".data",
+    "addr": "0x2f3f0",
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": "0x2f400",
+    "size": 80
+   },
+   {
+    "name": ".comment",
+    "addr": "0x0",
+    "size": 48
+   },
+   {
+    "name": ".shstrtab",
+    "addr": "0x0",
+    "size": 252
+   }
+  ],
+  "soname": "libfuzzy_search.so",
+  "needed": [
+   "libstdc++.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": null,
+  "bind_now": false,
+  "version_needs": {
+   "libgcc_s.so.1": [
+    "GCC_3.0"
+   ],
+   "ld-linux-aarch64.so.1": [
+    "GLIBC_2.17"
+   ],
+   "libc.so.6": [
+    "GLIBC_2.17"
+   ],
+   "libstdc++.so.6": [
+    "GLIBCXX_3.4.18",
+    "CXXABI_1.3.5",
+    "GLIBCXX_3.4.9",
+    "CXXABI_1.3",
+    "CXXABI_1.3.9",
+    "GLIBCXX_3.4.11",
+    "GLIBCXX_3.4",
+    "GLIBCXX_3.4.21"
+   ]
+  },
+  "dynsym": {
+   "total": 214,
+   "named": 214,
+   "named_defined": 120,
+   "named_undef": 94,
+   "by_bind": {
+    "STB_GLOBAL": 119,
+    "STB_WEAK": 95
+   },
+   "by_type": {
+    "STT_FUNC": 168,
+    "STT_OBJECT": 35,
+    "STT_NOTYPE": 11
+   },
+   "defined_by_bind": {
+    "STB_GLOBAL": 30,
+    "STB_WEAK": 90
+   },
+   "defined_by_type": {
+    "STT_FUNC": 90,
+    "STT_OBJECT": 23,
+    "STT_NOTYPE": 7
+   },
+   "defined_cpp_mangled": 111,
+   "defined_c_like": 9
+  },
+  "group_count": 65,
+  "top_groups": [
+   [
+    "(other)",
+    12
+   ],
+   [
+    "std::__cxx11",
+    6
+   ],
+   [
+    "long rapidfuzz::detail",
+    6
+   ],
+   [
+    "void std::vector<std",
+    4
+   ],
+   [
+    "std::pair<std",
+    3
+   ],
+   [
+    "std::codecvt_utf8<wchar_t, 1114111ul, ",
+    3
+   ],
+   [
+    "cereal::BinaryOutputArchive",
+    3
+   ],
+   [
+    "cereal::Exception",
+    3
+   ],
+   [
+    "cereal::InputArchive<cereal",
+    3
+   ],
+   [
+    "cereal::OutputArchive<cereal",
+    3
+   ],
+   [
+    "std::_Hashtable<std",
+    3
+   ],
+   [
+    "cereal::BinaryInputArchive",
+    3
+   ]
+  ],
+  "api_count_matched": 10,
+  "key_api": [
+   {
+    "addr": "0x66b0",
+    "name": "_init",
+    "demangled": "_init",
+    "type": "STT_FUNC",
+    "size": 0
+   },
+   {
+    "addr": "0x2f400",
+    "name": "__bss_start",
+    "demangled": "__bss_start",
+    "type": "STT_NOTYPE",
+    "size": 0
+   },
+   {
+    "addr": "0x2f400",
+    "name": "__bss_start__",
+    "demangled": "__bss_start__",
+    "type": "STT_NOTYPE",
+    "size": 0
+   },
+   {
+    "addr": "0x2f418",
+    "name": "_Z9searchersB5cxx11",
+    "demangled": "searchers[abi:cxx11]",
+    "type": "STT_OBJECT",
+    "size": 56
+   },
+   {
+    "addr": "0x19218",
+    "name": "_ZN11FuzzySearchD1Ev",
+    "demangled": "FuzzySearch::~FuzzySearch()",
+    "type": "STT_FUNC",
+    "size": 260
+   },
+   {
+    "addr": "0x19218",
+    "name": "_ZN11FuzzySearchD2Ev",
+    "demangled": "FuzzySearch::~FuzzySearch()",
+    "type": "STT_FUNC",
+    "size": 260
+   },
+   {
+    "addr": "0x17ac8",
+    "name": "_Z24fuzzy_search_release_allv",
+    "demangled": "fuzzy_search_release_all()",
+    "type": "STT_FUNC",
+    "size": 28
+   },
+   {
+    "addr": "0x7be0",
+    "name": "_ZN11FuzzySearch9serializeERSo",
+    "demangled": "FuzzySearch::serialize(std::basic_ostream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 6828
+   },
+   {
+    "addr": "0x17a48",
+    "name": "_Z20fuzzy_search_versionB5cxx11v",
+    "demangled": "fuzzy_search_version[abi:cxx11]()",
+    "type": "STT_FUNC",
+    "size": 48
+   },
+   {
+    "addr": "0x98a8",
+    "name": "_ZN11FuzzySearch11deserializeERSi",
+    "demangled": "FuzzySearch::deserialize(std::basic_istream<char, std::char_traits<char> >&)",
+    "type": "STT_FUNC",
+    "size": 6620
+   }
+  ],
+  "strings": {
+   "ascii_runs": 395,
+   "utf8_runs": 326,
+   "unique_clean": 307,
+   "model_kw": 7,
+   "ver_kw": 41
+  },
+  "sample_key_strings": [
+   ".gnu.version",
+   ".gnu.version_r",
+   ".note.gnu.build-id",
+   "[FuzzySearch] %s create cache file failure",
+   "[FuzzySearch] %s create cache file success",
+   "[FuzzySearch] %s create verify file failure",
+   "[FuzzySearch] %s create verify file success",
+   "[FuzzySearch] %s init failure",
+   "[FuzzySearch] %s init success",
+   "[FuzzySearch] %s init[cache] failure",
+   "[FuzzySearch] %s init[cache] success",
+   "[FuzzySearch] %s inited",
+   "[FuzzySearch] %s release failure",
+   "[FuzzySearch] %s release success",
+   "[FuzzySearch] %s uninit"
+  ]
+ }
+}

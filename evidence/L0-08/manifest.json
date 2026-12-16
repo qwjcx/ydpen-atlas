@@ -1,0 +1,166 @@
+{
+  "bucket": "L0-08",
+  "title": "无线与蜂窝",
+  "rubric": "C",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-16T01:09+08:00",
+  "capture_condition": "设备运行态（RK3562_Orange_V0，Linux 5.10.160 #6 SMP aarch64）；root 只读 SSH（2222）执行 scripts/probe_wireless*.sh（退出码 0，未写 /dev/bes2600、未改 rfkill、未启停服务、未调用 miniapp API）；静态来源 fw_dump/meta/* 与 inventory.json；二进制只在 PC 做 strings/sha256，原件不入库。",
+  "replay_command": "Get-Content -Raw scripts/probe_wireless.sh | ssh -i <key> -p 2222 root@<pen-ip> \"sh -s\"  (cwd=evidence/L0-08；probe_wireless_dt.sh / probe_wireless_extra.sh 同理)",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+  "redaction": "无完整 SN（BT 名 YDPen:MEB0...）、无密钥、无本机绝对路径、无厂商构建路径、无 192.168.x.x（<redacted>/<pen-ip>）、SSID 与 AP BSSID 已掩码；设备自身 Wi-Fi MAC 与蓝牙 BD Address 按主题保留。",
+  "entries": [
+    {
+      "id": "E-b44c9be3492a",
+      "sha256": "b44c9be3492a9509f169b35abfd003c05ad9b40bf4653afd7597a5ff963c7d86",
+      "path": "evidence/L0-08/EVIDENCE.md",
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-28beae84de3e",
+      "sha256": "28beae84de3ee35344c0ef67b1f72980953692d5f6088023373091f9019f1099",
+      "path": "evidence/L0-08/out1_runtime_wireless.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "probe_wireless.sh 输出（脱敏）：ps/lsmod/rfkill/SDIO/bes2600 参数/iw/iwconfig/ip/hciconfig/btmgmt/LTE 设备探测/hal 哈希"
+    },
+    {
+      "id": "E-b0bfe2f1bed6",
+      "sha256": "b0bfe2f1bed60263bad4f8d3eac5ba69ed9254689db2086575fb658f38b87214",
+      "path": "evidence/L0-08/out2_runtime_dt_service.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "probe_wireless_dt.sh 输出：DT wireless-wlan/wireless-bluetooth 属性(hex)、SDIO 驱动、sys_config、dnsmasq/dbus/ubus"
+    },
+    {
+      "id": "E-cd901face514",
+      "sha256": "cd901face5144215c1c1b2816530bce7206b5308613d03c5f2f61f7cba1bd976",
+      "path": "evidence/L0-08/out3_runtime_extra.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "probe_wireless_extra.sh 输出：iw phy 能力、hcitool、wpa.log、recovery 计数、工具版本"
+    },
+    {
+      "id": "E-e196e9f29cec",
+      "sha256": "e196e9f29cec31e5e047bc76723a720f4618b15ba78f1dddc71283ecd7a623ba",
+      "path": "evidence/L0-08/out4_dmesg_wireless.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "fw_dump/meta/dmesg.txt 无线/BT/rfkill/SDIO 行 82 条；122 条重复 busy 行折叠；AP BSSID 脱敏"
+    },
+    {
+      "id": "E-8cf7e076f7a0",
+      "sha256": "8cf7e076f7a07852f14e419db45fd257e8c27ea48d4858c410dcda417fc35bb7",
+      "path": "evidence/L0-08/out5_meta_modules.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "fw_dump/meta 子集：无线/BT 模块、uname(主机名脱敏)、cmdline、devices、DT 顶层、init.d 列表"
+    },
+    {
+      "id": "E-75ea1b11791d",
+      "sha256": "75ea1b11791dcd6ac58667cf27d121e02b1cb117419f00745bc4834d4910f9cf",
+      "path": "evidence/L0-08/out6_configs_scripts.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "rootfs 配置与脚本原文摘录：wpa_supplicant/dnsmasq/dhcpcd/hostapd 键行、S40network、runWpas/runWifiMgr/runBluez/runBtMgr/runBlueAlsa、bt_init.sh、recovery、wake 摘录"
+    },
+    {
+      "id": "E-4669519a12d9",
+      "sha256": "4669519a12d92662045bf5282f23a093eb81bf5bada656485e02c6576841d98d",
+      "path": "evidence/L0-08/out7_binaries_strings.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "inventory sha256 + 关键二进制/模块/固件 strings 摘录（厂商构建路径已过滤）"
+    },
+    {
+      "id": "E-958fc1bd5324",
+      "sha256": "958fc1bd53245fb2410281624c8d1fd9df6b343d61a487409f5984449fd50b70",
+      "path": "evidence/L0-08/out8_jsapi_proxies.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "JSWifiProxy(21)/JSBlueToothProxy(39)/JSLteProxy(16) 方法与回调清单、模块初始化名（由 libjsapi_export_core.so 符号提取）"
+    },
+    {
+      "id": "E-64bdd0cfdaa2",
+      "sha256": "64bdd0cfdaa215dc8f903287a8091bdbb1e3abb652693b1f6008382893845816",
+      "path": "evidence/L0-08/scripts/probe_wireless.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读探针 1（脚本内含脱敏 sed）"
+    },
+    {
+      "id": "E-ff379b97ce4f",
+      "sha256": "ff379b97ce4fe79638f275a5414d6fad9b344b5b8bfac85d32e809150350094d",
+      "path": "evidence/L0-08/scripts/probe_wireless_dt.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读探针 2：DT 与 service 状态"
+    },
+    {
+      "id": "E-6346622e851c",
+      "sha256": "6346622e851ce14b83d0cfcdc0477ea59bb278ce6e6230c03728409047dc50b9",
+      "path": "evidence/L0-08/scripts/probe_wireless_extra.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "运行态只读探针 3：phy/日志/版本"
+    },
+    {
+      "id": "E-4729a6e0009c",
+      "sha256": "4729a6e0009cbbc4466c77e3e5023f15413faa08ab893ec7fc61d65de1b899f9",
+      "path": "evidence/L0-08/scripts/extract_strings.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "PC 侧通用 strings 提取与 JSProxy 符号计数脚本（无硬编码路径）"
+    },
+    {
+      "id": "E-b47926050533",
+      "sha256": "b479260505331f5ca2a666cbb8f5b7fe259ff8150deeb15593d68d88b90581ba",
+      "path": "evidence/pilot/atlas_sample/F_proc.txt",
+      "kind": "source",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "项目既有原料：预检期进程表（含 wpa_supplicant/wifi-manager/dhcpcd/bluealsa/dnsmasq/hciattach/bluetoothd/bt-manager）"
+    },
+    {
+      "id": "E-374f25a7750c",
+      "sha256": "374f25a7750cfc87548b330283d6e053f6d223a1511ff40523cfb4313be5e515",
+      "path": "report/preflight.txt",
+      "kind": "source",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "项目既有原料：预检条件与 wlan0 摘要"
+    },
+    {
+      "id": "E-2a3e7a9b23a0",
+      "sha256": "2a3e7a9b23a0a9cafde4a94efefdc23e9504ee92889cc2bd0e501db921a0e939",
+      "path": "report/preflight.md",
+      "kind": "source",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "项目既有原料：预检报告"
+    },
+    {
+      "id": "E-f917ebc4662c",
+      "sha256": "f917ebc4662ce97050d9883a5511db9cb43f9c997c58c4c4a1df6f742ed15825",
+      "path": "inventory.json",
+      "kind": "source",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "rootfs_x 全量清单与 sha256；本卡二进制/固件/脚本的哈希来源"
+    }
+  ]
+}

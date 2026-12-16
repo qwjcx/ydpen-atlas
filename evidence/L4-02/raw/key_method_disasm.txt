@@ -1,0 +1,686 @@
+==== _ZN13JSCameraProxy13getCameraListER22JQFunctionCallbackInfo @0x44ee8 size=636
+44ee8: stp      x29, x30, [sp, #-0xc0]!                  
+44eec: adrp     x0, #0x9b000                             
+44ef0: mov      x29, sp                                  
+44ef4: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+44ef8: stp      x19, x20, [sp, #0x10]                    
+44efc: add      x20, sp, #0x68                           
+44f00: stp      x21, x22, [sp, #0x20]                    
+44f04: stp      x23, x24, [sp, #0x30]                    
+44f08: mov      x23, x1                                  
+44f0c: stp      x25, x26, [sp, #0x40]                    
+44f10: str      x27, [sp, #0x50]                         
+44f14: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+44f18: str      x1, [sp, #0xb8]                          
+44f1c: mov      x1, #0                                   
+44f20: mov      w0, #0x80                                
+44f24: adrp     x1, #0x6f000                             
+44f28: add      x1, x1, #0x512                           STR@6f512 'JSCameraProxy::getCameraList\n\n'
+44f2c: bl       #0x42240                                 
+44f30: stp      xzr, xzr, [sp, #0x68]                    
+44f34: str      xzr, [sp, #0x78]                         
+44f38: bl       #0x3fd90                                 
+44f3c: add      x21, sp, #0x80                           
+44f40: mov      x8, x21                                  
+44f44: bl       #0x40e80                                 
+44f48: ldp      x24, x25, [sp, #0x80]                    
+44f4c: cmp      x25, x24                                 
+44f50: b.eq     #0x4508c                                 
+44f54: ldp      x0, x22, [sp, #0x68]                     
+44f58: sub      x19, x25, x24                            
+44f5c: ldr      x1, [sp, #0x78]                          
+44f60: sub      x1, x1, x22                              
+44f64: cmp      x1, x19                                  
+44f68: b.lo     #0x44fa8                                 
+44f6c: mov      x2, x22                                  
+44f70: mov      x1, x25                                  
+44f74: mov      x0, x24                                  
+44f78: bl       #0x44e70                                 
+44f7c: ldr      x2, [sp, #0x70]                          
+44f80: mov      x1, x22                                  
+44f84: mov      x0, x22                                  
+44f88: add      x2, x2, x19                              
+44f8c: str      x2, [sp, #0x70]                          
+44f90: bl       #0x43f3c                                 
+44f94: mov      x2, x22                                  
+44f98: mov      x1, x24                                  
+44f9c: mov      x0, x24                                  
+44fa0: bl       #0x40ee0                                 
+44fa4: b        #0x4508c                                 
+44fa8: sub      x0, x22, x0                              
+44fac: mov      x1, #-0x3333333333333334                 
+44fb0: movk     x1, #0xcccd                              
+44fb4: asr      x19, x19, #5                             
+44fb8: asr      x0, x0, #5                               
+44fbc: mul      x19, x19, x1                             
+44fc0: mul      x0, x0, x1                               
+44fc4: mov      x1, #-0x3333333333333334                 
+44fc8: movk     x1, #0xcc, lsl #48                       
+44fcc: sub      x2, x1, x0                               
+44fd0: cmp      x19, x2                                  
+44fd4: b.ls     #0x44fec                                 
+44fd8: adrp     x0, #0x6f000                             
+44fdc: add      x0, x0, #0x531                           STR@6f531 'vector::_M_range_insert'
+44fe0: bl       #0x40d90                                 
+44fe4: mov      x19, x0                                  
+44fe8: b        #0x450d4                                 
+44fec: cmp      x19, x0                                  
+44ff0: csel     x19, x19, x0, hs                         
+44ff4: adds     x19, x19, x0                             
+44ff8: b.hs     #0x4501c                                 
+44ffc: mov      x26, #0                                  
+45000: cbz      x19, #0x45028                            
+45004: cmp      x19, x1                                  
+45008: csel     x19, x19, x1, ls                         
+4500c: mov      x0, #0xa0                                
+45010: mul      x0, x19, x0                              
+45014: bl       #0x3fd80                                 
+45018: b        #0x45024                                 
+4501c: mov      x19, x1                                  
+45020: b        #0x4500c                                 
+45024: mov      x26, x0                                  
+45028: ldr      x0, [sp, #0x68]                          
+4502c: mov      x2, x26                                  
+45030: mov      x1, x22                                  
+45034: bl       #0x43f3c                                 
+45038: mov      x27, x0                                  
+4503c: mov      x2, x0                                   
+45040: mov      x1, x25                                  
+45044: mov      x0, x24                                  
+45048: bl       #0x44e70                                 
+4504c: ldr      x1, [sp, #0x70]                          
+45050: mov      x2, x0                                   
+45054: mov      x0, x22                                  
+45058: bl       #0x43f3c                                 
+4505c: mov      x22, x0                                  
+45060: ldp      x0, x1, [sp, #0x68]                      
+45064: bl       #0x401e0                                 
+45068: ldr      x0, [sp, #0x68]                          
+4506c: cbz      x0, #0x4507c                             
+45070: ldr      x1, [sp, #0x78]                          
+45074: sub      x1, x1, x0                               
+45078: bl       #0x3fc20                                 
+4507c: mov      x0, #0xa0                                
+45080: stp      x26, x22, [sp, #0x68]                    
+45084: madd     x0, x19, x0, x26                         
+45088: str      x0, [sp, #0x78]                          
+4508c: add      x22, sp, #0x98                           
+45090: add      x23, x23, #0x50                          
+45094: mov      x8, x22                                  
+45098: mov      x0, x20                                  
+4509c: bl       #0x40300                                 
+450a0: b        #0x450ec                                 
+450a4: bl       #0x3faf0                                 
+450a8: mov      x1, x27                                  
+450ac: mov      x0, x26                                  
+450b0: bl       #0x401e0                                 
+450b4: cbz      x26, #0x450c8                            
+450b8: mov      x1, #0xa0                                
+450bc: mov      x0, x26                                  
+450c0: mul      x1, x19, x1                              
+450c4: bl       #0x3fc20                                 
+450c8: bl       #0x415f0                                 
+450cc: mov      x19, x0                                  
+450d0: bl       #0x41500                                 
+450d4: mov      x0, x21                                  
+450d8: bl       #0x40090                                 
+450dc: mov      x0, x20                                  
+450e0: bl       #0x40090                                 
+450e4: mov      x0, x19                                  
+450e8: bl       #0x40fd0                                 
+450ec: mov      x1, x22                                  
+450f0: mov      x0, x23                                  
+450f4: bl       #0x423f0                                 
+450f8: mov      x0, x22                                  
+450fc: bl       #0x415e0                                 
+45100: mov      x0, x21                                  
+45104: bl       #0x40090                                 
+45108: mov      x0, x20                                  
+4510c: bl       #0x40090                                 
+45110: adrp     x0, #0x9b000                             
+45114: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+45118: ldr      x2, [sp, #0xb8]                          
+4511c: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+45120: subs     x2, x2, x1                               
+45124: mov      x1, #0                                   
+45128: b.eq     #0x45148                                 
+4512c: bl       #0x420b0                                 
+45130: mov      x19, x0                                  
+45134: mov      x0, x22                                  
+45138: bl       #0x415e0                                 
+4513c: b        #0x450d4                                 
+45140: mov      x19, x0                                  
+45144: b        #0x450dc                                 
+45148: ldp      x19, x20, [sp, #0x10]                    
+4514c: ldp      x21, x22, [sp, #0x20]                    
+45150: ldp      x23, x24, [sp, #0x30]                    
+45154: ldp      x25, x26, [sp, #0x40]                    
+45158: ldr      x27, [sp, #0x50]                         
+4515c: ldp      x29, x30, [sp], #0xc0                    
+45160: ret                                               
+==== _ZN17JBatteryInfoProxy16getBatteryStatusER22JQFunctionCallbackInfo @0x4d97c size=68
+4d97c: stp      x29, x30, [sp, #-0x20]!                  
+4d980: mov      x29, sp                                  
+4d984: stp      x19, x20, [sp, #0x10]                    
+4d988: mov      x20, x1                                  
+4d98c: bl       #0x40970                                 
+4d990: bl       #0x41710                                 
+4d994: and      w2, w0, #0xff                            
+4d998: mov      w19, w2                                  
+4d99c: mov      w0, #0x80                                
+4d9a0: adrp     x1, #0x70000                             
+4d9a4: add      x1, x1, #0xd38                           STR@70d38 'JBatteryInfoProxy::getBatteryStatus %d\n\n'
+4d9a8: bl       #0x42240                                 
+4d9ac: mov      w1, w19                                  
+4d9b0: add      x0, x20, #0x50                           
+4d9b4: ldp      x19, x20, [sp, #0x10]                    
+4d9b8: ldp      x29, x30, [sp], #0x20                    
+4d9bc: b        #0x422e0                                 
+==== _ZN16JSStreamTTSProxy7playTtsER22JQFunctionCallbackInfo @0x534b0 size=624
+534b0: stp      x29, x30, [sp, #-0x1a0]!                 
+534b4: adrp     x0, #0x9b000                             
+534b8: mov      x29, sp                                  
+534bc: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+534c0: stp      x19, x20, [sp, #0x10]                    
+534c4: mov      x19, x1                                  
+534c8: stp      x21, x22, [sp, #0x20]                    
+534cc: add      x20, sp, #0x70                           
+534d0: stp      x23, x24, [sp, #0x30]                    
+534d4: add      x24, x19, #0x50                          
+534d8: stp      x25, x26, [sp, #0x40]                    
+534dc: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+534e0: str      x1, [sp, #0x198]                         
+534e4: mov      x1, #0                                   
+534e8: mov      x0, x19                                  
+534ec: bl       #0x421e0                                 
+534f0: mov      x2, x0                                   
+534f4: ldr      x23, [x19]                               
+534f8: mov      x3, x1                                   
+534fc: mov      x0, x20                                  
+53500: mov      x1, x23                                  
+53504: bl       #0x404f0                                 
+53508: ldr      x0, [sp, #0x80]                          
+5350c: cmn      w0, #7                                   
+53510: b.eq     #0x53528                                 
+53514: adrp     x1, #0x71000                             
+53518: add      x1, x1, #0xa84                           STR@71a84 'method should be string'
+5351c: mov      x0, x24                                  
+53520: bl       #0x41410                                 
+53524: b        #0x5366c                                 
+53528: mov      x0, x19                                  
+5352c: add      x21, sp, #0xa8                           
+53530: mov      w1, #1                                   
+53534: bl       #0x421e0                                 
+53538: mov      x2, x0                                   
+5353c: mov      x3, x1                                   
+53540: mov      x0, x21                                  
+53544: mov      x1, x23                                  
+53548: bl       #0x404f0                                 
+5354c: ldr      x0, [sp, #0xb8]                          
+53550: cmn      w0, #7                                   
+53554: b.eq     #0x5356c                                 
+53558: adrp     x1, #0x71000                             
+5355c: add      x1, x1, #0xa9c                           STR@71a9c 'request should be string'
+53560: mov      x0, x24                                  
+53564: bl       #0x41410                                 
+53568: b        #0x53664                                 
+5356c: mov      x0, x19                                  
+53570: add      x22, sp, #0xe0                           
+53574: mov      w1, #2                                   
+53578: bl       #0x421e0                                 
+5357c: mov      x2, x0                                   
+53580: mov      x3, x1                                   
+53584: mov      x0, x22                                  
+53588: mov      x1, x23                                  
+5358c: bl       #0x404f0                                 
+53590: ldr      x0, [sp, #0xf0]                          
+53594: cmn      w0, #7                                   
+53598: b.eq     #0x535b0                                 
+5359c: adrp     x1, #0x71000                             
+535a0: add      x1, x1, #0xab5                           STR@71ab5 'options should be json string'
+535a4: mov      x0, x24                                  
+535a8: bl       #0x41410                                 
+535ac: b        #0x5365c                                 
+535b0: add      x23, sp, #0x118                          
+535b4: mov      x8, x23                                  
+535b8: bl       #0x41310                                 
+535bc: mov      x1, x23                                  
+535c0: mov      x0, x24                                  
+535c4: bl       #0x423f0                                 
+535c8: bl       #0x3ff90                                 
+535cc: mov      x19, x0                                  
+535d0: mov      x0, x20                                  
+535d4: bl       #0x40060                                 
+535d8: ldr      x1, [sp, #0x98]                          
+535dc: add      x24, sp, #0x138                          
+535e0: add      x2, sp, #0x58                            
+535e4: mov      x0, x24                                  
+535e8: bl       #0x40c70                                 
+535ec: mov      x0, x21                                  
+535f0: bl       #0x40060                                 
+535f4: ldr      x1, [sp, #0xd0]                          
+535f8: add      x25, sp, #0x158                          
+535fc: add      x2, sp, #0x60                            
+53600: mov      x0, x25                                  
+53604: bl       #0x40c70                                 
+53608: mov      x0, x22                                  
+5360c: bl       #0x40060                                 
+53610: ldr      x1, [sp, #0x108]                         
+53614: add      x26, sp, #0x178                          
+53618: add      x2, sp, #0x68                            
+5361c: mov      x0, x26                                  
+53620: bl       #0x40c70                                 
+53624: mov      x4, x26                                  
+53628: mov      x3, x25                                  
+5362c: mov      x2, x24                                  
+53630: mov      x1, x23                                  
+53634: mov      x0, x19                                  
+53638: bl       #0x3fdc0                                 
+5363c: mov      x0, x26                                  
+53640: bl       #0x415e0                                 
+53644: mov      x0, x25                                  
+53648: bl       #0x415e0                                 
+5364c: mov      x0, x24                                  
+53650: bl       #0x415e0                                 
+53654: mov      x0, x23                                  
+53658: bl       #0x415e0                                 
+5365c: mov      x0, x22                                  
+53660: bl       #0x3ff60                                 
+53664: mov      x0, x21                                  
+53668: bl       #0x3ff60                                 
+5366c: mov      x0, x20                                  
+53670: bl       #0x3ff60                                 
+53674: adrp     x0, #0x9b000                             
+53678: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+5367c: ldr      x2, [sp, #0x198]                         
+53680: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+53684: subs     x2, x2, x1                               
+53688: mov      x1, #0                                   
+5368c: b.eq     #0x53708                                 
+53690: bl       #0x420b0                                 
+53694: mov      x19, x0                                  
+53698: mov      x0, x26                                  
+5369c: bl       #0x415e0                                 
+536a0: mov      x0, x25                                  
+536a4: bl       #0x415e0                                 
+536a8: mov      x0, x24                                  
+536ac: bl       #0x415e0                                 
+536b0: mov      x0, x23                                  
+536b4: bl       #0x415e0                                 
+536b8: mov      x0, x22                                  
+536bc: bl       #0x3ff60                                 
+536c0: mov      x0, x21                                  
+536c4: bl       #0x3ff60                                 
+536c8: mov      x0, x20                                  
+536cc: bl       #0x3ff60                                 
+536d0: mov      x0, x19                                  
+536d4: bl       #0x40fd0                                 
+536d8: mov      x19, x0                                  
+536dc: b        #0x536a0                                 
+536e0: mov      x19, x0                                  
+536e4: b        #0x536a8                                 
+536e8: mov      x19, x0                                  
+536ec: b        #0x536b0                                 
+536f0: mov      x19, x0                                  
+536f4: b        #0x536b8                                 
+536f8: mov      x19, x0                                  
+536fc: b        #0x536c0                                 
+53700: mov      x19, x0                                  
+53704: b        #0x536c8                                 
+53708: ldp      x19, x20, [sp, #0x10]                    
+5370c: ldp      x21, x22, [sp, #0x20]                    
+53710: ldp      x23, x24, [sp, #0x30]                    
+53714: ldp      x25, x26, [sp, #0x40]                    
+53718: ldp      x29, x30, [sp], #0x1a0                   
+5371c: ret                                               
+==== _ZN18JSVideoPlayerProxy12initObserverEv @0x6e190 size=740
+6e190: stp      x29, x30, [sp, #-0x120]!                 
+6e194: mov      x29, sp                                  
+6e198: stp      x27, x28, [sp, #0x50]                    
+6e19c: mov      x28, x0                                  
+6e1a0: adrp     x0, #0x9b000                             
+6e1a4: stp      x19, x20, [sp, #0x10]                    
+6e1a8: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+6e1ac: stp      x21, x22, [sp, #0x20]                    
+6e1b0: stp      x23, x24, [sp, #0x30]                    
+6e1b4: stp      x25, x26, [sp, #0x40]                    
+6e1b8: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+6e1bc: str      x1, [sp, #0x118]                         
+6e1c0: mov      x1, #0                                   
+6e1c4: adrp     x0, #0x9c000                             
+6e1c8: add      x0, x0, #0xd70                           
+6e1cc: bl       #0x42270                                 
+6e1d0: ldr      x1, [x0]                                 
+6e1d4: str      x1, [sp, #0x78]                          
+6e1d8: ldr      x1, [x0, #8]                             
+6e1dc: str      x1, [sp, #0x80]                          
+6e1e0: cbz      x1, #0x6e200                             
+6e1e4: adrp     x0, #0x9b000                             
+6e1e8: ldr      x0, [x0, #0xab8]                         GOT-> __libc_single_threaded
+6e1ec: ldrb     w0, [x0]                                 
+6e1f0: cbz      w0, #0x6e220                             
+6e1f4: ldr      w0, [x1, #8]                             
+6e1f8: add      w0, w0, #1                               
+6e1fc: str      w0, [x1, #8]                             
+6e200: add      x21, sp, #0xc8                           
+6e204: add      x20, sp, #0x80                           
+6e208: mov      x0, #0x18                                
+6e20c: stp      xzr, xzr, [sp, #0xc8]                    
+6e210: stp      xzr, xzr, [sp, #0xd8]                    
+6e214: ldr      x24, [sp, #0x78]                         
+6e218: bl       #0x3fd80                                 
+6e21c: b        #0x6e230                                 
+6e220: add      x1, x1, #8                               
+6e224: mov      w0, #1                                   
+6e228: bl       #0x6f290                                 
+6e22c: b        #0x6e200                                 
+6e230: adrp     x1, #0x9b000                             
+6e234: str      x28, [x0, #0x10]                         
+6e238: str      x0, [sp, #0xc8]                          
+6e23c: add      x22, sp, #0x90                           
+6e240: ldr      x1, [x1, #0x500]                         GOT-> _ZN18JSVideoPlayerProxy29onVideoPlayerAudioTypeChangedEiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+6e244: stp      x1, xzr, [x0]                            
+6e248: adrp     x0, #0x9b000                             
+6e24c: stp      xzr, xzr, [sp, #0x88]                    
+6e250: ldr      x0, [x0, #0x1e0]                         GOT-> _ZNSt17_Function_handlerIFviNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM18JSVideoPlayerProxyFviS5_EPS8_St12_PlaceholderILi1EESC_ILi2EEEEE9_M_invokeERKSt9_Any_dataOiOS5_
+6e254: str      x0, [sp, #0xe0]                          
+6e258: adrp     x0, #0x9b000                             
+6e25c: ldr      x0, [x0, #0x280]                         GOT-> _ZNSt17_Function_handlerIFviNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFM18JSVideoPlayerProxyFviS5_EPS8_St12_PlaceholderILi1EESC_ILi2EEEEE10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation
+6e260: str      x0, [sp, #0xd8]                          
+6e264: add      x0, x24, #0x50                           
+6e268: str      x0, [sp, #0x70]                          
+6e26c: bl       #0x40860                                 
+6e270: b        #0x6e290                                 
+6e274: mov      x19, x0                                  
+6e278: mov      x0, x21                                  
+6e27c: bl       #0x40b00                                 
+6e280: mov      x0, x20                                  
+6e284: bl       #0x40280                                 
+6e288: mov      x0, x19                                  
+6e28c: bl       #0x40fd0                                 
+6e290: ldr      w0, [x24, #0x18]                         
+6e294: add      x25, sp, #0xe8                           
+6e298: str      w0, [sp, #0x6c]                          
+6e29c: add      x26, sp, #0x110                          
+6e2a0: add      w1, w0, #1                               
+6e2a4: str      w1, [x24, #0x18]                         
+6e2a8: mov      x0, x25                                  
+6e2ac: mov      x1, x21                                  
+6e2b0: bl       #0x41fa0                                 
+6e2b4: add      x23, sp, #0x70                           
+6e2b8: mov      x2, x25                                  
+6e2bc: add      x1, sp, #0x6c                            
+6e2c0: add      x0, x24, #0x20                           
+6e2c4: stp      xzr, xzr, [sp, #0x108]                   
+6e2c8: bl       #0x40080                                 
+6e2cc: mov      x0, x26                                  
+6e2d0: bl       #0x40280                                 
+6e2d4: mov      x0, x25                                  
+6e2d8: bl       #0x40b00                                 
+6e2dc: ldr      x19, [x24, #0x10]                        
+6e2e0: str      x19, [sp, #0xb8]                         
+6e2e4: ldr      w27, [sp, #0x6c]                         
+6e2e8: str      w27, [sp, #0x98]                         
+6e2ec: cbnz     x19, #0x6e324                            
+6e2f0: mov      x0, #8                                   
+6e2f4: bl       #0x40660                                 
+6e2f8: adrp     x1, #0x9b000                             
+6e2fc: adrp     x2, #0x9b000                             
+6e300: ldr      x1, [x1, #0xed0]                         GOT-> _ZTVSt12bad_weak_ptr
+6e304: ldr      x2, [x2, #0x2d0]                         GOT-> _ZNSt12bad_weak_ptrD1Ev
+6e308: add      x1, x1, #0x10                            RELOC _ITM_deregisterTMCloneTable
+6e30c: str      x1, [x0]                                 
+6e310: adrp     x1, #0x9b000                             
+6e314: ldr      x1, [x1, #0x2d8]                         GOT-> _ZTISt12bad_weak_ptr
+6e318: bl       #0x40e50                                 
+6e31c: mov      x19, x0                                  
+6e320: b        #0x6e394                                 
+6e324: mov      x0, x19                                  
+6e328: bl       #0x40960                                 
+6e32c: tst      w0, #0xff                                
+6e330: b.eq     #0x6e2f0                                 
+6e334: ldr      x26, [x24, #8]                           
+6e338: mov      x0, x19                                  
+6e33c: stp      x26, x19, [sp, #0xa0]                    
+6e340: add      x25, sp, #0xc0                           
+6e344: add      x24, sp, #0xa8                           
+6e348: str      x26, [sp, #0xb0]                         
+6e34c: bl       #0x405e0                                 
+6e350: add      x0, sp, #0xb8                            
+6e354: bl       #0x40280                                 
+6e358: mov      x0, x23                                  
+6e35c: bl       #0x41740                                 
+6e360: mov      x0, x19                                  
+6e364: str      w27, [sp, #0xb0]                         
+6e368: stp      x26, x19, [sp, #0xb8]                    
+6e36c: bl       #0x405e0                                 
+6e370: add      x0, x28, #0x1d8                          
+6e374: str      x0, [sp, #0x70]                          
+6e378: bl       #0x40860                                 
+6e37c: b        #0x6e3a8                                 
+6e380: mov      x19, x0                                  
+6e384: mov      x0, x26                                  
+6e388: bl       #0x40280                                 
+6e38c: mov      x0, x25                                  
+6e390: bl       #0x40b00                                 
+6e394: mov      x0, x23                                  
+6e398: bl       #0x41740                                 
+6e39c: mov      x0, x22                                  
+6e3a0: bl       #0x40280                                 
+6e3a4: b        #0x6e278                                 
+6e3a8: add      x0, x28, #0x1c0                          
+6e3ac: ldp      x1, x2, [x0, #8]                         
+6e3b0: cmp      x1, x2                                   
+6e3b4: b.eq     #0x6e41c                                 
+6e3b8: str      w27, [x1]                                
+6e3bc: stp      x26, x19, [x1, #8]                       
+6e3c0: add      x1, x1, #0x18                            RELOC _ZN19JSUploadAppLogProxy19clearRecoveryLogDirER22JQFunctionCallbackInfo
+6e3c4: str      x1, [x0, #8]                             
+6e3c8: stp      xzr, xzr, [sp, #0xb8]                    
+6e3cc: mov      x0, x23                                  
+6e3d0: bl       #0x41740                                 
+6e3d4: mov      x0, x25                                  
+6e3d8: bl       #0x42190                                 
+6e3dc: mov      x0, x24                                  
+6e3e0: bl       #0x42190                                 
+6e3e4: mov      x0, x22                                  
+6e3e8: bl       #0x40280                                 
+6e3ec: mov      x0, x21                                  
+6e3f0: bl       #0x40b00                                 
+6e3f4: mov      x0, x20                                  
+6e3f8: bl       #0x40280                                 
+6e3fc: adrp     x0, #0x9b000                             
+6e400: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+6e404: ldr      x2, [sp, #0x118]                         
+6e408: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+6e40c: subs     x2, x2, x1                               
+6e410: mov      x1, #0                                   
+6e414: b.eq     #0x6e458                                 
+6e418: bl       #0x420b0                                 
+6e41c: add      x2, sp, #0xb0                            
+6e420: bl       #0x40380                                 
+6e424: b        #0x6e3cc                                 
+6e428: mov      x19, x0                                  
+6e42c: mov      x0, x23                                  
+6e430: bl       #0x41740                                 
+6e434: mov      x0, x25                                  
+6e438: bl       #0x42190                                 
+6e43c: mov      x0, x24                                  
+6e440: bl       #0x42190                                 
+6e444: b        #0x6e39c                                 
+6e448: mov      x19, x0                                  
+6e44c: b        #0x6e434                                 
+6e450: mov      x19, x0                                  
+6e454: b        #0x6e39c                                 
+6e458: ldp      x19, x20, [sp, #0x10]                    
+6e45c: ldp      x21, x22, [sp, #0x20]                    
+6e460: ldp      x23, x24, [sp, #0x30]                    
+6e464: ldp      x25, x26, [sp, #0x40]                    
+6e468: ldp      x27, x28, [sp, #0x50]                    
+6e46c: ldp      x29, x30, [sp], #0x120                   
+6e470: ret                                               
+==== _ZN16JScreenCastProxy9playMediaER22JQFunctionCallbackInfo @0x49bc0 size=656
+49bc0: sub      sp, sp, #0x170                           
+49bc4: adrp     x2, #0x9b000                             
+49bc8: stp      x29, x30, [sp, #0x10]                    
+49bcc: add      x29, sp, #0x10                           
+49bd0: ldr      x2, [x2, #0xd88]                         GOT-> __stack_chk_guard
+49bd4: stp      x19, x20, [sp, #0x20]                    
+49bd8: stp      x21, x22, [sp, #0x30]                    
+49bdc: stp      x23, x24, [sp, #0x40]                    
+49be0: stp      x25, x26, [sp, #0x50]                    
+49be4: stp      x27, x28, [sp, #0x60]                    
+49be8: ldr      x3, [x2]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+49bec: str      x3, [sp, #0x168]                         
+49bf0: mov      x3, #0                                   
+49bf4: ldr      x2, [x0, #0x20]                          
+49bf8: ldr      w0, [x1, #8]                             
+49bfc: cmp      w0, #0                                   
+49c00: b.gt     #0x49c60                                 
+49c04: mov      x4, #0                                   
+49c08: mov      x3, #3                                   
+49c0c: stp      x2, x4, [sp, #0x70]                      
+49c10: cmp      w0, #1                                   
+49c14: str      x3, [sp, #0x80]                          
+49c18: strb     wzr, [sp, #0x88]                         
+49c1c: str      xzr, [sp, #0x98]                         
+49c20: strb     wzr, [sp, #0xa0]                         
+49c24: b.gt     #0x49c70                                 
+49c28: mov      x1, #0                                   
+49c2c: mov      x0, #3                                   
+49c30: add      x20, sp, #0x70                           
+49c34: add      x22, sp, #0xe0                           
+49c38: mov      x8, x22                                  
+49c3c: add      x21, sp, #0xa8                           
+49c40: stp      x2, x1, [sp, #0xa8]                      
+49c44: str      x0, [sp, #0xb8]                          
+49c48: mov      x0, x20                                  
+49c4c: strb     wzr, [sp, #0xc0]                         
+49c50: str      xzr, [sp, #0xd0]                         
+49c54: strb     wzr, [sp, #0xd8]                         
+49c58: bl       #0x407c0                                 
+49c5c: b        #0x49c80                                 
+49c60: ldr      x4, [x1, #0x10]                          
+49c64: ldr      x3, [x4, #8]                             
+49c68: ldr      x4, [x4]                                 
+49c6c: b        #0x49c0c                                 
+49c70: ldr      x1, [x1, #0x10]                          
+49c74: ldr      x0, [x1, #0x18]                          
+49c78: ldr      x1, [x1, #0x10]                          
+49c7c: b        #0x49c30                                 
+49c80: add      x23, sp, #0x100                          
+49c84: mov      x0, x21                                  
+49c88: mov      x8, x23                                  
+49c8c: bl       #0x407c0                                 
+49c90: bl       #0x40b10                                 
+49c94: str      xzr, [sp]                                
+49c98: add      x24, sp, #0x140                          
+49c9c: adrp     x28, #0x70000                            
+49ca0: adrp     x27, #0x70000                            
+49ca4: adrp     x26, #0x70000                            
+49ca8: mov      x8, x24                                  
+49cac: add      x5, x28, #0x689                          STR@70689 'playMedia'
+49cb0: add      x3, x27, #0x5bc                          STR@705bc '<build-path>'
+49cb4: add      x1, x26, #0x628                          STR@70628 'JScreenCastProxy'
+49cb8: mov      x7, #0x71                                
+49cbc: mov      x6, #9                                   
+49cc0: mov      x4, #0x6b                                
+49cc4: mov      w2, #0x80                                
+49cc8: bl       #0x413b0                                 
+49ccc: ldr      x0, [sp, #0x160]                         
+49cd0: adrp     x1, #0x70000                             
+49cd4: add      x1, x1, #0x693                           STR@70693 'mediaUrl='
+49cd8: bl       #0x40c20                                 
+49cdc: add      x25, sp, #0x120                          
+49ce0: mov      x19, x0                                  
+49ce4: mov      x8, x25                                  
+49ce8: mov      x0, x20                                  
+49cec: bl       #0x407c0                                 
+49cf0: mov      x1, x25                                  
+49cf4: mov      x0, x19                                  
+49cf8: bl       #0x40350                                 
+49cfc: bl       #0x41d20                                 
+49d00: mov      x0, x25                                  
+49d04: bl       #0x415e0                                 
+49d08: mov      x0, x24                                  
+49d0c: bl       #0x402e0                                 
+49d10: bl       #0x40b10                                 
+49d14: str      xzr, [sp]                                
+49d18: mov      x8, x24                                  
+49d1c: add      x5, x28, #0x689                          STR@70689 'playMedia'
+49d20: add      x3, x27, #0x5bc                          STR@705bc '<build-path>'
+49d24: add      x1, x26, #0x628                          STR@70628 'JScreenCastProxy'
+49d28: mov      x7, #0x72                                
+49d2c: mov      x6, #9                                   
+49d30: mov      x4, #0x6b                                
+49d34: mov      w2, #0x80                                
+49d38: bl       #0x413b0                                 
+49d3c: ldr      x0, [sp, #0x160]                         
+49d40: adrp     x1, #0x70000                             
+49d44: add      x1, x1, #0x69d                           STR@7069d 'deviceId='
+49d48: bl       #0x40c20                                 
+49d4c: mov      x19, x0                                  
+49d50: mov      x8, x25                                  
+49d54: mov      x0, x21                                  
+49d58: bl       #0x407c0                                 
+49d5c: mov      x1, x25                                  
+49d60: mov      x0, x19                                  
+49d64: bl       #0x40350                                 
+49d68: bl       #0x41d20                                 
+49d6c: mov      x0, x25                                  
+49d70: bl       #0x415e0                                 
+49d74: mov      x0, x24                                  
+49d78: bl       #0x402e0                                 
+49d7c: bl       #0x414d0                                 
+49d80: mov      x2, x23                                  
+49d84: mov      x1, x22                                  
+49d88: bl       #0x40a60                                 
+49d8c: mov      x0, x23                                  
+49d90: bl       #0x415e0                                 
+49d94: mov      x0, x22                                  
+49d98: bl       #0x415e0                                 
+49d9c: mov      x0, x21                                  
+49da0: bl       #0x3ff60                                 
+49da4: mov      x0, x20                                  
+49da8: bl       #0x3ff60                                 
+49dac: adrp     x0, #0x9b000                             
+49db0: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+49db4: ldr      x2, [sp, #0x168]                         
+49db8: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+49dbc: subs     x2, x2, x1                               
+49dc0: mov      x1, #0                                   
+49dc4: b.eq     #0x49e30                                 
+49dc8: bl       #0x420b0                                 
+49dcc: mov      x19, x0                                  
+49dd0: mov      x0, x25                                  
+49dd4: bl       #0x415e0                                 
+49dd8: mov      x0, x24                                  
+49ddc: bl       #0x402e0                                 
+49de0: mov      x0, x23                                  
+49de4: bl       #0x415e0                                 
+49de8: mov      x0, x22                                  
+49dec: bl       #0x415e0                                 
+49df0: mov      x0, x21                                  
+49df4: bl       #0x3ff60                                 
+49df8: mov      x0, x20                                  
+49dfc: bl       #0x3ff60                                 
+49e00: mov      x0, x19                                  
+49e04: bl       #0x40fd0                                 
+49e08: mov      x19, x0                                  
+49e0c: b        #0x49dd8                                 
+49e10: b        #0x49dcc                                 
+49e14: b        #0x49e08                                 
+49e18: mov      x19, x0                                  
+49e1c: b        #0x49de0                                 
+49e20: mov      x19, x0                                  
+49e24: b        #0x49de8                                 
+49e28: mov      x19, x0                                  
+49e2c: b        #0x49df0                                 
+49e30: ldp      x29, x30, [sp, #0x10]                    
+49e34: ldp      x19, x20, [sp, #0x20]                    
+49e38: ldp      x21, x22, [sp, #0x30]                    
+49e3c: ldp      x23, x24, [sp, #0x40]                    
+49e40: ldp      x25, x26, [sp, #0x50]                    
+49e44: ldp      x27, x28, [sp, #0x60]                    
+49e48: add      sp, sp, #0x170                           
+49e4c: ret                                               

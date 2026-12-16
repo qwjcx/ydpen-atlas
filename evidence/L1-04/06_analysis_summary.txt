@@ -1,0 +1,85 @@
+=== L1-04 派生摘要（build_evidence.py，Python 3.14.6）===
+snapshot=/proc/mounts: fw_dump/meta/mounts.txt; df: fw_dump/meta/df.txt; cmdline: fw_dump/meta/cmdline.txt
+
+[1] /proc/mounts 分解（snapshot）
+total_rows=18  /dev-source_rows=9  non-/dev_rows=9
+whole-filesystem rows=3:
+  /dev/mmcblk0p9 -> / type=erofs opts=ro,relatime,user_xattr,acl,cache_strategy=readaround
+  /dev/mmcblk0p11 -> /userdata type=ext4 opts=rw,relatime
+  /dev/mmcblk0p12 -> /userdisk type=ext4 opts=rw,relatime
+file-bind rows=6 across 4 distinct targets:
+  /etc/asound.conf x1
+  /etc/hosts x2
+  /etc/input-event-daemon.conf x1
+  /etc/ssl/certs/ca-certificates.crt x2
+non-/dev rows:
+  devtmpfs -> /dev type=devtmpfs opts=rw,relatime,size=442032k,nr_inodes=110508,mode=755
+  proc -> /proc type=proc opts=rw,relatime
+  devpts -> /dev/pts type=devpts opts=rw,relatime,gid=5,mode=620,ptmxmode=000
+  tmpfs -> /dev/shm type=tmpfs opts=rw,relatime,mode=777
+  tmpfs -> /tmp type=tmpfs opts=rw,relatime
+  tmpfs -> /run type=tmpfs opts=rw,nosuid,nodev,relatime,mode=755
+  sysfs -> /sys type=sysfs opts=rw,relatime
+  debug -> /sys/kernel/debug type=debugfs opts=rw,relatime
+  pstore -> /sys/fs/pstore type=pstore opts=rw,relatime
+
+[2] bind 源路径（live /proc/self/mountinfo，设备时钟 2026-12-15T18:06Z；已脱敏）
+  /etc/asound.conf | root=/etc/asound.conf.VOrange-dvt | 179:9 erofs ro | 建立者 S01systeminit:571 (audio_params_init_on_orange)
+  /etc/input-event-daemon.conf | root=/cfg/input-event-daemon.conf | 179:11 ext4 rw | 建立者 S99input-event-daemon:87 (经 /data -> userdata)
+  /etc/ssl/certs/ca-certificates.crt | root=/mitm_ca/ca-bundle-merged.crt | 179:12 ext4 rw | 根文件系统脚本无引用；挂两次 (mount IDs 29/30)
+  /etc/hosts | root=/mitm_state/hosts.new | 179:12 ext4 rw | 根文件系统脚本无引用；挂两次 (mount IDs 31/32)
+  rootfs_x 全树文本 grep：ca-certificates.crt 仅命中 usr/lib/perl5/.../HTTP/Tiny.pm；/etc/hosts 无初始化脚本命中
+
+[3] tmpfs / devtmpfs
+meminfo: MemTotal=1016288 kB -> half=508144 kB; df -k tmpfs /dev/shm,/tmp,/run 1K-blocks=508144 each
+  df -h shows 497M (508144 KiB = 496.23 MiB); no size= in fstab/mounts -> kernel default 50% RAM (推断)
+  fstab: /dev/shm mode=0777; /tmp mode=1777; /run mode=0755,nosuid,nodev
+  mounts: /dev/shm opts include mode=777; /run opts nosuid,nodev,mode=755; /tmp opts rw,relatime (stat mode 1777 live)
+  devtmpfs: size=442032k nr_inodes=110508 mode=755
+
+[4] swap
+en_swap.sh: SWAP_PARTITION=/userdisk/swap/; dd bs=1024 count=524288 => 536870912 B = 524288 KiB = 512 MiB; du -m <500 => recreate; swappiness=60
+snapshot meminfo: SwapTotal=524284 kB SwapFree=523516 kB (used=768 kB at meminfo capture)
+snapshot dmesg L927: Adding 524284k swap on /userdisk/swap//swap.file. Priority:-2 extents:3 across:3153916k SS
+live /proc/swaps: /userdisk/swap/swap.file file 524284 used 9984 priority -2
+delta file KiB vs active swap KiB: 524288 - 524284 = 4 KiB
+
+[5] original (erofs rootfs_x) vs runtime-bound files (hashes recomputed from stored copies)
+  etc/hosts
+    original(erofs): 42 B  4df3d0efc7e6fda85c62e2bccbd32029ec95707c5c49551dd8ed795dda626842
+    runtime-copy(tar): 112 B  54b02927eb7df1f32303377a2c33abccd29f873f3e344296bf136e2822520027
+  etc/asound.conf (tar runtime copy is byte-identical to VOrange-dvt)
+    original(erofs): 3769 B  c340c2ec61cd2e8fa41252fddf97cf4d471cdd004a341c66477e0feab18fd1c3
+    runtime-copy(tar): 2864 B  7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d
+    compare-file: sources/rootfs/etc/asound.conf.VOrange-dvt 2864 B  7072f4a8c98d672b41eebf2fa2d81eb9085204a41314ca3344127e5b26da304d
+  etc/input-event-daemon.conf
+    original(erofs): 675 B  42f65293015da4b272922d07fe37a36ccb16721d002c51f613a91e9739983607
+    runtime-copy(tar): 764 B  bb2491cd77d6c4041c932a0f9fc09028cddc959a2038cb942a5a4a10e6dc12fd
+    compare-file: sources/rootfs_x/etc/input-event-daemon_Orange.conf 761 B  980fcee259fe60ca60167750cd173f7973c36edc0aee8cde016742cb1bf30d0a
+  etc/fstab (non-bound; tar copy == erofs inventory hash)
+    original(erofs): 503 B  83946b704838859e331c6a25e53faa45e47bdfccec74a2203694bce329bdda10
+    runtime-copy(tar): 503 B  83946b704838859e331c6a25e53faa45e47bdfccec74a2203694bce329bdda10
+  etc/fstab_userdisk (non-bound; tar copy == erofs inventory hash)
+    original(erofs): 122 B  4d27e18bc8d1000a3635aece25bfcc4e7b26e2ae2058410788f9d81cfb88c2e8
+    runtime-copy(tar): 122 B  4d27e18bc8d1000a3635aece25bfcc4e7b26e2ae2058410788f9d81cfb88c2e8
+  etc/ssl/certs/ca-certificates.crt
+    original(erofs, inventory.json + server sha256sum): 233394 B  21ee2f40f0f19bb2cb7eb339a6c459a3621c5395741f657f44d68c99e7118aa4
+    runtime(live sha256sum of bound target): 234550 B  601183c345f912ca2e6e79680a2189bbad7da9bd9e5c05dec9801d86b5cb5458
+
+[6] overlay / 其它
+snapshot overlays rows=0; live mounts overlay rows=0; live /proc/filesystems matched: tmpfs devtmpfs ext4 erofs
+live /proc/modules overlay count=0; /system/lib/modules overlay ko: none
+live /proc/self/mountinfo adds configfs (mount ID 34 /sys/kernel/config), absent from snapshot meta/mounts.txt
+/data -> userdata (relative symlink; live readlink / readlink -f /userdata; tar -tvf shows lrwxrwxrwx ./data -> userdata)
+
+[7] 时间线（snapshot dmesg）
+  0.770671 erofs: (device mmcblk0p9): mounted with root inode @ nid 36
+  0.770703 VFS: Mounted root (erofs filesystem) readonly on device 179:9
+  0.784806 Run /sbin/init as init process
+  0.862871 EXT4-fs (mmcblk0p11): mounted filesystem with ordered data mode
+  0.920065 mount data..
+  0.962182 S01systeminit start miniapp
+  2.412209 S01systeminit start early app over
+  3.363835 EXT4-fs (mmcblk0p12): mounted filesystem with ordered data mode
+  3.372141 system_boot_phase2.status
+  5.161423 Adding 524284k swap on /userdisk/swap//swap.file. Priority:-2 extents:3 across:3153916k SS

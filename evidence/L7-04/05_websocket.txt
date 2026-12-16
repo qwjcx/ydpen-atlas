@@ -1,0 +1,227 @@
+# L7-04 evidence - WebSocket handshake, device_socket, scanner WS message fields
+# source: SNAP-2026-12-15 rootfs_x (read-only SSH) / preset .amr members read in memory
+# lines: [input-key] 0xoffset | sanitized printable string (offset = file offset or .amr member offset)
+#
+== WebSocket base / transport strings (scan hits) ==
+[ddal_business] 0x187cad | onConnected
+[ddal_business] 0x187cc5 | wss://speech-stream-tts.inner.youdao.com/stream_tts
+[ddal_business] 0x187cf9 | wss://openapi.youdao.com/stream_tts/stream_tts
+[ddal_business] 0x187d6e | onDisconnected
+[ddal_business] 0x187daf | onTextMessageReceived
+[ddal_base] 0xc9be0 | websocketpp.transport
+[ddal_base] 0xc9bf6 | websocketpp
+[ddal_base] 0xc9c02 | websocketpp.transport.asio
+[ddal_base] 0xc9c1d | websocketpp.transport.asio.socket
+[ddal_base] 0xc9c58 | websocketpp.processor
+[ddal_base] 0xca880 | The WebSocket protocol version in use does not support this feature
+[ddal_base] 0xcaefa | asio_for_ws
+[ddal_base] 0xcaf06 | <BUILD_PATH>
+[ddal_base] 0xcaf62 | YWebSocketPP
+[ddal_base] 0xcaf6f | asio_for_ws running...
+[ddal_base] 0xcaf86 | asio_for_ws end!!!
+[ddal_base] 0xcb007 | Sec-WebSocket-Origin
+[ddal_base] 0xcb06e | Sec-WebSocket-Key
+[ddal_base] 0xcb080 | <REDACTED-CRED len=18>
+[ddal_base] 0xcb16b | wss://
+[ddal_base] 0xcb172 | ws://
+[ddal_base] 0xcb4ba | Sec-WebSocket-Version
+[ddal_base] 0xcb4d0 | WebSocket Connection 
+[ddal_base] 0xcb6f8 | YWebSocketPrivate
+[ddal_base] 0xcb712 | WEBSOCKET_PRINT_DEBUG_LOG
+[ddal_base] 0xcbaf7 | Call to log_http_result for WebSocket
+[ddal_base] 0xcbbae | Sec-WebSocket-Extensions
+[ddal_base] 0xcc8ba | Sec-WebSocket-Accept
+[ddal_base] 0xcc8cf | Sec-WebSocket-Protocol
+[ddal_base] 0xcc8f0 | websocket
+[ddal_base] 0xcc8fd | Sec-WebSocket-Location
+[ddal_base] 0xcda2a | <REDACTED-CRED len=27>
+[ddal_base] 0xcdce0 | <REDACTED-CRED len=48>
+[ddal_base] 0xcdd11 | <REDACTED-CRED len=38>
+[ddal_base] 0xcdd38 | <REDACTED-CRED len=33>
+[ddal_base] 0xcdd81 | <REDACTED-CRED len=53>
+[ddal_base] 0xcdf38 | <REDACTED-CRED len=62>
+[ddal_base] 0xce0d8 | <REDACTED-CRED len=59>
+[ddal_base] 0xce3d5 | N19yd_base_websocketpp9processor9processorIN11YDALBASEAPI23websocket_client_configEEE
+[ddal_base] 0xcec14 | N19yd_base_websocketpp9processor6hybi00IN11YDALBASEAPI23websocket_client_configEEE
+[ddal_base] 0xcec67 | N19yd_base_websocketpp9processor6hybi13IN11YDALBASEAPI23websocket_client_configEEE
+[ddal_base] 0xcecba | N19yd_base_websocketpp9processor6hybi08IN11YDALBASEAPI23websocket_client_configEEE
+[ddal_base] 0xced0d | N19yd_base_websocketpp9processor6hybi07IN11YDALBASEAPI23websocket_client_configEEE
+[ddal_base] 0xcfe94 | <REDACTED-CRED len=11>/0.8.2
+[libdmgr] 0x282368 | peer does not accept heartbeats
+[libdmgr] 0x282388 | heartbeat request already pending
+[libdmgr] 0x282ab0 | dtls1_heartbeat
+[libdmgr] 0x283f88 | tls1_heartbeat
+[app_parentcontrol] 0x3d659 | heart_beat
+[app_parentcontrol] 0x3f30b | <REDACTED-CRED len=66>
+[app_parentcontrol] 0x3f8b6 | YParentControlPrivate onConnected
+[app_parentcontrol] 0x3f8d8 | YParentControlPrivate onDisconnected
+[app_parentcontrol] 0x3fa5b | ParentControl=text_msg=websocket=insert=:
+[app_parentcontrol] 0x4061c | onTextMessageReceived
+[app_parentcontrol] 0x40676 | YParentControlPrivate::onTextMessageReceived len:
+[app_parentcontrol] 0x406a8 | YParentControlPrivate::onTextMessageReceived packageName
+[app_parentcontrol] 0x406fc | websocket_module businessId : 
+[app_parentcontrol] 0x4079b | YParentControlPrivate::onTextMessageReceived errmsg:
+[app_parentcontrol] 0x409ad | wstoken
+[app_parentcontrol] 0x40b07 | wss://hardware-push-server-test.youdao.com/device_socket/
+[app_parentcontrol] 0x40b41 | wss://hardware-push-server.youdao.com/device_socket/
+[app_parentcontrol] 0x40c2f | device/getWSToken
+[app_parentcontrol] 0x42fae | <REDACTED-CRED len=29>
+[app_universal_scan] 0x34e36 | onConnected
+[app_universal_scan] 0x34e42 | <BUILD_PATH>
+[app_universal_scan] 0x34ec4 | YUniversalScanWebsocket
+[app_universal_scan] 0x34edc | =universalscan=websocket=onConnected=enter=
+[app_universal_scan] 0x34f60 | =universalscan=YUniversalScanWebsocketPrivate=sendQuestion=question=
+[app_universal_scan] 0x34fa5 | ~YUniversalScanWebsocketPrivate
+[app_universal_scan] 0x34fc5 | ~YUniversalScanWebsocketPrivate()
+[app_universal_scan] 0x34fe7 | app_key=%s
+[app_universal_scan] 0x35005 | sign_type=%s
+[app_universal_scan] 0x35012 | cur_time=%s
+[app_universal_scan] 0x3503b | device_sku=%s
+[app_universal_scan] 0x35049 | device_name=%s
+[app_universal_scan] 0x3505a | wss://chat-dictpen.youdao.com/ws/scanner
+[app_universal_scan] 0x35089 | wss://chat.youdao.com/ws/scanner
+[app_universal_scan] 0x350b8 | =universalscan=websocket=webscoket=url=
+[app_universal_scan] 0x3512d | =universalscan=websocket=onError=err=
+[app_universal_scan] 0x3515a | onDisconnected
+[app_universal_scan] 0x35169 | =universalscan=websocket=onDisconnected=enter=serviceStarted=
+[app_universal_scan] 0x351b7 | =universalscan=websocket=onDisconnected=enter=code=
+[app_universal_scan] 0x35206 | onTextMessageReceived
+[app_universal_scan] 0x3521c | =universalscan=websocket=onTextMessageReceived=len=
+[app_universal_scan] 0x35266 | auth.success
+[app_universal_scan] 0x35273 | ws handshake success=m_firstQues=
+[app_universal_scan] 0x3535b | ::YUniversalScanWebsocketPrivate()
+[app_photograph_reading] 0x2e3c5 | onBinaryMessageReceived
+[app_photograph_reading] 0x2e477 | YYouDaoStreamTTS::onBinaryMessageReceived len: 
+[app_photograph_reading] 0x2e4f5 | onConnected
+[app_photograph_reading] 0x2e52e | onDisconnected
+[app_photograph_reading] 0x2e671 | wss://hardware-wrapper-server.youdao.com/ws/tts
+[app_photograph_reading] 0x2e75a | WebSocket connection timeout
+[app_photograph_reading] 0x2e79f | onTextMessageReceived
+[app_photograph_reading] 0x2e7cb | YYouDaoStreamTTS::onTextMessageReceived len: 
+[app_photograph_reading] 0x2e927 | YYouDaoStreamTTS::onTextMessageReceived error: code=
+
+== parentcontrol heartbeat + message fields ==
+[app_parentcontrol] 0x3d652 | action
+[app_parentcontrol] 0x3d659 | heart_beat
+[app_parentcontrol] 0x3d664 | sequence
+[app_parentcontrol] 0x3d66d | product
+[app_parentcontrol] 0x3d675 | dictpen
+[app_parentcontrol] 0x3d67d | device_id
+[app_parentcontrol] 0x3d687 | - ! & , . ? _ + * 1 2 3 4 5 a ai an ang ao ba bai ban bang bao bei ben beng bi bian biao bie bin bing bo bu ca cai can cang cao ce cen ceng cha chai chan chang chao che chen cheng chi chong chou chu chuai chuan chuang chui chun chuo ci cong cou cu cuan cui cun cuo da dai dan dang dao de dei den deng di dia dian diao die ding diu dong dou du duan dui dun duo e ei en er fa fan fang fei fen feng fo f...
+[app_parentcontrol] 0x40505 | ack_msg
+[app_parentcontrol] 0x4050d | msgId
+[app_parentcontrol] 0x40513 | appId
+[app_parentcontrol] 0x40519 | operationEnabled
+[app_parentcontrol] 0x4052a | saveControlMapToLocal
+[app_parentcontrol] 0x40540 | saveControlMapToLocal: 
+[app_parentcontrol] 0x40558 | parentControlMap
+[app_parentcontrol] 0x40569 | onParentControlChanged  appid --->:
+[app_parentcontrol] 0x4058d | @parentcontrol-service  m_controlMap add--->:
+[app_parentcontrol] 0x405bb | status==
+[app_parentcontrol] 0x405c4 |  m_searchAppid=============
+[app_parentcontrol] 0x405e0 | :%s
+[app_parentcontrol] 0x405e4 | pullScenceListId
+[app_parentcontrol] 0x405f5 | YParentControlPrivate create.
+[app_parentcontrol] 0x40613 | REPEATER
+[app_parentcontrol] 0x4061c | onTextMessageReceived
+[app_parentcontrol] 0x40632 | document.Parse error
+[app_parentcontrol] 0x40647 | YParentControlPrivate  data_:
+[app_parentcontrol] 0x40665 | errcode
+[app_parentcontrol] 0x4066d | text_msg
+[app_parentcontrol] 0x40676 | YParentControlPrivate::onTextMessageReceived len:
+[app_parentcontrol] 0x406a8 | YParentControlPrivate::onTextMessageReceived packageName
+[app_parentcontrol] 0x406e1 | message_id
+[app_parentcontrol] 0x406ec | businessId
+[app_parentcontrol] 0x406f7 | list
+[app_parentcontrol] 0x406fc | websocket_module businessId : 
+[app_parentcontrol] 0x4071b | neteaseMusic
+[app_parentcontrol] 0x40728 | wisdom
+[app_parentcontrol] 0x4072f | appStoreInstall
+[app_parentcontrol] 0x4073f | functionId
+[app_parentcontrol] 0x4074a | expertQnA
+[app_parentcontrol] 0x40754 | expertQnA====
+[app_parentcontrol] 0x40762 | onParentControlChanged  send:
+[app_parentcontrol] 0x40780 |   operationEnabled:
+[app_parentcontrol] 0x40794 | errmsg
+[app_parentcontrol] 0x4079b | YParentControlPrivate::onTextMessageReceived errmsg:
+[app_parentcontrol] 0x409ad | wstoken
+[app_parentcontrol] 0x409b5 | reportStudyTime data:--------
+[app_parentcontrol] 0x409d3 | parse pullSceneListRequest data:
+[app_parentcontrol] 0x409f4 | sceneArr size:
+[app_parentcontrol] 0x40a03 | pullSceneListRequest:
+[app_parentcontrol] 0x40a19 |  post request failed
+[app_parentcontrol] 0x40a2e | readControlDbData result=>>>:
+[app_parentcontrol] 0x40a4c | crashdate
+[app_parentcontrol] 0x40a56 | readControlDbData crashdate=====:
+[app_parentcontrol] 0x40a78 | not new crash files... 
+[app_parentcontrol] 0x40a90 |  new crash files is creat ... 
+[app_parentcontrol] 0x40aaf | Failed
+[app_parentcontrol] 0x40ab6 | (:id,:crashdate)
+[app_parentcontrol] 0x40ac7 | db no have data....:
+[app_parentcontrol] 0x40adc | readControlDbData crashdate=====:error>>>>
+[app_parentcontrol] 0x40b07 | wss://hardware-push-server-test.youdao.com/device_socket/
+[app_parentcontrol] 0x40b41 | wss://hardware-push-server.youdao.com/device_socket/
+
+== universal_scan scanner WS block ==
+[app_universal_scan] 0x34e26 | {"end": "true"}
+[app_universal_scan] 0x34e36 | onConnected
+[app_universal_scan] 0x34e42 | <BUILD_PATH>
+[app_universal_scan] 0x34ec4 | YUniversalScanWebsocket
+[app_universal_scan] 0x34edc | =universalscan=websocket=onConnected=enter=
+[app_universal_scan] 0x34f08 | sendAudioData
+[app_universal_scan] 0x34f16 | not connected, skip audio data: 
+[app_universal_scan] 0x34f37 | len
+[app_universal_scan] 0x34f3e | sendQuestion
+[app_universal_scan] 0x34f4b | basic_string::append
+[app_universal_scan] 0x34f60 | =universalscan=YUniversalScanWebsocketPrivate=sendQuestion=question=
+[app_universal_scan] 0x34fa5 | ~YUniversalScanWebsocketPrivate
+[app_universal_scan] 0x34fc5 | ~YUniversalScanWebsocketPrivate()
+[app_universal_scan] 0x34fe7 | app_key=%s
+[app_universal_scan] 0x34ff2 | salt=%s
+[app_universal_scan] 0x34ffa | sign=%s
+[app_universal_scan] 0x35005 | sign_type=%s
+[app_universal_scan] 0x35012 | cur_time=%s
+[app_universal_scan] 0x3501e | product=%s
+[app_universal_scan] 0x35029 | 0.1
+[app_universal_scan] 0x3502d | appVersion=%s
+[app_universal_scan] 0x3503b | device_sku=%s
+[app_universal_scan] 0x35049 | device_name=%s
+[app_universal_scan] 0x3505a | wss://chat-dictpen.youdao.com/ws/scanner
+[app_universal_scan] 0x35083 | %s?%s
+[app_universal_scan] 0x35089 | wss://chat.youdao.com/ws/scanner
+[app_universal_scan] 0x350aa | connectServer
+[app_universal_scan] 0x350b8 | =universalscan=websocket=webscoket=url=
+[app_universal_scan] 0x350e0 | text
+[app_universal_scan] 0x350e5 | threshold_score
+[app_universal_scan] 0x350f5 | lang
+[app_universal_scan] 0x350fa | startCapt
+[app_universal_scan] 0x35104 | not connect, save for future use
+[app_universal_scan] 0x35125 | onError
+[app_universal_scan] 0x3512d | =universalscan=websocket=onError=err=
+[app_universal_scan] 0x35153 | =data=
+[app_universal_scan] 0x3515a | onDisconnected
+[app_universal_scan] 0x35169 | =universalscan=websocket=onDisconnected=enter=serviceStarted=
+[app_universal_scan] 0x351a7 | =arg=
+[app_universal_scan] 0x351ad | =msgUuid=
+[app_universal_scan] 0x351b7 | =universalscan=websocket=onDisconnected=enter=code=
+[app_universal_scan] 0x351eb | =reason=
+[app_universal_scan] 0x351f4 | onDisconnect
+[app_universal_scan] 0x35201 | code
+[app_universal_scan] 0x35206 | onTextMessageReceived
+[app_universal_scan] 0x3521c | =universalscan=websocket=onTextMessageReceived=len=
+[app_universal_scan] 0x35250 | ws error code: 
+[app_universal_scan] 0x35260 | event
+[app_universal_scan] 0x35266 | auth.success
+[app_universal_scan] 0x35273 | ws handshake success=m_firstQues=
+[app_universal_scan] 0x35295 | ws parse error
+[app_universal_scan] 0x352a4 | /oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+[app_universal_scan] 0x352df | getAppKeyAndSecretFromConfig
+[app_universal_scan] 0x352fc | speechasr.json read failed
+[app_universal_scan] 0x35317 | appKey
+[app_universal_scan] 0x3531e | appSecret
+[app_universal_scan] 0x35328 | m_AppKey:
+[app_universal_scan] 0x35332 |  m_AppSecret:
+[app_universal_scan] 0x35340 | speechasr.jsonParse failed
+[app_universal_scan] 0x3535b | ::YUniversalScanWebsocketPrivate()
+[app_universal_scan] 0x3537e | USE_TEST_URL
+[app_universal_scan] 0x3538c | JGDA>;8

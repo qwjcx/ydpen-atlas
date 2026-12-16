@@ -1,0 +1,233 @@
+{
+ "bucket": "L0-03",
+ "title": "显示与触摸",
+ "rubric": "C",
+ "snapshot": "SNAP-2026-12-15",
+ "captured_at": "2026-12-16T00:32..00:56+08:00（设备时钟；SNAP-2026-12-15 窗口）",
+ "capture_condition": "rootfs_x 与 fw_dump 静态快照（SNAP-2026-12-15）+ 设备只读 SSH 补采（root，端口 2222；同一轮开机 5.10.160 #6 SMP aarch64）；采集时屏幕空闲熄屏 screen_on=0；未写设备、未调用 API、未 strace。",
+ "replay_command": "见 EVIDENCE.md §2；probe_display*.sh 经 ssh \"sh -s\" 喂给设备；静态分析用 analyze_elf.py / dump_*.py。",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+ "redaction": "无 SN、无完整密钥、无本机绝对路径、无 LAN 地址、无厂商构建路径；SSH 警告行与主机名已处理；out9 删除 1 行厂商构建路径。",
+ "entries": [
+  {
+   "id": "E-f0128445ffd1",
+   "sha256": "f0128445ffd107c940a84b8c1794fbb0257062797e565d92260e8579cecfea98",
+   "path": "evidence/L0-03/EVIDENCE.md",
+   "bytes": 5897,
+   "kind": "doc",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "本桶证据说明：采集条件、复现命令、脱敏与局限"
+  },
+  {
+   "id": "E-b28c636ac09a",
+   "sha256": "b28c636ac09a24e80c8a4e0a20b9ffd053c2f692adfb2de9b1d8c71f2927eaf1",
+   "path": "evidence/L0-03/analyze_elf.py",
+   "bytes": 2251,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "纯 Python ELF64 解析： dynsym/strings/modinfo；用法见 EVIDENCE.md"
+  },
+  {
+   "id": "E-8b89050c2320",
+   "sha256": "8b89050c2320a9a403e084cf310d3ea6629856cbe4ea18bf5d5692b246897cb3",
+   "path": "evidence/L0-03/dump_bin_strings.py",
+   "bytes": 767,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "对 hal-screen/screen_switch_nodrm/single_drm/drmdevice/input-event-handle/hynitron_touch.ko 做关键字 strings"
+  },
+  {
+   "id": "E-3c2c7ec0bc14",
+   "sha256": "3c2c7ec0bc141ad7a0b49a7d11774d538eb7e652459d82ff9e6302c57d4ebeeb",
+   "path": "evidence/L0-03/dump_deps.py",
+   "bytes": 737,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "输出 ELF DT_NEEDED 与未定义符号；allstrings 输出全部 strings"
+  },
+  {
+   "id": "E-8daa4af88c31",
+   "sha256": "8daa4af88c3152857479fe7aeabaa8d014adc468ee5dbf3b2bfd895fd013e4f8",
+   "path": "evidence/L0-03/dump_jsbrightness.py",
+   "bytes": 1174,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "枚举 JS*Proxy 的 JQFunctionCallbackInfo 方法、JSBrightnessProxy 定义符号与 brightness 字符串"
+  },
+  {
+   "id": "E-daeac78ddbc5",
+   "sha256": "daeac78ddbc5cffd096394e8a8b76f2858de401b6780119a413006c2b22c151f",
+   "path": "evidence/L0-03/out10_meta_dmesg_display.txt",
+   "bytes": 12561,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "fw_dump/meta/dmesg.txt 显示/触摸相关行摘录（带原行号；3574 行中提取）"
+  },
+  {
+   "id": "E-8d8a4c5b0f55",
+   "sha256": "8d8a4c5b0f55f5920ecd2d719d22bba3444414957704a8f2ddb6cd3c63adcef9",
+   "path": "evidence/L0-03/out11_meta_misc.txt",
+   "bytes": 3283,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "fw_dump/meta 静态摘录：uname/cmdline/modules/devices/DT 顶层显示节点/input-event-daemon 挂载"
+  },
+  {
+   "id": "E-cacd08766bc1",
+   "sha256": "cacd08766bc16181996ef058e87bdcd50e87c45d3d3287b8f329d5c91873900b",
+   "path": "evidence/L0-03/out12_inventory_hits.txt",
+   "bytes": 9223,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "inventory.json 显示/触摸/亮度相关命中 194 条"
+  },
+  {
+   "id": "E-3c9130394890",
+   "sha256": "3c9130394890bf63a860846f7f81f7300962b70503607f314477cbec0ff4c04a",
+   "path": "evidence/L0-03/out13_secondary_bright_syms.txt",
+   "bytes": 126,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "libjsapi_export.so（次级 JSAPI 库）brightness 相关 dynsym：仅 2 个未定义引用，无 JSBrightnessProxy"
+  },
+  {
+   "id": "E-c209420d81e0",
+   "sha256": "c209420d81e0b6732d844243d07d129c024504c61f7d1a88e7289d890e0e5494",
+   "path": "evidence/L0-03/out1_live_sysfs_input.txt",
+   "bytes": 14921,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "probe_display.sh 输出（已去 SSH 警告行；主机名替换）：显示/背光/DRM/input/fd 实测"
+  },
+  {
+   "id": "E-1902d946775f",
+   "sha256": "1902d946775f00a0603ec42857e2635aad23960dbae1d19020904909c868699d",
+   "path": "evidence/L0-03/out2_rootfs_scripts.txt",
+   "bytes": 10312,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "probe_rootfs_text.sh 输出：Orange 配置、screen_onoff、len_onoff.sh、screen_switch_drmmode、runLcdEsd、60-drm.rules、S99 片段"
+  },
+  {
+   "id": "E-565c93e03320",
+   "sha256": "565c93e0332077655a4af0cdd1ac2130b6a19ce43c834c0fc085cfd4e43ae792",
+   "path": "evidence/L0-03/out3_jsbrightness_symbols.txt",
+   "bytes": 12881,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "libjsapi_export_core.so dynsym 3189 条统计：15 个 JS*Proxy 类方法表；JSBrightnessProxy 14 个成员；短字符串证据"
+  },
+  {
+   "id": "E-535b0df042d8",
+   "sha256": "535b0df042d8bc5cfaeb24f51abe26e97b58cc127cd0833fe2597d25d550d2fc",
+   "path": "evidence/L0-03/out4_binaries_strings.txt",
+   "bytes": 18093,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "hal-screen、screen_switch_nodrm、single_drm、drmdevice、input-event-handle、hynitron_touch.ko 关键字 strings"
+  },
+  {
+   "id": "E-a4238caa1790",
+   "sha256": "a4238caa1790ddfb61dd64ce3cdd9d7457adb5bca9afb06a5a187b8d740c99b0",
+   "path": "evidence/L0-03/out5_live_dt_touch_debug.txt",
+   "bytes": 6984,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "probe_display2.sh 输出：hynitron@1a / panel@0 DT 原始属性、hyn 模块 sysfs、debugfs dri、framebuffer、ps"
+  },
+  {
+   "id": "E-4a828b62e616",
+   "sha256": "4a828b62e616bc61f197f6dbe6f11f371e9d202ae6cd2ecbb9e67fee19a6c491",
+   "path": "evidence/L0-03/out6_live_backlight_drm_summary.txt",
+   "bytes": 2252,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "probe_display3.sh 输出：brightness-levels 1024B、default 0x3c、dri state（fb127/480x960/rotation=1）、pwm duty 0、中断计数"
+  },
+  {
+   "id": "E-a8669a582612",
+   "sha256": "a8669a582612930897a41e379678d6ff4c11eb1f73d587e9e4003331f9a8b76b",
+   "path": "evidence/L0-03/out7_hal_screen_elf.txt",
+   "bytes": 2867,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "hal-screen DT_NEEDED（libydhal_devices 等）、18 个未定义符号、全部字符串（子命令与 yd_screen_mgr.screen.status）"
+  },
+  {
+   "id": "E-7b2c7995c9b1",
+   "sha256": "7b2c7995c9b175a187f451576c797a93278b7cf54aeeb1684972f4b58844cc8e",
+   "path": "evidence/L0-03/out8_libydhal_devices_strings.txt",
+   "bytes": 3085,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "libydhal_devices.so 关键字 strings：/sys/class/backlight/backlight/bl_power、/sys/devices/platform/backlight/.../brightness 等"
+  },
+  {
+   "id": "E-264f4d5cde2a",
+   "sha256": "264f4d5cde2a038652bfab441714427d4d0436e9b8769f83f83a6d384c5be496",
+   "path": "evidence/L0-03/out9_yddal_brightness_strings.txt",
+   "bytes": 754,
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "libyddal_business_core.so brightness 相关非修饰字符串（删除 1 行厂商构建路径）"
+  },
+  {
+   "id": "E-374ec402ed22",
+   "sha256": "374ec402ed226e74d8d1ec549b2564d7516dfce494c836a249ff530c1d573dd2",
+   "path": "evidence/L0-03/probe_display.sh",
+   "bytes": 3689,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "设备只读探测 1：/sys/class/{backlight,drm}、/dev/dri、debugfs dri、/proc/bus/input/devices、/dev/input/by-path、i2c 1-001a、fd 占用"
+  },
+  {
+   "id": "E-21504626c429",
+   "sha256": "21504626c429941260e984cfc10a25419bf73c9f1f4901a3602ad4e9a8ab839b",
+   "path": "evidence/L0-03/probe_display2.sh",
+   "bytes": 3427,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "设备只读探测 2：hynitron@1a 与 panel@0 设备树、hyn 模块 sysfs、debugfs dri、framebuffer、ps"
+  },
+  {
+   "id": "E-6a185a4a5ee2",
+   "sha256": "6a185a4a5ee2e866c14f932756429e854651ef93e14af20ab1172f1f3e3dd68b",
+   "path": "evidence/L0-03/probe_display3.sh",
+   "bytes": 1474,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "设备只读探测 3：backlight 亮度表、dri summary/state、debug pwm、/proc/interrupts、regulator"
+  },
+  {
+   "id": "E-7eab0fc7e550",
+   "sha256": "7eab0fc7e550248ad4e5b0afe9d8f80fda86d5b98feb511139b71169f5095c2b",
+   "path": "evidence/L0-03/probe_rootfs_text.sh",
+   "bytes": 974,
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "从解包 rootfs_x 读 hal-screen/screen 脚本与配置（ROOTFS_X 环境变量指定根）"
+  }
+ ]
+}

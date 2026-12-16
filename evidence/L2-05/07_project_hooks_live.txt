@@ -1,0 +1,211 @@
+# L2-05 证据 07 · 项目期自启钩子实测（live 笔，只读采集；非原厂）
+# 采集命令: sh -s < scripts/collect_live_hooks.sh  (经由既有只读调试 SSH 入口)
+# 说明: 本文件由 scripts/process_live_capture.py 从 raw/live_hooks_raw.txt 生成；
+#       仅保留钩子/基线进程的 starttime 行，去掉本次 SSH 会话自身的 ps 噪声；IP/MAC/SN 已脱敏。
+# 注意: 这次开机(uptime/btime 见下)是装好项目期钩子之后的二次开机，不是 L2-04 的 21:37 那次采集。
+
+## UPTIME_BTIME
+Wed Dec 16 02:15:41 CST 2026
+1797358541
+5.10.160
+13972.00 50766.18
+btime 1797344569
+
+## 钩子相关进程 starttime（ticks ÷ 100 = 秒；USER_HZ=100）
+t_s	PID	cmdline
+  0.66	137	/usr/bin/guardian_run ubusd
+  0.69	159	/usr/bin/guardian_run /usr/bin/runDictPen
+  0.69	162	/bin/sh /usr/bin/runDictPen
+  0.77	222	/usr/bin/miniapp
+  4.96	1205	sh /userdisk/antishutdown.sh
+  4.99	1221	sh /userdisk/mitm_watchdog.sh
+  5.00	1228	sh /userdisk/antishutdown.sh
+  5.03	1247	/userdisk/node /userdisk/mitm_server.js
+  5.08	1267	sshd: /usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log [listener] 0 of 10-100 startups
+  5.34	1391	input-event-daemon -v
+
+## INITD_SHA256（live /etc/init.d/S??*；与 rootfs.tar 抽取结果一致）
+9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6  /etc/init.d/S01DisableDebugUart
+1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778  /etc/init.d/S01systeminit
+b6ca18fbdbca90fb476369a77b9048bc76c7c9b5b8e5f964810617387b3a806e  /etc/init.d/S10async_commit.sh
+0ac6214ca339065fc0311424d9c0598a147b6130f7c903d1cb6f930eaff9b4d1  /etc/init.d/S20blocklink
+e9c45a92f7fe94f42fbf730ad9fe2990cd7fdaedbb419260c7f1badd04a060d6  /etc/init.d/S20urandom
+8e6dc89f65651b07fb2ee8aac68d70cdb534b0b8c1d8b2d3ab05d3500a77dd8d  /etc/init.d/S21mountall.sh
+4f114cdbcd010d0de9ed7d5d3dbe3168298639ad762aebf1285e49c4b3f7b967  /etc/init.d/S22-app-launcher
+02ebed213a7df243598fb88679661de4ced097c4707ecd2fee45db41e30ee57e  /etc/init.d/S22syslogd
+e2f967bf785912d605e5dd8055e1c2c668e8523a88df1c39109df00eb9564285  /etc/init.d/S23klogd
+a989161398e750ba7416e3345e1bc3011b84ecb51a89273ab4737b5be434311e  /etc/init.d/S23sysctl
+69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e  /etc/init.d/S40load_modules
+cd5629091708cd8b1fe7908abf2c46797de313081eb8efec1365c4578e5cc68e  /etc/init.d/S41dhcpcd
+e8b5508a34c5c9c207050a886ae1d0abe2887ab85fb257bbb45f50d3c6b6163a  /etc/init.d/S49ntp
+5af93244036060e0bfc1b8d66d3e736085d3b86a19b69feb1a166793b483b3f0  /etc/init.d/S50launcher
+8a994fff289c762dd62dbe4219785ce294aa731c38be7544cb61b52c5a217dad  /etc/init.d/S80dnsmasq
+ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f  /etc/init.d/S99-auto-reboot
+684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241  /etc/init.d/S99_run_test_scripts
+1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404  /etc/init.d/S99collect_panic
+a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2  /etc/init.d/S99crond
+d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e  /etc/init.d/S99input-event-daemon
+
+## HOOK_FILES (live; 项目期写入 /userdata 与 /userdisk)
+==== /userdata/rockchip-test/power_lost_test.sh
+bytes=748
+0756a764c93d6122f3b19abe57fd6eddfdb22d3e9c0e95aade910481ede0c701  /userdata/rockchip-test/power_lost_test.sh
+#!/bin/sh
+# 小P 搜题代理自启钩子
+# 由 /etc/init.d/S99-auto-reboot 在开机时 source；/userdata 为持久分区，不会被 /userdisk 清理影响。
+# 注意：本文件是 source 执行，禁止使用 exit，且必须完全后台化，不能阻塞开机。
+[ -x /userdisk/mitm_boot.sh ] && ( setsid sh /userdisk/mitm_boot.sh >/dev/null 2>&1 & )
+[ -x /userdisk/mitm_watchdog.sh ] && [ -z "$(ps -ef | grep mitm_watchdog | grep -av grep)" ] && ( setsid sh /userdisk/mitm_watchdog.sh >/dev/null 2>&1 & )
+true
+[ -x /userdisk/ssh/ssh_boot.sh ] && ( setsid sh /userdisk/ssh/ssh_boot.sh >/dev/null 2>&1 & )
+[ -f /userdisk/antishutdown.enabled ] && [ -x /userdisk/antishutdown.sh ] && ( setsid sh /userdisk/antishutdown.sh >/dev/null 2>&1 & )
+==== /userdisk/skip_re/skip_login.sh
+bytes=433
+a0f27f2ea979e949a763f0417512dab13ab43a7ef8b717fc9c6cd3cc63a78558  /userdisk/skip_re/skip_login.sh
+#!/bin/sh
+# 小P 搜题代理自启钩子（备用层：/etc/init.d/S99_run_test_scripts 会执行本文件）
+[ -x /userdisk/mitm_boot.sh ] && ( setsid sh /userdisk/mitm_boot.sh >/dev/null 2>&1 & )
+true
+[ -x /userdisk/ssh/ssh_boot.sh ] && ( setsid sh /userdisk/ssh/ssh_boot.sh >/dev/null 2>&1 & )
+[ -f /userdisk/antishutdown.enabled ] && [ -x /userdisk/antishutdown.sh ] && ( setsid sh /userdisk/antishutdown.sh >/dev/null 2>&1 & )
+==== /userdisk/ssh/ssh_boot.sh
+bytes=170
+a653558735a359fc24e11f1bdf6fcd3fe9469aa5ba418800aff665b1a6835b87  /userdisk/ssh/ssh_boot.sh
+#!/bin/sh
+if ps -ef | grep -v grep | grep -q 'sshd -f /userdisk/ssh/sshd_config' ; then
+  exit 0
+fi
+/usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log
+==== /userdisk/ssh/install_boot.sh
+bytes=685
+f8055f65ee9a4a62587c32cc177ee4a0dbd3da504b0077f8ecc05bc047f04c74  /userdisk/ssh/install_boot.sh
+#!/bin/sh
+cat > /userdisk/ssh/ssh_boot.sh <<'EOS'
+#!/bin/sh
+if ps -ef | grep -v grep | grep -q 'sshd -f /userdisk/ssh/sshd_config' ; then
+  exit 0
+fi
+/usr/sbin/sshd -f /userdisk/ssh/sshd_config -E /userdisk/ssh/sshd.log
+EOS
+chmod +x /userdisk/ssh/ssh_boot.sh
+LINE='[ -x /userdisk/ssh/ssh_boot.sh ] && ( setsid sh /userdisk/ssh/ssh_boot.sh >/dev/null 2>&1 & )'
+for f in /userdata/rockchip-test/power_lost_test.sh /userdisk/skip_re/skip_login.sh; do
+  grep -q ssh_boot.sh "$f" || printf '%s\n' "$LINE" >> "$f"
+done
+echo '--- tail hooks ---'
+tail -1 /userdata/rockchip-test/power_lost_test.sh
+tail -1 /userdisk/skip_re/skip_login.sh
+echo '--- files ---'
+ls -l /userdisk/ssh/ssh_boot.sh
+
+==== /userdisk/antishutdown.sh
+bytes=235
+284b1b648112e73fae6e8969ac1c5f14c56480de0cb5af4335be494c5140fdd9  /userdisk/antishutdown.sh
+#!/bin/sh
+LOG=/userdisk/antishutdown.log
+echo "$(date): guard start (pid $$)" >> $LOG
+while [ -f /userdisk/antishutdown.enabled ]; do
+  [ -f /tmp/mp3playing ] || touch /tmp/mp3playing
+  sleep 30
+done
+echo "$(date): guard exit" >> $LOG
+==== /userdisk/antishutdown_off.sh
+bytes=350
+9c3f9bbfa6829de571804fa60e7f58a87911595616954397aad88ac30e79fd2c  /userdisk/antishutdown_off.sh
+#!/bin/sh
+rm -f /userdisk/antishutdown.enabled
+pkill -f 'userdisk/antishutdown.sh' 2>/dev/null
+rm -f /tmp/mp3playing
+for f in /userdata/rockchip-test/power_lost_test.sh /userdisk/skip_re/skip_login.sh; do
+  if [ -f "$f" ]; then grep -v antishutdown "$f" > /tmp/_h.tmp && cat /tmp/_h.tmp > "$f"; fi
+done
+rm -f /tmp/_h.tmp
+echo 'antishutdown disabled'
+==== /userdisk/mitm_boot.sh
+bytes=888
+689d33dd3f1f189ec0f63835e2e449bf01893d5b2e6e3a9eff5a7ba09f99b6be  /userdisk/mitm_boot.sh
+#!/bin/sh
+# 搜题 MITM 开机自启（接管 443），不依赖旧组件
+LOG=/userdisk/mitm_boot.log
+UPF=/userdisk/mitm_upstream.txt
+{
+  echo "=== boot $(date) ==="
+  if [ -f "$UPF" ]; then export MITM_UP_IP=$(cat "$UPF"); fi
+  sh /userdisk/netctl.sh ca-on
+  sh /userdisk/netctl.sh hosts-on
+  # 清理任何占用 443 的旧代理
+  pkill -f xiaopproxy 2>/dev/null
+  pkill -f 'xpctl.sh watchdog' 2>/dev/null
+  sleep 1
+  if [ -z "$(ps -ef | grep 'node /userdisk/mitm' | grep -av grep)" ]; then
+    setsid /userdisk/node /userdisk/mitm_server.js >/userdisk/mitm_out.log 2>&1 </dev/null &
+    sleep 3
+  fi
+  if [ -z "$(ps -ef | grep mitm_watchdog | grep -av grep)" ]; then
+    setsid sh /userdisk/mitm_watchdog.sh >/dev/null 2>&1 </dev/null &
+  fi
+  echo "--- 结果 ---"
+  ps -ef | grep -E 'node /userdisk/mitm|mitm_watchdog' | grep -av grep
+  tail -2 /userdisk/mitm_out.log
+} >>$LOG 2>&1
+==== /userdisk/mitm_watchdog.sh
+bytes=316
+b50801c78571e82bd545840049b772e5b09b8a342da4563cb7d856a61d82e09b  /userdisk/mitm_watchdog.sh
+#!/bin/sh
+while :; do
+  if [ -z "$(ps -ef | grep 'node /userdisk/mitm' | grep -av grep)" ]; then
+    if [ -f /userdisk/mitm_upstream.txt ]; then export MITM_UP_IP=$(cat /userdisk/mitm_upstream.txt); fi
+    setsid /userdisk/node /userdisk/mitm_server.js >>/userdisk/mitm_out.log 2>&1 </dev/null &
+  fi
+  sleep 5
+done
+
+## DIRS (live)
+/userdata/rockchip-test:
+total 3
+drwxr-xr-x  2 root root 1024 Dec 15 10:13 .
+drwxr-xr-x 12 root root 1024 Dec 15 10:13 ..
+-rwxr-xr-x  1 root root  748 Dec 15 22:22 power_lost_test.sh
+
+/userdisk/skip_re:
+total 12
+drwxr-xr-x  2 root root 4096 Dec 15 10:13 .
+drwxr-xr-x 20 root root 4096 Dec 15 22:46 ..
+-rwxr-xr-x  1 root root  433 Dec 15 22:22 skip_login.sh
+
+/userdisk/ssh:
+total 96
+drwxr-xr-x  2 root root  4096 Dec 15 22:22 .
+drwxr-xr-x 20 root root  4096 Dec 15 22:46 ..
+-rw-------  1 root root    92 Dec 15 21:12 authorized_keys
+-rw-r--r--  1 root root   685 Dec 15 21:14 install_boot.sh
+-rwxr-xr-x  1 root root   170 Dec 15 21:14 ssh_boot.sh
+-rw-------  1 root root 63553 Dec 16 02:15 sshd.log
+-rw-r--r--  1 root root     5 Dec 15 22:22 sshd.pid
+-rw-r--r--  1 root root   246 Dec 15 21:14 sshd_config
+
+## MITM_BOOT (live; 仅作钩子链条说明，不展开服务器配置)
+#!/bin/sh
+# 搜题 MITM 开机自启（接管 443），不依赖旧组件
+LOG=/userdisk/mitm_boot.log
+UPF=/userdisk/mitm_upstream.txt
+{
+  echo "=== boot $(date) ==="
+  if [ -f "$UPF" ]; then export MITM_UP_IP=$(cat "$UPF"); fi
+  sh /userdisk/netctl.sh ca-on
+  sh /userdisk/netctl.sh hosts-on
+  # 清理任何占用 443 的旧代理
+  pkill -f xiaopproxy 2>/dev/null
+  pkill -f 'xpctl.sh watchdog' 2>/dev/null
+  sleep 1
+  if [ -z "$(ps -ef | grep 'node /userdisk/mitm' | grep -av grep)" ]; then
+    setsid /userdisk/node /userdisk/mitm_server.js >/userdisk/mitm_out.log 2>&1 </dev/null &
+    sleep 3
+  fi
+  if [ -z "$(ps -ef | grep mitm_watchdog | grep -av grep)" ]; then
+    setsid sh /userdisk/mitm_watchdog.sh >/dev/null 2>&1 </dev/null &
+  fi
+  echo "--- 结果 ---"
+  ps -ef | grep -E 'node /userdisk/mitm|mitm_watchdog' | grep -av grep
+  tail -2 /userdisk/mitm_out.log
+} >>$LOG 2>&1

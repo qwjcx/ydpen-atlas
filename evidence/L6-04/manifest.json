@@ -1,0 +1,195 @@
+{
+  "bucket": "L6-04",
+  "title": "TTS 模型与数据（libytts / Fontsyd）",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-16",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读静态采集（服务器 rootfs_x 解包树 + 笔上只读核对）；不含模型权重、原始固件、密钥、完整 SN、内网 IP 或构建绝对路径。",
+  "capture_method": "read-only ssh（python3/hashlib/od/strings/zipfile/ast 解析）+ inventory.json 基线",
+  "items": [
+    {
+      "id": "E-f0255536459a",
+      "sha256": "f0255536459a6d7d4a7742e30bdbc095f4c6543aab5af5a1d2bdb6e0f5a75d92",
+      "size_bytes": 12417,
+      "path": "evidence/L6-04/01_inventory.tsv",
+      "description": "101 个文件的相对路径/字节/sha256（相对 output/tts/）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-b1bbfe9726e5",
+      "sha256": "b1bbfe9726e5761512956a671a0e5fd5b3cfdff97157f9f7b120cf5e652296b8",
+      "size_bytes": 1671,
+      "path": "evidence/L6-04/01_inventory_summary.txt",
+      "description": "类别计数与字节、音色分组小计、重复 sha256 组",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-a2b2ea43da88",
+      "sha256": "a2b2ea43da8884bc45f94d42ae29384015143ef28c818286a0fddf4a5562ed8a",
+      "size_bytes": 31362,
+      "path": "evidence/L6-04/02_rknn_specs.json",
+      "description": "30 个 .rknn 的张量规格（名称/形状/dtype/layout/is_output）、quant 字段、编译器版本、sha256",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-f652d202c750",
+      "sha256": "f652d202c7506df5f16bb732137496100896d5f839255ae407f35bd5678cc752",
+      "size_bytes": 8741,
+      "path": "evidence/L6-04/03_conf_json.txt",
+      "description": "conf.json（8,647 B）全文与 sha256",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-874b8d939861",
+      "sha256": "874b8d939861eacb3a18d76be46f7437caf7efe49b83b5f71c4f87abc1845514",
+      "size_bytes": 7843,
+      "path": "evidence/L6-04/04_formats_and_headers.txt",
+      "description": "头部 hexdump、mecab/matrix/char.bin 字段、文本行数、样例、格式解释",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-add481b5d0f2",
+      "sha256": "add481b5d0f298599e358ddcabf145767eb7a89ee2afc1a5d682886b9ff10f3e",
+      "size_bytes": 49233,
+      "path": "evidence/L6-04/05_npz_structure.json",
+      "description": "6 个 npz 共 230 个 npy 成员的名称/形状/descr/fortran/字节",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-85a6b6e6b717",
+      "sha256": "85a6b6e6b7178ab279c7c22579ca3fedd30e696683e75676a97b363740097f3f",
+      "size_bytes": 961,
+      "path": "evidence/L6-04/06_cipher_tables.txt",
+      "description": "tts.bin 与 patch.txt.bin 的 XOR 0x41 解码（含 tts.bin 实测 sha256）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-f50f6a9d28a7",
+      "sha256": "f50f6a9d28a798346503cf9a9793dc3447ca3323b24f40ca9a670e8bd6f50042",
+      "size_bytes": 13662,
+      "path": "evidence/L6-04/07_ytts_strings.txt",
+      "description": "libytts.so 配置键/模型名/rknn API/端点字符串（构建路径已去除）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-3ba5267fbc4b",
+      "sha256": "3ba5267fbc4b3fae9aad20b1bbda1282b5cbe04fd84233b314a0119712fec0c8",
+      "size_bytes": 7836,
+      "path": "evidence/L6-04/08_live_probe.txt",
+      "description": "笔上只读探针输出：tts.bin、/proc/343 maps/fd、conf.json sha、目录计数、pkg 列表",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-ac8ebf615527",
+      "sha256": "ac8ebf6155275dd2a2768f1e244d5563cda8e1be947bce8b37ce46b111732867",
+      "size_bytes": 185551,
+      "path": "evidence/L6-04/09_scan_raw.json",
+      "description": "全量扫描原始 JSON（101 文件哈希、rknn attrs、npz、头部、文本首部）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-145fee9576d9",
+      "sha256": "145fee9576d97196e22527cbd288edc7b0333674ea3e71c7e05fef1b750200fe",
+      "size_bytes": 3419,
+      "path": "evidence/L6-04/README.md",
+      "description": "证据包说明、复现命令、口径与限制",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-6e02b0318394",
+      "sha256": "6e02b0318394b203855b0490c385e758cfabf29179c31474d82c47fec4feb3d1",
+      "size_bytes": 6905,
+      "path": "evidence/L6-04/scripts/build_evidence.py",
+      "description": "由扫描中间产物生成 01-09 证据文件（本地）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-29afecd96192",
+      "sha256": "29afecd96192ea301c00693fb18e07491d6b4476f3e9dcfc1f25635380875178",
+      "size_bytes": 1049,
+      "path": "evidence/L6-04/scripts/live_probe1.sh",
+      "description": "笔上只读：tts.bin 候选、目录、pkg、进程、libytts 映射",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-5ac43985e2f1",
+      "sha256": "5ac43985e2f16e5074a69e379c9fce8558ee1b78a43a257d61f95202581c34d2",
+      "size_bytes": 845,
+      "path": "evidence/L6-04/scripts/live_probe2.sh",
+      "description": "笔上只读：tts.bin 十六进制、/proc/343 fd/maps、conf.json sha",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-9640e93f4904",
+      "sha256": "9640e93f490496014d08b10347cc41508c10c85ce89ce452f3b0092987e89944",
+      "size_bytes": 2177,
+      "path": "evidence/L6-04/scripts/rem_headers.sh",
+      "description": "服务器只读：关键文件头 hexdump、矩阵维度、文本行数、字符表",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-de4690dba03e",
+      "sha256": "de4690dba03e89710c5f87df849b86cc8a03112048a2416629697eda1627ba0e",
+      "size_bytes": 422,
+      "path": "evidence/L6-04/scripts/rem_patch_decode.py",
+      "description": "patch.txt.bin XOR 0x41 解码",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-7e68050464dd",
+      "sha256": "7e68050464dd88202707270a2852ddfc31a40dde1cd0638bf6774dcad66459c8",
+      "size_bytes": 343,
+      "path": "evidence/L6-04/scripts/rem_probe_rknn.py",
+      "description": "单个 voc rknn attrs 布局探针（服务器只读）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-bffa29d026ff",
+      "sha256": "bffa29d026ff2c9e2201993f0695d44265e1e65ad90793558dd80308767c578f",
+      "size_bytes": 4225,
+      "path": "evidence/L6-04/scripts/rem_scan.py",
+      "description": "服务器只读扫描：101 文件 sha256、rknn attrs 解析、npz/npy 头、文本首部",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-5150436f115f",
+      "sha256": "5150436f115f5d08adaf5add4d69e48149a428766480cabbf827e94c7c589e68",
+      "size_bytes": 441,
+      "path": "evidence/L6-04/scripts/rem_ytts_strings.sh",
+      "description": "libytts.so 路径/配置/模型名字符串过滤",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-f9858851ad20",
+      "sha256": "f9858851ad20529d21792398725c04e879bd94a7b78388a683148fcac7ee8bab",
+      "size_bytes": 538,
+      "path": "evidence/L6-04/scripts/rem_ytts_strings2.sh",
+      "description": "libytts.so 后端/rknn/dat 字符串过滤",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-72feeb17ca41",
+      "sha256": "72feeb17ca41a89f2bba68459bc5d3e1c598dcbe4fda49bca376a6bfca972698",
+      "size_bytes": 476,
+      "path": "evidence/L6-04/scripts/rem_ytts_strings3.sh",
+      "description": "libytts.so 配置键与端点字符串过滤",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-e54f95e7ba08",
+      "sha256": "e54f95e7ba08a7837e576f9859c664a418302d4bf55b6976e6e6d0e52538fd5f",
+      "size_bytes": 372,
+      "path": "evidence/L6-04/scripts/ttsbin_decode.py",
+      "description": "tts.bin XOR 0x41 解码（本地）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-497df5023582",
+      "sha256": "497df5023582f100f763124554dff5913b5be2f3668b900530c11f6cd18cb991",
+      "size_bytes": 3532,
+      "path": "evidence/L6-04/scripts/make_manifest.py",
+      "description": "生成本 manifest",
+      "replay": "recorded"
+    }
+  ]
+}

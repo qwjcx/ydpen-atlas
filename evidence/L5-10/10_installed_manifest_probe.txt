@@ -1,0 +1,70 @@
+== installed manifest.json
+{
+  "appName": "录音服务",
+  "version": "2.8.10",
+  "appid": "8001670668055425",
+  "quickjs": {
+    "version": "20200705",
+    "bigNum": false
+  },
+  "meta": {
+    "otaVersion": "4.8.6"
+  },
+  "props": {
+    "supportUnInstall": false,
+    "addDesktop": {
+      "coco_platform": false,
+      "almond_platform": false,
+      "x3s_platform": false,
+      "apollo_platform": false,
+      "plum_platform": false,
+      "melon_platform": false,
+      "exam_platform": false,
+      "olive_platform": false,
+      "hermes_platform": false,
+      "hermes_plus_platform": false,
+      "y06_platform": false
+    }
+  },
+  "cert": {
+    "app.js.bin": {
+      "size": 1444,
+      "md5": "9778c6d9168df00bf249046a00109474"
+    },
+    "index.js.bin": {
+      "size": 1632,
+      "md5": "673d8cc5dabf4625fd74fa780a7b5827"
+    },
+    "page.js.bin": {
+      "size": 1333,
+      "md5": "d03832ec5a0976999495f2309909eb45"
+    },
+    "services/record-service.js.bin": {
+      "size": 8291,
+      "md5": "f784214cbc0c12381f8f0a557494dd39"
+    },
+    "libs/arm64-orange/libbusiness_record.so": {
+      "size": 190360,
+      "md5": "5e7f0a6133b01868f3266c5f63166f09"
+    },
+    "libs/arm64-orange/libjsapi_record.so": {
+      "size": 206744,
+      "md5": "6660ff6e9e75339f86b56e7a544f6a99"
+    }
+  }
+}== installed a/ dir metadata
+total 32
+drwxr-xr-x 4 root root 4096 Jul 24 16:11 .
+drwxr-xr-x 4 root root 4096 Jul 24 16:11 ..
+-rw-r--r-- 1 root root 1444 Apr 22  2026 app.js.bin
+-rw-r--r-- 1 root root 1632 Apr 22  2026 index.js.bin
+drwxr-xr-x 2 root root 4096 Jul 24 16:11 libs
+-rw-r--r-- 1 root root 1280 Apr 22  2026 manifest.json
+-rw-r--r-- 1 root root 1333 Apr 22  2026 page.js.bin
+drwxr-xr-x 2 root root 4096 Jul 24 16:11 services
+== installed so soname/needed (via strings head)
+-- /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+-rw-r--r-- 1 root root 249480 Jul 24 16:11 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libbusiness_record_683955627.so
+-- /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+-rw-r--r-- 1 root root 374680 Jul 24 16:11 /userdisk/secondary/miniapp/data/mini_app/pkg/8001670668055425/a/libs/libjsapi_record_683955627.so
+== done

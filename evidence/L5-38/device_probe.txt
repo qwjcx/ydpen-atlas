@@ -1,0 +1,87 @@
+﻿== uname ==
+Linux 5.10.160 aarch64
+== base ==
+total 16
+drwxr-xr-x  4 root root 4096 Jul 24 16:11 .
+drwxr-xr-x 40 root root 4096 Dec 15 10:44 ..
+drwxr-xr-x  6 root root 4096 Jul 24 16:11 a
+drwxr-xr-x  2 root root 4096 Aug  5  2017 data
+== installed a top ==
+total 444
+drwxr-xr-x 6 root root  4096 Jul 24 16:11 .
+drwxr-xr-x 4 root root  4096 Jul 24 16:11 ..
+-rw-r--r-- 1 root root 16827 Apr 22  2026 ApolloIndex-6c18035c.js.bin
+-rw-r--r-- 1 root root 80809 Apr 22  2026 ApolloStudyGroupPage-462dc8df.js.bin
+-rw-r--r-- 1 root root  8219 Apr 22  2026 Constant-40dbe3c7.js.bin
+-rw-r--r-- 1 root root 97948 Apr 22  2026 DictPenIndex-190fe936.js.bin
+-rw-r--r-- 1 root root   790 Apr 22  2026 DictPenIndex.js.bin
+-rw-r--r-- 1 root root  1187 Apr 22  2026 VerticalScroller-2736f438.js.bin
+-rw-r--r-- 1 root root 49117 Apr 22  2026 app.js.bin
+-rw-r--r-- 1 root root 16542 Apr 22  2026 app_icon.png
+drwxr-xr-x 3 root root  4096 Jul 24 16:11 assets
+-rw-r--r-- 1 root root 30630 Apr 22  2026 globalManager-22078003.js.bin
+drwxr-xr-x 2 root root  4096 Jul 24 16:11 images
+-rw-r--r-- 1 root root  1452 Apr 22  2026 index.js.bin
+drwxr-xr-x 2 root root  4096 Jul 24 16:11 libs
+-rw-r--r-- 1 root root 80765 Apr 22  2026 list.js.bin
+-rw-r--r-- 1 root root   168 Apr 22  2026 logManager-ae4935c9.js.bin
+-rw-r--r-- 1 root root 11230 Apr 22  2026 manifest.json
+-rw-r--r-- 1 root root   345 Apr 22  2026 page.js.bin
+drwxr-xr-x 2 root root  4096 Jul 24 16:11 services
+== installed a counts ==
+83
+2456	/userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a
+2267859	/userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a
+== installed a groups ==
+images 62
+assets 4
+libs 2
+services 1
+== manifest fields ==
+  "appName": "历史记录",
+  "version": "2.8.10",
+  "appid": "8080292157485624",
+    "version": "20200705",
+== md5 ==
+4ca1ec034f2e9774709d0f0a8798108c  /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/manifest.json
+83bdf63cf73169ac6ee119bc12a2654e  /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/app.js.bin
+ccc1ac9b05eb3ca15279b7aa444a0e76  /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/services/history.js.bin
+c518e6ca7b100da61663a27b10d117dd  /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/list.js.bin
+== libs ==
+-rw-r--r-- 1 root root 229248 Jul 24 16:11 /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs/libbusiness_history_404547366.so
+-rw-r--r-- 1 root root 229288 Jul 24 16:11 /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs/libjsapi_history_404547366.so
+
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs:
+total 456
+drwxr-xr-x 2 root root   4096 Jul 24 16:11 .
+drwxr-xr-x 6 root root   4096 Jul 24 16:11 ..
+-rw-r--r-- 1 root root 229248 Jul 24 16:11 libbusiness_history_404547366.so
+-rw-r--r-- 1 root root 229288 Jul 24 16:11 libjsapi_history_404547366.so
+2d02a8d2fb7fa0ba1b84017728f86f1f  /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs/libbusiness_history_404547366.so
+da8eff03ace83a9660883205460eacf1  /userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs/libjsapi_history_404547366.so
+== data dir ==
+total 8
+drwxr-xr-x 2 root root 4096 Aug  5  2017 .
+drwxr-xr-x 4 root root 4096 Jul 24 16:11 ..
+== jsapi_dump ==
+-rw-r--r-- 1 root root 229288 Dec 15 18:11 /userdisk/jsapi_dump/8080292157485624__libjsapi_history_404547366.so
+da8eff03ace83a9660883205460eacf1  /userdisk/jsapi_dump/8080292157485624__libjsapi_history_404547366.so
+== jsapi_dump strings (module names) ==
+    107 JSHistoryProxy
+      1 custom_init_jsapis: history
+     19 history
+      3 startUploadHistory
+== history db ==
+-rw-r--r-- 1 root root 147456 Dec 14 22:26 /userdisk/database/history.db
+== history db tables ==
+table_history
+== history db schema ==
+CREATE TABLE table_history(word TEXT,translate TEXT,dict_type SMALLINT,src_lang TEXT,dst_lang TEXT,wordgroup_type TINYINT,timestamp BIGINT,uploaded TINYINT DEFAULT 0,primary key (word, src_lang, dst_lang));
+== history db meta ==
+0
+2
+== proc maps history ==
+pid=260
+== logs referencing appid ==
+== log lines (truncated 200) ==
+DONE

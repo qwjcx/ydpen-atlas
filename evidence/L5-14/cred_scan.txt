@@ -1,0 +1,4 @@
+凭据扫描（只记元数据，不落值）
+规则: (a) 24+ 位十六进制 atom 或 20+ 位大小写字母数字混合 atom 掩码为前 2 位+****;
+      (b) 与 appkey/appSecret 标签相邻的 atom 一律掩码。
+命中明细: [{"module": "index.js.bin", "atom_index": 2041, "label": "appkey", "length": 16, "class": "hex", "masked": "57****"}, {"module": "index.js.bin", "atom_index": 2043, "label": "appkey", "length": 32, "class": "mixed", "masked": "bc****"}, {"module": "index.js.bin", "atom_index": 2043, "label": "appSecret", "length": 32, "class": "mixed", "masked": "bc****"}]

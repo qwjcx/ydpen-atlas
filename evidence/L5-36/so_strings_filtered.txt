@@ -1,0 +1,49 @@
+# L5-36 native library strings (Tier 1, redacted)
+# scope: application strings only; mangled symbols listed in elf_report.json (demangled)
+# redaction: build-root/RPATH path dropped; credential-like tokens masked; compiler/section strings omitted
+
+[libjsapi_verify.so] raw_strings=417 bytes=67480
+build_path_or_rpath_strings_dropped=1 ssml_templates=2 pinyin_tables=1
+13371  _verify_mutex
+13403  _verify_proxys
+21831  libbusiness_verify.so
+22825  libuuid.so.1
+23081  libjsapi_verify.so
+49028  verify
+49035  default
+49043  startVerify
+49055  startMockVerify
+49071  unloginPageBackButtonClicked
+49100  verifyStateChanged
+49119  JSVerifyProxy::unloginPageBackButtonClicked
+49165  verify_module_init setObjectCreator cppObj:%x 
+49214  [CJK pinyin syllable table, one string, 1756 bytes, omitted]
+50971  pinYinPos
+50981  pinyinWithNum
+51044  [SSML template] <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+51266  [SSML template] <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+51632  13JSVerifyProxy
+
+[libbusiness_verify.so] raw_strings=369 bytes=55192
+build_path_or_rpath_strings_dropped=2 ssml_templates=2 pinyin_tables=1
+18124  libuuid.so.1
+18380  libbusiness_verify.so
+38546  https://fanyiegg-test.youdao.com/fanyidanapi/activation/v2/verify
+38612  https://fanyidan.youdao.com/fanyidanapi/activation/v2/verify
+38677  uuid
+38687  license
+38695  getVerifyResult
+38824  YVerifyManager
+38839  licenseSaved
+38857  checkResponse
+38871  request error
+38885  request result parse error, text:
+38930  r.text
+38937  r.url
+38943  r.status_code
+38957  r.error.message
+38973  [CJK pinyin syllable table, one string, 1756 bytes, omitted]
+40730  pinYinPos
+40740  pinyinWithNum
+40803  [SSML template] <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+41025  [SSML template] <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>

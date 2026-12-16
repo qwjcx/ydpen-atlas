@@ -1,0 +1,14 @@
+# 来源: fw_dump/meta/dmesg.txt（SNAP-2026-12-15 快照；行号指原文件）
+# 过滤: rk817-codec|sai|asoc|pdm|i2s|alsa|sound|snd|codec|audio；排除 rk817-bat/battery/charger
+
+total dmesg lines=3574；命中 9 行
+
+L104: [    0.363601] Advanced Linux Sound Architecture Driver Initialized.
+L164: [    0.448412] vccio_acodec: Bringing 600000uV into 3100000-3100000uV
+L165: [    0.449107] vccio_acodec: supplied by vcc_sys
+L269: [    0.492959] rk817-codec rk817-codec: DMA mask not set
+L270: [    0.493221] [evan]i2s_module_disable=false
+L340: [    0.710158] rk817-codec rk817-codec: rk817_probe: chip_name:0x81, chip_ver:0x75
+L488: [    0.768905] ALSA device list:
+L489: [    0.768913]   #0: ff800000.sai-rk817-hifi
+L847: [    4.763880] usbcore: registered new interface driver snd-usb-audio

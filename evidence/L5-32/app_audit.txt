@@ -1,0 +1,26 @@
+L5-32 听力精选 app audit (rubric A)
+source tree: b/ (Tier-0 vault; device installed slot b)
+files=624 bytes=26052639 ext={"bin":{"count":224,"bytes":8159819},"png":{"count":396,"bytes":6340101},"gif":{"count":1,"bytes":6041651},"so":{"count":2,"bytes":5433304},"json":{"count":1,"bytes":77764}}
+manifest bytes=77764 sha256=408ba567bd6566d01aec5196e7b03a4522b5525ce5ba82399595c01d61b56419 md5=a8e2cfcf8747f17535ab092ea3ab76bd
+manifest keys=appName,version,appid,icon,quickjs,meta,props,cert
+identity appName=听力精选 version=2.8.10 appid=8080232418330628 icon=app_icon.png quickjs={"version":"20200705","bigNum":false} meta={"otaVersion":"4.8.6"}
+props keys=supportUnInstall,addDesktop,supportCleanUp,Icons,AppTitle
+props.addDesktop={"coco_platform":false,"almond_platform":false,"x3s_platform":false,"apollo_platform":false,"hermes_platform":false,"plum_platform":false,"melon_platform":false,"exam_platform":true,"olive_platform":false,"pear_platform":false,"peach_platform":false,"pineapple_platform":false,"hermes_plus_platform":false,"popcorn_platform":false,"y02_1_platform":false,"y03_platform":false,"y09_platform":false,"y09p_platform":false,"y08_platform":false,"y06_platform":true,"y07_platform":true,"y05_platform":true,"y11_platform":false}
+props.AppTitle={"theme-y06":"USB上传","theme-y05":"USB上传","theme-y07":"有道随身听"}
+props.Icons={"theme-exam":"assets/images/app_icon/theme-exam/app_icon.png","theme-y06":"assets/images/app_icon/theme-y06/app_icon.png","theme-y05":"assets/images/app_icon/theme-y05/app_icon.png","theme-y07":"assets/images/app_icon/theme-y07/app_icon.png"}
+cert entries=622 ext={"bin":224,"png":395,"gif":1,"so":2} ok=620 bad=0 missing=2 not_in_cert=["app_icon.png","libs/libbusiness_listening_1027747295.so","libs/libjsapi_listening_1027747295.so","manifest.json"]
+cert libs reconcile=[{"cert_key":"libs/arm64-orange/libbusiness_listening.so","cert_size":2533272,"cert_md5":"f857f0a46e95c9433ee2617739b76b31","installed":[{"rel":"libs/libbusiness_listening_1027747295.so","size":2890112,"md5":"83439971a36b3274e047251b807579c6"}],"size_match":false,"md5_match":false},{"cert_key":"libs/arm64-orange/libjsapi_listening.so","cert_size":1415064,"cert_md5":"6088a36548d4b5aac77901ac5361ee8b","installed":[{"rel":"libs/libjsapi_listening_1027747295.so","size":2543192,"md5":"67c09370fe8372558874d7c6c723d36d"}],"size_match":false,"md5_match":false}]
+js.bin=224 nested=6 bytes=8159819 atoms=53144 wide=677 files_with_wide=100
+nested js.bin: providers/listeningMediaListProvider.js.bin [97 atoms, 4123B]; providers/listeningThirdSourceMediaListProvider.js.bin [97 atoms, 4178B]; providers/myDownloadListeningMediaListProvider.js.bin [97 atoms, 4185B]; providers/myFavoriteListeningMediaListProvider.js.bin [97 atoms, 4184B]; providers/usbListeningMediaListProvider.js.bin [73 atoms, 3343B]; services/listeningService.js.bin [56 atoms, 2209B]
+depgraph nodes=224 edges_unique=1579 edges_raw=1579 dangling=0 roots=31 (app.js.bin root=true)
+pages=24 unique=24
+hooks={"onLaunch":1,"onShow":3,"onHide":3,"onDestroy":7,"onError":0,"beforeVueInstantiate":1,"onNewOptions":8,"onLoad":3,"onUnload":3,"onChangeLocale":1,"pageShowing":38,"pageHidden":38,"created":14,"mounted":79,"beforeDestroy":71,"updated":2,"destroyed":0,"watch":13,"computed":113,"methods":116,"render":132,"staticRenderFns":131,"_scopeId":131,"__file":131,"_compiled":131,"_withStripped":131,"beforeCreate":1,"beforeMount":1}
+vue render=132 staticRenderFns=131 file_markers=209 prefix_groups={"other":2,"<src>(shared)":25,"src":182} scope_ids=207
+themes(app.js)=theme-almond,theme-apollo,theme-coco,theme-exam,theme-hermes,theme-hermes-plus,theme-melon,theme-olive,theme-peach,theme-pear,theme-pineapple,theme-plum,theme-popcorn,theme-x3s,theme-y02-1,theme-y03,theme-y05,theme-y06,theme-y07,theme-y08,theme-y09,theme-y09p,theme-y11
+themes(all)=theme-almond,theme-apollo,theme-coco,theme-container,theme-exam,theme-hermes,theme-hermes-plus,theme-item,theme-melon,theme-olive,theme-peach,theme-pear,theme-pineapple,theme-plum,theme-popcorn,theme-x3s,theme-y02-1,theme-y03,theme-y03-270,theme-y05,theme-y06,theme-y07,theme-y07-270,theme-y08,theme-y09,theme-y09p,theme-y11
+images={"png":{"count":381,"bytes":5185729},"gif":{"count":1,"bytes":6041651}} referenced=380 unreferenced=2
+assets count=14 bytes=1134157
+libs: libs/libbusiness_listening_1027747295.so 2890112B sha256=2cd387719c0dcc1f5a226f4e69ebae65176cdc07837d80532f4a471c9f8ea837 | libs/libjsapi_listening_1027747295.so 2543192B sha256=7547bd9349393c746caca412cdb3c87815f1a7223320507915e79d0bbdfed376
+service_proxy files=56
+get*Manager getters=getGlobalManager:39, getYdListenManager:36, getLogManager:33, getWifiManager:28, getYdFavoriteManager:17, getListeningManager:7, getUserCenterManager:7, getLearningCenterManager:6, getAppStoreManager:6, getParentControlManager:6, getMyDownloadManager:5, getPointsManager:5, getLteManager:4, getUsbListenManager:4, getButtonEventManager:3, getSystemInfoManager:1, getVideoManager:1
+ui cjk wide unique=211

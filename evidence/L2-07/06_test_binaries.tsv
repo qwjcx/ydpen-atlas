@@ -1,0 +1,20 @@
+path	bytes	mode	sha256	format	note
+usr/bin/ota_hal_test	14384	0o755	8329dec02445088e5f774eee9be2ed78059da5c20792dd90ac2a42c30314d3e7	ELF64 aarch64 PIE, stripped (file 核对)	无脚本引用；用途未知
+usr/bin/ts_test	24536	0o755	5a58b0c84643144893e3fa48636ffe4f585f9b4000121486c1a34913de14b237	ELF64 aarch64 PIE, stripped (file 核对)	无脚本引用；触摸屏测试工具（命名/链接库推断）
+usr/bin/ts_test_mt	28760	0o755	934f5a0f5fea46af5055f67f7b42215ae3823fff203132a39e2a42852669c645	未单独 file 核对	无脚本引用；多线程触摸测试（命名推断）
+usr/bin/rknn_common_test	5588736	0o755	c73e811a4a9d5afab920bf5f8bc7f194ed8bc4d6a8ca917532f361b313290eaa	ELF64 aarch64, stripped (file 核对)	rockchip-test/npu2/npu_stress_test.sh、rknn_demo.sh
+usr/bin/vpu_api_test	14304	0o755	636be7d987f669e728e852ccfd7899d8a5ee08646815de2a06cd4ed0db76c5aa	未单独 file 核对	无脚本引用
+usr/bin/mpi_enc_test	80920	0o755	17d9f06ebe45e4493598fb12b0ee7a92fd9323e00d3a785ef96328e326cc02b8	未单独 file 核对	无脚本引用
+usr/bin/mpi_dec_test	56344	0o755	66b3e4cf3b6485769978921cfff2e764e8d60e3d6ab9271f8b6fe6e30b40994d	未单独 file 核对	无脚本引用
+usr/bin/mpi_enc_mt_test	80920	0o755	70ed0814ccded6c1071bf25738252c07e62f07d71859f75faf04c74e9a1f52e7	未单独 file 核对	无脚本引用
+usr/bin/mpi_dec_mt_test	52248	0o755	d6f2004c66a37f200a592793f72097cf9dbc9c48cba394e800d30b3a5b842cb9	未单独 file 核对	无脚本引用
+usr/bin/mpi_dec_nt_test	52248	0o755	f58a283c6c6ad5162a0c14fa6636dac1eb9ff87d1fa3f72b10c44455becd5b71	未单独 file 核对	无脚本引用
+usr/bin/mpi_dec_multi_test	52248	0o755	ab3b408ccc230236a4cb99c5a640e1486da86f9fb3d768bbe0a433d5b5b0358c	未单独 file 核对	无脚本引用
+usr/bin/mpi_rc2_test	77472	0o755	6f0aa5906c04999ffa041b3d404e129fcbcc7e15df620861c0a7461b1bda47dd	未单独 file 核对	无脚本引用
+usr/bin/sender_tester	10096	0o755	47a81e25ea326ea0eb229557b88927dbcf36868305926e838c2245321f060a87	未单独 file 核对	无脚本引用
+usr/bin/deadline_test	38768	0o755	4aab2fdf2cb89bd8350172f372216bb732e3020cc30753e053acad24989b3cb6	未单独 file 核对	无脚本引用
+usr/bin/mpp_info_test	14192	0o755	08fe7cde37ab8f509718e466275dc7e3711a03307da619c9160257f7878ea73c	未单独 file 核对	无脚本引用
+bin/stressapptest	MISSING			未单独 file 核对	usr/bin/stressapptest_test.sh、rockchip-test/ddr/stressapptest_test.sh
+bin/memtester	MISSING			未单独 file 核对	rockchip-test/ddr/memtester_test.sh
+usr/bin/ota_mgr	47336	0o755	f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce	ELF64 aarch64 PIE, stripped (file 核对)	runOtaMgr 常驻；引用 ota_shm_data
+usr/bin/ota_download	109144	0o755	085f7a0cf9b8ddece28b0b88d65f6eebc7b538f8c25a8fa21a7fd83e1761b773	ELF64 aarch64 PIE, stripped (file 核对)	strings 引用 ota_shm_data；调用方未在脚本中定位

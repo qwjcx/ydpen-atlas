@@ -1,0 +1,23 @@
+CA trust store: snapshot (rootfs_x, ro erofs) vs live device
+== snapshot (inventory.json + server rootfs_x) ==
+path: etc/ssl/certs/ca-certificates.crt
+bytes: 233394
+sha256: 21ee2f40f0f19bb2cb7eb339a6c459a3621c5395741f657f44d68c99e7118aa4
+mode: 0644  mtime: 2026-04-22
+BEGIN CERTIFICATE blocks: 148
+etc/ssl/openssl.cnf sha256: f10ba64917b4458fafc1e078c2eb9e6a7602e68fc98c2e9e6df5e1636ae27d6b (10909 B, identical to openssl.cnf.dist)
+etc/ssl/certs entries: 297 (296 symlinks + 1 regular file)
+== live device (2026-12-15 read-only probe) ==
+path: /etc/ssl/certs/ca-certificates.crt
+bytes: 234550
+sha256: 601183c345f912ca2e6e79680a2189bbad7da9bd9e5c05dec9801d86b5cb5458
+mode: 0644  uid/gid: 0/0  inode: 912137  mtime: 2026-12-15 22:22:54 +0800
+BEGIN CERTIFICATE blocks: 149
+certs dir: 297 entries (296 symlinks + 1 regular file)
+openssl.cnf: identical sha256 to snapshot
+== mount ==
+/proc/mounts: /dev/mmcblk0p12 on /etc/ssl/certs/ca-certificates.crt type ext4 (rw,relatime) -- listed twice
+source is on the userdisk partition (see L1-04 card section 4.5); live file overrides the ro rootfs file
+== interpretation ==
+stock bundle (snapshot, 148 certs) differs from live mounted bundle (149 certs, +1 certificate, +1156 bytes).
+OpenSSL/libcurl default trust path on this device resolves to the mounted file. Whether the extra cert is trusted for a given app depends on app CA options (not verified).

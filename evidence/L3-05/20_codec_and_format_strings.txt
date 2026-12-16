@@ -1,0 +1,52 @@
+# L3-05 编解码/格式字符串证据（Tier 1 脱敏；只读 strings 探针）
+# 来源：libopencv_imgcodecs.so.3.4.3 / libopencv_objdetect.so.3.4.3 / libjpeg.so.8.2.2 / libpng16.so.16.37.0 / libturbojpeg.so.0.2.0 的受限节选
+# 说明：内嵌源码文件名/符号说明「编译进来」的格式族；运行期实际可用性未调用验证（记【推断】）
+# snapshot: SNAP-2026-12-15
+
+## 1. imgcodecs 内嵌编解码源码（grfmt_* / 辅助）
+grfmt_base.cpp
+grfmt_bmp.cpp
+grfmt_exr.cpp
+grfmt_hdr.cpp
+grfmt_jpeg2000.cpp
+grfmt_pam.cpp
+grfmt_png.cpp
+grfmt_pxm.cpp
+grfmt_sunras.cpp
+grfmt_tiff.cpp
+bitstrm.cpp
+rgbe.cpp
+loadsave.cpp
+utils.cpp
+
+## 2. imgcodecs 内嵌的第三方编解码器（字符串/符号）
+- libjpeg-turbo 1.5.3 内嵌串："OpenCV version 1.5.3 (build opencv-3.4.3-libjpeg-turbo)"；"Copyright (C) 1991-2017 The libjpeg-turbo Project and many others"
+- libpng 1.6.34 内嵌串："1.6.34"；"libpng error: %s"；"libpng warning: %s"
+- libtiff 内嵌串："Not a TIFF file, bad version number %d (0x%x)"；"LIBTIFF_ALLOW_LARGE_LIBJPEG_MEM_ALLOC"
+- JasPer（JPEG2000）："Creator: JasPer Version %s"
+- zlib："zlib IO error" / "unexpected zlib return code" / "bad parameters to zlib"
+- WebP：无独立 libwebp.so；WebP/VP8 符号直接导出在 imgcodecs（见下）
+
+## 3. imgcodecs 导出的 WebP/VP8 符号（66 个，前缀统计）
+WebPDecode*/WebPDecode*Into（12）、WebPEncode*/WebPEncodeLossless*（9）、WebPPicture*（15）、WebPConfig*/WebPInit*/WebPGet*（6）、VP8*/VP8L*（5）、其它（WebPCopyPixels、WebPCopyPlane、WebPFree、WebPMemoryWriter 等）
+完整清单见 05_dynsym_opencv343_imgcodecs.tsv（filter 前缀 WebP/VP8）
+
+## 4. imgcodecs 公开导出 API（cv:: 与 C）
+cv::imread(cv::String const&, int)
+cv::imwrite(cv::String const&, cv::_InputArray const&, std::vector<int> const&)
+cv::imreadmulti(cv::String const&, std::vector<cv::Mat>&, int)
+cv::imdecode(cv::_InputArray const&, int)
+cv::imdecode(cv::_InputArray const&, int, cv::Mat*)
+cv::imencode(cv::String const&, cv::_InputArray const&, std::vector<unsigned char>&, std::vector<int> const&)
+C API：cvLoadImage / cvLoadImageM / cvSaveImage / cvDecodeImage / cvDecodeImageM / cvEncodeImage / cvConvertImage / cvHaveImageReader / cvHaveImageWriter
+
+## 5. objdetect 格式标识串
+"{:opencv-cascade-classifier"
+"opencv-haar-classifier"
+"{opencv-object-detector-hog"
+"opencv-object-detector-hog"
+内嵌源码：cascadedetect.cpp / cascadedetect.hpp / haar.cpp / hog.cpp / qrcode.cpp / detection_based_tracker.cpp
+
+## 6. 与 L6-05 的对接点
+- L6-05 §7 的 cascade_0507.xml（50,012 B，opencv_storage Haar 级联）与 objdetect 的 opencv-haar-classifier 格式标识同类【推断：格式同族，运行期加载未验证】
+- libYoudaoStitch.so 导入 cv::CascadeClassifier::load / detectMultiScale（见 17_dep_imports.tsv）→ 它 NEEDED libopencv_objdetect.so.3.4【确证：DT_NEEDED + 未定义符号】

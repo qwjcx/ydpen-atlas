@@ -1,0 +1,96 @@
+#!/bin/sh
+ota_package=$1
+output_file=/userdata/update_rst.txt
+
+#check version
+if [ "" == "$ota_package" ]; then
+	echo "use: $0 ota_file"
+	echo "OTA package does not exist, failed." > $output_file
+	cat $output_file
+	exit
+fi
+if [ ! -f $ota_package ]; then
+	echo "OTA package does not exist, failed." > $output_file
+	cat $output_file
+	exit
+fi
+
+is_pkg_valid=`get_img_info $ota_package | grep failed`           
+if [ "" != "$is_pkg_valid" ];then                                
+	echo "OTA package check failed." > $output_file          
+	cat $output_file                                         
+	exit                                                     
+fi 
+
+is_full_ota_pkg=`get_img_info $ota_package | grep "full update pkg"`
+if [ "" != "$is_full_ota_pkg" ]; then
+	#is full ota pkg
+	echo "OTA package version check passed, success!" > $output_file
+	cat $output_file
+	exit
+else
+	ota_base_version=`get_img_info $ota_package | grep pre_version | awk -F= '{print $2}'`
+	system_version=`cat /Version | grep Version | awk '{print $2}'`
+
+	echo "system version is $system_version , OTA package base version is $ota_base_version"
+	if [ "$ota_base_version" == "$system_version" ]; then
+		err=0
+		user_space=`df | grep /userdata | awk '{print $4*1024}'`
+		if [ -f /userdata/swap/swap.file ]; then
+			swap_size=`du /userdata/swap/swap.file | awk '{print $1*1024}'`
+			user_space=`expr $user_space + $swap_size`
+		fi
+		oem_img_size=`get_img_info $ota_package | grep "name:oem" | awk -F= '{print $2}'`
+		echo "oem size:"$oem_img_size" user space:"$user_space
+		if [ "$oem_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+		rootfs_img_size=`get_img_info $ota_package | grep "name:rootfs" | awk -F= '{print $2}'`
+		echo "rootfs size:"$rootfs_img_size" user space:"$user_space
+		if [ "$rootfs_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+
+		if [ $err -eq 1  ];then
+			#free userdata space
+			rm /userdata/applog/* -rf
+			rm /userdata/syslog/* -rf
+			rm /userdata/corefile/* -rf
+			rm /userdata/DictPenData/CapData/* -rf
+			ls /userdata/*.img | grep -v $ota_package | xargs rm -f
+		fi
+
+		err=0
+		#check space
+		user_space=`df | grep /userdata | awk '{print $4*1024}'`
+		if [ -f /userdata/swap/swap.file ]; then
+			swap_size=`du /userdata/swap/swap.file | awk '{print $1*1024}'`
+			user_space=`expr $user_space + $swap_size`
+		fi
+		oem_img_size=`get_img_info $ota_package | grep "name:oem" | awk -F= '{print $2}'`
+		echo "oem size:"$oem_img_size" user space:"$user_space
+		if [ "$oem_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+		rootfs_img_size=`get_img_info $ota_package | grep "name:rootfs" | awk -F= '{print $2}'`
+		echo "rootfs size:"$rootfs_img_size" user space:"$user_space
+		if [ "$rootfs_img_size" -gt "$user_space" ] ;then
+			err=1
+		fi
+
+		if [ $err -eq 0  ];then
+			echo "OTA package version check passed, success!" > $output_file
+			cat $output_file
+			exit
+		else
+			echo "No space for unpack OTA package, check failed." > $output_file
+			cat $output_file
+			exit
+		fi
+	else
+		echo "OTA package base version does not match, check failed." > $output_file
+		cat $output_file
+		exit
+	fi
+
+fi

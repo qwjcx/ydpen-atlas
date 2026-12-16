@@ -1,0 +1,70 @@
+#!/bin/sh
+
+echo "start load modules-----------------------------------------" > /dev/kmsg
+cd /system/lib/modules
+insmod hynitron_touch.ko
+insmod rk817_battery.ko
+insmod rk817_charger.ko
+insmod rk_fiq_debugger.ko
+insmod typec.ko
+
+insmod rfkill.ko
+insmod rfkill-rk.ko
+insmod bluetooth.ko
+insmod rfcomm.ko
+insmod cfg80211.ko
+insmod libarc4.ko
+insmod mac80211.ko
+insmod video_rkcif.ko
+insmod video_rkisp.ko
+
+insmod usbcore.ko
+insmod udc-core.ko
+insmod libcomposite.ko
+insmod usb_f_fs.ko
+insmod typec.ko
+insmod typec_displayport.ko
+insmod roles.ko
+insmod tcpm.ko
+insmod tcpci.ko
+insmod tcpci_husb311.ko
+insmod tcpci_core_cc.ko
+insmod tcpc_husb320_cc.ko
+insmod husb320.ko
+insmod snd-hwdep.ko
+insmod snd-rawmidi.ko
+insmod snd-seq-midi-event.ko
+insmod snd-seq-midi.ko
+insmod snd-usbmidi-lib.ko
+insmod snd-usb-audio.ko
+insmod usb_f_mtp.ko
+insmod usb_f_uvc.ko
+insmod gspca_main.ko
+insmod dwc3.ko
+insmod dwc3-of-simple.ko
+insmod usbhid.ko
+insmod usbmon.ko
+insmod uvcvideo.ko
+insmod xhci-hcd.ko
+insmod xhci-plat-hcd.ko
+insmod usb_device_notify.ko
+
+insmod hci_uart.ko
+insmod rk_vcodec.ko
+insmod rga3.ko
+insmod dio4480.ko
+
+
+insmod snd-soc-rockchip-sai.ko
+insmod snd-soc-rockchip-multicodecs.ko
+insmod snd-soc-aw883xx.ko
+insmod rknpu.ko
+insmod sc7a20_i2c.ko
+insmod led_control.ko
+insmod rockchip_saradc.ko
+
+insmod gs-da267.ko
+insmod fake_keys.ko
+echo "end load modules-----------------------------------------" > /dev/kmsg
+
+cd -

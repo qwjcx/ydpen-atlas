@@ -1,0 +1,54 @@
+# 脱敏摘录（非完整原始输出）
+# 来源：probe_camera6.sh 经只读 SSH 执行后的 stdout；仅为摘录，已删除 1 行含厂商构建路径的字符串。
+# 条件：SNAP-2026-12-15 设备运行态，root 只读；命令 `Get-Content -Raw probe_camera6.sh | ssh -i <key> -p 2222 root@<pen-ip> "sh -s"`。
+
+===CAPTUREFRAME_STRINGS_ALL (selected)===
+oid_push_frame
+camera_set_first_frame
+GetShareMem
+UnlinkShareMem
+/dev/video%d
+[YD-CAP] INFO: CaptureFrame run with sensor=%s, mp=%s, sf=%s
+check_OID
+CapFrame
+GetShareMem failed
+frames_len is not match
+/dev/video-camera0
+/dev/video-camera1
+[YD-CAP] NOTE: Camera video_param [OID]: %dx%d, top=%d, left=%d, width=%d, height=%d
+[YD-CAP] NOTE: Camera video_param [OCR]: %dx%d, top=%d, left=%d, width=%d, height=%d
+share_resource_init failed
+/dev/video0
+/dev/video1
+/dev/video8
+
+===LIB_SHARE_STRINGS (result)===
+# grep -Ei 'GetShareMem|ShareMem|shm_|oid_push|CaptureFrame|video-camera|/dev/video|HEAD_CAMERA|head_camera|headCameraPreview|headCamera' 的命中只有 HeadCamera 相关符号/字符串，未命中 ShareMem/oid_push/CaptureFrame//dev/video。
+JSHeadCameraProxy
+headCamera
+startCaptureHeadCamera
+stopCaptureHeadCamera
+onDrawHeadCameraFrame
+controlCameraPreview
+notifyHeadCameraViewStatus
+onHeadCameraViewStatus
+
+===LIB_NEAR_HEAD (selected)===
+headCamera
+startCaptureHeadCamera
+stopCaptureHeadCamera
+releaseImageDataBuffer
+onDrawHeadCameraFrame
+controlCameraPreview
+getOIDWidth
+getOIDHeight
+setImageDataBuffer
+JSGlobalProxy::setImageDataBuffer %zu
+onHeadCameraViewStatus
+notifyHeadCameraViewStatus size:
+headCameraPreviewButtonPress / headCameraPreviewButtonRelease / headCameraPreviewButtonDoubleClick / headCameraPreviewButtonClick
+headCamera_module_init_jsapis
+controlCameraPreview should be bool
+
+===OEM_CAPTURE_CFG===
+# ls /oem/YoudaoDictPen/output | grep -Ei 'cap|cam|isp|rkaiq' → 无匹配

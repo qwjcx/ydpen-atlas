@@ -1,0 +1,54 @@
+### L2-01 INIT.D INVENTORY (source: inventory.json items under etc/init.d/)
+snapshot=SNAP-2026-12-15  bucket=L2-01  generated_by=scripts/build_evidence.py
+counts: total=24  S-scripts=20  other=4
+S-scripts (rcS glob /etc/init.d/S??*, ASCII order):
+   1. S01DisableDebugUart
+   2. S01systeminit
+   3. S10async_commit.sh
+   4. S20blocklink
+   5. S20urandom
+   6. S21mountall.sh
+   7. S22-app-launcher
+   8. S22syslogd
+   9. S23klogd
+  10. S23sysctl
+  11. S40load_modules
+  12. S41dhcpcd
+  13. S49ntp
+  14. S50launcher
+  15. S80dnsmasq
+  16. S99-auto-reboot
+  17. S99_run_test_scripts
+  18. S99collect_panic
+  19. S99crond
+  20. S99input-event-daemon
+other entries (not matched by S??*): .usb_config, ninfod.sh, rcK, rcS
+
+name                               bytes   mode kind          sha256 tar==inventory
+.usb_config                           11  0o644 other         4d5968489a2b3d19048c752793be65787ed87e59d07ee02e08a4375f54ebc9ed MATCH
+S01DisableDebugUart                  349  0o755 S-script      9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6 MATCH
+S01systeminit                      20590  0o755 S-script      1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778 MATCH
+S10async_commit.sh                   428  0o755 S-script      b6ca18fbdbca90fb476369a77b9048bc76c7c9b5b8e5f964810617387b3a806e MATCH
+S20blocklink                         626  0o755 S-script      0ac6214ca339065fc0311424d9c0598a147b6130f7c903d1cb6f930eaff9b4d1 MATCH
+S20urandom                          1684  0o755 S-script      e9c45a92f7fe94f42fbf730ad9fe2990cd7fdaedbb419260c7f1badd04a060d6 MATCH
+S21mountall.sh                     11894  0o755 S-script      8e6dc89f65651b07fb2ee8aac68d70cdb534b0b8c1d8b2d3ab05d3500a77dd8d MATCH
+S22-app-launcher                     284  0o755 S-script      4f114cdbcd010d0de9ed7d5d3dbe3168298639ad762aebf1285e49c4b3f7b967 MATCH
+S22syslogd                          1128  0o755 S-script      02ebed213a7df243598fb88679661de4ced097c4707ecd2fee45db41e30ee57e MATCH
+S23klogd                            1004  0o755 S-script      e2f967bf785912d605e5dd8055e1c2c668e8523a88df1c39109df00eb9564285 MATCH
+S23sysctl                           2804  0o755 S-script      a989161398e750ba7416e3345e1bc3011b84ecb51a89273ab4737b5be434311e MATCH
+S40load_modules                      413  0o755 S-script      69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e MATCH
+S41dhcpcd                            617  0o755 S-script      cd5629091708cd8b1fe7908abf2c46797de313081eb8efec1365c4578e5cc68e MATCH
+S49ntp                               763  0o755 S-script      e8b5508a34c5c9c207050a886ae1d0abe2887ab85fb257bbb45f50d3c6b6163a MATCH
+S50launcher                         1683  0o755 S-script      5af93244036060e0bfc1b8d66d3e736085d3b86a19b69feb1a166793b483b3f0 MATCH
+S80dnsmasq                           427  0o755 S-script      8a994fff289c762dd62dbe4219785ce294aa731c38be7544cb61b52c5a217dad MATCH
+S99-auto-reboot                      546  0o755 S-script      ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f MATCH
+S99_run_test_scripts                 478  0o755 S-script      684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241 MATCH
+S99collect_panic                     905  0o755 S-script      1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404 MATCH
+S99crond                             579  0o755 S-script      a1daf6cae71714eb457b8542d94aec0eb2801317bb0f6c86425de14b4c4d17f2 MATCH
+S99input-event-daemon               5585  0o755 S-script      d85093772603040fc853c1f544b6bb03c4cdc0dcbb7a4d2d0b402b4ee796c48e MATCH
+ninfod.sh                            471  0o644 other         fc84dfead3ef528960db6d0a2738ebf7811140588c07b8f59183432b342fb80f MATCH
+rcK                                  423  0o755 other         29f26aa195e47ceaf9b505961f47227675127ce9837ff1b0139a5b49ba43e266 MATCH
+rcS                                  428  0o755 other         75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff MATCH
+
+inventory sha256 (all 24) vs rootfs.tar members: see last column above.
+inventory_etc_initd_files (numbers.json) = 24 -> matches total=24

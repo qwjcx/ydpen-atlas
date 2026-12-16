@@ -1,0 +1,61 @@
+L4-07 static summary (derived from 02_static_ipc_elf.json; rootfs_x on server)
+elf_scanned=1068 elf_parse_errors=12 capstone=True
+
+FILE	usr/lib/libydubus_sender.so	size=14288	sha256=0e129f198fa0bd3993d022b9e1203110f59b9531a4fc24a2538de3a3506c310e	soname=libydubus_sender.so	defined=10	undef=22
+  needed: libblobmsg_json.so,libubus.so,libubox.so,libydhal_base.so,libcjson.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libydubus_center.so	size=10080	sha256=cb00845d4bc73f00d8e406c06ce7950fb1db4f726d9ae355564f0a91b43205f8	soname=libydubus_center.so	defined=3	undef=21
+  needed: libblobmsg_json.so,libubus.so,libubox.so,libc.so.6
+FILE	usr/lib/libubus.so	size=30552	sha256=da2788c7336557543fe6078ad6240719b3cb79b95d7fb7db6436458002d4b9e4	soname=libubus.so	defined=31	undef=48
+  needed: libubox.so,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libubox.so	size=55072	sha256=31340645a513d05c4b7dd929129990e348c40528974970b17474d661771fa507	soname=libubox.so	defined=114	undef=69
+  needed: libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libblobmsg_json.so	size=13952	sha256=44c1d35464ff45dfcfeb1c58db18e9a5996d7b8a1a59f899c0399d9830295748	soname=libblobmsg_json.so	defined=6	undef=29
+  needed: libubox.so,libjson-c.so.5,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libdbus-1.so.3.19.4	size=309168	sha256=20a5b300ac4a13e97cc934170e3aa7434417bbdfa798bf27758da5c7904b0b27	soname=libdbus-1.so.3	defined=547	undef=116
+  needed: libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libev.so.4.0.0	size=54920	sha256=9113a5ea096e30dd0a3a72217dd948c8934e2c1d07adc37dd95bc72467a9a9f8	soname=libev.so.4	defined=97	undef=60
+  needed: libm.so.6,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libevent-2.1.so.7.0.1	size=317568	sha256=0663cb54f3ec684bd3f88ff64a7a21fdf4e7fd08c778df34291e3ee143e26330	soname=libevent-2.1.so.7	defined=641	undef=106
+  needed: libc.so.6,ld-linux-aarch64.so.1
+FILE	oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so	size=422384	sha256=fa66966d965fd26ce1145a9d5d932a0041919411e6901b9b85ee7792e9074d5a	soname=libyddal_base_ipc.so	defined=911	undef=233
+  needed: libev.so.4,libydubus_center.so,libydubus_sender.so,libuuid.so.1,libyddal_base_log.so,libcurl.so.4,libcrypto.so.1.1,libydhal_logging.so,libstdc++.so.6,libm.so.6,libgcc_s.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/sbin/ubusd	size=34848	sha256=9efd4e05534e0493b5bd78d382cc63a7cef451a9ebc8d884ae42e85b4e2dedfb	soname=	defined=0	undef=71
+  needed: libubox.so,libblobmsg_json.so,libjson-c.so.5,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/dbus-daemon	size=198912	sha256=02178b4b37676c4549f50236e2bc870e6d572156a54888c32fd17ce9dfa360fe	soname=	defined=0	undef=355
+  needed: libdbus-1.so.3,libexpat.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/ubus	size=18296	sha256=c8bff3f34cb1506c5ee0715ccfab0de3a271baa250a835feb095e44f5ef2dc50	soname=	defined=0	undef=49
+  needed: libubus.so,libubox.so,libblobmsg_json.so,libjson-c.so.5,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/miniapp	size=6032	sha256=79127860d5c0db7a7b58414cc3300773e23f347a57e3ad03c868eafbafd8961e	soname=	defined=1	undef=7
+  needed: libfalcon.so,libexpat.so.1,libpng16.so.16,libjpeg.so.8,libqrencode.so.4,libz.so.1,libquickjs.so,libJQuickBase.so,libyddal_base_log.so,libydhal_logging.so,libjsapi_proxy.so,libsqlite3.so.0,libcpr.so,libydhal_devices.so,libdrm.so.2,libcurl.so.4,libgstsdp-1.0.so.0,libgstapp-1.0.so.0,libgstvideo-1.0.so.0,libgstbase-1.0.so.0,libgstreamer-1.0.so.0,libgobject-2.0.so.0,libglib-2.0.so.0,libstdc++.so.6,libm.so.6,libgcc_s.so.1,libc.so.6
+FILE	usr/bin/miniapp_cli	size=18320	sha256=ae29e40181aa26280153bb2d7b10975e2779a3a157a323df5a0d2d73528fc6cb	soname=	defined=0	undef=26
+  needed: libstdc++.so.6,libm.so.6,libgcc_s.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/CaptureFrame	size=62040	sha256=e88bfdf32df9465d4e9ed635a663365c04d220d2fdc762ba420ee7a286d383f3	soname=	defined=10	undef=121
+  needed: librkcam.so.1,libydhal_comm.so,libydhal_base.so,libydhal_devices.so,libcjson.so.1,libydubus_sender.so,libydubus_center.so,libcam_media.so,libcurl.so.4,librknnrt.so,libyscreen_class.so,librga.so.2,libsensor.so,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/guardian_run	size=10016	sha256=ed0c397fe3de65bb4c81f889ec1b0d3da58a3aff47f2cdc632ac9e0cf0b5535d	soname=	defined=0	undef=20
+  needed: libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/wifi-manager	size=55720	sha256=7a0c7e7214e73999f2d84687e20ea7ea5b56609292b7612949775df4ddc9b861	soname=	defined=1	undef=71
+  needed: libydubus_center.so,libydubus_sender.so,libcjson.so.1,libssl.so.1.1,libcrypto.so.1.1,libwpa_client.so,libydhal_logging.so,libydhal_base.so,libuuid.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/bt-manager	size=252160	sha256=c2144802280a68ba73cd8ec100126daf2db245166278fdd5ffa4401d66de024e	soname=	defined=0	undef=297
+  needed: libglib-2.0.so.0,libdbus-1.so.3,libblobmsg_json.so,libubus.so,libubox.so,libcjson.so.1,libzlog.so.1.2,libm.so.6,libydhal_logging.so,libreadline.so.8,libydubus_center.so,libydubus_sender.so,libydhal_base.so,libbluetooth.so.3,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/ota_mgr	size=47336	sha256=f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce	soname=	defined=10	undef=98
+  needed: libydubus_center.so,libydubus_sender.so,libcjson.so.1,libydhal_ota.so,libdmgr.so.1,libydhal_comm.so,libyd_img.so,libubox.so,libydhal_base.so,libydhal_devices.so,libcurl.so.4,libssl.so.1.1,libcrypto.so.1.1,libz.so.1,libzlog.so.1.2,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/bin/sysconfig-manager	size=22304	sha256=7419ef246a18b65195d589e491c3141f6c5df6195906d87de185543f6bc423ca	soname=	defined=0	undef=55
+  needed: libydhal_base.so,libydubus_sender.so,libydubus_center.so,libubus.so,libubox.so,libcjson.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	oem/YoudaoDictPen/output/SoundPlayer	size=395344	sha256=cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140	soname=	defined=212	undef=340
+  needed: libyddal_adapter.so,libydhal_comm.so,libydhal_base.so,libydhal_devices.so,libydhal_logging.so,libydubus_sender.so,libydubus_center.so,libev.so.4,libcurl.so.4,libavdevice.so.58,libavformat.so.58,libavfilter.so.7,libavcodec.so.58,libswresample.so.3,libavutil.so.56,libyoudao_player_lim.so,libyoudao_afe_lim.so,libbf.so,libytts.so,librknnrt.so,libfspTst_RK3326_Release.so,libpcre32.so.0,libyddal_base.so,libyddal_db.so,libsqlite3.so.0,libyddal_adapter_core.so,libyddal_base_core.so,libssl.so.1.1,libcpr.so,libopencc.so,libyddal_base_controls.so,libiconv.so.2,libFLAC.so.8,libspeex.so.1,libyddal_base_ipc.so,libcrypto.so.1.1,libuuid.so.1,libyddal_base_log.so,libz.so.1,libydhal_ota.so,libfuzzy_search.so,libstdc++.so.6,libm.so.6,libgcc_s.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	oem/YoudaoDictPen/output/SoundRecord	size=374864	sha256=e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6	soname=	defined=178	undef=251
+  needed: libuuid.so.1,libssl.so.1.1,libcrypto.so.1.1,libyddal_adapter.so,libubox.so,libydhal_base.so,libydhal_devices.so,libydhal_logging.so,libydubus_center.so,libydubus_sender.so,libubus.so,libydhal_comm.so,libyoudao_afe_lim.so,libbf.so,libyasr2.so,libyddal_base.so,libyddal_db.so,libsqlite3.so.0,libyddal_adapter_core.so,libyddal_base_core.so,libcpr.so,libcurl.so.4,libopencc.so,libyddal_base_controls.so,libiconv.so.2,libFLAC.so.8,libspeex.so.1,libyddal_base_ipc.so,libev.so.4,libyddal_base_log.so,libz.so.1,libydhal_ota.so,libyoudao_player_lim.so,libfuzzy_search.so,libavdevice.so.58,libavformat.so.58,libavfilter.so.7,libavcodec.so.58,libswresample.so.3,libavutil.so.56,libstdc++.so.6,libm.so.6,libgcc_s.so.1,libc.so.6,ld-linux-aarch64.so.1
+FILE	usr/lib/libfalcon.so	size=10559696	sha256=96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5	soname=libfalcon.so	defined=18820	undef=1008
+  needed: libdrm.so.2,libcurl.so.4,libgstsdp-1.0.so.0,libgstapp-1.0.so.0,libgstvideo-1.0.so.0,libgstbase-1.0.so.0,libgstreamer-1.0.so.0,libgobject-2.0.so.0,libglib-2.0.so.0,libexpat.so.1,libpng16.so.16,libjpeg.so.8,libqrencode.so.4,libz.so.1,libquickjs.so,libJQuickBase.so,libyddal_base_log.so,libydhal_logging.so,libjsapi_proxy.so,libsqlite3.so.0,libcpr.so,libydhal_devices.so,libstdc++.so.6,libm.so.6,libgcc_s.so.1,libc.so.6,ld-linux-aarch64.so.1
+  note: libfalcon defined list filtered to IPC-relevant symbols (total 18820)
+
+REVDEP counts (DT_NEEDED, 1068 ELF parsed on rootfs_x):
+  libubus.so	22
+  libubox.so	25
+  libblobmsg_json.so	17
+  libydubus_sender.so	45
+  libydubus_center.so	38
+  libdbus-1.so.3	41
+  libev.so.4	20
+  libevent-2.1.so.7	0
+  libyddal_base_ipc.so	18

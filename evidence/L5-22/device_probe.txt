@@ -1,0 +1,35 @@
+L5-22 设备只读探针记录（SNAP-2026-12-15 快照期；连接方式：ssh stdin 脚本，root@<pen-ip>:2222）
+说明：只读列出安装目录/清单/库文件与数据目录名；未读取用户内容，未写设备。
+
+== 安装位置 ==
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001732611320145/  [确证]
+  b/      -> 安装后的包树（对应预设 .amr 解包）
+  data/   -> 运行数据（NewTextBook/、sharedpreferences/）
+
+== b/ 结构计数（实测） ==
+根 *.js.bin = 114（另 providers/ 下 1 个 js.bin，合计 115）
+providers/ = 1 个文件；images/ 目录存在；assets/ 目录存在；libs/ 目录存在
+b/ 顶层文件数（find -maxdepth 1 -type f）= 116（114 js.bin + app_icon.png + manifest.json）
+
+== b/libs（安装期重命名，扁平化） ==
+libjsapi_newtextbook_1975889707.so
+libbusiness_newtextbook_1975889707.so
+（预设包内为 libs/arm64-orange/lib{jsapi,business}_newtextbook.so；设备上被扁平化到 libs/ 并追加 _1975889707 后缀。与 L5-19 观察到的安装期改名同型。体积/hash 本轮未取（第二次连线超时）。）
+
+== b/manifest.json（实测） ==
+appName=新课标学习  version=2.8.10  appid=8001732611320145
+quickjs={version:"20200705",bigNum:false}  meta={otaVersion:"4.8.6"}
+props keys = supportUnInstall, addDesktop, Icons, supportCleanUp
+size=106511  md5=2392a1beb99938ab734ef93f45dbd976  （与预设包 manifest.json md5 完全一致）
+
+== data/（只有目录名与文件计数，无内容） ==
+pkg/8001732611320145/data/NewTextBook/
+  <book-key>/package
+  database/
+  OnlineData/<book-key>/
+pkg/8001732611320145/data/sharedpreferences/
+  preferences.json
+data_files=1105  data_kb=191568（du，约 187 MB）[确证：命令输出]
+
+== 探针限制 ==
+设备无 node（sh: node: not found）；未取到 .so 安装态 hash；未打开应用、未抓包。

@@ -1,0 +1,92 @@
+L5-35 个人中心 — JS 侧 API / native 桥 atom 出现矩阵（精确匹配；词法下界，非运行调用）
+
+$falcon (25): BackButton-504aa40e.js.bin, BasePage-f2fcdfd7.js.bin, CloseToolButton-3b79cf13.js.bin, HelpToolButton-0b70db08.js.bin, LoginTips-1014ad4a.js.bin, LoginTips.js.bin, RealTimeDisplayPage.js.bin, RequestNetwork-80fdab37.js.bin, SettingPage-c2697464.js.bin, SupervisionPage.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, UnloggedPage-a276cef4.js.bin, VLoginTips.js.bin, VRealTimeDisplayPage.js.bin, VUnloggedPage-ddc10f35.js.bin, app.js.bin, bluetoothManager-dca175d1.js.bin, help.js.bin, index-1bbd5224.js.bin, index.js.bin, parentrcontrolManager-bee70034.js.bin, services/userCenter.js.bin, userCenterManager-55f5b417.js.bin, vIndex-49381c8c.js.bin
+$service_proxy (3): index-1bbd5224.js.bin, parentrcontrolManager-bee70034.js.bin, vIndex-49381c8c.js.bin
+service_proxy (0): 
+$nextTick (2): app.js.bin, index.js.bin
+$refs (7): LoginTips-1014ad4a.js.bin, Qrcode-b9149a72.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, index.js.bin, vIndex-49381c8c.js.bin
+$app (5): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, vIndex-49381c8c.js.bin
+$page (13): BasePage-f2fcdfd7.js.bin, LoginTips-1014ad4a.js.bin, LoginTips.js.bin, RealTimeDisplayPage.js.bin, SupervisionPage.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, UnloggedPage-a276cef4.js.bin, VLoginTips.js.bin, VRealTimeDisplayPage.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, vIndex-49381c8c.js.bin
+$npage (8): LoginTips-1014ad4a.js.bin, LoginTips.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VLoginTips.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, vIndex-49381c8c.js.bin
+sendCommand (1): parentrcontrolManager-bee70034.js.bin
+sendMessage (1): services/userCenter.js.bin
+navTo (8): RealTimeDisplayPage.js.bin, RequestNetwork-80fdab37.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VRealTimeDisplayPage.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, vIndex-49381c8c.js.bin
+setRootComponent (4): LoginTips.js.bin, SupervisionPage.js.bin, UnloggedPage-a276cef4.js.bin, index.js.bin
+loadRootPage (1): index.js.bin
+getUserCenterManager (8): SupervisionPage.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, services/userCenter.js.bin, userCenterManager-55f5b417.js.bin, vIndex-49381c8c.js.bin
+getParentControlManager (3): index-1bbd5224.js.bin, parentrcontrolManager-bee70034.js.bin, vIndex-49381c8c.js.bin
+getBluetoothManager (4): RealTimeDisplayPage.js.bin, UnloggedPage-5b190418.js.bin, VRealTimeDisplayPage.js.bin, bluetoothManager-dca175d1.js.bin
+getWifiManager (4): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin, wifiManager-b844f5d1.js.bin
+getLogManager (4): UnloggedPage-5b190418.js.bin, index-1bbd5224.js.bin, logManager-ae4935c9.js.bin, vIndex-49381c8c.js.bin
+getSystemInfoManager (9): LoginTips.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VLoginTips.js.bin, VUnloggedPage-ddc10f35.js.bin, app.js.bin, index-1bbd5224.js.bin, systemInfoManager-b7a73576.js.bin, vIndex-49381c8c.js.bin
+getGlobalManager (14): LoginTips-1014ad4a.js.bin, LoginTips.js.bin, RealTimeDisplayPage.js.bin, SupervisionPage.js.bin, UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, UnloggedPage-a276cef4.js.bin, VLoginTips.js.bin, VRealTimeDisplayPage.js.bin, VUnloggedPage-ddc10f35.js.bin, globalManager-3d6cf71e.js.bin, index-1bbd5224.js.bin, index.js.bin, vIndex-49381c8c.js.bin
+
+== 跨 app 服务 userCenter 契约（services/userCenter.js.bin 转发） ==
+event isLoginChanged (6): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin, index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+event userAvatarPathChanged (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+event userNameChanged (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+event userIdChanged (1): services/userCenter.js.bin
+event userGenderChanged (1): services/userCenter.js.bin
+event userIdentityChanged (1): services/userCenter.js.bin
+event userTagChanged (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+event userGradeNameChanged (1): services/userCenter.js.bin
+event userGradeKeyChanged (1): services/userCenter.js.bin
+command isLogin (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+command queryUserInfo (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+command logout (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+field userId (1): services/userCenter.js.bin
+field userName (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+field userAvatarPath (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+field userTag (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+field userPublisherKey (1): services/userCenter.js.bin
+field userGender (1): services/userCenter.js.bin
+field userIdentity (1): services/userCenter.js.bin
+field userGradeKey (1): services/userCenter.js.bin
+field userGradeName (1): services/userCenter.js.bin
+
+== native JSUserCenterProxy 31 方法名在本 app JS 侧出现 ==
+OnGCCollect (0): -
+initObserver (0): -
+isLogin (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+logout (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+onBindQrReady (0): -
+onIsLoginChanged (0): -
+onQrReady (0): -
+onStatusChanged (0): -
+onUserAvatarPathChanged (0): -
+onUserGenderChanged (0): -
+onUserGradeKeyChanged (0): -
+onUserGradeNameChanged (0): -
+onUserIdChanged (0): -
+onUserIdentityChanged (0): -
+onUserNameChanged (0): -
+onUserTagChanged (0): -
+pollLoginState (3): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin
+queryUserInfo (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+requestBindQr (1): SupervisionPage.js.bin
+requestLoginQr (3): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin
+stopPollLoginState (3): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin
+unloginPageBackButtonClicked (3): UnloggedPage-0c7e9224.js.bin, UnloggedPage-5b190418.js.bin, VUnloggedPage-ddc10f35.js.bin
+userAvatarPath (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+userGender (1): services/userCenter.js.bin
+userGradeKey (1): services/userCenter.js.bin
+userGradeName (1): services/userCenter.js.bin
+userId (1): services/userCenter.js.bin
+userIdentity (1): services/userCenter.js.bin
+userName (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+userPublisherKey (1): services/userCenter.js.bin
+userTag (3): index-1bbd5224.js.bin, services/userCenter.js.bin, vIndex-49381c8c.js.bin
+
+== BLE / 实时显示相关 atom ==
+bt (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+ble (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+sdp (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+open (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+close (3): RealTimeDisplayPage.js.bin, UnloggedPage-5b190418.js.bin, VRealTimeDisplayPage.js.bin
+connect (4): RealTimeDisplayPage.js.bin, UnloggedPage-5b190418.js.bin, VRealTimeDisplayPage.js.bin, parentrcontrolManager-bee70034.js.bin
+disconnect (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+remove (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+write (3): Qrcode-b9149a72.js.bin, RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+bluetoothBleSwitchChanged (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+bleStatusChanged (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin
+disconnectBleDevice (2): RealTimeDisplayPage.js.bin, VRealTimeDisplayPage.js.bin

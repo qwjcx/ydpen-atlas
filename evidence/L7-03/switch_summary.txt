@@ -1,0 +1,243 @@
+{"schema":"L7-03 switch scan v1","source":"rootfs_x (server, read-only)","elf_scanned":1068,"amr_scanned":39,"amr_so_members":67,"amr_bin_members":2020,"env_names":167,"test_urls":47,"plain_http_urls":8,"corp_strings":3,"cap_sources_per_key":60}
+=== ENV ===
+USE_TEST_URL (10) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so | amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so | amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so | rootfs:oem/YoudaoDictPen/output/SoundRecord | rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so | rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+USE_ERR (6) :: rootfs:usr/bin/btrf | rootfs:usr/bin/besphy
+USE_NETWORK_BROKEN (6) :: amr:8001657592345846!Card-adf8bc74.js.bin | amr:8001657592345846!DownloadNetworkErrorTip-5b943389.js.bin | amr:8001657592345846!apolloAppDetailPage.js.bin | amr:8001657592345846!appDetailPage.js.bin | amr:8001657592345846!appManager.js.bin | rootfs:usr/lib/libfalcon.so
+USE_RECORD (6) :: rootfs:usr/bin/evtest | rootfs:usr/bin/ir-keytable | rootfs:usr/bin/udevadm | rootfs:usr/bin/strace | rootfs:usr/lib/libevdev.so.2.3.0 | rootfs:usr/sbin/udevd
+USE_INSUFFICIENT_SPACE6 (5) :: amr:8001657592345846!Card-adf8bc74.js.bin | amr:8001657592345846!DownloadNetworkErrorTip-5b943389.js.bin | amr:8001657592345846!apolloAppDetailPage.js.bin | amr:8001657592345846!appDetailPage.js.bin | amr:8001657592345846!appManager.js.bin
+USE_4OPT (4) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so | rootfs:oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+USE_HOST_PTR (4) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so | rootfs:oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3
+USE_LIMIT (4) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so | rootfs:oem/YoudaoDictPen/output/libs/libopencv_core.so.3.4.3 | rootfs:usr/bin/rknn_common_test | rootfs:usr/lib/libopencv_core.so.3.4.15
+USE_OFFLINE_BOOK (4) :: amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so | amr:8080212335092787!libs/arm64-orange/libbusiness_textbook.so | amr:8001732611320145!libs/arm64-orange/libbusiness_newtextbook.so | amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so
+USE_OPTIMIZED_LOAD (4) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so | rootfs:oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+USE_SAMPLER (4) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so | rootfs:oem/YoudaoDictPen/output/libs/libopencv_imgproc.so.3.4.3
+USE_INTUIT_ML (3) :: rootfs:usr/bin/perl | rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so
+USE_INTUIT_NOML (3) :: rootfs:usr/bin/perl | rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so
+USE_PLAYBIN3 (3) :: rootfs:usr/bin/gst-play-1.0 | rootfs:usr/lib/libgstplay-1.0.so.0.2200.0 | rootfs:usr/lib/gstreamer-1.0/libgstplayback.so
+USE_PROXY (3) :: rootfs:usr/lib/libsoup-2.4.so.1.11.1 | rootfs:usr/lib/libgstrtsp-1.0.so.0.2200.0
+USE_RE_EVAL (3) :: rootfs:usr/bin/perl | rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so
+USE_AI_BOOKCENTER_TEST_URL (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_BUF (2) :: rootfs:usr/lib/libglib-2.0.so.0.6800.4
+USE_CALIED (2) :: rootfs:usr/bin/btrf | rootfs:usr/bin/besphy
+USE_CHANGELIST (2) :: rootfs:usr/lib/libevent-2.1.so.7.0.1 | rootfs:usr/lib/libevent_core-2.1.so.7.0.1
+USE_EF_UT_TIME (2) :: rootfs:usr/bin/zip | rootfs:usr/bin/unzip
+USE_HARDWARE_CLOUDDISK_TEST_URL (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_HARDWARE_LISTEN_TEST_URL (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_LOCAL_DATA (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_MFP (2) :: rootfs:usr/bin/besphy | rootfs:usr/sbin/iw
+USE_MNN (2) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+USE_NOT_ONLINE_DATA_OF_ALBUM_LIST (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_NOT_ONLINE_DATA_OF_FIRST_CAT (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_HAOBABA_TEXTBOOK (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_READBOOK (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_NOT_ONLINE_DATA_OF_MEDIA_LIST_YD_TEXTBOOK (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_NOT_ONLINE_DATA_OF_SECOND_CAT (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_NO_CACHE_MEDIAPLAYER (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so
+USE_NV_STATELESS_CODEC (2) :: rootfs:usr/lib/gstreamer-1.0/libgstnvcodec.so
+USE_RGA (2) :: rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0 | rootfs:usr/lib/gstreamer-1.0/libgstvideofilter.so
+USE_RKNPU (2) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+USE_STD3_ASCII_RULES (2) :: rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/Socket/Socket.so
+USE_SVOP (2) :: rootfs:usr/bin/perl | rootfs:usr/lib/perl5/5.32.1/aarch64-linux/auto/B/B.so
+USE_TEST_URL_CHINESE_BOOK (2) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so
+USE_AI_BOOKCENTER_ONLINE_TEST_DATA (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_AI_BOOKCENTER_PUBLISH_TEST_DATA (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_ALT_STACK (1) :: rootfs:usr/lib/libboost_unit_test_framework.so.1.77.0
+USE_AOPS (1) :: rootfs:usr/bin/strace
+USE_ASYNC_KERNEL (1) :: rootfs:oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+USE_AS_FAKE_CAM (1) :: rootfs:usr/lib/librkaiq.so
+USE_AUTH_CACHE (1) :: rootfs:usr/lib/libsoup-2.4.so.1.11.1
+USE_BUTTON_PRESS (1) :: rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0
+USE_BUTTON_RELEASE (1) :: rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0
+USE_COUNT (1) :: rootfs:usr/lib/libmtpserver.so.1.0.0
+USE_CTL_SUPER_MAGIC (1) :: rootfs:usr/bin/strace
+USE_DEFLATE64 (1) :: rootfs:usr/bin/unzip
+USE_DEV_IOC_CLONE (1) :: rootfs:usr/bin/strace
+USE_DEV_URL (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+USE_DEV_URL_ (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+USE_DPI (1) :: rootfs:usr/bin/mouse-dpi-tool
+USE_ENC_REQ (1) :: rootfs:usr/bin/btmon
+USE_ENC_RSP (1) :: rootfs:usr/bin/btmon
+USE_ENTRANCE_EXAM_SPRINT_MIXED_ONLINE_OFFINE_DATA (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_ENTRANCE_EXAM_SPRINT_OFFLINE_DATA (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_ENTRANCE_EXAM_SPRINT_PACAKGE_TEST_DATA (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_ENTRANCE_EXAM_SPRINT_TEST_URL (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_EPRT (1) :: rootfs:usr/lib/libcurl.so.4.7.0
+USE_EPSV (1) :: rootfs:usr/lib/libcurl.so.4.7.0
+USE_EXTRINSIC_GUESS (1) :: rootfs:usr/lib/libopencv_calib3d.so.3.4.15
+USE_FILE_MONITOR (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_FLAG (1) :: rootfs:usr/bin/besphy
+USE_FLAG_ERR (1) :: rootfs:usr/bin/besphy
+USE_GLOBAL_CACHE (1) :: rootfs:usr/lib/libcurl.so.4.7.0
+USE_HARDWARE_LISTEN_ONLINE_TEST_DATA (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_HARDWARE_LISTEN_TEST_FAVORITE_URL (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_HARDWARE_LISTEN_TEST_RECOMMEND_URL (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_HARDWARE_LISTEN_TEST_URL_TMP (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_HARDWARE_ORDER_TEST_URL (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_HCI_EXTN (1) :: rootfs:usr/bin/hcidump
+USE_IFADDR (1) :: rootfs:usr/bin/strace
+USE_INBOUND_IFADDR (1) :: rootfs:usr/bin/strace
+USE_INSTRUCTION (1) :: rootfs:usr/lib/traceevent/plugins/plugin_kvm.so
+USE_INSUFFICIENT_SPACE (1) :: rootfs:usr/lib/libfalcon.so
+USE_INTRINSIC_GUESS (1) :: rootfs:usr/lib/libopencv_calib3d.so.3.4.15
+USE_IO_EXCEPTION (1) :: rootfs:usr/lib/libfalcon.so
+USE_LARGE_FILES (1) :: rootfs:usr/bin/perl
+USE_LIBV4L2 (1) :: rootfs:usr/lib/gstreamer-1.0/libgstvideo4linux2.so
+USE_LISTENING_TEST_URL (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+USE_LOAD_BIAS (1) :: rootfs:usr/bin/cpu_monitor
+USE_LOCALE (1) :: rootfs:usr/bin/perl
+USE_LOCALE_COLLATE (1) :: rootfs:usr/bin/perl
+USE_LOCALE_CTYPE (1) :: rootfs:usr/bin/perl
+USE_LOCALE_NUMERIC (1) :: rootfs:usr/bin/perl
+USE_LOCALE_TIME (1) :: rootfs:usr/bin/perl
+USE_LTR (1) :: rootfs:usr/lib/librockchip_vpu.so.0
+USE_LTR_FRAMES (1) :: rootfs:usr/bin/strace
+USE_MATH_BOOK_TEST_URL (1) :: amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so
+USE_MEMORY_MONITOR (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_MOVE (1) :: rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0
+USE_MSEC (1) :: rootfs:usr/bin/busybox
+USE_NETWORK_MONITOR (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_NODELETE (1) :: rootfs:usr/lib/libcrypto.so.1.1
+USE_OIF_ADDRS_ONLY (1) :: rootfs:usr/bin/strace
+USE_OPTIMISTIC (1) :: rootfs:usr/bin/strace
+USE_OUTPUT (1) :: rootfs:usr/bin/strace
+USE_OVER (1) :: rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0
+USE_PERLIO (1) :: rootfs:usr/bin/perl
+USE_PERL_ATOF (1) :: rootfs:usr/bin/perl
+USE_PLAYBIN (1) :: rootfs:usr/bin/gst-play-1.0
+USE_PLUGIN_SCANNER (1) :: rootfs:usr/lib/libgstreamer-1.0.so.0.2200.0
+USE_PORT (1) :: rootfs:usr/bin/strace
+USE_PORTAL (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_PRET (1) :: rootfs:usr/lib/libcurl.so.4.7.0
+USE_PREVIEW (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_PROXY_RESOLVER (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_REQ (1) :: rootfs:usr/bin/strace
+USE_SCROLL (1) :: rootfs:usr/lib/libgstvideo-1.0.so.0.2200.0
+USE_SSL (1) :: rootfs:usr/lib/libcurl.so.4.7.0
+USE_STATUS (1) :: rootfs:usr/lib/librockchip_vpu.so.0
+USE_SUPER_MAGIC (1) :: rootfs:usr/bin/strace
+USE_TEMPADDR (1) :: rootfs:usr/bin/strace
+USE_TEST_TRANS_URL (1) :: rootfs:oem/YoudaoDictPen/output/SoundRecord
+USE_TEST_URL_ (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+USE_TEST_URL_AITUTOR (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_AI_CAMERA (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_AI_CAMERA_USING_ARTICLE (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_AI_MISTAKEBOOK (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_AI_SPEAKING (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_APPSTORE (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_BAIDUDISK (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_CLOUDDISK (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_COPY_PICUTE_TO_MTP_MUSIC_DIR (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_DICTATION (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_ECHOTEACHER (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_FENJI_LESSON (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_FENJI_LISTENING (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_GRADINGTEST (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_HIECHO (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_HOMESCHOOLCOM (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_LEARNINGCENTER (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_LEFTLEARN (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_LISTENING_TEST (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_LITTLEP (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_LOGSPY (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_MEDIAPLAYER (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_MULTIDISCIPLINARY (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_NO_PUBLISH_GRADINGTEST (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_OCR_INNER_UPLOAD (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_PHONE (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_PHOTOGRAPHREADING (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_POINTSSERVICE (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_PRONCORRECTION (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_READING (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_RECITER_PLUS_EASY_OPTION (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_RM (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_SETTINGS (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_STREAM_TTS (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_STUDYGROUP (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_STUDYGROUP_SHOWALL (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_TAKE_PHOTO_WITH_MAX_SIZE (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_UNIVERSALSCAN (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_USERCENTER (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_YDIOT (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_URL_ZANZAN (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TEST_UVC_SCREEN_CAST (1) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin
+USE_TLS (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_UNKNOWN (1) :: rootfs:usr/lib/libfalcon.so
+USE_UNSAFE_INC (1) :: rootfs:usr/bin/perl
+USE_UNSHRINK (1) :: rootfs:usr/bin/unzip
+USE_VFS (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+USE_VM (1) :: rootfs:usr/bin/strace
+USE_VOLUME_MONITOR (1) :: rootfs:usr/lib/libgio-2.0.so.0.6800.4
+=== TOKENS ===
+TestUrl (38) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so | amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so | amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so | amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so | amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so
+usingTestUrl (37) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so | amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so | amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so | amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so | amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so
+usingDevUrl (26) :: amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so | amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so | amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so | amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so | amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so
+TestMode (9) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so | amr:8001699004677776!builtinFeature-8f22f873.js.bin | amr:8001699004677776!index.js.bin | amr:8001673244388308!ApolloHome-42fbf09e.js.bin | amr:8001673244388308!Y06Home-6a232181.js.bin
+USE_TEST (9) :: amr:8080272425914438!debugmodeMixin-a03a0bee.js.bin | amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so | amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so | amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so | amr:8001684209830578!libs/arm64-orange/libbusiness_universal_scan.so
+isUsingTestMode (8) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so | amr:8001699004677776!builtinFeature-8f22f873.js.bin | amr:8001699004677776!index.js.bin | amr:8001673244388308!ApolloHome-42fbf09e.js.bin | amr:8001673244388308!Y06Home-6a232181.js.bin
+isCheckSign (3) :: amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so | amr:8001684209830578!StartQuestion-6893d0da.js.bin | amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so
+TestServer (1) :: amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so
+getMathBookTestUrl (1) :: amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so
+interfaceTestServerMap (1) :: amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so
+shouldUseTestServer (1) :: amr:8001730445555047!libs/arm64-orange/libbusiness_mathbook.so
+testUrl (1) :: amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so
+=== TEST URLS ===
+https://dictpen-server-test.youdao.com (11) :: amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so | amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so | amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so
+https://hardware-os-server-test.youdao.com (7) :: amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so | amr:8080252464522508!libs/arm64-orange/libjsapi_lookup.so | amr:8001679380845889!libs/arm64-orange/libjsapi_dictation.so
+https://hardware-cloud-disk-test.youdao.com (3) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so | amr:8001667273038889!libs/arm64-orange/libbusiness_clouddisk.so | amr:8001650599023931!libs/arm64-orange/libbusiness_mediaplayer.so
+https://writingai-test.inner.youdao.com (3) :: amr:8001699004677776!libs/arm64-orange/libbusiness_ai_camera.so | amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so | amr:8080212680903142!libs/arm64-orange/libbusiness_article.so
+http://hardware-app-test2.youdao.com (2) :: amr:8080292157485624!libs/arm64-orange/libbusiness_history.so | amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so
+http://hardware-app-test2.youdao.com/ (2) :: amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so | amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so
+https://ai-bookcenter-test.youdao.com/ (2) :: amr:8001679380845889!libs/arm64-orange/libbusiness_dictation.so | amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so
+https://hardware-app-test2.youdao.com/ (2) :: amr:8080282263329158!libs/arm64-orange/libbusiness_user_center.so | rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+https://hardware-listen-test.youdao.com (2) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so | amr:8001673244388308!libs/arm64-orange/libbusiness_studygroup.so
+https://lunafeedback-test.inner.youdao.com/feedback/add (2) :: amr:8001670668055425!libs/arm64-orange/libbusiness_record.so | amr:8001657101235091!libs/arm64-orange/libbusiness_translator.so
+https://textbook-server-test.youdao.com/ (2) :: amr:8080212335092787!libs/arm64-orange/libbusiness_textbook.so | amr:8001732611320145!libs/arm64-orange/libbusiness_newtextbook.so
+https://writingai-dev.inner.youdao.com (2) :: amr:8001733817189797!libs/arm64-orange/libbusiness_chinese_article.so | amr:8080212680903142!libs/arm64-orange/libbusiness_article.so
+http://dict-voice-test.youdao.com/ (1) :: amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so
+http://wordbook-test.inner.youdao.com/ (1) :: amr:8080212246010681!libs/arm64-orange/libbusiness_wordbook.so
+http://wordbook-test.youdao.com/dictpen/client/pdf (1) :: amr:8080212246010681!libs/arm64-orange/libbusiness_wordbook.so
+http://zj180x.corp.youdao.com:23959 (1) :: amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so
+http://zj181x.corp.youdao.com (1) :: amr:8001684209830578!StartQuestion-6893d0da.js.bin
+http://zj181x.corp.youdao.com:15937/universalScan/first/scan/ (1) :: amr:8001684209830578!StartQuestion-6893d0da.js.bin
+http://zj181x.corp.youdao.com:15937/universalScan/subsequent/scan/ (1) :: amr:8001684209830578!StartQuestion-6893d0da.js.bin
+http://zj181x.corp.youdao.com:15937/universalScan/type?isCheckSign=0 (1) :: amr:8001684209830578!StartQuestion-6893d0da.js.bin
+http://zj184x.corp.youdao.com:10030 (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://ai-bookcenter-edit-test.corp.youdao.com/ (1) :: amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so
+https://ai-bookcenter-test.youdao.com (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://dictpen-appstore.inner.youdao.com/ (1) :: amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so
+https://dictpen-appstore.inner.youdao.com/front/control_page_s (1) :: amr:8001657592345846!libs/arm64-orange/libbusiness_appstore.so
+https://dictpen-server-test.youdao.com/aibookcenter (1) :: amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so
+https://echo-test.youdao.com (1) :: amr:8001712908385557!libs/arm64-orange/libjsapi_hiecho.so
+https://fanyiegg-test.youdao.com/fanyidanapi (1) :: amr:8001657101235091!libs/arm64-orange/libbusiness_translator.so
+https://fanyiegg-test.youdao.com/fanyidanapi/activation/v2/verify (1) :: amr:8080282888534774!libs/arm64-orange/libbusiness_verify.so
+https://fanyiegg-test.youdao.com/fanyidanapi/report/ziplog4DictPen (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+https://hardware-common-test.youdao.com (1) :: amr:8080252464522508!libs/arm64-orange/libbusiness_lookup.so
+https://hardware-iot-test.youdao.com/app/store/log/report (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so
+https://hardware-iot-test.youdao.com/app/store/version/info/batch (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_business.so
+https://hardware-listen-test.youdao.com/ (1) :: amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so
+https://hardware-listen-test.youdao.com/listenResource/book/list/page (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://hardware-listen-test.youdao.com/listenResource/book/list/pages (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://hardware-listen-test.youdao.com/listenResource/category/first/gets (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://hardware-listen-test.youdao.com/listenResource/category/second/get (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://hardware-order-test.youdao.com (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so
+https://hardware-os-server-test.youdao.com/mobile/network/auth/realname/status (1) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so
+https://hardware-os-server-test.youdao.com/mobile/network/auth/realname/url (1) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so
+https://hardware-os-server-test.youdao.com/mobile/network/card/details (1) :: rootfs:etc/miniapp/jsapis/libjsapi_export_core.so
+https://hardware-push-server-test.youdao.com/ (1) :: amr:8001671616562847!libs/arm64-orange/libbusiness_parentcontrol.so
+https://hd-learning-record-server-test.youdao.com/ (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+https://hw-package-manager-test.inner.youdao.com/package (1) :: rootfs:oem/YoudaoDictPen/output/ResourceManager
+https://stitch-demo.inner.youdao.com/upload (1) :: amr:8080222437664451!libs/arm64-orange/libjsapi_dictpen_home.so
+https://video-turtor-test.inner.youdao.com/pen/generate (1) :: amr:8001707294117702!VideoHistroy.js.bin
+=== PLAIN HTTP ===
+http://ai-bookcenter.youdao.com/ (1) :: amr:8001660789649766!libs/arm64-orange/libbusiness_chinesebook.so
+http://ai-bookcenter.youdao.com/front/dictpen/recite/getAllExamBookList?isCheckSign=false&onlineStatus=1&sn=<sn-literal>&product=dictpen (1) :: amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so
+http://ai-bookcenter.youdao.com/front/dictpen/recite/getAllTeachBookList?isCheckSign=false&onlineStatus=1&sn=<sn-literal>&product=dictpen (1) :: amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so
+http://ai-bookcenter.youdao.com/front/dictpen/teachbook/getGradeList?isCheckSign=false (1) :: amr:8001654057944134!libs/arm64-orange/libbusiness_reciter.so
+http://dictpen-viewer.youdao.com/upload (1) :: rootfs:oem/YoudaoDictPen/output/libs/libYoudaoStitch.so
+http://egg.youdao.com/fanyidanapi/report/ziplogConfig4DictPen (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_business_core.so
+http://nos.netease.com/yd-searchq/164256200791549f04804-cee2-4fb0-8b85-20f6e635ba81.png (1) :: amr:8001730445555047!quesExercises.js.bin
+http://sdk-log.youdao.com/gz-log/dict_pen (1) :: rootfs:oem/YoudaoDictPen/output/libs/libyddal_base_core.so
+=== CORP ===
+ai-bookcenter-edit-test.corp.youdao.com (1) :: amr:8080272425914438!libs/arm64-orange/libbusiness_settings.so
+zj180x.corp.youdao.com (1) :: amr:8001680774523517!libs/arm64-orange/libbusiness_aitutor.so
+zj184x.corp.youdao.com (1) :: amr:8080232418330628!libs/arm64-orange/libbusiness_listening.so

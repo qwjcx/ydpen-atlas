@@ -1,0 +1,9 @@
+#!/bin/sh
+
+board_type=`get_pcba_version`
+
+if [ "$board_type" == "Dictpen2.0_V0" ] ;then
+	mount --bind /usr/share/alsa/cards/rk817.conf.V0 /usr/share/alsa/cards/rk817.conf 
+else
+	mount --bind /usr/share/alsa/cards/rk817.conf.V4 /usr/share/alsa/cards/rk817.conf 
+fi

@@ -1,0 +1,173 @@
+# X-02 live read-only runtime capture (recorded; sanitized)
+# source: read-only SSH stdin script (evidence/X-02/scripts/probe_live_x02.sh)
+# raw Tier 0 copy: vault_evidence_raw/X-02/raw_probe_runtime.txt (not in public evidence/)
+# device paths are as observed; IPv4 -> <IP>/<pen-ip>; credentials/SN/token never printed
+# ---------- sanitized device output ----------
+== date ==
+Wed Dec 16 14:39:15 CST 2026
+== uptime ==
+23443.12 91919.99
+== id ==
+uid=0(root) gid=0(root) groups=0(root),10(wheel)
+== ps ==
+ 1122 root      0:00 /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1133 root      0:00 {runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+ 1157 root      0:00 /usr/bin/ota_mgr
+== ota_mgr pid ==
+pid=1157
+Name:	ota_mgr
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	    9376 kB
+Threads:	1
+--fd--
+total 0
+lr-x------ 1 root root 64 Dec 16 14:39 0 -> /dev/null
+l-wx------ 1 root root 64 Dec 16 14:39 1 -> /userdata/applog/ota.log
+l-wx------ 1 root root 64 Dec 16 14:39 2 -> /userdata/applog/ota.log
+lrwx------ 1 root root 64 Dec 16 14:39 3 -> /tmp/ota_filelock
+lrwx------ 1 root root 64 Dec 16 14:39 4 -> /userdata/cfg/ota_shm_data
+lrwx------ 1 root root 64 Dec 16 14:39 5 -> anon_inode:[eventpoll]
+lr-x------ 1 root root 64 Dec 16 14:39 6 -> pipe:[1638]
+l-wx------ 1 root root 64 Dec 16 14:39 7 -> pipe:[1638]
+lrwx------ 1 root root 64 Dec 16 14:39 8 -> socket:[1639]
+--maps--
+5563370000-556337a000 r-xp 00000000 b3:09 65827200                       /usr/bin/ota_mgr
+556338a000-556338b000 r--p 0000a000 b3:09 65827200                       /usr/bin/ota_mgr
+556338b000-556338c000 rw-p 0000b000 b3:09 65827200                       /usr/bin/ota_mgr
+7fbe110000-7fbe33c000 r-xp 00000000 b3:09 67932672                       /usr/lib/libcrypto.so.1.1
+7fbe33c000-7fbe34b000 ---p 0022c000 b3:09 67932672                       /usr/lib/libcrypto.so.1.1
+7fbe34b000-7fbe374000 r--p 0022b000 b3:09 67932672                       /usr/lib/libcrypto.so.1.1
+7fbe374000-7fbe376000 rw-p 00254000 b3:09 67932672                       /usr/lib/libcrypto.so.1.1
+7fbe420000-7fbe493000 r-xp 00000000 b3:09 67772635                       /usr/lib/libcurl.so.4.7.0
+7fbe493000-7fbe4a2000 ---p 00073000 b3:09 67772635                       /usr/lib/libcurl.so.4.7.0
+7fbe4a2000-7fbe4a6000 r--p 00072000 b3:09 67772635                       /usr/lib/libcurl.so.4.7.0
+7fbe4a6000-7fbe4a8000 rw-p 00076000 b3:09 67772635                       /usr/lib/libcurl.so.4.7.0
+7fbe590000-7fbe820000 r-xp 00000000 b3:09 67762774                       /usr/lib/libdmgr.so.1
+7fbe820000-7fbe830000 ---p 00290000 b3:09 67762774                       /usr/lib/libdmgr.so.1
+7fbe830000-7fbe84e000 r--p 00290000 b3:09 67762774                       /usr/lib/libdmgr.so.1
+7fbe84e000-7fbe85f000 rw-p 002ae000 b3:09 67762774                       /usr/lib/libdmgr.so.1
+7fbe870000-7fbe872000 r-xp 00000000 b3:09 70112640                       /usr/lib/libydhal_ota.so
+7fbe872000-7fbe881000 ---p 00002000 b3:09 70112640                       /usr/lib/libydhal_ota.so
+7fbe881000-7fbe882000 r--p 00001000 b3:09 70112640                       /usr/lib/libydhal_ota.so
+7fbe882000-7fbe883000 rw-p 00002000 b3:09 70112640                       /usr/lib/libydhal_ota.so
+7fbe890000-7fbe897000 r-xp 00000000 b3:09 67853877                       /usr/lib/libcjson.so.1.7.15
+7fbe897000-7fbe8a6000 ---p 00007000 b3:09 67853877                       /usr/lib/libcjson.so.1.7.15
+7fbe8a6000-7fbe8a7000 r--p 00006000 b3:09 67853877                       /usr/lib/libcjson.so.1.7.15
+7fbe8a7000-7fbe8a8000 rw-p 00007000 b3:09 67853877                       /usr/lib/libcjson.so.1.7.15
+7fbe8b0000-7fbe8b3000 r-xp 00000000 b3:09 70113408                       /usr/lib/libydubus_sender.so
+7fbe8b3000-7fbe8c2000 ---p 00003000 b3:09 70113408                       /usr/lib/libydubus_sender.so
+7fbe8c2000-7fbe8c3000 r--p 00002000 b3:09 70113408                       /usr/lib/libydubus_sender.so
+7fbe8c3000-7fbe8c4000 rw-p 00003000 b3:09 70113408                       /usr/lib/libydubus_sender.so
+7fbe8d0000-7fbe8d2000 r-xp 00000000 b3:09 70112698                       /usr/lib/libydubus_center.so
+7fbe8d2000-7fbe8e1000 ---p 00002000 b3:09 70112698                       /usr/lib/libydubus_center.so
+7fbe8e1000-7fbe8e2000 r--p 00001000 b3:09 70112698                       /usr/lib/libydubus_center.so
+7fbe8e2000-7fbe8e3000 rw-p 00002000 b3:09 70112698                       /usr/lib/libydubus_center.so
+7fbe8e3000-7fbe8e5000 rw-s 00000000 b3:0b 17441                          /userdata/cfg/ota_shm_data
+--env--
+SLOT=_a
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+--cmdline--
+/usr/bin/ota_mgr 
+== binaries ==
+-rwxr-xr-x 1 root root  109144 Apr 22  2026 /usr/bin/ota_download
+-rwxr-xr-x 1 root root   47336 Apr 22  2026 /usr/bin/ota_mgr
+-rwxr-xr-x 1 root root  102024 Apr 22  2026 /usr/bin/update_engine
+-rw-r--r-- 1 root root 2880784 Apr 22  2026 /usr/lib/libdmgr.so.1
+-rwxr-xr-x 1 root root   10000 Apr 22  2026 /usr/lib/libydhal_ota.so
+-rwxr-xr-x 1 root root   10080 Apr 22  2026 /usr/lib/libydubus_center.so
+-rwxr-xr-x 1 root root   14288 Apr 22  2026 /usr/lib/libydubus_sender.so
+== state files ==
+ls: cannot access '/userdata/cfg/ota_finish': No such file or directory
+ls: cannot access '/userdisk/update_ota.img': No such file or directory
+ls: cannot access '/tmp/client.crt': No such file or directory
+ls: cannot access '/tmp/install.img': No such file or directory
+ls: cannot access '/dev/shm/ota_mgr0': No such file or directory
+-rw-r--r-- 1 root root   51 Dec 16 08:08 /tmp/UpdateInfo
+---------- 1 root root    0 Dec 16 08:08 /tmp/foo.lock
+-rw-r--r-- 1 root root    0 Dec 16 08:08 /tmp/ota_boot
+-rw-r--r-- 1 root root    0 Dec 16 08:08 /tmp/ota_filelock
+-rw-r--r-- 1 root root 8192 Dec 16 08:08 /userdata/cfg/ota_shm_data
+== dirs ==
+drwxrwxrwt  5 root root  820 Dec 16 10:53 /tmp
+drwxr-xr-x 12 root root 1024 Dec 15 10:13 /userdata
+drwxr-xr-x  2 root root 1024 Dec 16 13:15 /userdata/applog
+drwxr-xr-x  2 root root 1024 Dec 16 08:08 /userdata/cfg
+drwxr-xr-x 20 root root 4096 Dec 15 22:46 /userdisk
+== tmp ota items ==
+total 1412
+-rw-r--r--  1 root root      51 Dec 16 08:08 UpdateInfo
+----------  1 root root       0 Dec 16 08:08 foo.lock
+-rw-r--r--  1 root root       0 Dec 16 08:08 ota_boot
+-rw-r--r--  1 root root       0 Dec 16 08:08 ota_filelock
+== cfg listing ==
+total 53
+drwxr-xr-x  2 root root  1024 Dec 16 08:08 .
+drwxr-xr-x 12 root root  1024 Dec 15 10:13 ..
+-rw-r--r--  1 root root    36 Dec 16 00:49 .alarm
+-r--------  1 root root 16384 Dec 12 10:19 bes2600_dpd.bin
+-r--------  1 root root 16384 Dec 12 10:19 bes2600_dpd_golden.bin
+-rw-r--r--  1 root root    11 Dec 12 10:19 bes2600_dpd_time
+-rw-r--r--  1 root root   600 Dec 16 08:08 bes2600_factory.txt
+-rw-r--r--  1 root root   112 Nov 27 19:33 debug.cfg
+-rw-r--r--  1 root root   764 Dec 16 08:08 input-event-daemon.conf
+-rw-r-----  1 root root   174 Nov 27 19:34 license
+-rw-r--r--  1 root root   140 Nov 27 21:44 loginCookie
+-rw-r--r--  1 root root  8192 Dec 16 08:08 ota_shm_data
+-rw-r--r--  1 root root   231 Dec 16 08:08 sys_config.conf
+-rw-r--r--  1 root root   400 Dec 16 08:08 system_info.bin
+-rw-r--r--  1 root root   429 Dec 16 08:08 wpa_supplicant.conf
+-rw-r--r--  1 root root   429 Dec 16 08:08 wpa_supplicant.conf.bak
+== applog ota ==
+-rw-r--r-- 1 root root 7113 Dec 16 08:09 /userdata/applog/ota.log
+== ota_shm first 32 ==
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+== UpdateInfo ==
+[ota_info]
+version_a=4.8.7
+version_b=4.8.7
+status=0
+== mounts ==
+tmpfs /tmp tmpfs rw,relatime 0 0
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+== cmdline ==
+androidboot.slot_suffix=_a
+root=/dev/mmcblk0p9
+== misc display ==
+LOG_INFO :*** update_engine: Version V1.1.0 ***.
+ 
+===============Linux A/B=============
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+magic : .
+version_major = 1.
+version_minor = 0.
+slot.[0]->priority = 15.
+slot.[0]->successful_boot = 0.
+slot.[0]->tries_remaining = 3.
+slot.[1]->priority = 14.
+slot.[1]->successful_boot = 0.
+slot.[1]->tries_remaining = 3.
+last_boot : 0.
+calculate crc32: 3e8de51a.
+local crc32: 3e8de51a.
+sizeof(struct AvbABData) = 32
+==============wipe================
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+cmdline = .
+==============recovery============
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+bootloader.command = .
+bootloader.recovery = .
+bootloader.status = .
+bootloader.needupdate = 0.
+bootloader.systemFlag = false.
+==============update============
+LOG_INFO :no found storagemedia in cmdline, default is not MTD.
+ 
+update.info = version_a=4.8.7 version_b=4.8.7 status=0.
+== end ==

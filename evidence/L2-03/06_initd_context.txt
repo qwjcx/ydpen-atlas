@@ -1,0 +1,448 @@
+===== etc/inittab
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+===== etc/init.d/S01systeminit lines 560-700
+         1	                        if [ "`pidof sysconfig-manager`" == "" ]; then
+         2	                                sleep 1
+         3	                                continue
+         4	                        fi
+         5	                        spk_volume=`sys_config spk_volume`
+         6	                        if [ `amixer -c 0 contents | grep -c numid` -ge 48 ]; then
+         7	                                break
+         8	                        fi
+         9	                        sleep 0.2
+        10	                done
+        11	                alsactl restore -f /etc/asound.state.orange
+        12	                mount --bind /etc/asound.conf.VOrange-dvt /etc/asound.conf
+        13	                hal-audio -D ${spk_id} -s ${spk_volume}
+        14	        }&
+        15	}
+        16	
+        17	function application_init_with_fb()
+        18	{
+        19	    /usr/bin/guardian_run /usr/bin/runDictPen &
+        20	    wait_miniapp_finish
+        21	    echo "S01systeminit start miniapp over" >/dev/kmsg
+        22	    sleep 0.3
+        23	    /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+        24	    #sleep 0.1
+        25	    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+        26	    sleep 0.1
+        27	}
+        28	
+        29	echo_console() {
+        30		echo "$1" | tee /dev/console
+        31	}
+        32	
+        33	capture_frame_start() {
+        34		echo_console "Starting front camera capture frame service: " | tee /dev/console
+        35		touch /tmp/.3A_not_init
+        36		/usr/bin/guardian_run /usr/bin/runCapFrame &
+        37		/usr/bin/load_3A_server.sh &
+        38		echo_console "done" | tee /dev/console
+        39	}
+        40	
+        41	capture_frame_stop() {
+        42	    echo_console "Stopping front camera capture frame service: " | tee /dev/console
+        43	    echo >/tmp/guard_list
+        44	    kill_services runCapFrame
+        45	    umount /userdata
+        46	    echo_console "done" | tee /dev/console
+        47	}
+        48	
+        49	case "$1" in
+        50	    start)
+        51	        # insmod early driver
+        52	        cd /system/lib/modules
+        53			insmod hynitron_touch.ko &
+        54			insmod dw9714.ko &
+        55			insmod gc05a2.ko &
+        56	        cd -
+        57	        # close watchdog
+        58	        echo "stop" > /sys/class/misc/watchdog/control
+        59	        /sbin/ifup -a &
+        60	        # start udev
+        61	        echo "S10udev" >/dev/kmsg
+        62			echo /sbin/mdev > /proc/sys/kernel/hotplug &
+        63			/sbin/mdev -s &
+        64	        echo "S10udev end" >/dev/kmsg
+        65	        # mount data
+        66	        echo "mount data.." >/dev/kmsg
+        67	        if [ "$(ls -A /userdata/lost+found)" ]; then
+        68	            rm -rf /userdata/miniapp/*
+        69	            rm -rf /userdata/lost+found/*
+        70	        fi
+        71	
+        72	        if ! mountpoint -q /userdata || [ -e  /sys/kernel/userdata/need_fsck ]; then
+        73	            umount /userdata
+        74	            LOGFILE=/tmp/mountall_userdata_$(date +%Y%m%d_%H%M%S).log
+        75	            mountall 2>&1 | tee $LOGFILE
+        76	            if [ "$(ls -A /userdata/lost+found)" ]; then
+        77	                rm -rf /userdata/miniapp/*
+        78	                rm -rf /userdata/lost+found/*
+        79	            fi
+        80	        fi
+        81	        # run ubusd
+        82	        /usr/bin/guardian_run ubusd &
+        83	        export LC_ALL='zh_CN.utf8'
+        84	        mkdir -p /data/cfg
+        85	        mkdir -p /data/applog
+        86	        # insmod wifi
+        87	        /usr/bin/S40network start &
+        88	        if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+        89	                cp /etc/dnsmasq.conf /userdata/bin/
+        90	        fi
+        91	        # copy debug cfg
+        92	        if [ ! -f /data/cfg/debug.cfg ];then
+        93	                cp /etc/debug.cfg /data/cfg/debug.cfg
+        94	        fi
+        95	        # configure system audio cards
+        96	        audio_params_init_on_orange
+        97	        # start miniapp
+        98	        echo "S01systeminit start miniapp" >/dev/kmsg
+        99	        application_init_with_fb
+       100	        echo "S01systeminit start early app over" >/dev/kmsg
+       101	        capture_frame_start
+       102	        reg=`i2cget -f -y 0 0x20 0xec`
+       103	        if [ $((reg & 8)) -ne 0 ]; then
+       104	            i2cset  -f -y 0 0x20 0xec 0x02
+       105	        fi
+       106	        # io -4 0xff080000 0x00f00000
+       107	        # io -4 0xff010108 0xffff0003
+       108	        # io -4 0xff01010c 0xffff0000
+       109	        # io -4 0xff010110 0xffff0000
+       110	        /usr/bin/runDbus start
+       111	        /usr/bin/guardian_run /usr/bin/runWpas &
+       112	        /usr/bin/guardian_run /usr/bin/runWifiMgr &
+       113	        ;;
+       114	    stop)
+       115			/usr/bin/S40network stop
+       116	        if [ -e /proc/sys/kernel/hotplug ];then
+       117	                printf "mdev stop"
+       118	        else
+       119	                # Stop execution of events
+       120	                udevadm control --stop-exec-queue
+       121	                killall udevd
+       122	        fi
+       123	        killall runSoundRecord
+       124	        killall runDictPen
+       125	        killall -9 miniapp
+       126	        killall -9 SoundRecord
+       127	        capture_frame_stop
+       128	        killall rkaiq_3A_server
+       129	        ;;
+       130	    *)
+       131	        echo "Usage: $0 {start|stop}"
+       132	        exit 1
+       133	        ;;
+       134	esac
+       135	
+       136	exit 0
+===== etc/init.d/S22-app-launcher (full)
+     1	case "$1" in
+     2	  start)
+     3		freq_adj high
+     4	    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+     5	    ;;
+     6	  stop)
+     7	    killall guardian_run
+     8	    killall SoundPlayer
+     9	    killall SoundRecord
+    10	    killall CaptureFrame
+    11	    ;;
+    12	  *)
+    13	    echo "Usage: $0 {start|stop}"
+    14	    exit 1
+    15	    ;;
+    16	esac
+    17	exit 0
+===== etc/init.d/S50launcher (full)
+     1	#!/bin/sh
+     2	#
+     3	# Start hal services launcher...
+     4	#
+     5	
+     6	guardian_run_service()
+     7	{
+     8		service_name=$1
+     9		if [ -f "$service_name" ] ; then
+    10			/usr/bin/guardian_run $service_name &
+    11			sleep 0.01
+    12		fi
+    13	}
+    14	
+    15	start() {
+    16		printf "Starting launcher: "
+    17		# delete ota log file
+    18		rm -rf /data/applog/ota.log
+    19		guardian_run_service /usr/bin/run_uevent_monitor
+    20		guardian_run_service /usr/bin/run_input_event_monitor
+    21		#guardian_run_service /usr/bin/runWpas
+    22		guardian_run_service /usr/bin/runBluez
+    23		guardian_run_service /usr/bin/runBlueAlsa
+    24		#guardian_run_service /usr/bin/runWifiMgr
+    25		guardian_run_service /usr/bin/runBtMgr
+    26		guardian_run_service /usr/bin/runOtaMgr
+    27	    /usr/bin/en_swap.sh
+    28		echo "done"
+    29	}
+    30	
+    31	kill_services()
+    32	{
+    33		service_name=$1
+    34		service_state=`ps | grep $service_name | grep -v grep`
+    35		if [ "" != "$service_state" ] ;then
+    36			killall -9 $service_name
+    37		fi
+    38	}
+    39	
+    40	stop() {
+    41		printf "Stoping launcher: "
+    42		printf "Disconnect network .... "
+    43		wpa_cli -i wlan0 disconnect
+    44		echo > /tmp/guard_list
+    45		kill_services guardian_run
+    46		killall sysconfig-manager
+    47		sleep 0.1
+    48		killall CaptureFrame
+    49		killall wifi-manager
+    50		killall bt-manager
+    51		killall wpa_supplicant
+    52		killall bluetoothd
+    53		killall bluealsa
+    54		killall ota_mgr
+    55		killall ueventmon
+    56		killall input_subsytem_monitor
+    57		sleep 0.1
+    58		kill_services input_subsytem_monitor
+    59		kill_services ueventmon
+    60		kill_services ota_mgr
+    61		kill_services bt-manager
+    62		kill_services wifi-manager
+    63		kill_services bluealsa
+    64		kill_services bluetoothd
+    65		kill_services wpa_supplicant
+    66		kill_services CaptureFrame
+    67		bt_init.sh stop
+    68		sync
+    69	
+    70		echo "done"
+    71	}
+    72	
+    73	restart() {
+    74		stop
+    75		start
+    76	}
+    77	case "$1" in
+    78	  start)
+    79			start
+    80		;;
+    81	  stop)
+    82			stop
+    83	        ;;
+    84	  *)
+    85	        echo "Usage: $0 {start|stop}"
+    86	        exit 1
+    87	        ;;
+    88	esac
+    89	exit 0
+===== etc/init.d/S99input-event-daemon lines 60-120
+     1			cp /etc/input-event-daemon_Pineapple.conf /data/cfg/input-event-daemon.conf
+     2	    elif [ "${pcba}" == "Y08_CV1813_V0" ]; then
+     3			cp /etc/input-event-daemon_Y08.conf /data/cfg/input-event-daemon.conf
+     4		elif [ "${pcba}" == "Hermes_V0" ] || [ "${pcba}" == "Hermes_V1" ]; then
+     5			cp /etc/input-event-daemon_Hermes.conf /data/cfg/input-event-daemon.conf
+     6		elif [ "${pcba}" == "Y24_RV1106_V0" ]; then
+     7			cp /etc/input-event-daemon_Y24.conf /data/cfg/input-event-daemon.conf
+     8		elif [ "${pcba}" == "Peach_RV1106_V0" ] || [ "${pcba}" == "Peach_Demo_RV1106_V0" ] ; then
+     9			cp /etc/input-event-daemon_Peach.conf /data/cfg/input-event-daemon.conf
+    10		elif [ "${pcba}" == "Pear_RV1106_V0" ]; then
+    11			cp /etc/input-event-daemon_Pear.conf /data/cfg/input-event-daemon.conf
+    12		elif [ "${pcba}" == "Y09_RV1106_V0" ] || [ "${pcba}" == "Y09P_RV1106_V0" ]; then
+    13			cp /etc/input-event-daemon_Y09.conf /data/cfg/input-event-daemon.conf
+    14		elif [ "${pcba}" == "Y11_RV1106_V0" ]; then
+    15			cp /etc/input-event-daemon_Y11.conf /data/cfg/input-event-daemon.conf
+    16		elif [ "${pcba}" == "Y06_RV1106_V0" ]; then
+    17			cp /etc/input-event-daemon_Y06.conf /data/cfg/input-event-daemon.conf
+    18		else
+    19			cp /etc/input-event-daemon_V0.conf /data/cfg/input-event-daemon.conf
+    20		fi
+    21		printf "Starting input-event-daemon: "
+    22	
+    23		#gsensor
+    24		num=`cat /proc/bus/input/devices | grep -A9 gsensor_wakeup | grep Handlers | cut -f 2 -d ' ' | cut -f 2 -d =`
+    25		gsensor=/dev/input/$num
+    26		ln -s $gsensor /dev/input/by-path/platform-gsensor_wakeup-event
+    27	
+    28		mount --bind /data/cfg/input-event-daemon.conf /etc/input-event-daemon.conf
+    29		/usr/bin/input-event-handle init
+    30	
+    31		#如果充电，开机后亮屏调整充电电流
+    32	    if [ "$pcba" == "Almond_V0" ] || [ "$pcba" == "RK3562_Melon_V0" ] || [ "$pcba" == "RK3562_Olive_V0" ] || [ "$pcba" == "RK3562_Orange_V0" ] || \
+    33			[ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ];then
+    34	        /usr/bin/runGsorChger
+    35	    else
+    36		    touch /tmp/.screen_state
+    37	    fi
+    38	
+    39		input-event-daemon -v
+    40		echo "done"
+    41	}
+    42	
+    43	
+    44	stop() {
+    45		umount /etc/input-event-daemon.conf
+    46		printf "Stopping input-event-daemon: "
+    47		killall input-event-daemon
+    48		echo "done"
+    49	}
+    50	
+    51	restart() {
+    52		stop
+    53		start
+    54	}
+    55	
+    56	# See how we were called.
+    57	case "$1" in
+    58	  start)
+    59		start
+    60		;;
+    61	  stop)
+===== etc/init.d/S99_run_test_scripts (full)
+     1	#! /bin/sh
+     2	
+     3	[ -f /userdisk/skip_re/skip_login.sh ] || exit 0
+     4	
+     5	start() {
+     6		printf "Starting test script: skip_login.sh "
+     7	    /userdisk/skip_re/skip_login.sh &
+     8		echo "done"
+     9	}
+    10	
+    11	
+    12	stop() {
+    13		printf "Stopping test script: skip_login.sh "
+    14		killall skip_login.sh
+    15		echo "done"
+    16	}
+    17	
+    18	restart() {
+    19		stop
+    20		start
+    21	}
+    22	
+    23	# See how we were called.
+    24	case "$1" in
+    25	  start)
+    26		start
+    27		;;
+    28	  stop)
+    29		stop
+    30		;;
+    31	  restart|reload)
+    32		restart
+    33		;;
+    34	  *)
+    35		echo "Usage: $0 {start|stop|reload|restart}"
+    36		exit 1
+    37	esac
+    38	
+    39	exit $?
+===== etc/init.d/S99-auto-reboot (full)
+     1	#!/bin/bash
+     2	
+     3	case "$1" in
+     4		start)
+     5			if [ -e "/userdata/rockchip-test/power_lost_test.sh" ]; then
+     6				echo "start test flash power lost"
+     7				source /userdata/rockchip-test/power_lost_test.sh &
+     8			fi
+     9			if [ -e "/userdata/rockchip-test/auto_reboot.sh" ]; then
+    10				echo "start auto-reboot"
+    11				source /userdata/rockchip-test/auto_reboot.sh `cat /userdata/rockchip-test/reboot_total_cnt`&
+    12			fi
+    13	
+    14			;;
+    15		stop)
+    16			echo "stop auto-reboot finished"
+    17			;;
+    18		restart|reload)
+    19			$0 stop
+    20			$0 start
+    21			;;
+    22		*)
+    23			echo "Usage: $0 {start|stop|restart}"
+    24			exit 1
+    25	esac
+    26	
+    27	exit 0
+===== etc/input-event-daemon_Orange.conf
+     1	#
+     2	# /etc/input-event-daemon.conf
+     3	#
+     4	
+     5	[Global]
+     6	listen = /dev/input/by-path/led_control
+     7	listen = /dev/input/by-path/hyn_ts
+     8	listen = /dev/input/by-path/adc-keys
+     9	listen = /dev/input/by-path/fake-keys
+    10	exlisten = /tmp/.screen_state
+    11	inputlisten = /dev/input/by-path/lcd_gamma
+    12	
+    13	[Keys]
+    14	#POWER        =  screen_onoff switch
+    15	#POWER         = screen_onoff switch
+    16	#POWER        = screen_onoff switch
+    17	#MUTE         = amixer -q set Master mute
+    18	#FN+VOLUMEUP  = factory_reset_cfg
+    19	#CTRL+ALT+ESC = beep
+    20	
+    21	[Switches]
+    22	RADIO:0 = ifconfig wlan0 down
+    23	
+    24	[Idle]
+    25	30s = hal-screen down
+    26	60s = len_onoff.sh off; hal-screen off; freq_adj low
+    27	600s = system_sleep_wakeup
+    28	reset = hal-screen reset; system_post_wakeup
+    29	
+    30	[Extend]
+    31	gsensor = /usr/bin/runGsorChger
+    32	
+    33	[InputSh]
+    34	lcdesd = /usr/bin/runLcdEsd
+(end)

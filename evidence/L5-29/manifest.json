@@ -1,0 +1,216 @@
+{
+ "bucket": "L5-29",
+ "title": "英语写作",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8080212680903142",
+  "app_name": "英语写作",
+  "version": "2.8.10",
+  "preset_amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8080212680903142.amr",
+  "amr_sha256": "27476935f40726c23cc4b66e880fbd850f7fcc362ae1184720075b18c55accff",
+  "amr_bytes": 4856735,
+  "raw_vault": "vault_evidence_raw/L5-29/raw (Tier 0, not in repo)",
+  "device_installed": "installed tree /userdisk/secondary/miniapp/data/mini_app/pkg/8080212680903142/a/ (v2.8.10, read-only probe)"
+ },
+ "redaction": [
+  "构建路径行与 RPATH/RUNPATH 值已剔除；脚本与输出无本机绝对路径，路径均相对 __dirname 或环境变量",
+  "凭据样字面量仅记长度（libbusiness_article.so 3 个：31/32/16 字节；libjsapi_article.so 1 个：16 字节），值不写入任何文件",
+  "so_endpoints.json 参数值掩码为 key=*** / keyid=***",
+  "无完整设备 SN；无内网 IP；设备 data/ 只记 0 文件与字节数，不收录用户内容",
+  "本目录不含 .amr / .js.bin / .so / 图片等 Tier 0 原始二进制（在仓库外 vault）"
+ ],
+ "entries": [
+  {
+   "alias": "L5-29#1",
+   "eid": "E-873492412f40",
+   "file": "evidence/L5-29/app_audit.json",
+   "bytes": 5134,
+   "sha256": "873492412f405c678bd0fde9d016fd4f9d4a3af2e4cd40b0f8a254c09a2d2d5f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "包/ZIP/manifest/cert/成员/资源/atom 审计（158 成员；cert 156/156 一致；PNG 149/149 被引用）"
+  },
+  {
+   "alias": "L5-29#2",
+   "eid": "E-2baf90a8ca14",
+   "file": "evidence/L5-29/depgraph.json",
+   "bytes": 1435,
+   "sha256": "2baf90a8ca1451bdab0af2ed346165680b3cfa9324cec645f3899a94f76b254e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：6 节点 / 4 边 / 4 根 / 0 悬空"
+  },
+  {
+   "alias": "L5-29#3",
+   "eid": "E-17b4872f4569",
+   "file": "evidence/L5-29/pages.json",
+   "bytes": 3215,
+   "sha256": "17b4872f4569147ead3bfade3cb001313f2d271ca14875e25ec906e45d0359e3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "3 条页面路由与入口模块、每页 hooks/vue 原子/内联源文件/scope id、17 主题、8 主题图标映射"
+  },
+  {
+   "alias": "L5-29#4",
+   "eid": "E-008b01bf5ae4",
+   "file": "evidence/L5-29/hooks.json",
+   "bytes": 3665,
+   "sha256": "008b01bf5ae411a25052f0a1ff08ce7a53fce7202e50af32f0ef9e4c1a35630c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "生命周期钩子与框架命令/Vue 钩子 → 模块矩阵"
+  },
+  {
+   "alias": "L5-29#5",
+   "eid": "E-48b62b752bf7",
+   "file": "evidence/L5-29/bridge.json",
+   "bytes": 7013,
+   "sha256": "48b62b752bf78f223e9b0fe14e0681d75d0bc091c052357ae913b010fce9b4c9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "native JSAPI article/Article 11 方法 + 10 信号 ↔ JS atom 调用点；getter、camera、nav、日志事件、业务类表"
+  },
+  {
+   "alias": "L5-29#6",
+   "eid": "E-f639c1055d39",
+   "file": "evidence/L5-29/ui_strings.json",
+   "bytes": 2090,
+   "sha256": "f639c1055d39077d25bdaf5c5dba92467f2a2583bd660db3804ad63210479a9f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "6 模块宽字符 atom（83 条）"
+  },
+  {
+   "alias": "L5-29#7",
+   "eid": "E-5696f2af67fc",
+   "file": "evidence/L5-29/stats.json",
+   "bytes": 778,
+   "sha256": "5696f2af67fc7d93bb58e05390087254e94c047179fd5ed68e948f10bafa52b2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "关键计数汇总（amr/zip/js/atom/边/页/cert/资源/so/JSAPI/端点）"
+  },
+  {
+   "alias": "L5-29#8",
+   "eid": "E-6f58c9d8cc80",
+   "file": "evidence/L5-29/atom_tables.json",
+   "bytes": 76171,
+   "sha256": "6f58c9d8cc8030162db10687f05f95ceeb720d942c44185e916359337e5eca6c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "6 个 js.bin 的 QuickJS atom 表（3451 atom；宽 83；无凭据 atom）"
+  },
+  {
+   "alias": "L5-29#9",
+   "eid": "E-cd99bb8a9833",
+   "file": "evidence/L5-29/elf_report.json",
+   "bytes": 222803,
+   "sha256": "cd99bb8a98332801cba6db43b7c996f6f91c3556c70d40f7cd5e7d410c62a31b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF64 解析：头/section/DT_NEEDED/DT_SONAME/dynsym 全表/类族/JSAPI 表（RPATH 值已剔除）"
+  },
+  {
+   "alias": "L5-29#10",
+   "eid": "E-b5151d79d050",
+   "file": "evidence/L5-29/so_strings.txt",
+   "bytes": 2104,
+   "sha256": "b5151d79d050b658e0b91bf58f0917b3ecef4fda8324026f194795425a0289d3",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的脱敏可读串（仅业务相关；凭据与构建路径已剔除）"
+  },
+  {
+   "alias": "L5-29#11",
+   "eid": "E-ef34f539bd40",
+   "file": "evidence/L5-29/so_endpoints.json",
+   "bytes": 1525,
+   "sha256": "ef34f539bd4066239044437888ba4101dbf507822e2668d73b1e8200afc5097f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "端点主机/路径、参数键、字段名（key=***/keyid=***）"
+  },
+  {
+   "alias": "L5-29#12",
+   "eid": "E-a4f1d86da67b",
+   "file": "evidence/L5-29/device_probe.txt",
+   "bytes": 1734,
+   "sha256": "a4f1d86da67b73b9079e9a55fd7966c5b174b2de86c070ea3c8e7ea90e6f298e",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针输出（recorded 2026-12-16T02:00:45Z；已省 host/user/key，无 SN）"
+  },
+  {
+   "alias": "L5-29#13",
+   "eid": "E-9d75851d80d4",
+   "file": "evidence/L5-29/README.md",
+   "bytes": 6378,
+   "sha256": "9d75851d80d48c4163760ee1ff577b328842904f017e6fef45c856701eaa6c85",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据包说明（原料/复现/输出/脱敏/边界）"
+  },
+  {
+   "alias": "L5-29#14",
+   "eid": "E-84aee56a7486",
+   "file": "evidence/L5-29/fetch_amr.sh",
+   "bytes": 967,
+   "sha256": "84aee56a748659845b8f5a06316b6c4313c06b2ce1d1e2f7f346caf54d5cebef",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "只读取回预设 amr 并解包到私有 vault raw 的脚本（host/port/key 用环境变量）"
+  },
+  {
+   "alias": "L5-29#15",
+   "eid": "E-42c6efc5befb",
+   "file": "evidence/L5-29/parse_atoms.py",
+   "bytes": 2051,
+   "sha256": "42c6efc5befb422f87b66aa269129b88e45c801826c4387307ffda46ff041bb6",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS atom 表解析脚本"
+  },
+  {
+   "alias": "L5-29#16",
+   "eid": "E-c8c5ae15062a",
+   "file": "evidence/L5-29/analyze_app.py",
+   "bytes": 13105,
+   "sha256": "c8c5ae15062aa76fd14bdcd270e4fc2577712ef409159c50847ce9169be086c4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "包审计/依赖图/页面/钩子/桥/UI 串/统计脚本"
+  },
+  {
+   "alias": "L5-29#17",
+   "eid": "E-46ec9d23bb2d",
+   "file": "evidence/L5-29/elf_scan.py",
+   "bytes": 12634,
+   "sha256": "46ec9d23bb2d63da5c31f2daf210a1a628f2ce60cddba0fd26edbfd420012832",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ELF 解析 + 字符串脱敏 + 端点/字段抽取脚本"
+  },
+  {
+   "alias": "L5-29#18",
+   "eid": "E-6708f7362d81",
+   "file": "evidence/L5-29/device_probe.sh",
+   "bytes": 1778,
+   "sha256": "6708f7362d815d30ad98b6116baacc9d63c0cdf103f583500d4ce69f85f487c4",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针脚本（on-device，仅 ls/find/md5sum/stat/grep/pidof）"
+  },
+  {
+   "alias": "L5-29#19",
+   "eid": "E-0a1104919d5a",
+   "file": "evidence/L5-29/make_manifest.py",
+   "bytes": 4270,
+   "sha256": "0a1104919d5a01706345ea037784ae1ee5775659bf84cdf8964b47d31585c1c4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本 manifest 生成脚本"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+=== env of SoundPlayer/SoundRecord (full keys) ===
+--- pid 343
+USER=root
+GST_V4L2_PREFERRED_FOURCC=NV12:YU12:NV16:YUY2
+PLAYBIN2_PREFERRED_AUDIOSINK=pulsesink
+SHLVL=3
+LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:
+HOME=/
+OLDPWD=/system/lib/modules
+SN=
+ALSA_LIB_IS_DMIC=true
+GST_INSPECT_NO_COLORS=1
+GST_VIDEO_CONVERT_USE_RGA=1
+PS1=<redacted-prompt>
+SLOT=_a
+GST_V4L2SRC_MAX_RESOLUTION=3840x2160
+ALSA_LIB_ADD_GAIN=1
+TERM=vt102
+COLUMNS=512
+GST_VIDEO_CONVERT_PREFERRED_FORMAT=NV12:NV16:I420:YUY2
+GST_V4L2SRC_RK_DEVICES=_mainpath:_selfpath:_bypass:_scale
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+XDG_RUNTIME_DIR=/var/run
+ADBD_SHELL=/bin/sh
+GST_DEBUG_NO_COLOR=1
+GST_V4L2SRC_DEFAULT_DEVICE=/dev/video-camera0
+LANG=en_US.utf8
+GST_V4L2_USE_LIBV4L2=1
+SHELL=/bin/sh
+AUTOAUDIOSINK_PREFERRED=pulsesink
+LC_ALL=zh_CN.utf8
+PWD=/
+ADB_TCP_PORT=5555
+GST_VIDEO_FLIP_USE_RGA=1
+EDITOR=/bin/vi
+--- pid 780
+USER=root
+GST_V4L2_PREFERRED_FOURCC=NV12:YU12:NV16:YUY2
+PLAYBIN2_PREFERRED_AUDIOSINK=pulsesink
+SHLVL=3
+LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:
+HOME=/
+SN=
+ALSA_LIB_IS_DMIC=true
+GST_INSPECT_NO_COLORS=1
+GST_VIDEO_CONVERT_USE_RGA=1
+PS1=<redacted-prompt>
+SLOT=_a
+GST_V4L2SRC_MAX_RESOLUTION=3840x2160
+ALSA_LIB_ADD_GAIN=1
+TERM=vt102
+COLUMNS=512
+GST_VIDEO_CONVERT_PREFERRED_FORMAT=NV12:NV16:I420:YUY2
+GST_V4L2SRC_RK_DEVICES=_mainpath:_selfpath:_bypass:_scale
+PATH=/bin:/sbin:/usr/bin:/usr/sbin
+XDG_RUNTIME_DIR=/var/run
+ADBD_SHELL=/bin/sh
+GST_DEBUG_NO_COLOR=1
+GST_V4L2SRC_DEFAULT_DEVICE=/dev/video-camera0
+LANG=en_US.utf8
+GST_V4L2_USE_LIBV4L2=1
+SHELL=/bin/sh
+AUTOAUDIOSINK_PREFERRED=pulsesink
+PWD=/
+ADB_TCP_PORT=5555
+GST_VIDEO_FLIP_USE_RGA=1
+EDITOR=/bin/vi
+=== get_pcba_version resolve ===
+/usr/bin/get_pcba_version
+ls: cannot access '/sbin/get_pcba_version': No such file or directory
+-rwxr-xr-x 1 root root 6560 Apr 22  2026 /bin/get_pcba_version
+-rwxr-xr-x 1 root root 6560 Apr 22  2026 /usr/bin/get_pcba_version
+=== SoundPlayer log: hal-audio / Audio open / alsa is ===
+=== SoundRecord log: hal-audio / Audio open / alsa is ===
+163:(hal-audio:youdao_hal_audio_open:1669)Audio open : plug:mic_and_ref!
+166:(hal-audio:youdao_hal_audio_set_params:1418)chunk_size:2000,buffer_size=8000
+167:(hal-audio:youdao_hal_audio_open:1977)exit done!12-15 22:51:51.041443 WARN   780:547875765376 [YSpeechShortAsr] [onConnected] =lw==call=onConnected
+169:alsa is data mic
+170:alsa is data mic
+171:alsa is data mic
+172:alsa is data mic
+173:alsa is data mic
+174:alsa is data mic
+175:alsa is data mic
+176:alsa is data mic
+177:alsa is data mic
+178:alsa is data mic
+179:alsa is data mic
+180:alsa is data mic
+181:alsa is data mic
+182:alsa is data mic
+183:alsa is data mic
+184:alsa is data mic
+185:alsa is data mic
+186:alsa is data mic
+187:alsa is data mic
+188:alsa is data mic
+189:alsa is data mic
+190:alsa is data mic
+=== SoundPlayer log head ===
+12-15 22:22:51.800492 WARN   343:548622209056 [SoundPlayer] [main] SoundPlayer startup
+(youdao_hal_config_init:109)hal config init finished
+(youdao_hal_config_get:155)config "digital_headset_verify_path" val is "/sys/class/sound/card1", val_len 128, len 22
+(youdao_hal_config_get:155)config "digital_headset_name_cmd" val is "aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'", val_len 128, len 73
+(youdao_hal_config_get:155)config "analog_type_c_headset_verify_cmd" val is "cat /proc/hp/status | awk '{if ($1==1) print "lo"; else print "hi"}'", val_len 128, len 68
+(youdao_hal_config_get:155)config "analog_3_5_mm_headset_verify_cmd" val is "cat /sys/class/switch/h2w/state | awk '{if ($1>0) print "lo"; else print "hi"}'", val_len 128, len 79
+(youdao_hal_config_get:155)config "mic_card_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "mic_subdevice_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "speaker_card_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "speaker_subdevice_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "analog_type_c_hs_card_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "analog_type_c_hs_subdevice_id" val is "0", val_len 128, len 1
+=== SoundRecord log head ===
+12-15 22:22:53.770585 WARN   780:547959579808 [SoundRecord] [main] SoundRecord startup
+12-15 22:22:53.770875 WARN   780:547959579808 [YFollowWebsocket] [YFollowWebsocket] ::YFollowWebsocket(YFollowAdapter *ptr)
+12-15 22:22:53.771748 WARN   780:547959579808 [YFfmpegPrivate] [YFfmpegPrivate] @@@ YFfmpegPrivate::YFfmpegPrivate(YFfmpeg* ptr):
+
+12-15 22:22:53.772187 WARN   780:547850402944 [YThreadPool] [operator()] ThreadPool: add thread: RecordAdapter_1
+(youdao_hal_config_init:109)hal config init finished
+(youdao_hal_config_get:155)config "digital_headset_verify_path" val is "/sys/class/sound/card1", val_len 128, len 22
+(youdao_hal_config_get:155)config "digital_headset_name_cmd" val is "aplay -l | grep 'USB Audio' | awk -F[ '{print $2}' | awk -F] '{print $1}'", val_len 128, len 73
+(youdao_hal_config_get:155)config "analog_type_c_headset_verify_cmd" val is "cat /proc/hp/status | awk '{if ($1==1) print "lo"; else print "hi"}'", val_len 128, len 68
+(youdao_hal_config_get:155)config "analog_3_5_mm_headset_verify_cmd" val is "cat /sys/class/switch/h2w/state | awk '{if ($1>0) print "lo"; else print "hi"}'", val_len 128, len 79
+(youdao_hal_config_get:155)config "mic_card_id" val is "0", val_len 128, len 1
+(youdao_hal_config_get:155)config "mic_subdevice_id" val is "0", val_len 128, len 1
+=== guardian_run ps of audio wrappers ===
+  323     1 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  326   323 {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  343   326 {main} /oem/YoudaoDictPen/output/SoundPlayer
+  711   694 grep -E runSound|SoundPlayer|SoundRecord
+  746     1 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  748   746 {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  780   748 {main} /oem/YoudaoDictPen/output/SoundRecord

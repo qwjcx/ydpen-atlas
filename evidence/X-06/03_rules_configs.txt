@@ -1,0 +1,329 @@
+# X-06 03 — mdev/udev/cron/syslog/profile 规则与配置摘录（SNAP-2026-12-15 静态 + 2026-12-16 live）
+#
+=== mdev.conf stat ===
+-rw-rw-rw- 1 root root 190 Apr 22  2026 etc/mdev.conf
+adb_mtp[0-9]       0:0 666     */usr/bin/usbdevice_action.sh $ACTION
+input/event[0-9]   0:0 666     @/usr/bin/input_rule.sh
+bes2600            0:0 666     */usr/bin/recovery_wifi_bt $ACTION
+
+# ---- udev 规则文件清单（/etc/udev/rules.d 与 /usr/lib/udev/rules.d；udevd 未运行，规则不生效）----
+=== udev rules ===
+etc/udev/rules.d:
+total 12
+drwxr-xr-x 2 root root 4096 Apr 22  2026 .
+drwxr-xr-x 3 root root 4096 Apr 22  2026 ..
+-rw-r--r-- 1 root root 3723 Apr 22  2026 90-pulseaudio-rockchip.rules
+
+usr/lib/udev/rules.d:
+total 144
+drwxr-xr-x 2 root root  4096 Apr 22  2026 .
+drwxr-xr-x 4 root root  4096 Apr 22  2026 ..
+-rw-r--r-- 1 root root  3677 Apr 22  2026 50-udev-default.rules
+-rw-r--r-- 1 root root   620 Apr 22  2026 60-block.rules
+-rw-r--r-- 1 root root  1071 Apr 22  2026 60-cdrom_id.rules
+-rw-r--r-- 1 root root   413 Apr 22  2026 60-drm.rules
+-rw-r--r-- 1 root root   974 Apr 22  2026 60-evdev.rules
+-rw-r--r-- 1 root root   282 Apr 22  2026 60-input-id.rules
+-rw-r--r-- 1 root root   616 Apr 22  2026 60-persistent-alsa.rules
+-rw-r--r-- 1 root root  2860 Apr 22  2026 60-persistent-input.rules
+-rw-r--r-- 1 root root  6521 Apr 22  2026 60-persistent-storage.rules
+-rw-r--r-- 1 root root  1509 Apr 22  2026 60-persistent-storage-tape.rules
+-rw-r--r-- 1 root root   769 Apr 22  2026 60-persistent-v4l.rules
+-rw-r--r-- 1 root root   727 Apr 22  2026 60-sensor.rules
+-rw-r--r-- 1 root root  1190 Apr 22  2026 60-serial.rules
+-rw-r--r-- 1 root root    78 Apr 22  2026 61-bes.rules
+-rw-r--r-- 1 root root  1174 Apr 22  2026 61-partition-init.rules
+-rw-r--r-- 1 root root   163 Apr 22  2026 61-usbdevice.rules
+-rw-r--r-- 1 root root   574 Apr 22  2026 64-btrfs.rules
+-rw-r--r-- 1 root root   306 Apr 22  2026 70-infrared.rules
+-rw-r--r-- 1 root root   432 Apr 22  2026 70-joystick.rules
+-rw-r--r-- 1 root root   734 Apr 22  2026 70-mouse.rules
+-rw-r--r-- 1 root root   473 Apr 22  2026 70-touchpad.rules
+-rw-r--r-- 1 root root   452 Apr 22  2026 75-net-description.rules
+-rw-r--r-- 1 root root   174 Apr 22  2026 75-probe_mtd.rules
+-rw-r--r-- 1 root root  4541 Apr 22  2026 78-sound-card.rules
+-rw-r--r-- 1 root root   615 Apr 22  2026 80-drivers.rules
+-rw-r--r-- 1 root root   491 Apr 22  2026 80-net-name-slot.rules
+-rw-r--r-- 1 root root   202 Apr 22  2026 88-rockchip-camera.rules
+-rw-r--r-- 1 root root 10636 Apr 22  2026 90-pulseaudio.rules
+-rw-r--r-- 1 root root   921 Apr 22  2026 99-rockchip-permissions.rules
+-rw-r--r-- 1 root root   381 Apr 22  2026 usbmount.rules
+
+(section not found: === usbmount ===)
+
+(section not found: === cron/at/watchdog/logrotate files ===)
+
+(section not found: === busybox applets grep ===)
+
+# ---- 项目相关 udev 规则原文 ----
+# Rules for USBmount -*- conf -*-
+
+SUBSYSTEM!="block", GOTO="usbmount_end"
+ACTION=="remove", RUN+="/usr/share/usbmount/usbmount remove"
+
+ACTION!="add", GOTO="usbmount_end"
+ENV{ID_FS_TYPE}=="", GOTO="usbmount_end"
+
+KERNEL=="mmcblk*", ATTRS{type}=="SD", RUN+="/usr/share/usbmount/usbmount add sd"
+ENV{ID_BUS}=="usb", RUN+="/usr/share/usbmount/usbmount add usb"
+
+LABEL="usbmount_end"
+
+SUBSYSTEM=="bes2600_chrdev",ACTION=="change",RUN+="/usr/bin/recovery_wifi_bt"
+
+SUBSYSTEM=="android_usb",ACTION=="change",RUN+="/usr/bin/usbdevice %E{DEVPATH} %E{USB_STATE}"
+SUBSYSTEM=="udc",ACTION=="add",RUN+="/usr/bin/usbdevice %E{DEVPATH}"
+
+# rockchip internal storage links: /dev/block/by-name
+
+ACTION=="remove", GOTO="rk_internal_storage_end"
+ENV{UDEV_DISABLE_ROCKCHIP_STORAGE_RULES_FLAG}=="1", GOTO="rk_internal_storage_end"
+SUBSYSTEM!="block", GOTO="rk_internal_storage_end"
+KERNEL!="mmcblk*[0-9]|rkflash*|rknand*|mtdblock*", GOTO="rk_internal_storage_end"
+
+# ignore partitions that span the entire disk
+TEST=="whole_disk", GOTO="rk_internal_storage_end"
+
+# for partitions import parent information
+ENV{DEVTYPE}=="partition", IMPORT{parent}="ID_*"
+
+# for rknand parameter partition name
+ENV{DEVNAME}=="/dev/rknand*", ENV{DEVTYPE}=="disk", ENV{DEVPATH}=="/devices/virtual/block/rknand", ENV{ID_RKNAND_PART_NAME}=""
+
+# for rkflash gpt partition name /dev/block/by-name link
+ENV{DEVTYPE}=="partition", ENV{PARTNAME}=="?*", SYMLINK+="block/by-name/$env{PARTNAME}"
+
+# for emmc gpt partition name /dev/block/by-name link
+ENV{ID_PART_ENTRY_SCHEME}=="gpt", ENV{ID_PART_ENTRY_NAME}=="?*", SYMLINK+="block/by-name/$env{ID_PART_ENTRY_NAME}"
+
+# for mtd partition name /dev/block/by-name link
+ENV{DEVNAME}=="/dev/mtdblock*", ENV{DEVTYPE}=="disk", SYMLINK+="block/by-name/$attr{device/name}"
+
+LABEL="rk_internal_storage_end"
+
+ACTION=="add", SUBSYSTEM=="video4linux", ENV{ID_V4L_PRODUCT}=="*_mainpath", SYMLINK+="video-camera0"
+ACTION=="add", SUBSYSTEM=="video4linux", ENV{ID_V4L_PRODUCT}=="*_selfpath", SYMLINK+="video-camera1"
+
+ACTION=="remove", GOTO="permissions_end"
+
+# VPU devices
+KERNEL=="avsd", MODE="0660", GROUP="video"
+KERNEL=="vepu", MODE="0660", GROUP="video"
+KERNEL=="h265e", MODE="0660", GROUP="video"
+KERNEL=="rkvdec", MODE="0660", GROUP="video"
+KERNEL=="rkvenc", MODE="0660", GROUP="video"
+KERNEL=="mpp_service", MODE="0660", GROUP="video"
+KERNEL=="vpu[_-]service", MODE="0660", GROUP="video"
+KERNEL=="hevc[_-]service", MODE="0660", GROUP="video"
+
+# RGA device
+KERNEL=="rga", MODE="0660", GROUP="video"
+
+# MALI devices (/dev/mali for mali400)
+KERNEL=="mali*", MODE="0660", GROUP="video"
+
+# DMA heap devices
+KERNEL=="cma", MODE="0660", GROUP="video"
+KERNEL=="cma-uncached", MODE="0660", GROUP="video"
+KERNEL=="system", MODE="0660", GROUP="video"
+KERNEL=="system-dma32", MODE="0660", GROUP="video"
+KERNEL=="system-uncached", MODE="0660", GROUP="video"
+KERNEL=="system-uncached-dma32", MODE="0660", GROUP="video"
+
+LABEL="permissions_end"
+
+# ---- input-event-daemon 活动映射（跨板型非注释行，来自 probe10）----
+=== active command lines in input-event confs (non-comment) ===
+etc/input-event-daemon_Almond.conf:21:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Almond.conf:24:30s = hal-screen down; hal-gsensor wakeup 1
+etc/input-event-daemon_Almond.conf:25:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Almond.conf:26:600s = system_sleep_wakeup
+etc/input-event-daemon_Almond.conf:27:reset = sleep 0.1; hal-screen reset; system_post_wakeup; hal-gsensor wakeup 0
+etc/input-event-daemon_Almond.conf:30:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Apollo.conf:20:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Apollo.conf:23:20s = hal-screen down
+etc/input-event-daemon_Apollo.conf:24:30s = hal-screen off
+etc/input-event-daemon_Apollo.conf:25:330s = system_sleep_wakeup
+etc/input-event-daemon_Apollo.conf:26:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Cherry-3566.conf:19:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Cherry-3566.conf:22:30s = hal-screen down
+etc/input-event-daemon_Cherry-3566.conf:23:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Cherry-3566.conf:24:600s = killall -9 hilink-server; system_sleep_wakeup
+etc/input-event-daemon_Cherry-3566.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup; 
+etc/input-event-daemon_Cherry.conf:20:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Cherry.conf:23:30s = hal-screen down
+etc/input-event-daemon_Cherry.conf:24:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Cherry.conf:25:600s = killall -9 hilink-server; system_sleep_wakeup
+etc/input-event-daemon_Cherry.conf:26:reset = sleep 0.1; hal-screen reset; system_post_wakeup;
+etc/input-event-daemon_Coco.conf:19:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Coco.conf:22:30s = hal-screen down
+etc/input-event-daemon_Coco.conf:23:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Coco.conf:24:600s = system_sleep_wakeup
+etc/input-event-daemon_Coco.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Exam.conf:19:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Exam.conf:22:30s = hal-screen down
+etc/input-event-daemon_Exam.conf:23:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Exam.conf:24:600s = killall -9 hilink-server; system_sleep_wakeup
+etc/input-event-daemon_Exam.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup;
+etc/input-event-daemon_Hermes.conf:20:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Hermes.conf:23:30s = hal-screen down
+etc/input-event-daemon_Hermes.conf:24:60s = hal-screen off
+etc/input-event-daemon_Hermes.conf:25:1800s = system_power_off;
+etc/input-event-daemon_Hermes.conf:26:reset = sleep 0.1; hal-screen reset; hal-rtc request_wakeup
+etc/input-event-daemon_Melon_pro.conf:22:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Melon_pro.conf:25:30s = hal-screen down; hal-gsensor wakeup 1
+etc/input-event-daemon_Melon_pro.conf:26:60s = len_onoff.sh off; hal-screen off; freq_adj low
+etc/input-event-daemon_Melon_pro.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Melon_pro.conf:28:reset = sleep 0.1; freq_adj high; hal-screen reset; system_post_wakeup; hal-gsensor wakeup 0
+etc/input-event-daemon_Melon_pro.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Olive.conf:22:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Olive.conf:25:30s = hal-screen down; hal-gsensor wakeup 1
+etc/input-event-daemon_Olive.conf:26:60s = len_onoff.sh off; hal-screen off; freq_adj low
+etc/input-event-daemon_Olive.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Olive.conf:28:reset = sleep 0.1; freq_adj high; hal-screen reset; system_post_wakeup; hal-gsensor wakeup 0
+etc/input-event-daemon_Olive.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Orange.conf:22:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Orange.conf:25:30s = hal-screen down
+etc/input-event-daemon_Orange.conf:26:60s = len_onoff.sh off; hal-screen off; freq_adj low
+etc/input-event-daemon_Orange.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Orange.conf:28:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Orange.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Orange.conf:34:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Peach.conf:19:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Peach.conf:22:30s = hal-screen down
+etc/input-event-daemon_Peach.conf:23:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Peach.conf:24:600s = system_power_off;
+etc/input-event-daemon_Peach.conf:25:reset = sleep 0.1; hal-screen reset
+etc/input-event-daemon_Pear.conf:18:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Pear.conf:21:30s = hal-screen down
+etc/input-event-daemon_Pear.conf:22:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Pear.conf:23:600s = system_power_off;
+etc/input-event-daemon_Pear.conf:24:reset = sleep 0.1; hal-screen reset
+etc/input-event-daemon_Pineapple.conf:18:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Pineapple.conf:21:30s = hal-screen down
+etc/input-event-daemon_Pineapple.conf:22:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Pineapple.conf:23:600s = system_sleep_wakeup
+etc/input-event-daemon_Pineapple.conf:24:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Plum.conf:19:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Plum.conf:22:30s = hal-screen down
+etc/input-event-daemon_Plum.conf:23:60s = len_onoff.sh off; hal-screen off
+etc/input-event-daemon_Plum.conf:24:600s = system_sleep_wakeup
+etc/input-event-daemon_Plum.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Popcorn.conf:21:RADIO:0 = ifconfig wlan0 down
+etc/input-event-daemon_Popcorn.conf:24:30s = hal-screen down
+etc/input-event-daemon_Popcorn.conf:25:60s = len_onoff.sh off; hal-screen off; freq_adj low
+etc/input-event-daemon_Popcorn.conf:26:600s = system_sleep_wakeup
+etc/input-event-daemon_Popcorn.conf:27:reset = sleep 0.1; freq_adj high; hal-screen reset; system_post_wakeup
+
+=== all active lines default conf ===
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+[Keys]
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+[Idle]
+30s = hal-screen down
+60s = len_onoff.sh off; hal-screen off; freq_adj low
+600s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+[Extend]
+gsensor = /usr/bin/runGsorChger
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+
+# ---- live 只读探针（2026-12-16 17:27 CST；条件：本机 RK3562_Orange_V0，up 9:18；无写入）----
+2026-12-16 17:27:13 CST
+17:27:13  up   9:18,  0 users,  load average: 1.26, 1.28, 1.28
+### PCBA
+RK3562_Orange_V0
+### MDEV
+-rw-rw-rw- 1 root root 190 Apr 22  2026 /etc/mdev.conf
+adb_mtp[0-9]       0:0 666     */usr/bin/usbdevice_action.sh $ACTION
+input/event[0-9]   0:0 666     @/usr/bin/input_rule.sh
+bes2600            0:0 666     */usr/bin/recovery_wifi_bt $ACTION
+### DEV_PERMS
+crw-rw-rw- 1 root root 13, 64 Jan  1  1970 /dev/input/event0
+crw-rw-rw- 1 root root 13, 65 Dec 16 08:08 /dev/input/event1
+crw-rw-rw- 1 root root 13, 66 Dec 16 08:08 /dev/input/event2
+crw-rw-rw- 1 root root 13, 67 Dec 16 08:08 /dev/input/event3
+crw-rw-rw- 1 root root 13, 68 Dec 16 08:08 /dev/input/event4
+crw-rw-rw- 1 root root 13, 69 Dec 16 08:08 /dev/input/event5
+crw-rw-rw- 1 root root 13, 70 Dec 16 08:08 /dev/input/event6
+crw-rw-rw- 1 root root 13, 71 Dec 16 08:08 /dev/input/event7
+crw-rw-rw- 1 root root 13, 72 Dec 16 08:08 /dev/input/event8
+crw-rw-rw- 1 root root 13, 73 Dec 16 08:08 /dev/input/event9
+crw-rw-rw- 1 root root 247, 0 Dec 16 08:08 /dev/bes2600
+drwxr-xr-x 8 root root 2940 Dec 16 12:14 /dev
+drwxrwxrwt 5 root root  820 Dec 16 10:53 /tmp
+drwxr-xr-x 3 root root   60 Dec 16 08:08 /var/spool/cron
+drwxr-xr-x 2 root root   60 Dec 16 08:08 /var/spool/cron/crontabs
+### HOTPLUG
+/sbin/mdev
+### PROCESSES
+ 1055 root      0:00 {watch_ntpd.sh} /bin/sh /usr/bin/watch_ntpd.sh
+ 1285 root      0:00 crond
+ 1414 root      0:01 input-event-daemon -v
+### CRONTAB
+*/2 * * * *  /usr/bin/check_user_space.sh > /dev/null 2>&1
+*/1 * * * *  /sbin/hwclock -w > /dev/null 2>&1
+### WATCHDOG
+inactive
+20
+0
+### WATCHDOG_SYSFS_MISC
+total 0
+--w------- 1 root root 4096 Dec 16 08:08 control
+-r--r--r-- 1 root root 4096 Dec 16 17:27 dev
+lrwxrwxrwx 1 root root    0 Dec 16 17:27 device -> ../../../ffa60000.watchdog
+drwxr-xr-x 2 root root    0 Dec 16 17:27 power
+lrwxrwxrwx 1 root root    0 Dec 16 17:27 subsystem -> ../../../../../class/misc
+-rw-r--r-- 1 root root 4096 Dec 16 17:27 uevent
+### OTA_SHM
+-rw-r--r-- 1 root root 8192 Dec 16 08:08 /data/cfg/ota_shm_data
+### PROFILES
+adbd_shell.sh
+adbd_tcp_port.sh
+bootenv.sh
+gst.sh
+lang.sh
+umask.sh
+xdg.sh
+### S99_LIST
+/etc/init.d/S99-auto-reboot
+/etc/init.d/S99_run_test_scripts
+/etc/init.d/S99collect_panic
+/etc/init.d/S99crond
+/etc/init.d/S99input-event-daemon
+### TMP_FLAGS
+ls: cannot access '/tmp/.usb_config': No such file or directory
+ls: cannot access '/tmp/stop_input_event_daemon': No such file or directory
+-rw-r--r-- 1 root root  51 Dec 16 08:08 /tmp/UpdateInfo
+-rw-r--r-- 1 root root 106 Dec 16 08:08 /tmp/crontab_file
+-rw-r--r-- 1 root root   0 Dec 16 08:08 /tmp/mp3playing
+### DONE
+
+# ---- libydhal_devices.so watchdog 相关串（readelf -Ws 无 feed_watchdog 导出；调用方未知）----
+=== libydhal_devices watchdog ctx ===
+1451-touch /tmp/.weston_freeze
+1452-/usr/bin/update_engine --misc=now
+1453-/usr/bin/update_engine --misc=check &
+1454:echo stop > /sys/class/misc/watchdog/control
+1455-yd_misc_info_tool -r YD_LINUX_HASS_CODE_ID -t string 2>&1
+1456-vendor_storage -r VENDOR_HASS_CODE_ID -t string 2>&1
+1457-get hass code id failed!
+--
+1482-get_system_info
+1483-close_logo
+1484-freeze_screen
+1485:feed_watchdog
+1486-get_hass_code_id
+1487-set_hass_code_id
+1488-get_lte_code_id
+=== dynsym watchdog ===
+=== who references feed_watchdog grep binary ===
+usr/lib/libydhal_devices.so

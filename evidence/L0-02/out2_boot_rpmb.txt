@@ -1,0 +1,106 @@
+﻿=== boot0/boot1/rpmb sysfs ===
+[/sys/block/mmcblk0/mmcblk0boot0]
+size: 8192
+
+force_ro: 1
+
+ro: 1
+
+[/sys/block/mmcblk0/mmcblk0boot1]
+size: 8192
+
+force_ro: 1
+
+ro: 1
+
+=== rpmb ===
+crw-rw---- 1 root root 248, 0 Dec 15 22:22 /dev/mmcblk0rpmb
+=== device misc attrs ===
+preferred_erase_size: 4194304
+
+erase_size: 524288
+
+boot_info: 
+partitions: 
+=== ro/rw flags ===
+/sys/block/mmcblk0: ro=0
+/sys/block/mmcblk0/mmcblk0boot0: ro=1
+/sys/block/mmcblk0/mmcblk0boot1: ro=1
+=== partitions under sys/block/mmcblk0 ===
+mmcblk0p1 size=8192
+ start=16384
+ ro=0
+mmcblk0p10 size=5242880
+ start=5562368
+ ro=0
+mmcblk0p11 size=524288
+ start=10805248
+ ro=0
+mmcblk0p12 size=49749983
+ start=11329536
+ ro=0
+mmcblk0p2 size=8192
+ start=24576
+ ro=0
+mmcblk0p3 size=8192
+ start=32768
+ ro=0
+mmcblk0p4 size=8192
+ start=40960
+ ro=0
+mmcblk0p5 size=8192
+ start=49152
+ ro=0
+mmcblk0p6 size=65536
+ start=57344
+ ro=0
+mmcblk0p7 size=65536
+ start=122880
+ ro=0
+mmcblk0p8 size=131072
+ start=188416
+ ro=0
+mmcblk0p9 size=5242880
+ start=319488
+ ro=0
+=== /proc/mounts all ===
+/dev/root / erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=442032k,nr_inodes=110508,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,gid=5,mode=620,ptmxmode=000 0 0
+tmpfs /dev/shm tmpfs rw,relatime,mode=777 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,relatime,mode=755 0 0
+sysfs /sys sysfs rw,relatime 0 0
+debug /sys/kernel/debug debugfs rw,relatime 0 0
+pstore /sys/fs/pstore pstore rw,relatime 0 0
+/dev/mmcblk0p11 /userdata ext4 rw,relatime 0 0
+/dev/root /etc/asound.conf erofs ro,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/mmcblk0p12 /userdisk ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/ssl/certs/ca-certificates.crt ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/ssl/certs/ca-certificates.crt ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/hosts ext4 rw,relatime 0 0
+/dev/mmcblk0p12 /etc/hosts ext4 rw,relatime 0 0
+/dev/mmcblk0p11 /etc/input-event-daemon.conf ext4 rw,relatime 0 0
+none /sys/kernel/config configfs rw,relatime 0 0
+=== /proc/swaps ===
+Filename				Type		Size		Used		Priority
+/userdisk/swap/swap.file                file		524284		7680		-2
+=== /sys/fs/erofs ===
+no /sys/fs/erofs
+=== fstab of running rootfs ===
+# <file system>			<mount pt>		<type>		<options>		<dump>	<pass>
+/dev/root			/			ext2		rw,noauto		0	1
+proc				/proc			proc		defaults		0	0
+devpts				/dev/pts		devpts		defaults,gid=5,mode=620	0	0
+tmpfs				/dev/shm		tmpfs		mode=0777		0	0
+tmpfs				/tmp			tmpfs		mode=1777		0	0
+tmpfs				/run			tmpfs		mode=0755,nosuid,nodev	0	0
+sysfs				/sys			sysfs		defaults		0	0
+debug				/sys/kernel/debug	debugfs		defaults		0	0
+pstore				/sys/fs/pstore		pstore		defaults		0	0
+/dev/mmcblk0p11	/userdata		ext4		defaults		0	1
+--- fstab_userdisk ---
+# <file system>			<mount pt>		<type>		<options>		<dump>	<pass>
+/dev/block/by-name/userdisk	/userdisk		ext4		defaults		0	2
+=== done ===

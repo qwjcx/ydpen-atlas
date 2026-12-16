@@ -1,0 +1,105 @@
+edges among libs (DT_NEEDED): 128
+total needed: 468
+symbol-resolution edges: 68 resolved symbol refs: 677
+revdep rows: 61 self lib rows: 16
+external consumers: 45 {'etc/miniapp': 2, 'oem output binaries': 3, 'oem/secondary': 1, 'usr/bin': 33, 'usr/lib': 6}
+usr/lib: ['usr/lib/libJQuickBase.so', 'usr/lib/libfalcon.so', 'usr/lib/libjsapi_proxy.so', 'usr/lib/libquickjs.so', 'usr/lib/libydhal_devices.so', 'usr/lib/libydubus_sender.so']
+oem binaries: ['oem/YoudaoDictPen/output/ResourceManager', 'oem/YoudaoDictPen/output/SoundPlayer', 'oem/YoudaoDictPen/output/SoundRecord']
+etc/oem secondary: ['etc/miniapp/jsapis/libjsapi_export_core.so', 'etc/miniapp/messageknife/libgetdevicename.so', 'oem/secondary/etc/miniapp/jsapis/libjsapi_export.so']
+--- libyddal_business_core.so <- libyddal_adapter_core.so /YBrightnessAdapter/ 11
+    _ZN11YADAPTERAPI18YBrightnessAdapter11screenOnOffE18screen_status_type
+    _ZN11YADAPTERAPI18YBrightnessAdapter12keepScreenOnEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter13getBrightnessEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter13setBrightnessEi
+    _ZN11YADAPTERAPI18YBrightnessAdapter14getScreenStateEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter17getTpUpdateStatusEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter18getCloseScreenTimeEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter18setCloseScreenTimeEi
+    _ZN11YADAPTERAPI18YBrightnessAdapter4initEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter6uninitEv
+    _ZN11YADAPTERAPI18YBrightnessAdapter8InstanceEv
+--- libyddal_business_core.so <- libyddal_adapter_core.so /YVolumeAdapter/ 9
+    _ZN11YADAPTERAPI14YVolumeAdapter10volumeInitEv
+    _ZN11YADAPTERAPI14YVolumeAdapter12volumeUninitEv
+    _ZN11YADAPTERAPI14YVolumeAdapter19setOutputDeviceTypeEiRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+    _ZN11YADAPTERAPI14YVolumeAdapter21getOutputDeviceStatusEv
+    _ZN11YADAPTERAPI14YVolumeAdapter4initEv
+    _ZN11YADAPTERAPI14YVolumeAdapter6uninitEv
+    _ZN11YADAPTERAPI14YVolumeAdapter8InstanceEv
+    _ZN11YADAPTERAPI14YVolumeAdapter9getVolumeEv
+    _ZN11YADAPTERAPI14YVolumeAdapter9setVolumeEi
+--- libyddal_business_core.so <- libyddal_adapter_core.so /YWifiAdapter/ 16
+    _ZN11YADAPTERAPI12YWifiAdapter10disconnectERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+    _ZN11YADAPTERAPI12YWifiAdapter11isConnectedEv
+    _ZN11YADAPTERAPI12YWifiAdapter13getWifiPassWdENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+    _ZN11YADAPTERAPI12YWifiAdapter15internetConnectEv
+    _ZN11YADAPTERAPI12YWifiAdapter17stopWifiQualTimerEv
+    _ZN11YADAPTERAPI12YWifiAdapter18startWifiQualTimerEv
+    _ZN11YADAPTERAPI12YWifiAdapter4initEv
+    _ZN11YADAPTERAPI12YWifiAdapter4openEv
+    _ZN11YADAPTERAPI12YWifiAdapter4scanEv
+    _ZN11YADAPTERAPI12YWifiAdapter5closeEv
+    _ZN11YADAPTERAPI12YWifiAdapter5getIPB5cxx11Ev
+    _ZN11YADAPTERAPI12YWifiAdapter6isOpenEv
+    _ZN11YADAPTERAPI12YWifiAdapter6uninitEv
+    _ZN11YADAPTERAPI12YWifiAdapter7connectERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_
+--- libyddal_adapter_core.so <- libydhal_devices.so /yd_hal_/ 18
+    yd_hal_activator_module_destory
+    yd_hal_activator_module_new
+    yd_hal_audio_module_destory
+    yd_hal_audio_module_new
+    yd_hal_battery_module_destory
+    yd_hal_battery_module_new
+    yd_hal_bt_handler_destory
+    yd_hal_bt_handler_new
+    yd_hal_gsensor_module_destroy
+    yd_hal_gsensor_module_new
+    yd_hal_key_module_destory
+    yd_hal_key_module_new
+    yd_hal_screen_module_destory
+    yd_hal_screen_module_new
+    yd_hal_store_module_destory
+    yd_hal_store_module_new
+    yd_hal_wifi_handler_destory
+    yd_hal_wifi_handler_new
+--- libyddal_adapter.so <- libydhal_devices.so /yd_hal_/ 6
+    yd_hal_audio_module_destory
+    yd_hal_audio_module_new
+    yd_hal_battery_module_destory
+    yd_hal_battery_module_new
+    yd_hal_pedestal_module_destory
+    yd_hal_pedestal_module_new
+--- libyddal_adapter_core.so <- libydhal_ota.so // 2
+    yd_ota_handler_destory
+    yd_ota_handler_new
+--- libyddal_business_core.so <- libyddal_base_ipc.so /YUbus/ 2
+    _ZN11YDALBASEAPI11YUbusCenter8InstanceEv
+    _ZN11YDALBASEAPI11YUbusSender8InstanceEv
+--- libyddal_common_soundplayer.so <- libyddal_base_ipc.so /YUbus/ 1
+    _ZN11YDALBASEAPI11YUbusCenter8InstanceEv
+--- libyddal_business.so <- libyddal_adapter.so /YAudio|YRecord|YFollow|YPin/ 4
+    _ZN11YADAPTERAPI11YPinAdapter12getPinStatusEv
+    _ZN11YADAPTERAPI11YPinAdapter4initEv
+    _ZN11YADAPTERAPI11YPinAdapter6uninitEv
+    _ZN11YADAPTERAPI11YPinAdapter8InstanceEv
+--- libyddal_business_core.so <- libyddal_adapter_core.so /YButtonEvent|YHeadSet|YOta|YGsensor|YSystemInfo/ 63
+    _ZN11YADAPTERAPI15YGsensorAdapter12reportEnableEv
+    _ZN11YADAPTERAPI15YGsensorAdapter12wakeupEnableEv
+    _ZN11YADAPTERAPI15YGsensorAdapter13reportDisableEv
+    _ZN11YADAPTERAPI15YGsensorAdapter13wakeupDisableEv
+    _ZN11YADAPTERAPI15YGsensorAdapter14reportGetAngleB5cxx11Ev
+    _ZN11YADAPTERAPI15YGsensorAdapter14setShakeStatusEi
+    _ZN11YADAPTERAPI15YGsensorAdapter18registShakeRunFuncESt8functionIFbPfiEE
+    _ZN11YADAPTERAPI15YGsensorAdapter21registShakeAccessFuncESt8functionIFbvEE
+    _ZN11YADAPTERAPI15YGsensorAdapter24registShakeWriteFileFuncESt8functionIFbvEE
+    _ZN11YADAPTERAPI15YGsensorAdapter8InstanceEv
+    _ZN11YADAPTERAPI15YGsensorAdapter8stopTestEv
+    _ZN11YADAPTERAPI15YGsensorAdapter9startTestEv
+    _ZN11YADAPTERAPI15YHeadSetAdapter15getHeadsetStateEv
+    _ZN11YADAPTERAPI15YHeadSetAdapter17getCurrentDevicesB5cxx11Ev
+    _ZN11YADAPTERAPI15YHeadSetAdapter22getCurrentDeviceStatusEv
+    _ZN11YADAPTERAPI15YHeadSetAdapter4initEv
+    _ZN11YADAPTERAPI15YHeadSetAdapter6uninitEv
+    _ZN11YADAPTERAPI15YHeadSetAdapter8InstanceEv
+    _ZN11YADAPTERAPI18YSystemInfoAdapter10fileExistsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+    _ZN11YADAPTERAPI18YSystemInfoAdapter10getBagModeEv

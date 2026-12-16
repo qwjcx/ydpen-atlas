@@ -1,0 +1,131 @@
+== native-bridge-ctor ==
+  AiCameraManager-38951c26.js.bin (2): aicamera, getAiCameraManager
+  CloseButton-15154737.js.bin (2): aicamerautils, getAiCameraUtilsManager
+  NeedNetworkComponentY03-a05f049e.js.bin (2): aicamera, camera
+  RequestNetwork-19ded2bd.js.bin (2): aicamera, camera
+  RequestNetwork-dedfe9bc.js.bin (2): aicamera, camera
+  builtinFeature-8f22f873.js.bin (5): camera, firstCamera, getAiCameraManager, getCameraManager, hasCamera
+  cleanUp.js.bin (2): aicamera, getAiCameraManager
+  cut.js.bin (5): aicamera, aicamerautils, camera, getAiCameraUtilsManager, getCameraManager
+  cutRect.js.bin (5): aicamera, aicamerautils, camera, getAiCameraUtilsManager, getCameraManager
+  index.js.bin (8): aicamera, aicamerautils, camera, firstCamera, getAiCameraManager, getAiCameraUtilsManager, getCameraManager, hasCamera
+  multiPreview.js.bin (3): aicamera, camera, getCameraManager
+
+== native-bridge-api ==
+  app.js.bin (1): cleanUp
+  builtinFeature-8f22f873.js.bin (1): initPictureDir
+  cleanUp.js.bin (1): cleanUp
+  cut.js.bin (6): baseUrl, cropPicture, getBase64StringDataFromFile, rotatePicture, setTakepictureRusult, submitOcr
+  cutRect.js.bin (3): cropPicture, rotatePicture, setTakepictureRusult
+  index.js.bin (12): excuteCmd, getCameraList, getLatestPicture, initPictureDir, onTakepictureFinish, setCameraOptions, setCamerarotation, setPictureFormat, setPictureRotation, setPreviewFormat, setTakepictureRusult, takePicture
+  multiPreview.js.bin (1): setTakepictureRusult
+
+== native-camera-proxy ==
+  AiCameraManager-38951c26.js.bin (1): AiCamera
+  builtinFeature-8f22f873.js.bin (2): AiCamera, Camera
+  index.js.bin (5): AiCamera, CameraManager, aiCameraModule, aiCameraUtils, resolutionConfigManager
+
+== navigation ==
+  NeedNetworkComponentY03-a05f049e.js.bin (6): $service_proxy, inAnimation, launchMode, multi-instance, navTo, outAnimation
+  RequestNetwork-19ded2bd.js.bin (6): $service_proxy, inAnimation, launchMode, multi-instance, navTo, outAnimation
+  RequestNetwork-dedfe9bc.js.bin (6): $service_proxy, inAnimation, launchMode, multi-instance, navTo, outAnimation
+  SettingPage-00bf82f1.js.bin (1): finish
+  app.js.bin (7): $jump, $service_proxy, inAnimation, launchMode, multi-instance, navTo, outAnimation
+  builtinFeature-8f22f873.js.bin (7): inAnimation, jumpToAppPage, launchMode, multi-instance, navTo, navToAppPage, outAnimation
+  cleanUp.js.bin (1): finish
+  cut.js.bin (5): $jump, $service_proxy, finish, jumpToAppPage, navToAppPage
+  cutRect.js.bin (4): $service_proxy, finish, jumpToAppPage, navToAppPage
+  index-089f8357.js.bin (1): $service_proxy
+  index.js.bin (7): $jump, $service_proxy, closePage, finish, jumpToAppPage, navToAppPage, sendExitAppSignal
+  multiPreview.js.bin (8): $jump, $service_proxy, finish, inAnimation, jumpToAppPage, navTo, navToAppPage, outAnimation
+  setting.js.bin (1): finish
+
+== service-endpoints ==
+  NeedNetworkComponentY03-a05f049e.js.bin (1): falcon://
+  RequestNetwork-19ded2bd.js.bin (1): falcon://
+  RequestNetwork-dedfe9bc.js.bin (1): falcon://
+  builtinFeature-8f22f873.js.bin (1): falcon://
+  index-089f8357.js.bin (1): falcon://8001671616562847/parentcontrol-service
+  index.js.bin (1): falcon://8001691056137658/points-service
+  multiPreview.js.bin (2): falcon://, falcon://8001670668055425/record-service
+
+== lifecycle ==
+  ApolloButton-4c106ceb.js.bin (2): render, staticRenderFns
+  ApolloPage-300b089e.js.bin (2): render, staticRenderFns
+  BackButton-1ffd0c13.js.bin (2): render, staticRenderFns
+  BackToolButton-ce7ccee5.js.bin (2): render, staticRenderFns
+  Button-c2223322.js.bin (2): render, staticRenderFns
+  CloseButton-15154737.js.bin (2): render, staticRenderFns
+  CloseToolButton-0521679a.js.bin (2): render, staticRenderFns
+  Dialog-4c955822.js.bin (3): beforeDestroy, render, staticRenderFns
+  DialogCloseToolButton-5cca19d3.js.bin (3): created, render, staticRenderFns
+  NeedNetworkComponentY03-a05f049e.js.bin (2): render, staticRenderFns
+  PageBackground-61f86246.js.bin (4): beforeDestroy, mounted, render, staticRenderFns
+  QuitConfirmDialog-3a30874a.js.bin (2): render, staticRenderFns
+  QuitConfirmDialog-79949201.js.bin (2): render, staticRenderFns
+  QuitConfirmDialogY03-c752e28f.js.bin (3): beforeDestroy, render, staticRenderFns
+  RequestNetwork-19ded2bd.js.bin (2): render, staticRenderFns
+  RequestNetwork-dedfe9bc.js.bin (4): beforeDestroy, mounted, render, staticRenderFns
+  SettingPage-00bf82f1.js.bin (2): render, staticRenderFns
+  Switch-32e37c1e.js.bin (3): beforeDestroy, render, staticRenderFns
+  SwitchOption-a003ea09.js.bin (3): beforeDestroy, render, staticRenderFns
+  TitleBar-b69a8918.js.bin (3): beforeDestroy, render, staticRenderFns
+  VerticalScroller-2736f438.js.bin (2): render, staticRenderFns
+  app.js.bin (10): beforeVueInstantiate, onDestroy, onHide, onLaunch, onLoad, onNewOptions, onShow, onUnload, pageHidden, pageShowing
+  cleanUp.js.bin (11): beforeDestroy, mounted, onHide, onLoad, onNewOptions, onShow, onUnload, pageHidden, pageShowing, render, staticRenderFns
+  cut.js.bin (5): beforeDestroy, created, mounted, render, staticRenderFns
+  cutRect.js.bin (5): beforeDestroy, created, mounted, render, staticRenderFns
+  index.js.bin (7): beforeDestroy, created, mounted, pageHidden, pageShowing, render, staticRenderFns
+  multiPreview.js.bin (5): beforeDestroy, created, mounted, render, staticRenderFns
+  network-3ef4f005.js.bin (2): beforeDestroy, mounted
+  pic_submit-7ea019c1.js.bin (3): mounted, render, staticRenderFns
+  setting.js.bin (3): created, render, staticRenderFns
+
+== feature-ids ==
+  builtinFeature-8f22f873.js.bin (21): feature_answers_tabs, feature_article_tabs, feature_booklistening, feature_deepseek_answering, feature_dictation, feature_echo_teacher, feature_identify, feature_mistakebook_correct, feature_mistakebook_multi, feature_mistakebook_single, feature_mistakebook_tabs, feature_photo, feature_photo_reading, feature_question_answering, feature_question_correct, feature_reciter_plus, feature_resource, feature_scantrans, feature_tool_tabs, feature_writing_chinese, feature_writing_guidance
+  index.js.bin (11): feature_dictation, feature_echo_teacher, feature_mistakebook_tabs, feature_photo, feature_photo_reading, feature_question_answering, feature_question_correct, feature_reciter_plus, feature_scantrans, feature_writing_chinese, feature_writing_guidance
+  multiPreview.js.bin (1): feature_echo_teacher
+  setting.js.bin (1): feature_echo_teacher
+
+== http-bridge ==
+  app.js.bin (1): stringify
+  builtinFeature-8f22f873.js.bin (1): stringify
+  cut.js.bin (15): GET, HttpBridge, POST, baseUrl, fe log request: , getHttpBridgeManager, httpBridge, httpbridge, isOpenApi, method, params, stringify, timeout, url, useCookies
+  cutRect.js.bin (1): stringify
+  index-089f8357.js.bin (1): stringify
+  index.js.bin (1): stringify
+  multiPreview.js.bin (1): stringify
+  pic_submit-7ea019c1.js.bin (1): stringify
+
+== themes ==
+  ApolloButton-4c106ceb.js.bin (11): theme-apollo, theme-hermes, theme-hermes-plus, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  ApolloPage-300b089e.js.bin (13): theme-apollo, theme-hermes, theme-hermes-plus, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08
+  BackButton-1ffd0c13.js.bin (16): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08, theme-y09, theme-y11
+  BackToolButton-ce7ccee5.js.bin (16): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08, theme-y09, theme-y11
+  Button-c2223322.js.bin (14): theme-apollo, theme-hermes, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08, theme-y09, theme-y11
+  CloseButton-15154737.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  CloseToolButton-0521679a.js.bin (16): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08, theme-y09, theme-y11
+  Dialog-4c955822.js.bin (14): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08, theme-y09, theme-y11
+  DialogCloseToolButton-5cca19d3.js.bin (11): theme-apollo, theme-hermes, theme-hermes-plus, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  NeedNetworkComponentY03-a05f049e.js.bin (9): theme-coco, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  PageBackground-61f86246.js.bin (11): theme-apollo, theme-hermes, theme-hermes-plus, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  QuitConfirmDialog-3a30874a.js.bin (14): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08, theme-y09, theme-y11
+  QuitConfirmDialog-79949201.js.bin (11): theme-apollo, theme-hermes, theme-hermes-plus, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  QuitConfirmDialogY03-c752e28f.js.bin (9): theme-coco, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  RequestNetwork-19ded2bd.js.bin (10): theme-apollo, theme-hermes, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  RequestNetwork-dedfe9bc.js.bin (16): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08, theme-y09, theme-y11
+  SettingPage-00bf82f1.js.bin (20): theme-almond, theme-coco, theme-exam, theme-melon, theme-olive, theme-pear, theme-pineapple, theme-plum, theme-popcorn, theme-x3s, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08, theme-y09, theme-y11
+  Switch-32e37c1e.js.bin (16): theme-coco, theme-exam, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08, theme-y09, theme-y11
+  SwitchOption-a003ea09.js.bin (12): theme-apollo, theme-hermes, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08
+  TitleBar-b69a8918.js.bin (13): theme-apollo, theme-hermes, theme-hermes-plus, theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y03-270, theme-y05, theme-y06, theme-y07, theme-y07-270, theme-y08
+  app.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  builtinFeature-8f22f873.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  cleanUp.js.bin (15): theme-apollo, theme-coco, theme-exam, theme-hermes, theme-hermes-plus, theme-olive, theme-pear, theme-pineapple, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  cut.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  cutRect.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  index-089f8357.js.bin (5): theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  index.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  multiPreview.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  pic_submit-7ea019c1.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+  setting.js.bin (8): theme-olive, theme-popcorn, theme-y02-1, theme-y03, theme-y05, theme-y06, theme-y07, theme-y08
+

@@ -1,0 +1,578 @@
+# L1-03 02 recovery.img FIT + ramdisk + resource 解剖（replay）
+# 快照: SNAP-2026-12-15; 来源: fw_dump/recovery.img
+
+## recovery.img（文件偏移 0 处 FIT；totalsize=2048）
+  FIT/FDT header: totalsize=2048 version=17 last_comp=16
+  /images/fdt : type=flat_dt | arch=arm64 | compression=none | data-position=2048 | data-size=61467 | load=4294967040
+  /images/fdt/hash : algo=sha256 | value_sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42
+  /images/kernel : type=kernel | arch=arm64 | os=linux | compression=none | data-position=64000 | data-size=9916424 | load=4294967041 | entry=4294967041
+  /images/kernel/hash : algo=sha256 | value_sha256=8b7c91adef739f05acc6419a5d77962925b9c087573eef0740861e7f40080ebf
+  /images/ramdisk : type=ramdisk | arch=arm64 | os=linux | compression=none | data-position=9980928 | data-size=55272426 | load=4294967042
+  /images/ramdisk/hash : algo=sha256 | value_sha256=50f86dace572edb9de222e2de6cfd8abe9b2d53f57be4346a62d7c2621c0adef
+  /images/resource : type=multi | arch=arm64 | compression=none | data-position=65253376 | data-size=283136
+  /images/resource/hash : algo=sha256 | value_sha256=0f0f53048dd1ce25ee8ad477dfa77a970a6f8cbabca3f7266d8a096de67132a7
+  /configurations : default=conf
+  /configurations/conf : rollback-index=0 | fdt=fdt | kernel=kernel | ramdisk=ramdisk | multi=resource
+  /configurations/conf/signature : algo=sha256,rsa2048
+  hash-check /images/fdt : payload_sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42 fit_hash=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42 match=True
+  hash-check /images/kernel : payload_sha256=8b7c91adef739f05acc6419a5d77962925b9c087573eef0740861e7f40080ebf fit_hash=8b7c91adef739f05acc6419a5d77962925b9c087573eef0740861e7f40080ebf match=True
+  hash-check /images/ramdisk : payload_sha256=50f86dace572edb9de222e2de6cfd8abe9b2d53f57be4346a62d7c2621c0adef fit_hash=50f86dace572edb9de222e2de6cfd8abe9b2d53f57be4346a62d7c2621c0adef match=True
+  hash-check /images/resource : payload_sha256=0f0f53048dd1ce25ee8ad477dfa77a970a6f8cbabca3f7266d8a096de67132a7 fit_hash=0f0f53048dd1ce25ee8ad477dfa77a970a6f8cbabca3f7266d8a096de67132a7 match=True
+
+## recovery FIT 内嵌载荷锚点
+  kernel:   pos=64000    size=9916424   first16=00801c14000000000000000000000000  ARM64 magic@0x38=b'ARMd'  sha256=8b7c91adef739f05acc6419a5d77962925b9c087573eef0740861e7f40080ebf
+  ramdisk:  pos=9980928  size=55272426  first16=1f8b0800000000000203ec3cfd53e256  gzip magic=1f8b sha256=50f86dace572edb9de222e2de6cfd8abe9b2d53f57be4346a62d7c2621c0adef
+  resource: pos=65253376 size=283136    first8=b'RSCE\x00\x00\x00\x00' sha256=0f0f53048dd1ce25ee8ad477dfa77a970a6f8cbabca3f7266d8a096de67132a7
+  dtb:      pos=2048     size=61467     model=Rockchip RK3562 ORANGE LP4 V10 Board sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42
+
+## ramdisk 解包
+  gzip 55272426 B -> uncompressed 131407360 B; archive=070701 (newc cpio); entries=2376
+  条目类型计数: regular=1297 dir=196 symlink=882 char=1 other=0
+  cpio uid/gid 全为 0: False
+  顶层项: . .gitkeep Version bin busybox.fragment data dev etc info init lib lib64 linuxrc manifest.xml media misc mnt oem opt proc root run sbin sdcard sys system tmp udisk userdata userdisk usr var vendor
+
+## 关键文件（ramdisk 内）尺寸/sha256/权限
+  Version                                          65  mode=0644  sha256=b8238c27bdab8d99b89dd1abe1fb638b90352680d35225ffd9219b4043f0a1f9
+  init                                            462  mode=0755  sha256=b2b964a5b67f90fece2c83dad0986ae44189fc1b7128c5ed9a38c0ca38e89c90
+  etc/inittab                                    1064  mode=0644  sha256=b260900d8cac3c1264d7bc379565bc8168922bdc2d245ef18dfbdd6656d0f1b0
+  etc/fstab                                       525  mode=0644  sha256=9e74b7e9aefef957b33a6d02f0e9b8d34fffd4b09914a0962f05c237dfcd741a
+  etc/init.d/rcS                                  408  mode=0755  sha256=dc1615df9f2012b20b81ffad8e07e16293039ba7fd897854ca3646d6cfea0c0f
+  etc/init.d/S50_recovery                        9534  mode=0755  sha256=b184056f545c449d4fc0f757b92568e0c949a2e32f73a17309fdbdb11f9ec189
+  etc/init.d/S40network                          3065  mode=0755  sha256=0aa7baceada49dbbfe0f829a063c0149c49915a6c560f2f41dde4c14a31d4b68
+  etc/profile.d/bootenv.sh                        137  mode=0644  sha256=7832d67d3d53eac5527ffee3af4c323008d8f45ab24b35e11f268fd3e3c07a99
+  usr/bin/update_engine                        102024  mode=0755  sha256=e771ad66fb731ceac9b42ebf580420be85e7591d694684cca0dc4ff75d9280a1
+  usr/bin/ota_mgr                               43240  mode=0755  sha256=a783b54ff9147357758ace0a9bbaa0ef353fde16a71a456be7bbc774f24f0118
+  usr/bin/ota_download                         100952  mode=0755  sha256=d2eeac993f12e180fe991d1df15accfce072e310bc3da362857944a9d589c766
+  usr/bin/runOtaMgr                               445  mode=0755  sha256=b25f44ef1eefeee0b1b06a1f126fca6f2bdec9b1a7d793e114475752dbc9839c
+  usr/bin/runDictPen                             2098  mode=0755  sha256=1aa3aed3736ca4e3347628832db6f7b7d59693108617f7e1730325b19caca076
+  usr/bin/switchPartition                       10016  mode=0755  sha256=1d3d3f956f299512a9ff639ebf644d6f164ab2fb199c2a6351146e438803a9e0
+  usr/bin/switchPartition.sh                     2033  mode=0755  sha256=083b03a6ea75188cfb987cfacba45fa5650f61d3bcda68261343b0b92e8de225
+  usr/bin/force_go_back_system_a                   89  mode=0755  sha256=d4ace92c2f25618a8cbf5c459e0793ef03ae173d1ad71da19f37cd77229ac7af
+  usr/bin/recovery_other_system                   832  mode=0755  sha256=18a135b4b87aac738a9e65f9e46d2f5e265e14d6e72090539ea6fb600bdd60e4
+  usr/bin/yd_misc_info_tool                     14192  mode=0755  sha256=ecfc6c30a896027458e54e6f57a5ad0b9c09cfecd770f6afd209e892afc73e57
+  usr/bin/ota_hal_test                          14464  mode=0755  sha256=a26cd503fcea00ae26d456e0189e4c451050a03b28ab358562b2d982cd2829ef
+  usr/lib/libydhal_ota.so                       14176  mode=0755  sha256=610e16ff625c677b618e2b3a93eaeab3b7b99903197538fa1b3a05c7114003cb
+
+## ramdisk Version（/Version）
+  Version: 4.8.3 | built by root on jenkins-2 at 2024-07-30 21:17:11 | 
+
+## ramdisk /init（原文）
+#!/bin/sh
+# devtmpfs does not get automounted for initramfs
+/bin/mount -t devtmpfs devtmpfs /dev
+
+# use the /dev/console device node from devtmpfs if possible to not
+# confuse glibc's ttyname_r().
+# This may fail (E.G. booted with console=), and errors from exec will
+# terminate the shell, so use a subshell for the test
+if (exec 0</dev/console) 2>/dev/null; then
+    exec 0</dev/console
+    exec 1>/dev/console
+    exec 2>/dev/console
+fi
+
+exec /sbin/init "$@"
+
+## ramdisk /etc/inittab（原文）
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mount -o remount,rw /
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+
+## ramdisk /etc/fstab（原文）
+# <file system>	<mount pt>	<type>	<options>	<dump>	<pass>
+/dev/root	/		ext2	rw,noauto	0	1
+proc		/proc		proc	defaults	0	0
+devpts		/dev/pts	devpts	defaults,gid=5,mode=620,ptmxmode=0666	0	0
+tmpfs		/dev/shm	tmpfs	mode=0777	0	0
+tmpfs		/tmp		tmpfs	mode=1777	0	0
+tmpfs		/run		tmpfs	mode=0755,nosuid,nodev	0	0
+sysfs		/sys		sysfs	defaults	0	0
+pstore		/sys/fs/pstore	pstore	defaults	0	0
+/dev/block/by-name/misc	/misc		emmc	rw,defaults	0	0
+/dev/mmcblk0p11	/userdata		ext4	rw,defaults	0	0
+/dev/mmcblk0p12	/userdisk		ext4	rw,defaults	0	0
+
+## ramdisk /etc/init.d/S50_recovery（原文，9534 B）
+#!/bin/sh
+#
+# Start Rockchip recovery for Linux...
+#
+# Load default env variables from profiles(e.g. /etc/profile.d/weston.sh)
+source /etc/profile
+
+case "$1" in
+  start)
+        mkdir -p /data/applog
+        echo "stop" > /sys/class/misc/watchdog/control
+        file_list=`ls /userdata/cfg/|grep -v ota_shm_data`
+        for file in $file_list
+        do
+            rm -rf /userdata/cfg/$file
+        done
+        file_list=`ls /userdata/applog/|grep -v log`
+        for file in $file_list
+        do
+            rm -rf /userdata/applog/$file
+        done
+        file_list=`ls /userdata/syslog/|grep -v "log\|messages"`
+        for file in $file_list
+        do
+            rm -rf /userdata/syslog/$file
+        done
+        userdata_used_per=`df -h|grep /userdata|awk '{print $5}'|awk -F % '{print $1}'`
+        if [ $userdata_used_per -gt 90 ];then
+            rm -rf /userdata/applog/*
+            rm -rf /userdata/syslog/*
+            rm -rf /userdata/DictPenData/*
+        fi
+		/usr/bin/guardian_run /usr/bin/runUbusd &
+		sleep 0.1
+		/usr/bin/guardian_run /usr/bin/run_uevent_monitor &
+		sleep 0.1
+		/usr/bin/guardian_run /usr/bin/runWpas &
+		sleep 0.1
+		/usr/bin/guardian_run /usr/bin/runWifiMgr &
+		sleep 0.1
+        rm /data/applog/ota.log
+		/usr/bin/guardian_run /usr/bin/runOtaMgr &
+		sleep 0.1
+
+        pcba_version=`/usr/bin/get_pcba_version`
+        if [ "${pcba_version}" == "Almond_V0" ]; then
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /usr/sbin/parted -s /dev/mmcblk1 resizepart 11 100%
+            umount /userdisk
+
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk1 print
+            parted -s /dev/mmcblk1 resizepart 12 100%
+            e2fsck -pf /dev/mmcblk1p12
+            resize2fs /dev/mmcblk1p12
+            mount /dev/mmcblk1p12 /userdisk
+        elif [ "${pcba_version}" == "RK3562_Melon_V0" ]; then
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /usr/sbin/parted -s /dev/mmcblk0 resizepart 11 100%
+            umount /userdisk
+
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk0 print
+            parted -s /dev/mmcblk0 resizepart 12 100%
+            e2fsck -pf /dev/mmcblk0p12
+            resize2fs /dev/mmcblk0p12
+            mount /dev/mmcblk0p12 /userdisk
+        elif [ "${pcba_version}" == "RK3562_Olive_V0" ]; then
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /usr/sbin/parted -s /dev/mmcblk0 resizepart 11 100%
+            umount /userdisk
+
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk0 print
+            parted -s /dev/mmcblk0 resizepart 12 100%
+            e2fsck -pf /dev/mmcblk0p12
+            resize2fs /dev/mmcblk0p12
+            mount /dev/mmcblk0p12 /userdisk
+        elif [ "${pcba_version}" == "Cherry-3566_V0" ] || [ "${pcba_version}" == "Exam_V0" ]; then
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /usr/sbin/parted -s /dev/mmcblk1 resizepart 12 100%
+            umount /userdisk
+
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk1 print
+            #parted -s /dev/mmcblk1 resizepart 14 100%
+            e2fsck -pf /dev/mmcblk1p14
+            resize2fs /dev/mmcblk1p14
+            mount /dev/mmcblk1p14 /userdisk
+        elif [ "${pcba_version}" == "Apollo_V0" ] || [ "${pcba_version}" == "Apollo_Pro_V0" ]; then
+            /sbin/resize2fs /dev/block/by-name/uresource
+            /usr/sbin/parted -s /dev/mmcblk1 resizepart 11 100%
+
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /usr/sbin/parted -s /dev/mmcblk1 resizepart 12 100%
+
+            umount /userdisk
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk1 print
+            parted -s /dev/mmcblk1 resizepart 14 100%
+            e2fsck -pf /dev/mmcblk1p14
+            resize2fs /dev/mmcblk1p14
+            mount /dev/mmcblk1p14 /userdisk
+        elif [ "${pcba_version}" == "Cherry_Cvitek_1826_V0" ] || \
+            [ "${pcba_version}" == "Cherry_Cvitek_1826_V1_5G" ] || \
+            [ "${pcba_version}" == "CV1826_Melon_V0" ] || \
+            [ "${pcba_version}" == "PineApple_V0" ] || \
+            [ "${pcba_version}" == "Plum_V0" ]; then
+            /sbin/resize2fs /dev/block/by-name/userdata
+            #/usr/sbin/parted -s /dev/mmcblk1 resizepart 12 100%
+
+            umount /userdisk
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk0 print
+            parted -s /dev/mmcblk0 resizepart 14 100%
+            e2fsck -pf /dev/mmcblk0p14
+            resize2fs /dev/mmcblk0p14
+            mount /dev/mmcblk0p14 /userdisk
+        elif [ "${pcba_version}" == "Peach_RV1106_V0" ] || \
+            [ "${pcba_version}" == "Peach_Demo_RV1106_V0" ] || \
+            [ "${pcba_version}" == "Pear_RV1106_V0" ] || \
+            [ "${pcba_version}" == "Pear_RV1106_V0" ] || \
+            [ "${pcba_version}" == "RK3562_Orange_V0" ] || \
+            [ "${pcba_version}" == "RK3562_Y02_V0" ] || \
+            [ "${pcba_version}" == "RK3562_Y03_V0" ] || \
+            [ "${pcba_version}" == "Hermes_V0" ] || [ "${pcba_version}" == "Hermes_V1" ]; then
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /sbin/resize2fs /dev/block/by-name/userdisk
+        else
+            /sbin/resize2fs /dev/block/by-name/userdata
+            /usr/sbin/parted -s /dev/mmcblk1 resizepart 11 100%
+            umount /userdisk
+
+            printf "OK\nFix\n" | parted ---pretend-input-tty /dev/mmcblk1 print
+            parted -s /dev/mmcblk1 resizepart 12 100%
+            e2fsck -pf /dev/mmcblk1p12
+            resize2fs /dev/mmcblk1p12
+            mount /dev/mmcblk1p12 /userdisk
+        fi
+
+        #for waylandsink
+        if [ "${pcba_version}" == "Peach_RV1106_V0" ] || \
+            [ "${pcba_version}" == "Peach_Demo_RV1106_V0" ] || \
+            [ "${pcba_version}" == "Pear_RV1106_V0" ] || \
+            [ "${pcba_version}" == "Hermes_V0" ] || [ "${pcba_version}" == "Hermes_V1" ]; then
+            if [ "${pcba_version}" == "Peach_RV1106_V0" ];then
+                /sbin/insmod /lib/modules/cst8xx_ts.ko
+            elif [ "${pcba_version}" == "Peach_Demo_RV1106_V0" ];then
+                /sbin/insmod /lib/modules/cst8xx_ts.ko
+            elif [ "${pcba_version}" == "Pear_RV1106_V0" ];then
+                /sbin/insmod /lib/modules/axs_ts.ko
+            elif [ "${pcba_version}" == "Hermes_V0" ];then
+                /sbin/insmod /lib/modules/cst836u_ts.ko
+            elif [ "${pcba_version}" == "Hermes_V1" ];then
+                /sbin/insmod /lib/modules/cst836u_ts.ko
+            fi
+            sleep 0.1
+            /usr/bin/guardian_run /usr/bin/runDictPen &
+        elif [ "${pcba_version}" == "Cherry_Cvitek_1826_V0" ] || [ "${pcba_version}" == "Cherry_Cvitek_1826_V1_5G" ] || \
+            [ "${pcba_version}" == "CV1826_Melon_V0" ] || \
+            [ "${pcba_version}" == "PineApple_V0" ] || \
+            [ "${pcba_version}" == "Plum_V0" ]; then
+            sleep 0.1
+            /usr/bin/guardian_run /usr/bin/runDictPen &
+        elif [ "${pcba_version}" == "RK3562_Melon_V0" ]; then
+            export QT_GSTREAMER_WINDOW_VIDEOSINK=waylandsink
+            export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/var/run}
+            export QT_QPA_PLATFORM=${QT_QPA_PLATFORM:-wayland}
+            export WESTON_FREEZE_DISPLAY=/tmp/.weston_freeze # 设置特殊配置文件路径
+
+            /usr/bin/weston -B=drm-backend.so --idle-time=0&
+            {
+                # Wait for weston ready
+                while [ ! -e ${XDG_RUNTIME_DIR}/wayland-0 ]; do
+                    sleep 0.1
+                done
+                /usr/bin/guardian_run /usr/bin/runDictPen &
+                sleep 0.1
+            }&
+        elif [ "${pcba_version}" == "RK3562_Olive_V0" ]; then
+            export QT_GSTREAMER_WINDOW_VIDEOSINK=waylandsink
+            export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/var/run}
+            export QT_QPA_PLATFORM=${QT_QPA_PLATFORM:-wayland}
+            export WESTON_FREEZE_DISPLAY=/tmp/.weston_freeze # 设置特殊配置文件路径
+
+            /usr/bin/weston -B=drm-backend.so --idle-time=0&
+            {
+                # Wait for weston ready
+                while [ ! -e ${XDG_RUNTIME_DIR}/wayland-0 ]; do
+                    sleep 0.1
+                done
+                /usr/bin/guardian_run /usr/bin/runDictPen &
+                sleep 0.1
+            }&
+        elif [ "${pcba_version}" == "RK3562_Orange_V0" ] || \
+            [ "${pcba_version}" == "RK3562_Y02_V0" ] || \
+            [ "${pcba_version}" == "RK3562_Y03_V0" ] ; then
+                /usr/bin/guardian_run /usr/bin/runDictPen &
+        else
+            export QT_GSTREAMER_WINDOW_VIDEOSINK=waylandsink
+            export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/var/run}
+            export QT_QPA_PLATFORM=${QT_QPA_PLATFORM:-wayland}
+            export WESTON_FREEZE_DISPLAY=/tmp/.weston_freeze # 设置特殊配置文件路径
+
+            /usr/bin/weston --tty=2 -B=drm-backend.so --idle-time=0&
+            {
+                # Wait for weston ready
+                while [ ! -e ${XDG_RUNTIME_DIR}/wayland-0 ]; do
+                    sleep 0.1
+                done
+                /usr/bin/guardian_run /usr/bin/runDictPen &
+                sleep 0.1
+            }&
+        fi
+
+        if [ -f /userdisk/skip_re/ota_re.sh ];then
+            sleep 2
+            /userdisk/skip_re/ota_re.sh &
+        fi
+	;;
+  stop)
+		killall ota_mgr
+		killall ubusd
+		printf "stop finished"
+        ;;
+  *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+exit 0
+
+## ramdisk /etc/init.d/S40network（前 40 行；wipe_all 判定）
+#!/bin/sh
+#
+# Start the network....
+#
+
+# bes2600 driver save tunning params
+mkdir -p /data/cfg
+mkdir -p /data/applog
+# Debian ifupdown needs the /run/network lock directory
+mkdir -p /run/network
+
+case "$1" in
+	start)
+		printf "Starting network: "
+		update_engine --misc=display | grep "wipe_all"
+		if [ $? -eq 0 ]; then
+			printf "recovery do not need wifi,skip insmod wifi driver"
+			exit 0
+		fi
+		cat /userdata/recovery/command | grep "wipe_all"
+		if [ $? -eq 0 ]; then
+			printf "recovery do not need wifi,skip insmod wifi driver"
+			exit 0
+		fi
+		pcba_version=$(/usr/bin/get_pcba_version)
+		if [ "${pcba_version}" == "Almond_V0" ] || [ "${pcba_version}" == "RK3562_Melon_V0" ] || [ "${pcba_version}" == "Apollo_Pro_V0" ] || [ "${pcba_version}" == "RK3562_Orange_V0" ] || [ "${pcba_version}" == "RK3562_Popcorn_V0" ]; then
+			#方式1: bes2600 + 低电量判断平台
+			low_power_supply=5
+			cur_power_supply=$(cat /sys/class/power_supply/battery/capacity)
+			cur_charge_state=$(cat /sys/class/power_supply/battery/status)
+			/bin/rm -rf /data/cfg/bes2600_factory.txt
+			/bin/dd if=/dev/block/by-name/trust_a of=/data/cfg/bes2600_factory.txt bs=1 skip=20000 count=600
+			if [ "$low_power_supply" -gt "$cur_power_supply" ] && [ "Charging" != "${cur_charge_state}" ] && [ "Full" != "$cur_charge_state" ]; then
+				if [ -e /vendor/lib/modules/bes2600.ko ]; then
+					insmod /vendor/lib/modules/bes2600.ko no_dpd=1&
+				else
+					insmod /system/lib/modules/bes2600.ko no_dpd=1&
+				fi
+			else
+				if [ -e /vendor/lib/modules/bes2600.ko ]; then
+
+## ramdisk /usr/bin/switchPartition.sh（原文）
+#!/bin/sh
+del_pkg_dir_first="/userdata/miniapp/data/mini_app/pkg"
+del_pkg_dir_second="/userdisk/secondary/miniapp/data/mini_app/pkg"
+del_pkg_dir="/userdisk/miniapp/data/mini_app/pkg"
+del_dir="/userdata/miniapp/data/mini_app/sharedpreferences"
+del_chache_file="/userdata/cfg/system_info.bin"
+del_second_env_file="/userdata/miniapp/resources/env.json"
+del_env_file="/userdisk/miniapp/resources/env.json"
+a_slot_remaining=0
+b_slot_remaining=0
+other_slot_tries_remaining=0
+delete=0
+diff_partition=0
+slot=`echo $SLOT`
+if [ -f "/userdata/miniapp/resources/slot_info.sh" ]; then
+  old_slot=`cat /userdata/miniapp/resources/slot_info.sh`
+else
+  old_slot=""
+fi
+# 如果 当前分区和上次运行分区不一样 执行 rm -f
+if [ "$SLOT" != "$old_slot" ]; then
+  diff_partition=1
+  rm -rf ${del_chache_file}
+  echo $SLOT > /userdata/miniapp/resources/slot_info.sh
+fi 
+
+if [ "$slot" == "_a" ];then
+    other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+    if [ ${other_slot_tries_remaining} == 0 -a $diff_partition == 1 ];then
+      delete=1
+    fi
+elif [ "$slot" == "_b" ];then
+    other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+    if [ ${other_slot_tries_remaining} == 0 -a ${diff_partition} == 1 ];then
+      delete=1
+    fi
+elif [ "$slot" == "_r" -o "$slot" == "" ];then
+    a_slot_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+    b_slot_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+   if [  ${a_slot_remaining} == 0 -a ${b_slot_remaining} == 0 ];then
+      rm -rf ${del_pkg_dir_first}
+      rm -rf ${del_pkg_dir_second}
+      rm -rf ${del_pkg_dir}
+      delete=1 
+   fi
+fi
+if [ ${delete} == 1 ];then
+   rm -rf ${del_dir}
+   rm -rf ${del_chache_file}
+   rm -rf ${del_second_env_file}
+   rm -rf ${del_env_file}
+   exit 1
+fi
+## ramdisk /usr/bin/force_go_back_system_a（原文）
+#!/bin/bash 
+dd if=/dev/zero of=/dev/block/by-name/misc
+update_engine --misc=init
+reboot
+
+## ramdisk /etc/profile.d/bootenv.sh（原文）
+#!/bin/sh
+STR=$(cat /proc/cmdline)
+
+export SN=$(expr "$STR" : ".*serialno=\(\S*\)")
+export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")
+
+## ramdisk /usr/bin/runDictPen（原文；注意 --misc=clear 分支被注释）
+#!/bin/sh
+APP_PATH=/oem/YoudaoDictPen/output
+cd $APP_PATH
+export LD_LIBRARY_PATH=$APP_PATH/libs:$LD_LIBRARY_PATH
+#export QT_QPA_FB_DRM=1
+#export APP_ROOT_PATH=/oem/YoudaoDictPen/output
+
+if [ ! -d /userdata/applog ] ;then
+	mkdir /userdata/applog
+fi
+
+#enable core dump
+if [ ! -d /userdisk/corefile ] ;then
+	mkdir /userdisk/corefile
+fi
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+if [ ! -d /userdata/DictPenData/CapData ] ;then
+	mkdir -p /userdata/DictPenData/CapData
+fi
+
+
+
+log_num=`find /userdata/applog/ -name "DictPen*" | wc -l`
+log_num=`expr $log_num - 10`
+
+log_file=`find /userdata/applog/ -name "DictPen*"`
+if [ "${log_file}" ];then
+	echo ${log_file} | xargs ls -tr | head -1 | xargs rm
+fi
+
+#find /data/applog/ -name "DictPen*" | xargs ls -tr | head -1 | xargs rm
+
+LOG_FILE=/userdata/applog/DictPen_`date +%Y%m%d_%H%M%S`.log
+#export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/var/run}
+# Wait for weston ready
+#while [ ! -e ${XDG_RUNTIME_DIR}/wayland-0 ]; do
+#       sleep .1
+#done
+
+#stdbuf -o0 ./YoudaoDictPen -platform linuxfb > $LOG_FILE 2>&1
+#stdbuf -o0 ./YoudaoDictPen -platform wayland > $LOG_FILE 2>&1
+/usr/bin/switchPartition > /dev/null 2>&1
+/usr/bin/miniapp > $LOG_FILE 2>&1
+
+now_time=`date +%s`
+if [ ! -f /tmp/app_crash_time ] || [ "" == "`cat /tmp/app_crash_time`" ] ;then
+        echo $now_time > /tmp/app_crash_time
+fi
+if [ ! -f /tmp/app_crash_count ] || [ "" == "`cat /tmp/app_crash_count`" ] ;then
+        echo 0 > /tmp/app_crash_count
+fi
+last_crash_time=`cat /tmp/app_crash_time`
+
+if [ `expr $now_time - $last_crash_time` -lt 15 ]; then
+        app_crash_cnt=`cat /tmp/app_crash_count`
+        echo `expr $app_crash_cnt + 1` > /tmp/app_crash_count
+else
+	echo 0 > /tmp/app_crash_count
+fi
+echo $now_time > /tmp/app_crash_time
+
+#if [ `cat /tmp/app_crash_count` -gt 5 -a "$SLOT" != "_r" ] ; then
+#        /usr/bin/update_engine --misc=clear
+#        reboot
+#fi
+
+
+## resource（RSCE, 283136 B）结构
+  header: magic=b'RSCE' u32@8=0x00010101 u32@12=11
+  ENTR 条目（11）: rk-kernel.dtb, rk3562-orange-v20#_saradc_ch2=570.dtb, battery_2.bmp, battery_3.bmp, battery_4.bmp, battery_5.bmp, battery_fail.bmp, logo.bmp, logo_kernel.bmp, battery_0.bmp, battery_1.bmp
+  FDT magic @resource+0x1800 totalsize=61467 sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42
+  FDT magic @resource+0x10a00 totalsize=61467 sha256=1c61094b27eabd75df4845f304be42304e2c52a9a95846ac8cfb64cd430e4c42
+
+## 与正常 rootfs（system_a erofs 解包树）同位文件对照
+  path                                          ramdisk     rootfs sha256 equal
+  Version                                            65         78 False
+  init                                              462    MISSING -
+  etc/inittab                                      1064       1056 False
+  etc/fstab                                         525        503 False
+  etc/init.d/rcS                                    408        428 False
+  etc/init.d/S50_recovery                          9534    MISSING -
+  etc/init.d/S40network                            3065    MISSING -
+  etc/profile.d/bootenv.sh                          137        268 False
+  usr/bin/update_engine                          102024     102024 False
+  usr/bin/ota_mgr                                 43240      47336 False
+  usr/bin/ota_download                           100952     109144 False
+  usr/bin/runOtaMgr                                 445        442 False
+  usr/bin/runDictPen                               2098       1907 False
+  usr/bin/switchPartition                         10016      10016 False
+  usr/bin/switchPartition.sh                       2033       2127 False
+  usr/bin/force_go_back_system_a                     89    MISSING -
+  usr/bin/recovery_other_system                     832       1654 False
+  usr/bin/yd_misc_info_tool                       14192      14192 True
+  usr/bin/ota_hal_test                            14464      14384 False
+  usr/lib/libydhal_ota.so                         14176      10000 False
+  rootfs /Version: Firmware: | DictPen_APP: | Build_Time:Wed Apr 22 16:45:06 CST 2026 | Version: 4.8.7 |
+  rootfs usr/bin/update_engine                     102024 sha256=f74a0a30c138f7f1d4f6d1bb11fb3480a96d287ae6a8de635f120c38fdf3ee7b
+  rootfs usr/bin/ota_mgr                            47336 sha256=f66d73eb37ba476b6d402a0cea55e2d73e8af599389f0b04400b2f4ec3d919ce
+  rootfs usr/bin/ota_download                      109144 sha256=085f7a0cf9b8ddece28b0b88d65f6eebc7b538f8c25a8fa21a7fd83e1761b773
+  rootfs usr/bin/runOtaMgr                            442 sha256=dde47fd3738fd698f39e833f03f123465da8b3cb3696ab43c181f161370c5d14
+  rootfs usr/bin/runDictPen                          1907 sha256=d24479f284fc6042c2b67b9957d6deed4bd2e6c4ba7e35fd37fd74e7b13ae554
+  rootfs usr/bin/switchPartition                    10016 sha256=a44a0961bfb97f5fcadc1d240b3cbbe0b37523d411685749af08fe112625abec
+  rootfs usr/bin/switchPartition.sh                  2127 sha256=e45d2917c2e11f04f60b08ccc106e8f4e5cd074d03742ea7886135bce56dcd19
+  rootfs usr/bin/recovery_other_system               1654 sha256=12c9fa4e43e1d5cc453f61ec3dbf88d61ef03ff7ec6464afca54f74431b7f948
+  rootfs usr/lib/libydhal_ota.so                    10000 sha256=e930168ec70f303acfa601c2fda4312fc54403d65ab811483f2dfe8c7c71359a

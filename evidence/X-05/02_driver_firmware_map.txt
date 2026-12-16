@@ -1,0 +1,136 @@
+# X-05 driver strings and symbols (paths relative to rootfs_x)
+--- module=bes2600.ko firmware-related strings
+3bes2600_factory.txt parse fail
+3bes2600_factory.txt read fail
+3bes2600_factory.txt size check failed, read_size: %lld max_size: %d
+4%s, create bes2600_factory.txt fail.
+bes2600_factory.c
+bes2600_factory_cali_file_hdr_fill
+bes2600_factory_data_check
+bes2600_factory_file_status_read
+bes2600_factory_free_file_buffer
+bes2600_factory_get_file_buffer
+bes2600_factory_lock
+bes2600_factory_unlock
+best2002_fw_boot_sdio.bin
+best2002_fw_sdio.bin
+best2002_fw_sdio_btrf.bin
+best2002_fw_sdio_nosignal.bin
+/data/cfg/bes2600_dpd.bin
+/data/cfg/bes2600_dpd_golden.bin
+/data/cfg/bes2600_factory.txt
+/lib/firmware/bes2600_dpd.bin
+/lib/firmware/bes2600_factory.txt
+request_firmware
+--- module=hynitron_touch.ko firmware-related strings
+3[HYN][Error]calculated checksum error:0x%x not equal 0x%x.
+3[HYN][Error]cst3xx_firmware_info read error .
+3[HYN][Error]hyn_firmware_info failed.
+3[HYN][Error]hyn_firmware_info failed,start check boot.
+3[HYN][Info]hyn_firmware_info success.
+cst0xx_fw
+cst1xxse_fw
+cst2xxse_fw
+cst3240_fw
+cst3xx_firmware_info
+cst3xx_fw
+cst3xxse_fw
+cst6xx_fw
+cst8xx_firmware_info
+cst8xx_fw
+cst92xx_fw
+cst9xx_fw
+hyn_firmware_info
+--- module=gc05a2.ko firmware-related strings
+af info: checksum err, checksum %d, reg_checksum %d
+awb info: checksum err, checksum %d, reg_checksum %d
+fasic info: checksum err, checksum %d, reg_checksum %d
+lsc info: checksum err, checksum %d, reg_checksum %d
+pdaf info: checksum err, checksum %d, reg_checksum %d
+--- module=dw9714.ko firmware-related strings
+--- module=gs-da267.ko firmware-related strings
+--- module=dio4480.ko firmware-related strings
+--- module=hci_uart.ko firmware-related strings
+--- module=bluetooth.ko firmware-related strings
+firmware_info
+firmware_info_fops
+firmware_info_open
+firmware_info_show
+--- module=rfkill-rk.ko firmware-related strings
+--- bes2600.ko exact firmware names and search paths
+3bes2600_factory.txt parse fail
+3bes2600_factory.txt read fail
+3bes2600_factory.txt size check failed, read_size: %lld max_size: %d
+4%s, create bes2600_factory.txt fail.
+best2002_fw_boot_sdio.bin
+best2002_fw_sdio.bin
+best2002_fw_sdio_btrf.bin
+best2002_fw_sdio_nosignal.bin
+/data/cfg/bes2600_dpd.bin
+/data/cfg/bes2600_dpd_golden.bin
+/data/cfg/bes2600_factory.txt
+/lib/firmware/bes2600_dpd.bin
+/lib/firmware/bes2600_factory.txt
+--- hynitron_touch.ko OBJECT symbols with cst/fw (readelf -sW)
+0000000000000380 480 OBJECT hynitron_fw_grp
+000000000000068c 32640 OBJECT cst92xx_fw
+000000000000860c 24600 OBJECT cst9xx_fw
+000000000000e624 15878 OBJECT cst8xx_fw
+000000000001242a 24604 OBJECT cst6xx_fw
+0000000000018446 7680 OBJECT cst3xxse_fw
+000000000001a246 24600 OBJECT cst3xx_fw
+000000000002025e 7680 OBJECT cst2xxse_fw
+000000000002205e 7680 OBJECT cst1xxse_fw
+0000000000023e5e 13446 OBJECT cst0xx_fw
+00000000000272e4 16352 OBJECT cst3240_fw
+--- hynitron_touch.ko cst3240_update_judge
+000000000000279c 312 FUNC cst3240_update_judge
+hynitron_request_firmware_string_hits=0
+--- modinfo (selected fields)
+## dio4480.ko
+license:        GPL
+description:    USB Type-C Analog Audio Switch Driver
+alias:          of:N*T*Cdioo,dio4480C*
+alias:          of:N*T*Cdioo,dio4480
+depends:        
+name:           dio4480
+vermagic:       5.10.160 SMP mod_unload aarch64
+## dw9714.ko
+license:        GPL v2
+description:    DW9714 VCM driver
+alias:          i2c:dw9714
+alias:          of:N*T*Cdongwoon,dw9714C*
+alias:          of:N*T*Cdongwoon,dw9714
+depends:        
+name:           dw9714
+vermagic:       5.10.160 SMP mod_unload aarch64
+## gc05a2.ko
+license:        GPL v2
+description:    GalaxyCore gc05a2 sensor driver
+alias:          of:N*T*Cgalaxycore,gc05a2C*
+alias:          of:N*T*Cgalaxycore,gc05a2
+depends:        
+name:           gc05a2
+vermagic:       5.10.160 SMP mod_unload aarch64
+## hynitron_touch.ko
+license:        GPL v2
+description:    Hynitron Touchscreen Driver
+alias:          i2c:hyn_ts
+alias:          of:N*T*Chynitron,hyn_tsC*
+alias:          of:N*T*Chynitron,hyn_ts
+depends:        
+name:           hynitron_touch
+vermagic:       5.10.160 SMP mod_unload aarch64
+## bes2600.ko
+alias:          bes2600
+license:        GPL
+description:    Softmac BES2600 common code
+alias:          bes2600_wlan
+license:        GPL
+description:    mac80211 BES2600 SDIO driver
+depends:        mac80211,rfkill-rk,cfg80211
+name:           bes2600
+vermagic:       5.10.160 SMP mod_unload aarch64
+module_dir_rtl_bcm_aw8_name_hits=0
+module_dir_ko_count=42
+END

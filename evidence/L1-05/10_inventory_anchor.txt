@@ -1,0 +1,69 @@
+# L1-05 / 10 文件哈希锚点（sha256 / 权限 / 字节；rootfs_x 实测 sha256sum+stat 与 inventory.json 对照）
+
+[1] 关键文件 FILEMETA（脚本 scripts/collect.sh 输出）
+etc/debug.cfg | 07be96c72d87a33f786f74f3441bd3604e83c34eefafca8f40438d693b6c9053 | 644 112
+etc/syslog.conf | 03b13becc8231d11de687d5c909ef266f18ad9833894dd39952155870e75d738 | 644 315
+etc/init.d/S01DisableDebugUart | 9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6 | 755 349
+etc/init.d/S22syslogd | 02ebed213a7df243598fb88679661de4ced097c4707ecd2fee45db41e30ee57e | 755 1128
+etc/init.d/S23klogd | e2f967bf785912d605e5dd8055e1c2c668e8523a88df1c39109df00eb9564285 | 755 1004
+etc/init.d/S99collect_panic | 1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404 | 755 905
+etc/init.d/S99-auto-reboot | ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f | 755 546
+etc/init.d/S99_run_test_scripts | 684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241 | 755 478
+etc/init.d/S01systeminit | 1727ccfffeea807197fdd06f5d8c19b471ff9c4e4e5736d0df662ec92e05c778 | 755 20590
+etc/init.d/rcS | 75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff | 755 428
+etc/inittab | 9b22c6927551b2084be1447287f8e2f8bfcaa107cb7078edb16fe50996138ee1 | 644 1056
+etc/init.d/.usb_config | 4d5968489a2b3d19048c752793be65787ed87e59d07ee02e08a4375f54ebc9ed | 644 11
+etc/profile.d/adbd_shell.sh | 3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979 | 644 44
+etc/profile.d/adbd_tcp_port.sh | eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170 | 644 25
+usr/bin/adbd | 8ebfaf069befc1a453a3e6faa94b7417f45571dff820fd5bab49d3de9d3d5d37 | 755 133832
+usr/bin/adbd_auth.sh | 43b3ac9ced57b606cd29e049906fec0a26e76204db0138dbd959f4c9ae1a963d | 755 374
+usr/bin/start_logging | c5bec4b877ecfb3bb51a84b3ebbc70a81985dfa99749e039b08027eb3a73b669 | 755 891
+usr/bin/tar_syslog | 1967ddd2815f73d5be19ffdb92493aed0ece0527c6136c1e519832359114f11a | 755 201
+usr/bin/S98usbdevice | 0aa48d4d975c00839975dc630267590b6afb5216734c83b3276b1fe72a4c1ba8 | 755 10932
+usr/bin/miniapp | 79127860d5c0db7a7b58414cc3300773e23f347a57e3ad03c868eafbafd8961e | 755 6032
+usr/bin/miniapp_cli | ae29e40181aa26280153bb2d7b10975e2779a3a157a323df5a0d2d73528fc6cb | 755 18320
+usr/bin/zlog-chk-conf | a812b601650868d8fb005ee27a457b166519f8dcd67bf68c893830bb075a0de6 | 755 10016
+usr/lib/libzlog.so.1.2 | bd6dea917316a9e0008f2943266423b180289a495f719f084c410b900666529e | 755 104064
+usr/lib/libfalcon.so | 96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5 | 755 10559696
+usr/lib/libydhal_base.so | d7c83e4c2f4ac3db43aacef1405b8223937bad1bb9a743ce2678d596d7f12bdc | 755 33288
+usr/lib/libjsapi_proxy.so | 9dc7acc15e02a34f1b5a442d3cd80e9cc9aaed9f5220dde28f969f4a1054efb4 | 755 657304
+etc/miniapp/jsapis/libjsapi_export_core.so | 88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535 | 755 1210280
+oem/YoudaoDictPen/output/libs/libyddal_business_core.so | c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983 | 755 1716232
+oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so | 5de9e0bb67ba41f84adfb23c1244369c4e7ab242c015dc4e2480fb7b76c84977 | 755 464832
+rockchip-test/rockchip_test.sh | 71c2029d25bdef79b47c2fafb5a9ee042531b604d49bf01bf5d024e50afb2594 | 755 3600
+usr/configs/zlog_bt_manager.conf | 5711f538c67db8f29e3ca5ed4c0e8170e319c27474c1078379d174fdd42b32cb | 644 424
+usr/configs/zlog_dictpen.conf | 50492224e5fab5e327970b14aa42e9ab9c4420468fc2fa40acbc19899a8f14ce | 644 402
+usr/configs/zlog_hal_bluetooth.conf | 3186b68b1650788b567e4ceba4d088a81fa05dfd39e0f04e0e8e4357618e445d | 644 408
+usr/configs/zlog_hal_log_test.conf | 2ee0ee449cb7068a657f40a14666609dc0434c5d77c67aab33757bc92370dc35 | 644 415
+usr/configs/zlog_input_evt_mon.conf | 6766b159f334b426ccf84d23dca6f006926ea3012b3b1ec669182b3bdf7b56f0 | 600 436
+usr/configs/zlog_player.conf | 7cdb0dd972605df20518b4f1fabe3fdf9b4c3bbfa3e5db8c0fac36c92fab493b | 644 401
+usr/configs/zlog_recorder.conf | 4ddec7597a991b7e8668b22df48a7dd63abab32dd303f40ef40125cd484e7375 | 644 403
+usr/configs/zlog_service.conf | 0762c9f9707e811e2f2a6cee548fb8bacea8320a74bdc33d789443e351c71f51 | 644 394
+usr/configs/zlog_sysconfig_manager.conf | e0e0944093760446e4880149ba0ca1297dc2605c5d012dfbf32b63c1a9a85663 | 644 431
+usr/configs/zlog_uevent_monitor.conf | f2243c86d46693340e76aafb793086d8bb69912c07044aad4629b545baf90de7 | 600 421
+usr/configs/zlog_wifi_manager.conf | 1bfb416977da62bb2acfbbe35693243ec2dcc96aa11b21d5f90a19b780fadbee | 644 429
+oem/YoudaoDictPen/output/configs/zlog_miniapp.conf | 9762bdd59ae8972f1f2b420b70cd92d6047ad59b18ebba80f7b5576891a536b8 | 644 394
+oem/YoudaoDictPen/output/configs/zlog_resourcemanager.conf | aa26561cd5465db946b6804dddb6927bf3d2d6712b20d2812e474e18fa41b378 | 644 402
+oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf | 234c2dea2b26e0085d7669a980a0c3db9355cafdc6c1d207bdff59af6d89c2fb | 644 398
+oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf | b52abbaeff26be947cf9354ef6970f65e7d0f7f5322ed851bd66447bfbbdcabd | 644 398
+
+[2] 计数（rootfs_x）
+zlog_usr_configs=11
+zlog_oem_configs=4
+rockchip_test_files=57
+rockchip_test_sh=50
+rockchip_test_dirs=17
+
+[3] 工具版本
+Python 3.12.3
+capstone 5.0.7
+GNU readelf (GNU Binutils for Ubuntu) 2.42
+
+[4] 与 inventory.json 对照（示例）
+  etc/init.d/S01DisableDebugUart: inventory hash 同 9326c8d50b6a…, s=349, mode 0o755
+  etc/init.d/S22syslogd: 02ebed213a7d…, s=1128
+  etc/init.d/S23klogd: e2f967bf7859…, s=1004
+  usr/bin/adbd: 8ebfaf069bef…, s=133832
+  etc/miniapp/jsapis/libjsapi_export_core.so: 88ed844a911d…, s=1210280
+  oem/YoudaoDictPen/output/libs/libyddal_business_core.so: c49e2c065bb5…, s=1716232
+  usr/lib/libfalcon.so: 96f5b1f99c4c…, s=10559696

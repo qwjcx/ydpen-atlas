@@ -1,0 +1,69 @@
+# L0-07 HAL 配置摘录（原文件 usr/configs/*.json, 快照 rootfs_x）
+
+== hal_key_config.json : RK3562_Orange_V0 ==
+{
+  "power_key_id": "rk805-pwrkey",
+  "power_key_code": "116",
+  "home_key_id": "adc-keys",
+  "home_key_code": "102",
+  "head_key_id": "led_control",
+  "head_key_code": "134"
+}
+
+== hal_key_config.json : 有 volume_up/volume_down 的板型（对照） ==
+Apollo_V0, Hermes_V0, Hermes_V1, Apollo_Pro_V0, Apollo_S_Pro_V0, RK3326S_Y05_V0, CV1826_Melon_V0, RK3562_Melon_V0, RK3562_Olive_V0
+== hal_key_config.json : 有 hall_key_top/bottom 的板型（对照） ==
+RK3562_Y03_V0
+== hal_key_config.json : 板型数 / 含各角色数 ==
+boards=29 power=29 home=29 head=23 volume_up=9 hall_top=1
+
+== hal_led_config.json : RK3562_Orange_V0 ==
+{
+  "ir_gpio_number": "43",
+  "white_gpio_number": "44"
+}
+
+== input_subsytem_monitor_config.json : RK3562_Orange_V0 ==
+{
+  "analog_type_c_headset_event_node": "/dev/input/by-path/Typec_Headphone",
+  "adc_key_polling_interval": "",
+  "adc_key_sysfs_poll_path": ""
+}
+
+== input-event-daemon_Orange.conf 关键段 ==
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+30s = hal-screen down
+60s = len_onoff.sh off; hal-screen off; freq_adj low
+600s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+
+[Extend]
+gsensor = /usr/bin/runGsorChger
+
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+
+== /data/cfg 运行时覆盖值来自本桶 live 探针 out1（570s/600s/1200s） ==

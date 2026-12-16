@@ -1,0 +1,95 @@
+{
+ "pages": [
+  {
+   "n": 1,
+   "path": "pages/simulator/simulator.js",
+   "entry": "simulator.js.bin",
+   "atoms": 54,
+   "wide": [],
+   "bytes": 1560,
+   "indeg": 0,
+   "outdeg": 17
+  },
+  {
+   "n": 2,
+   "path": "pages/index/index.js",
+   "entry": "index.js.bin",
+   "atoms": 42,
+   "wide": [],
+   "bytes": 1546,
+   "indeg": 0,
+   "outdeg": 5
+  },
+  {
+   "n": 3,
+   "path": "pages/page/page.vue",
+   "entry": "page.js.bin",
+   "atoms": 17,
+   "wide": [],
+   "bytes": 345,
+   "indeg": 0,
+   "outdeg": 0
+  },
+  {
+   "n": 4,
+   "path": "pages/apolloSetting/apolloSetting.vue",
+   "entry": "aplloSetting.js.bin",
+   "atoms": 424,
+   "wide": [
+    "全部",
+    "中文",
+    "英文",
+    "单词本设置",
+    "选择语言",
+    "查词后自动收藏"
+   ],
+   "bytes": 75367,
+   "indeg": 0,
+   "outdeg": 9
+  },
+  {
+   "n": 5,
+   "path": "pages/pdfPreview/index.vue",
+   "entry": "pdfPreview.js.bin",
+   "atoms": 555,
+   "wide": [
+    "数据加载中...",
+    "此功能需要联网使用，请联网",
+    "去联网",
+    "取消",
+    "单词本预览",
+    "单词本生成中...",
+    "左右滑切换页面",
+    "直接打印",
+    "导出至手机"
+   ],
+   "bytes": 76931,
+   "indeg": 0,
+   "outdeg": 8
+  },
+  {
+   "n": 6,
+   "path": "pages/pdfPreview/share.vue",
+   "entry": "share.js.bin",
+   "atoms": 114,
+   "wide": [
+    "扫码下载"
+   ],
+   "bytes": 10585,
+   "indeg": 0,
+   "outdeg": 4
+  }
+ ],
+ "themeDispatch": {
+  "source": "index.js.bin atoms（索引 24-37）",
+  "rule": "globalManager.getGlobalManager().themeName -> root component",
+  "mapping": {
+   "theme-y03 / theme-y03-270 / theme-y07 / theme-y07-270 / theme-y05": "./y03Index-bdaa06c4.js",
+   "theme-apollo / theme-hermes-plus / theme-hermes": "./apolloIndex-351c02cd.js",
+   "theme-y06": "./y06Index-5314e868.js",
+   "other (default)": "./index-478ec414.js"
+  },
+  "note": "themeName 比较顺序由 atom 共现推得【推断】"
+ },
+ "appJsPagesCount": 6
+}

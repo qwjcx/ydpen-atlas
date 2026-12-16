@@ -1,0 +1,1158 @@
+# L2-07 证据 01：rootfs 关键脚本原文（SNAP-2026-12-15）
+# 来源：服务器 rootfs_x（system_a.img sha256 e8823beb… erofs 解包树），snapshot=SNAP-2026-12-15
+# 说明：本机 Windows tar.exe 枚举 rootfs.tar 到 47061 项后不再列出 usr/（镜像本身 sha256 与 SHA256SUMS 一致），故脚本原文改从服务器 rootfs_x 只读取回
+# 方法：tar czf - <files> | base64 回传后本地解包；每个文件与 inventory.json 的 sha256 逐一核对
+# 脱敏：原文无 SN/密钥；路径均为设备内路径
+
+==============================================================================
+## file: /etc/debug.cfg
+## bytes=112 sha256=07be96c72d87a33f786f74f3441bd3604e83c34eefafca8f40438d693b6c9053 inventory=MATCH
+==============================================================================
+[for camera]
+save_pic=0
+save_res=0
+
+[for sound]
+save_tts=0
+
+[for crash]
+save_core=0
+
+[for debug]
+remount_rw=0
+
+==============================================================================
+## file: /etc/init.d/rcS
+## bytes=428 sha256=75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff inventory=MATCH
+==============================================================================
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+
+==============================================================================
+## file: /etc/init.d/S99_run_test_scripts
+## bytes=478 sha256=684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241 inventory=MATCH
+==============================================================================
+#! /bin/sh
+
+[ -f /userdisk/skip_re/skip_login.sh ] || exit 0
+
+start() {
+	printf "Starting test script: skip_login.sh "
+    /userdisk/skip_re/skip_login.sh &
+	echo "done"
+}
+
+
+stop() {
+	printf "Stopping test script: skip_login.sh "
+	killall skip_login.sh
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+
+==============================================================================
+## file: /etc/init.d/S99-auto-reboot
+## bytes=546 sha256=ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+case "$1" in
+	start)
+		if [ -e "/userdata/rockchip-test/power_lost_test.sh" ]; then
+			echo "start test flash power lost"
+			source /userdata/rockchip-test/power_lost_test.sh &
+		fi
+		if [ -e "/userdata/rockchip-test/auto_reboot.sh" ]; then
+			echo "start auto-reboot"
+			source /userdata/rockchip-test/auto_reboot.sh `cat /userdata/rockchip-test/reboot_total_cnt`&
+		fi
+
+		;;
+	stop)
+		echo "stop auto-reboot finished"
+		;;
+	restart|reload)
+		$0 stop
+		$0 start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac
+
+exit 0
+
+==============================================================================
+## file: /rockchip-test/rockchip_test.sh
+## bytes=3600 sha256=71c2029d25bdef79b47c2fafb5a9ee042531b604d49bf01bf5d024e50afb2594 inventory=MATCH
+==============================================================================
+#!/bin/bash
+### file: rockchip-test.sh
+### function: ddr cpu gpio flash bt audio recovery s2r sdio/pcie(wifi)
+###           ethernet reboot ddrfreq npu camera video and so on.
+
+CURRENT_DIR=`dirname $0`
+
+moudle_env()
+{
+	export MODULE_CHOICE
+}
+
+module_choice()
+{
+    echo "******************************************************"
+    echo "***                                                ***"
+    echo "***          *****************************         ***"
+    echo "***          *    ROCKCHIPS TEST TOOLS   *         ***"
+    echo "***          *  V2.1 updated on 20230413 *         ***"
+    echo "***          *****************************         ***"
+    echo "***                                                ***"
+    echo "*****************************************************"
+
+
+    echo "*****************************************************"
+    echo "ddr test:              1 (ddr stress test)"
+    echo "cpu test:              2 (cpu stress test)"
+    echo "gpu test:              3 (gpu stress test)"
+    echo "npu test:              4 (npu stress test)"
+    echo "suspend_resume test:   5 (suspend resume)"
+    echo "reboot test:           6 (auto reboot test)"
+    echo "power lost test:       7 (power lost test)"
+    echo "flash stress test:     8 (flash stress test)"
+    echo "recovery test:         9 (recovery wipe all test)"
+    echo "audio test:           10 (audio test)"
+    echo "camera test:          11 (camera test)"
+    echo "video test:           12 (video test)"
+    echo "bluetooth test:       13 (bluetooth on off test)"
+    echo "wifi test:            14 (wifi on off test)"
+    echo "chromium test:        15 (chromium with video test)"
+    echo "*****************************************************"
+
+    read -t 30 -p "please input test moudle: " MODULE_CHOICE
+}
+
+npu_stress_test()
+{
+    bash ${CURRENT_DIR}/npu/npu_test.sh
+}
+
+npu2_stress_test()
+{
+    bash ${CURRENT_DIR}/npu2/npu_test.sh
+}
+
+ddr_test()
+{
+    bash ${CURRENT_DIR}/ddr/ddr_test.sh
+}
+
+cpu_test()
+{
+    bash ${CURRENT_DIR}/cpu/cpu_test.sh
+}
+
+flash_stress_test()
+{
+    bash ${CURRENT_DIR}/flash_test/flash_stress_test.sh 5 20000 &
+}
+
+recovery_test()
+{
+    bash ${CURRENT_DIR}/recovery/recovery_test.sh
+}
+
+suspend_resume_test()
+{
+    bash ${CURRENT_DIR}/suspend_resume/suspend_resume.sh
+}
+
+wifi_test()
+{
+    bash ${CURRENT_DIR}/wifibt/wifi_onoff.sh &
+}
+
+bluetooth_test()
+{
+    bash ${CURRENT_DIR}/wifibt/bt_onoff.sh &
+}
+
+audio_test()
+{
+    bash ${CURRENT_DIR}/audio/audio_functions_test.sh
+}
+
+auto_reboot_test()
+{
+    fcnt=/userdata/rockchip/reboot_cnt;
+    if [ -e "$fcnt" ]; then
+	rm -f $fcnt;
+    fi
+    bash ${CURRENT_DIR}/auto_reboot/auto_reboot.sh
+}
+
+camera_test()
+{
+    bash ${CURRENT_DIR}/camera/camera_test.sh
+}
+
+video_test()
+{
+    bash ${CURRENT_DIR}/video/video_test.sh
+}
+
+gpu_test()
+{
+    bash ${CURRENT_DIR}/gpu/gpu_test.sh
+}
+
+chromium_test()
+{
+    bash ${CURRENT_DIR}/chromium/chromium_test.sh
+}
+
+power_lost_test()
+{
+    fcnt=/userdata${CURRENT_DIR}/power_lost/reboot_cnt;
+    if [ -e "$fcnt" ]; then
+        rm -f $fcnt;
+    fi
+    bash ${CURRENT_DIR}/flash_test/power_lost_test.sh  &
+}
+
+module_test()
+{
+	case ${MODULE_CHOICE} in
+		1)
+			ddr_test
+			;;
+		2)
+			cpu_test
+			;;
+		3)
+			gpu_test
+			;;
+		4)
+			npu2_stress_test
+			;;
+		5)
+			suspend_resume_test
+			;;
+		6)
+			auto_reboot_test
+			;;
+		7)
+			power_lost_test
+			;;
+		8)
+			flash_stress_test
+			;;
+		9)
+			recovery_test
+			;;
+		10)
+			audio_test
+			;;
+		11)
+			camera_test
+			;;
+		12)
+			video_test
+			;;
+		13)
+			bluetooth_test
+			;;
+		14)
+			wifi_test
+			;;
+		15)
+			chromium_test
+			;;
+	esac
+}
+
+module_choice
+module_test
+
+==============================================================================
+## file: /rockchip-test/auto_reboot/auto_reboot.sh
+## bytes=1787 sha256=d3eee034ed0077658238d2d1cfad81824fb44176e389194ca89fd4e349ca04d2 inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+delay=8
+total=${1:-10000}
+CNT=/userdata/rockchip-test/reboot_cnt
+
+if [ ! -e "/userdata//rockchip-test" ]; then
+	echo "no /userdata/rockchip-test"
+	mkdir -p /userdata/rockchip-test
+fi
+
+if [ ! -e "/userdata/rockchip-test/auto_reboot.sh" ]; then
+	cp /rockchip-test/auto_reboot/auto_reboot.sh /userdata/rockchip-test
+	echo $total > /userdata/rockchip-test/reboot_total_cnt
+    sync
+fi
+
+while true
+do
+
+if [ -e $CNT ]
+then
+    cnt=`cat $CNT`
+else
+    echo reset Reboot count.
+    echo 0 > $CNT
+fi
+
+echo  Reboot after $delay seconds.
+
+let "cnt=$cnt+1"
+
+if [ $cnt -ge $total ]
+then
+    echo AutoReboot Finisned.
+    echo "off" > $CNT
+    echo "do cleaning ..."
+    rm -rf /userdata/rockchip-test/auto_reboot.sh
+    rm -rf /userdata/rockchip-test/reboot_total_cnt
+    rm -f $CNT
+    sync
+    exit 0
+fi
+
+echo $cnt > $CNT
+echo "current cnt = $cnt, total cnt = $total"
+echo "You can stop reboot by: echo off > /userdata/rockchip-test/reboot_cnt"
+sleep $delay
+cnt=`cat $CNT`
+if [ $cnt != "off" ]; then
+    sync
+    if [ -e /sys/fs/pstore/console-ramoops-0 ]; then
+        echo "check console-ramoops-o message"
+        grep -q "Restarting system" /sys/fs/pstore/console-ramoops-0
+        if [ $? -ne 0 -a $cnt -ge 2 ]; then
+           echo "no found 'Restarting system' log in last time kernel message"
+           echo "consider kernel crash in last time reboot test"
+           echo "quit reboot test"
+            rm -rf /userdata/rockchip-test/auto_reboot.sh
+            rm -rf /userdata/rockchip-test/reboot_total_cnt
+            sync
+	   exit 1
+        else
+	   reboot
+        fi
+    else
+	   reboot
+    fi
+else
+    echo "Auto reboot is off"
+    rm -rf /userdata/rockchip-test/auto_reboot.sh
+    rm -rf /userdata/rockchip-test/reboot_total_cnt
+    rm -f $CNT
+    sync
+fi
+exit 0
+done
+
+==============================================================================
+## file: /rockchip-test/flash_test/power_lost_test.sh
+## bytes=1776 sha256=cc9c8ba23a85c5d4a59740cfac3dc2f9265da2e190c9c3fdc43d2b32b6d924e0 inventory=MATCH
+==============================================================================
+#!/bin/bash
+cat /userdata/rockchip/reboot_cnt
+test_dir=/userdata/rockchip/power_lost
+CNT=/userdata/rockchip/reboot_cnt
+total=5000
+delay=3
+no=0
+
+if [ ! -e "/userdata/rockchip" ]; then
+	echo "no /userdata/rockchip"
+	mkdir -p /userdata/rockchip
+fi
+
+if [ ! -e "/userdata/rockchip/power_lost_test.sh" ]; then
+	cp /rockchip/flash_test/power_lost_test.sh /userdata/rockchip/
+fi
+
+if [ -e $CNT ]
+then
+    cnt=`cat $CNT`
+	echo -e $(date)_power_up_$cnt >> /userdata/rockchip/power_lost_test.log
+else
+    echo reset power lost count.
+    cnt=0
+    echo 0 > $CNT
+	rm /userdata/rockchip/power_lost_test.log
+	echo "$(date) power lost test begin" >> /userdata/rockchip/power_lost_test.log
+	mkdir -p $test_dir
+fi
+
+if [ $cnt -ge $total ]
+then
+	echo power loat test finished!!!!!!!.
+	echo "off" > $CNT
+	echo "do cleaning ..."
+	rm /userdata/rockchip/power_lost_test.sh
+	rm -rf /userdata/rockchip/power_lost
+	rm -f $CNT
+	exit 0
+fi
+
+echo "current cnt = $cnt, total cnt = $total"
+echo "You can stop reboot by: echo off > /userdata/rockchip/reboot_cnt"
+echo "power lost test loop $cnt" >> /userdata/rockchip/power_lost_test.log
+sleep $delay
+if [ $cnt != "off" ]; then
+	echo "$cnt begin dd"
+else
+	echo "power lost test is off"
+	rm /userdata/rockchip/power_lost_test.sh
+	rm -rf /userdata/rockchip/power_lost
+	rm -f $CNT
+	exit 0
+fi
+
+let "cnt=$cnt+1"
+echo $cnt > $CNT
+
+rm -rf $test_dir/*
+sync
+time dd if=/dev/random of=$test_dir/test_src bs=1M count=2
+while true; do
+	echo "power lost test, loop $cnt"
+	time dd if=$test_dir/test_src of=$test_dir/test_dst
+	sync
+	busybox diff $test_dir/test_src $test_dir/test_dst
+	echo $?
+	if [ $? -eq 0 ];then
+		echo "compare equally"
+		rm $test_dir/test_dst
+		sync
+	else
+		echo "compare not equally" >> /userdata/rockchip/power_lost_test.log
+		exit
+	fi
+	sleep 0.1
+done
+
+==============================================================================
+## file: /rockchip-test/wifibt/wifi_onoff.sh
+## bytes=649 sha256=79236bfce8da65fbfd5c6b2561230cc20b5ca84e9c0f0d4646044230b66cb0f3 inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+function test_wifi() {
+        ifconfig wlan0 down && ifconfig wlan0 up && ifconfig wlan0 | grep UP
+        if [ $? -ne 0 ];then
+                echo "The wifi test fail !!!"
+                dmesg > /userdata/rockchip-test/wifi_dmesg.txt
+                exit 11
+        fi
+}
+
+function main() {
+        while true; do
+                test_wifi
+                sleep 1
+                cnt=$((cnt + 1))
+                echo "
+        #################################################
+        # The WiFi has been tuned on/off for $cnt times #
+        #################################################
+                "
+        done
+}
+
+main
+
+==============================================================================
+## file: /rockchip-test/wifibt/bt_onoff.sh
+## bytes=469 sha256=61f201c95e7a2dac598d676f68b2a13dad5cf02930d295c15654067105904674 inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+function test_bt() {
+	bt_pcba_test
+	sleep 5
+	hciconfig hci0 up && hciconfig -a | grep UP
+	if [ $? -ne 0 ];then
+		echo "The bt test fail !!!"
+		dmesg > /userdata/rockchip-test/bt_dmesg.txt
+		exit 11
+	fi
+}
+
+function main() {
+	while true; do
+		test_bt
+		sleep 1
+		cnt=$((cnt + 1))
+	echo "
+	#################################################
+	# The BT has been tuned on/off for $cnt times   #
+	#################################################
+	"
+	done
+}
+
+main
+
+==============================================================================
+## file: /rockchip-test/suspend_resume/suspend_resume.sh
+## bytes=1365 sha256=21b099015c159e0fbb4b9e58c5cd140466fcc6fd053e3759a1f9af28b52b9b13 inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+RESULT_DIR=/userdata/rockchip-test/
+RESULT_LOG=${RESULT_DIR}/suspend_resume.txt
+SUSPEND_MAX=60
+SUSPEND_MIN=30
+SUSPEND_INTERVAL=$(($SUSPEND_MAX - $SUSPEND_MIN + 1 ))
+WAKE_MAX=60
+WAKE_MIN=30
+WKAE_INTERVAL=$(($WAKE_MAX - $WAKE_MIN + 1 ))
+MAX_CYCLES=10000
+
+if [ ! -e "/sys/class/rtc/rtc0/wakealarm" ];then
+    echo "non-existent rtc, please check if rtc enabled"
+    exit
+fi
+
+mkdir -p ${RESULT_DIR}
+
+random() {
+  hexdump -n 2 -e '/2 "%u"' /dev/urandom
+}
+
+auto_suspend_resume_rtc()
+{
+    cnt=0
+
+    # set sys time same with rtc
+    hwclock --systohc
+    hwclock -w
+    echo "$(date): auto_suspend_resume_rtc start" > ${RESULT_LOG}
+
+    while true; do
+        echo "have done $cnt suspend/resume"
+        if [ $cnt -ge $MAX_CYCLES ]
+        then
+            echo "run $MAX_CYCLES cycles, finish test"
+            exit 0
+        fi
+        sus_time=$(( ( $(random) % $SUSPEND_INTERVAL ) + $SUSPEND_MIN ))
+        echo "sleep for $sus_time second"
+        echo 0 > /sys/class/rtc/rtc0/wakealarm
+        echo "+${sus_time}" > /sys/class/rtc/rtc0/wakealarm
+        pm-suspend
+        wake_time=$(( ( $(random) % $WKAE_INTERVAL ) + $WAKE_MIN ))
+        echo "wake for $wake_time second"
+        sleep $wake_time
+        echo "$(date): Count: $cnt - sleep: $sus_time wake: $wake_time " >> ${RESULT_LOG}
+        let "cnt=$cnt+1"
+    done
+}
+auto_suspend_resume_rtc
+
+==============================================================================
+## file: /rockchip-test/recovery/recovery_test.sh
+## bytes=787 sha256=c4b051afb8500ab27b318afa5cb5e3fe6b5b5d003f1728eb916b3c574c2848d0 inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+DIR_RECOVERY=/rockchip-test/recovery
+
+info_view()
+{
+    echo "*****************************************************"
+    echo "***                                               ***"
+    echo "***            RECOVERY TEST                      ***"
+    echo "***                                               ***"
+    echo "*****************************************************"
+}
+
+info_view
+echo "***********************************************************"
+echo "recovery function test:					1"
+echo "***********************************************************"
+
+read -t 30 RECOVERY_CHOICE
+
+recovery_function_test()
+{
+	bash ${DIR_RECOVERY}/test_function_recovery.sh
+}
+
+case ${RECOVERY_CHOICE} in
+	1)
+		recovery_function_test
+		;;
+	*)
+		echo "not found your input."
+		;;
+esac
+
+==============================================================================
+## file: /rockchip-test/npu2/npu_test.sh
+## bytes=985 sha256=9ef5f7a594e7dce5510c400c65a1af95f492274086078f095e52699132a39034 inventory=MATCH
+==============================================================================
+#!/bin/bash
+
+DIR_NPU=`dirname $0`
+
+info_view()
+{
+    echo "*****************************************************"
+    echo "***                                               ***"
+    echo "***            NPU TEST                           ***"
+    echo "***                                               ***"
+    echo "*****************************************************"
+}
+
+info_view
+echo "***********************************************************"
+echo "npu stress test:					1"
+echo "npu scale frequency test:			2"
+echo "rknn demo test:					3"
+echo "***********************************************************"
+
+read -t 30 NPU_CHOICE
+
+npu_stress_test()
+{
+	bash ${DIR_NPU}/npu_stress_test.sh
+}
+
+npu_scale_frequency_test()
+{
+	bash ${DIR_NPU}/npu_freq_scaling.sh 86400 2
+}
+
+rknn_demo_test()
+{
+	bash ${DIR_NPU}/rknn_demo.sh
+}
+
+case ${NPU_CHOICE} in
+	1)
+		npu_stress_test
+		;;
+	2)
+		npu_scale_frequency_test
+		;;
+	3)
+		rknn_demo_test
+		;;
+	*)
+		echo "not found your input."
+		;;
+esac
+
+==============================================================================
+## file: /usr/bin/factory_and_clear
+## bytes=2561 sha256=b04bee138bff3236a1dd5c5fa783bd1defec8202d400c6d5bd9ddf557e7f5750 inventory=MATCH
+==============================================================================
+#!/bin/sh
+
+LOGFILE="/userdisk/factory_and_clear.log"
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOGFILE"
+}
+
+log "factory_and_clear"
+
+miniapp_dir_list=`find /userdisk/miniapp/* -type d -print | grep -v data| grep -v userdata`
+for miniapp_dir in $miniapp_dir_list
+do
+    rm -rf $miniapp_dir
+    log "已删除: $miniapp_dir"
+done
+
+data_dir_list=`find /userdisk/miniapp/data/mini_app/pkg/ -name data -type d -print`
+for data_dir_list in $data_dir_list
+do
+    rm -rf $data_dir_list/*
+done
+
+miniapp_dir_list=`find /userdisk/secondary/miniapp/* -type d -print | grep -v data| grep -v userdata`
+for miniapp_dir in $miniapp_dir_list
+do
+    rm -rf $miniapp_dir
+    log "已删除: $miniapp_dir"
+done
+
+# 删除所有APP目录的data文件夹
+data_dir_list=`find /userdisk/secondary/miniapp/data/mini_app/pkg/ -name data -type d -print`
+for data_dir_list in $data_dir_list
+do
+    rm -rf $data_dir_list/*
+done
+
+# 删除userdisk下面，除了下面指定文件的所有数据
+userdisk_dir_list=`find /userdisk/* -type d -print | grep -v lost+found | grep -v uresource| grep -v miniapp| grep -v secondary`
+for userdisk_dir in $userdisk_dir_list
+do
+    rm -rf $userdisk_dir
+    log "已删除: $userdisk_dir"
+done
+
+
+# 删除指定的配置文件
+delete_file() {
+    if [ -e "$1" ]; then
+        log "删除: $1"
+        rm -rf "$1"
+        log "已删除: $1"
+    else
+        log "不存在: $1"
+    fi
+}
+
+# 1. Home配置文件 - 存放首页app排序信息
+delete_file "/userdata/miniapp/data/mini_app/pkg/8080222437664451/data/sharedpreferences/preferences.json"
+
+# 2. 测试选项配置 - 开发测试选项开关
+delete_file "/userdata/.testOptionsOn"
+
+# 3. 模拟登录文件 - 听力宝模拟登录
+delete_file "/userdisk/miniapp/resources/mockLogin"
+delete_file "/userdata/miniapp/resources/mockLogin"
+
+# 4. 修改激活变量为false, (如果删除preferences配置文件，这样所有app都会重新安装，我们目前恢复出厂设置，不会有这个步骤）
+# delete_file "/userdisk/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+sed -i 's/"device_provisioned": *"[^"]*"/"device_provisioned": "false"/g' /userdata/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json
+
+# 5. 环境变量配置
+delete_file "/userdata/miniapp/resources/env.json"
+delete_file "/userdisk/miniapp/resources/env.json"
+
+# 6. 一阶段的app目录，在之前同步给工厂的记录中，我们手动UI执行清除数据，没这个操作，目前拉齐，不带上。
+# delete_file "/userdata/miniapp/data/mini_app/pkg"
+
+
+sync
+
+==============================================================================
+## file: /usr/bin/factory_reset
+## bytes=1126 sha256=2ccd1bebf82b74375573bf13384fd3002738f65bc433d51a2dec160047f727f8 inventory=MATCH
+==============================================================================
+#!/bin/sh
+
+LOGFILE="/userdisk/factory_and_clear.log"
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" >> "$LOGFILE"
+}
+
+log "factory_reset"
+
+# 删除指定的配置文件
+delete_file() {
+    if [ -e "$1" ]; then
+        log "删除: $1"
+        rm -rf "$1"
+        log "已删除: $1"
+    else
+        log "不存在: $1"
+    fi
+}
+
+# 1. 测试选项配置 - 开发测试选项开关
+delete_file "/userdata/.testOptionsOn"
+
+# 2. 模拟登录文件 - 听力宝模拟登录
+delete_file "/userdisk/miniapp/resources/mockLogin"
+delete_file "/userdata/miniapp/resources/mockLogin"
+
+# 3. 修改激活变量为false, (如果删除preferences配置文件，这样所有app都会重新安装，我们目前恢复出厂设置，不会有这个步骤）
+# delete_file "/userdisk/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json"
+sed -i 's/"device_provisioned": *"[^"]*"/"device_provisioned": "false"/g' /userdata/miniapp/data/mini_app/sharedpreferences/__PRESET__/preferences.json
+
+# 4. 环境变量配置
+delete_file "/userdata/miniapp/resources/env.json"
+delete_file "/userdisk/miniapp/resources/env.json"
+
+
+sync
+
+==============================================================================
+## file: /usr/bin/factory_clear
+## bytes=169 sha256=68e115b50544f5d3bcb650256e102926f351806035d5bb87154b7f25e28c307f inventory=MATCH
+==============================================================================
+#!/bin/sh
+rm -rf /userdisk/Favorite
+echo -n '--wipe_all' > /userdata/recovery/command
+sync
+echo "reset to factory config ,wait 2 sec for reboot"
+sleep 2
+reboot recovery
+
+==============================================================================
+## file: /usr/bin/remount_diskpart
+## bytes=297 sha256=02235eef6dd7b51912519097fbde640e3123ce4f6dce2b64202139d8635d4787 inventory=MATCH
+==============================================================================
+#!/bin/sh
+mode=$1
+if [ "ro" != "$mode" ] && [ "rw" != "$mode" ] ;then
+	echo "used: $0 mode "
+	echo "mode : rw/ro"
+	exit
+fi
+
+remount_rw=`cat /data/cfg/debug.cfg | grep "remount_rw=" | awk -F= '{print $2}'`
+if [ "1" == "$remount_rw" ] ;then
+	mount -o remount,$mode /
+	mount -o remount,$mode /oem
+fi
+
+==============================================================================
+## file: /usr/bin/bt_pcba_test
+## bytes=249 sha256=0a0042a978e80a1cad095ec740f2856d26ab1c8b923e6389cea2e847b121b2e9 inventory=MATCH
+==============================================================================
+#!/bin/sh
+
+killall hciattach
+
+echo ifname:none cmd:BT_ON > /dev/bes2600
+
+echo 0 > /sys/class/rfkill/rfkill0/state
+sleep 2
+echo 1 > /sys/class/rfkill/rfkill0/state
+sleep 2
+
+hciattach -s 1500000 /dev/ttyS1 any 1500000 flow nosleep &
+hciconfig hci0 up
+
+==============================================================================
+## file: /usr/bin/stressapptest_test.sh
+## bytes=1003 sha256=75f4793a8f2a4aa7c9b3a48a70844bf6f72728d8c72569e6cfaff0ca02964312 inventory=MATCH
+==============================================================================
+#!/bin/sh
+
+set_freq=$1
+if [ "" != "$set_freq" ] ;then
+	cd /sys/devices/platform/dmc/devfreq/dmc/device/devfreq/dmc/
+	echo userspace > governor
+	echo $set_freq > userspace/set_freq
+	now_freq=`cat /sys/kernel/debug/clk/clk_summary |grep sclk_ddrc | awk '{print $4}'`
+	if [ "$now_freq" != "$set_freq" ] ; then
+		echo "set freq failed now_freq=$now_freq set_freq=$set_freq"
+	else
+		echo "set freq to $now_freq"
+	fi
+fi
+
+DDR_DIR=/rockchip_test/ddr
+RESULT_DIR=/data/rockchip_test
+RESULT_LOG=${RESULT_DIR}/stressapptest.log
+
+if [ ! -e "$RESULT_DIR" ]; then
+	echo "no $RESULT_DIR"
+	mkdir $RESULT_DIR
+fi
+
+#run stressapptest_test
+echo "**********************DDR STRESSAPPTEST TEST 48H*************************"
+echo "***run: stressapptest -s 3600 -i 4 -C 4 -W --stop_on_errors*****"
+echo "**********************DDR STRESSAPPTEST TEST****************************"
+stressapptest -s 3600 -i 4 -C 4 -W --stop_on_errors > $RESULT_LOG & 
+
+echo "******DDR STRESSAPPTEST START: you can see the log at $RESULT_LOG********"
+
+==============================================================================
+## file: /usr/bin/auto_aging_test.sh
+## bytes=765 sha256=ef44d73c92af50e0ceee6e20274b9a4dfdfc27c9321083dbfaa8500d5a038718 inventory=MATCH
+==============================================================================
+TIME=$(date "+%Y%m%d-%H%M")
+PROC_MEMINFO=/rk/$TIME/proc_meminfo.txt
+DUMP_MEMINFO=/rk/$TIME/dump_meminfo.txt
+PS=/rk/$TIME/inter.txt
+COUNT=1
+SLAB=/rk/$TIME/slabinfo.txt
+
+mkdir -p /rk/$TIME
+mkdir -p /rk/$TIME
+
+while [ true ]
+do
+
+NOW=`date`
+echo $NOW
+echo $COUNT
+echo "$NOW $COUNT" >> test_log.log 
+
+sleep 2
+len_onoff.sh on
+send_event camera press
+sleep 2
+send_event camera release
+len_onoff.sh off
+sleep 2
+#./usr/bin/send_event touch press 60 200
+#./usr/bin/send_event touch slip 60 220
+#./usr/bin/send_event touch release
+
+send_event asr press
+sleep 5
+send_event asr release
+sleep 2
+
+TIME_LABEL="\n$NOW:--------------------------------------------------:$COUNT"
+echo -e  $TIME_LABEL >> $PS
+`cat /proc/interrupts |grep isp >> $PS`
+COUNT=$(expr $COUNT + 1 )
+sync
+
+done
+
+==============================================================================
+## file: /usr/bin/run_screen_test.sh
+## bytes=262 sha256=e809003984511d67442dd5faccccd6a66a41e0d9c10627e6c6487a7dfc06358e inventory=MATCH
+==============================================================================
+export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:$LD_LIBRARY_PATH
+export QT_QPA_FB_DRM=1
+
+killall -9 guardian_run
+killall -9 YoudaoDictPen
+echo 0 > /sys/kernel/debug/touchscreen/suspend
+(/oem/YoudaoDictPen/output/tools/ScreenClickTest -platform linuxfb &)
+
+==============================================================================
+## file: /usr/bin/reboot_test.sh
+## bytes=940 sha256=80954c7cf511524a8c1df29955857f3d656875c9dd820ada3193629a9bb950f8 inventory=MATCH
+==============================================================================
+#!/bin/sh
+pass_key_info=$1
+check_ocr_sccess=1
+
+do_ocr()
+{
+	sleep 2
+	len_onoff.sh on
+	send_event camera press
+	sleep 2
+	send_event camera release
+	len_onoff.sh off	
+	sleep 2
+	sync	
+}
+
+do_check_ocr()
+{
+	last_log=`ls -rt /data/applog/Dict* | tail -n 1`
+	echo $last_log
+	ocr_result=`cat $last_log | grep ocr | tail -n 1 | awk '{print $4}' | grep $pass_key_info`
+	if [ "$ocr_result" == "" ];then
+		check_ocr_sccess=0;
+	fi
+	ocr_line=`cat $last_log | grep ocr | tail -n 1`
+	echo $ocr_line
+}
+
+do_reboot()
+{
+	sleep 30
+	sync 
+	reboot	
+}
+
+do_test(){
+	NOW=`date`
+	echo $NOW
+	echo $COUNT
+
+	while true;do	
+		do_ocr
+		do_check_ocr
+	
+		#check error
+		if [ $check_ocr_sccess -eq 1 ]; then
+			echo "ocr success, reboot"
+			echo "$NOW $COUNT check $last_log : $ocr_line" >> /data/reboot_test_log.log 
+			do_reboot
+			break
+		fi
+	done
+}
+
+if [ "$pass_key_info" == "" ];then
+	echo "used: $0 pass_key_info"
+	echo "please set pass_key_info str!"
+	exit
+fi
+do_test
+
+==============================================================================
+## file: /usr/bin/kill_test.sh
+## bytes=408 sha256=4f1e1f28950cc94a08cc0ea103ad7813e84fb753767761f2d0aae4000061a48f inventory=MATCH
+==============================================================================
+#!/bin/sh
+
+while [ true ]
+do
+
+	NOW=`date`
+	echo $NOW
+	echo $COUNT
+	echo "$NOW $COUNT" >> kill_test_log.log 
+
+	sleep 2
+	len_onoff.sh on
+	send_event camera press
+	sleep 2
+	send_event camera release
+	len_onoff.sh off
+	sleep 2
+
+	sync
+	/usr/bin/runDictPen &
+
+	sleep 3
+	len_onoff.sh on
+	send_event camera press
+	sleep 2
+	send_event camera release
+	len_onoff.sh off
+	sleep 3
+	sync
+
+	killall -9 YoudaoDictPen 
+done
+
+==============================================================================
+## excerpt: /etc/init.d/S01systeminit 行 640-662（debug.cfg 初始化拷贝 + 启动顺序）
+==============================================================================
+ 640|         # run ubusd
+ 641|         /usr/bin/guardian_run ubusd &
+ 642|         export LC_ALL='zh_CN.utf8'
+ 643|         mkdir -p /data/cfg
+ 644|         mkdir -p /data/applog
+ 645|         # insmod wifi
+ 646|         /usr/bin/S40network start &
+ 647|         if [ ! -f "/userdata/bin/dnsmasq.conf" ];then
+ 648|                 cp /etc/dnsmasq.conf /userdata/bin/
+ 649|         fi
+ 650|         # copy debug cfg
+ 651|         if [ ! -f /data/cfg/debug.cfg ];then
+ 652|                 cp /etc/debug.cfg /data/cfg/debug.cfg
+ 653|         fi
+ 654|         # configure system audio cards
+ 655|         audio_params_init_on_orange
+ 656|         # start miniapp
+ 657|         echo "S01systeminit start miniapp" >/dev/kmsg
+ 658|         application_init_with_fb
+ 659|         echo "S01systeminit start early app over" >/dev/kmsg
+ 660|         capture_frame_start
+ 661|         reg=`i2cget -f -y 0 0x20 0xec`
+ 662|         if [ $((reg & 8)) -ne 0 ]; then
+
+==============================================================================
+## excerpt: /usr/bin/system_power_off (check_ota_status 及 OTA_download 使用行)
+==============================================================================
+   1| #!/bin/sh
+   2| 
+   3| mode=$1
+   4| 
+   5| OTA_download=""
+   6| check_ota_status()
+   7| {
+   8| 	state_file="/data/cfg/ota_shm_data"
+   9| 	if [ -f $state_file ]; then
+  10| 		ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+  11| 		if [ "0" == "$ota_flag" ] ;then
+  12| 			OTA_download=""
+  13| 		else
+  14| 			OTA_download="working"
+  15| 		fi
+  16| 	else
+  17| 		OTA_download=""
+  18| 	fi
+  19| }
+  20| 
+  21| USB_ONLINE=""
+  22| check_usb_status()
+  23| {
+  24| 	board=`get_pcba_version`
+ 119| if [ "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" ]; then
+ 163| 		if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" ]; then
+
+==============================================================================
+## excerpt: /usr/bin/system_sleep_wakeup (check_ota_status 及 OTA_download 使用行)
+==============================================================================
+   1| #!/bin/sh
+   2| 
+   3| mode=$1
+   4| 
+   5| sleep_time_Y07=14400
+   6| 
+   7| WAKEUP_REASON_FILE="/sys/kernel/wakeup_reasons/last_resume_reason"
+   8| TARGET_STRING="IRQ 100"
+   9| WAKE_AFTER_SECONDS=10800    #Y07没激活时的关机时间
+  10| OTA_download=""
+  11| check_ota_status()
+  12| {
+  13| 	state_file="/data/cfg/ota_shm_data"
+  14| 	if [ -f $state_file ]; then
+  15| 		ota_flag=`hexdump -s 9 -n 1 -v -e '16/1 "%d" "\n"' $state_file`
+  16| 		if [ "0" == "$ota_flag" ] ;then
+  17| 			OTA_download=""
+  18| 		else
+  19| 			OTA_download="working"
+  20| 		fi
+  21| 	else
+  22| 		OTA_download=""
+  23| 	fi
+  24| }
+ 701| if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" -a "" == "$PHONE_CALLING" -a "" == "$MINIAPP_DOWNLOADING" ]; then
+ 712|         if [  "" == "$OTA_download" -a "" == "$MP3_PLAYING" -a "" == "$USB_ONLINE" -a "" == "$PHONE_CALLING" -a "" == "$MINIAPP_DOWNLOADING" ]; then

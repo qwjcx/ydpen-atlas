@@ -1,0 +1,1174 @@
+{
+ "bucket": "L5-25",
+ "appid": "8001736586947101",
+ "title": "YoudaoOpenEar",
+ "amr": {
+  "repo_path": "oem/secondary/etc/miniapp/resources/presetpkgs/8001736586947101.amr",
+  "bytes": 18722130,
+  "sha256": "88f4b76b850b15c9b16a7d2f5d0e728ae70fefd0086cadc2e827aa2e81efe099",
+  "magic": "504b0304",
+  "zip_comment": "",
+  "members": 316,
+  "member_bytes": 19351542,
+  "compressed_bytes": 18666222,
+  "compress_types": {
+   "8": 316
+  },
+  "create_systems": {
+   "3": 316
+  },
+  "duplicates": [],
+  "unsafe_names": [],
+  "testzip_bad": null,
+  "has_zip64": false,
+  "ext_breakdown": {
+   "bin": 5,
+   "png": 305,
+   "json": 1,
+   "jpg": 3,
+   "so": 2
+  },
+  "root_breakdown": {
+   "(root)": 7,
+   "images": 304,
+   "libs": 2,
+   "assets": 3
+  }
+ },
+ "manifest": {
+  "appName": "Youdao OpenEar",
+  "version": "2.8.10",
+  "appid": "8001736586947101",
+  "icon": "app_icon.png",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "meta": {
+   "otaVersion": "4.8.6"
+  },
+  "props": {
+   "addDesktop": {
+    "y03_platform": true,
+    "y09p_platform": false,
+    "y08_platform": false,
+    "popcorn_platform": true,
+    "orange_platform": true,
+    "y02_1_platform": true
+   },
+   "Icons": {
+    "theme-y02-1": "assets/images/app_icon/theme-popcorn/app_icon.png",
+    "theme-y02": "assets/images/app_icon/theme-popcorn/app_icon.png",
+    "theme-popcorn": "assets/images/app_icon/theme-popcorn/app_icon.png",
+    "theme-olive-orange": "assets/images/app_icon/theme-olive/app_icon.png",
+    "theme-y07": "assets/images/app_icon/theme-y07/app_icon.png"
+   },
+   "AppTitle": {
+    "theme-y02-1": "OpenEar"
+   }
+  },
+  "manifest_json_bytes": 41294,
+  "manifest_json_sha256": "136e52793250d51dcab9e4c09b86a68c64edc178287676aed47bc5ef60b7707d",
+  "manifest_json_md5": "74be35857ac7f6a7e7c631889ebdac4c",
+  "cert_summary": {
+   "entries": 314,
+   "size_sum": 19296587,
+   "keys_ok": true,
+   "md5_format_ok": true,
+   "path_relative": true,
+   "missing_in_zip": [],
+   "not_in_cert": [
+    "app_icon.png"
+   ],
+   "ext_breakdown": {
+    "bin": 5,
+    "png": 304,
+    "jpg": 3,
+    "so": 2
+   },
+   "top_breakdown": {
+    "(root)": 5,
+    "images": 304,
+    "libs": 2,
+    "assets": 3
+   },
+   "matched": 314,
+   "bad": []
+  }
+ },
+ "js": {
+  "summary": {
+   "files": 5,
+   "bytes": 362734,
+   "atoms": 2349,
+   "wide_atoms": 38,
+   "files_with_wide": 2,
+   "masked_atoms": 1,
+   "sources_total": 31,
+   "sources_unique": 30
+  },
+  "files": [
+   {
+    "file": "BackButton-e1e6dce0.js.bin",
+    "bytes": 15660,
+    "atoms": 190,
+    "wide": 0,
+    "table_end": 2295,
+    "sha256": "14cf3ed43baa62ea6ad6c47aaccf466652a161b905182578c42e5732645addaa",
+    "md5": "303dbd48217acbcf66c5895b91803e64",
+    "unparsed_bytes": 13365,
+    "masked": 0,
+    "sources": 6
+   },
+   {
+    "file": "app.js.bin",
+    "bytes": 8650,
+    "atoms": 87,
+    "wide": 0,
+    "table_end": 1168,
+    "sha256": "ecc3ab05705e3beec3a47a9403d931dac99b15510b478c7a085be104835385f5",
+    "md5": "de746d85054c65267a221c917c62eddf",
+    "unparsed_bytes": 7482,
+    "masked": 0,
+    "sources": 3
+   },
+   {
+    "file": "index.js.bin",
+    "bytes": 313991,
+    "atoms": 1739,
+    "wide": 37,
+    "table_end": 27318,
+    "sha256": "02f803ff95dcb3556a9eecbdc372cef1e1f264d8b742141ab7f47577f0aef7fe",
+    "md5": "dc6f8baf903df991e435c0767861a2ed",
+    "unparsed_bytes": 286673,
+    "masked": 1,
+    "sources": 17
+   },
+   {
+    "file": "page.js.bin",
+    "bytes": 5084,
+    "atoms": 86,
+    "wide": 0,
+    "table_end": 776,
+    "sha256": "4ff4cf86d97d8c09c2bf86150f7d2052f91f0c6a6d33490b2d67780295b42972",
+    "md5": "423760643e2ce70dc4ea7eff6e05d0ce",
+    "unparsed_bytes": 4308,
+    "masked": 0,
+    "sources": 1
+   },
+   {
+    "file": "useGuidePage.js.bin",
+    "bytes": 19349,
+    "atoms": 247,
+    "wide": 1,
+    "table_end": 2457,
+    "sha256": "dc38cae4454150b24221f006a431218ce2e8f9558fa11a7adb046f1370b0d4d9",
+    "md5": "5381a3c29102adb55b77f4d99aadd02d",
+    "unparsed_bytes": 16892,
+    "masked": 0,
+    "sources": 4
+   }
+  ],
+  "depgraph": {
+   "nodes": [
+    "BackButton-e1e6dce0.js.bin",
+    "app.js.bin",
+    "index.js.bin",
+    "page.js.bin",
+    "useGuidePage.js.bin"
+   ],
+   "edges": {
+    "BackButton-e1e6dce0.js.bin": [],
+    "app.js.bin": [],
+    "index.js.bin": [
+     "BackButton-e1e6dce0.js.bin"
+    ],
+    "page.js.bin": [],
+    "useGuidePage.js.bin": [
+     "BackButton-e1e6dce0.js.bin"
+    ]
+   },
+   "edge_count": 2,
+   "roots": [
+    "app.js.bin",
+    "index.js.bin",
+    "page.js.bin",
+    "useGuidePage.js.bin"
+   ],
+   "dangling": [],
+   "indegree": {
+    "BackButton-e1e6dce0.js.bin": 2
+   },
+   "require_atoms": [
+    [
+     "index.js.bin",
+     "./BackButton-e1e6dce0.js",
+     "BackButton-e1e6dce0.js.bin"
+    ],
+    [
+     "useGuidePage.js.bin",
+     "./BackButton-e1e6dce0.js",
+     "BackButton-e1e6dce0.js.bin"
+    ]
+   ],
+   "bare_dot_slash": [
+    [
+     "app.js.bin",
+     "./"
+    ]
+   ]
+  },
+  "pages": [
+   "pages/index/index.js",
+   "pages/page/page.vue",
+   "pages/page/UseGuidePage.js"
+  ],
+  "hooks_present": [
+   "onLaunch",
+   "onShow",
+   "onHide",
+   "onDestroy",
+   "onLoad",
+   "onUnload",
+   "onNewOptions",
+   "created",
+   "mounted",
+   "beforeDestroy",
+   "pageShowing",
+   "pageHidden"
+  ],
+  "sources_by_bin": {
+   "BackButton-e1e6dce0.js.bin": [
+    "../../../../yd-dictpen-haasui/ui/commons/BackButton.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/ToolButton.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/VerticalScroller.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BackToolButton.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/BaseToolIcon.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/toolbuttons/CloseToolButton.vue"
+   ],
+   "app.js.bin": [
+    "pages/index/index.js",
+    "pages/page/UseGuidePage.js",
+    "pages/page/page.vue"
+   ],
+   "index.js.bin": [
+    "../../../../yd-dictpen-haasui/ui/commons/Button.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/apollo/ApolloPage.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/apollo/PageBackground.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/apollo/TitleBar.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/apollo/toolbuttons/BackToolButton.vue",
+    "../../../../yd-dictpen-haasui/ui/commons/apollo/toolbuttons/DialogCloseToolButton.vue",
+    "./BackButton-e1e6dce0.js",
+    "node_modules/.store/falcon-ui@2.0.2/node_modules/falcon-ui/src/packages/qr-code/index.vue",
+    "src/components/EarDetail.vue",
+    "src/components/Guide.vue",
+    "src/components/InputPage.vue",
+    "src/components/PurchasePage.vue",
+    "src/components/y02/EarDetail.vue",
+    "src/components/y02/Guide.vue",
+    "src/components/y02/PurchasePage.vue",
+    "src/pages/index/index.vue",
+    "src/pages/index/vIndex.vue"
+   ],
+   "page.js.bin": [
+    "src/pages/page/page.vue"
+   ],
+   "useGuidePage.js.bin": [
+    "../../../../yd-dictpen-haasui/ui/commons/BasePage.vue",
+    "./BackButton-e1e6dce0.js",
+    "src/pages/page/UseGuidePage.vue",
+    "src/pages/page/vUseGuidePage.vue"
+   ]
+  },
+  "wide_by_bin": {
+   "BackButton-e1e6dce0.js.bin": [],
+   "app.js.bin": [],
+   "index.js.bin": [
+    "继续",
+    "好哒，我知道",
+    "开启AI新体验",
+    "跳过",
+    "加载中...",
+    "请重试",
+    "扫码购买",
+    "断网进入教材专辑，无网络界面点击返回后闪屏",
+    "定时器开始++++",
+    "滚动时间：=========",
+    "最多可输入",
+    "个字符",
+    "输入名称",
+    "名称不超过",
+    "字符",
+    "名称",
+    "已连接",
+    "MAC地址",
+    "使用指南",
+    "立即连接",
+    "未连接",
+    "打开耳机盒开启蓝牙",
+    "重新连接",
+    "连接中...",
+    "蓝牙未打开",
+    "找不到蓝牙设备",
+    "打开蓝牙失败",
+    "关闭蓝牙失败",
+    "连接蓝牙失败",
+    "断开蓝牙连接失败",
+    "移除蓝牙设备失败",
+    "操作失败...",
+    "识别到您有多款耳机，请选择配对耳机",
+    "手机扫码购买",
+    "名称不能超过20个字符",
+    "请输入名称",
+    "确认"
+   ],
+   "page.js.bin": [],
+   "useGuidePage.js.bin": [
+    "使用指南"
+   ]
+  },
+  "scope_ids_count": 27,
+  "scope_ids": [
+   "data-v-08678f0b",
+   "data-v-114d73dd",
+   "data-v-1badc801",
+   "data-v-1ef432e6",
+   "data-v-22ac0634",
+   "data-v-25cfc787",
+   "data-v-2603ccf9",
+   "data-v-26ffb46d",
+   "data-v-2fc62140",
+   "data-v-34511570",
+   "data-v-38915e8a",
+   "data-v-39c1b500",
+   "data-v-3bcd7ce0",
+   "data-v-3f7d0e1a",
+   "data-v-41c92957",
+   "data-v-45314e24",
+   "data-v-4b564ff2",
+   "data-v-4e2401b0",
+   "data-v-50b1aa7e",
+   "data-v-5f212fc7",
+   "data-v-722aaf8e",
+   "data-v-730248fc",
+   "data-v-744006b4",
+   "data-v-88a3efb0",
+   "data-v-a656db68",
+   "data-v-b5d11680",
+   "data-v-b634b8ac"
+  ],
+  "getters": {
+   "BackButton-e1e6dce0": [],
+   "app": [],
+   "index": [
+    "getBCHDigit",
+    "getBCHTypeInfo",
+    "getBCHTypeNumber",
+    "getBestMaskPattern",
+    "getBluetoothManager",
+    "getConnectSrc",
+    "getContext",
+    "getDisconnectSrc",
+    "getErrorCorrectPolynomial",
+    "getGlobalManager",
+    "getHttpBridgeManager",
+    "getLength",
+    "getLengthInBits",
+    "getLogManager",
+    "getLostPoint",
+    "getMask",
+    "getModuleCount",
+    "getPatternPosition",
+    "getRSBlocks",
+    "getRsBlockTable",
+    "getTitleBarHeight"
+   ],
+   "page": [],
+   "useGuidePage": []
+  }
+ },
+ "images": {
+  "count": 304,
+  "bytes": 18783226,
+  "ext": {
+   "png": 301,
+   "jpg": 3
+  },
+  "referenced_by_atoms": 300,
+  "referenced_by_raw": 304,
+  "unreferenced_by_atoms": [
+   "images/29ded4eb09143ce71eeeddf71c6524d4.png",
+   "images/49714743b85500708ac0bfde6c6d8e0c.png",
+   "images/550537f37e6b36995015a2c50856cceb.png",
+   "images/5914b43bb3585e04c7a50e6b1487eb87.png"
+  ],
+  "raw_only": [
+   "images/29ded4eb09143ce71eeeddf71c6524d4.png",
+   "images/49714743b85500708ac0bfde6c6d8e0c.png",
+   "images/550537f37e6b36995015a2c50856cceb.png",
+   "images/5914b43bb3585e04c7a50e6b1487eb87.png"
+  ],
+  "missing_atoms": []
+ },
+ "image_refs_by_file": {
+  "BackButton-e1e6dce0.js.bin": 6,
+  "index.js.bin": 292,
+  "useGuidePage.js.bin": 2
+ },
+ "assets": {
+  "count": 3,
+  "files": [
+   {
+    "name": "assets/images/app_icon/theme-olive/app_icon.png",
+    "bytes": 32306,
+    "sha256": "7efa825c73eeff25ad55317c1ce0a085d7eb2cbac123a4126e7830fb44923a0a"
+   },
+   {
+    "name": "assets/images/app_icon/theme-popcorn/app_icon.png",
+    "bytes": 32306,
+    "sha256": "7efa825c73eeff25ad55317c1ce0a085d7eb2cbac123a4126e7830fb44923a0a"
+   },
+   {
+    "name": "assets/images/app_icon/theme-y07/app_icon.png",
+    "bytes": 12495,
+    "sha256": "c217b33110200186e185917268297c5ee8f975df591828ddea7a8941ba4dc919"
+   }
+  ],
+  "manifest_icons": {
+   "theme-y02-1": "assets/images/app_icon/theme-popcorn/app_icon.png",
+   "theme-y02": "assets/images/app_icon/theme-popcorn/app_icon.png",
+   "theme-popcorn": "assets/images/app_icon/theme-popcorn/app_icon.png",
+   "theme-olive-orange": "assets/images/app_icon/theme-olive/app_icon.png",
+   "theme-y07": "assets/images/app_icon/theme-y07/app_icon.png"
+  }
+ },
+ "icon": {
+  "manifest_icon": "app_icon.png",
+  "in_zip": true,
+  "bytes": 13661,
+  "sha256": "c5a6d06a3979aaa3f321a600c5a0503cf68ab57be41f5b5915906330a301a6ec"
+ },
+ "native_libs": [
+  {
+   "file": "libbusiness_youdao_openear.so",
+   "size": 51096,
+   "sha256": "44e088f7aa93d55a21e237700b1b04d900526278f71a4582c7802928a811fa7e",
+   "md5": "42c2e07c1d97435665af6e906356028a",
+   "dynsym": 139,
+   "exported": 83,
+   "exported_func": 60,
+   "imported": 55,
+   "jsapi": {},
+   "needed_count": 66,
+   "rpath_segments": 14,
+   "jsapi_nonJS_top": [
+    [
+     "rapidjson",
+     24
+    ],
+    [
+     "YDALAPI",
+     21
+    ],
+    [
+     "YDALBASEAPI",
+     6
+    ],
+    [
+     "cpr",
+     5
+    ],
+    [
+     "YLogger",
+     2
+    ]
+   ]
+  },
+  {
+   "file": "libjsapi_youdao_openear.so",
+   "size": 22424,
+   "sha256": "0ee8ca92645b69fb6699283fee9ff6756cce8b22c2e17e4804cdc177822938ea",
+   "md5": "02d993c9141c0f2a1efb85b1d5f27b9b",
+   "dynsym": 75,
+   "exported": 28,
+   "exported_func": 16,
+   "imported": 46,
+   "jsapi": {
+    "JSYoudaoOpenEarProxy": [
+     "OnGCCollect"
+    ]
+   },
+   "needed_count": 67,
+   "rpath_segments": 14,
+   "jsapi_nonJS_top": [
+    [
+     "YDALAPI",
+     3
+    ],
+    [
+     "JQFunctionTemplate",
+     3
+    ],
+    [
+     "JQuick",
+     3
+    ],
+    [
+     "JQBaseObject",
+     3
+    ],
+    [
+     "YLogger",
+     2
+    ]
+   ]
+  }
+ ],
+ "endpoints": {
+  "urls": {
+   "http://www.w3.org/2001/10/synthesis": [
+    "libs/arm64-orange/libbusiness_youdao_openear.so",
+    "libs/arm64-orange/libjsapi_youdao_openear.so"
+   ],
+   "https://www.w3.org/2001/mstts": [
+    "libs/arm64-orange/libbusiness_youdao_openear.so",
+    "libs/arm64-orange/libjsapi_youdao_openear.so"
+   ]
+  },
+  "domains": {
+   "hardware-os-server.youdao.com": [
+    "index.js.bin"
+   ],
+   "www.w3.org/2001/10/synthesis": [
+    "libs/arm64-orange/libbusiness_youdao_openear.so",
+    "libs/arm64-orange/libjsapi_youdao_openear.so"
+   ],
+   "www.w3.org/2001/mstts": [
+    "libs/arm64-orange/libbusiness_youdao_openear.so",
+    "libs/arm64-orange/libjsapi_youdao_openear.so"
+   ]
+  },
+  "falcon_uris": {},
+  "paths_raw": {
+   "/yd-dictpen-haasui/ui/commons": [
+    "BackButton-e1e6dce0.js.bin",
+    "index.js.bin",
+    "useGuidePage.js.bin"
+   ],
+   "/yd-dictpen-haasui/ui/commons/toolbuttons": [
+    "BackButton-e1e6dce0.js.bin"
+   ],
+   "/index/index": [
+    "app.js.bin"
+   ],
+   "/page/page": [
+    "app.js.bin"
+   ],
+   "/images/app_icon/theme-popcorn/app_icon": [
+    "app.js.bin"
+   ],
+   "/images/app_icon/theme-olive/app_icon": [
+    "app.js.bin"
+   ],
+   "/images/app_icon/theme-y07/app_icon": [
+    "app.js.bin"
+   ],
+   "/node_modules/falcon-ui/src/packages/qr-code": [
+    "index.js.bin"
+   ],
+   "/yd-dictpen-haasui/ui/commons/apollo/toolbuttons": [
+    "index.js.bin"
+   ],
+   "/yd-dictpen-haasui/ui/commons/apollo": [
+    "index.js.bin"
+   ],
+   "/pages/index/index": [
+    "index.js.bin"
+   ],
+   "/components/y02": [
+    "index.js.bin"
+   ],
+   "/pages/index/v": [
+    "index.js.bin"
+   ],
+   "/purchase/earphone/info": [
+    "index.js.bin"
+   ],
+   "/pages/page/page": [
+    "page.js.bin"
+   ],
+   "/pages/page": [
+    "useGuidePage.js.bin"
+   ],
+   "/pages/page/v": [
+    "useGuidePage.js.bin"
+   ]
+  }
+ },
+ "sensitive": {
+  "masked_atoms_total": 1,
+  "masked_by_file": {
+   "index.js.bin": 1
+  },
+  "secret_adjacent_field_names": [
+   "appId",
+   "dictpen_keyid",
+   "keyId",
+   "secretKey"
+  ],
+  "note": "疑似凭据字面量已整体替换为 [REDACTED]，原值不写入任何派生文件；文档不入原值/前缀。"
+ },
+ "installed": {
+  "cert_entries": 314,
+  "listed": 316,
+  "matched": 312,
+  "mismatched": [],
+  "missing_in_installed": [
+   "libs/arm64-orange/libbusiness_youdao_openear.so",
+   "libs/arm64-orange/libjsapi_youdao_openear.so"
+  ],
+  "extra_installed": [
+   "app_icon.png",
+   "libs/libbusiness_youdao_openear_1115050035.so",
+   "libs/libjsapi_youdao_openear_1115050035.so",
+   "manifest.json"
+  ],
+  "installed_libs": [
+   "libjsapi_youdao_openear_1115050035.so",
+   "libbusiness_youdao_openear_1115050035.so"
+  ],
+  "key_files": {
+   "manifest.json": {
+    "installed_size": 41294,
+    "installed_sha256": "136e52793250d51dcab9e4c09b86a68c64edc178287676aed47bc5ef60b7707d",
+    "installed_md5": "74be35857ac7f6a7e7c631889ebdac4c",
+    "preset_sha256": "136e52793250d51dcab9e4c09b86a68c64edc178287676aed47bc5ef60b7707d",
+    "preset_size": 41294,
+    "sha256_equal": true
+   },
+   "app.js.bin": {
+    "installed_size": 8650,
+    "installed_sha256": "ecc3ab05705e3beec3a47a9403d931dac99b15510b478c7a085be104835385f5",
+    "installed_md5": "de746d85054c65267a221c917c62eddf",
+    "preset_sha256": "ecc3ab05705e3beec3a47a9403d931dac99b15510b478c7a085be104835385f5",
+    "preset_size": 8650,
+    "sha256_equal": true
+   },
+   "app_icon.png": {
+    "installed_size": 13661,
+    "installed_sha256": "c5a6d06a3979aaa3f321a600c5a0503cf68ab57be41f5b5915906330a301a6ec",
+    "installed_md5": "c6885d67e8161626f2b5c3ca0cd16ee3",
+    "preset_sha256": "c5a6d06a3979aaa3f321a600c5a0503cf68ab57be41f5b5915906330a301a6ec",
+    "preset_size": 13661,
+    "sha256_equal": true
+   },
+   "index.js.bin": {
+    "installed_size": 313991,
+    "installed_sha256": "02f803ff95dcb3556a9eecbdc372cef1e1f264d8b742141ab7f47577f0aef7fe",
+    "installed_md5": "dc6f8baf903df991e435c0767861a2ed",
+    "preset_sha256": "02f803ff95dcb3556a9eecbdc372cef1e1f264d8b742141ab7f47577f0aef7fe",
+    "preset_size": 313991,
+    "sha256_equal": true
+   }
+  },
+  "jsapi_dump": [
+   [
+    "135664",
+    "7df8ec8ae696d3fe06de8fa544dfaf8c2b15fbb025e7ed6c4197294b7e5e5e11"
+   ]
+  ],
+  "process_maps": [
+   [
+    "260",
+    "miniapp",
+    "0"
+   ]
+  ]
+ },
+ "keywords": {
+  "onLaunch": {
+   "total": 1,
+   "modules": 1
+  },
+  "onShow": {
+   "total": 3,
+   "modules": 3
+  },
+  "onHide": {
+   "total": 3,
+   "modules": 3
+  },
+  "onDestroy": {
+   "total": 1,
+   "modules": 1
+  },
+  "onLoad": {
+   "total": 2,
+   "modules": 2
+  },
+  "onUnload": {
+   "total": 2,
+   "modules": 2
+  },
+  "onNewOptions": {
+   "total": 2,
+   "modules": 2
+  },
+  "onReady": {
+   "total": 0,
+   "modules": 0
+  },
+  "onPageScroll": {
+   "total": 0,
+   "modules": 0
+  },
+  "beforeCreate": {
+   "total": 0,
+   "modules": 0
+  },
+  "created": {
+   "total": 1,
+   "modules": 1
+  },
+  "beforeMount": {
+   "total": 0,
+   "modules": 0
+  },
+  "mounted": {
+   "total": 1,
+   "modules": 1
+  },
+  "beforeUpdate": {
+   "total": 0,
+   "modules": 0
+  },
+  "updated": {
+   "total": 0,
+   "modules": 0
+  },
+  "beforeDestroy": {
+   "total": 1,
+   "modules": 1
+  },
+  "destroyed": {
+   "total": 0,
+   "modules": 0
+  },
+  "pageShowing": {
+   "total": 2,
+   "modules": 2
+  },
+  "pageHidden": {
+   "total": 2,
+   "modules": 2
+  },
+  "$falcon": {
+   "total": 5,
+   "modules": 5
+  },
+  "Page": {
+   "total": 3,
+   "modules": 3
+  },
+  "App": {
+   "total": 1,
+   "modules": 1
+  },
+  "__pages": {
+   "total": 1,
+   "modules": 1
+  },
+  "__AppClazz": {
+   "total": 1,
+   "modules": 1
+  },
+  "__loadModuleDefault": {
+   "total": 1,
+   "modules": 1
+  },
+  "useDefaultBasePageClass": {
+   "total": 1,
+   "modules": 1
+  },
+  "isSingleJsBundle": {
+   "total": 1,
+   "modules": 1
+  },
+  "trigger": {
+   "total": 0,
+   "modules": 0
+  },
+  "render": {
+   "total": 4,
+   "modules": 4
+  },
+  "staticRenderFns": {
+   "total": 4,
+   "modules": 4
+  },
+  "_compiled": {
+   "total": 4,
+   "modules": 4
+  },
+  "_withStripped": {
+   "total": 4,
+   "modules": 4
+  },
+  "_scopeId": {
+   "total": 4,
+   "modules": 4
+  },
+  "__file": {
+   "total": 4,
+   "modules": 4
+  },
+  "$createElement": {
+   "total": 4,
+   "modules": 4
+  },
+  "_self": {
+   "total": 4,
+   "modules": 4
+  },
+  "computed": {
+   "total": 3,
+   "modules": 3
+  },
+  "methods": {
+   "total": 4,
+   "modules": 4
+  },
+  "watch": {
+   "total": 1,
+   "modules": 1
+  },
+  "props": {
+   "total": 4,
+   "modules": 4
+  },
+  "data": {
+   "total": 4,
+   "modules": 4
+  },
+  "components": {
+   "total": 3,
+   "modules": 3
+  },
+  "$refs": {
+   "total": 1,
+   "modules": 1
+  },
+  "$set": {
+   "total": 1,
+   "modules": 1
+  },
+  "$emit": {
+   "total": 3,
+   "modules": 3
+  },
+  "$nextTick": {
+   "total": 1,
+   "modules": 1
+  },
+  "bluetooth": {
+   "total": 1,
+   "modules": 1
+  },
+  "getBluetoothManager": {
+   "total": 1,
+   "modules": 1
+  },
+  "getHttpBridgeManager": {
+   "total": 1,
+   "modules": 1
+  },
+  "getLogManager": {
+   "total": 1,
+   "modules": 1
+  },
+  "getGlobalManager": {
+   "total": 1,
+   "modules": 1
+  },
+  "httpbridge": {
+   "total": 1,
+   "modules": 1
+  },
+  "httpBridge": {
+   "total": 1,
+   "modules": 1
+  },
+  "logmanager": {
+   "total": 1,
+   "modules": 1
+  },
+  "LogManager": {
+   "total": 1,
+   "modules": 1
+  },
+  "GET": {
+   "total": 1,
+   "modules": 1
+  },
+  "POST": {
+   "total": 0,
+   "modules": 0
+  },
+  "isOpenApi": {
+   "total": 1,
+   "modules": 1
+  },
+  "useCookies": {
+   "total": 1,
+   "modules": 1
+  },
+  "timeout": {
+   "total": 1,
+   "modules": 1
+  },
+  "params": {
+   "total": 1,
+   "modules": 1
+  },
+  "errorCode": {
+   "total": 0,
+   "modules": 0
+  },
+  "result": {
+   "total": 0,
+   "modules": 0
+  },
+  "code": {
+   "total": 1,
+   "modules": 1
+  },
+  "isRequestError": {
+   "total": 1,
+   "modules": 1
+  },
+  "rlogs": {
+   "total": 1,
+   "modules": 1
+  },
+  "logSpy": {
+   "total": 1,
+   "modules": 1
+  },
+  "baseUrl": {
+   "total": 0,
+   "modules": 0
+  },
+  "appId": {
+   "total": 1,
+   "modules": 1
+  },
+  "dictpen_keyid": {
+   "total": 1,
+   "modules": 1
+  },
+  "keyId": {
+   "total": 1,
+   "modules": 1
+  },
+  "secretKey": {
+   "total": 1,
+   "modules": 1
+  },
+  "qrCodeString": {
+   "total": 1,
+   "modules": 1
+  },
+  "navTo": {
+   "total": 2,
+   "modules": 2
+  },
+  "finishApp": {
+   "total": 1,
+   "modules": 1
+  },
+  "finishPage": {
+   "total": 1,
+   "modules": 1
+  },
+  "jump": {
+   "total": 1,
+   "modules": 1
+  },
+  "launchMode": {
+   "total": 1,
+   "modules": 1
+  },
+  "multi-instance": {
+   "total": 1,
+   "modules": 1
+  },
+  "scanStart": {
+   "total": 1,
+   "modules": 1
+  },
+  "scanStop": {
+   "total": 1,
+   "modules": 1
+  },
+  "connectDevice": {
+   "total": 1,
+   "modules": 1
+  },
+  "disconnectDevice": {
+   "total": 1,
+   "modules": 1
+  },
+  "removeDevice": {
+   "total": 1,
+   "modules": 1
+  },
+  "btGetInfo": {
+   "total": 1,
+   "modules": 1
+  },
+  "btGetBattery": {
+   "total": 1,
+   "modules": 1
+  },
+  "btMacAddr": {
+   "total": 1,
+   "modules": 1
+  },
+  "btName": {
+   "total": 1,
+   "modules": 1
+  },
+  "btGetColor": {
+   "total": 1,
+   "modules": 1
+  },
+  "deviceListChanged": {
+   "total": 1,
+   "modules": 1
+  },
+  "pairedListChanged": {
+   "total": 1,
+   "modules": 1
+  },
+  "bluetoothScanChanged": {
+   "total": 1,
+   "modules": 1
+  },
+  "bluetoothSwitchChanged": {
+   "total": 1,
+   "modules": 1
+  },
+  "onBatteryChanged": {
+   "total": 1,
+   "modules": 1
+  },
+  "btError": {
+   "total": 1,
+   "modules": 1
+  },
+  "stopConnect": {
+   "total": 1,
+   "modules": 1
+  },
+  "bluetoothDeviceName": {
+   "total": 1,
+   "modules": 1
+  },
+  "isGuideVisible": {
+   "total": 1,
+   "modules": 1
+  },
+  "isPurchaseVisible": {
+   "total": 1,
+   "modules": 1
+  },
+  "requestEarphoneInfo": {
+   "total": 1,
+   "modules": 1
+  },
+  "purchaseButtonClicked": {
+   "total": 1,
+   "modules": 1
+  },
+  "guideImageSrc": {
+   "total": 1,
+   "modules": 1
+  },
+  "requestInputPassword": {
+   "total": 1,
+   "modules": 1
+  },
+  "timer": {
+   "total": 1,
+   "modules": 1
+  },
+  "setTimeout": {
+   "total": 1,
+   "modules": 1
+  },
+  "setInterval": {
+   "total": 0,
+   "modules": 0
+  },
+  "$openUrl": {
+   "total": 0,
+   "modules": 0
+  },
+  "openUrl": {
+   "total": 0,
+   "modules": 0
+  },
+  "closeUrl": {
+   "total": 0,
+   "modules": 0
+  },
+  "backButtonFunction": {
+   "total": 1,
+   "modules": 1
+  },
+  "toast": {
+   "total": 0,
+   "modules": 0
+  },
+  "loading": {
+   "total": 1,
+   "modules": 1
+  },
+  "dialog": {
+   "total": 0,
+   "modules": 0
+  },
+  "isArray": {
+   "total": 1,
+   "modules": 1
+  },
+  "stringify": {
+   "total": 1,
+   "modules": 1
+  },
+  "encodeURI": {
+   "total": 1,
+   "modules": 1
+  },
+  "console": {
+   "total": 3,
+   "modules": 3
+  },
+  "theme": {
+   "total": 3,
+   "modules": 3
+  },
+  "style": {
+   "total": 5,
+   "modules": 5
+  },
+  "styles": {
+   "total": 1,
+   "modules": 1
+  },
+  "lessPaths": {
+   "total": 1,
+   "modules": 1
+  }
+ }
+}

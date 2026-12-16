@@ -1,0 +1,25 @@
+# L6-05 RKNN 文件头与编译器版本（recorded）
+snapshot: SNAP-2026-12-15
+方法: 只读 SSH，od -A n -t x1 -N 32 <file>；grep -a -o 提取明文 attrs / compiler version。
+
+## 1. 每个 .rknn.encrypt 前 32 字节（hex）
+（公共前缀 16 B: 52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00）
+文件名  前32字节hex（单行）
+orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 00 f2 37 00 00 00 00 00 00 00 00 00 00 00 00 00
+orange-formula_det-v9.0.1.0.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 40 16 6d 00 00 00 00 00 00 00 00 00 00 00 00 00
+orange-parag-fp16-v6.0.2.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 80 1d 17 01 00 00 00 00 00 00 00 00 00 00 00 00
+orange-rec-32x1280-v9.0.1.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 80 97 9e 04 00 00 00 00 00 00 00 00 00 00 00 00
+orange-rec-32x320-v9.0.1.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 c0 c7 08 00 00 00 00 00 00 00 00 00 00 00 00 00
+orange-rec-32x640-v9.0.1.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 c0 40 09 00 00 00 00 00 00 00 00 00 00 00 00 00
+orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 80 9b 18 01 00 00 00 00 00 00 00 00 00 00 00 00
+orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 00 2e 06 00 00 00 00 00 00 00 00 00 00 00 00 00
+orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 00 4a 06 00 00 00 00 00 00 00 00 00 00 00 00 00
+orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt  52 4b 4e 4e 00 00 00 00 05 00 00 00 00 00 00 00 00 2e 27 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+观察:
+- 10/10 前 4 字节为 ASCII 'RKNN'（52 4b 4e 4e）；偏移 8..11 为 LE u32 = 5（05 00 00 00）【确证】。
+- 偏移 16..19 为 LE u32，值随文件不同且略小于文件大小（未解释其语义）【确证】。
+- 文件内可直接检索到明文 RKNN 图描述（attrs JSON）、编译器版本串与层/权重名（如 conv_cls.0.weight）【确证】；因此后缀 .encrypt 不代表整文件密文。
+- 10/10 编译器版本串一致: 1.5.1b18+b8dfa714(compiler version: 1.5.1b18 (3aa716819@2023-07-03T11:20:50)【确证】。
+- 检出的 RKNN 目标 I/O 类型提示（detect）: {"output": {"dtype": "int8", "layout": "NCHW"}} 与 {"img": {"dtype": "int8", "layout": "NHWC"}}【确证：字符串原样】。
+- .encrypt 的加密边界、算法、密钥来源未验证；libyocr.so 仅出现 load_encrypt_file / angouka_lite::KeyEncryptor / TripleDES 符号名（不含密钥）【推断：存在加密装载路径；细节未知】。

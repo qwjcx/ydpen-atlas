@@ -1,0 +1,164 @@
+{
+  "bucket": "L1-03",
+  "title": "A/B与recovery",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "capture": {
+    "method": "PC 本地离线只读解析 fw_dump 镜像 + 服务器 rootfs_x（system_a erofs 解包树）只读摘录 + 一次设备 SSH 只读窗口",
+    "tools": "Python 3.14 (hashlib/zlib/struct/gzip) + capstone; readelf/strings（服务器只读，recorded）",
+    "note": "未重启、未切槽、未做故障注入；活体采集中 update_engine --misc=display 仅读 misc 并打印"
+  },
+  "redaction": "无完整 SN/密钥/证书；无本机绝对路径；无设备 IP（占位符化）；不存二进制/镜像原件",
+  "evidence": [
+    {
+      "id": "E-856174451bf4",
+      "sha256": "856174451bf4b747fb0982b714f799e4a2eab38b63af808312d527c9ad758391",
+      "bytes": 4761,
+      "path": "evidence/L1-03/README.md",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "本桶证据说明：输入、重放命令、口径、脱敏与局限",
+      "command": ""
+    },
+    {
+      "id": "E-32729620fcab",
+      "sha256": "32729620fcabaafdfb1962c83297c0946b533ac2a531c041789f64808973de1b",
+      "bytes": 4004,
+      "path": "evidence/L1-03/01_image_hashes.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "12 个镜像全量 sha256 重算与 SHA256SUMS 核对；A/B 对比较（boot/system 相等、uboot/trust 不等）；uboot 差异簇；boot/recovery kernel·dtb 哈希与 banner；resource FDT 一致性",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-9f4a867d5119",
+      "sha256": "9f4a867d511934be1c14f701b7254c7d551f30d21238fdd32ed94a1954557134",
+      "bytes": 27577,
+      "path": "evidence/L1-03/02_recovery_ramdisk.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "recovery.img FIT 解析与 payload hash 校验；ramdisk gzip→cpio 统计与关键文件；init/inittab/fstab/S50_recovery/S40network 等原文；RSCE resource 条目与 FDT；与 rootfs 对照",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-b805c80635ae",
+      "sha256": "b805c80635ae4a1384708bd73178a64e9dac412cf30fe056dcbe712bbf13d67d",
+      "bytes": 3296,
+      "path": "evidence/L1-03/03_misc_ab_layout.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "misc.img 非零区段；AvbABData 32B 字段与 CRC32(BE)；0x4000 块（0x440B）与 0x100000 块（0x200B）字段/CRC；全零区",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-a8ec68bd35aa",
+      "sha256": "a8ec68bd35aa0ce07588a54f124f1cfc31a908917701728fb48f59753bb281ba",
+      "bytes": 14628,
+      "path": "evidence/L1-03/04_uboot_ab_state_machine.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "uboot_a bootcmd 与 A/B/recovery 字符串；boot_mode 判定、set_recovery_env、boot_ab_decrease_tries、reset_ab_data、boot_fit 反汇编摘录",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-dabe94674a18",
+      "sha256": "dabe94674a18e7d226dff4c1747205dea44a9de659f88eebeb85252756c9b552",
+      "bytes": 20065,
+      "path": "evidence/L1-03/05_update_engine_ota.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "update_engine 选项/分区掩码/xrefs 与 misc 读写反汇编；ota_mgr/ota_download 关键字符串；DT_NEEDED；libydhal_ota 导出；misc 结构偏移",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-30d968b54b96",
+      "sha256": "30d968b54b96e78516bcd7696ad19e0756b239309025ec18fc3fbbed9dd6e5eb",
+      "bytes": 10112,
+      "path": "evidence/L1-03/06_rootfs_scripts_ota.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "rootfs /Version；runOtaMgr/runDictPen/switchPartition.sh/recovery_other_system/bootenv.sh 原文；ota_download/ota_mgr 调用串；与 recovery ramdisk 差异",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-f6c3f2e1e6af",
+      "sha256": "f6c3f2e1e6af0e23b2d9679a311811f96867ee0d3dd9ff5defad9ceb683e6fa7",
+      "bytes": 5277,
+      "path": "evidence/L1-03/07_live_runtime.txt",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "活体只读：cmdline/mounts/by-name/ps/misc 现场字节/update_engine --misc=display/sha256sum/dmesg grep（uptime 15404s）",
+      "command": "python evidence/L1-03/scripts/run_live_capture.py --ssh \"<ssh-to-pen>\""
+    },
+    {
+      "id": "E-fb54aba5e4b2",
+      "sha256": "fb54aba5e4b2c861c0b4d34e65ae56eab89eca9151766ca93e66cb20ebfd3fd1",
+      "bytes": 3704,
+      "path": "evidence/L1-03/08_dmesg_snapshot.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "快照 cmdline/dmesg/mounts 相关行；version；by_name；proc_partitions；dmesg 关键字计数",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-ae6198575596",
+      "sha256": "ae6198575596c47f9a4f69dbfb4cb62c31150e8c77e12022fced1d88da9c7fa3",
+      "bytes": 697,
+      "path": "evidence/L1-03/09_cpio_ownership.txt",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "recovery ramdisk newc cpio 的 uid/gid 真实分布：2374/2376 为 0/0；非 0 仅 run/dbus=1000/1000、var/www=33/33",
+      "command": "python evidence/L1-03/scripts/probe_cpio_ownership.py --fw <fw_dump>"
+    },
+    {
+      "id": "E-0090782f9ddc",
+      "sha256": "0090782f9ddc093b6854266756873de6e708f009a2119cce9c40b6cdbe1cf279",
+      "bytes": 44287,
+      "path": "evidence/L1-03/scripts/collect_l1_03.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "生成 01–06、08 的只读分析脚本（Python 3.14 + capstone）",
+      "command": "python evidence/L1-03/scripts/collect_l1_03.py --fw <fw_dump> --rootfs <rootfs_x>"
+    },
+    {
+      "id": "E-547f79ef6de7",
+      "sha256": "547f79ef6de7ea74d2b081c11b4bbea8cd258c86ab64d03aa625bf7968805013",
+      "bytes": 3223,
+      "path": "evidence/L1-03/scripts/probe_cpio_ownership.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "重算 recovery ramdisk newc cpio 的 uid/gid 分布（读 fw_dump/recovery.img）",
+      "command": "python evidence/L1-03/scripts/probe_cpio_ownership.py --fw <fw_dump>"
+    },
+    {
+      "id": "E-06dc68d11427",
+      "sha256": "06dc68d1142720aa0ab038c0f620c5175b6a3923cbfe7a4c2504f11491263bca",
+      "bytes": 1807,
+      "path": "evidence/L1-03/scripts/collect_live_ab.sh",
+      "tier": "Tier 1",
+      "kind": "recorded",
+      "description": "活体只读采集命令脚本（不写设备；update_engine --misc=display 为只读显示）",
+      "command": ""
+    },
+    {
+      "id": "E-ff802355cbfe",
+      "sha256": "ff802355cbfedf30fc2c5041263ef2d8e259db7e16499dcc1d2f39480965f8a5",
+      "bytes": 811,
+      "path": "evidence/L1-03/scripts/run_live_capture.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "通过 ssh stdin 运行 collect_live_ab.sh 并落盘 07（需 Python subprocess）",
+      "command": "python evidence/L1-03/scripts/run_live_capture.py --ssh \"<ssh-to-pen>\""
+    },
+    {
+      "id": "E-582c4d35dc1c",
+      "sha256": "582c4d35dc1c57b654fbc7289925755c710c7c5dcd0909bba0d0500b420e89ca",
+      "bytes": 4397,
+      "path": "evidence/L1-03/scripts/make_manifest.py",
+      "tier": "Tier 1",
+      "kind": "replay",
+      "description": "生成本 manifest（sha256 内容寻址 E 编号）",
+      "command": "python evidence/L1-03/scripts/make_manifest.py"
+    }
+  ]
+}

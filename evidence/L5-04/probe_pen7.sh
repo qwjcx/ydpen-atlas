@@ -1,0 +1,1 @@
+grep -h -i 'translator' /userdata/applog/DictPen_20261216_020725.log 2>/dev/null | head -20 | cut -c1-220

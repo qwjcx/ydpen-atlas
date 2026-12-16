@@ -1,0 +1,438 @@
+{
+ "lib": "libjsapi_record.so",
+ "sha256": "5a1b1d078f562e126207f364229bbc1c14e26f991d5efb768e8467a0ed2fd81b",
+ "size": 206744,
+ "class_count": 4,
+ "method_entries_total": 78,
+ "lifecycle_member_entries_total": 8,
+ "api_method_entries_total": 70,
+ "lifecycle_members": [
+  "OnGCCollect",
+  "initObserver"
+ ],
+ "classes": {
+  "JSCaptProxy": {
+   "module": "capt",
+   "init_jsapis": "capt_module_init_jsapis",
+   "method_count_total": 18,
+   "lifecycle_members": [
+    "OnGCCollect",
+    "initObserver"
+   ],
+   "api_method_count": 16,
+   "methods": [
+    "OnGCCollect",
+    "badwordsSent",
+    "getModelLoadState",
+    "getServiceState",
+    "initObserver",
+    "onAsrResult",
+    "onBadwordsSent",
+    "onCaptResult",
+    "onModelLoadStateChanged",
+    "onServiceStateChanged",
+    "onWavFileSaved",
+    "onWordScore",
+    "setAccent",
+    "setThresholdScore",
+    "setUseYDOnlineCAPT",
+    "startCapt",
+    "stopCapt",
+    "wordScore"
+   ],
+   "js_atom_matches": [
+    "badwordsSent",
+    "getServiceState",
+    "setAccent",
+    "setThresholdScore",
+    "setUseYDOnlineCAPT",
+    "startCapt",
+    "stopCapt",
+    "wordScore"
+   ],
+   "js_atom_match_files": {
+    "services/record-service.js.bin": [
+     "badwordsSent",
+     "getServiceState",
+     "setAccent",
+     "setThresholdScore",
+     "setUseYDOnlineCAPT",
+     "startCapt",
+     "stopCapt",
+     "wordScore"
+    ]
+   }
+  },
+  "JSPoemReciteProxy": {
+   "module": "poemRecite",
+   "init_jsapis": "poemRecite_module_init_jsapis",
+   "method_count_total": 7,
+   "lifecycle_members": [
+    "OnGCCollect",
+    "initObserver"
+   ],
+   "api_method_count": 5,
+   "methods": [
+    "OnGCCollect",
+    "initObserver",
+    "onPoemReciteResult",
+    "setPoemReciteAccent",
+    "setPoemReciteAppKeyAndSecret",
+    "startPoemRecite",
+    "stopPoemRecite"
+   ],
+   "js_atom_matches": [
+    "setPoemReciteAccent",
+    "setPoemReciteAppKeyAndSecret",
+    "startPoemRecite",
+    "stopPoemRecite"
+   ],
+   "js_atom_match_files": {
+    "services/record-service.js.bin": [
+     "setPoemReciteAccent",
+     "setPoemReciteAppKeyAndSecret",
+     "startPoemRecite",
+     "stopPoemRecite"
+    ]
+   }
+  },
+  "JSRecordProxy": {
+   "module": "record",
+   "init_jsapis": "record_module_init_jsapis",
+   "method_count_total": 6,
+   "lifecycle_members": [
+    "OnGCCollect",
+    "initObserver"
+   ],
+   "api_method_count": 4,
+   "methods": [
+    "OnGCCollect",
+    "initObserver",
+    "onRecordFileSaved",
+    "onRecordResult",
+    "startRecord",
+    "stopRecord"
+   ],
+   "js_atom_matches": [
+    "onRecordFileSaved",
+    "startRecord",
+    "stopRecord"
+   ],
+   "js_atom_match_files": {
+    "services/record-service.js.bin": [
+     "onRecordFileSaved",
+     "startRecord",
+     "stopRecord"
+    ]
+   }
+  },
+  "JSSpeechProxy": {
+   "module": "speech",
+   "init_jsapis": "speech_module_init_jsapis",
+   "method_count_total": 47,
+   "lifecycle_members": [
+    "OnGCCollect",
+    "initObserver"
+   ],
+   "api_method_count": 45,
+   "methods": [
+    "OnGCCollect",
+    "breakStreamResult",
+    "getAsrTransServiceState",
+    "getLongServiceState",
+    "getServiceState",
+    "getShortAsrOneTime",
+    "getShortServiceState",
+    "initObserver",
+    "onAsrLocalResult",
+    "onAsrLongResult",
+    "onAsrResult",
+    "onAsrShortResult",
+    "onAsrTransResult",
+    "onAsrTransServiceStateChanged",
+    "onAsrXunfeiTransResult",
+    "onGenieAsrQuestion",
+    "onGenieAsrResult",
+    "onLongServiceStateChanged",
+    "onQueryResourceDetailResult",
+    "onSelfWkpCount",
+    "onSelfWkpStatus",
+    "onServiceStateChanged",
+    "onShortAsrOneTime",
+    "onShortServiceStateChanged",
+    "onSpeechFeedback",
+    "onSpeechResult",
+    "onStartGenieSpeech",
+    "onStopGenieSpeech",
+    "onWavProducted",
+    "queryResourceDetail",
+    "resetSelfWkpCount",
+    "sendSpeechTextData",
+    "setSpeechAsrTransParam",
+    "setSpeechInfo",
+    "setSpeechParam",
+    "setSpeechXunfeiAsrTransParam",
+    "setUseYDOnlineASR",
+    "speechFeedback",
+    "startRemoteWkp",
+    "startSpeech",
+    "startSpeechAsrTrans",
+    "startSpeechService",
+    "startSpeechXunfeiAsrTrans",
+    "stopRemoteWkp",
+    "stopSpeech",
+    "stopSpeechService",
+    "writeLogToFile"
+   ],
+   "js_atom_matches": [
+    "breakStreamResult",
+    "getAsrTransServiceState",
+    "getLongServiceState",
+    "getServiceState",
+    "getShortAsrOneTime",
+    "getShortServiceState",
+    "queryResourceDetail",
+    "resetSelfWkpCount",
+    "sendSpeechTextData",
+    "setSpeechAsrTransParam",
+    "setSpeechInfo",
+    "setSpeechParam",
+    "setSpeechXunfeiAsrTransParam",
+    "setUseYDOnlineASR",
+    "speechFeedback",
+    "startRemoteWkp",
+    "startSpeech",
+    "startSpeechAsrTrans",
+    "startSpeechService",
+    "startSpeechXunfeiAsrTrans",
+    "stopRemoteWkp",
+    "stopSpeech",
+    "stopSpeechService"
+   ],
+   "js_atom_match_files": {
+    "services/record-service.js.bin": [
+     "breakStreamResult",
+     "getAsrTransServiceState",
+     "getLongServiceState",
+     "getServiceState",
+     "getShortAsrOneTime",
+     "getShortServiceState",
+     "queryResourceDetail",
+     "resetSelfWkpCount",
+     "sendSpeechTextData",
+     "setSpeechAsrTransParam",
+     "setSpeechInfo",
+     "setSpeechParam",
+     "setSpeechXunfeiAsrTransParam",
+     "setUseYDOnlineASR",
+     "speechFeedback",
+     "startRemoteWkp",
+     "startSpeech",
+     "startSpeechAsrTrans",
+     "startSpeechService",
+     "startSpeechXunfeiAsrTrans",
+     "stopRemoteWkp",
+     "stopSpeech",
+     "stopSpeechService"
+    ]
+   }
+  }
+ },
+ "module_names_in_js_atoms": [
+  "capt",
+  "poemRecite",
+  "record",
+  "speech"
+ ],
+ "manager_getters_in_js_atoms": [
+  "getCaptManager",
+  "getPoemReciteManager",
+  "getRecordManager",
+  "getSpeedManager"
+ ],
+ "native_exports": {
+  "init_symbols": [
+   "capt_module_init_jsapis",
+   "custom_init_jsapis",
+   "poemRecite_module_init_jsapis",
+   "record_module_init_jsapis",
+   "speech_module_init_jsapis"
+  ],
+  "quickjs_imports_present": [
+   "JS_AddModuleExport",
+   "JS_NewCModule",
+   "JS_SetModuleExport"
+  ]
+ },
+ "business": {
+  "lib": "libbusiness_record.so",
+  "sha256": "2d2a25e2badd9cf56f4e80473c710c125d133e6f1d39dfe772b71d96f707488c",
+  "size": 190360,
+  "summary": {
+   "dynsym": 534,
+   "exported": 404,
+   "exported_func": 298,
+   "imported": 127,
+   "js_classes": 0,
+   "js_methods": 0
+  },
+  "exported_func_total": 298,
+  "exported_func_by_class": {
+   "YDALAPI::YSpeechModulePrivate": 42,
+   "YDALAPI::YSpeechModule": 25,
+   "YDALAPI::YCaptModulePrivate": 22,
+   "YDALAPI::YPoemReciteModulePrivate": 12,
+   "YDALAPI::YCaptModule": 12,
+   "YDALAPI::YRecordModulePrivate": 10,
+   "YDALAPI::YPoemReciteModule": 10,
+   "YDALBASEAPI::observer": 10,
+   "YDALAPI::YRecordModule": 8,
+   "rapidjson::internal": 8,
+   "rapidjson::GenericDocument": 7,
+   "rapidjson::GenericReader": 6,
+   "cpr::Part": 4,
+   "rapidjson::GenericValue": 2,
+   "cpr::Parameter": 2,
+   "rapidjson::SkipWhitespace": 1,
+   "rapidjson::MemoryPoolAllocator": 1,
+   "rapidjson::UTF8": 1
+  },
+  "exported_func_members_by_class": {
+   "YDALAPI::YCaptModule": [
+    "badwordsSent",
+    "initObserver",
+    "setAccent",
+    "setThresholdScore",
+    "startCapt",
+    "stopCapt",
+    "unInitObserver",
+    "wordScore"
+   ],
+   "YDALAPI::YCaptModulePrivate": [
+    "badwordsSent",
+    "initObserver",
+    "onAsrResult",
+    "onBadwordsSent",
+    "onBrightnessChange",
+    "onBrightnessValueChanged",
+    "onCaptResult",
+    "onScreenStatusChanged",
+    "onServiceStateChanged",
+    "onSoundRecordStatusChanged",
+    "onWavFileSaved",
+    "onWordScore",
+    "setAccent",
+    "setThresholdScore",
+    "startCapt",
+    "stopCapt",
+    "unInitObserver",
+    "wordScore"
+   ],
+   "YDALAPI::YPoemReciteModule": [
+    "initObserver",
+    "setPoemReciteAccent",
+    "setPoemReciteAppKeyAndSecret",
+    "startPoemRecite",
+    "stopPoemRecite",
+    "unInitObserver"
+   ],
+   "YDALAPI::YPoemReciteModulePrivate": [
+    "initObserver",
+    "onPoemReciteResult",
+    "onSoundRecordStatusChanged",
+    "setPoemReciteAccent",
+    "setPoemReciteAppKeyAndSecret",
+    "startPoemRecite",
+    "stopPoemRecite",
+    "unInitObserver"
+   ],
+   "YDALAPI::YRecordModule": [
+    "initObserver",
+    "startRecord",
+    "stopRecord",
+    "unInitObserver"
+   ],
+   "YDALAPI::YRecordModulePrivate": [
+    "initObserver",
+    "onRecordFileSaved",
+    "onRecordResult",
+    "startRecord",
+    "stopRecord",
+    "unInitObserver"
+   ],
+   "YDALAPI::YSpeechModule": [
+    "breakStreamResult",
+    "getShortAsrOneTime",
+    "initObserver",
+    "queryResourceDetail",
+    "resetSelfWkpCount",
+    "sendSpeechTextData",
+    "setSpeechAsrTransParam",
+    "setSpeechInfo",
+    "setSpeechParam",
+    "setSpeechXunfeiAsrTransParam",
+    "setUseYDOnlineASR",
+    "speechFeedback",
+    "startRemoteWkp",
+    "startSpeech",
+    "startSpeechAsrTrans",
+    "startSpeechService",
+    "startSpeechXunfeiAsrTrans",
+    "stopRemoteWkp",
+    "stopSpeech",
+    "stopSpeechService",
+    "unInitObserver"
+   ],
+   "YDALAPI::YSpeechModulePrivate": [
+    "breakStreamResult",
+    "currentTimeInSeconds",
+    "getShortAsrOneTime",
+    "getStringDataFromFile",
+    "initObserver",
+    "isTheLastQueryResourceResult",
+    "onAsrLocalResult",
+    "onAsrLongResult",
+    "onAsrResult",
+    "onAsrShortResult",
+    "onAsrTransResult",
+    "onAsrXunfeiTransResult",
+    "onGenieAsrQuestion",
+    "onGenieAsrResult",
+    "onQueryResourceResult",
+    "onShortAsrOneTime",
+    "onSoundRecordStatusChanged",
+    "onSpeechResult",
+    "processIpcMsg",
+    "queryResourceDetail",
+    "resetSelfWkpCount",
+    "sendSpeechTextData",
+    "setSpeechAsrTransParam",
+    "setSpeechInfo",
+    "setSpeechParam",
+    "setSpeechXunfeiAsrTransParam",
+    "setUseYDOnlineASR",
+    "speechFeedback",
+    "startRemoteWkp",
+    "startSpeech",
+    "startSpeechAsrTrans",
+    "startSpeechService",
+    "startSpeechXunfeiAsrTrans",
+    "stopRemoteWkp",
+    "stopSpeech",
+    "stopSpeechService",
+    "truncate",
+    "unInitObserver"
+   ],
+   "YDALBASEAPI::observer": [
+    "Dispose",
+    "detail"
+   ],
+   "rapidjson::internal": [
+    "FastPath",
+    "Stack",
+    "StreamLocalCopy"
+   ]
+  }
+ },
+ "caveat": "JS atom 共现只证明名字出现，不证明调用；JS 字节码未反编译。"
+}

@@ -1,0 +1,13 @@
+file: oem/YoudaoDictPen/output/asr/cn6en4_common6_dictpen2_aladdin2_prune_0_00000001_pc_quantize_20220623.4gram.bin
+size_bytes: 23562001
+sha256: 3c2b285ef0163974f3068497959d677aed8b7cc41cfbc28e4daeafc9b20be4a8
+magic: b'mmap lm http://kheafield.com/code format version 5\n\x00\x00'
+magic_ascii: mmap lm http://kheafield.com/code format version 5\n\0
+observed_u32_words_0x38_0x68: 0x00000000, 0x3f800000, 0xbf000000, 0x00000001, 0xffffffff, 0x00000000, 0x00000001, 0x00000000, 0x00000004, 0x3fc00000, 0x00000005, 0x00000001, 0x00000001
+observed_f32_0x3c_0x40: 1.0, -0.5
+u32_at_0x58: 4  (matches 4-gram order; interpretation inferred)
+u64_counts_at_0x6c[4]: [11559, 2512042, 2545736, 296226]
+u64_at_0x90: 11558
+strictly_increasing_u64_run_from_0x98: 11558 (ends at 0x169c8); equals u64_at_0x90: True
+bytes_after_run_at_0x169c8: 000000000000000002080800000000001a46b0c0c24aa5c08934a0c0369d9cc0e6de99c0f5ae97c050d495c0ce3694c008d192c0b09291c0d96d90c0b35a8fc0
+note: counts and hash-run semantics are inferred from KenLM format family; not validated by loading the model.

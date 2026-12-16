@@ -1,0 +1,123 @@
+{
+ "bucket": "L4-05",
+ "title": "页面栈与路由",
+ "rubric": "B",
+ "snapshot": "SNAP-2026-12-15",
+ "object": {
+  "so": "libfalcon.so (device /usr/lib/libfalcon.so)",
+  "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+  "bytes": 10559696,
+  "note": "hash cited from evidence/L3-01/elf_meta.json (not re-derived here)"
+ },
+ "class_symbol_counts": {
+  "FalconApp": 67,
+  "FalconStack": 33,
+  "FalconPage": 31,
+  "FalconPageAnimator": 10,
+  "FalconJSBridge": 19,
+  "JSNavigator": 4,
+  "JSNavigatorHandler": 7,
+  "FalconVWindow": 20,
+  "FalconAppExtend": 13,
+  "PrimaryStartup": 18,
+  "JSPageInstance": 7,
+  "JSAms": 27,
+  "ServiceStack": 19,
+  "ServiceEntry": 21,
+  "ServiceProvider": 21,
+  "ServiceAppImpl": 25
+ },
+ "framework_js": {
+  "js-framework.min.bin": {
+   "bytes": 110905,
+   "sha256": "49accd22a398aed0ff41b2e04bcb785c40b17f8a2541d447d87823ce68d6c9c0",
+   "printable_runs_ge3": 888
+  },
+  "jsfm-nvue.js.bin": {
+   "bytes": 60023,
+   "sha256": "2a1ed2dc7696c4c6820cf493d7e17ea770d6637482bfeac87446a598302a6586",
+   "printable_runs_ge3": 1100
+  },
+  "jsfm-service.js.bin": {
+   "bytes": 4991,
+   "sha256": "c9a23ebff23c88cfed4f0e73dbb031b428e009a6e493fd611262e974e0973a7c",
+   "printable_runs_ge3": 89
+  },
+  "version_atoms": [
+   "START JS FRAMEWORK 0.0.32, Build 2021-10-28 16:11. (Vue: 2.6.12)"
+  ]
+ },
+ "call_chain_edges_verified": [
+  "FalconStack::startApp -> FalconStack::startAppInternal (w5=1, tail)",
+  "FalconStack::startAppNotShowPage -> FalconStack::startAppInternal (w5=0)",
+  "FalconStack::startAppInternal BL -> FalconApp::start, FalconApp::launchPage",
+  "FalconApp::start BL -> FalconJSBridge::createApp",
+  "FalconJSBridge::createApp -> bind(FalconJSBridge::onCreateApp) + Handler::run",
+  "FalconJSBridge::onCreateApp BL -> JSNavigator::init, evalJSModule, JS_Call; strings $falcon/launchApp",
+  "FalconApp::launchPage BL -> FalconPage::ctor, WXInstance::setBundleUrl/newInstanceId/registerJSBridge, FalconJSBridge::createPage, FalconPageAnimator::launchPage",
+  "FalconJSBridge::createPage -> bind(FalconJSBridge::onCreatePage) + Handler::run",
+  "FalconJSBridge::onCreatePage BL -> init_page_modules, JS_Call; strings $falcon/loadPage",
+  "JSNavigator::init -> __NAVIGATOR{navToApp,navToPage,closePageById,closePageByName,closeApp}",
+  "wrap_navToApp -> Handler::run(bind(falcon::navToApp)) ; falcon::navToApp -> JQuick::startApp",
+  "wrap_navToPage -> Handler::postDelayed(bind(...FalconApp...)) ; falcon::navToPage -> FalconApp::launchPage(show=true)",
+  "wrap_closePageById/ByName -> Handler::postDelayed(bind(FalconApp..., bool))",
+  "hidden URI handler (page form) -> ParseFalconSchema, JSValue2Dictionary, JQuick::startApp"
+ ],
+ "page_stack": {
+  "vector_begin_offset": "0x128",
+  "vector_end_offset": "0x130",
+  "current_page_ptr_offset": "0x120",
+  "hasPage": "end != begin",
+  "safeGetTopPage": "returns *(end-8) (back of vector)",
+  "getCurrentPageName": "reads [app+0x120] -> FalconPage::getPageName; empty if null",
+  "popPage": "requires at least 2 entries (end-begin > 8); pops back, sets [app+0x120] to new back, calls FalconPageAnimator::popPage; if <=1 entry jumps to a branch that sets [app+0xfa]=1",
+  "launchMode_keys": [
+   "launchMode",
+   "multi-instance",
+   "launchMultiPage",
+   "MultiPage instance > %u, pop the eldest one(%s)."
+  ],
+  "hardcoded_appids_in_launchPage": [
+   "8001661999525016",
+   "8080222501178405"
+  ]
+ },
+ "uri_schema": {
+  "page": "falcon://{appid}/{pageName} or {pageName}",
+  "service": "falcon://{appid}/{serviceName} or {serviceName}",
+  "scheme_literal": "falcon://",
+  "parser": "falcon::ParseFalconSchema (0x5f9a90, 4768 B) references falcon:// and ? and calls JQuick::exchangeAppidIfNeeded",
+  "page_handler_hidden": "0x5e4c00 region: JS_ThrowTypeError + ParseFalconSchema + JSValue2Dictionary + JQuick::startApp",
+  "service_handler_hidden": "0x5e488c / 0x5e5040 regions: ParseFalconSchema + ServiceStack::instance; no dynsym owner (static/hidden)"
+ },
+ "observed_urls_from_L5_24": [
+  "falcon://ScanTransl/index (MorePopup, detailY03) + params photograph-reading, backReturnAppId, backReturnAppPage, inAnimation/outAnimation=none",
+  "falcon://Settings/wifi (network.js) + launchMode=multi-instance, closedOnWifiConnected",
+  "falcon://PhotographReading/index (index.js) + feature_photo_reading",
+  "falcon://8080252464522508/lookup (service, $service_proxy)",
+  "falcon://8001691056137658/points (service, $service_proxy)"
+ ],
+ "app_aliases": {
+  "ScanTransl": "8080272808953200",
+  "Settings": "8080282263329158",
+  "PhotographReading": "8001741850935440",
+  "ChineseBook": "8001661999525016",
+  "UserCenter": "8080222501178405"
+ },
+ "calls": {
+  "FalconStack::startAppInternal": "0x2e0a20 size 4368",
+  "FalconStack::startApp": "0x2e1b40 size 8",
+  "FalconApp::start": "0x326550 size 4556",
+  "FalconApp::launchPage": "0x327720 size 5528",
+  "FalconJSBridge::createApp": "0x32c280 size 588",
+  "FalconJSBridge::onCreateApp": "0x32d410 size 7180",
+  "FalconJSBridge::createPage": "0x32c4d0 size 596",
+  "FalconJSBridge::onCreatePage": "0x32f020 size 2108",
+  "JSNavigator::init": "0x33af20 size 580",
+  "wrap_navToApp": "0x33b2f0 size 1412",
+  "wrap_navToPage": "0x33b880 size 1772",
+  "falcon::navToApp": "0x33a5b0 size 4",
+  "falcon::navToPage": "0x33a5c0 size 24",
+  "falcon::ParseFalconSchema": "0x5f9a90 size 4768"
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "bucket": "L6-05",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读静态采集；不含模型权重/原始固件/密钥；主机、密钥路径、构建绝对前缀已脱敏。evidence/store 由整合流程统一归档。",
+  "capture_method": "read-only ssh (od/wc/awk/grep/unzip/md5sum/cat) + evidence/pilot/atlas_sample/D_ocr.txt 基线",
+  "items": [
+    {
+      "id": "E-915406d1dde9",
+      "sha256": "915406d1dde999aabaaaf75d8257b8d107f8ea91c66a4bf1760c122e561b9853",
+      "size_bytes": 6931,
+      "path": "evidence/L6-05/01_inventory.txt",
+      "description": "22 个文件 ls -l、sha256、md5、与 version.info 比对、字节合计",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-71913ec714db",
+      "sha256": "71913ec714db0d860a4519ca61cf2bd99b1a59ada818861713044bb213d15d58",
+      "size_bytes": 2708,
+      "path": "evidence/L6-05/02_rknn_headers.txt",
+      "description": "10 个 .rknn.encrypt 前 32 字节 hex、RKNN 编译器版本与明文元数据观察",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-49e47edc7873",
+      "sha256": "49e47edc7873d7d84fa070a455648663206d7bbae97404147d8bb205c6954f0c",
+      "size_bytes": 12581,
+      "path": "evidence/L6-05/03_rknn_specs.json",
+      "description": "10 个模型的 RKNN attrs 输入/输出 shape、dtype、layout、预处理 mean/std、quant_tab 摘录",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-a63f4c2127ca",
+      "sha256": "a63f4c2127ca6d2992e816c8aa60a3fae944607d9db9d3004ea0eabada85fe28",
+      "size_bytes": 3535,
+      "path": "evidence/L6-05/04_cfg_and_routing.txt",
+      "description": "rk3562.cfg 全文、路由键到模型/标签的在盘状态表与计数口径",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-c3ca5cc3012f",
+      "sha256": "c3ca5cc3012f5a654027f50680e2b894352986fc836e5cdeb7b08650debb1207",
+      "size_bytes": 2296,
+      "path": "evidence/L6-05/05_vocab_and_tables.txt",
+      "description": "label.skq.23377 行数/首尾/空格条目；formula_decode_table、conver.list、stroke_table 行数与摘录",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-69bd939ba791",
+      "sha256": "69bd939ba7913e1f229bde3185bf25d7186ca73323502414c59fd4de10d53137",
+      "size_bytes": 3354,
+      "path": "evidence/L6-05/06_formula_and_aux.txt",
+      "description": "cascade_0507.xml 头、formula ncnn param、npz 105 数组清单与 npy 头抽样、ocr_patch.bin md5/头部、libYoudaoStitch 引用",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-cfe95303f841",
+      "sha256": "cfe95303f8415358d93ae32b85004f475db147ac5acea7d6c11bdcbabc1f2f4e",
+      "size_bytes": 5405,
+      "path": "evidence/L6-05/07_version_and_callchain.txt",
+      "description": "version.info 版本与 commit 摘录、库 md5 漂移、libyocr 静态字符串/符号、/proc/214 maps 与调用链",
+      "replay": "recorded"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+1344: stp x29, x30, [sp, #-0x50]!
+1348: mov x29, sp
+134c: str x0, [sp, #0x28]
+1350: str x1, [sp, #0x20]
+1354: str w2, [sp, #0x1c]
+1358: str xzr, [sp, #0x40]
+135c: str xzr, [sp, #0x48]
+1360: str wzr, [sp, #0x3c]
+1364: ldr w1, [sp, #0x1c]
+1368: ldr x0, [sp, #0x20]
+136c: bl #0x11a8
+1370: str w0, [sp, #0x3c]
+1374: ldr w0, [sp, #0x3c]
+1378: add w0, w0, #1
+137c: sxtw x0, w0
+1380: bl #0xf70 ; -> PLT malloc
+1384: str x0, [sp, #0x48]
+1388: ldr x0, [sp, #0x48]
+138c: cmp x0, #0
+1390: b.ne #0x13ac
+1394: ldr x1, [sp, #0x48]
+1398: adrp x0, #0x2000
+139c: add x0, x0, #0x1d8
+13a0: bl #0x1010 ; -> PLT printf
+13a4: mov w0, #-1
+13a8: b #0x14a4
+13ac: ldr x2, [sp, #0x48]
+13b0: ldr w1, [sp, #0x1c]
+13b4: ldr x0, [sp, #0x20]
+13b8: bl #0x1238
+13bc: ldr x0, [sp, #0x28]
+13c0: bl #0xf10 ; -> PLT strlen
+13c4: mov x1, x0
+13c8: ldrsw x0, [sp, #0x3c]
+13cc: add x0, x1, x0
+13d0: add x0, x0, #0xc
+13d4: bl #0xf70 ; -> PLT malloc
+13d8: str x0, [sp, #0x40]
+13dc: ldr x0, [sp, #0x40]
+13e0: cmp x0, #0
+13e4: b.ne #0x1408
+13e8: ldr x0, [sp, #0x48]
+13ec: bl #0xfd0 ; -> PLT free
+13f0: ldr x1, [sp, #0x40]
+13f4: adrp x0, #0x2000
+13f8: add x0, x0, #0x1d8
+13fc: bl #0x1010 ; -> PLT printf
+1400: mov w0, #-1
+1404: b #0x14a4
+1408: mov w4, #0
+140c: ldr x3, [sp, #0x48]
+1410: ldr x2, [sp, #0x28]
+1414: adrp x0, #0x2000
+1418: add x1, x0, #0x1f0
+141c: ldr x0, [sp, #0x40]
+1420: bl #0xf40 ; -> PLT sprintf
+1424: ldr x0, [sp, #0x40]
+1428: bl #0xf10 ; -> PLT strlen
+142c: mov x1, x0
+1430: mov x0, #0x1fff
+1434: cmp x1, x0
+1438: b.ls #0x1484
+143c: ldr x2, [sp, #0x40]
+1440: mov w1, #0x2000
+1444: adrp x0, #0x2000
+1448: add x0, x0, #0x208
+144c: bl #0x1010 ; -> PLT printf
+1450: ldr x0, [sp, #0x40]
+1454: bl #0xf10 ; -> PLT strlen
+1458: mov x2, x0
+145c: mov w1, #0x2000
+1460: adrp x0, #0x2000
+1464: add x0, x0, #0x228
+1468: bl #0x1010 ; -> PLT printf
+146c: ldr x0, [sp, #0x48]
+1470: bl #0xfd0 ; -> PLT free
+1474: ldr x0, [sp, #0x40]
+1478: bl #0xfd0 ; -> PLT free
+147c: mov w0, #-1
+1480: b #0x14a4
+1484: mov x1, #0
+1488: ldr x0, [sp, #0x40]
+148c: bl #0xf20 ; -> PLT youdao_console_run
+1490: ldr x0, [sp, #0x48]
+1494: bl #0xfd0 ; -> PLT free
+1498: ldr x0, [sp, #0x40]
+149c: bl #0xfd0 ; -> PLT free
+14a0: mov w0, #0
+14a4: ldp x29, x30, [sp], #0x50
+14a8: ret 

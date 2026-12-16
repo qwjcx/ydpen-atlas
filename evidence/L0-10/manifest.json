@@ -1,0 +1,136 @@
+{
+  "bucket": "L0-10",
+  "title": "设备树与驱动映射",
+  "rubric": "C",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-15",
+  "capture_condition": "设备运行态，Linux 5.10.160 #6 SMP aarch64，DT model Rockchip RK3562 ORANGE LP4 V10 Board；root 只读 SSH 执行 probe_dt.sh/probe_extra.sh/probe_modules.sh；服务器 rootfs_x 只读 nm/c++filt；未写设备、未开流、未调用 miniapp API；退出码 0。",
+  "replay_command": "见 evidence/L0-10/EVIDENCE.md；脚本以 <key> <pen-ip> <rootfs_x_dir> 占位符给出。",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+  "redaction": "无设备 SN、无完整密钥、无本机绝对路径、无内网 IP、无厂商构建路径；out2 已剔除含 CPU Serial 与 Wi-Fi MAC 的行。",
+  "input_hashes": {
+    "fw_dump/meta/dmesg.txt": "781ad8d49328d029be36c538b9a4243ac098a095f757e175f77bcc51d4c70df1",
+    "fw_dump/meta/device_tree_ls.txt": "5a630c974b9c7d55f2aa70526a086a2db8e73814d504b6fb1cf5941fb2664ef2",
+    "fw_dump/meta/modules.txt": "bb103dd742ddd4429070175d321500008ee4948cac7dec1ee38f9f75b2652610",
+    "fw_dump/meta/devices.txt": "7e0adfd32171c80a13894d0698a3f5c8a76dc153f625d24db82a2288b478b399"
+  },
+  "entries": [
+    {
+      "id": "E-2e4fc82e2407",
+      "sha256": "2e4fc82e2407406b8f5db4cf761c70b5c1c4ce6c9facc05451756be1f560bad3",
+      "path": "evidence/L0-10/EVIDENCE.md",
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、输入原料哈希、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-5661a0dd37f7",
+      "sha256": "5661a0dd37f742bd60a2613a4286ffe7bd7baa9300d3814a74ff4d190add0d90",
+      "path": "evidence/L0-10/analyze_probe.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "对 out1 统计节点/总线/驱动/class 并生成 out4"
+    },
+    {
+      "id": "E-9e09b4c62b91",
+      "sha256": "9e09b4c62b91659fb87bcbc963ca668200f4d4aab62bff4988ba170dd0f574d4",
+      "path": "evidence/L0-10/collect_jsapi_classes.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "在 rootfs_x 上只读列出两个 JSAPI 库反修饰 dynsym 中的 Proxy 类名"
+    },
+    {
+      "id": "E-19bbc733da1c",
+      "sha256": "19bbc733da1c64daed56eda5810cece2ae2b0aa864b0d499efbd874bc70c3e77",
+      "path": "evidence/L0-10/filter_dmesg.py",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "从记录态 dmesg 过滤 0–12 s 驱动探测行并剔除敏感标识行"
+    },
+    {
+      "id": "E-766c50d73416",
+      "sha256": "766c50d734161134c3d8de7efbeff01d0061ae181b96cd12afae36f299249627",
+      "path": "evidence/L0-10/out1_dt_buses.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "实测输出：170 个含 compatible 的 DT 节点、190 条总线设备、121 个注册驱动、46 个 class、key sysfs"
+    },
+    {
+      "id": "E-80a3b6171dfa",
+      "sha256": "80a3b6171dfa7cb74d0c85bd4888a0e0c05171698e47c75ea354de8a3bcccf46",
+      "path": "evidence/L0-10/out2_dmesg_excerpt.txt",
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "记录态摘录：fw_dump/meta/dmesg.txt 的 0–12 s 驱动探测行（509 行；剔除 Serial/MAC 行）"
+    },
+    {
+      "id": "E-8964a3d87f8d",
+      "sha256": "8964a3d87f8d7c213b203902af09a2b5622c301da3cb08f27ab00edacfa2d5c3",
+      "path": "evidence/L0-10/out3_jsapi_classes.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读输出：JSAPI 两库反修饰符号中出现的 Proxy 类名；计数为符号提及次数，非方法数"
+    },
+    {
+      "id": "E-9598b68ae353",
+      "sha256": "9598b68ae35391329ec9b99b4bc3c0f615872bc7fe686ee98e08d73a5b3fae73",
+      "path": "evidence/L0-10/out4_summary.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "派生摘要：out1 的节点/总线/驱动计数与清单"
+    },
+    {
+      "id": "E-ef2b3df3bcaf",
+      "sha256": "ef2b3df3bcafbdf1a6ae8cc657dfcb9fd8892c8dde7fc13b0d11bd1d07940c9a",
+      "path": "evidence/L0-10/out5_dev_sysfs.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "实测输出：/dev、tcpc/extcon/udc、misc dev 号、/proc/asound、/proc/partitions、leds"
+    },
+    {
+      "id": "E-265b791a4c14",
+      "sha256": "265b791a4c1434872bc2b71db70eb7ee61e0c33e0c5d2494a548e5bab8f9a915",
+      "path": "evidence/L0-10/out6_driver_modules.txt",
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "实测输出：121 个注册驱动的 module 链接（97 无链接、24 有链接/18 模块）"
+    },
+    {
+      "id": "E-3d6fb997a773",
+      "sha256": "3d6fb997a773c3f85f3e85bbaf8034d8b91b0da857b0c16ba1730bc3e153a45a",
+      "path": "evidence/L0-10/probe_dt.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探测脚本：DT 节点(compatible/status/reg)、aliases、bus devices、bus drivers、classes、key sysfs"
+    },
+    {
+      "id": "E-42eec11945c1",
+      "sha256": "42eec11945c1e65f0f176fa0db3db44d02d19ade55250bfbb99f808b3f23f4aa",
+      "path": "evidence/L0-10/probe_extra.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探测脚本：/dev 节点、tcpc/extcon/udc、misc dev 号、声卡/PCM、分区、leds"
+    },
+    {
+      "id": "E-65297de72603",
+      "sha256": "65297de7260356eacb38e702aead085c5baf2777284a6036c6078a74c2ad7eb5",
+      "path": "evidence/L0-10/probe_modules.sh",
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "只读探测脚本：注册驱动目录 → module 链接或 (builtin)"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+ "snapshot": "SNAP-2026-12-15",
+ "scan": "TOTAL_FILES 4035 ELF64 1063 HITS 61",
+ "direct_edges_among_21": {
+  "libyddal_adapter.so": [
+   "libyddal_base.so",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libyddal_adapter_core.so",
+   "libyddal_db.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydhal_base.so"
+  ],
+  "libyddal_adapter_core.so": [
+   "libyddal_base_core.so",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so"
+  ],
+  "libyddal_base.so": [
+   "libyddal_db.so",
+   "libydhal_devices.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so"
+  ],
+  "libyddal_base_controls.so": [
+   "libydhal_devices.so"
+  ],
+  "libyddal_base_core.so": [
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libydhal_devices.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so"
+  ],
+  "libyddal_base_dict.so": [
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydhal_devices.so"
+  ],
+  "libyddal_base_ipc.so": [
+   "libyddal_base_log.so",
+   "libydhal_logging.so"
+  ],
+  "libyddal_base_log.so": [
+   "libydhal_logging.so"
+  ],
+  "libyddal_base_nmt.so": [
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydhal_devices.so"
+  ],
+  "libyddal_business.so": [
+   "libyddal_business_core.so",
+   "libydhal_base.so",
+   "libydhal_devices.so",
+   "libydhal_logging.so",
+   "libydhal_comm.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_base_nmt.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_dict.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_ota.so"
+  ],
+  "libyddal_business_core.so": [
+   "libydhal_base.so",
+   "libydhal_devices.so",
+   "libydhal_logging.so",
+   "libydhal_comm.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_base_nmt.so",
+   "libyddal_base_dict.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_adapter_core.so",
+   "libydhal_ota.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so"
+  ],
+  "libyddal_common_resourcemanager.so": [
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydhal_devices.so"
+  ],
+  "libyddal_common_soundplayer.so": [
+   "libyddal_adapter_core.so",
+   "libydhal_comm.so",
+   "libydhal_logging.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so"
+  ],
+  "libyddal_common_soundrecord.so": [
+   "libyddal_adapter_core.so",
+   "libydhal_comm.so",
+   "libydhal_logging.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so"
+  ],
+  "libyddal_common_videoplayer.so": [
+   "libyddal_adapter_core.so",
+   "libydhal_comm.so",
+   "libydhal_logging.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so"
+  ],
+  "libyddal_db.so": [
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydhal_devices.so"
+  ],
+  "libydhal_base.so": [],
+  "libydhal_comm.so": [],
+  "libydhal_devices.so": [
+   "libydhal_comm.so",
+   "libydhal_base.so"
+  ],
+  "libydhal_logging.so": [],
+  "libydhal_ota.so": []
+ },
+ "direct_in": {
+  "libyddal_base.so": [
+   "libyddal_adapter.so",
+   "libyddal_business.so"
+  ],
+  "libydhal_ota.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so"
+  ],
+  "libydhal_devices.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base.so",
+   "libyddal_base_controls.so",
+   "libyddal_base_core.so",
+   "libyddal_base_dict.so",
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_db.so"
+  ],
+  "libyddal_adapter_core.so": [
+   "libyddal_adapter.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so"
+  ],
+  "libyddal_db.so": [
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_business.so"
+  ],
+  "libyddal_base_core.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base.so",
+   "libyddal_base_dict.so",
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_db.so"
+  ],
+  "libyddal_base_controls.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base.so",
+   "libyddal_base_core.so",
+   "libyddal_base_dict.so",
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_db.so"
+  ],
+  "libyddal_base_ipc.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base.so",
+   "libyddal_base_core.so",
+   "libyddal_base_dict.so",
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_db.so"
+  ],
+  "libyddal_base_log.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base.so",
+   "libyddal_base_core.so",
+   "libyddal_base_dict.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_db.so"
+  ],
+  "libydhal_logging.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_base.so",
+   "libyddal_base_core.so",
+   "libyddal_base_dict.so",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_db.so"
+  ],
+  "libydhal_base.so": [
+   "libyddal_adapter.so",
+   "libyddal_adapter_core.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libydhal_devices.so"
+  ],
+  "libyddal_common_resourcemanager.so": [
+   "libyddal_base_nmt.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so"
+  ],
+  "libyddal_business_core.so": [
+   "libyddal_business.so"
+  ],
+  "libydhal_comm.so": [
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_videoplayer.so",
+   "libydhal_devices.so"
+  ],
+  "libyddal_common_soundrecord.so": [
+   "libyddal_business.so",
+   "libyddal_business_core.so"
+  ],
+  "libyddal_common_soundplayer.so": [
+   "libyddal_business.so",
+   "libyddal_business_core.so"
+  ],
+  "libyddal_adapter.so": [
+   "libyddal_business.so"
+  ],
+  "libyddal_common_videoplayer.so": [
+   "libyddal_business.so",
+   "libyddal_business_core.so"
+  ],
+  "libyddal_base_nmt.so": [
+   "libyddal_business.so",
+   "libyddal_business_core.so"
+  ],
+  "libyddal_base_dict.so": [
+   "libyddal_business.so",
+   "libyddal_business_core.so"
+  ]
+ },
+ "external_consumers": {
+  "libyddal_business.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_business_core.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_base_nmt.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_base_dict.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_common_soundrecord.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_common_soundplayer.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_common_videoplayer.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_common_resourcemanager.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libydhal_comm.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "usr/bin/CaptureFrame",
+   "usr/bin/hal-battery",
+   "usr/bin/hal-camera",
+   "usr/bin/hal-ccamera",
+   "usr/bin/hal-gsensor",
+   "usr/bin/hal-motor",
+   "usr/bin/hal-screen",
+   "usr/bin/ota_download",
+   "usr/bin/ota_mgr",
+   "usr/lib/libydhal_devices.so"
+  ],
+  "libyddal_adapter.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_adapter_core.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libydhal_base.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "etc/miniapp/messageknife/libgetdevicename.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "usr/bin/CaptureFrame",
+   "usr/bin/bt-manager",
+   "usr/bin/hal-base",
+   "usr/bin/hal-bt",
+   "usr/bin/hal-ccamera",
+   "usr/bin/hal-gsensor",
+   "usr/bin/hal-key",
+   "usr/bin/hal-lte",
+   "usr/bin/hal-pedestal",
+   "usr/bin/hal-press",
+   "usr/bin/hal-quectel",
+   "usr/bin/hal-rtc",
+   "usr/bin/hal-wifi",
+   "usr/bin/input_subsytem_monitor",
+   "usr/bin/ota_download",
+   "usr/bin/ota_mgr",
+   "usr/bin/safepowerdown",
+   "usr/bin/sender_tester",
+   "usr/bin/sys_config",
+   "usr/bin/sysconfig-manager",
+   "usr/bin/ueventmon",
+   "usr/bin/update_engine",
+   "usr/bin/wifi-manager",
+   "usr/lib/libydhal_devices.so",
+   "usr/lib/libydubus_sender.so"
+  ],
+  "libyddal_base.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_db.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_base_core.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_base_controls.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_base_ipc.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so"
+  ],
+  "libyddal_base_log.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "usr/bin/miniapp",
+   "usr/lib/libJQuickBase.so",
+   "usr/lib/libfalcon.so",
+   "usr/lib/libjsapi_proxy.so",
+   "usr/lib/libquickjs.so"
+  ],
+  "libydhal_logging.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "etc/miniapp/messageknife/libgetdevicename.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "usr/bin/bt-manager",
+   "usr/bin/hal-log",
+   "usr/bin/input_subsytem_monitor",
+   "usr/bin/miniapp",
+   "usr/bin/ueventmon",
+   "usr/bin/wifi-manager",
+   "usr/lib/libJQuickBase.so",
+   "usr/lib/libfalcon.so",
+   "usr/lib/libjsapi_proxy.so",
+   "usr/lib/libquickjs.so"
+  ],
+  "libydhal_ota.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "usr/bin/ota_download",
+   "usr/bin/ota_hal_test",
+   "usr/bin/ota_mgr"
+  ],
+  "libydhal_devices.so": [
+   "etc/miniapp/jsapis/libjsapi_export_core.so",
+   "etc/miniapp/messageknife/libgetdevicename.so",
+   "oem/YoudaoDictPen/output/ResourceManager",
+   "oem/YoudaoDictPen/output/SoundPlayer",
+   "oem/YoudaoDictPen/output/SoundRecord",
+   "oem/secondary/etc/miniapp/jsapis/libjsapi_export.so",
+   "usr/bin/CaptureFrame",
+   "usr/bin/hal-audio",
+   "usr/bin/hal-battery",
+   "usr/bin/hal-bt",
+   "usr/bin/hal-camera",
+   "usr/bin/hal-ccamera",
+   "usr/bin/hal-gsensor",
+   "usr/bin/hal-key",
+   "usr/bin/hal-led",
+   "usr/bin/hal-lte",
+   "usr/bin/hal-motor",
+   "usr/bin/hal-pedestal",
+   "usr/bin/hal-quectel",
+   "usr/bin/hal-rtc",
+   "usr/bin/hal-screen",
+   "usr/bin/hal-storage",
+   "usr/bin/hal-wifi",
+   "usr/bin/input_subsytem_monitor",
+   "usr/bin/miniapp",
+   "usr/bin/ota_download",
+   "usr/bin/ota_mgr",
+   "usr/lib/libfalcon.so"
+  ]
+ }
+}

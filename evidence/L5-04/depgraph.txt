@@ -1,0 +1,21 @@
+NODES 17 EDGES 36
+DANGLING atom refs: [('app.js.bin', './')]
+BilingualPage                             4 -> SoundButton-c6d22f70, StringUtils-3f82d8ee, index-bbbd62dd, soundPlayerManager-80713fba
+ChKoDetailPage                            4 -> DictFrom-fc7cef5f, divide_line_coco-9137aef1, index-bbbd62dd, soundPlayerManager-80713fba
+DictFrom-fc7cef5f                         0 -> -
+KoChDetailPage                            4 -> DictFrom-fc7cef5f, divide_line_coco-9137aef1, index-bbbd62dd, soundPlayerManager-80713fba
+NetworkPage                               1 -> index-bbbd62dd
+PolyPhonePage                             4 -> SoundButton-c6d22f70, index-bbbd62dd, logManager-2eb961c4, soundPlayerManager-80713fba
+ResultDetail-395a2e9b                     5 -> SoundButton-c6d22f70, StringUtils-3f82d8ee, index-bbbd62dd, logManager-2eb961c4, soundPlayerManager-80713fba
+ResultDetail                              6 -> ResultDetail-395a2e9b, SoundButton-c6d22f70, StringUtils-3f82d8ee, index-bbbd62dd, logManager-2eb961c4, soundPlayerManager-80713fba
+SoundButton-c6d22f70                      1 -> index-bbbd62dd
+StringUtils-3f82d8ee                      0 -> -
+app                                       0 -> -
+divide_line_coco-9137aef1                 0 -> -
+index-bbbd62dd                            0 -> -
+index                                     7 -> ResultDetail-395a2e9b, SoundButton-c6d22f70, StringUtils-3f82d8ee, divide_line_coco-9137aef1, index-bbbd62dd, logManager-2eb961c4, soundPlayerManager-80713fba
+logManager-2eb961c4                       0 -> -
+page                                      0 -> -
+soundPlayerManager-80713fba               0 -> -
+ROOTS ['BilingualPage.js.bin', 'ChKoDetailPage.js.bin', 'KoChDetailPage.js.bin', 'NetworkPage.js.bin', 'PolyPhonePage.js.bin', 'ResultDetail.js.bin', 'app.js.bin', 'index.js.bin', 'page.js.bin']
+TOP_INDEG [('index-bbbd62dd', 9), ('soundPlayerManager-80713fba', 7), ('SoundButton-c6d22f70', 5), ('StringUtils-3f82d8ee', 4), ('logManager-2eb961c4', 4), ('divide_line_coco-9137aef1', 3), ('DictFrom-fc7cef5f', 2), ('ResultDetail-395a2e9b', 2)]

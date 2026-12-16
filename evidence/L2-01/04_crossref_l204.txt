@@ -1,0 +1,31 @@
+### L2-01 x L2-04 CROSSREF: where each /etc/init.d entry's full text lives
+evidence/L2-04/03_initd.txt sha256=7750b0a762ef2bca016d05c442884205382d5f5a395c908ef50d31c225360808 id=E-7750b0a762ef lines=1383
+
+name                           L2-01 own full text          L2-04 03_initd.txt lines (id E-7750b0a762ef)
+.usb_config                    03 (other12)                 -
+S01DisableDebugUart            03 (other12)                 -
+S01systeminit                  L2-04 only                   124-820
+S10async_commit.sh             03 (other12)                 -
+S20blocklink                   03 (other12)                 -
+S20urandom                     03 (other12)                 -
+S21mountall.sh                 03 (other12)                 -
+S22-app-launcher               L2-04 only                   821-839
+S22syslogd                     L2-04 only                   931-990
+S23klogd                       L2-04 only                   991-1047
+S23sysctl                      03 (other12)                 -
+S40load_modules                03 (other12)                 -
+S41dhcpcd                      L2-04 only                   1048-1082
+S49ntp                         L2-04 only                   1083-1125
+S50launcher                    L2-04 only                   840-930
+S80dnsmasq                     L2-04 only                   1126-1152
+S99-auto-reboot                03 (other12)                 -
+S99_run_test_scripts           03 (other12)                 -
+S99collect_panic               03 (other12)                 -
+S99crond                       L2-04 only                   1153-1178
+S99input-event-daemon          L2-04 only                   1179-1311
+ninfod.sh                      03 (other12)                 -
+rcK                            02 (inittab/rcS/rcK/profile) 95-123
+rcS                            02 (inittab/rcS/rcK/profile) 65-94
+
+inittab: L2-04 03_initd.txt lines 28-64 (### INITTAB .. before rcS) ; own copy in 02.
+evidence/L2-04/04_runscripts.txt sha256=f0a5e94bb53d06dad23bec48763a38a7a8f39eb1fb24dda01f98cc647fecfa7c id=E-f0a5e94bb53d

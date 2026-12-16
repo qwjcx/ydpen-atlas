@@ -1,0 +1,43 @@
+﻿-rwxr-xr-x 1 root root 266192 Apr 22  2026 usr/lib/libydhal_devices.so
+-rwxr-xr-x 1 root root  14288 Apr 22  2026 usr/lib/libydubus_sender.so
+=== libydhal_devices battery/rtc strings ===
+battery
+Can't set wakealarm due to Y2038 in 32-bit platforms.
+cat /sys/class/power_supply/battery/capacity
+cat /sys/class/rtc/rtc0/last_alarm
+cat /sys/class/rtc/rtc0/wakealarm
+cat /sys/class/rtc/rtc0/wakealarm >> /userdata/applog/rtc_wake.log
+cat /userdata/cfg/.alarm >> /userdata/applog/rtc_wake.log
+devmem 0xff300048 >> /userdata/applog/rtc_wake.log
+echo 0 > /sys/class/rtc/rtc0/wakealarm
+echo [E] wakeup $(date) >> /userdata/applog/rtc_wake.log
+echo [S] $(date) >> /userdata/applog/rtc_wake.log
+echo sleep=0 >> /userdata/applog/rtc_wake.log
+echo sleep=1 >> /userdata/applog/rtc_wake.log
+echo '' >> /userdata/applog/rtc_wake.log
+malloc battery_module failed.
+mallo rtc_module failed.
+rtc wakeup interr set: %s
+rtc wakeup set: %s
+/sys/class/power_supply/battery/capacity
+/sys/class/power_supply/battery/status
+/sys/class/power_supply/battery/voltage_now
+/sys/class/rtc/rtc0/wakealarm
+	@/sys/devices/platform/gpio-keys/charge_base_key
+vendor_storage -r VENDOR_UBOOT_CHARGE_ALARM_ID -t string
+VENDOR_UBOOT_CHARGE_ALARM_ID: UBOOT_SUPPORT_ALARM
+wakealarm: %s wa: %d
+ya_hal_rtc_set_wakealarm
+yd_alarm.rtc.status
+yd_hal_battery_module_destory
+yd_hal_battery_module_new
+yd_hal_get_battery_info
+yd_hal_rtc_clear_wakealarm
+yd_hal_rtc_get_avatime_wakealarm
+yd_hal_rtc_get_uboot_support
+yd_hal_rtc_get_wakealarm
+yd_hal_rtc_module_destroy
+yd_hal_rtc_module_new
+yd_hal_rtc_request_sleep
+yd_hal_rtc_request_wakeup
+yd_hal_rtc_set_start_sleep

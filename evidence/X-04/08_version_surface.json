@@ -1,0 +1,68 @@
+{
+ "Version": {
+  "path": "Version",
+  "bytes": 78,
+  "sha256": "72d22dd02d92ec951f59a89a55fe3171ca804ee4f71232ba249c1dcd04e944d2",
+  "fields": {
+   "Firmware": "",
+   "DictPen_APP": "",
+   "Build_Time": "Wed Apr 22 16:45:06 CST 2026",
+   "Version": "4.8.7"
+  }
+ },
+ "etc_os_release": {
+  "path": "etc/os-release",
+  "bytes": 308,
+  "sha256": "58b223afd9bd37446b19ebf41270c3021ba2e92ec2b303a5b8d041739a238676",
+  "fields": {
+   "NAME": "Buildroot",
+   "VERSION": "-gab3d153740",
+   "ID": "buildroot",
+   "VERSION_ID": "2021.11",
+   "PRETTY_NAME": "Buildroot 2021.11",
+   "BUILD_INFO": "root@jenkins-2 Wed Apr 22 16:45:00 CST 2026 - <build-root>/workspace/RK3562-SDK/buildroot/configs/rockchip_rk3562_orange_defconfig",
+   "KERNEL": "5.10 - rk3562_linux_orange_defconfig"
+  }
+ },
+ "etc_issue": {
+  "bytes": 28,
+  "sha256": "cc0380d4e56f9d1440d057ad2de1b1c4ecca29b8cbb2c338086f64670098ab22",
+  "text": "Welcome to RK3562 Buildroot"
+ },
+ "local_packages": {
+  "etc/miniapp/resources/local_packages.json": {
+   "bytes": 567,
+   "sha256": "3f92fd415e5ae1e109ce8e37169eab408a9d6c0f5727d84ec929b4e7d14ad8c2",
+   "version": "4.8.7",
+   "package_count": 2
+  },
+  "oem/secondary/etc/miniapp/resources/local_packages.json": {
+   "bytes": 8594,
+   "sha256": "df95109dd22dde5a9562c7d25d82c4e9805159302801256f777b992ede7987c0",
+   "version": "4.8.7",
+   "package_count": 33
+  }
+ },
+ "amr_presets": {
+  "count": 39,
+  "version": {
+   "2.8.10": 39
+  },
+  "meta_otaVersion": {
+   "4.8.6": 39
+  },
+  "quickjs_version": {
+   "20200705": 39
+  },
+  "zip_max_mtime_date": {
+   "2026-04-22": 39
+  }
+ },
+ "root_level_files": [
+  ".gitkeep",
+  "Version",
+  "busybox.fragment",
+  "linuxrc",
+  "manifest.xml"
+ ]
+}

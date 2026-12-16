@@ -1,0 +1,115 @@
+{
+  "bucket": "L6-08",
+  "title": "L6-08 configs与推理调用链",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读采集；不含模型权重、固件、凭据原值、设备 SN、本机/服务器主机地址与构建绝对路径；.bin 仅前 192 B hex；speechasr/poemrecite 凭据值已 [REDACTED]。Tier 0 原始物不入本仓库。",
+  "capture_method": "read-only ssh (server rootfs_x cat/sha256sum/python3) + pen stdin sh (/proc, /proc/sysvipc/shm, /dev/shm) + 交叉引用 L0-01/L3-03/L3-04/L4-07/L6-01..07",
+  "items": [
+    {
+      "id": "E-10f90105bd55",
+      "sha256": "10f90105bd55332c971346887fe9c24312c8d98f837adb219f7b463153b2326a",
+      "size_bytes": 5632,
+      "path": "evidence/L6-08/01_config_inventory.tsv",
+      "description": "26 个配置/数据入口：路径、字节、sha256、引用者（ELF/进程字符串）、要点",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-aaad066e5266",
+      "sha256": "aaad066e5266d4f192c7fe7dbc425a1e7dc41c5c9e4c5bd20b3cddd76bfcf2be",
+      "size_bytes": 35196,
+      "path": "evidence/L6-08/02_config_contents.txt",
+      "description": "配置原文摘录：sha256 表、miniapp cfg/local_packages、4 份 zlog、yd_dbus_session、poemrecite/speechasr（凭据 [REDACTED]）、rk3562.cfg、两份 model.cfg、3 份 .bin 前 192 B hex、asr/tts/vhuman conf.json 全文",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-de70cfbfba31",
+      "sha256": "de70cfbfba317afa64530c57ce455282f021566afaa36bcc7a224fb7975b81dd",
+      "size_bytes": 8078,
+      "path": "evidence/L6-08/03_elf_config_refs.txt",
+      "description": "670 个 ELF 扫描：36 个配置/模型/rknn 串的命中文件表 + 17 个关键 ELF 的 DT_NEEDED 过滤结果",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-1264180701ac",
+      "sha256": "1264180701ac1c790150c47e7323e05d9eb738f1cc7a8f386c4029885c9d9699",
+      "size_bytes": 3976,
+      "path": "evidence/L6-08/04_elf_config_strings.txt",
+      "description": "配置相关可打印串上下文（精确路径、构建源码路径已 [build-source-path-redacted]）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-946f98f79e91",
+      "sha256": "946f98f79e919b918883ea2a34e0398aab7498a565f1fd30531030b38dea1e0e",
+      "size_bytes": 5132,
+      "path": "evidence/L6-08/05_pen_process_probe.txt",
+      "description": "笔上只读 /proc 采样：miniapp(260,47 线程)/SoundPlayer(366,10 线程)/SoundRecord(798,14 线程) 的线程名、映射引擎库、rknn 路径、SysV shm 7 段、/dev/shm 14 sem",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-8a2409ecb895",
+      "sha256": "8a2409ecb895d9063fbc4e8f8ddda8d581fdce89b3a2f26fa3cef2c9ebb3a442",
+      "size_bytes": 7558,
+      "path": "evidence/L6-08/06_model_config_summary.json",
+      "description": "跨模型结构化汇总：7 引擎的 conf、加载者字符串、上游链、进程、rknn 依赖、线程/模型摘要 + NPU 运行时",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-020ae7a3731a",
+      "sha256": "020ae7a3731a1bfe56e858259b019bff18f6e11657649d3f53784330268f4cfc",
+      "size_bytes": 3610,
+      "path": "evidence/L6-08/README.md",
+      "description": "证据包说明、口径、复现入口",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-cc5b194652ca",
+      "sha256": "cc5b194652ca429c5a9c0dccf983089d38eb5f1d45b643da82ab83382fd2e344",
+      "size_bytes": 16123,
+      "path": "evidence/L6-08/scripts/build_evidence.js",
+      "description": "生成 01/06 与 manifest（__dirname 相对路径）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-459297474edc",
+      "sha256": "459297474edc382b7910dfcc8355e865ef22279fb331586070147b0739afb274",
+      "size_bytes": 3196,
+      "path": "evidence/L6-08/scripts/collect_configs.sh",
+      "description": "服务器只读采集配置原文与 sha256（argv 传 rootfs 根）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-2f67460321a9",
+      "sha256": "2f67460321a95e971c09766579524367faf8b1e15c7b2f448627986c4d473dda",
+      "size_bytes": 1459,
+      "path": "evidence/L6-08/scripts/normalize_evidence.js",
+      "description": "把原始采集输出脱敏/归一为公开证据",
+      "replay": "replay"
+    },
+    {
+      "id": "E-ba6ca019ca05",
+      "sha256": "ba6ca019ca0516d037e52bdd29c70ca4366b166627ce1e11544b93f7ceb1f089",
+      "size_bytes": 2139,
+      "path": "evidence/L6-08/scripts/probe_pen.sh",
+      "description": "笔只读 /proc 采样脚本（stdin sh -s）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-70148f1a782d",
+      "sha256": "70148f1a782db19d91372523acecf532212f6aae0df6f4f8b483b4092b4a382a",
+      "size_bytes": 3406,
+      "path": "evidence/L6-08/scripts/scan_config_refs.py",
+      "description": "服务器只读 ELF 配置串/DT_NEEDED 扫描",
+      "replay": "replay"
+    },
+    {
+      "id": "E-5f98d12b3594",
+      "sha256": "5f98d12b359457d1dd0d569757e2f3e02fb6332dcc0c1af298e2aecb52d59e50",
+      "size_bytes": 1539,
+      "path": "evidence/L6-08/scripts/scan_config_strings.py",
+      "description": "服务器只读 ELF 配置串上下文扫描",
+      "replay": "replay"
+    }
+  ]
+}

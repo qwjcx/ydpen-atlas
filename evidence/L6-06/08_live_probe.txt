@@ -1,0 +1,37 @@
+L6-06 · 笔上只读探针输出（recorded）
+采集方式：只读 ssh（root）执行本地脚本 stdin；未写入/修改笔上任何文件。
+
+一、/oem/YoudaoDictPen/output/vhuman 目录
+ls -lR：7 个常规文件 + cnnblock/ 目录；字节与服务器快照 7/7 相同：
+conf.json 2294；frames_weight_h256_w256.npz 14785482；model-weight-hash.npz 30729233；
+vhuman_96x96_fp16.rknn 24769639；scaling_frequency.sh.tmp 9286；
+cnnblock/model.model 2370568；cnnblock/model.param 401。
+
+二、md5 交叉（笔上 vs 服务器解包树）
+conf.json 3ca1f9b02fa8ddce9b17effe18f7fe2b = 服务器 3ca1f9b02fa8ddce9b17effe18f7fe2b
+frames_weight_h256_w256.npz fea652de0fe413bed2c0cb4f4336bfab = 服务器 fea652de0fe413bed2c0cb4f4336bfab
+model-weight-hash.npz e9302fb4f3ba7b126a3bc488926b47bf = 服务器 e9302fb4f3ba7b126a3bc488926b47bf
+vhuman_96x96_fp16.rknn a9455fd949272138e3fcfb1fa32558ed = 服务器 a9455fd949272138e3fcfb1fa32558ed
+cnnblock/model.model 52a4f2f9e1ef81287024803a00beccbe = 服务器 52a4f2f9e1ef81287024803a00beccbe
+cnnblock/model.param 7dded648b39066a0c2d79c9bdf66deb4 = 服务器 7dded648b39066a0c2d79c9bdf66deb4
+（6/6 已测文件全等；scaling_frequency.sh.tmp 未取 md5。）
+
+三、运行态映射（只读 /proc）
+- /proc/260/exe -> /usr/bin/miniapp；/proc/260/comm = miniapp。
+- /proc/260/maps 中 libvhumanoffline.so 的 4 段：
+  7f48ee0000-7f49f3d000 r-xp 00000000 ... /oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+  7f49f3d000-7f49f4d000 ---p 0105d000 ... /oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+  7f49f4d000-7f49f86000 r--p 0105d000 ... /oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+  7f49f86000-7f49f95000 rw-p 01096000 ... /oem/YoudaoDictPen/output/libs/libvhumanoffline.so
+- 结论：探针时刻 miniapp 进程已映射 libvhumanoffline.so（r-xp/r--p/rw-p + guard 段）；仅证明已加载，不证明已调用模型推理。
+
+四、模型位置与资源目录
+- /userdisk/uresource 顶层仅 localdict、localsound 两个目录；find /userdisk（≤6 层）匹配 *vhuman* 0 条；无 wav2lip/frames_weight 同名文件。
+- /tmp 下无 vhuman 相关文件（/tmp/vhuman_tmp_pcm_file.pcm 当前不存在）。
+
+五、日志关键字（不取用户内容）
+- /userdata/applog 现有 11 个 .log 文件（Capframe_*/DictPen_*/ResourceManager/SoundPlayer/SoundRecord/UserAction/YD_PEN_APP/input_subsytem_monitor/ota/ueventmon/wpa 及轮转档）中，grep -c -i vhuman 全部为 0。
+- 说明：当前日志集合未见 vhuman 字样；日志有轮转，不能据此判定从未加载/调用。
+
+六、边界
+未触发任何 vhuman JS API、未发起音频/视频/RTMP 通信、未执行模型推理；仅只读列目录、md5sum、读取 /proc/<pid>/maps 与日志关键字计数。

@@ -1,0 +1,109 @@
+# 05 内核命令行（meta/cmdline.txt）与 dmesg 启动段摘录
+
+## meta/cmdline.txt（原样，长度 182）
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+## 拆解（空格分隔）
+  earlycon=uart8250,mmio32,0xff210000
+  console=ttyFIQ0
+  ro
+  rootwait
+  loglevel=8
+  driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm
+  androidboot.slot_suffix=_a
+  root=/dev/mmcblk0p9
+
+## dmesg 统计
+  lines=3574 first_ts=0.148659 last_ts=1688.898894
+
+## dmesg 启动段（ts<=0.30 的行，以及任一时刻命中里程碑关键词的行；敏感模式已屏蔽）
+[    0.148659] Booting Linux on physical CPU 0x0000000000 [0x410fd034]
+[    0.148667] Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2
+[    0.153763] Machine model: Rockchip RK3562 ORANGE LP4 V10 Board
+[    0.153789] earlycon: uart8250 at MMIO32 0x00000000ff210000 (options '')
+[    0.157950] printk: bootconsole [uart8250] enabled
+[    0.158459] [Firmware Bug]: Kernel image misaligned at boot, please fix your bootloader!
+[    0.160129] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@00000000': base 0x0000000000000000, size 0 MiB
+[    0.161943] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-cubic-lut@00000000': base 0x0000000000000000, size 0 MiB
+[    0.163154] Reserved memory: created CMA memory pool at 0x0000000009000000, size 112 MiB
+[    0.163900] OF: reserved mem: initialized node isp@9000000, compatible id shared-dma-pool
+[    0.187900] Zone ranges:
+[    0.188145]   DMA32    [mem 0x0000000000000000-0x000000003fffffff]
+[    0.188717]   Normal   empty
+[    0.188984] Movable zone start for each node
+[    0.189379] Early memory node ranges
+[    0.189710]   node   0: [mem 0x0000000000000000-0x000000000010ffff]
+[    0.190290]   node   0: [mem 0x0000000000110000-0x000000003fffffff]
+[    0.190870] Initmem setup node 0 [mem 0x0000000000000000-0x000000003fffffff]
+[    0.191520] On node 0 totalpages: 262144
+[    0.191882]   DMA32 zone: 4096 pages used for memmap
+[    0.192340]   DMA32 zone: 0 pages reserved
+[    0.192722]   DMA32 zone: 262144 pages, LIFO batch:63
+[    0.198832] cma: Reserved 16 MiB at 0x000000003dc00000
+[    0.199389] psci: probing for conduit method from DT.
+[    0.199862] psci: PSCIv1.1 detected in firmware.
+[    0.200286] psci: Using standard PSCI v0.2 function IDs
+[    0.200771] psci: MIGRATE_INFO_TYPE not supported.
+[    0.201213] psci: SMC Calling Convention v1.2
+[    0.201824] percpu: Embedded 21 pages/cpu s46040 r8192 d31784 u86016
+[    0.202429] pcpu-alloc: s46040 r8192 d31784 u86016 alloc=21*4096
+[    0.202985] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.203474] Detected VIPT I-cache on CPU0
+[    0.203879] CPU features: detected: ARM erratum 845719
+[    0.204413] Built 1 zonelists, mobility grouping on.  Total pages: 258048
+[    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+[    0.207191] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.208031] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.208730] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.227279] Memory: 884064K/1048576K available (5374K kernel code, 1748K rwdata, 1864K rodata, 1152K init, 420K bss, 33440K reserved, 131072K cma-reserved)
+[    0.228698] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.229468] rcu: Hierarchical RCU implementation.
+[    0.229910] rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+[    0.230629] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.232256] GIC: Using split EOI/Deactivate mode
+[    0.266420] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    0.266994] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.267993] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.269276] Console: colour dummy device 80x25
+[    0.269732] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=80000)
+[    0.270680] pid_max: default: 4096 minimum: 301
+[    0.271195] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.271882] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.273515] rcu: Hierarchical SRCU implementation.
+[    0.274440] smp: Bringing up secondary CPUs ...
+[    0.275218] Detected VIPT I-cache on CPU1
+[    0.275267] CPU1: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.275648] Detected VIPT I-cache on CPU2
+[    0.275680] CPU2: Booted secondary processor 0x0000000002 [0x410fd034]
+[    0.276043] Detected VIPT I-cache on CPU3
+[    0.276073] CPU3: Booted secondary processor 0x0000000003 [0x410fd034]
+[    0.276126] smp: Brought up 1 node, 4 CPUs
+[    0.279433] SMP: Total of 4 processors activated.
+[    0.279875] CPU features: detected: 32-bit EL0 Support
+[    0.280349] CPU features: detected: CRC32 instructions
+[    0.280863] CPU: All CPU(s) started at EL2
+[    0.281255] alternatives: patching kernel code
+[    0.282140] devtmpfs: initialized
+[    0.290603] Registered cp15_barrier emulation handler
+[    0.291081] Registered setend emulation handler
+[    0.291643] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370867519511994 ns
+[    0.292555] futex hash table entries: 16 (order: -2, 1024 bytes, linear)
+[    0.297738] pinctrl core: initialized pinctrl subsystem
+[    0.299025] NET: Registered protocol family 16
+[    0.585979] mmcblk0: mmc0:0001 SCA32G 29.1 GiB 
+[    0.590002]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12
+[    0.770671] erofs: (device mmcblk0p9): mounted with root inode @ nid 36.
+[    0.770703] VFS: Mounted root (erofs filesystem) readonly on device 179:9.
+[    0.784806] Run /sbin/init as init process
+[    0.862871] EXT4-fs (mmcblk0p11): mounted filesystem with ordered data mode. Opts: (null)
+[    3.363835] EXT4-fs (mmcblk0p12): mounted filesystem with ordered data mode. Opts: (null)
+  count[optee] in dmesg = 0
+  count[OP-TEE] in dmesg = 0
+  count[BL31] in dmesg = 0
+  count[initramfs] in dmesg = 0
+  count[initrd] in dmesg = 0
+
+## meta/uname.txt（主机名段已屏蔽）
+  Linux YoudaoDictionaryPen-<id> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+## meta/version.txt
+  Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026

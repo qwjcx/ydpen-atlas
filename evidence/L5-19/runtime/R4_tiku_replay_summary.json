@@ -1,0 +1,13 @@
+{
+ "what": "题库（搜题）链路回放摘要（旧调查实测）",
+ "flow": [
+  "hitTiku.showTiku 由 false 改 true",
+  "客户端自行调用 search/tiku(assistantMessageId) → QK-题号",
+  "get/hit/tiku(qid + assistantMessageId) → questionRender / answ",
+  "渲染「参考搜题结果」"
+ ],
+ "measured": "实测点开 3 条",
+ "probe_files": {
+  "tiku_call_resp.bin": "{\"code\":421,\"msg\":\"不存在\"}（早期负样本）"
+ }
+}

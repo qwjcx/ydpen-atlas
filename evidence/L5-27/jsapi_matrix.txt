@@ -1,0 +1,95 @@
+L5-27 单词本 — JS 侧 JSAPI / native 方法名出现矩阵（atom 精确匹配，词法下界，非运行调用）
+
+$falcon (34): ApolloPage-42d99b83.js.bin, BackToolButton-ce988960.js.bin, BasePage-f5d1eb86.js.bin, BaseToolIcon-67a19915.js.bin, Button-b0bf1778.js.bin, DataLoadingComponent-03cddddf.js.bin, Dialog-98417fcf.js.bin, DialogCloseToolButton-07b6f4d9.js.bin, LoadingIcon-f3c58859.js.bin, NetworkFailed-2161b68f.js.bin, SettingTwoToolButton-42b26989.js.bin, Switch-25374e8e.js.bin, TabButtonsView-0824a10f.js.bin, TabButtonsView-dd7e10a2.js.bin, WordBookCard-75520a51.js.bin, WordBookModeSwitchButton-b4a6c6f8.js.bin, WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, WordItem-d5d9d56a.js.bin, Y03Page-fa64fcc8.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, app.js.bin, dataloading-0bf4e1af.js.bin, index-478ec414.js.bin, index.js.bin, pdfPreview.js.bin, services/wordbook.js.bin, simulator.js.bin, userCenterManager-529a8dce.js.bin, wordItem-1596dc4a.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+$service_proxy (3): lookupServiceManager-112dc69e.js.bin, services/wordbook.js.bin, userCenterManager-529a8dce.js.bin
+$nextTick (6): apolloIndex-351c02cd.js.bin, app.js.bin, index-478ec414.js.bin, index.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+$refs (12): ApolloPage-42d99b83.js.bin, WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, Y03Page-fa64fcc8.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, index.js.bin, wordItem-1596dc4a.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+sendCommand (2): lookupServiceManager-112dc69e.js.bin, userCenterManager-529a8dce.js.bin
+sendMessage (1): services/wordbook.js.bin
+Service (1): services/wordbook.js.bin
+Wordbook (1): wordbookManager-ce913ce5.js.bin
+getWordbookManager (11): WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, pdfPreview.js.bin, services/wordbook.js.bin, wordbookManager-ce913ce5.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+themes (37): ApolloPage-42d99b83.js.bin, BackToolButton-ce988960.js.bin, BasePage-f5d1eb86.js.bin, BaseToolIcon-67a19915.js.bin, Button-b0bf1778.js.bin, DataLoadingComponent-03cddddf.js.bin, Dialog-98417fcf.js.bin, DialogCloseToolButton-07b6f4d9.js.bin, LoadingIcon-f3c58859.js.bin, NetworkFailed-2161b68f.js.bin, NetworkFailed-3cf5f0d0.js.bin, SettingTwoToolButton-42b26989.js.bin, SettingTwoToolButton-4350b90f.js.bin, Switch-25374e8e.js.bin, TabButtonsView-0824a10f.js.bin, TabButtonsView-dd7e10a2.js.bin, VerticalScroller-b12bc6f4.js.bin, WordBookCard-75520a51.js.bin, WordBookCard-b3fe179a.js.bin, WordBookModeSwitchButton-a416943a.js.bin, WordBookModeSwitchButton-b4a6c6f8.js.bin, WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, WordItem-d5d9d56a.js.bin, Y03Page-fa64fcc8.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, app.js.bin, dataloading-0bf4e1af.js.bin, index-478ec414.js.bin, page.js.bin, pdfPreview.js.bin, share.js.bin, wordItem-1596dc4a.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+navTo (7): aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, pdfPreview.js.bin, userCenterManager-529a8dce.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+setRootComponent (2): index.js.bin, simulator.js.bin
+loadRootPage (1): index.js.bin
+
+== native JSWordBookProxy 方法名在本 app JS atom 中出现的（30/46） ==
+addToWordBook (1): services/wordbook.js.bin
+autoPronounce (3): index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+batchDeleteFromWordBook (1): apolloIndex-351c02cd.js.bin
+canAutoPlay (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+checkNeedDataMirgration (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+containsItem (1): services/wordbook.js.bin
+dataMigration (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+deleteFromWordBook (1): services/wordbook.js.bin
+downloadPdf (1): pdfPreview.js.bin
+getSyncTime (8): WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+handleLoginStatusChanged (5): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, services/wordbook.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+loadItems (1): services/wordbook.js.bin
+loadMore (6): VerticalScroller-b12bc6f4.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, lookupServiceManager-112dc69e.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+log (17): ApolloPage-42d99b83.js.bin, WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, Y03Page-fa64fcc8.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, app.js.bin, index-3244a59e.js.bin, index-478ec414.js.bin, lookupServiceManager-112dc69e.js.bin, services/wordbook.js.bin, simulator.js.bin, userCenterManager-529a8dce.js.bin, wordItem-1596dc4a.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+modifyWordBookTag (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+onAddWordFinish (1): services/wordbook.js.bin
+onCheckWordFinish (1): services/wordbook.js.bin
+onDeleteWordFinish (1): services/wordbook.js.bin
+onLoadIncItemsFinished (1): services/wordbook.js.bin
+onLoadItemsFinished (1): services/wordbook.js.bin
+onSyncState (4): WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, aplloSetting.js.bin
+reload (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+requestPdf (1): pdfPreview.js.bin
+setCanAutoPlay (3): index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+startSync (8): WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+startSyncQueryLoop (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+stopSyncQueryLoop (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+switchLang (8): WordBookSettingDialog-599dec27.js.bin, WordBookSettingDialog-5f75c335.js.bin, WordBookSettingDialog-f421f4bb.js.bin, aplloSetting.js.bin, apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+switchType (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+wordCount (4): apolloIndex-351c02cd.js.bin, index-478ec414.js.bin, y03Index-bdaa06c4.js.bin, y06Index-5314e868.js.bin
+
+== .so 全部 46 个方法 ==
+OnGCCollect
+addToWordBook
+autoPronounce
+batchDeleteFromWordBook
+canAutoPlay
+checkNeedDataMirgration
+containsItem
+dataMigration
+deleteFromWordBook
+downloadPdf
+exportWordCard
+getSyncTime
+handleLoginStatusChanged
+increaseScanWordCount
+initObserver
+loadItems
+loadMore
+log
+modifyWordBookTag
+onAddWordFinish
+onBatchDeleteWordFinish
+onCheckWordFinish
+onDataMigrationFinished
+onDeleteWordFinish
+onDownloadPdfFinished
+onDownloadPdfProcess
+onGetWordCountFinish
+onLoadIncItemsFinished
+onLoadItemsFinished
+onLoadWordFinish
+onReloadFinish
+onRequestPdfFinished
+onSyncFinished
+onSyncState
+onWordCardSoundFinished
+queryWordCountInDatabase
+reload
+requestPdf
+setCanAutoPlay
+startSync
+startSyncQueryLoop
+stopSyncQueryLoop
+switchLang
+switchType
+wipeData
+wordCount

@@ -1,0 +1,3134 @@
+==== hal-audio hits=1
+  snd_pcm_dump
+==== libFLAC++.so.6.3.0 hits=218
+  FLAC__metadata_object_delete
+  FLAC__metadata_object_cuesheet_track_delete
+  FLAC__metadata_chain_delete
+  FLAC__metadata_iterator_delete
+  FLAC__metadata_object_clone
+  _ZN4FLAC8Metadata9PrototypeC2ERK20FLAC__StreamMetadata
+  _ZN4FLAC8Metadata9PrototypeC1ERK20FLAC__StreamMetadata
+  _ZN4FLAC8Metadata9PrototypeC2EPK20FLAC__StreamMetadata
+  _ZN4FLAC8Metadata9PrototypeC1EPK20FLAC__StreamMetadata
+  _ZN4FLAC8Metadata9PrototypeC2EP20FLAC__StreamMetadatab
+  _ZN4FLAC8Metadata9PrototypeC1EP20FLAC__StreamMetadatab
+  _ZN4FLAC8Metadata9PrototypeaSERK20FLAC__StreamMetadata
+  _ZN4FLAC8Metadata9PrototypeaSEPK20FLAC__StreamMetadata
+  _ZN4FLAC8Metadata9Prototype13assign_objectEP20FLAC__StreamMetadatab
+  FLAC__metadata_object_new
+  FLAC__metadata_object_application_set_data
+  FLAC__metadata_object_seektable_resize_points
+  _ZN4FLAC8Metadata9SeekTable9set_pointEjRK30FLAC__StreamMetadata_SeekPoint
+  FLAC__metadata_object_seektable_set_point
+  _ZN4FLAC8Metadata9SeekTable12insert_pointEjRK30FLAC__StreamMetadata_SeekPoint
+  FLAC__metadata_object_seektable_insert_point
+  FLAC__metadata_object_seektable_delete_point
+  FLAC__metadata_object_seektable_is_legal
+  FLAC__metadata_object_seektable_template_append_placeholders
+  FLAC__metadata_object_seektable_template_append_point
+  FLAC__metadata_object_seektable_template_append_points
+  FLAC__metadata_object_seektable_template_append_spaced_points
+  FLAC__metadata_object_seektable_template_append_spaced_points_by_samples
+  FLAC__metadata_object_seektable_template_sort
+  FLAC__format_vorbiscomment_entry_name_is_legal
+  FLAC__format_vorbiscomment_entry_value_is_legal
+  FLAC__format_vorbiscomment_entry_is_legal
+  FLAC__metadata_object_vorbiscomment_set_vendor_string
+  FLAC__metadata_object_vorbiscomment_resize_comments
+  FLAC__metadata_object_vorbiscomment_set_comment
+  FLAC__metadata_object_vorbiscomment_insert_comment
+  FLAC__metadata_object_vorbiscomment_append_comment
+  FLAC__metadata_object_vorbiscomment_replace_comment
+  FLAC__metadata_object_vorbiscomment_delete_comment
+  FLAC__metadata_object_vorbiscomment_find_entry_from
+  FLAC__metadata_object_vorbiscomment_remove_entry_matching
+  FLAC__metadata_object_vorbiscomment_remove_entries_matching
+  FLAC__metadata_object_cuesheet_track_new
+  _ZN4FLAC8Metadata8CueSheet5TrackC2EPK35FLAC__StreamMetadata_CueSheet_Track
+  FLAC__metadata_object_cuesheet_track_clone
+  _ZN4FLAC8Metadata8CueSheet5TrackC1EPK35FLAC__StreamMetadata_CueSheet_Track
+  _ZN4FLAC8Metadata8CueSheet5Track9set_indexEjRK35FLAC__StreamMetadata_CueSheet_Index
+  _ZN4FLAC8Metadata8CueSheet9set_indexEjjRK35FLAC__StreamMetadata_CueSheet_Index
+  FLAC__metadata_object_cuesheet_track_resize_indices
+  _ZN4FLAC8Metadata8CueSheet12insert_indexEjjRK35FLAC__StreamMetadata_CueSheet_Index
+  FLAC__metadata_object_cuesheet_track_insert_index
+  FLAC__metadata_object_cuesheet_track_insert_blank_index
+  FLAC__metadata_object_cuesheet_track_delete_index
+  FLAC__metadata_object_cuesheet_resize_tracks
+  FLAC__metadata_object_cuesheet_set_track
+  FLAC__metadata_object_cuesheet_insert_track
+  FLAC__metadata_object_cuesheet_insert_blank_track
+  FLAC__metadata_object_cuesheet_delete_track
+  FLAC__metadata_object_cuesheet_is_legal
+  FLAC__metadata_object_cuesheet_calculate_cddb_id
+  _ZN4FLAC8Metadata7Picture8set_typeE33FLAC__StreamMetadata_Picture_Type
+  FLAC__metadata_object_picture_set_mime_type
+  FLAC__metadata_object_picture_set_description
+  FLAC__metadata_object_picture_set_data
+  FLAC__metadata_object_picture_is_legal
+  FLAC__metadata_get_streaminfo
+  FLAC__metadata_get_tags
+  FLAC__metadata_get_cuesheet
+  _ZN4FLAC8Metadata11get_pictureEPKcRPNS0_7PictureE33FLAC__StreamMetadata_Picture_TypeS2_PKhjjjj
+  FLAC__metadata_get_picture
+  _ZN4FLAC8Metadata11get_pictureEPKcRNS0_7PictureE33FLAC__StreamMetadata_Picture_TypeS2_PKhjjjj
+  FLAC__metadata_simple_iterator_new
+  FLAC__metadata_simple_iterator_delete
+  FLAC__metadata_simple_iterator_init
+  FLAC__metadata_simple_iterator_status
+  FLAC__metadata_simple_iterator_is_writable
+  FLAC__metadata_simple_iterator_next
+  FLAC__metadata_simple_iterator_prev
+  FLAC__metadata_simple_iterator_is_last
+  FLAC__metadata_simple_iterator_get_block_offset
+  FLAC__metadata_simple_iterator_get_block_type
+  FLAC__metadata_simple_iterator_get_block_length
+  FLAC__metadata_simple_iterator_get_application_id
+  FLAC__metadata_simple_iterator_get_block
+  FLAC__metadata_simple_iterator_set_block
+  FLAC__metadata_simple_iterator_insert_block_after
+  FLAC__metadata_simple_iterator_delete_block
+  FLAC__metadata_chain_new
+  FLAC__metadata_chain_status
+  FLAC__metadata_chain_read_ogg
+  FLAC__metadata_chain_read
+  _ZN4FLAC8Metadata5Chain4readEPv17FLAC__IOCallbacksb
+  FLAC__metadata_chain_read_ogg_with_callbacks
+  FLAC__metadata_chain_read_with_callbacks
+  FLAC__metadata_chain_check_if_tempfile_needed
+  FLAC__metadata_chain_write
+  _ZN4FLAC8Metadata5Chain5writeEbPv17FLAC__IOCallbacks
+  FLAC__metadata_chain_write_with_callbacks
+  _ZN4FLAC8Metadata5Chain5writeEbPv17FLAC__IOCallbacksS2_S3_
+  FLAC__metadata_chain_write_with_callbacks_and_tempfile
+  FLAC__metadata_chain_merge_padding
+  FLAC__metadata_chain_sort_padding
+  FLAC__metadata_iterator_new
+  FLAC__metadata_iterator_init
+  FLAC__metadata_iterator_next
+  FLAC__metadata_iterator_prev
+  FLAC__metadata_iterator_get_block_type
+  FLAC__metadata_iterator_get_block
+  FLAC__metadata_iterator_set_block
+  FLAC__metadata_iterator_delete_block
+  FLAC__metadata_iterator_insert_block_before
+  FLAC__metadata_iterator_insert_block_after
+  _ZN4FLAC7Decoder6Stream17metadata_callbackEPK20FLAC__StreamMetadata
+  _ZN4FLAC7Decoder6Stream14read_callback_EPK19FLAC__StreamDecoderPhPmPv
+  _ZN4FLAC7Decoder6Stream14seek_callback_EPK19FLAC__StreamDecodermPv
+  _ZN4FLAC7Decoder6Stream14tell_callback_EPK19FLAC__StreamDecoderPmPv
+  _ZN4FLAC7Decoder6Stream16length_callback_EPK19FLAC__StreamDecoderPmPv
+  _ZN4FLAC7Decoder6Stream13eof_callback_EPK19FLAC__StreamDecoderPv
+  _ZN4FLAC7Decoder6Stream15write_callback_EPK19FLAC__StreamDecoderPK11FLAC__FramePKPKiPv
+  _ZN4FLAC7Decoder6Stream18metadata_callback_EPK19FLAC__StreamDecoderPK20FLAC__StreamMetadataPv
+  _ZN4FLAC7Decoder6Stream15error_callback_EPK19FLAC__StreamDecoder30FLAC__StreamDecoderErrorStatusPv
+  FLAC__stream_decoder_finish
+  _ZN4FLAC7Decoder6Stream21set_ogg_serial_numberEl
+  FLAC__stream_decoder_set_ogg_serial_number
+  FLAC__stream_decoder_set_md5_checking
+  _ZN4FLAC7Decoder6Stream20set_metadata_respondE18FLAC__MetadataType
+  FLAC__stream_decoder_set_metadata_respond
+  FLAC__stream_decoder_set_metadata_respond_application
+  FLAC__stream_decoder_set_metadata_respond_all
+  _ZN4FLAC7Decoder6Stream19set_metadata_ignoreE18FLAC__MetadataType
+  FLAC__stream_decoder_set_metadata_ignore
+  FLAC__stream_decoder_set_metadata_ignore_application
+  FLAC__stream_decoder_set_metadata_ignore_all
+  FLAC__stream_decoder_get_md5_checking
+  FLAC__stream_decoder_get_total_samples
+  FLAC__stream_decoder_get_channels
+  FLAC__stream_decoder_get_channel_assignment
+  FLAC__stream_decoder_get_bits_per_sample
+  FLAC__stream_decoder_get_sample_rate
+  FLAC__stream_decoder_get_blocksize
+  FLAC__stream_decoder_get_decode_position
+  FLAC__stream_decoder_init_stream
+  FLAC__stream_decoder_init_ogg_stream
+  FLAC__stream_decoder_flush
+  FLAC__stream_decoder_reset
+  FLAC__stream_decoder_process_single
+  FLAC__stream_decoder_process_until_end_of_metadata
+  FLAC__stream_decoder_process_until_end_of_stream
+  FLAC__stream_decoder_skip_single_frame
+  FLAC__stream_decoder_seek_absolute
+  FLAC__stream_decoder_init_FILE
+  FLAC__stream_decoder_init_file
+  FLAC__stream_decoder_init_ogg_FILE
+  FLAC__stream_decoder_init_ogg_file
+  FLAC__stream_decoder_new
+  FLAC__stream_decoder_delete
+  FLAC__stream_decoder_get_state
+  _ZN4FLAC7Encoder6Stream17metadata_callbackEPK20FLAC__StreamMetadata
+  _ZN4FLAC7Encoder6Stream14read_callback_EPK19FLAC__StreamEncoderPhPmPv
+  _ZN4FLAC7Encoder6Stream15write_callback_EPK19FLAC__StreamEncoderPKhmjjPv
+==== libFLAC.so.8.3.0 hits=405
+  FLAC__format_sample_rate_is_valid
+  FLAC__format_blocksize_is_subset
+  FLAC__format_sample_rate_is_subset
+  FLAC__format_seektable_is_legal
+  FLAC__format_seektable_sort
+  FLAC__format_vorbiscomment_entry_name_is_legal
+  FLAC__format_vorbiscomment_entry_value_is_legal
+  FLAC__format_vorbiscomment_entry_is_legal
+  FLAC__format_cuesheet_is_legal
+  FLAC__format_picture_is_legal
+  FLAC__StreamMetadata_Picture_TypeString
+  FLAC__MetadataTypeString
+  FLAC__FrameNumberTypeString
+  FLAC__ChannelAssignmentString
+  FLAC__SubframeTypeString
+  FLAC__SUBFRAME_TYPE_LPC_BYTE_ALIGNED_MASK
+  FLAC__SUBFRAME_TYPE_FIXED_BYTE_ALIGNED_MASK
+  FLAC__SUBFRAME_TYPE_VERBATIM_BYTE_ALIGNED_MASK
+  FLAC__SUBFRAME_TYPE_CONSTANT_BYTE_ALIGNED_MASK
+  FLAC__SUBFRAME_WASTED_BITS_FLAG_LEN
+  FLAC__SUBFRAME_TYPE_LEN
+  FLAC__SUBFRAME_ZERO_PAD_LEN
+  FLAC__SUBFRAME_LPC_QLP_SHIFT_LEN
+  FLAC__SUBFRAME_LPC_QLP_COEFF_PRECISION_LEN
+  FLAC__EntropyCodingMethodTypeString
+  FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE2_ESCAPE_PARAMETER
+  FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE_ESCAPE_PARAMETER
+  FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE_RAW_LEN
+  FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE2_PARAMETER_LEN
+  FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE_PARAMETER_LEN
+  FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE_ORDER_LEN
+  FLAC__ENTROPY_CODING_METHOD_TYPE_LEN
+  FLAC__FRAME_FOOTER_CRC_LEN
+  FLAC__FRAME_HEADER_CRC_LEN
+  FLAC__FRAME_HEADER_ZERO_PAD_LEN
+  FLAC__FRAME_HEADER_BITS_PER_SAMPLE_LEN
+  FLAC__FRAME_HEADER_CHANNEL_ASSIGNMENT_LEN
+  FLAC__FRAME_HEADER_SAMPLE_RATE_LEN
+  FLAC__FRAME_HEADER_BLOCK_SIZE_LEN
+  FLAC__FRAME_HEADER_BLOCKING_STRATEGY_LEN
+  FLAC__FRAME_HEADER_RESERVED_LEN
+  FLAC__FRAME_HEADER_SYNC_LEN
+  FLAC__FRAME_HEADER_SYNC
+  FLAC__STREAM_METADATA_LENGTH_LEN
+  FLAC__STREAM_METADATA_TYPE_LEN
+  FLAC__STREAM_METADATA_IS_LAST_LEN
+  FLAC__STREAM_METADATA_PICTURE_DATA_LENGTH_LEN
+  FLAC__STREAM_METADATA_PICTURE_COLORS_LEN
+  FLAC__STREAM_METADATA_PICTURE_DEPTH_LEN
+  FLAC__STREAM_METADATA_PICTURE_HEIGHT_LEN
+  FLAC__STREAM_METADATA_PICTURE_WIDTH_LEN
+  FLAC__STREAM_METADATA_PICTURE_DESCRIPTION_LENGTH_LEN
+  FLAC__STREAM_METADATA_PICTURE_MIME_TYPE_LENGTH_LEN
+  FLAC__STREAM_METADATA_PICTURE_TYPE_LEN
+  FLAC__STREAM_METADATA_CUESHEET_NUM_TRACKS_LEN
+  FLAC__STREAM_METADATA_CUESHEET_RESERVED_LEN
+  FLAC__STREAM_METADATA_CUESHEET_IS_CD_LEN
+  FLAC__STREAM_METADATA_CUESHEET_LEAD_IN_LEN
+  FLAC__STREAM_METADATA_CUESHEET_MEDIA_CATALOG_NUMBER_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_NUM_INDICES_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_RESERVED_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_PRE_EMPHASIS_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_TYPE_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_ISRC_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_NUMBER_LEN
+  FLAC__STREAM_METADATA_CUESHEET_TRACK_OFFSET_LEN
+  FLAC__STREAM_METADATA_CUESHEET_INDEX_RESERVED_LEN
+  FLAC__STREAM_METADATA_CUESHEET_INDEX_NUMBER_LEN
+  FLAC__STREAM_METADATA_CUESHEET_INDEX_OFFSET_LEN
+  FLAC__STREAM_METADATA_VORBIS_COMMENT_NUM_COMMENTS_LEN
+  FLAC__STREAM_METADATA_VORBIS_COMMENT_ENTRY_LENGTH_LEN
+  FLAC__STREAM_METADATA_SEEKPOINT_PLACEHOLDER
+  FLAC__STREAM_METADATA_SEEKPOINT_FRAME_SAMPLES_LEN
+  FLAC__STREAM_METADATA_SEEKPOINT_STREAM_OFFSET_LEN
+  FLAC__STREAM_METADATA_SEEKPOINT_SAMPLE_NUMBER_LEN
+  FLAC__STREAM_METADATA_APPLICATION_ID_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_MD5SUM_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_TOTAL_SAMPLES_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_BITS_PER_SAMPLE_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_CHANNELS_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_SAMPLE_RATE_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_MAX_FRAME_SIZE_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_MIN_FRAME_SIZE_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_MAX_BLOCK_SIZE_LEN
+  FLAC__STREAM_METADATA_STREAMINFO_MIN_BLOCK_SIZE_LEN
+  FLAC__STREAM_SYNC_LEN
+  FLAC__STREAM_SYNC
+  FLAC__STREAM_SYNC_STRING
+  FLAC__VENDOR_STRING
+  FLAC__VERSION_STRING
+  FLAC__stream_decoder_new
+  FLAC__stream_decoder_set_md5_checking
+  FLAC__stream_decoder_set_metadata_ignore_all
+  FLAC__stream_decoder_set_metadata_respond
+  FLAC__stream_decoder_init_file
+  FLAC__stream_decoder_finish
+  FLAC__stream_decoder_delete
+  FLAC__stream_decoder_process_until_end_of_metadata
+  FLAC__metadata_object_delete
+  FLAC__metadata_object_clone
+  FLAC__stream_decoder_set_metadata_respond_all
+  FLAC__stream_decoder_init_ogg_stream
+  FLAC__metadata_object_new
+  FLAC__metadata_get_streaminfo
+  FLAC__metadata_get_tags
+  FLAC__metadata_get_cuesheet
+  FLAC__metadata_simple_iterator_new
+  FLAC__metadata_simple_iterator_delete
+  FLAC__metadata_simple_iterator_status
+  FLAC__metadata_simple_iterator_init
+  FLAC__metadata_simple_iterator_is_writable
+  FLAC__metadata_simple_iterator_next
+  FLAC__metadata_simple_iterator_prev
+  FLAC__metadata_simple_iterator_is_last
+  FLAC__metadata_simple_iterator_get_block_offset
+  FLAC__metadata_simple_iterator_get_block_type
+  FLAC__metadata_simple_iterator_get_block_length
+  FLAC__metadata_simple_iterator_get_application_id
+  FLAC__metadata_simple_iterator_get_block
+  FLAC__metadata_get_picture
+  FLAC__metadata_simple_iterator_set_block
+  FLAC__metadata_simple_iterator_insert_block_after
+  FLAC__metadata_simple_iterator_delete_block
+  FLAC__metadata_chain_new
+  FLAC__metadata_chain_delete
+  FLAC__metadata_chain_status
+  FLAC__metadata_chain_read
+  FLAC__metadata_chain_read_ogg
+  FLAC__metadata_chain_read_with_callbacks
+  FLAC__metadata_chain_read_ogg_with_callbacks
+  FLAC__metadata_chain_check_if_tempfile_needed
+  FLAC__metadata_chain_write
+  FLAC__metadata_chain_write_with_callbacks
+  FLAC__metadata_chain_write_with_callbacks_and_tempfile
+  FLAC__metadata_chain_merge_padding
+  FLAC__metadata_chain_sort_padding
+  FLAC__metadata_iterator_new
+  FLAC__metadata_iterator_delete
+  FLAC__metadata_iterator_init
+  FLAC__metadata_iterator_next
+  FLAC__metadata_iterator_prev
+  FLAC__metadata_iterator_get_block_type
+  FLAC__metadata_iterator_get_block
+  FLAC__metadata_iterator_delete_block
+  FLAC__metadata_iterator_insert_block_before
+  FLAC__metadata_iterator_insert_block_after
+  FLAC__metadata_iterator_set_block
+  FLAC__Metadata_ChainStatusString
+  FLAC__Metadata_SimpleIteratorStatusString
+  FLAC__metadata_object_is_equal
+  FLAC__metadata_object_application_set_data
+  FLAC__metadata_object_seektable_resize_points
+  FLAC__metadata_object_seektable_set_point
+  FLAC__metadata_object_seektable_insert_point
+  FLAC__metadata_object_seektable_delete_point
+  FLAC__metadata_object_seektable_is_legal
+  FLAC__metadata_object_seektable_template_append_placeholders
+  FLAC__metadata_object_seektable_template_append_point
+  FLAC__metadata_object_seektable_template_append_points
+  FLAC__metadata_object_seektable_template_append_spaced_points
+==== libasound.so.2.0.0 hits=929
+  snd_ctl_open
+  snd_ctl_elem_iface_name
+  snd_ctl_close
+  snd_ctl_card_info
+  snd_ctl_card_info_get_driver
+  snd_ctl_card_info_get_id
+  snd_ctl_card_info_get_name
+  snd_pcm_info_set_device
+  snd_pcm_info_set_subdevice
+  snd_ctl_pcm_info
+  snd_pcm_info_get_id
+  snd_ctl_pcm_next_device
+  snd_pcm_info_get_class
+  snd_pcm_info
+  snd_pcm_info_get_subdevice
+  snd_pcm_async
+  snd_ctl_async
+  snd_ctl_elem_info_set_id
+  snd_ctl_elem_info
+  snd_ctl_elem_info_is_tlv_readable
+  snd_ctl_elem_info_get_type
+  snd_ctl_elem_info_get_min
+  snd_ctl_elem_info_get_max
+  snd_ctl_elem_tlv_read
+  snd_ctl_get_dB_range
+  snd_ctl_convert_to_dB
+  snd_ctl_convert_from_dB
+  snd_ctl_hwdep_info
+  snd_pcm_info_set_stream
+  snd_pcm_info_get_name
+  snd_ctl_rawmidi_info
+  snd_ctl_hwdep_next_device
+  snd_ctl_rawmidi_next_device
+  snd_ctl_name
+  snd_ctl_nonblock
+  snd_ctl_poll_descriptors_count
+  snd_ctl_poll_descriptors
+  snd_ctl_poll_descriptors_revents
+  snd_ctl_elem_list
+  snd_ctl_subscribe_events
+  snd_ctl_elem_list_alloc_space
+  snd_ctl_read
+  snd_ctl_elem_read
+  snd_ctl_elem_write
+  snd_ctl_elem_tlv_write
+  snd_ctl_elem_tlv_command
+  __snd_ctl_elem_info_get_dimensions
+  __snd_ctl_elem_info_get_dimension
+  snd_ctl_type
+  snd_ctl_add_boolean_elem_set
+  snd_ctl_add_enumerated_elem_set
+  snd_ctl_add_bytes_elem_set
+  snd_ctl_elem_add_boolean
+  snd_ctl_elem_add_enumerated
+  snd_ctl_elem_add_iec958
+  snd_ctl_elem_remove
+  snd_ctl_elem_lock
+  snd_ctl_elem_unlock
+  snd_ctl_pcm_prefer_subdevice
+  snd_ctl_rawmidi_prefer_subdevice
+  snd_ctl_set_power_state
+  snd_ctl_get_power_state
+  snd_ctl_wait
+  snd_ctl_open_lconf
+  snd_ctl_open_fallback
+  snd_ctl_elem_type_name
+  snd_ctl_event_type_name
+  snd_ctl_elem_list_free_space
+  snd_ctl_event_elem_get_mask
+  snd_ctl_event_elem_get_id
+  snd_ctl_event_elem_get_numid
+  snd_ctl_event_elem_get_interface
+  snd_ctl_event_elem_get_device
+  snd_ctl_event_elem_get_subdevice
+  snd_ctl_event_elem_get_name
+  snd_ctl_event_elem_get_index
+  _snd_ctl_poll_descriptor
+  snd_ctl_elem_id_sizeof
+  snd_ctl_elem_id_malloc
+  snd_ctl_elem_id_free
+  snd_ctl_elem_id_clear
+  snd_ctl_elem_id_copy
+  snd_ctl_elem_id_get_numid
+  snd_ctl_elem_id_get_interface
+  snd_ctl_elem_id_get_device
+  snd_ctl_elem_id_get_subdevice
+  snd_ctl_elem_id_get_name
+  snd_ctl_elem_id_get_index
+  snd_ctl_elem_id_set_numid
+  snd_ctl_add_integer_elem_set
+  snd_ctl_elem_add_integer
+  snd_ctl_add_integer64_elem_set
+  snd_ctl_elem_add_integer64
+  snd_ctl_elem_id_set_interface
+  snd_ctl_elem_id_set_device
+  snd_ctl_elem_id_set_subdevice
+  snd_ctl_elem_id_set_name
+  snd_ctl_elem_id_set_index
+  snd_ctl_card_info_sizeof
+  snd_ctl_card_info_malloc
+  snd_ctl_card_info_free
+  snd_ctl_card_info_clear
+  snd_ctl_card_info_copy
+  snd_ctl_card_info_get_card
+  snd_ctl_card_info_get_longname
+  snd_ctl_card_info_get_mixername
+  snd_ctl_card_info_get_components
+  snd_ctl_event_sizeof
+  snd_ctl_event_malloc
+  snd_ctl_event_free
+  snd_ctl_event_clear
+  snd_ctl_event_copy
+  snd_ctl_event_get_type
+  snd_ctl_elem_list_sizeof
+  snd_ctl_elem_list_malloc
+  snd_ctl_elem_list_free
+  snd_ctl_elem_list_clear
+  snd_ctl_elem_list_copy
+  snd_ctl_elem_list_set_offset
+  snd_ctl_elem_list_get_used
+  snd_ctl_elem_list_get_count
+  snd_ctl_elem_list_get_id
+  snd_ctl_elem_list_get_numid
+  snd_ctl_elem_list_get_interface
+  snd_ctl_elem_list_get_device
+  snd_ctl_elem_list_get_subdevice
+  snd_ctl_elem_list_get_name
+  snd_ctl_elem_list_get_index
+  snd_ctl_elem_info_sizeof
+  snd_ctl_elem_info_malloc
+  snd_ctl_elem_info_free
+  snd_ctl_elem_info_clear
+  snd_ctl_elem_info_copy
+  snd_ctl_elem_info_is_readable
+  snd_ctl_elem_info_is_writable
+  snd_ctl_elem_info_is_volatile
+  snd_ctl_elem_info_is_inactive
+  snd_ctl_elem_info_is_locked
+  snd_ctl_elem_info_is_owner
+  snd_ctl_elem_info_is_user
+  snd_ctl_elem_info_is_tlv_writable
+  snd_ctl_elem_info_is_tlv_commandable
+  snd_ctl_elem_info_is_indirect
+  snd_ctl_elem_info_get_owner
+  snd_ctl_elem_info_get_count
+  snd_ctl_elem_info_get_step
+  snd_ctl_elem_info_get_min64
+  snd_ctl_elem_info_get_max64
+  snd_ctl_elem_info_get_step64
+  snd_ctl_elem_info_get_items
+  snd_ctl_elem_info_set_item
+  snd_ctl_elem_info_get_item_name
+  snd_ctl_elem_info_set_dimension
+  snd_ctl_elem_info_get_id
+  snd_ctl_elem_info_get_numid
+  snd_ctl_elem_info_get_interface
+  snd_ctl_elem_info_get_device
+  snd_ctl_elem_info_get_subdevice
+  snd_ctl_elem_info_get_name
+  snd_ctl_elem_info_get_index
+==== libatopology.so.2.0.0 hits=2
+  snd_pcm_format_value
+  snd_pcm_format_name
+==== libavcodec.so.58.134.100 hits=106
+  av_bsf_flush
+  av_bsf_free
+  av_bsf_iterate
+  av_bsf_get_by_name
+  av_bsf_send_packet
+  av_bsf_receive_packet
+  av_bsf_alloc
+  av_bsf_init
+  av_bsf_next
+  av_bsf_get_class
+  av_bsf_list_alloc
+  av_bsf_list_free
+  av_bsf_list_append
+  av_bsf_list_append2
+  av_bsf_list_finalize
+  av_bsf_get_null_filter
+  av_bsf_list_parse_str
+  lame_close
+  lame_init
+  lame_set_num_channels
+  lame_set_mode
+  lame_set_in_samplerate
+  lame_set_out_samplerate
+  lame_set_quality
+  lame_set_VBR
+  lame_set_VBR_quality
+  lame_set_VBR_mean_bitrate_kbps
+  lame_set_brate
+  lame_set_lowpassfreq
+  lame_set_bWriteVbrTag
+  lame_set_disable_reservoir
+  lame_init_params
+  lame_get_encoder_delay
+  lame_get_framesize
+  lame_encode_buffer
+  lame_encode_buffer_int
+  lame_encode_buffer_float
+  lame_encode_flush
+  opus_multistream_decoder_ctl
+  opus_multistream_decoder_destroy
+  opus_multistream_decode_float
+  opus_multistream_decode
+  opus_strerror
+  opus_multistream_decoder_create
+  opus_multistream_encoder_destroy
+  opus_multistream_encode
+  opus_multistream_encode_float
+  opus_multistream_encoder_create
+  opus_multistream_surround_encoder_create
+  opus_multistream_encoder_ctl
+  vorbis_block_clear
+  vorbis_dsp_clear
+  vorbis_info_clear
+  vorbis_comment_clear
+  vorbis_synthesis
+  vorbis_synthesis_pcmout
+  vorbis_synthesis_read
+  vorbis_synthesis_blockin
+  vorbis_info_init
+  vorbis_comment_init
+  vorbis_synthesis_headerin
+  vorbis_synthesis_init
+  vorbis_block_init
+  vorbis_analysis_wrote
+  av_vorbis_parse_free
+  vorbis_analysis_buffer
+  vorbis_analysis_blockout
+  vorbis_analysis
+  vorbis_bitrate_addblock
+  vorbis_bitrate_flushpacket
+  av_vorbis_parse_frame
+  vorbis_encode_setup_vbr
+  vorbis_encode_setup_managed
+  vorbis_encode_ctl
+  vorbis_encode_setup_init
+  vorbis_analysis_init
+  vorbis_comment_add_tag
+  vorbis_analysis_headerout
+  av_vorbis_parse_init
+  av_vorbis_parse_frame_flags
+  av_vorbis_parse_reset
+  libmp3lame.so.0
+  Missing Temporal Delimiter.
+  Temporal Delimiter in the middle of a packet.
+  Failed to insert Temporal Delimiter.
+  Temporal Delimiter OBU
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+  bsf_list(
+  bsf_list
+  Temporal Delimiter
+  Access Unit Delimiter
+  Access Unit Delimiter NAL units
+  lame: output buffer too small (buffer index: %d, free bytes: %d)
+  libmp3lame
+  libmp3lame MP3 (MPEG audio layer 3)
+  libmp3lame encoder
+  ogg_packet has negative size
+  ogg_packet is larger than 65535 bytes
+  error in vorbis_analysis_wrote()
+  opus_metadata
+  opus_metadata_bsf
+  libavcodec/opus_rc.c
+  opus_delay
+  sbc_delay
+  Invalid codebook in vorbis_floor_decode.
+  Too many channels in vorbis_floor_decode.
+==== libavdevice.so.58.13.100 hits=23
+  snd_pcm_open
+  snd_pcm_hw_params_malloc
+  snd_pcm_hw_params_any
+  snd_pcm_hw_params_set_access
+  snd_pcm_hw_params_set_format
+  snd_pcm_hw_params_set_rate_near
+  snd_pcm_hw_params_set_channels
+  snd_pcm_hw_params_get_buffer_size_max
+  snd_pcm_hw_params_set_buffer_size_near
+  snd_pcm_hw_params_get_period_size_min
+  snd_pcm_hw_params_set_period_size_near
+  snd_pcm_hw_params
+  snd_pcm_hw_params_free
+  snd_pcm_close
+  snd_pcm_stream
+  snd_pcm_nonblock
+  snd_pcm_drain
+  snd_pcm_prepare
+  snd_pcm_readi
+  snd_pcm_delay
+  snd_pcm_writei
+  cannot recover from underrun (snd_pcm_prepare failed: %s)
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+==== libavfilter.so.7.110.100 hits=6
+  alimiter
+  Audio lookahead limiter.
+  limitergain
+  set limiter gain
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+  limiter
+==== libavformat.so.58.76.100 hits=32
+  av_bsf_free
+  av_bsf_send_packet
+  av_bsf_receive_packet
+  av_bsf_get_by_name
+  av_bsf_alloc
+  av_bsf_init
+  av_vorbis_parse_free
+  av_vorbis_parse_reset
+  av_vorbis_parse_frame_flags
+  av_vorbis_parse_init
+  av_bsf_list_parse_str
+  av_bsf_get_null_filter
+  argo_asf_muxer
+  asf_st
+  offset + asf_st->ds_chunk_size <= asf_st->pkt.size
+  idx + 1 <= asf_st->pkt.size / asf_st->ds_chunk_size
+  ASF_Protection_Type
+  ASF_Key_ID
+  ASF_License_URL
+  asf_read_pts failed
+  asf_parse_packet
+  asf_read_packet
+  Skipping failed in asf_read_simple_index.
+  asf_o
+  asf_stream
+  No ',' delimiter in URI
+  Lavc libmp3lame
+  Lavf lame
+  LAME
+  ogg_packet: curidx=%i
+  ogg_packet: idx=%d pstart=%d psize=%d segp=%d nsegs=%d
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+==== libavresample.so.4.0.0 hits=1
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+==== libavutil.so.56.70.100 hits=2
+  BSF_NOT_FOUND
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+==== libbf.so hits=38
+  YouDaoBf_New
+  YouDaoBf_SetDefaultConfig
+  YouDaoBf_UpdateConfig
+  YouDaoBf_Create
+  YouDaoBf_Init
+  YouDaoBfPostFilter_Create
+  YouDaoBfPostFilter_Init
+  YouDaoBf_Start
+  YouDaoBf_Process
+  YouDaoBf_Run
+  YouDaoBf_Delete
+  YouDaoBf_Free
+  YouDaoBfPostFilter_Free
+  YouDaoBf_GetBlkSize
+  YouDaoBf_GetMicNum
+  YouDaoBf_GetFrameSize
+  YouDaoBf_Version
+  YouDaoSubbandBf_Create
+  YouDaoSubbandBf_Free
+  YouDaoSubbandBf_SetFilterPolicy
+  YouDaoSubbandBf_Init
+  YouDaoSubbandBf_FixBfFilterProcess
+  YouDaoSubbandBf_AdaptFilterProcess
+  YouDaoSubbandBf_FilterProcess
+  youdao_subband_mvdr_filter_dc_notch16
+  YouDaoSubbandBf_Process
+  YouDaoSubbandBfPostFilter_Process
+  YouDaoSubbandBfPostFilter_Create
+  YouDaoSubbandBfPostFilter_Init
+  YouDaoSubbandBfPostFilter_Free
+  YouDao BF API Engine Create Failed!
+  YouDao BF Postfilter Core Engine Create Failed!
+  YouDao BF Core Engine Create Failed!
+  The YouDao Bf Api is NULL!
+  YouDaoBf_Process:The Mor Bf Api is NULL!
+  FYouDao BF Core Calloc failed!
+  YouDao BF Postfilter Core Calloc failed!
+  moran_kiss fft usage error: improper alloc
+==== libfaad.so.2.0.0 hits=14
+  NeAACDecGetVersion
+  NeAACDecGetErrorMessage
+  NeAACDecGetCapabilities
+  NeAACDecOpen
+  NeAACDecGetCurrentConfiguration
+  NeAACDecSetConfiguration
+  NeAACDecInit
+  NeAACDecInit2
+  NeAACDecClose
+  NeAACDecPostSeekReset
+  NeAACDecDecode
+  NeAACDecDecode2
+  NeAACDecAudioSpecificConfig
+  faad_mdct_init
+==== libfaad_drm.so.2.0.0 hits=16
+  NeAACDecGetVersion
+  NeAACDecGetErrorMessage
+  NeAACDecGetCapabilities
+  NeAACDecOpen
+  NeAACDecGetCurrentConfiguration
+  NeAACDecSetConfiguration
+  NeAACDecInit
+  NeAACDecInit2
+  NeAACDecClose
+  NeAACDecInitDRM
+  NeAACDecPostSeekReset
+  NeAACDecDecode
+  NeAACDecDecode2
+  NeAACDecAudioSpecificConfig
+  libfaad_drm.so.2
+  faad_mdct_init
+==== libfluidsynth.so.3.0.3 hits=24
+  snd_pcm_wait
+  snd_pcm_resume
+  snd_pcm_prepare
+  snd_pcm_writen
+  snd_pcm_writei
+  snd_pcm_close
+  snd_pcm_open
+  snd_pcm_hw_params_sizeof
+  snd_pcm_sw_params_sizeof
+  snd_pcm_hw_params_any
+  snd_pcm_hw_params_set_access
+  snd_pcm_hw_params_set_format
+  snd_pcm_hw_params_set_channels
+  snd_pcm_hw_params_set_rate_near
+  snd_pcm_hw_params_set_period_size_near
+  snd_pcm_hw_params_set_periods_near
+  snd_pcm_hw_params
+  snd_pcm_sw_params_current
+  snd_pcm_sw_params_set_start_threshold
+  snd_pcm_sw_params_set_avail_min
+  snd_pcm_sw_params
+  snd_pcm_nonblock
+  snd_pcm_hw_params_set_access() failed with audio format '%s'
+  snd_pcm_hw_params_set_format() failed with audio format '%s'
+==== libfspTst_RK3326_Release.so hits=10
+  _Z20YouDaoTimeStrech_Newiif
+  _Z25YouDaoTimeStrech_SetSpeedPviiff
+  _Z22YouDaoTimeStrech_StartPvS_S_
+  _Z24YouDaoTimeStrech_ProcessPvS_iii
+  _Z23YouDaoTimeStrech_DeletePv
+  _Z25YouDaoTimeStrech_SetModelPviii
+   Copyright (c) 2019 - 2029 Youdao.AI.
+  The YouDao TimeStrech Api is NULL!
+  YouDaoTimeStrech_Process:The YouDao TimeStrech Api is NULL!
+  YouDaoTimeStrech_SetModel:The YouDao TimeStrech Api is NULL!
+==== libmad.so.0.2.1 hits=46
+  mad_build
+  mad_author
+  mad_copyright
+  mad_version
+  mad_f_abs
+  mad_f_div
+  mad_bit_init
+  mad_bit_length
+  mad_bit_nextbyte
+  mad_bit_skip
+  mad_bit_read
+  mad_bit_crc
+  mad_timer_compare
+  mad_timer_negate
+  mad_timer_abs
+  mad_timer_set
+  mad_timer_add
+  mad_timer_multiply
+  mad_timer_count
+  mad_timer_fraction
+  mad_timer_string
+  mad_timer_zero
+  mad_stream_init
+  mad_stream_finish
+  mad_stream_buffer
+  mad_stream_skip
+  mad_stream_sync
+  mad_stream_errorstr
+  mad_header_init
+  mad_frame_finish
+  mad_header_decode
+  mad_frame_decode
+  mad_frame_mute
+  mad_frame_init
+  mad_layer_I
+  mad_layer_II
+  mad_layer_III
+  mad_synth_mute
+  mad_synth_init
+  mad_synth_frame
+  mad_decoder_init
+  mad_decoder_finish
+  mad_decoder_run
+  mad_decoder_message
+  mad_huff_pair_table
+  mad_huff_quad_table
+==== libmp3lame.so.0.0.0 hits=215
+  lame_get_lametag_frame
+  get_lame_short_version
+  get_lame_os_bitness
+  get_lame_version
+  get_lame_url
+  lame_get_id3v2_tag
+  lame_get_id3v1_tag
+  lame_print_config
+  lame_print_internals
+  lame_encode_buffer
+  lame_encode_buffer_float
+  lame_encode_buffer_ieee_float
+  lame_encode_buffer_interleaved_ieee_float
+  lame_encode_buffer_ieee_double
+  lame_encode_buffer_interleaved_ieee_double
+  lame_encode_buffer_int
+  lame_encode_buffer_long2
+  lame_encode_buffer_long
+  lame_encode_buffer_interleaved
+  lame_encode_buffer_interleaved_int
+  lame_encode_flush_nogap
+  lame_init_bitstream
+  lame_init_params
+  lame_set_VBR_mean_bitrate_kbps
+  lame_get_quant_comp
+  lame_set_quant_comp
+  lame_get_quant_comp_short
+  lame_set_quant_comp_short
+  lame_get_msfix
+  lame_get_exp_nspsytune
+  lame_set_exp_nspsytune
+  lame_set_msfix
+  lame_encode_flush
+  lame_close
+  lame_encode_finish
+  lame_mp3_tags_fid
+  lame_init
+  lame_bitrate_kbps
+  lame_bitrate_hist
+  lame_stereo_mode_hist
+  lame_bitrate_stereo_mode_hist
+  lame_block_type_hist
+  lame_bitrate_block_type_hist
+  lame_get_VBR
+  lame_set_VBR_q
+  lame_set_ATHtype
+  lame_set_ATHlower
+  lame_set_athaa_sensitivity
+  lame_set_experimentalY
+  lame_get_ATHlower
+  lame_get_athaa_sensitivity
+  lame_get_interChRatio
+  lame_set_interChRatio
+  lame_set_VBR
+  lame_get_VBR_mean_bitrate_kbps
+  lame_set_brate
+  lame_get_scale
+  lame_set_scale
+  lame_set_num_samples
+  lame_get_num_samples
+  lame_set_in_samplerate
+  lame_get_in_samplerate
+  lame_set_num_channels
+  lame_get_num_channels
+  lame_set_scale_left
+  lame_get_scale_left
+  lame_set_scale_right
+  lame_get_scale_right
+  lame_set_out_samplerate
+  lame_get_out_samplerate
+  lame_set_analysis
+  lame_get_analysis
+  lame_set_bWriteVbrTag
+  lame_get_bWriteVbrTag
+  lame_set_decode_only
+  lame_get_decode_only
+  lame_set_ogg
+  lame_get_ogg
+  lame_set_quality
+  lame_get_quality
+  lame_set_mode
+  lame_get_mode
+  lame_set_mode_automs
+  lame_get_mode_automs
+  lame_set_force_ms
+  lame_get_force_ms
+  lame_set_free_format
+  lame_get_free_format
+  lame_set_findReplayGain
+  lame_get_findReplayGain
+  lame_set_decode_on_the_fly
+  lame_get_decode_on_the_fly
+  lame_set_findPeakSample
+  lame_get_findPeakSample
+  lame_set_ReplayGain_input
+  lame_get_ReplayGain_input
+  lame_set_ReplayGain_decode
+  lame_get_ReplayGain_decode
+  lame_set_nogap_total
+  lame_get_nogap_total
+  lame_set_nogap_currentindex
+  lame_get_nogap_currentindex
+  lame_set_errorf
+  lame_set_debugf
+  lame_set_msgf
+  lame_get_brate
+  lame_set_compression_ratio
+  lame_get_compression_ratio
+  lame_set_copyright
+  lame_get_copyright
+  lame_set_original
+  lame_get_original
+  lame_set_error_protection
+  lame_get_error_protection
+  lame_set_padding_type
+  lame_get_padding_type
+  lame_set_extension
+  lame_get_extension
+  lame_set_strict_ISO
+  lame_get_strict_ISO
+  lame_set_disable_reservoir
+  lame_get_disable_reservoir
+  lame_get_experimentalX
+  lame_set_experimentalX
+  lame_get_experimentalY
+  lame_set_experimentalZ
+  lame_get_experimentalZ
+  lame_get_VBR_q
+  lame_set_VBR_quality
+  lame_get_VBR_quality
+  lame_set_VBR_min_bitrate_kbps
+  lame_get_VBR_min_bitrate_kbps
+  lame_set_VBR_max_bitrate_kbps
+  lame_get_VBR_max_bitrate_kbps
+  lame_set_VBR_hard_min
+  lame_get_VBR_hard_min
+  lame_set_lowpassfreq
+  lame_get_lowpassfreq
+  lame_set_lowpasswidth
+  lame_get_lowpasswidth
+  lame_set_highpassfreq
+  lame_get_highpassfreq
+  lame_set_highpasswidth
+  lame_get_highpasswidth
+  lame_set_ATHonly
+  lame_get_ATHonly
+  lame_set_ATHshort
+  lame_get_ATHshort
+  lame_set_noATH
+  lame_get_noATH
+  lame_get_ATHtype
+  lame_set_athaa_type
+  lame_get_athaa_type
+  lame_set_athaa_loudapprox
+  lame_get_athaa_loudapprox
+  lame_set_cwlimit
+  lame_get_cwlimit
+  lame_set_allow_diff_short
+  lame_get_allow_diff_short
+  lame_set_useTemporal
+==== libmpg123.so.0.44.12 hits=121
+  mpg123_spf
+  mpg123_tpf
+  mpg123_position_64
+  mpg123_new_pars
+  mpg123_fmt_all
+  mpg123_delete_pars
+  mpg123_reset_eq
+  mpg123_replace_buffer
+  mpg123_framedata
+  mpg123_volume
+  mpg123_volume_change
+  mpg123_getvolume
+  mpg123_framepos_64
+  mpg123_rates
+  mpg123_encodings
+  mpg123_encsize
+  mpg123_fmt_none
+  mpg123_format_none
+  mpg123_format_all
+  mpg123_fmt
+  mpg123_format
+  mpg123_fmt_support
+  mpg123_format_support
+  mpg123_free_string
+  mpg123_resize_string
+  mpg123_init_string
+  mpg123_current_decoder
+  mpg123_decoders
+  mpg123_supported_decoders
+  mpg123_init
+  mpg123_exit
+  mpg123_parnew
+  mpg123_new
+  mpg123_decoder
+  mpg123_par
+  mpg123_param
+  mpg123_getpar
+  mpg123_getparam
+  mpg123_getstate
+  mpg123_eq
+  mpg123_geteq
+  mpg123_safe_buffer
+  mpg123_outblock
+  mpg123_framebyframe_decode_64
+  mpg123_framebyframe_next
+  mpg123_decode_frame_64
+  mpg123_feed
+  mpg123_decode
+  mpg123_read
+  mpg123_clip
+  mpg123_info
+  mpg123_getformat2
+  mpg123_getformat
+  mpg123_timeframe_64
+  mpg123_tell_64
+  mpg123_tellframe_64
+  mpg123_tell_stream_64
+  mpg123_feedseek_64
+  mpg123_seek_frame_64
+  mpg123_set_filesize_64
+  mpg123_framelength_64
+  mpg123_length_64
+  mpg123_scan
+  mpg123_seek_64
+  mpg123_meta_check
+  mpg123_meta_free
+  mpg123_id3
+  mpg123_icy
+  mpg123_icy2utf8
+  mpg123_enc_from_id3
+  mpg123_store_utf8
+  mpg123_set_string
+  mpg123_index_64
+  mpg123_set_index_64
+  mpg123_close
+  mpg123_open_64
+  mpg123_open_fd_64
+  mpg123_open_handle_64
+  mpg123_open_feed
+  mpg123_replace_reader_64
+  mpg123_replace_reader_handle_64
+  mpg123_delete
+  mpg123_plain_strerror
+  mpg123_errcode
+  mpg123_strerror
+  mpg123_grow_string
+  mpg123_copy_string
+  mpg123_add_substring
+  mpg123_add_string
+  mpg123_set_substring
+  mpg123_strlen
+  mpg123_chomp_string
+  mpg123_noise
+  mpg123_feature
+  mpg123_open
+  mpg123_open_fd
+  mpg123_open_handle
+  mpg123_decode_frame
+  mpg123_framebyframe_decode
+  mpg123_framepos
+  mpg123_tell
+  mpg123_tellframe
+  mpg123_tell_stream
+  mpg123_seek
+  mpg123_feedseek
+  mpg123_seek_frame
+  mpg123_timeframe
+  mpg123_index
+  mpg123_set_index
+  mpg123_position
+  mpg123_framelength
+  mpg123_length
+  mpg123_set_filesize
+  mpg123_replace_reader
+  mpg123_replace_reader_handle
+  Note: Xing/Lame/Info header detected
+  Note: Ignoring Xing frames because of MPG123_IGNORE_STREAMLENGTH
+  Note: Ignoring Xing bytes because of MPG123_IGNORE_STREAMLENGTH
+  LAME
+  Note: Info: Old LAME detected, using ReplayGain preamp of %f dB.
+  Note: Info: Cannot determine LAME version.
+==== libogg.so.0.8.5 hits=35
+  ogg_page_version
+  ogg_page_continued
+  ogg_page_bos
+  ogg_page_eos
+  ogg_page_granulepos
+  ogg_page_serialno
+  ogg_page_pageno
+  ogg_page_packets
+  ogg_stream_check
+  ogg_stream_clear
+  ogg_stream_init
+  ogg_stream_destroy
+  ogg_page_checksum_set
+  ogg_stream_iovecin
+  ogg_stream_packetin
+  ogg_stream_flush
+  ogg_stream_flush_fill
+  ogg_stream_pageout
+  ogg_stream_pageout_fill
+  ogg_stream_eos
+  ogg_sync_init
+  ogg_sync_clear
+  ogg_sync_destroy
+  ogg_sync_check
+  ogg_sync_buffer
+  ogg_sync_wrote
+  ogg_sync_pageseek
+  ogg_sync_pageout
+  ogg_stream_pagein
+  ogg_sync_reset
+  ogg_stream_reset
+  ogg_stream_reset_serialno
+  ogg_stream_packetout
+  ogg_stream_packetpeek
+  ogg_packet_clear
+==== libopus.so.0.8.0 hits=91
+  opus_strerror
+  opus_get_version_string
+  opus_pcm_soft_clip
+  opus_packet_get_samples_per_frame
+  opus_packet_parse
+  opus_decoder_get_size
+  opus_decoder_init
+  opus_decoder_create
+  opus_decoder_ctl
+  opus_decoder_destroy
+  opus_packet_get_bandwidth
+  opus_packet_get_nb_channels
+  opus_decode_float
+  opus_packet_get_nb_frames
+  opus_packet_get_nb_samples
+  opus_decoder_get_nb_samples
+  opus_decode
+  opus_encoder_get_size
+  opus_encoder_init
+  opus_encoder_create
+  opus_packet_pad
+  opus_repacketizer_init
+  opus_repacketizer_cat
+  opus_encode
+  opus_encode_float
+  opus_encoder_ctl
+  opus_encoder_destroy
+  opus_multistream_encoder_get_size
+  opus_multistream_surround_encoder_get_size
+  opus_multistream_encoder_init
+  opus_multistream_surround_encoder_init
+  opus_multistream_encoder_create
+  opus_multistream_surround_encoder_create
+  opus_repacketizer_get_nb_frames
+  opus_multistream_encode_float
+  opus_multistream_encode
+  opus_multistream_encoder_ctl
+  opus_multistream_encoder_destroy
+  opus_multistream_decoder_get_size
+  opus_multistream_decoder_init
+  opus_multistream_decoder_create
+  opus_multistream_decoder_ctl
+  opus_multistream_decode
+  opus_multistream_decode_float
+  opus_multistream_decoder_destroy
+  opus_repacketizer_get_size
+  opus_repacketizer_create
+  opus_repacketizer_destroy
+  opus_repacketizer_out_range
+  opus_repacketizer_out
+  opus_packet_unpad
+  opus_multistream_packet_pad
+  opus_multistream_packet_unpad
+  opus_projection_ambisonics_encoder_get_size
+  opus_projection_ambisonics_encoder_init
+  opus_projection_ambisonics_encoder_create
+  opus_projection_encode
+  opus_projection_encode_float
+  opus_projection_encoder_destroy
+  opus_projection_encoder_ctl
+  opus_projection_decoder_get_size
+  opus_projection_decoder_init
+  opus_projection_decoder_create
+  opus_projection_decode
+  opus_projection_decode_float
+  opus_projection_decoder_ctl
+  opus_projection_decoder_destroy
+  assertion failed: st->mode == opus_custom_mode_create(48000, 960, NULL)
+  assertion failed: st->arch <= OPUS_ARCHMASK
+  assertion failed: psDec->psNLSF_CB->order == psDec->LPC_order
+  assertion failed: psEncC->psNLSF_CB->order == psEncC->predictLPCOrder
+  silk/NLSF_encode.c
+  silk/NLSF_VQ.c
+  assertion failed: NLSF_mu_Q20 > 0
+  silk/NLSF_VQ_weights_laroia.c
+  assertion failed: target_ptr + sf_length_8kHz <= frame_4kHz + frame_length_4kHz
+  assertion failed: basis_ptr + sf_length_8kHz <= frame_4kHz + frame_length_4kHz
+  4src/opus_decoder.c
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 10012, (((void)((endband) == (opus_int32)0)), (opus_int32)(endband)))) == OPUS_OK
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 10008, (((void)((st->stream_channels) == (opus_int32)0)), (opus_int32)(st->stream_channels)))) == OPUS_OK
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 10010, (((void)((0) == (opus_int32)0)), (opus_int32)(0)))) == OPUS_OK
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 4031, ((&redundant_rng) + ((&redundant_rng) - (opus_uint32*)(&redundant_rng))))) == OPUS_OK
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 10010, (((void)((start_band) == (opus_int32)0)), (opus_int32)(start_band)))) == OPUS_OK
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 4028)) == OPUS_OK
+  assertion failed: (opus_custom_decoder_ctl(celt_dec, 10015, ((&celt_mode) + ((&celt_mode) - (const OpusCustomMode**)(&celt_mode))))) == OPUS_OK
+  src/opus_encoder.c
+  assertion failed: st->mode == MODE_HYBRID || curr_bandwidth == OPUS_BANDWIDTH_WIDEBAND
+  Fsrc/opus_multistream_encoder.c
+  ^]src/opus_multistream_decoder.c
+  assertion failed: (opus_multistream_decoder_ctl(st, 4029, ((&Fs) + ((&Fs) - (opus_int32*)(&Fs))))) == OPUS_OK
+  assertion failed: align(data_size) == align(rows * cols * sizeof(opus_int16))
+==== libout123.so.0.2.2 hits=3
+  MPG123_MODDIR
+  mpg123_
+  [src/libout123/module.c:%i] error: Failure getting module directory! (Perhaps set MPG123_MODDIR?)
+==== libpulse-simple.so.0.1.1 hits=0
+==== libpulse.so.0.23.0 hits=0
+==== librkaudio_effect_eqdrc.so hits=1
+  librkaudio_effect_eqdrc.so
+==== librockaa.so hits=23
+  rockaa_common_handle_wav
+  rockaa_symbols_open
+  rockaa_symbols_close
+  rockaa_symbols_load
+  rockaa_capt_effect_create
+  rockaa_capt_effect_destroy
+  rockaa_capt_effect_process
+  rockaa_capt_effect_results
+  rockaa_play_effect_create
+  rockaa_play_effect_destroy
+  rockaa_play_effect_process
+  rockaa_play_effect_set_para
+  rockaa_play_effect_get_para
+  librockaa.so
+  rkaudio_preprocess_init
+  rkaudio_preprocess_destory
+  rkaudio_preprocess_short
+  rkaudio_Doa_invoke
+  rkaudio_rknn_path_set
+  rkaudio_Cir_Doa_invoke
+  rockaa_capt_effect_inout
+  <build-path>
+  librkaudio_effect_eqdrc.so
+==== libsbc.so.1.3.0 hits=18
+  sbc_init
+  sbc_init_msbc
+  sbc_finish
+  sbc_init_a2dp
+  sbc_get_frame_length
+  sbc_get_frame_duration
+  sbc_get_codesize
+  sbc_decode
+  sbc_parse
+  sbc_encode
+  sbc_get_implementation_info
+  sbc_reinit
+  sbc_reinit_msbc
+  sbc_reinit_a2dp
+  SBC_1.0
+  SBC_1.1
+  SBC_1.2
+  SBC_1.3
+==== libsndfile.so.1.0.31 hits=242
+  sf_close
+  sf_write_sync
+  sf_error_number
+  sf_strerror
+  sf_error
+  sf_perror
+  sf_error_str
+  sf_format_check
+  sf_version_string
+  sf_seek
+  sf_command
+  sf_get_string
+  sf_set_string
+  sf_current_byterate
+  sf_read_raw
+  sf_read_short
+  sf_readf_short
+  sf_read_int
+  sf_readf_int
+  sf_read_float
+  sf_readf_float
+  sf_read_double
+  sf_readf_double
+  sf_write_raw
+  sf_write_short
+  sf_writef_short
+  sf_write_int
+  sf_writef_int
+  sf_write_float
+  sf_writef_float
+  sf_write_double
+  sf_writef_double
+  sf_open
+  sf_open_fd
+  sf_open_virtual
+  sf_set_chunk
+  sf_get_chunk_iterator
+  sf_next_chunk_iterator
+  sf_get_chunk_size
+  sf_get_chunk_data
+  FLAC__StreamDecoderErrorStatusString
+  FLAC__stream_decoder_seek_absolute
+  FLAC__metadata_object_delete
+  FLAC__stream_encoder_finish
+  FLAC__stream_encoder_delete
+  FLAC__stream_decoder_finish
+  FLAC__stream_decoder_delete
+  FLAC__metadata_object_new
+  FLAC__stream_encoder_init_stream
+  FLAC__StreamEncoderInitStatusString
+  FLAC__metadata_object_vorbiscomment_entry_from_name_value_pair
+  FLAC__metadata_object_vorbiscomment_append_comment
+  FLAC__stream_encoder_set_metadata
+  FLAC__metadata_object_vorbiscomment_find_entry_from
+  FLAC__stream_encoder_new
+  FLAC__stream_encoder_set_channels
+  FLAC__stream_encoder_set_sample_rate
+  FLAC__stream_encoder_set_bits_per_sample
+  FLAC__stream_encoder_set_compression_level
+  FLAC__stream_encoder_process_interleaved
+  FLAC__stream_decoder_get_state
+  FLAC__StreamDecoderStateString
+  FLAC__stream_decoder_process_single
+  FLAC__stream_decoder_new
+  FLAC__stream_decoder_set_metadata_respond_all
+  FLAC__stream_decoder_init_stream
+  FLAC__stream_decoder_process_until_end_of_metadata
+  FLAC__stream_decoder_get_decode_position
+  vorbis_packet_blocksize
+  vorbis_synthesis_pcmout
+  vorbis_synthesis
+  vorbis_synthesis_blockin
+  vorbis_synthesis_read
+  vorbis_synthesis_restart
+  ogg_stream_reset_serialno
+  vorbis_analysis_wrote
+  vorbis_analysis_blockout
+  vorbis_analysis
+  vorbis_bitrate_addblock
+  vorbis_bitrate_flushpacket
+  ogg_stream_packetin
+  ogg_stream_pageout
+  ogg_page_eos
+  vorbis_analysis_buffer
+  vorbis_info_init
+  vorbis_encode_init_vbr
+  vorbis_comment_init
+  vorbis_comment_add_tag
+  vorbis_analysis_init
+  vorbis_block_init
+  ogg_stream_init
+  vorbis_analysis_headerout
+  ogg_stream_flush
+  vorbis_block_clear
+  vorbis_dsp_clear
+  vorbis_comment_clear
+  vorbis_info_clear
+  vorbis_version_string
+  ogg_stream_packetpeek
+  vorbis_synthesis_headerin
+  ogg_stream_packetout
+  vorbis_comment_query
+  vorbis_synthesis_init
+  opus_packet_get_nb_samples
+  opus_multistream_decoder_create
+  opus_strerror
+  opus_multistream_decoder_destroy
+  opus_multistream_decoder_ctl
+  opus_multistream_encoder_ctl
+  opus_multistream_encode_float
+  ogg_stream_flush_fill
+  ogg_stream_pageout_fill
+  opus_get_version_string
+  ogg_packet_clear
+  opus_multistream_encoder_destroy
+  opus_multistream_decode_float
+  ogg_page_packets
+  ogg_page_bos
+  ogg_page_serialno
+  opus_multistream_encoder_create
+  opus_multistream_surround_encoder_create
+  ogg_sync_clear
+  ogg_stream_clear
+  ogg_sync_reset
+  ogg_sync_pageseek
+  ogg_sync_buffer
+  ogg_sync_wrote
+  ogg_stream_pagein
+  ogg_page_granulepos
+  ogg_stream_reset
+  ogg_sync_init
+  sf_strerror : Bad magic number.
+  *** sf_command : cmd = 0x%X
+  Invalid SF_PRIVATE field : datalength == %D.
+  Invalid SF_PRIVATE field : dataoffset == %D.
+  Invalid SF_PRIVATE field : channels * bytewidth == %d.
+  Bad vio_get_filelen in SF_VIRTUAL_IO struct.
+  Bad vio_seek / vio_tell in SF_VIRTUAL_IO struct.
+  Bad vio_read in SF_VIRTUAL_IO struct.
+  Bad vio_write in SF_VIRTUAL_IO struct.
+  NULL SF_INFO pointer passed to libsndfile.
+  SF_PRIVATE struct incomplete and end of header parsing.
+  Internal error : SF_INFO struct incomplete.
+  Error : bad pointer on SF_VIRTUAL_IO struct.
+  Error : bad coding_history_size in SF_BROADCAST_INFO struct.
+  Error : SF_BROADCAST_INFO struct too large.
+  Error: SF_CART_INFO struct too large.
+  Error: bad tag_text_size in SF_CART_INFO struct.
+  Bad parameter passed to function sf_command.
+  Internal psf_fseek() failed.
+  Error : parameters OK, but psf_seek() failed.
+  Error. Bad format field in SF_INFO struct when opening a RAW file for read.
+  Error : Bad SF_CHUNK_INFO pointer.
+  Error : Bad data pointer in SF_CHUNK_INFO struct.
+  FLAC__metadata_object_new returned NULL
+    Frames      : 0 (bumping to SF_COUNT_MAX)
+  sf_flac_meta_callback : bits_per_sample %d not yet implemented.
+  sf_flac_meta_callback : metadata-type %d not yet implemented.
+  Ooops : frame->header.blocksize (%d) > FLAC__MAX_BLOCK_SIZE (%d)
+  Ooops : frame->header.channels (%d) > FLAC__MAX_BLOCK_SIZE (%d)
+==== libsox.so.3.0.0 hits=161
+  snd_pcm_prepare
+  snd_pcm_resume
+  snd_pcm_writei
+  snd_pcm_close
+  snd_pcm_drain
+  snd_pcm_readi
+  snd_pcm_open
+  snd_pcm_format_mask_free
+  snd_pcm_hw_params_free
+  snd_pcm_hw_params_malloc
+  snd_pcm_hw_params_any
+  snd_pcm_hw_params_set_rate_resample
+  snd_pcm_hw_params_set_access
+  snd_pcm_format_mask_malloc
+  snd_pcm_hw_params_get_format_mask
+  snd_pcm_format_mask_test
+  snd_pcm_format_name
+  snd_pcm_format_description
+  snd_pcm_hw_params_set_format
+  snd_pcm_hw_params_set_rate_near
+  snd_pcm_hw_params_set_channels_near
+  snd_pcm_hw_params_get_sbits
+  snd_pcm_hw_params_get_buffer_size_min
+  snd_pcm_hw_params_get_buffer_size_max
+  snd_pcm_hw_params_set_period_size_near
+  snd_pcm_hw_params_set_buffer_size_near
+  snd_pcm_hw_params
+  FLAC__stream_encoder_get_state
+  FLAC__stream_encoder_finish
+  FLAC__stream_encoder_delete
+  FLAC__metadata_object_delete
+  FLAC__StreamDecoderErrorStatusString
+  FLAC__stream_encoder_process_interleaved
+  FLAC__stream_encoder_new
+  FLAC__stream_encoder_set_channels
+  FLAC__stream_encoder_set_bits_per_sample
+  FLAC__stream_encoder_set_sample_rate
+  FLAC__stream_encoder_set_streamable_subset
+  FLAC__stream_encoder_set_compression_level
+  FLAC__stream_encoder_set_total_samples_estimate
+  FLAC__metadata_object_new
+  FLAC__metadata_object_seektable_template_append_spaced_points_by_samples
+  FLAC__stream_encoder_set_metadata
+  FLAC__stream_encoder_init_stream
+  FLAC__StreamEncoderInitStatusString
+  FLAC__metadata_object_vorbiscomment_append_comment
+  FLAC__stream_decoder_finish
+  FLAC__stream_decoder_delete
+  FLAC__stream_decoder_seek_absolute
+  FLAC__stream_decoder_process_single
+  FLAC__stream_decoder_new
+  FLAC__stream_decoder_set_md5_checking
+  FLAC__stream_decoder_set_metadata_respond_all
+  FLAC__stream_decoder_init_stream
+  FLAC__stream_decoder_process_until_end_of_metadata
+  FLAC__stream_decoder_get_state
+  lame_init
+  lame_set_errorf
+  lame_set_debugf
+  lame_set_msgf
+  lame_set_num_samples
+  lame_get_num_channels
+  lame_set_num_channels
+  lame_set_in_samplerate
+  lame_set_out_samplerate
+  lame_set_bWriteVbrTag
+  lame_set_brate
+  lame_set_quality
+  lame_get_VBR
+  lame_set_VBR
+  lame_set_VBR_q
+  lame_init_params
+  lame_encode_buffer_float
+  lame_encode_flush
+  lame_close
+  lame_get_lametag_frame
+  lame_get_id3v2_tag
+  mad_stream_buffer
+  mad_stream_skip
+  mad_stream_sync
+  mad_stream_init
+  mad_frame_init
+  mad_synth_init
+  mad_frame_decode
+  mad_timer_add
+  mad_synth_frame
+  mad_stream_errorstr
+  mad_frame_finish
+  mad_stream_finish
+  mad_bit_read
+  mad_header_decode
+  mad_header_init
+  mad_timer_count
+  mad_timer_multiply
+  vorbis_analysis_buffer
+  vorbis_analysis_wrote
+  vorbis_analysis_blockout
+  vorbis_analysis
+  vorbis_bitrate_addblock
+  vorbis_bitrate_flushpacket
+  ogg_stream_packetin
+  ogg_stream_pageout
+  ogg_page_eos
+  ogg_stream_clear
+  vorbis_block_clear
+  vorbis_dsp_clear
+  vorbis_info_clear
+  vorbis_info_init
+  vorbis_encode_init_vbr
+  vorbis_analysis_init
+  vorbis_block_init
+  ogg_stream_init
+  vorbis_analysis_headerout
+  ogg_stream_flush
+  sf_open_virtual
+  sf_close
+  sf_format_check
+  sf_command
+  sf_read_int
+  sf_write_int
+  sf_seek
+  sf_strerror
+  libmp3lame.so.0
+  shift [ limitergain ]
+  The peak limiter has a gain much less than 1.0 (ie 0.05 or 0.02) which
+  is only used on peaks to prevent clipping. (default is no limiter)
+   Use simple limiter
+  GAIN [TYPE [LIMITERGAIN]]
+  The peak limiter has a gain much less than 1 (e.g. 0.05 or 0.02) and
+  is only used on peaks (to prevent clipping); default is no limiter.
+  snd_pcm_open error: %s
+  snd_pcm_hw_params_malloc error: %s
+  snd_pcm_hw_params_any error: %s
+  snd_pcm_hw_params_set_rate_resample error: %s
+  snd_pcm_hw_params_set_access error: %s
+  snd_pcm_format_mask_malloc error: %s
+  snd_pcm_hw_params_set_format error: %s
+  snd_pcm_hw_params_set_rate_near error: %s
+  snd_pcm_hw_params_set_channels_near error: %s
+  snd_pcm_hw_params_get_sbits can't tell precision: %s
+  snd_pcm_hw_params_get_buffer_size_min error: %s
+  snd_pcm_hw_params_get_buffer_size_max error: %s
+  snd_pcm_hw_params_set_period_size_near error: %s
+  snd_pcm_hw_params_set_buffer_size_near error: %s
+  snd_pcm_hw_params error: %s
+  snd_pcm_prepare error: %s
+  cannot update track length info - tag update not supported with this version of LAME. Track length will be incorrect.
+  cannot update track length info - tag update not supported with this version of LAME. Track length will be unspecified.
+  cannot update track length info - tag size adjustment not supported with this version of LAME. Track length will be invalid.
+  cannot update track length info - tag size adjustment not supported with this version of LAME. Track length will be unspecified.
+  Twolame
+  LAME
+  LAME encoder library
+  Initialization of LAME library failed
+  lame_set_VBR_q(%d) failed (should be between 0 and 9)
+  lame_set_VBR_q(%d)
+  %slame_set_brate(%d) failed
+  (two)lame_set_brate(%d)
+  lame_set_quality(%d) failed
+  lame_set_quality(%d)
+==== libspeex.so.1.5.1 hits=0
+==== libswresample.so.3.9.100 hits=1
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+==== libswscale.so.5.9.100 hits=1
+  --enable-cross-compile --cross-prefix=<build-path> --sysroot=<build-path> --host-cc='<build-path> /usr/bin/gcc' --arch=aarch64 --target-os=linux --disable-stripping --pkg-config=<build-path> --disable-static --enable-shared --prefix=/usr --enable-avfilter --disable-version3 --enable-logging --enable
+==== libvorbis.so.0.4.9 hits=62
+  vorbis_lpc_from_data
+  vorbis_lpc_predict
+  vorbis_block_init
+  _vorbis_block_alloc
+  _vorbis_block_ripcord
+  vorbis_block_clear
+  vorbis_dsp_clear
+  vorbis_bitrate_clear
+  vorbis_book_init_encode
+  vorbis_book_init_decode
+  vorbis_staticbook_destroy
+  vorbis_analysis_init
+  vorbis_bitrate_init
+  vorbis_analysis_buffer
+  vorbis_analysis_wrote
+  vorbis_analysis_blockout
+  vorbis_synthesis_restart
+  vorbis_synthesis_init
+  vorbis_synthesis_blockin
+  _vorbis_window_get
+  vorbis_synthesis_pcmout
+  vorbis_synthesis_read
+  vorbis_synthesis_lapout
+  vorbis_window
+  _vorbis_apply_window
+  vorbis_lsp_to_curve
+  vorbis_lpc_to_lsp
+  vorbis_analysis
+  vorbis_bitrate_managed
+  vorbis_synthesis
+  vorbis_synthesis_trackonly
+  vorbis_packet_blocksize
+  vorbis_synthesis_halfrate
+  vorbis_synthesis_halfrate_p
+  vorbis_comment_init
+  vorbis_comment_add
+  vorbis_comment_add_tag
+  vorbis_comment_query
+  vorbis_comment_query_count
+  vorbis_comment_clear
+  vorbis_info_blocksize
+  vorbis_info_init
+  vorbis_info_clear
+  vorbis_book_clear
+  vorbis_synthesis_idheader
+  vorbis_synthesis_headerin
+  vorbis_staticbook_unpack
+  vorbis_commentheader_out
+  vorbis_analysis_headerout
+  vorbis_staticbook_pack
+  vorbis_granule_time
+  vorbis_version_string
+  vorbis_book_decode
+  vorbis_book_encode
+  vorbis_book_decodev_set
+  vorbis_book_decodevs_add
+  vorbis_book_decodev_add
+  vorbis_book_decodevv_add
+  vorbis_book_codeword
+  vorbis_book_codelen
+  vorbis_bitrate_addblock
+  vorbis_bitrate_flushpacket
+==== libvorbisenc.so.2.0.12 hits=7
+  vorbis_encode_setup_init
+  vorbis_encode_setup_vbr
+  vorbis_encode_init_vbr
+  vorbis_info_clear
+  vorbis_encode_setup_managed
+  vorbis_encode_init
+  vorbis_encode_ctl
+==== libvorbisfile.so.3.3.8 hits=40
+  vorbis_dsp_clear
+  vorbis_block_clear
+  ogg_sync_pageseek
+  ogg_sync_buffer
+  ogg_sync_wrote
+  ogg_page_bos
+  ogg_page_serialno
+  ogg_stream_pagein
+  ogg_stream_packetout
+  ogg_page_granulepos
+  vorbis_packet_blocksize
+  ogg_sync_reset
+  vorbis_synthesis_init
+  vorbis_block_init
+  vorbis_info_init
+  vorbis_comment_init
+  ogg_stream_reset_serialno
+  vorbis_synthesis_idheader
+  vorbis_synthesis_headerin
+  vorbis_info_clear
+  vorbis_comment_clear
+  vorbis_synthesis_halfrate_p
+  vorbis_synthesis
+  vorbis_synthesis_pcmout
+  vorbis_synthesis_blockin
+  vorbis_synthesis_read
+  vorbis_synthesis_lapout
+  ogg_stream_clear
+  ogg_sync_clear
+  ogg_sync_init
+  ogg_stream_init
+  vorbis_synthesis_restart
+  ogg_stream_reset
+  ogg_page_eos
+  ogg_stream_packetpeek
+  ogg_page_continued
+  vorbis_info_blocksize
+  vorbis_synthesis_trackonly
+  vorbis_synthesis_halfrate
+  vorbis_window
+==== libyddal_adapter.so hits=32
+  _ZNSt17_Function_handlerIFvPcmPvESt5_BindIFMN11YADAPTERAPI16YFollowWebsocketEFvS0_mEPS5_St12_PlaceholderILi1EES9_ILi2EEEEE10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  YouDaoBf_New
+  YouDaoBf_Start
+  YouDaoAfeLim_New
+  YouDaoBf_Delete
+  YouDaoAfeLim_Delete
+  YouDaoAfeLim_Process
+  YouDaoBf_Process
+  libyoudao_player_lim.so
+  libyoudao_afe_lim.so
+  /userdisk/Music/
+  /userdisk/player/device_write.pcm
+  /userdisk/player/device_write_with_buf.pcm
+  SOUNDPLAYER_DEBUG_LOG
+  SOUNDPLAYER_DEBUG_WIRTE_LOG
+  /userdisk/player/resampleAudioOutput_%d_%d.pcm
+  wss://openapi.youdao.com/streamCapt
+  /userdisk/record/audioResultOutData.wav
+  /userdisk/record
+  /oem/YoudaoDictPen/output/configs/bf.bin
+  /oem/YoudaoDictPen/output/configs/youdao_afe_lim.bin
+  =lw=test=isYouDaoBt=
+  /userdisk/record/audioRawData.pcm
+  /userdisk/record/packageData.pcm
+  /userdisk/record/resampleData.pcm
+  /userdisk/record/audioAfeLimOutData.pcm
+  /userdisk/record/audioBfInData.pcm
+  /userdisk/record/audioBfOutData.pcm
+  /userdisk/record/
+  mv /userdisk/record/audioResultOutData.wav 
+==== libyddal_base.so hits=113
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_EE4emitIJS8_S8_S8_S8_EEEvDpRKT_ENUlvE_C2EOSF_
+  _ZZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_EE4emitIJS8_S8_S8_S8_EEEvDpRKT_ENUlvE_C1EOSF_
+  _ZZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_EE4emitIJS8_S8_S8_S8_EEEvDpRKT_ENUlvE_C2ERKSF_
+  _ZZN11YDALBASEAPI8observer6detail12ObserverImplIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_EE4emitIJS8_S8_S8_S8_EEEvDpRKT_ENUlvE_C1ERKSF_
+  _ZN4asio9execution6detail17any_executor_base10require_fnINS0_12any_executorIJNS0_12context_as_tIRNS_17execution_contextEEENS1_8blocking7never_tILi0EEENS0_11prefer_onlyINS9_10possibly_tILi0EEEEENSC_INS1_16outstanding_work9tracked_tILi0EEEEENSC_INSG_11untracked_tILi0EEEEENSC_INS1_12relationship6fork_t
+  _ZN4asio9execution6detail17any_executor_base10require_fnINS0_12any_executorIJNS0_12context_as_tIRNS_17execution_contextEEENS1_8blocking7never_tILi0EEENS0_11prefer_onlyINS9_10possibly_tILi0EEEEENSC_INS1_16outstanding_work9tracked_tILi0EEEEENSC_INSG_11untracked_tILi0EEEEENSC_INS1_12relationship6fork_t
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm0EEENS0_11prefer_onlyINS1_16outstanding_work9tracked_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm0EEENS0_11prefer_onlyINS1_16outstanding_work11untracked_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm4EEENS0_11prefer_onlyINS1_16outstanding_work9tracked_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm4EEENS0_11prefer_onlyINS1_16outstanding_work11untracked_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base9prefer_fnINS0_12any_executorIJNS0_12context_as_tIRNS_17execution_contextEEENS1_8blocking7never_tILi0EEENS0_11prefer_onlyINS9_10possibly_tILi0EEEEENSC_INS1_16outstanding_work9tracked_tILi0EEEEENSC_INSG_11untracked_tILi0EEEEENSC_INS1_12relationship6fork_tIL
+  _ZN4asio9execution6detail17any_executor_base10require_fnINS0_12any_executorIJNS0_12context_as_tIRNS_17execution_contextEEENS1_8blocking7never_tILi0EEENS0_11prefer_onlyINS9_10possibly_tILi0EEEEENSC_INS1_16outstanding_work9tracked_tILi0EEEEENSC_INSG_11untracked_tILi0EEEEENSC_INS1_12relationship6fork_t
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm4EEENS0_11prefer_onlyINS1_12relationship14continuation_tILi0EEEEEEEvPvPKvSF_
+  _ZNSt17_Function_handlerIFvRKSt10error_codeESt5_BindIFMN19yd_base_websocketpp10connectionIN11YDALBASEAPI23websocket_client_configEEEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES2_ESt10shared_ptrIS9_ESF_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataS2_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm0EEENS0_11prefer_onlyINS1_12relationship14continuation_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm4EEENS0_11prefer_onlyINS1_12relationship6fork_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm0EEENS0_11prefer_onlyINS1_12relationship6fork_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm0EEENS0_11prefer_onlyINS1_8blocking10possibly_tILi0EEEEEEEvPvPKvSF_
+  _ZN4asio9execution6detail17any_executor_base8query_fnINS_10io_context19basic_executor_typeISaIvELm4EEENS0_11prefer_onlyINS1_8blocking10possibly_tILi0EEEEEEEvPvPKvSF_
+  _ZNSt17_Function_handlerIFvRKSt10error_codeESt5_BindIFMN19yd_base_websocketpp10connectionIN11YDALBASEAPI23websocket_client_configEEEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES2_ESt10shared_ptrIS9_ESF_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSP_St18_Manager_operation
+  _ZN19yd_base_websocketpp4http6parser13extract_tokenIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEESt4pairISC_T_ESF_SF_
+  _ZSt4swapISt9_Any_dataENSt9enable_ifIXsrSt6__and_IJSt6__not_ISt15__is_tuple_likeIT_EESt21is_move_constructibleIS5_ESt18is_move_assignableIS5_EEE5valueEvE4typeERS5_SF_
+  _ZN19yd_base_websocketpp4http6parser21extract_quoted_stringIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEESt4pairISC_T_ESF_SF_
+  _ZN4asio9execution6detail17any_executor_base9prefer_fnINS0_12any_executorIJNS0_12context_as_tIRNS_17execution_contextEEENS1_8blocking7never_tILi0EEENS0_11prefer_onlyINS9_10possibly_tILi0EEEEENSC_INS1_16outstanding_work9tracked_tILi0EEEEENSC_INSG_11untracked_tILi0EEEEENSC_INS1_12relationship6fork_tIL
+  _ZN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEE22handle_connect_timeoutESt10shared_ptrINS1_10connectionIS5_EEES7_IN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENSB_11wait_traitsISF_EENSB_15any_io_executorEEEESt8functionIFvRKSt1
+  _ZNSt8functionIFvRKSt10error_codeEEC2ISt5_BindIFMN19yd_base_websocketpp9transport4asio10connectionIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrIN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENSG_11wait_traitsISK_EENSG_15any_io_executorEEEES4_S2_ESF_ISE_ESP_
+  _ZNSt8functionIFvRKSt10error_codeEEC1ISt5_BindIFMN19yd_base_websocketpp9transport4asio10connectionIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrIN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENSG_11wait_traitsISK_EENSG_15any_io_executorEEEES4_S2_ESF_ISE_ESP_
+  _ZNSt12__shared_ptrIN4asio3ssl6streamINS0_19basic_stream_socketINS0_2ip3tcpENS0_15any_io_executorEEEEELN9__gnu_cxx12_Lock_policyE2EE5resetIS8_EENSt9enable_ifIXsrSt21__sp_is_constructibleIS8_T_E5valueEvE4typeEPSF_
+  _ZN4asio6detail18chrono_time_traitsINSt6chrono3_V212steady_clockENS_11wait_traitsIS4_EEE8subtractERKNS2_10time_pointIS4_NS2_8durationIlSt5ratioILl1ELl1000000000EEEEEESF_
+  _ZN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEE14handle_connectESt10shared_ptrINS1_10connectionIS5_EEES7_IN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENSB_11wait_traitsISF_EENSB_15any_io_executorEEEESt8functionIFvRKSt10error_c
+  _ZN4asio6detail19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS2_23basic_resolver_iteratorIS3_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINSB_10connectionISF_EEESH_INS
+  _ZN4asio6detail19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS2_23basic_resolver_iteratorIS3_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINSB_10connectionISF_EEESH_INS
+  _ZN4asio6detail16resolver_serviceINS_2ip3tcpEE13async_resolveISt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINS9_10connectionISD_EEESF_INS_20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_traitsISM_E
+  _ZN4asio6detail12wait_handlerISt5_BindIFMN19yd_base_websocketpp9transport4asio10connectionIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINS_20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_traitsISF_EENS_15any_io_executorEEEESt8functionIFvRKSt10error_codeE
+  _ZN4asio6detail12wait_handlerISt5_BindIFMN19yd_base_websocketpp9transport4asio10connectionIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINS_20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_traitsISF_EENS_15any_io_executorEEEESt8functionIFvRKSt10error_codeE
+  _ZN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEE14handle_resolveESt10shared_ptrINS1_10connectionIS5_EEES7_IN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENSB_11wait_traitsISF_EENSB_15any_io_executorEEEESt8functionIFvRKSt10error_c
+  _ZN4asio6detail19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS2_23basic_resolver_iteratorIS3_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINSB_10connectionISF_EEESH_INS
+  _ZN4asio6detail19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS2_23basic_resolver_iteratorIS3_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINSB_10connectionISF_EEESH_INS
+  _ZN4asio9execution6detail17any_executor_base9prefer_fnINS0_12any_executorIJNS0_12context_as_tIRNS_17execution_contextEEENS1_8blocking7never_tILi0EEENS0_11prefer_onlyINS9_10possibly_tILi0EEEEENSC_INS1_16outstanding_work9tracked_tILi0EEEEENSC_INSG_11untracked_tILi0EEEEENSC_INS1_12relationship6fork_tIL
+  _ZN4asio3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS1_11shutdown_opESt8functionIFvRKSt10error_codeEEEC2EOSF_
+  _ZN4asio3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS1_11shutdown_opESt8functionIFvRKSt10error_codeEEEC1EOSF_
+  _ZN4asio6detail23reactive_socket_recv_opINS_17mutable_buffers_1ENS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS4_11shutdown_opESt8functionIFvRKSt10error_codeEEEES9_E11do_completeEPvPNS0_19scheduler_operationESF_m
+  _ZN4asio6detail14strand_service8dispatchINS0_7binder1ISt5_BindIFMN19yd_base_websocketpp9transport4asio10tls_socket10connectionEFvSt8functionIFvRKSt10error_codeEESD_ESt10shared_ptrIS9_ESF_St12_PlaceholderILi1EEEESB_EEEEvRPNS1_11strand_implERT_
+  _ZN4asio6detail15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19yd_base_websocketpp9transport4asio10tls_socket10connectionEFvSt8functionIFvRKSt10error_codeEESD_ESt10shared_ptrIS9_ESF_St12_PlaceholderILi1EEEENS0_26is_continuation_if_runningEEclISB_EEvRKT_
+  _ZNK4asio9execution6detail17any_executor_base7executeINS_6detail7binder2ISt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINS9_10connectionISD_EEESF_INS_20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_
+  _ZNK4asio9execution6detail17any_executor_base7executeINS_6detail7binder1ISt5_BindIFMN19yd_base_websocketpp9transport4asio10connectionIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINS_20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_traitsISJ_EENS_15any_io_
+  _ZN4asio6detail17executor_function4implINS0_7binder0INS0_7binder1INS0_19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS6_23basic_resolver_iteratorIS7_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder0INS0_7binder1INS0_19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS6_23basic_resolver_iteratorIS7_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16t
+  _ZN4asio6detail17executor_function8completeINS0_7binder0INS0_7binder1INS0_19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS6_23basic_resolver_iteratorIS7_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transp
+  _ZNK4asio12basic_socketINS_2ip3tcpENS_15any_io_executorEE22initiate_async_connectclINS_6detail19iterator_connect_opIS2_S3_NS1_23basic_resolver_iteratorIS2_EENS7_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_co
+  _ZN4asio6detail19iterator_connect_opINS_2ip3tcpENS_15any_io_executorENS2_23basic_resolver_iteratorIS3_EENS0_25default_connect_conditionESt5_BindIFMN19yd_base_websocketpp9transport4asio8endpointIN11YDALBASEAPI23websocket_client_config16transport_configEEEFvSt10shared_ptrINSB_10connectionISF_EEESH_INS
+  _ZN4asio6detail7binder2INS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS3_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEENS0_26is_continuation_if_runningEEEEESF_mEC2EOSN_
+  _ZN4asio6detail7binder2INS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS3_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEENS0_26is_continuation_if_runningEEEEESF_mEC1EOSN_
+  _ZN4asio6detail28reactive_socket_service_base10async_sendINS_15const_buffers_1ENS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opENS0_15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19
+  _ZN4asio6detail28reactive_socket_service_base10async_sendINS_15const_buffers_1ENS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opESt5_BindIFMN19yd_base_websocketpp9transport4asio10tls_socke
+  _ZN4asio6detail28reactive_socket_service_base10async_sendINS_15const_buffers_1ENS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvR
+  _ZN4asio6detail28reactive_socket_service_base10async_sendINS_15const_buffers_1ENS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opESt8functionIFvRKSt10error_codeEEEEEES8_EEvRNS1_24base_implem
+  _ZN4asio6detail7binder2INS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS3_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEENS0_26is_continuation_if_runningEEEEESF_mEclEv
+  _ZN4asio6detail7binder1INS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS3_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEENS0_26is_continuation_if_runningEEEEESF_EclEv
+  _ZN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_traitsIS3_EENS_15any_io_executorEE10async_waitINS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpES6_EENSA_8write_opINS_6detail16prepared_buffersINS_12const_bufferELm64EEEEENSH_8write_opINS9_6streamISF_EESt6vectorISJ_SaISJ_E
+  _ZN4asio20basic_waitable_timerINSt6chrono3_V212steady_clockENS_11wait_traitsIS3_EENS_15any_io_executorEE10async_waitINS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpES6_EENSA_7read_opINS_17mutable_buffers_1EEENS_6detail7read_opINS9_6streamISF_EESH_PKNS_14mutable_bufferENSJ_19transfer_at_leas
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opENS0_15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19yd_base_websocket
+  _ZN4asio6detail17executor_function4implINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opENS0_15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19yd_base_websocketpp9transp
+  _ZN4asio6detail17executor_function8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opENS0_15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19yd_base_websocketpp9tr
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opESt5_BindIFMN19yd_base_websocketpp9transport4asio10tls_socket10connectionEFvS
+  _ZN4asio6detail17executor_function4implINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opESt5_BindIFMN19yd_base_websocketpp9transport4asio10tls_socket10connectionEFvSt8functio
+  _ZN4asio6detail17executor_function8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opESt5_BindIFMN19yd_base_websocketpp9transport4asio10tls_socket10connectionEFvSt8fun
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEE
+  _ZN4asio6detail17executor_function4implINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEENS0_26is_
+  _ZN4asio6detail17executor_function8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10error_codeEENS0_2
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opESt8functionIFvRKSt10error_codeEEEEEESJ_mEEEEvPv
+  _ZN4asio6detail17executor_function4implINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opESt8functionIFvRKSt10error_codeEEEEEESJ_mEESaIvEE3ptr5resetEv
+  _ZN4asio6detail17executor_function8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opESt8functionIFvRKSt10error_codeEEEEEESJ_mEESaIvEEEvPNS1_9impl_baseEb
+  _ZNK4asio9execution6detail17any_executor_base7executeINS_6detail7binder2INS4_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEESt6vectorINS_12const_bufferESaISD_EEN9__gnu_cxx17__normal_iteratorIPKSD_SF_EENS4_14transfer_all_tESt5_BindIFMN19yd_base_websocketpp9transport4asio10connec
+  _ZN4asio6detail28reactive_socket_service_base10async_sendINS_15const_buffers_1ENS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_8write_opINS0_16prepared_buffersINS_12const_bufferELm64EEEEENS4_INSE_6stre
+  _ZN4asio6detail8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKS7_NS0_14transfer_all_tENS_3ssl6detail5io_opIS6_NSC_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSB_6streamIS6_EESF_S9_NS0_19transfer_at_least_tEN19yd_base_websocketpp9transport4asio20custom_
+  _ZN4asio6detail8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKS7_NS0_14transfer_all_tENS_3ssl6detail5io_opIS6_NSC_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSB_6streamIS6_EESF_S9_NS0_19transfer_at_least_tEN19yd_base_websocketpp9transport4asio20custom_
+  _ZN4asio6detail28reactive_socket_service_base10async_sendINS_15const_buffers_1ENS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSE_6streamIS9_EESI_SC_NS0_
+  _ZN4asio6detail8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKS7_NS0_14transfer_all_tENS_3ssl6detail5io_opIS6_NSC_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSB_6streamIS6_EESF_S9_NS0_19transfer_at_least_tEN19yd_base_websocketpp9transport4asio20custom_
+  _ZNK4asio9execution6detail17any_executor_base7executeINS_6detail7binder2INS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS7_7read_opINS_17mutable_buffers_1EEENS4_7read_opINS6_6streamISD_EESF_PKNS_14mutable_bufferENS4_19transfer_at_least_tEN19yd_base_websocketpp9trans
+  _ZNK4asio9execution6detail17any_executor_base7executeINS_6detail7binder1INS_3ssl6detail5io_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS7_7read_opINS_17mutable_buffers_1EEENS4_7read_opINS6_6streamISD_EESF_PKNS_14mutable_bufferENS4_19transfer_at_least_tEN19yd_base_websocketpp9trans
+  _ZN4asio6detail18completion_handlerINS0_17rewrapped_handlerINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opENS0_15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19yd_bas
+  _ZN4asio6detail18completion_handlerINS0_17rewrapped_handlerINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_12handshake_opENS0_15wrapped_handlerINS_10io_context6strandESt5_BindIFMN19yd_bas
+  _ZN4asio6detail18completion_handlerINS0_17rewrapped_handlerINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10e
+  _ZN4asio6detail18completion_handlerINS0_17rewrapped_handlerINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_11shutdown_opENS0_15wrapped_handlerINS_10io_context6strandESt8functionIFvRKSt10e
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_8write_opINS0_16prepared_buffersINS_12const_bufferELm64EEEEENS4_INSE_6streamIS9_EESt6vector
+  _ZN4asio6detail17executor_function4implINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_8write_opINS0_16prepared_buffersINS_12const_bufferELm64EEEEENS4_INSE_6streamIS9_EESt6vectorISJ_SaISJ
+  _ZNK4asio9execution6detail17any_executor_base7executeINS_6detail7binder2INS4_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSC_NS4_14transfer_all_tENS_3ssl6detail5io_opISB_NSH_8write_opINS4_16prepared_buffersINS_12const_bufferELm64EEEEENS6_INSG_6streamISB_
+  _ZN4asio6detail17executor_function8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_8write_opINS0_16prepared_buffersINS_12const_bufferELm64EEEEENS4_INSE_6streamIS9_EESt6vectorISJ_S
+  _ZN4asio6detail22executor_function_view8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSE_6streamIS9_EESI_SC_NS0_19transfer_at_lea
+  _ZN4asio6detail17executor_function4implINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSE_6streamIS9_EESI_SC_NS0_19transfer_at_least_tEN19y
+  _ZN4asio6detail17executor_function8completeINS0_7binder2INS0_8write_opINS_19basic_stream_socketINS_2ip3tcpENS_15any_io_executorEEENS_14mutable_bufferEPKSA_NS0_14transfer_all_tENS_3ssl6detail5io_opIS9_NSF_7read_opINS_17mutable_buffers_1EEENS0_7read_opINSE_6streamIS9_EESI_SC_NS0_19transfer_at_least_tE
+  FLAC__stream_encoder_process_interleaved
+  FLAC__stream_encoder_delete
+  FLAC__stream_encoder_finish
+  FLAC__metadata_object_delete
+  _ZN11YDALBASEAPI8Internal18YFlacEncodePrivate17progress_callbackEPK19FLAC__StreamEncodermmjjPv
+  FLAC__stream_encoder_new
+  FLAC__stream_encoder_set_verify
+  FLAC__stream_encoder_set_compression_level
+  FLAC__stream_encoder_set_channels
+  FLAC__stream_encoder_set_bits_per_sample
+  FLAC__stream_encoder_set_sample_rate
+  FLAC__stream_encoder_set_total_samples_estimate
+  FLAC__metadata_object_new
+  FLAC__metadata_object_vorbiscomment_entry_from_name_value_pair
+  FLAC__metadata_object_vorbiscomment_append_comment
+  FLAC__stream_encoder_set_metadata
+  FLAC__stream_encoder_init_file
+  FLAC__StreamEncoderInitStatusString
+  /userdisk/
+==== libydhal_devices.so hits=160
+  youdao_get_platform_version
+  youdao_hal_config_init
+  youdao_hal_config_get
+  youdao_get_pcba_version
+  youdao_hal_config_deinit
+  youdao_load_sys_config
+  youdao_save_sys_config
+  youdao_console_run
+  snd_pcm_hw_params_test_format
+  snd_pcm_format_name
+  snd_pcm_hw_params_malloc
+  snd_pcm_sw_params_malloc
+  snd_pcm_hw_params_any
+  snd_pcm_hw_params_set_access
+  snd_pcm_hw_params_set_format
+  snd_pcm_hw_params_set_channels
+  snd_pcm_hw_params_set_rate_near
+  snd_pcm_name
+  snd_pcm_hw_params_get_buffer_time_max
+  snd_pcm_hw_params_set_period_time_near
+  snd_pcm_hw_params_set_period_size_near
+  snd_pcm_hw_params_set_buffer_time_near
+  snd_pcm_hw_params_set_buffer_size_near
+  snd_pcm_hw_params_is_monotonic
+  snd_pcm_hw_params_can_pause
+  snd_pcm_hw_params
+  snd_pcm_hw_params_get_period_size
+  snd_pcm_hw_params_get_buffer_size
+  snd_pcm_sw_params_current
+  snd_pcm_sw_params_set_avail_min
+  snd_pcm_sw_params_set_start_threshold
+  snd_pcm_sw_params_set_stop_threshold
+  snd_pcm_sw_params
+  snd_pcm_hw_params_free
+  snd_pcm_sw_params_free
+  snd_pcm_open
+  snd_pcm_close
+  snd_pcm_bytes_to_frames
+  snd_pcm_writei
+  snd_pcm_state
+  snd_pcm_status_malloc
+  snd_pcm_status_sizeof
+  snd_pcm_status
+  snd_pcm_status_get_state
+  snd_pcm_status_get_trigger_htstamp
+  snd_pcm_prepare
+  snd_pcm_status_free
+  snd_pcm_state_name
+  snd_pcm_resume
+  snd_pcm_wait
+  snd_pcm_frames_to_bytes
+  snd_pcm_readi
+  snd_pcm_hw_params_get_rate_min
+  snd_pcm_hw_params_get_rate_max
+  snd_pcm_hw_params_get_channels_min
+  snd_pcm_hw_params_get_channels_max
+  snd_ctl_elem_value_set_boolean
+  snd_ctl_elem_value_get_boolean
+  snd_ctl_elem_value_set_integer
+  snd_ctl_elem_value_get_integer
+  snd_ctl_elem_value_set_integer64
+  snd_ctl_elem_value_get_integer64
+  snd_ctl_elem_value_set_enumerated
+  snd_ctl_elem_value_get_enumerated
+  snd_ctl_elem_value_set_byte
+  snd_ctl_elem_value_get_byte
+  snd_ctl_elem_id_malloc
+  snd_ctl_elem_id_clear
+  snd_ctl_ascii_elem_id_parse
+  snd_ctl_open
+  snd_ctl_elem_info_malloc
+  snd_ctl_elem_info_clear
+  snd_ctl_elem_info_set_id
+  snd_ctl_elem_info
+  snd_ctl_elem_value_malloc
+  snd_ctl_elem_value_clear
+  snd_ctl_elem_value_set_id
+  snd_ctl_elem_read
+  snd_ctl_elem_info_get_type
+  snd_ctl_elem_info_get_min
+  snd_ctl_elem_info_get_max
+  snd_ctl_elem_info_get_min64
+  snd_ctl_elem_info_get_max64
+  snd_ctl_ascii_value_parse
+  snd_ctl_elem_write
+  snd_ctl_elem_id_free
+  snd_ctl_elem_value_free
+  snd_ctl_elem_info_free
+  snd_ctl_close
+  yd_dal_common.soundrecord.control
+  yd_dal_common.soundrecord.status
+  yd_dal_common.soundplayer.control
+  yd_dal_common.soundplayer.status
+  cat /userdata/cfg/wpa_supplicant.conf.bak | grep -A 1 ssid
+  /userdata/cfg/license
+  cvitek_eqdrc_limiterparam_attacktimems
+  cvitek_eqdrc_limiterparam_releasetimems
+  cvitek_eqdrc_limiterparam_thresholddb
+  cvitek_eqdrc_limiterparam_postgain
+  hal-audio
+  /usr/configs/youdao_hal_audio_config.json
+  (%s:%s:%d)get cvitek_eqdrc_limiterparam_attacktimems failed!
+  (%s:%s:%d)get cvitek_eqdrc_limiterparam_releasetimems failed!
+  (%s:%s:%d)get cvitek_eqdrc_limiterparam_thresholddb failed!
+  softvol_cap
+  plug:mic_and_ref
+  (%s:%s:%d)No Mem for hal-audio pri!
+  (%s:%s:%d)stDrcLimiterParams.attackTimeMs :%d
+  (%s:%s:%d)stDrcLimiterParams.releaseTimeMs :%d
+  (%s:%s:%d)stDrcLimiterParams.thresholdDb :%f
+  (%s:%s:%d)stDrcLimiterParams.postGain :%f
+  /userdisk/hal_audio_before.pcm
+  /userdisk/hal_audio_after.pcm
+  (%s:%s:%d)snd_pcm_open error: %s
+  (%s:%s:%d)snd_pcm_hw_params_get_rate_min error: %s
+  (%s:%s:%d)snd_pcm_hw_params_get_rate_max error: %s
+  youdao_hal_audio_init
+  youdao_hal_audio_check_mac_address_valid
+  youdao_hal_audio_get_audio_device_status
+  youdao_hal_audio_set_params
+  youdao_hal_audio_open
+  youdao_hal_audio_close
+  youdao_hal_audio_quick_close
+  youdao_hal_audio_xrun
+  youdao_hal_audio_suspend
+  youdao_hal_audio_write
+  youdao_hal_audio_read
+  (%s:%d)snd_ctl_elem_id_malloc error: %s!
+  (%s:%d)snd_ctl_ascii_elem_id_parse error: %s!
+  (%s:%d)snd_ctl_open error: %s!
+  (%s:%d)snd_ctl_elem_info_malloc error: %s!
+  (%s:%d)snd_ctl_elem_info error: %s!
+  (%s:%d)snd_ctl_elem_value_malloc error: %s!
+  (%s:%d)snd_ctl_elem_read error: %s!
+  (%s:%d)snd_ctl_ascii_value_parse error: %s!
+  (%s:%d)snd_ctl_elem_write error: %s!
+  Youdao OpenEar
+  /userdisk
+  /userdisk/uresource
+  /userdisk/lost+found
+  rm -rf /userdisk/Favorite
+  rm -rf /userdata/miniapp/resources/env.json
+  rm -rf /userdisk/miniapp/resources/env.json
+  mkdir -p /userdata/recovery/
+  echo -n '--wipe_all' > /userdata/recovery/command
+  cat /userdata/cfg/.alarm | grep uuid | awk -F= '{print $2}'
+  cat /userdata/cfg/.alarm | grep duration | awk -F= '{print $2}'
+  echo uuid=0000-0000-0000-0000 > /userdata/cfg/.alarm
+  echo duration=0 >> /userdata/cfg/.alarm
+  echo '' >> /userdata/applog/rtc_wake.log
+  echo [S] $(date) >> /userdata/applog/rtc_wake.log
+  echo sleep=1 >> /userdata/applog/rtc_wake.log
+  devmem 0xff300048 >> /userdata/applog/rtc_wake.log
+  echo sleep=0 >> /userdata/applog/rtc_wake.log
+  cat /sys/class/rtc/rtc0/wakealarm >> /userdata/applog/rtc_wake.log
+  echo uuid=%s > /userdata/cfg/.alarm
+  echo duration=%d >> /userdata/cfg/.alarm
+  cat /userdata/cfg/.alarm >> /userdata/applog/rtc_wake.log
+  echo [E] wakeup $(date) >> /userdata/applog/rtc_wake.log
+  /userdata/cfg/.alarm
+==== alsa-lib/libasound_module_conf_pulse.so hits=0
+==== alsa-lib/libasound_module_ctl_arcam_av.so hits=8
+  snd_ctl_elem_id_set_name
+  snd_ctl_elem_id_set_numid
+  snd_ctl_elem_id_set_interface
+  snd_ctl_elem_id_get_numid
+  snd_ctl_elem_id_get_name
+  _snd_ctl_arcam_av_open
+  snd_ctl_ext_create
+  __snd_ctl_arcam_av_open_dlsym_control_001
+==== alsa-lib/libasound_module_ctl_bluealsa.so hits=8
+  snd_ctl_elem_id_set_interface
+  snd_ctl_elem_id_set_name
+  snd_ctl_elem_id_get_numid
+  snd_ctl_elem_id_get_name
+  _snd_ctl_bluealsa_open
+  snd_ctl_ext_create
+  __snd_ctl_bluealsa_open_dlsym_control_001
+  SoftVolume
+==== alsa-lib/libasound_module_ctl_oss.so hits=7
+  snd_ctl_elem_id_get_numid
+  snd_ctl_elem_id_get_name
+  snd_ctl_elem_id_set_interface
+  snd_ctl_elem_id_set_name
+  _snd_ctl_oss_open
+  snd_ctl_ext_create
+  __snd_ctl_oss_open_dlsym_control_001
+==== alsa-lib/libasound_module_ctl_pulse.so hits=8
+  snd_ctl_elem_id_set_interface
+  snd_ctl_elem_id_set_name
+  snd_ctl_elem_id_get_numid
+  snd_ctl_elem_id_get_name
+  _snd_ctl_pulse_open
+  snd_ctl_open_fallback
+  snd_ctl_ext_create
+  __snd_ctl_pulse_open_dlsym_control_001
+==== alsa-lib/libasound_module_pcm_a52.so hits=44
+  snd_pcm_free_chmaps
+  snd_pcm_dump_setup
+  snd_pcm_dump
+  snd_pcm_poll_descriptors_revents
+  snd_pcm_poll_descriptors
+  snd_pcm_poll_descriptors_count
+  snd_pcm_writei
+  snd_pcm_drain
+  snd_pcm_close
+  snd_pcm_prepare
+  snd_pcm_sw_params_get_avail_min
+  snd_pcm_sw_params_get_start_threshold
+  snd_pcm_sw_params_get_boundary
+  snd_pcm_sw_params_sizeof
+  snd_pcm_sw_params_current
+  snd_pcm_sw_params_set_avail_min
+  snd_pcm_sw_params_set_start_threshold
+  snd_pcm_sw_params
+  snd_pcm_hw_free
+  snd_pcm_state
+  snd_pcm_avail
+  snd_pcm_drop
+  snd_pcm_start
+  snd_pcm_hw_params_malloc
+  snd_pcm_hw_params_any
+  snd_pcm_hw_params_set_access
+  snd_pcm_hw_params_set_channels
+  snd_pcm_hw_params_set_format
+  snd_pcm_hw_params_set_rate
+  snd_pcm_hw_params_set_period_size_near
+  snd_pcm_hw_params_set_buffer_size_near
+  snd_pcm_hw_params
+  _snd_pcm_a52_open
+  snd_pcm_format_value
+  snd_pcm_open
+  snd_pcm_format_physical_width
+  snd_pcm_ioplug_set_param_list
+  snd_pcm_ioplug_set_param_minmax
+  snd_pcm_hw_params_get_buffer_size_max
+  snd_pcm_hw_params_get_periods_max
+  snd_pcm_linear_open
+  snd_pcm_ioplug_create
+  snd_pcm_ioplug_delete
+  __snd_pcm_a52_open_dlsym_pcm_001
+==== alsa-lib/libasound_module_pcm_bluealsa.so hits=16
+  snd_pcm_ioplug_hw_avail
+  snd_pcm_avail
+  snd_pcm_ioplug_mmap_areas
+  snd_pcm_sw_params_get_boundary
+  snd_pcm_sw_params_get_avail_min
+  snd_pcm_format_physical_width
+  snd_pcm_dump_setup
+  _snd_pcm_bluealsa_open
+  snd_pcm_stream_name
+  snd_pcm_ioplug_create
+  snd_pcm_ioplug_set_param_list
+  snd_pcm_ioplug_set_param_minmax
+  snd_pcm_ioplug_delete
+  __snd_pcm_bluealsa_open_dlsym_pcm_001
+  SoftVolume
+  get_snd_pcm_format
+==== alsa-lib/libasound_module_pcm_oss.so hits=10
+  snd_pcm_format_physical_width
+  snd_pcm_format_name
+  snd_pcm_ioplug_reinit_status
+  snd_pcm_bytes_to_frames
+  _snd_pcm_oss_open
+  snd_pcm_ioplug_create
+  snd_pcm_ioplug_set_param_list
+  snd_pcm_ioplug_set_param_minmax
+  snd_pcm_ioplug_delete
+  __snd_pcm_oss_open_dlsym_pcm_001
+==== alsa-lib/libasound_module_pcm_pulse.so hits=13
+  snd_pcm_format_physical_width
+  snd_pcm_format_name
+  snd_pcm_sw_params_get_start_threshold
+  snd_pcm_bytes_to_frames
+  snd_pcm_ioplug_set_state
+  snd_pcm_format_set_silence
+  _snd_pcm_pulse_open
+  snd_pcm_ioplug_create
+  snd_pcm_ioplug_set_param_list
+  snd_pcm_ioplug_set_param_minmax
+  snd_pcm_ioplug_delete
+  snd_pcm_open_fallback
+  __snd_pcm_pulse_open_dlsym_pcm_001
+==== alsa-lib/libasound_module_pcm_rockaa.so hits=35
+  snd_pcm_hw_params_get_period_size
+  snd_pcm_hw_params_get_rate
+  snd_pcm_hw_params_get_channels
+  snd_pcm_hw_params_set_period_size_near
+  rockaa_play_effect_create
+  rockaa_capt_effect_create
+  rockaa_play_effect_destroy
+  rockaa_capt_effect_destroy
+  rockaa_play_effect_process
+  rockaa_capt_effect_process
+  _snd_pcm_rockaa_open
+  snd_pcm_extplug_create
+  snd_pcm_extplug_set_param_list
+  snd_pcm_extplug_set_slave_param_list
+  snd_pcm_extplug_set_param_minmax
+  snd_pcm_extplug_set_slave_param_minmax
+  __snd_pcm_rockaa_open_dlsym_pcm_001
+  librockaa.so
+  libasound_module_pcm_rockaa.so
+  pcm_rockaa.c
+  rockaa playback handle is NULL
+  rockaa playback create failed: %d
+  rockaa playback create success
+  rockaa capture handle is NULL
+  rockaa capture create failed: %d
+  rockaa capture create success, ch_out=%d
+  rockaa playback effect failed: %d
+  rockaa capture effect failed: %d
+  No slave configuration for filrrockaa pcm
+  RockAA ALSA Plugin
+  [tagI] rockaa play: rate=%d, channels=%d nb_samples=%d debug_mode=%d conf_path: %s
+  [tagI] rockaa capt: rate=%d, channels=%d nb_samples=%d debug_mode=%d conf_path: %s
+  rockaa_hw_params
+  rockaa_close
+  rockaa_transfer
+==== alsa-lib/libasound_module_pcm_upmix.so hits=10
+  snd_pcm_free_chmaps
+  snd_pcm_areas_copy
+  snd_pcm_area_copy
+  _snd_pcm_upmix_open
+  snd_pcm_extplug_create
+  snd_pcm_extplug_set_param_minmax
+  snd_pcm_extplug_set_slave_param_minmax
+  snd_pcm_extplug_set_param_list
+  snd_pcm_extplug_set_slave_param_list
+  __snd_pcm_upmix_open_dlsym_pcm_001
+==== alsa-lib/libasound_module_pcm_vdownmix.so hits=7
+  snd_pcm_free_chmaps
+  _snd_pcm_vdownmix_open
+  snd_pcm_extplug_create
+  snd_pcm_extplug_set_param_minmax
+  snd_pcm_extplug_set_slave_param_list
+  snd_pcm_extplug_set_param_list
+  __snd_pcm_vdownmix_open_dlsym_pcm_001
+==== alsa-lib/libasound_module_rate_lavrate.so hits=5
+  _snd_pcm_rate_lavrate_open
+  _snd_pcm_rate_lavrate_higher_open
+  _snd_pcm_rate_lavrate_high_open
+  _snd_pcm_rate_lavrate_fast_open
+  _snd_pcm_rate_lavrate_faster_open
+==== alsa-lib/libasound_module_rate_lavrate_fast.so hits=5
+  _snd_pcm_rate_lavrate_open
+  _snd_pcm_rate_lavrate_higher_open
+  _snd_pcm_rate_lavrate_high_open
+  _snd_pcm_rate_lavrate_fast_open
+  _snd_pcm_rate_lavrate_faster_open
+==== alsa-lib/libasound_module_rate_lavrate_faster.so hits=5
+  _snd_pcm_rate_lavrate_open
+  _snd_pcm_rate_lavrate_higher_open
+  _snd_pcm_rate_lavrate_high_open
+  _snd_pcm_rate_lavrate_fast_open
+  _snd_pcm_rate_lavrate_faster_open
+==== alsa-lib/libasound_module_rate_lavrate_high.so hits=5
+  _snd_pcm_rate_lavrate_open
+  _snd_pcm_rate_lavrate_higher_open
+  _snd_pcm_rate_lavrate_high_open
+  _snd_pcm_rate_lavrate_fast_open
+  _snd_pcm_rate_lavrate_faster_open
+==== alsa-lib/libasound_module_rate_lavrate_higher.so hits=5
+  _snd_pcm_rate_lavrate_open
+  _snd_pcm_rate_lavrate_higher_open
+  _snd_pcm_rate_lavrate_high_open
+  _snd_pcm_rate_lavrate_fast_open
+  _snd_pcm_rate_lavrate_faster_open
+==== alsa-lib/libasound_module_rate_speexrate.so hits=23
+  alsa_lib_resampler_process_interleaved_int
+  alsa_lib_resampler_set_rate_frac
+  alsa_lib_resampler_reset_mem
+  alsa_lib_resampler_destroy
+  alsa_lib_resampler_init_frac
+  alsa_lib_resampler_get_ratio
+  _snd_pcm_rate_speexrate_open
+  _snd_pcm_rate_speexrate_best_open
+  _snd_pcm_rate_speexrate_medium_open
+  alsa_lib_resampler_process_float
+  alsa_lib_resampler_process_int
+  alsa_lib_resampler_process_interleaved_float
+  alsa_lib_resampler_get_rate
+  alsa_lib_resampler_set_rate
+  alsa_lib_resampler_set_quality
+  alsa_lib_resampler_init
+  alsa_lib_resampler_get_quality
+  alsa_lib_resampler_set_input_stride
+  alsa_lib_resampler_get_input_stride
+  alsa_lib_resampler_set_output_stride
+  alsa_lib_resampler_get_output_stride
+  alsa_lib_resampler_skip_zeros
+  alsa_lib_resampler_strerror
+==== alsa-lib/libasound_module_rate_speexrate_best.so hits=23
+  alsa_lib_resampler_process_interleaved_int
+  alsa_lib_resampler_set_rate_frac
+  alsa_lib_resampler_reset_mem
+  alsa_lib_resampler_destroy
+  alsa_lib_resampler_init_frac
+  alsa_lib_resampler_get_ratio
+  _snd_pcm_rate_speexrate_open
+  _snd_pcm_rate_speexrate_best_open
+  _snd_pcm_rate_speexrate_medium_open
+  alsa_lib_resampler_process_float
+  alsa_lib_resampler_process_int
+  alsa_lib_resampler_process_interleaved_float
+  alsa_lib_resampler_get_rate
+  alsa_lib_resampler_set_rate
+  alsa_lib_resampler_set_quality
+  alsa_lib_resampler_init
+  alsa_lib_resampler_get_quality
+  alsa_lib_resampler_set_input_stride
+  alsa_lib_resampler_get_input_stride
+  alsa_lib_resampler_set_output_stride
+  alsa_lib_resampler_get_output_stride
+  alsa_lib_resampler_skip_zeros
+  alsa_lib_resampler_strerror
+==== alsa-lib/libasound_module_rate_speexrate_medium.so hits=23
+  alsa_lib_resampler_process_interleaved_int
+  alsa_lib_resampler_set_rate_frac
+  alsa_lib_resampler_reset_mem
+  alsa_lib_resampler_destroy
+  alsa_lib_resampler_init_frac
+  alsa_lib_resampler_get_ratio
+  _snd_pcm_rate_speexrate_open
+  _snd_pcm_rate_speexrate_best_open
+  _snd_pcm_rate_speexrate_medium_open
+  alsa_lib_resampler_process_float
+  alsa_lib_resampler_process_int
+  alsa_lib_resampler_process_interleaved_float
+  alsa_lib_resampler_get_rate
+  alsa_lib_resampler_set_rate
+  alsa_lib_resampler_set_quality
+  alsa_lib_resampler_init
+  alsa_lib_resampler_get_quality
+  alsa_lib_resampler_set_input_stride
+  alsa_lib_resampler_get_input_stride
+  alsa_lib_resampler_set_output_stride
+  alsa_lib_resampler_get_output_stride
+  alsa_lib_resampler_skip_zeros
+  alsa_lib_resampler_strerror
+==== oem/SoundPlayer hits=113
+  YouDaoPlayerLim_Delete
+  YouDaoPlayerLim_Process
+  YouDaoPlayerLim_New
+  libyoudao_player_lim.so
+  libyoudao_afe_lim.so
+  <build-path>
+  N13YDALCOMMONAPI15YSoundPlayerLogE
+  /data/cfg/soundplayer.cfg
+  https://dictpen-server-test.youdao.com
+  https://dictpen-server.youdao.com
+  youDaoSpeechInitConfig
+  <build-path>
+  #### youDaoSpeechInitConfig enter ,youdaoTTsFeatur
+  @@@@ YTTSPlayer youDaoSpeechInitConfig Lang JP
+  @@@@ YTTSPlayer youDaoSpeechInitConfig Lang KO
+  @@@@ YTTSPlayer youDaoSpeechInitConfig Lang CN-pi
+  #### switchAutoPronType enter ,youdaoTTsFeatur:
+  /userdisk/logTTS.log
+   Finished by youDaoOffline
+  offline_youdao_tts_play_receivefirstdata
+   bytes received from youdaoNewTTS,received first data.
+  /userdisk/player/tts_out.pcm
+  open /userdisk/player_audio/player_audio.pcm file failed
+  /oem/YoudaoDictPen/output/tts/Fontsyd/model
+  <build-path>
+  /oem/YoudaoDictPen/output/SoundPlayer
+  <build-path>
+  YSoundPlayer
+  @@@@ YSoundPlayer::stop stop 
+  @@@@ YSoundPlayer::quickStop() stop 
+  YSoundPlayer::playFile YMEDIAPLAYER->setPosition
+  YSoundPlayer::playFile YMEDIAPLAYER->isPlaying() false
+  YSoundPlayer::playFile=strFilename=
+  YSoundPlayer::playTts task start before 
+  YSoundPlayer::playData==len==
+  YSoundPlayer::getDuration()====
+  SoundPlayerStart
+  YSoundPlayer::playMedia YMEDIAPLAYER->isPlaying() false
+  /userdisk/tts_text.tmp
+  youdao_stream_tts
+  @@@@ ubus call YSOUNDPLAYER->stop()
+  @@@@ ubus call YSOUNDPLAYER->quickStop()
+  NSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI12YSoundPlayerEFbvEPS5_EEEEbEE
+  NSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI12YSoundPlayerEFbvEPS5_EEEEbEE
+  St23_Sp_counted_ptr_inplaceIN13YDALCOMMONAPI12YSoundPlayer4Task4DataESaIS3_ELN9__gnu_cxx12_Lock_policyE2EE
+  St23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI12YSoundPlayerEFbvEPS6_EEEEbEESaISC_ELN9__gnu_cxx12_Lock_policyE2EE
+  St23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI12YSoundPlayerEFbvEPS6_EEEEbEESaISC_ELN9__gnu_cxx12_Lock_policyE2EE
+  NSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI12YSoundPlayerEFbvEPS6_EEEEbEEFvvEPSC_EEEEEE
+  NSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_DeleterEENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI12YSoundPlayerEFbvEPSB_EEEEbEE
+  *ZN13YDALCOMMONAPI12YSoundPlayer7playTtsENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS6_RKiRKbS8_EUliS8_iE_
+  *NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN13YDALCOMMONAPI12YSoundPlayerC4EvEUlvE_EEEEEE
+  <build-path>
+  /userdata/DictPenData/userTag
+  /userdata/DictPenData/userIdentity
+  /userdata/DictPenData/userGender
+  /userdata/DictPenData/userId
+  /userdata/DictPenData/userName
+  /userdata/DictPenData/userAvatarPath
+  /userdata/cfg/loginCookie
+  <build-path>
+  <build-path>
+  echo "SoundPlayer startup!" > /dev/console
+  /oem/YoudaoDictPen/output/configs/zlog_soundplayer.conf
+  soundplayer
+  <build-path>
+  SoundPlayer startup
+  /userdisk/player
+  SoundPlayer startup : 
+  echo "SoundPlayer startup complete!" > /dev/console
+  SoundPlayer startup complete : 
+  SoundPlayer startup time : 
+  <build-path>
+  /oem/YoudaoDictPen/output/configs/audiogain/youdao_player_lim.bin
+  SOUNDPLAYER_DEBUG_LOG
+  /userdisk/SoundPlayer/mtpTmp
+  /oem/YoudaoDictPen/output/configs/soundeffect/se_speaker_mode.conf
+  /oem/YoudaoDictPen/output/configs/soundeffect/se_bass_mode.conf
+  <build-path>
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal29YStreamTtsAudioCreaterPrivateEFvSt10shared_ptrINS2_19StreamTtsAudioFrameEEELb1EE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal29YStreamTtsAudioCreaterPrivateEFvSt10shared_ptrINS2_19StreamTtsAudioFrameEEEE
+  St5_BindIFMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal29YStreamTtsAudioCreaterPrivateEFvSt10shared_ptrINS2_19StreamTtsAudioFrameEEEPS4_St12_PlaceholderILi1EEEE
+  *ZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal29YStreamTtsAudioCreaterPrivate19startCreateTtsAudioEvEUlvE_
+  *ZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal29YStreamTtsAudioCreaterPrivate17onAudioFrameReadyESt10shared_ptrINS1_19StreamTtsAudioFrameEEEUlvE_
+  <build-path>
+  St23enable_shared_from_thisIN11YDALBASEAPI8observer6detail12ObserverImplIJSt10shared_ptrIN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS19StreamTtsAudioFrameEEEEEE
+  N11YDALBASEAPI8observer6detail12ObserverImplIJSt10shared_ptrIN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS19StreamTtsAudioFrameEEEEE
+  NSt6thread11_State_implINS_8_InvokerISt5tupleIJZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal34YStreamTtsAudioCreaterLocalPrivate9startTaskERKSt10shared_ptrINS5_13StreamTtsTaskEEEUlvE_EEEEEE
+  ZN11YDALBASEAPI8observer6detail12ObserverImplIJSt10shared_ptrIN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS19StreamTtsAudioFrameEEEE4emitIJS8_EEEvDpRKT_EUlvE_
+  St23_Sp_counted_ptr_inplaceIN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS19StreamTtsAudioFrameESaIS3_ELN9__gnu_cxx12_Lock_policyE2EE
+  St23_Sp_counted_ptr_inplaceIN11YDALBASEAPI8observer6detail12ObserverImplIJSt10shared_ptrIN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS19StreamTtsAudioFrameEEEEESaISA_ELN9__gnu_cxx12_Lock_policyE2EE
+  <build-path>
+  SOUNDPLAYER_TEST_URL
+  wss://hardware-wrapper-server-test.youdao.com/ws/tts
+  wss://hardware-wrapper-server.youdao.com/ws/tts
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFvvELb1EE
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFvPcmELb1EE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFvvEE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFvPcmEE
+  St5_BindIFMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFvvEPS4_EE
+  St5_BindIFMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS4_St12_PlaceholderILi1EESG_ILi2EEEE
+  St5_BindIFMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivateEFvPcmEPS4_St12_PlaceholderILi1EES9_ILi2EEEE
+  ZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivate4initEvEUlvE_
+  ZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivate4initEvEUlvE0_
+  ZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivate4initEvEUlvE1_
+  ZN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal35YStreamTtsAudioCreaterRemotePrivate4initEvEUlvE2_
+  <build-path>
+  NSt6thread11_State_implINS_8_InvokerISt5tupleIJMN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS8Internal28YStreamTtsAudioPlayerPrivateEFvvEPS7_EEEEEE
+  <build-path>
+  <build-path>
+  <build-path>
+  St23_Sp_counted_ptr_inplaceIN13YDALCOMMONAPI11SOUNDPLAYER9STREAMTTS13StreamTtsTaskESaIS3_ELN9__gnu_cxx12_Lock_policyE2EE
+==== oem/SoundRecord hits=150
+  _ZSt4moveIN9__gnu_cxx17__normal_iteratorIPN8nlohmann10basic_jsonISt3mapSt6vectorNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEblmdSaNS2_14adl_serializerES5_IhSaIhEEEES5_ISF_SaISF_EEEESt20back_insert_iteratorISI_EET0_T_SN_SM_
+  libyoudao_afe_lim.so
+  libyoudao_player_lim.so
+  <build-path>
+  YSoundRecordPrivate::startRecord()
+  YSoundRecordPrivate::setSpeechAsrTransParam()
+  YSoundRecordPrivate::setSpeechXunfeiAsrTransParam()
+  YSoundRecordPrivate::startSpeechAsrTrans()
+  YSoundRecordPrivate::startSpeechXunfeiAsrTrans()
+  YSoundRecordPrivate::setThresholdScore()
+  YSoundRecordPrivate::setAccent()
+  YSoundRecordPrivate::badwordsSent() score : 
+  @@@ YSoundRecordPrivate::writeShm len 
+  YSoundRecordPrivate::writeShm  start
+  YSoundRecordPrivate::writeShm  failed
+  YSoundRecordPrivate::writeShm  end
+  notifySoundRecordHadStarted
+  YSoundRecordPrivate::notifySoundRecordHadStarted()
+  =YSoundRecordPrivate::isOnline=1=
+  =YSoundRecordPrivate::isOnline=2=
+  YSoundRecordPrivate::stopSpeech()
+  YSoundRecordPrivate::stopSpeech() 1
+  @@@ YSoundRecordPrivate::m_recordCmdType= 
+  @@@ YSoundRecordPrivate::onWakedChanged: 
+  YSoundRecord::notifySoundRecordHadStarted()
+  YSoundRecordPrivate::setSpeechParam()
+  YSoundRecordPrivate::setUseYDOnlineASR()
+  YSoundRecordPrivate::startSpeech()
+  YSoundRecordPrivate::SPEECHASR->sendAudioStart(taskId, genieConfig);
+  YSoundRecordPrivate::setUseYDOnlineCAPT
+  YSoundRecordPrivate::startFollow()
+  YSoundRecordPrivate::wordScore() word : 
+  YSoundRecordPrivate::stopRecord()
+  YSoundRecordPrivate::stopFollow()
+  ~YSoundRecordPrivate
+  YSoundRecordPrivate::~YSoundRecordPrivate()
+  ~YSoundRecord
+  YSoundRecord::~YSoundRecord()
+  @@@ YSoundRecordPrivate::onWavFileSaved: 
+  YSoundRecordPrivate::speechResultMonitor
+  lw=YSoundRecordPrivate::processIpcMsg data: 
+  onSoundRecordControlChanged
+  ###@@::onSoundRecordControlChanged()
+  @@@@@@@@@@@@ SoundRecordUBUS
+  /userdata/shm/SoundRecord2Miniapp
+  /userdata/shm/Miniapp2SoundRecord
+  C*ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE3_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE4_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE5_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE6_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE7_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE8_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE9_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE10_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE11_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE12_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE13_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE14_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE15_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE16_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE17_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE18_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE19_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE20_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE21_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE22_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE23_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE24_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE25_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE26_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE27_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE28_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE29_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE30_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE31_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE32_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE33_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE34_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE35_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE36_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE37_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE38_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE39_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE40_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE41_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE42_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE43_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE44_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE45_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE46_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE47_
+  *ZN13YDALCOMMONAPI8Internal19YSoundRecordPrivate13processIpcMsgEPcEUlvE48_
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvPKhRKjELb1EE
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFviELb1EE
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvPKhRKjEE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFviEE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  NSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFbvEPS6_EEEEbEE
+  NSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFbvEPS6_EEEEbEE
+  St5_BindIFMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvPKhRKjEPS2_St12_PlaceholderILi1EESA_ILi2EEEE
+  St5_BindIFMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFviEPS2_St12_PlaceholderILi1EEEE
+  St5_BindIFMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS2_St12_PlaceholderILi1EEEE
+  St5_BindIFMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS2_St12_PlaceholderILi1EEEE
+  St23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  St23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  NSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEEE
+  NSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_DeleterEENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal19YSoundRecordPrivateEFbvEPSC_EEEEbEE
+  <build-path>
+  echo "SoundRecord startup!" > /dev/console
+  /oem/YoudaoDictPen/output/configs/zlog_soundrecord.conf
+  soundrecord
+  <build-path>
+  SoundRecord startup
+  SoundRecord startup : 
+  echo "SoundRecord startup complete!" > /dev/console
+  SoundRecord startup complete : 
+  SoundRecord startup time : 
+  <build-path>
+  wss://openapi.youdao.com/stream_lipo
+  /oem/YoudaoDictPen/output/configs/poemrecite/poemrecite.json
+  St5_BindIFMN13YDALCOMMONAPI8Internal18YPoemRecitePrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvEPS2_St12_PlaceholderILi1EESF_ILi2EESF_ILi3EEEE
+  <build-path>
+  wss://chat-dictpen.youdao.com/ws/chat
+  wss://chat.youdao.com/ws/chat
+  /oem/YoudaoDictPen/output/SpeechNLP.txt
+  /oem/YoudaoDictPen/output/configs/speechasr/speechasr.json
+  St5_BindIFMN13YDALCOMMONAPI8Internal17YSpeechAsrPrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvEPS2_St12_PlaceholderILi1EESF_ILi2EESF_ILi3EEEE
+  <build-path>
+  <build-path>
+  /oem/YoudaoDictPen/output/asr/
+  <build-path>
+  <build-path>
+  wss://openapi.youdao.com/stream_speech_trans
+  wss://test-stream-speech-trans.site.youdao.com/stream_speech_trans
+  <build-path>
+  /userdisk/record/CloudNote
+  /oem/YoudaoDictPen/output/configs/speechasr/longspeechasr.json
+  wss://openapi.youdao.com/stream_asropenapi
+  wss://asrlitedoc.inner.youdao.com/stream_asropenapi
+  <build-path>
+  wss://hardware-wrapper-server-test.youdao.com/ws/asr
+  wss://hardware-wrapper-server.youdao.com/ws/asr
+  St5_BindIFMN13YDALCOMMONAPI8Internal22YSpeechShortAsrPrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvEPS2_St12_PlaceholderILi1EESF_ILi2EESF_ILi3EEEE
+  <build-path>
+  wss://hardware-wrapper-server-test.youdao.com/ws/speech
+  wss://hardware-wrapper-server.youdao.com/ws/speech
+  St5_BindIFMN13YDALCOMMONAPI8Internal28YSpeechXunFeiAsrTransPrivateEFviRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPvEPS2_St12_PlaceholderILi1EESF_ILi2EESF_ILi3EEEE
+==== oem/libyddal_adapter.so hits=32
+  _ZNSt17_Function_handlerIFvPcmPvESt5_BindIFMN11YADAPTERAPI16YFollowWebsocketEFvS0_mEPS5_St12_PlaceholderILi1EES9_ILi2EEEEE10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  YouDaoBf_New
+  YouDaoBf_Start
+  YouDaoAfeLim_New
+  YouDaoBf_Delete
+  YouDaoAfeLim_Delete
+  YouDaoAfeLim_Process
+  YouDaoBf_Process
+  libyoudao_player_lim.so
+  libyoudao_afe_lim.so
+  /userdisk/Music/
+  /userdisk/player/device_write.pcm
+  /userdisk/player/device_write_with_buf.pcm
+  SOUNDPLAYER_DEBUG_LOG
+  SOUNDPLAYER_DEBUG_WIRTE_LOG
+  /userdisk/player/resampleAudioOutput_%d_%d.pcm
+  wss://openapi.youdao.com/streamCapt
+  /userdisk/record/audioResultOutData.wav
+  /userdisk/record
+  /oem/YoudaoDictPen/output/configs/bf.bin
+  /oem/YoudaoDictPen/output/configs/youdao_afe_lim.bin
+  =lw=test=isYouDaoBt=
+  /userdisk/record/audioRawData.pcm
+  /userdisk/record/packageData.pcm
+  /userdisk/record/resampleData.pcm
+  /userdisk/record/audioAfeLimOutData.pcm
+  /userdisk/record/audioBfInData.pcm
+  /userdisk/record/audioBfOutData.pcm
+  /userdisk/record/
+  mv /userdisk/record/audioResultOutData.wav 
+==== oem/libyddal_adapter_core.so hits=30
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZNSt4pairISt8functionIFvbNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvbNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  youdao_console_run
+  youdao_get_usb_status
+  _ZTISt5_BindIFMN11YADAPTERAPI8Internal22YHeadSetAdapterPrivateEFv19audio_device_type_tRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS2_St12_PlaceholderILi1EESF_ILi2EEEE
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZNSt4pairISt8functionIFviNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFviNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZTSSt5_BindIFMN11YADAPTERAPI8Internal22YHeadSetAdapterPrivateEFv19audio_device_type_tRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS2_St12_PlaceholderILi1EESF_ILi2EEEE
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_iEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_iEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  youdao_safe_powerdown
+  youdao_safe_reboot
+  youdao_set_adb
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  youdao_get_usb_status, ret: 
+  /userdisk/Music/gsensor-
+  St5_BindIFMN11YADAPTERAPI8Internal22YHeadSetAdapterPrivateEFv19audio_device_type_tRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS2_St12_PlaceholderILi1EESF_ILi2EEEE
+   /userdisk
+  YSystemInfoAdapterPrivate::powerOff========youdao_safe_powerdown
+  YSystemInfoAdapterPrivate::reboot========youdao_safe_reboot
+  youdao_set_adb succsess
+  youdao_set_adb failed
+  /userdata/cfg/system_info.bin
+==== oem/libyddal_business_core.so hits=364
+  _ZTISt5_BindIFMN7YDALAPI8Internal27YDictQueryConnectionPrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EPS3_St12_PlaceholderILi1EESF_ILi2EEEE
+  _ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EEC2ISt5_BindIFMN7YDALAPI8Internal27YDictQueryConnectionPrivate21resourceEventListenerEFvRKS5_SF_EPSD_St12_PlaceholderILi1EESJ_ILi2EEEEvEEOT_
+  _ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EEC1ISt5_BindIFMN7YDALAPI8Internal27YDictQueryConnectionPrivate21resourceEventListenerEFvRKS5_SF_EPSD_St12_PlaceholderILi1EESJ_ILi2EEEEvEEOT_
+  _ZTSSt5_BindIFMN7YDALAPI8Internal27YDictQueryConnectionPrivate21resourceEventListenerEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESB_EPS3_St12_PlaceholderILi1EESF_ILi2EEEE
+  _ZN7YDALAPI17YHttpCommonParams2v18addParamISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4hashIS9_ESt8equal_toIS9_ESaISt4pairIKS9_S9_EEEEEvRT_RSF_SL_
+  _ZN7YDALAPI17YHttpCommonParams2v125getCommonParamsAndAppInfoISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4hashIS9_ESt8equal_toIS9_ESaISt4pairIKS9_S9_EEEEEvRSF_RT_
+  _ZN7YDALAPI17YHttpCommonParams2v110signParamsISt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_St4hashIS9_ESt8equal_toIS9_ESaISt4pairIKS9_S9_EEEEERT_SK_RSF_SL_
+  _ZNSt6vectorISt4pairIlS_INSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPKwNS1_12basic_stringIwSt11char_traitsIwESaIwEEEEEEESaISD_EEESaISG_EE17_M_realloc_insertIJRlRKSF_EEEvNS4_IPSG_SI_EEDpOT_
+  _ZNSt6vectorISt4pairIlS_INSt7__cxx119sub_matchIN9__gnu_cxx17__normal_iteratorIPKwNS1_12basic_stringIwSt11char_traitsIwESaIwEEEEEEESaISD_EEESaISG_EE12emplace_backIJRlRKSF_EEEvDpOT_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbESt5_BindIFMN7YDALAPI19YLoginModulePrivateEFvRKS5_bEPS9_St12_PlaceholderILi1EESF_ILi2EEEEE9_M_invokeERKSt9_Any_dataOS5_Ob
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbESt5_BindIFMN7YDALAPI19YLoginModulePrivateEFvRKS5_bEPS9_St12_PlaceholderILi1EESF_ILi2EEEEE10_M_managerERSt9_Any_dataRKSL_St18_Manager_operation
+  _ZNSt17_Function_handlerIFvvEZN11YDALBASEAPI8observer6detail12ObserverImplIJibEE4emitIJN7YDALAPI10ActionNameEbEEEvDpRKT_EUlvE_E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvN7YDALAPI10ModuleTypeEPKcEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEESt10_Select1stISG_ESt4lessIjESaISG_EE17_M_emplace_uniqueIJRjSF_EEES0_ISt17_Rb_tree_iteratorISG_EbEDpOT_
+  _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEEC2IPKS8_EET_SP_mRKSF_RKSD_RKS9_St17i
+  _ZNSt10_HashtableINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairIKS5_S5_ESaIS8_ENSt8__detail10_Select1stESt8equal_toIS5_ESt4hashIS5_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEEC1IPKS8_EET_SP_mRKSF_RKSD_RKS9_St17i
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface8InstanceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface9setUseLLMEb
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface18startSpeechServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17stopSpeechServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface23fetchSpeechServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22startSpeechLongServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface21stopSpeechLongServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface27fetchSpeechLongServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface26startSpeechAsrTransServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface25stopSpeechAsrTransServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface31fetchSpeechAsrTransServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface23startSpeechShortServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22stopSpeechShortServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface28fetchSpeechShortServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface16startCaptServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface15stopCaptServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface21fetchCaptServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface11startRecordEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface12badwordsSentEf
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22startPoemReciteServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface21stopPoemReciteServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface27fetchPoemReciteServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17resetSelfWkpCountEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface14startRemoteWkpEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface13stopRemoteWkpEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface35registerTextMessageReceivedCallbackESt8functionIFvPcmPvEES3_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface37registerBinaryMessageReceivedCallbackESt8functionIFvPcmPvEES3_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_ibS6_S6_i
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface11startFollowERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface10stopFollowENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface18setUseYDOnlineCAPTENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_S6_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate17onWifiQualChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate15onWifiScanErrorERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate19onWifiStatusChangedEb
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate17onWifiListChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZNSt17_Function_handlerIFvbESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvbEPS4_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOb
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_ESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_SC_EPSA_St12_PlaceholderILi1EESG_ILi2EEEEE9_M_invokeERKSt9_Any_dataOS5_SP_
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_EPSA_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_bEPSA_St12_PlaceholderILi1EESG_ILi2EEEEE9_M_invokeERKSt9_Any_dataOS5_Ob
+  _ZNSt17_Function_handlerIFvPcmPvESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFbS0_mS1_EPS6_St12_PlaceholderILi1EESA_ILi2EESA_ILi3EEEEE9_M_invokeERKSt9_Any_dataOS0_OmOS1_
+  _ZNSt17_Function_handlerIFvbESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvbEPS4_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation
+  _ZTISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvbEPS2_St12_PlaceholderILi1EEEE
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_ESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_SC_EPSA_St12_PlaceholderILi1EESG_ILi2EEEEE10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation
+  _ZTISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_EPS2_St12_PlaceholderILi1EESE_ILi2EEEE
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_EPSA_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSL_St18_Manager_operation
+  _ZTISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS2_St12_PlaceholderILi1EEEE
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_bEPSA_St12_PlaceholderILi1EESG_ILi2EEEEE10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation
+  _ZTISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbEPS2_St12_PlaceholderILi1EESE_ILi2EEEE
+  _ZNSt17_Function_handlerIFvPcmPvESt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFbS0_mS1_EPS6_St12_PlaceholderILi1EESA_ILi2EESA_ILi3EEEEE10_M_managerERSt9_Any_dataRKSH_St18_Manager_operation
+  _ZTISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFbPcmPvEPS2_St12_PlaceholderILi1EES8_ILi2EES8_ILi3EEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate9isChineseERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate8playFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmfbm
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface8InstanceEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface8playFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_mfbm
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate13playStreamTtsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_S9_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface13playStreamTtsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate17currentPlaySourceB5cxx11Ev
+  _ZNK7YDALAPI8Internal25YSoundPlayerModulePrivate10hasUKSoundERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZNK7YDALAPI8Internal25YSoundPlayerModulePrivate10hasUSSoundERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI18YSoundPlayerModule8playFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmfbm
+  _ZN7YDALAPI18YSoundPlayerModule13playStreamTtsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_
+  _ZN7YDALAPI18YSoundPlayerModule17currentPlaySourceB5cxx11Ev
+  _ZNK7YDALAPI18YSoundPlayerModule10hasUKSoundERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZNK7YDALAPI18YSoundPlayerModule10hasUSSoundERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate8exchangeB5cxx11El
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate24onInternetConnectChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface16onNetWorkChangedEv
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate15playOnlineAudioENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface15playOnlineAudioENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate15setPlayTTSParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface15setPlayTTSParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI18YSoundPlayerModule15setPlayTTSParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate10playBase64ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS7_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface23playAudioDataFromMemoryENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPci
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate10playBase64ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI18YSoundPlayerModule10playBase64ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate12setPlaySpeedENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_f
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface12setPlaySpeedENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_f
+  _ZN7YDALAPI18YSoundPlayerModule12setPlaySpeedENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_f
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate15playOnlineAudioENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI18YSoundPlayerModule15playOnlineAudioENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate9playMediaENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface9playMediaENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN7YDALAPI18YSoundPlayerModule9playMediaENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate16playMediaSectionENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI18YSoundPlayerModule16playMediaSectionENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate25playLocalSoundFromDatFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS7_S9_i
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate11printTTSLogERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate21switchTtsAutoPronTypeERKi
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface21switchTtsAutoPronTypeERKi
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate21notifySwitchTtsAccentEv
+  _ZN7YDALAPI18YSoundPlayerModule21switchTtsAutoPronTypeERKi
+  _ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_EPSC_St12_PlaceholderILi1EEEEvEEOT_
+  _ZNSt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC1ISt5_BindIFMN7YDALAPI8Internal25YSoundPlayerModulePrivateEFvRKS5_EPSC_St12_PlaceholderILi1EEEEvEEOT_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivateD2Ev
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivateD1Ev
+  _ZN7YDALAPI18YSoundPlayerModuleD2Ev
+  _ZTVN7YDALAPI18YSoundPlayerModuleE
+  _ZN7YDALAPI18YSoundPlayerModuleD1Ev
+  _ZN7YDALAPI18YSoundPlayerModuleD0Ev
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_EESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate15notifyEndChangeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElNS_12YPlayerErrorE
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC2ERKSF_
+  _ZNSt4pairISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEElEESt10shared_ptrIN11YDALBASEAPI8observer6detail9SchedulerEEEC1ERKSF_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate20notifyTtsDataStartedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate20notifyPositionChangeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEl
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate20notifyDurationChangeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEl
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate19notifyProgessChangeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate15notifyEndChangeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_12YPlayerErrorE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate4stopEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface9quickStopEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface4stopEv
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate9quickStopEv
+  _ZN7YDALAPI18YSoundPlayerModule9quickStopEv
+  _ZN7YDALAPI18YSoundPlayerModule4stopEv
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate22notifySoundPlayerStartENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate16createPlayTTsUrlERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate29playOnlineAudioByMoreTransAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN7YDALAPI18YSoundPlayerModule29playOnlineAudioByMoreTransAppERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_
+  _ZN7YDALAPI8Internal25YSoundPlayerModulePrivate19connectWifiObserverEv
+==== oem/libyddal_common_soundplayer.so hits=73
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE9_M_invokeERKSt9_Any_dataOS5_
+  _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKS5_EPS9_St12_PlaceholderILi1EEEEE10_M_managerERSt9_Any_dataRKSK_St18_Manager_operation
+  _ZTISt5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface15initShareMemSemEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface41registerSoundPlayerStatusReceivedCallbackESt8functionIFvPcmPvEES3_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface8writeMsgEPcmS1_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceD2Ev
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceD1Ev
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceC2Ev
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface26onSoundPlayerStatusChangedERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceC1Ev
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface8InstanceEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface12setPlaySpeedENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_f
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface8playFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_mfbm
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface15setPlayTTSParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface9playMediaENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface15playOnlineAudioENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface21switchTtsAutoPronTypeERKi
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface11getDurationEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface16onNetWorkChangedEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface22onHeadSetStatusChangedEiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface9quickStopEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface4stopEv
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface13playStreamTtsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_S8_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface7playTtsENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKS6_RKiRKbS8_
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface8toStringB5cxx11ERKN9rapidjson15GenericDocumentINS1_4UTF8IcEENS1_19MemoryPoolAllocatorINS1_12CrtAllocatorEEES6_EE
+  _ZN13YDALCOMMONAPI21YSoundPlayerInterface23playAudioDataFromMemoryENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPci
+  _ZTSSt24_Weak_result_type_memfunIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE
+  _ZTISt24_Weak_result_type_memfunIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE
+  _ZTSSt17_Weak_result_typeIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  _ZTISt17_Weak_result_typeIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  _ZTSSt5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE
+  libyddal_common_soundplayer.so
+  /oem/YoudaoDictPen/output/SoundPlayer
+  <build-path>
+  YSoundPlayerInterface
+  YSoundPlayerInterface::writeMsg, len: 
+  YSoundPlayerInterface::writeMsg, param:
+  @@@@ ==== YSoundPlayerInterface::YSoundPlayerInterface()
+  YSoundPlayerInterface::playFile==filename
+  @@@@ === YSoundPlayerInterface::playFile jsonData : 
+  YSoundPlayerInterface::setPlayTTSParam==jsonParam
+  @@@@ === YSoundPlayerInterface::setPlayTTSParam jsonData : 
+  YSoundPlayerInterface::playMedia==filename
+  @@@@ === YSoundPlayerInterface::playMedia jsonData : 
+  YSoundPlayerInterface::playOnlineAudio==filename
+  @@@@ === YSoundPlayerInterface::playOnlineAudio jsonData : 
+  @@@@ === YSoundPlayerInterface::switchTtsAutoPronType lang : 
+  YSoundPlayerInterface::getDuration==getDuration
+  @@@@ === YSoundPlayerInterface::getDuration jsonData : 
+  YSoundPlayerInterface::onNetWorkChanged
+  @@@@ === YSoundPlayerInterface::onNetWorkChanged jsonData : 
+  YSoundPlayerInterface::onHeadSetStatusChanged=type=
+  @@@@ === YSoundPlayerInterface::onHeadSetStatusChanged jsonData : 
+  YSoundPlayerInterface::quickStop=====
+  @@@@ === YSoundPlayerInterface::quickStop 
+  YSoundPlayerInterface::stop=====
+  @@@@ === YSoundPlayerInterface::stop 
+  @@@@ === YSoundPlayerInterface::playStreamTts jsonData : 
+  @@@@ === YSoundPlayerInterface::playTts qsText size : 
+  @@@@ === YSoundPlayerInterface::playTts qsText : 
+  @@@@ === YSoundPlayerInterface::nomal : 
+  @@@@ === YSoundPlayerInterface long : 
+  /userdisk/tts_text.tmp
+  @@@@ === YSoundPlayerInterface::can not open file : 
+  @@@@ === YSoundPlayerInterface::playTts jsonData : 
+  YSoundPlayerInterface::playAudioDataFromMemory==uuid
+  @@@@ === YSoundPlayerInterface::playAudioDataFromMemory  len =
+  ::onSoundPlayerStatusChanged
+  soundPlayerStatusReceivedCallback call error
+  St24_Weak_result_type_memfunIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb1EE
+  St17_Weak_result_typeIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE
+  St5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEPS1_St12_PlaceholderILi1EEEE
+==== oem/libyddal_common_soundrecord.so hits=192
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EED2Ev
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EED1Ev
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EED2Ev
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EED1Ev
+  _ZNKSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbE21_M_is_deferred_futureEv
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EED0Ev
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EED0Ev
+  _ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEED2Ev
+  _ZTVNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEEE
+  _ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEED1Ev
+  _ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEED0Ev
+  _ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEE6_M_runEv
+  _ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIbEES3_ENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPSF_EEEEbEEE10_M_managerERSt9_Any_dataRKSN_St18_Manager_operation
+  _ZTINSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_DeleterEENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPSC_EEEEbEE
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info
+  _ZNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbE17_M_complete_asyncEv
+  _ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEvENS1_12_Task_setterIS0_INS1_7_ResultIbEES3_ENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPSF_EEEEbEEE9_M_invokeERKSt9_Any_data
+  _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbE6_M_runEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate8writeShmEPcmb
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate19speechResultMonitorEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate37registerBinaryMessageReceivedCallbackESt8functionIFvPcmPvEES4_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface37registerBinaryMessageReceivedCallbackESt8functionIFvPcmPvEES3_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate35registerTextMessageReceivedCallbackESt8functionIFvPcmPvEES4_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface35registerTextMessageReceivedCallbackESt8functionIFvPcmPvEES3_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateD2Ev
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateD1Ev
+  _ZN13YDALCOMMONAPI21YSoundRecordInterfaceD2Ev
+  _ZN13YDALCOMMONAPI21YSoundRecordInterfaceD1Ev
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate13stopRemoteWkpEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface13stopRemoteWkpEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate14startRemoteWkpEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface14startRemoteWkpEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17resetSelfWkpCountEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17resetSelfWkpCountEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface14stopPoemReciteENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface15startPoemReciteERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface19setPoemReciteAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate27fetchPoemReciteServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface27fetchPoemReciteServiceStateEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate21stopPoemReciteServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface21stopPoemReciteServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate22startPoemReciteServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22startPoemReciteServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate21fetchCaptServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface21fetchCaptServiceStateEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate15stopCaptServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface15stopCaptServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate16startCaptServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface16startCaptServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate28fetchSpeechShortServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface28fetchSpeechShortServiceStateEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate22stopSpeechShortServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22stopSpeechShortServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate23startSpeechShortServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface23startSpeechShortServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate31fetchSpeechAsrTransServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface31fetchSpeechAsrTransServiceStateEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate25stopSpeechAsrTransServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface25stopSpeechAsrTransServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate26startSpeechAsrTransServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface26startSpeechAsrTransServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate27fetchSpeechLongServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface27fetchSpeechLongServiceStateEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate21stopSpeechLongServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface21stopSpeechLongServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate22startSpeechLongServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22startSpeechLongServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate23fetchSpeechServiceStateEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface23fetchSpeechServiceStateEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17stopSpeechServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17stopSpeechServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate18startSpeechServiceEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface18startSpeechServiceEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate12badwordsSentEf
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface12badwordsSentEf
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate10stopFollowENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface10stopFollowENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate11startFollowERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface11startFollowERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface9setAccentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17setThresholdScoreERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface13setSpeechInfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface18sendSpeechTextDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17breakStreamResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface10stopSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface19startSpeechAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_S7_S7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface11startSpeechENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_S6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_S7_
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface22setSpeechAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface10stopRecordENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate11startRecordEv
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface11startRecordEv
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate18setUseYDOnlineCAPTENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface18setUseYDOnlineCAPTENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate9setUseLLMEb
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface9setUseLLMEb
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface25startSpeechXunfeiAsrTransENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface17setUseYDOnlineASRENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_b
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_S7_b
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface28setSpeechXunfeiAsrTransParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_S6_b
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_S7_ibS7_S7_i
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface14setSpeechParamENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_S6_ibS6_S6_i
+  _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbED2Ev
+  _ZTVNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEE
+  _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbED1Ev
+  _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbED0Ev
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv
+  _ZNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbED2Ev
+  _ZTVNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEE
+  _ZNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbED1Ev
+  _ZNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbED0Ev
+  _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv
+  _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEC2IJS8_S9_EEEDpOT_
+  _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEC1IJS8_S9_EEEDpOT_
+  _ZSt5asyncIMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEJPS2_EESt6futureINSt15__invoke_resultINSt5decayIT_E4typeEJDpNS8_IT0_E4typeEEE4typeEESt6launchOS9_DpOSC_
+  _ZTVSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  _ZTVSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateC2Ev
+  _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateC1Ev
+  _ZN13YDALCOMMONAPI21YSoundRecordInterfaceC2Ev
+  _ZN13YDALCOMMONAPI21YSoundRecordInterfaceC1Ev
+  _ZN13YDALCOMMONAPI21YSoundRecordInterface8InstanceEv
+  _ZNKSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_DeleterEENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPSC_EEEEbEclEv
+  _ZTSNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEE
+  _ZTINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEE
+  _ZTSNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEE
+  _ZTINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS6_EEEEbEE
+  _ZTSSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  _ZTISt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  _ZTSSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  _ZTISt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEESaISD_ELN9__gnu_cxx12_Lock_policyE2EE
+  _ZTSNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEEE
+  _ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS1_IS2_IJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPS7_EEEEbEEFvvEPSD_EEEEEE
+  _ZTSNSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_DeleterEENSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEPSC_EEEEbEE
+  libyddal_common_soundrecord.so
+  <build-path>
+  YSoundRecordInterface
+  @@@ YSoundRecordInterfacePrivate::writeShm len 
+  YSoundRecordInterfacePrivate::writeShm  start
+==== oem/libyddal_common_videoplayer.so hits=0
+==== oem/libyoudao_afe_lim.so hits=31
+  YouDaoAfeLim_New
+  YouDaoAfeLim_SetDefaultConfig
+  YouDaoAfeLim_UpdateConfig
+  YouDaoAfeLim_Create
+  YouDaoAfeLim_Init
+  YouDaoAfeLim_Start
+  YouDaoAfeLim_Process
+  LimiterProcess
+  LimiterOutput16
+  YouDaoAfeLim_Delete
+  YouDaoAfeLim_Free
+  YouDaoAfeLim_Version
+  YouDaoAfeLim_GetFrameSize
+  MorFileDec
+  moranGetIntParamValue
+  moranGetDoubleParamValue
+  LimiterSetGain
+  LimiterSetRelease
+  LimiterGetDelay
+  LimiterGetAtten
+  LimiterInit
+  LimiterFree
+  LimiterStereo
+  LimiterMono
+  moranUpdateParamValue
+  libyoudao_afe_lim.so
+  YouDao AfeLim API Engine Create Failed!
+  YouDao AfeLim Core Engine Create Failed!
+  The YouDao AfeLim Api is NULL!
+  YouDaoAfeLim_Process:The YouDao AfeLim Api is NULL!
+  YouDao AfeLim Core Calloc failed!
+==== oem/libyoudao_player_lim.so hits=30
+  YouDaoPlayerLim_New
+  YouDaoPlayerLim_SetDefaultConfig
+  YouDaoPlayerLim_UpdateConfig
+  YouDaoPlayerLim_Create
+  YouDaoPlayerLim_Init
+  YouDaoPlayerLim_Start
+  YouDaoPlayerLim_Process
+  LimiterProcess
+  LimiterOutput16
+  YouDaoPlayerLim_Delete
+  YouDaoPlayerLim_Free
+  YouDaoPlayerLim_Version
+  YouDaoAfeLim_GetTargetLevel
+  MorFileDec
+  moranGetIntParamValue
+  moranGetDoubleParamValue
+  LimiterSetGain
+  LimiterSetRelease
+  LimiterGetDelay
+  LimiterGetAtten
+  LimiterInit
+  LimiterFree
+  LimiterStereo
+  LimiterMono
+  moranUpdateParamValue
+  libyoudao_player_lim.so
+  YouDao PlayerLim API Engine Create Failed!
+  YouDao PlayerLim Core Engine Create Failed!
+  YouDaoPlayerLim_Process:The YouDao PlayerLim Api is NULL!
+  YouDao PlayerLim Core Calloc failed!
+==== oem/libytts.so hits=37
+  https://openapi.youdao.com/ttsapi
+  /oem/YoudaoDictPen/output/libs/cacert.pem
+  /oem/YoudaoDictPen/output/localdict/tts.bin
+  youdao::tts::Dictionary::Status youdao::tts::Dictionary::initFromText(const string&)
+  YouDaoTimeStrech_Process:The YouDao TimeStrech Api is NULL!
+  YouDaoTimeStrech_SetModel:The YouDao TimeStrech Api is NULL!
+  N3fst17ComposeFstMatcherINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_21SequenceComposeFilterINS_7MatcherINS_3FstIS5_EEEESB_EENS_24GenericComposeStateTableIS5_NS_18IntegerFilterStateIaEENS_24DefaultComposeStateTupleIiSF_EENS_21CompactHashStateTableISH_NS_11ComposeHashISH_EEEEEE
+  N3fst8internal14ComposeFstImplINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_23PushLabelsComposeFilterINS_24PushWeightsComposeFilterINS_22LookAheadComposeFilterINS_24AltSequenceComposeFilterINS_16LookAheadMatcherINS_3FstIS6_EEEESF_EESF_SF_LNS_9MatchTypeE3EEESF_SF_LSH_3EEESF_SF_L
+  N3fst8internal14ComposeFstImplINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_23PushLabelsComposeFilterINS_24PushWeightsComposeFilterINS_22LookAheadComposeFilterINS_21SequenceComposeFilterINS_16LookAheadMatcherINS_3FstIS6_EEEESF_EESF_SF_LNS_9MatchTypeE3EEESF_SF_LSH_3EEESF_SF_LSH_
+  St23_Sp_counted_ptr_inplaceIN3fst8internal14CompactFstImplINS0_6ArcTplINS0_17TropicalWeightTplIfEEEENS0_16DefaultCompactorINS0_15StringCompactorIS6_EEjNS0_19DefaultCompactStoreIijEEEENS0_17DefaultCacheStoreIS6_EEEESaISF_ELN9__gnu_cxx12_Lock_policyE2EE
+  St23_Sp_counted_ptr_inplaceIN3fst8internal14CompactFstImplINS0_6ArcTplINS0_12LogWeightTplIfEEEENS0_16DefaultCompactorINS0_15StringCompactorIS6_EEjNS0_19DefaultCompactStoreIijEEEENS0_17DefaultCacheStoreIS6_EEEESaISF_ELN9__gnu_cxx12_Lock_policyE2EE
+  N3fst17ComposeFstMatcherINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_18MatchComposeFilterINS_7MatcherINS_3FstIS5_EEEESB_EENS_24GenericComposeStateTableIS5_NS_18IntegerFilterStateIaEENS_24DefaultComposeStateTupleIiSF_EENS_21CompactHashStateTableISH_NS_11ComposeHashISH_EEEEEEEE
+  N3fst17ComposeFstMatcherINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_24AltSequenceComposeFilterINS_7MatcherINS_3FstIS5_EEEESB_EENS_24GenericComposeStateTableIS5_NS_18IntegerFilterStateIaEENS_24DefaultComposeStateTupleIiSF_EENS_21CompactHashStateTableISH_NS_11ComposeHashISH_EEE
+  N3fst8internal14ComposeFstImplINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_17NullComposeFilterINS_7MatcherINS_3FstIS6_EEEESC_EENS_24GenericComposeStateTableIS6_NS_18TrivialFilterStateENS_24DefaultComposeStateTupleIiSF_EENS_21CompactHashStateTableISH_NS_11ComposeHashISH_EEEEEEE
+  N3fst8internal14ComposeFstImplINS_17DefaultCacheStoreINS_6ArcTplINS_17TropicalWeightTplIfEEEEEENS_20TrivialComposeFilterINS_7MatcherINS_3FstIS6_EEEESC_EENS_24GenericComposeStateTableIS6_NS_18TrivialFilterStateENS_24DefaultComposeStateTupleIiSF_EENS_21CompactHashStateTableISH_NS_11ComposeHashISH_EEEE
+  St23_Sp_counted_ptr_inplaceIN6youdao11offline_tts9inference20TransformerPredictorESaIS3_ELN9__gnu_cxx12_Lock_policyE2EE
+  const youdao::offline_tts::inference::TensorInfo* youdao::offline_tts::inference::Model::get(const string&) const
+  N6youdao11offline_tts9inference5ModelE
+  N6youdao11offline_tts9inference10TensorInfoE
+  N6youdao11offline_tts9inference13GenericTensorIfEE
+  N6youdao11offline_tts9inference13GenericTensorItEE
+  N6youdao11offline_tts9inference13GenericTensorIaEE
+  N6youdao11offline_tts9inference18GenericQuantTensorIaEE
+  void youdao::offline_tts::inference::cnpy::{anonymous}::parse_npy_header(const string&, size_t&, youdao::offline_tts::inference::Shape&, bool&)
+  void youdao::offline_tts::inference::cnpy::{anonymous}::parse_npy_header(FILE*, size_t&, youdao::offline_tts::inference::Shape&, bool&)
+  N6youdao11offline_tts9inference13GenericTensorIsEE
+  N6youdao11offline_tts9inference18GenericQuantTensorIsEE
+  N6youdao11offline_tts9inference13GenericTensorIiEE
+  N6youdao11offline_tts9inference18GenericQuantTensorIiEE
+  St15_Sp_counted_ptrIPN6youdao11offline_tts9inference10TensorInfoELN9__gnu_cxx12_Lock_policyE2EE
+  N6youdao11offline_tts16MiniNmtExceptionE
+  N6youdao11offline_tts9inference13GenericTensorIlEE
+  const T& youdao::offline_tts::inference::GenericTensor<T>::operator[](size_t) const [with T = float; size_t = long unsigned int]
+  std::vector<int> youdao::offline_tts::inference::argmax(const Tensor&)
+  size_t youdao::offline_tts::inference::Shape::operator[](int) const
+  youdao::offline_tts::inference::Shape youdao::offline_tts::inference::Shape::permute(const youdao::offline_tts::inference::Shape&) const
+  N6youdao11offline_tts9inference16TransformerModelE

@@ -1,0 +1,171 @@
+===== dt_compat =====
+adb_mtp_notify/compatible | youdao,usb_device_notify 
+adc-keys/compatible | adc-keys 
+arm-pmu/compatible | arm,cortex-a53-pmu 
+backlight/compatible | pwm-backlight 
+bus-soc/compatible | rockchip,rk3562-bus 
+charge-animation/compatible | rockchip,uboot-charge 
+clock-controller@ff100000/compatible | rockchip,rk3562-cru 
+clocks/aclk_rga_jdec@ff100338/compatible | rockchip,rk3562-clock-gate-link 
+clocks/aclk_vdpu@ff100328/compatible | rockchip,rk3562-clock-gate-link 
+clocks/aclk_vepu@ff100324/compatible | rockchip,rk3562-clock-gate-link 
+clocks/aclk_vi_isp@ff10032c/compatible | rockchip,rk3562-clock-gate-link 
+clocks/aclk_vo@ff100334/compatible | rockchip,rk3562-clock-gate-link 
+clocks/compatible | simple-bus 
+clocks/hclk_vepu@ff100324/compatible | rockchip,rk3562-clock-gate-link 
+clocks/mclkin-sai0/compatible | fixed-clock 
+clocks/mclkin-sai1/compatible | fixed-clock 
+clocks/mclkin-sai2/compatible | fixed-clock 
+clocks/mclkout-sai0@ff040070/compatible | rockchip,clk-out 
+clocks/mclkout-sai1@ff040070/compatible | rockchip,clk-out 
+clocks/mclkout-sai2@ff040070/compatible | rockchip,clk-out 
+clocks/xin24m/compatible | fixed-clock 
+clocks/xin32k/compatible | fixed-clock 
+cpu0-opp-table/compatible | operating-points-v2 
+cpuinfo/compatible | rockchip,cpuinfo 
+cpus/cpu@0/compatible | arm,cortex-a53 
+cpus/cpu@1/compatible | arm,cortex-a53 
+cpus/cpu@2/compatible | arm,cortex-a53 
+cpus/cpu@3/compatible | arm,cortex-a53 
+cpus/idle-states/cpu-sleep/compatible | arm,idle-state 
+csi2-dphy0-hw@ff3c0000/compatible | rockchip,rk3562-csi2-dphy-hw 
+csi2-dphy0/compatible | rockchip,rk3562-csi2-dphy 
+csi2-dphy1-hw@ff3d0000/compatible | rockchip,rk3562-csi2-dphy-hw 
+csi2-dphy3/compatible | rockchip,rk3562-csi2-dphy 
+debug@fed90000/compatible | rockchip,debug 
+dfi@ff4c0000/compatible | rockchip,rk3562-dfi 
+display-subsystem/compatible | rockchip,display-subsystem 
+dma-controller@ff990000/compatible | arm,pl330 arm,primecell 
+dma-controller@ff9a0000/compatible | rockchip,rk3562-dma rockchip,dma-v1 
+dmc-opp-table/compatible | operating-points-v2 
+dmc/compatible | rockchip,rk3562-dmc 
+dsi@ffb10000/compatible | rockchip,rk3562-mipi-dsi 
+dsi@ffb10000/panel@0/compatible | simple-panel-dsi 
+fiq-debugger/compatible | rockchip,fiq-debugger 
+firmware/scmi/compatible | arm,scmi-smc 
+gpu-opp-table/compatible | operating-points-v2 
+gpu@ff320000/compatible | arm,mali-bifrost 
+i2c@ff200000/compatible | rockchip,rk3562-i2c rockchip,rk3399-i2c 
+i2c@ff200000/husb320@21/compatible | hynetek,husb320 
+i2c@ff200000/pmic@20/battery/compatible | rk817,battery 
+i2c@ff200000/pmic@20/charger/compatible | rk817,charger 
+i2c@ff200000/pmic@20/codec/compatible | rockchip,rk817-codec 
+i2c@ff200000/pmic@20/compatible | rockchip,rk817 
+i2c@ff200000/sensor@26/compatible | gs_mir3da 
+i2c@ffa00000/compatible | rockchip,rk3562-i2c rockchip,rk3399-i2c 
+i2c@ffa00000/hynitron@1a/compatible | hynitron,hyn_ts 
+i2c@ffa10000/compatible | rockchip,rk3562-i2c rockchip,rk3399-i2c 
+i2c@ffa10000/dw9714@c/compatible | dongwoon,dw9714 
+i2c@ffa10000/gc05a2@37/compatible | galaxycore,gc05a2 
+i2c@ffa20000/compatible | rockchip,rk3562-i2c rockchip,rk3399-i2c 
+i2c@ffa30000/compatible | rockchip,rk3562-i2c rockchip,rk3399-i2c 
+i2c@ffa40000/compatible | rockchip,rk3562-i2c rockchip,rk3399-i2c 
+i2c@ffa40000/sc2356@30/compatible | smartsens,sc2356 
+interrupt-controller@fe901000/compatible | arm,gic-400 
+iommu@ff30a000/compatible | rockchip,iommu-v2 
+iommu@ff340800/compatible | rockchip,iommu-v2 
+iommu@ff36f000/compatible | rockchip,iommu-v2 
+iommu@ff3e0800/compatible | rockchip,iommu-v2 
+iommu@ff3f7f00/compatible | rockchip,iommu-v2 
+iommu@ff407e00/compatible | rockchip,iommu-v2 
+iommu@ff440f00/compatible | rockchip,iommu-v2 
+iommu@ff450480/compatible | rockchip,iommu-v2 
+isp@ff3f0000/compatible | rockchip,rk3562-rkisp 
+jpegd@ff450000/compatible | rockchip,rkv-jpeg-decoder-v1 
+led_control/compatible | led_control 
+mipi0-csi2-hw@ff380000/compatible | rockchip,rk3562-mipi-csi2-hw 
+mipi0-csi2/compatible | rockchip,rk3562-mipi-csi2 
+mipi1-csi2-hw@ff390000/compatible | rockchip,rk3562-mipi-csi2-hw 
+mipi2-csi2-hw@ff3a0000/compatible | rockchip,rk3562-mipi-csi2-hw 
+mipi2-csi2/compatible | rockchip,rk3562-mipi-csi2 
+mipi3-csi2-hw@ff3b0000/compatible | rockchip,rk3562-mipi-csi2-hw 
+mmc@ff870000/compatible | rockchip,rk3562-dwcmshc rockchip,rk3528-dwcmshc 
+mmc@ff890000/compatible | rockchip,rk3562-dw-mshc rockchip,rk3288-dw-mshc 
+mpp-srv/compatible | rockchip,mpp-service 
+npu-opp-table/compatible | operating-points-v2 
+npu@ff300000/compatible | rockchip,rk3562-rknpu 
+otp@ff930000/compatible | rockchip,rk3562-otp 
+pdm@ff830000/compatible | rockchip,rk3562-pdm rockchip,rv1126-pdm 
+phy@ffb20000/compatible | rockchip,rk3562-dsi-dphy rockchip,rk3562-video-phy rockchip,rk3568-dsi-dphy rockchip,rk3568-video-phy 
+pinctrl/compatible | rockchip,rk3562-pinctrl 
+pinctrl/gpio@ff260000/compatible | rockchip,gpio-bank 
+pinctrl/gpio@ff620000/compatible | rockchip,gpio-bank 
+pinctrl/gpio@ff630000/compatible | rockchip,gpio-bank 
+pinctrl/gpio@ffac0000/compatible | rockchip,gpio-bank 
+pinctrl/gpio@ffad0000/compatible | rockchip,gpio-bank 
+power-management@ff258000/compatible | rockchip,rk3562-pmu syscon simple-mfd 
+power-management@ff258000/power-controller/compatible | rockchip,rk3562-power-controller 
+psci/compatible | arm,psci-1.0 
+pwm@ff230030/compatible | rockchip,rk3562-pwm rockchip,rk3328-pwm 
+qos@fee03800/compatible | syscon 
+qos@fee10000/compatible | syscon 
+qos@fee10100/compatible | syscon 
+qos@fee10200/compatible | syscon 
+qos@fee10300/compatible | syscon 
+qos@fee10400/compatible | syscon 
+qos@fee20000/compatible | syscon 
+qos@fee20100/compatible | syscon 
+qos@fee30000/compatible | syscon 
+qos@fee40000/compatible | syscon 
+qos@fee50000/compatible | syscon 
+qos@fee60000/compatible | syscon 
+qos@fee70000/compatible | syscon 
+qos@fee70100/compatible | syscon 
+qos@fee80000/compatible | syscon 
+qos@fee90000/compatible | syscon 
+qos@fee90100/compatible | syscon 
+qos@fee90200/compatible | syscon 
+qos@feea0000/compatible | syscon 
+qos@feea0100/compatible | syscon 
+qos@feeb0000/compatible | syscon 
+qos@feeb0100/compatible | syscon 
+qos@feeb0200/compatible | syscon 
+qos@feeb0300/compatible | syscon 
+qos@feeb0400/compatible | syscon 
+qos@feeb0500/compatible | syscon 
+qos@feeb0600/compatible | syscon 
+qos@feeb0700/compatible | syscon 
+qos@feeb0800/compatible | syscon 
+reserved-memory/drm-cubic-lut@00000000/compatible | rockchip,drm-cubic-lut 
+reserved-memory/drm-logo@00000000/compatible | rockchip,drm-logo 
+reserved-memory/isp@9000000/compatible | shared-dma-pool 
+reserved-memory/ramoops@110000/compatible | ramoops 
+rga@ff440000/compatible | rockchip,rga2_core0 
+rk817-sound/compatible | simple-audio-card 
+rkcif-mipi-lvds-sditf/compatible | rockchip,rkcif-sditf 
+rkcif-mipi-lvds/compatible | rockchip,rkcif-mipi-lvds 
+rkcif-mipi-lvds2-sditf/compatible | rockchip,rkcif-sditf 
+rkcif-mipi-lvds2/compatible | rockchip,rkcif-mipi-lvds 
+rkcif@ff3e0000/compatible | rockchip,rk3562-cif 
+rkisp-vir0/compatible | rockchip,rkisp-vir 
+rkisp-vir1/compatible | rockchip,rkisp-vir 
+rkvdec@ff340100/compatible | rockchip,rkv-decoder-rk3562 rockchip,rkv-decoder-v2 
+rng@ff8e0000/compatible | rockchip,rkrng 
+rockchip-suspend/compatible | rockchip,pm-rk3562 
+rockchip-system-monitor/compatible | rockchip,system-monitor 
+sai@ff800000/compatible | rockchip,rk3562-sai rockchip,sai-v1 
+saradc@ff730000/compatible | rockchip,rk3562-saradc 
+scmi-shmem@10f000/compatible | arm,scmi-shmem 
+serial@ff210000/compatible | rockchip,rk3562-uart snps,dw-apb-uart 
+serial@ff670000/compatible | rockchip,rk3562-uart snps,dw-apb-uart 
+spi@ff220000/compatible | rockchip,rk3066-spi 
+syscon@ff010000/compatible | rockchip,rk3562-pmu-grf syscon simple-mfd 
+syscon@ff010000/reboot-mode/compatible | syscon-reboot-mode 
+syscon@ff030000/compatible | rockchip,rk3562-sys-grf syscon simple-mfd 
+syscon@ff040000/compatible | rockchip,rk3562-peri-grf syscon 
+syscon@ff060000/compatible | rockchip,rk3562-ioc-grf syscon simple-mfd 
+syscon@ff090000/compatible | rockchip,rk3562-usbphy-grf syscon 
+syscon@ff098000/compatible | rockchip,rk3562-pipephy-grf syscon 
+timer/compatible | arm,armv8-timer 
+timer@ffa50000/compatible | rockchip,rk3562-timer rockchip,rk3288-timer 
+tsadc@ffa70000/compatible | rockchip,rk3562-tsadc 
+usb2-phy@ff740000/compatible | rockchip,rk3562-usb2phy 
+usbdrd/compatible | rockchip,rk3562-dwc3 rockchip,rk3399-dwc3 
+usbdrd/usb@fe500000/compatible | snps,dwc3 
+vcc-sys/compatible | regulator-fixed 
+vcc_af_2v8/compatible | regulator-fixed 
+vop@ff400000/compatible | rockchip,rk3562-vop 
+watchdog@ffa60000/compatible | snps,dw-wdt 
+wireless-bluetooth/compatible | bluetooth-platdata 
+wireless-wlan/compatible | wlan-platdata 
+===== end =====

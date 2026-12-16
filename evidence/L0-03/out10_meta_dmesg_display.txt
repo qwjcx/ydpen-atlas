@@ -1,0 +1,178 @@
+=== fw_dump/meta/dmesg.txt display/touch excerpt ===
+# source: SNAP-2026-12-15 meta/dmesg.txt; total lines: 3574; regex: display/touch keywords
+[7] [    0.160129] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@00000000': base 0x0000000000000000, size 0 MiB
+[8] [    0.161943] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-cubic-lut@00000000': base 0x0000000000000000, size 0 MiB
+[35] [    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+[129] [    0.410104] pwm-backlight backlight: supply power not found, using dummy regulator
+[137] [    0.418327] rockchip-vop2 ff400000.vop: Adding to iommu group 2
+[138] [    0.419704] panel-simple-dsi ffb10000.dsi.0: cannot get panel-exit-reset value
+[139] [    0.419761] panel-simple-dsi ffb10000.dsi.0: failed to get power regulator: -517
+[141] [    0.420322] rockchip-vop2 ff400000.vop: [drm:vop2_bind] vp0 assign plane mask: 0x0, primary plane phy id: -1
+[142] [    0.420557] rockchip-drm display-subsystem: bound ff400000.vop (ops 0xffffffc008699260)
+[143] [    0.420638] dw-mipi-dsi-rockchip ffb10000.dsi: failed to find panel or bridge: -517
+[166] [    0.451774] vcc_lcd_tp: Bringing 3300000uV into 3100000-3100000uV
+[167] [    0.452754] vcc_lcd_tp: supplied by vcc_sys
+[170] [    0.458934] vccio_lcd: supplied by vcc_sys
+[178] [    0.467109] input: rk805 pwrkey as /devices/platform/ff200000.i2c/i2c-0/0-0020/rk805-pwrkey/input/input0
+[241] [    0.479050] rkisp_hw ff3f0000.isp: max input:0x0@0fps
+[323] [    0.696104] rockchip-dmc dmc: failed to get vop bandwidth to dmc rate
+[324] [    0.696110] rockchip-dmc dmc: failed to get vop pn to msch rl
+[328] [    0.700501] panel-simple-dsi ffb10000.dsi.0: cannot get panel-exit-reset value
+[329] [    0.700755] panel-simple-dsi ffb10000.dsi.0: panel->disable_esd = 0,esd-type = 0
+[330] [    0.700877] input: lcd_gamma as /devices/platform/ffb10000.dsi/ffb10000.dsi.0/input/input1
+[331] [    0.701046] panel_simple_probe 1454
+[332] [    0.701494] input: adc-keys as /devices/platform/adc-keys/input/input2
+[333] [    0.702444] rockchip-vop2 ff400000.vop: [drm:vop2_bind] vp0 assign plane mask: 0x0, primary plane phy id: -1
+[334] [    0.702668] rockchip-drm display-subsystem: bound ff400000.vop (ops 0xffffffc008699260)
+[335] [    0.702713] rockchip-drm display-subsystem: bound ffb10000.dsi (ops 0xffffffc0086a6698)
+[336] [    0.703012] rockchip-drm display-subsystem: failed to parse loader memory
+[337] [    0.703536] [drm] Initialized rockchip 3.0.0 20140818 for display-subsystem on minor 0
+[342] [    0.714075] input: led_control as /devices/platform/led_control/input/input3
+[474] [    0.764238] [drm] Initialized rknpu 0.9.1 20230712 for ff300000.npu on minor 1
+[502] [    0.906738] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+[527] [    0.926201] [HYN]hynitron_driver_init: Enter
+[528] [    0.926226] [HYN][Info]Driver version: Hynitron TouchScreen Rockchip Driver V2.1 20201222
+[529] [    0.926318] [HYN]hyn_probe: Enter
+[530] [    0.926325] [HYN]hyn_platform_data_init: Enter
+[531] [    0.926331] [HYN]hyn_parse_dt: Enter
+[532] [    0.926339] [HYN][Info]display x(480 ) y(960 )
+[533] [    0.926352] [HYN][Error]DTS Unable to get pwr_gpio
+[534] [    0.931583] [HYN]DTS max touch number:2, irq gpio:13, reset gpio:14
+[535] [    0.931607] [HYN]hyn_parse_dt: Exit(1580)
+[536] [    0.931612] [HYN]hyn_gpio_configure: Enter
+[540] [    0.972682] [HYN]hyn_gpio_configure: Exit(1423)
+[541] [    0.972723] [HYN]hyn_ts_data_init: Enter
+[542] [    0.972731] [HYN]config [hyn] scan_id = 20,config_chip_type:0x3240.
+[544] [    0.972739] [HYN]config_chip_type:0x3240,main_addr:0x1a,x_overturn=0,y_overturn=1,xy_exchange=0,.
+[546] [    0.972744] [HYN]hyn_ts_data_init: Exit(1622)
+[566] [    1.032878] [HYN]hyn_firmware_info: Enter
+[567] [    1.032903] [HYN]cst3xx_firmware_info: Enter
+[569] [    1.044881] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+[571] [    1.051351] panel_simple: is_cmd5_first_delay use 80mS delay
+[572] [    1.055692] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+[574] [    1.058153] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+[576] [    1.058654] [HYN][Info]chip_ic_module_id:0xa5.
+[578] [    1.063812] [HYN]cst3xx_firmware_info: Exit(3370)
+[579] [    1.063833] [HYN]hyn_firmware_info: Exit(3472)
+[580] [    1.063839] [HYN][Info]hyn_firmware_info success.
+[582] [    1.063845] [HYN]hyn_input_dev_int: Enter
+[583] [    1.064149] input: hyn_ts as /devices/platform/ffa00000.i2c/i2c-1/1-001a/input/input4
+[584] [    1.064530] [HYN]hyn_input_dev_int: Exit(1315)
+[585] [    1.064691] [HYN][Info]irq in ts_data:95 irq in client:0
+[586] [    1.064701] [HYN]hyn_irq_registration: Enter
+[587] [    1.064929] [HYN][Info]IRQs are inconsistent, please check <interrupts> & <hynitron,irq-gpio> in DTS
+[588] [    1.070469] [HYN][Info]IRQ request succussfully, irq=95 ,trigger_rising:1 .
+[589] [    1.070490] [HYN]hyn_irq_registration: Exit(612)
+[590] [    1.070503] [HYN]hyn_update_firmware_init: Enter
+[591] [    1.070509] [HYN]hyn_firmware_info: Enter
+[592] [    1.070515] [HYN]cst3xx_firmware_info: Enter
+[593] [    1.071372] dw-mipi-dsi-rockchip ffb10000.dsi: [drm:dw_mipi_dsi_bridge_enable] final DSI-Link bandwidth: 420 x 2 Mbps
+[596] [    1.081305] [HYN][Info]the chip chip_ic_checkcode:0xcaca4e20.
+[601] [    1.091672] [HYN][Info]chip_ic_type :0x3240, chip_ic_project_id:0x530c
+[608] [    1.094138] [HYN][Info]chip_ic_fw_version:0x1000007, chip_ic_checksum:0xdb326876
+[610] [    1.094385] [HYN][Info]chip_ic_module_id:0xa5.
+[613] [    1.099564] [HYN]cst3xx_firmware_info: Exit(3370)
+[614] [    1.099588] [HYN]hyn_firmware_info: Exit(3472)
+[615] [    1.099595] [HYN]config [hyn] hyn_ts_data->config_chip_type = 12864
+[617] [    1.099600] [HYN]config [hyn] scan_id = 20
+[619] [    1.099605] [HYN]hyn_boot_update_fw: Enter
+[620] [    1.099611] [HYN]hyn_find_fw_idx: Enter
+[621] [    1.099617] [HYN][Info]hyn_find_fw_idx check_project_id:1,chip_ic_type :0x3240,chip_ic_project_id:0x530c,config_chip_type :0x3240.
+[623] [    1.099623] [HYN][Info]hyn_find_fw_idx: proj_id:4.
+[625] [    1.099628] [HYN][Info]find matched TP firmware(capacitive_hynitron_cst3240_update)!
+[627] [    1.099633] [HYN]hyn_esd_suspend: Enter
+[628] [    1.099638] [HYN]hyn_esd_suspend: Exit(154)
+[629] [    1.099643] [HYN]cst3240_boot_update_fw: Enter
+[630] [    1.099660] [HYN][Info]the updating firmware:project_id:0x530c,ic type:0x3240,fw_version:0x1000007,checksum:0xdb326876
+[632] [    1.099667] [HYN][Error]fw checksum(0xdb326876), ic checksum(0xdb326876).
+[634] [    1.099671] [HYN][Error] update_judge fail,no need to update firmware.
+[636] [    1.099682] [HYN]hyn_esd_resume: Enter
+[637] [    1.099687] [HYN]hyn_esd_resume: Exit(162)
+[638] [    1.099692] [HYN]hyn_boot_update_fw: Exit(3609)
+[639] [    1.099697] [HYN]hyn_update_firmware_init: Exit(1223)
+[640] [    1.099702] [HYN]hyn_esd_init: Enter
+[641] [    1.099707] [HYN]hyn_esd_get_status: Enter
+[644] [    1.100099] [HYN]hyn_esd_get_status: Exit(293)
+[645] [    1.100227] [HYN]hyn_init_esd_protect: Enter
+[646] [    1.100235] [HYN] Clock ticks for an esd cycle: 1000
+[647] [    1.100240] [HYN]hyn_init_esd_protect: Exit(323)
+[648] [    1.100246] [HYN]hyn_esd_switch: Enter
+[649] [    1.100251] [HYN] Esd protector started!
+[650] [    1.100258] [HYN]hyn_esd_switch: Exit(191)
+[651] [    1.100264] [HYN]hyn_create_esd_sysfs: Enter
+[652] [    1.100269] [HYN]hyn_esd_init: Exit(313)
+[659] [    1.160317] [HYN]Touch Panel Device Probe PASS!
+[660] [    1.160334] [HYN]hyn_probe: Exit(1952)
+[661] [    1.161033] [HYN]hynitron_driver_init: Exit(2106)
+[819] [    4.618194] input: Typec_Headphone as /devices/platform/ff200000.i2c/i2c-0/0-0021/input/input5
+[885] [    4.870695] input: gsensor_wakeup as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input6
+[886] [    4.870881] input: gsensor_xyz as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input7
+[887] [    4.871072] input: gsensor_orient as /devices/platform/ff200000.i2c/i2c-0/0-0026/input/input8
+[917] [    4.894770] input: fake-keys as /devices/virtual/input/input9
+[1390] [  251.642640] rk817-bat: CHRG_CUR_SEL: 0x1
+[1555] [  374.518227] rk817-bat: ++++++++++++ bat_ts_vol: 264
+[1647] [  435.957663] rk817-bat: ++++++++++++ bat_ts_vol: 264
+[1762] [  526.264596] device enter sleep
+[1853] [  606.037799] [HYN]hyn_suspend: Enter
+[1854] [  606.037859] [HYN]hyn_esd_suspend: Enter
+[1855] [  606.037866] [HYN]hyn_esd_switch: Enter
+[1856] [  606.037872] [HYN]  Esd protector stopped!
+[1857] [  606.037879] [HYN]hyn_esd_switch: Exit(191)
+[1858] [  606.037885] [HYN]hyn_esd_suspend: Exit(154)
+[1859] [  606.037898] [HYN][Error]hyn_enter_deep_sleep
+[1860] [  606.037903] [HYN][Error]Set TP to sleep mode mutcap
+[1861] [  606.038141] [HYN]hyn_suspend: Exit(1692)
+[1862] [  606.307918] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_disable] Crtc atomic disable vp0
+[2030] [  738.033264] rk817-bat: xxxxxxxxxxxxxxvalue = 0x3294061
+[2192] [  860.912647] rk817-bat: xxxxxxxxxxxxxxvalue = 0x327a172
+[2223] [  860.919264] rk817-bat: info: temperature_high_vol = 4200mv
+[2703] [ 1229.532648] rk817-bat: lower_power_check: 0, linek: -1333 battery->dsoc / 1000: 78, battery->rsoc / 1000: 77
+[2918] [ 1357.542644] rk817-bat: i: 1, ntc_data[0]: 10334, ntc_data[1]: 10367, ntc_data[2]: 10367, ntc_res: 10334 ,temp: 10356
+[2937] [ 1384.038488] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+[2939] [ 1384.249582] dw-mipi-dsi-rockchip ffb10000.dsi: [drm:dw_mipi_dsi_bridge_enable] final DSI-Link bandwidth: 420 x 2 Mbps
+[2940] [ 1384.260890] [HYN]hyn_resume: Enter
+[2941] [ 1384.320933] [HYN]hyn_release_all_finger: Enter
+[2942] [ 1384.320950] [HYN]hyn_release_all_finger: Exit(197)
+[2943] [ 1384.320956] [HYN]hynitron_touch_setmode: Enter
+[2944] [ 1384.321196] [HYN]hynitron_touch_setmode: Exit(519)
+[2945] [ 1384.321202] [HYN]hyn_esd_resume: Enter
+[2946] [ 1384.321207] [HYN]hyn_esd_switch: Enter
+[2947] [ 1384.321212] [HYN] Esd protector started!
+[2948] [ 1384.321218] [HYN]hyn_esd_switch: Exit(191)
+[2949] [ 1384.321223] [HYN]hyn_esd_resume: Exit(162)
+[2950] [ 1384.321232] [HYN]hyn_resume: Exit(1751)
+[3033] [ 1394.643701] [HYN][Error]  buf[6] != 0xAB data is not valid..
+[3035] [ 1394.644015] [HYN][Error]hyn_esd_check_func iic read check_sum error.
+[3524] [ 1667.790280] [HYN]hyn_suspend: Enter
+[3525] [ 1667.790305] [HYN]hyn_esd_suspend: Enter
+[3526] [ 1667.790311] [HYN]hyn_esd_switch: Enter
+[3527] [ 1667.790316] [HYN]  Esd protector stopped!
+[3528] [ 1667.790324] [HYN]hyn_esd_switch: Exit(191)
+[3529] [ 1667.790329] [HYN]hyn_esd_suspend: Exit(154)
+[3530] [ 1667.790343] [HYN][Error]hyn_enter_deep_sleep
+[3531] [ 1667.790348] [HYN][Error]Set TP to sleep mode mutcap
+[3532] [ 1667.790491] [HYN]hyn_suspend: Exit(1692)
+[3533] [ 1668.067901] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_disable] Crtc atomic disable vp0
+[3544] [ 1678.722681] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 480x960p60, type: 16(if:20) for vp0 dclk: 31264000
+[3545] [ 1678.937918] dw-mipi-dsi-rockchip ffb10000.dsi: [drm:dw_mipi_dsi_bridge_enable] final DSI-Link bandwidth: 420 x 2 Mbps
+[3546] [ 1678.945058] [HYN]hyn_resume: Enter
+[3547] [ 1679.005106] [HYN]hyn_release_all_finger: Enter
+[3548] [ 1679.005127] [HYN]hyn_release_all_finger: Exit(197)
+[3549] [ 1679.005133] [HYN]hynitron_touch_setmode: Enter
+[3550] [ 1679.005315] [HYN]hynitron_touch_setmode: Exit(519)
+[3551] [ 1679.005322] [HYN]hyn_esd_resume: Enter
+[3552] [ 1679.005327] [HYN]hyn_esd_switch: Enter
+[3553] [ 1679.005331] [HYN] Esd protector started!
+[3554] [ 1679.005337] [HYN]hyn_esd_switch: Exit(191)
+[3555] [ 1679.005342] [HYN]hyn_esd_resume: Exit(162)
+[3556] [ 1679.005352] [HYN]hyn_resume: Exit(1751)
+[3561] [ 1679.804262] [HYN]hyn_suspend: Enter
+[3562] [ 1679.804288] [HYN]hyn_esd_suspend: Enter
+[3563] [ 1679.804294] [HYN]hyn_esd_switch: Enter
+[3564] [ 1679.804300] [HYN]  Esd protector stopped!
+[3565] [ 1679.804308] [HYN]hyn_esd_switch: Exit(191)
+[3566] [ 1679.804313] [HYN]hyn_esd_suspend: Exit(154)
+[3567] [ 1679.804326] [HYN][Error]hyn_enter_deep_sleep
+[3568] [ 1679.804331] [HYN][Error]Set TP to sleep mode mutcap
+[3569] [ 1679.804515] [HYN]hyn_suspend: Exit(1692)
+[3570] [ 1680.074520] rockchip-vop2 ff400000.vop: [drm:vop2_crtc_atomic_disable] Crtc atomic disable vp0

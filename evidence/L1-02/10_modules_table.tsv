@@ -1,0 +1,47 @@
+# L1-02 module table: /proc/modules joined with .ko .modinfo (server rootfs_x) and inventory.json
+# columns: idx	proc_name	ko_file	proc_size_bytes	refcnt	deps_column	state	addr	sha256_12	inventory	depends_modinfo	parm_count
+# loaded=42 ko_files=42 name_set_equal=True only_proc=[] only_ko=[]
+# all_ko_sha256_equal_inventory_vs_server=True
+# note: proc_size_bytes is the module core size reported by the kernel, not the .ko file size
+1	fake_keys	fake_keys.ko	16384	0	-	Live	0xffffffc000974000	8abc96fb83c2	FOUND		0
+2	gs_da267	gs-da267.ko	28672	0	-	Live	0xffffffc00094f000	0ac2682e248c	FOUND		0
+3	dio4480	dio4480.ko	16384	0	-	Live	0xffffffc0008bb000	d17dff02f1c6	FOUND		0
+4	rk_vcodec	rk_vcodec.ko	110592	0	-	Live	0xffffffc000958000	a8b406585835	FOUND		1
+5	hci_uart	hci_uart.ko	20480	1	-	Live	0xffffffc000902000	ff15185196b8	FOUND	bluetooth	0
+6	usb_device_notify	usb_device_notify.ko	16384	0	-	Live	0xffffffc0008d8000	fad10e6e2e5c	FOUND		0
+7	xhci_plat_hcd	xhci-plat-hcd.ko	16384	0	-	Live	0xffffffc00087c000	538d279c5f0a	FOUND	usbcore,xhci-hcd	0
+8	xhci_hcd	xhci-hcd.ko	122880	1	xhci_plat_hcd,	Live	0xffffffc000930000	9b8ba5acd4d8	FOUND	usbcore	2
+9	uvcvideo	uvcvideo.ko	86016	0	-	Live	0xffffffc00091a000	f7170eac8f9c	FOUND	usbcore	6
+10	usbmon	usbmon.ko	28672	0	-	Live	0xffffffc0008b3000	f732301da2ce	FOUND	usbcore	0
+11	usbhid	usbhid.ko	24576	0	-	Live	0xffffffc00090e000	60509c342ef5	FOUND	usbcore	5
+12	dwc3_of_simple	dwc3-of-simple.ko	16384	0	-	Live	0xffffffc000909000	e47c3253cb5d	FOUND		0
+13	dwc3	dwc3.ko	81920	0	-	Live	0xffffffc0008ed000	f8f29367c989	FOUND	udc-core,roles	0
+14	gspca_main	gspca_main.ko	24576	0	-	Live	0xffffffc0008e1000	043f03eb1d06	FOUND	usbcore	1
+15	usb_f_uvc	usb_f_uvc.ko	61440	0	-	Live	0xffffffc0008c8000	f456cb829029	FOUND	libcomposite,udc-core	1
+16	usb_f_mtp	usb_f_mtp.ko	24576	0	-	Live	0xffffffc000863000	08e60bfc182d	FOUND	udc-core,libcomposite	0
+17	snd_usb_audio	snd-usb-audio.ko	200704	0	-	Live	0xffffffc000881000	bdce457ae7da	FOUND	snd-usbmidi-lib,usbcore,snd-hwdep	12
+18	snd_usbmidi_lib	snd-usbmidi-lib.ko	24576	1	snd_usb_audio,	Live	0xffffffc000875000	b196f9dee71e	FOUND	snd-rawmidi,usbcore	0
+19	snd_seq_midi	snd-seq-midi.ko	16384	0	-	Live	0xffffffc000699000	7e3acf446dca	FOUND	snd-seq-midi-event,snd-rawmidi	2
+20	snd_seq_midi_event	snd-seq-midi-event.ko	16384	1	snd_seq_midi,	Live	0xffffffc000870000	c3660558b36d	FOUND		0
+21	snd_rawmidi	snd-rawmidi.ko	28672	2	snd_usbmidi_lib,snd_seq_midi,	Live	0xffffffc00085b000	2398e7792779	FOUND		0
+22	snd_hwdep	snd-hwdep.ko	16384	1	snd_usb_audio,	Live	0xffffffc000840000	69b68f362688	FOUND		0
+23	tcpc_husb320_cc	tcpc_husb320_cc.ko	32768	0	-	Live	0xffffffc000852000	18138ae9b688	FOUND	tcpci_core_cc	0
+24	tcpci_core_cc	tcpci_core_cc.ko	45056	1	tcpc_husb320_cc,	Live	0xffffffc0007a6000	94336e971604	FOUND		0
+25	roles	roles.ko	16384	1	dwc3,	Live	0xffffffc00083b000	a9eb0e431dd5	FOUND		0
+26	typec_displayport	typec_displayport.ko	16384	0	-	Live	0xffffffc00086b000	c1bc2eecc5ba	FOUND	typec	0
+27	usb_f_fs	usb_f_fs.ko	32768	0	-	Live	0xffffffc000832000	18c4c2f1b933	FOUND	udc-core,libcomposite	0
+28	libcomposite	libcomposite.ko	40960	3	usb_f_uvc,usb_f_mtp,usb_f_fs,	Live	0xffffffc000847000	2c9bfcdd58df	FOUND	udc-core	0
+29	udc_core	udc-core.ko	20480	5	dwc3,usb_f_uvc,usb_f_mtp,usb_f_fs,libcomposite,	Live	0xffffffc0007a0000	bddd1062b1c1	FOUND		0
+30	usbcore	usbcore.ko	176128	8	xhci_plat_hcd,xhci_hcd,uvcvideo,usbmon,usbhid,gspca_main,snd_usb_audio,snd_usbmidi_lib,	Live	0xffffffc000806000	0cc44663f90f	FOUND		10
+31	rfcomm	rfcomm.ko	40960	2	-	Live	0xffffffc0006f7000	b56924dd2bc1	FOUND	bluetooth	3
+32	bluetooth	bluetooth.ko	327680	27	hci_uart,rfcomm,	Live	0xffffffc0007b5000	8d779e12b100	FOUND	rfkill	3
+33	typec	typec.ko	32768	1	typec_displayport,	Live	0xffffffc000703000	d28256abdd96	FOUND		0
+34	bes2600	bes2600.ko	229376	0	-	Live	0xffffffc000767000	4e276e2bec09	FOUND	mac80211,rfkill-rk,cfg80211	0
+35	mac80211	mac80211.ko	348160	1	bes2600,	Live	0xffffffc000711000	e26132a7a016	FOUND	cfg80211,libarc4	6
+36	libarc4	libarc4.ko	16384	1	mac80211,	Live	0xffffffc00070c000	2fb351b2b1e5	FOUND		0
+37	cfg80211	cfg80211.ko	258048	2	bes2600,mac80211,	Live	0xffffffc0006b7000	b8a74e40412e	FOUND	rfkill	3
+38	rfkill_rk	rfkill-rk.ko	28672	1	bes2600,	Live	0xffffffc0006aa000	46f0709a0b68	FOUND	rfkill	0
+39	rfkill	rfkill.ko	20480	5	bluetooth,cfg80211,rfkill_rk,	Live	0xffffffc00069f000	883cb5655066	FOUND		1
+40	hynitron_touch	hynitron_touch.ko	233472	0	-	Live	0xffffffc00065f000	d59456e96ba9	FOUND		0
+41	dw9714	dw9714.ko	20480	2	-	Live	0xffffffc000655000	32b8fcd82372	FOUND		0
+42	gc05a2	gc05a2.ko	32768	2	-	Live	0xffffffc000648000	30d96a0b820e	FOUND		0

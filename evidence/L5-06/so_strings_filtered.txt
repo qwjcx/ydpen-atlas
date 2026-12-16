@@ -1,0 +1,62 @@
+===== libbusiness_chinesebook.so
+[URLs] 4
+  http://ai-bookcenter.youdao.com/
+  https://ai-bookcenter-test.youdao.com/
+  https://hardware-listen-test.youdao.com/
+  https://hardware-listen.youdao.com/
+[SQL] 38
+  CREATE TABLE IF NOT EXISTS table_block(id TEXT PRIMARY KEY,book TEXT,title TEXT,duration INTEGER,local_file TEXT,lrc_file TEXT,page INTEGER,unit_order INTEGER,unit_title TEXT,is_stored TINYINT DEFAULT 0,is_sentence TINYINT DEFAULT 0,quote_block TEXT,sync_state TINYINT DEFAULT 0,timestamp INTEGER,book_page_str TEXT,section_order INTEGER,part_key TEXT,part_order INTEGER,part_name TEXT,unit_key TEXT,audio_name TEXT);
+  CREATE TABLE IF NOT EXISTS table_book(id TEXT PRIMARY KEY,grade TEXT,title TEXT,full_title TEXT,subject TEXT,publisher TEXT,activation_code TEXT,expiration INTEGER, bought TINYINT DEFAULT 0,pack_url TEXT ,local_file TEXT,local_file_md5 TEXT,cover_url TEXT,cover_local TEXT,volume TEXT,remark TEXT,isbn TEXT,download_state TINYINT DEFAULT 0,pause_progress INTEGER DEFAULT 0,sync_state TINYINT DEFAULT 1,create_timestamp INTEGER DEFAULT 0,version INTEGER DEFAULT 0,timestamp INTEGER DEFAULT 0,rebuy_reminded TINYINT DEFAULT 0 ,price INTEGER DEFAULT 0 ,free_introduction TEXT,pay_introduction TEXT,after_pay_introduction TEXT,audio_avaliable TINYINT DEFAULT 0,update_timestamp INTEGER DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS table_grade(id TEXT PRIMARY KEY,grade TEXT,grade_msg TEXT,volume TEXT );
+  CREATE TABLE IF NOT EXISTS table_record(id TEXT PRIMARY KEY,title TEXT,size INTEGER DEFAULT 0,local_file TEXT,timestamp INTEGER,part_key TEXT,seq INTEGER );
+  CREATE TABLE IF NOT EXISTS table_score(title TEXT,part TEXT,unit_id TEXT,book_id TEXT,module INTEGER,score INTEGER,result_content TEXT,create_timestamp INTEGER,update_timestamp INTEGER,primary key (title, part, unit_id, book_id, module));
+  CREATE TABLE IF NOT EXISTS table_state(id TEXT PRIMARY KEY,state TINYINT DEFAULT 0,timestamp INTEGER );
+  DELETE FROM table_block WHERE book=:id
+  DELETE FROM table_record WHERE id in 
+  INSERT INTO table_block (id, page, quote_block, sync_state, timestamp, book_page_str) VALUES (:id, :page, :quote_block, :sync_state, :timestamp, :book_page_str)
+  INSERT INTO table_book (id,grade,title,full_title,subject,publisher,activation_code,expiration,bought,pack_url,  local_file,local_file_md5,cover_url,cover_local,volume,remark,isbn,download_state,pause_progress,sync_state,  create_timestamp,version,timestamp,rebuy_reminded,price,free_introduction,pay_introduction,after_pay_introduction,audio_avaliable,update_timestamp,pack_mdfive, book_source) VALUES  (:id,:grade,:title,:full_title,:subject,:publisher,:activation_code,:expiration,:bought,:pack_url,  :local_file,:local_file_mdfive,:cover_url,:cover_local,:volume,:remark,:isbn,:download_state,:pause_progress,:sync_state,  :create_timestamp,:version,:timestamp,:rebuy_reminded,:price,:free_introduction,:pay_introduction,:after_pay_introduction,:audio_avaliable,:update_timestamp,:pack_mdfive,:book_source)
+  INSERT INTO table_record (id, title, size, local_file, timestamp, part_key, seq) VALUES (:id, :title, :size, :local_file, :timestamp, :part_key, :seq)
+  INSERT OR IGNORE INTO table_state (id,state,timestamp) VALUES (:id,:state,:timestamp)
+  SELECT * FROM table_block where book=:book ORDER BY page LIMIT 1
+  SELECT * FROM table_block where id in
+  SELECT * FROM table_book WHERE id=:id
+  SELECT * FROM table_book WHERE sync_state=1
+  SELECT * FROM table_book where download_state=1 OR bought=1
+  SELECT * FROM table_grade ORDER BY rowid ASC
+  SELECT * FROM table_record WHERE id in 
+  SELECT * FROM table_record WHERE part_key=:part_key ORDER BY timestamp desc
+  SELECT *,rowid FROM table_block where book=:book AND unit_title=:unit_title AND part_name=:part_name AND is_sentence=0 AND  rowid>:rowid ORDER BY rowid ASC  LIMIT :pageSize
+  SELECT *,rowid FROM table_score where book_id=:book_id AND unit_id=:unit_id AND part=:part AND module=:module ORDER BY update_timestamp DESC 
+  SELECT DISTINCT unit_title, title, part_name FROM table_block WHERE book=:book AND is_sentence=0  ORDER BY unit_order
+  SELECT id from table_block where book=:book AND unit_title=:unit_title AND is_sentence=0  ORDER BY page ,rowid ASC
+  SELECT rowid, * FROM 
+  SELECT rowid, id FROM 
+  UPDATE %s SET sync_state = '0'
+  UPDATE table_book SET     expiration = :expiration, bought=:bought, timestamp=:timestamp ,activation_code=:activation_code                          WHERE id=:id
+  UPDATE table_book SET audio_avaliable=:audio_avaliable where id=:id;
+  UPDATE table_book SET cover_local=:cover_local where id=:id;
+  UPDATE table_book SET download_state = 0 WHERE download_state = 6
+  UPDATE table_book SET download_state=:download_state where id=:id
+  UPDATE table_book SET local_file=:local_file where id=:id
+  UPDATE table_book SET pause_progress=:pause_progress where id=:id
+  UPDATE table_state SET     state=:state,timestamp=:timestamp     where id=:id
+  select state from table_state     where id=:id
+  select timestamp from table_state     where id=:id
+  update table_book SET bought=:bought where id=:id
+[paths] 2
+  /tmp/chinsebook-stroke/
+  /userdisk/Music/
+[asset/files] 6
+  database/chinese_book.db
+  dictpen-common-strokes.dat
+  dictpen-not-common-strokes1.dat
+  dictpen-not-common-strokes2.dat
+  output.json
+  package.zip
+[build-path strings redacted] 6
+===== libjsapi_chinesebook.so
+[URLs] 0
+[SQL] 0
+[paths] 0
+[asset/files] 0
+[build-path strings redacted] 2

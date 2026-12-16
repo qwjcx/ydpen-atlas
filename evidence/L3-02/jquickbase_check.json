@@ -1,0 +1,29 @@
+{
+ "note": "checks whether libquickjs's jquick_* undefined imports are defined by libJQuickBase.so",
+ "libJQuickBase": {
+  "path": "usr/lib/libJQuickBase.so",
+  "defined_named": 263,
+  "needed": [
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "jquick_import_resolution": {
+   "jquick_mutex_create": true,
+   "jquick_mutex_lock": true,
+   "jquick_mutex_unlock": true,
+   "jquick_condition_create": true,
+   "jquick_condition_destroy": true,
+   "jquick_condition_signal": true,
+   "jquick_condition_wait": true,
+   "jquick_condition_wait_with_timeout": true,
+   "jquick_get_current_time": true
+  },
+  "unresolved": []
+ },
+ "note2": "libquickjs undefined imports total 78; remaining are libc/libm/libgcc symbols (see imports.tsv)"
+}

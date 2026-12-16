@@ -1,0 +1,1542 @@
+{
+ "scan": "39 preset .amr (ZIP) under rootfs_x etc/miniapp + oem/secondary presets",
+ "amr_count": 39,
+ "total_amr_bytes": 693591921,
+ "markers_searched": [
+  "model-weight.npz",
+  "cnn.onnx",
+  "4gram",
+  "wenet",
+  "TLG.fst",
+  "InitASR",
+  "ASRStart",
+  "libyasr2",
+  "asrAudio",
+  "asr_result",
+  "speechasr",
+  "asr",
+  "ASR",
+  "/oem/YoudaoDictPen/output/asr"
+ ],
+ "packages_with_model_like_names": [],
+ "packages_with_model_weight_or_cnn_or_4gram_marker": [
+  "8080212680903142.amr"
+ ],
+ "packages_with_speechasr_marker": 34,
+ "packages_with_asr_or_ASR_marker": 38,
+ "elapsed_sec": 10.9,
+ "note": "asr/ASR substring counts include image binaries and compile-time .so strings; inspect markers.js_bin_entries for JS-level hits. No model files were found.",
+ "packages": [
+  {
+   "dir": "etc/miniapp/resources/presetpkgs",
+   "file": "8080222437664451.amr",
+   "size": 70390955,
+   "zip_entries": 1079,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "ASR": {
+     "total": 6,
+     "js_bin_entries": [
+      [
+       "AssistantConstant-bc0d800a.js.bin",
+       2
+      ],
+      [
+       "recordManager-d6bdad2b.js.bin",
+       2
+      ],
+      [
+       "indexPage-93295cbd.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "images/db6de18cfd5500091a6c15aafa4ef315.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "asr": {
+     "total": 13,
+     "js_bin_entries": [
+      [
+       "recordManager-d6bdad2b.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/0565037d82f302a105e6ee43ee85e193.png",
+       1
+      ],
+      [
+       "images/1c6c685e8023e5f311ba23d9412162dc.png",
+       1
+      ],
+      [
+       "images/350b13ded6e46cfdee1e555b707aae6e.png",
+       1
+      ],
+      [
+       "images/cf07ba040568f92a8efa1702459f0e95.png",
+       1
+      ]
+     ],
+     "other_entry_count": 4
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "etc/miniapp/resources/presetpkgs",
+   "file": "8080252464522508.amr",
+   "size": 23550831,
+   "zip_entries": 873,
+   "model_like_names": [],
+   "asr_named_entries": [
+    "speechTrans.js.bin"
+   ],
+   "markers": {
+    "asr": {
+     "total": 27,
+     "js_bin_entries": [
+      [
+       "speechTrans.js.bin",
+       10
+      ],
+      [
+       "recordManager-523fae48.js.bin",
+       5
+      ],
+      [
+       "ScanTranslApolloIndex-283698a2.js.bin",
+       2
+      ],
+      [
+       "ScanTranslIndex-1f71b520.js.bin",
+       2
+      ],
+      [
+       "showDetail.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/f55691d5cd85b2c42297ef9511757c53.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "ASR": {
+     "total": 5,
+     "js_bin_entries": [
+      [
+       "speechTrans.js.bin",
+       3
+      ],
+      [
+       "recordManager-523fae48.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr_result": {
+     "total": 1,
+     "js_bin_entries": [
+      [
+       "speechTrans.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001650599023931.amr",
+   "size": 9480123,
+   "zip_entries": 388,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 6,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "assets/images/apollo/guide/6.png",
+       1
+      ],
+      [
+       "assets/images/td_images/hermes-plus/guide/6.png",
+       1
+      ]
+     ],
+     "other_entry_count": 2
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001654057944134.amr",
+   "size": 3414207,
+   "zip_entries": 282,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001657101235091.amr",
+   "size": 2588213,
+   "zip_entries": 147,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001657592345846.amr",
+   "size": 1548882,
+   "zip_entries": 135,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001660789649766.amr",
+   "size": 12323519,
+   "zip_entries": 590,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 9,
+     "js_bin_entries": [
+      [
+       "followText.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 3,
+     "js_bin_entries": [
+      [
+       "followText.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "assets/images/y03/index/preview/circle_bg.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001661999525016.amr",
+   "size": 981174,
+   "zip_entries": 85,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 1,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 1,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 1,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001666679481944.amr",
+   "size": 668185,
+   "zip_entries": 314,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 6,
+     "js_bin_entries": [
+      [
+       "recordManager-d6bdad2b.js.bin",
+       5
+      ],
+      [
+       "RecordingStatus-773e3275.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "recordManager-d6bdad2b.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001667273038889.amr",
+   "size": 6401011,
+   "zip_entries": 647,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 5,
+     "js_bin_entries": [
+      [
+       "cloudDiskCommonUtils-1eb70079.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001670668055425.amr",
+   "size": 127150,
+   "zip_entries": 7,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 30,
+     "js_bin_entries": [
+      [
+       "services/record-service.js.bin",
+       6
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 11,
+     "js_bin_entries": [
+      [
+       "services/record-service.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "libs/arm64-orange/libbusiness_record.so",
+       5
+      ],
+      [
+       "libs/arm64-orange/libjsapi_record.so",
+       5
+      ]
+     ],
+     "other_entry_count": 2
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001671616562847.amr",
+   "size": 167823,
+   "zip_entries": 7,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001673244388308.amr",
+   "size": 8369947,
+   "zip_entries": 813,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 10,
+     "js_bin_entries": [
+      [
+       "CloseTips-19d0f968.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/7900bdb643477f82c073ced03ed01dc5.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "ASR": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "CloseTips-19d0f968.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001678699362882.amr",
+   "size": 13514822,
+   "zip_entries": 313,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 5,
+     "js_bin_entries": [
+      [
+       "index.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "index.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001679380845889.amr",
+   "size": 8527787,
+   "zip_entries": 396,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001680085293935.amr",
+   "size": 6328526,
+   "zip_entries": 101,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 9,
+     "js_bin_entries": [
+      [
+       "index.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 4,
+     "js_bin_entries": [
+      [
+       "index.js.bin",
+       4
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001680774523517.amr",
+   "size": 1180733,
+   "zip_entries": 103,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001684209830578.amr",
+   "size": 3907732,
+   "zip_entries": 45,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 17,
+     "js_bin_entries": [
+      [
+       "inputAudio.js.bin",
+       9
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "inputAudio.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 6,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001699004677776.amr",
+   "size": 2924512,
+   "zip_entries": 212,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 16,
+     "js_bin_entries": [
+      [
+       "multiPreview.js.bin",
+       12
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "multiPreview.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001707294117702.amr",
+   "size": 82771797,
+   "zip_entries": 2627,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "ASR": {
+     "total": 6,
+     "js_bin_entries": [
+      [
+       "AssistantConstant-b68d014f.js.bin",
+       2
+      ],
+      [
+       "recordManager-9bf6e0e5.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "images/55b2d8d5eb7571d35658f91303ceef81.png",
+       1
+      ],
+      [
+       "libs/arm64-orange/libjsapi_littlep.so",
+       1
+      ]
+     ],
+     "other_entry_count": 2
+    },
+    "asr": {
+     "total": 33,
+     "js_bin_entries": [
+      [
+       "recordManager-9bf6e0e5.js.bin",
+       5
+      ],
+      [
+       "RecordContent-340e2553.js.bin",
+       4
+      ],
+      [
+       "RecordingPage-14ca0faf.js.bin",
+       4
+      ],
+      [
+       "index-84cb6ba3.js.bin",
+       4
+      ],
+      [
+       "RaiseHandQuestionPage-28c415ac.js.bin",
+       2
+      ],
+      [
+       "SwitchInputButton-6c1308e2.js.bin",
+       2
+      ],
+      [
+       "TalkingView-ef58b095.js.bin",
+       2
+      ],
+      [
+       "ScanRecord-47e8dc43.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/1a0690a36f72649cf7545c810d502c12.png",
+       1
+      ],
+      [
+       "images/5ee1fd47845116ec523a0a0b18c747df.png",
+       1
+      ],
+      [
+       "images/f5910d1d1177dc1c851721ed9c5aa649.png",
+       1
+      ]
+     ],
+     "other_entry_count": 3
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001712908385557.amr",
+   "size": 177054107,
+   "zip_entries": 809,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 21,
+     "js_bin_entries": [
+      [
+       "exit2-f9a3e43c.js.bin",
+       5
+      ],
+      [
+       "ApolloTalkView.js.bin",
+       4
+      ],
+      [
+       "TalkView.js.bin",
+       4
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/1fa0c7022efc9d9fb97e4d7706a863c6.gif",
+       1
+      ],
+      [
+       "images/7bf2cf31d1abebcabe8ee51d2c34cf45.gif",
+       1
+      ],
+      [
+       "images/a58e16c23f4ad2a4e3da7b24a333e902.gif",
+       1
+      ],
+      [
+       "images/c0ce06d7027b184447fa0caf242cf2e9.gif",
+       1
+      ]
+     ],
+     "other_entry_count": 4
+    },
+    "ASR": {
+     "total": 12,
+     "js_bin_entries": [
+      [
+       "exit2-f9a3e43c.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "images/168de3c98537e587df90d1ff2fc96a4d.gif",
+       1
+      ],
+      [
+       "images/3f8b5ee36c3118d54f5839da22a20f27.gif",
+       1
+      ],
+      [
+       "images/71e54aacec0c6a6ff2c108d0243bed70.gif",
+       1
+      ],
+      [
+       "images/730c5c42422b1f8d01a3df6a2fcfaa9d.gif",
+       1
+      ],
+      [
+       "images/93b50d8de4d9ef89593016779be02d23.gif",
+       1
+      ],
+      [
+       "images/a58e16c23f4ad2a4e3da7b24a333e902.gif",
+       2
+      ],
+      [
+       "images/c0ce06d7027b184447fa0caf242cf2e9.gif",
+       1
+      ],
+      [
+       "images/d2f8664c5b8590e18138206b911746db.gif",
+       2
+      ]
+     ],
+     "other_entry_count": 8
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001730445555047.amr",
+   "size": 5561584,
+   "zip_entries": 202,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001732611320145.amr",
+   "size": 11758561,
+   "zip_entries": 839,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 9,
+     "js_bin_entries": [
+      [
+       "dictpenRoleRead.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 3,
+     "js_bin_entries": [
+      [
+       "dictpenRoleRead.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "assets/images/y03/index/preview/circle_bg.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001733817189797.amr",
+   "size": 7254866,
+   "zip_entries": 222,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001735023580768.amr",
+   "size": 3984465,
+   "zip_entries": 168,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8001736586947101.amr",
+   "size": 18722130,
+   "zip_entries": 316,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "ASR": {
+     "total": 1,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "images/808ae32941b01fdb72c442c21ca1e270.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "asr": {
+     "total": 5,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/ec2ac10c03295b2c49d0580ec4dff0fa.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080212246010681.amr",
+   "size": 3320438,
+   "zip_entries": 172,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080212335092787.amr",
+   "size": 14229799,
+   "zip_entries": 808,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 1,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "assets/images/y03/index/preview/circle_bg.png",
+       1
+      ]
+     ],
+     "other_entry_count": 1
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080212483527402.amr",
+   "size": 2495840,
+   "zip_entries": 100,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080212680903142.amr",
+   "size": 4856735,
+   "zip_entries": 158,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "4gram": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "History-9d5b5aa0.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080212693101341.amr",
+   "size": 4588351,
+   "zip_entries": 394,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 8,
+     "js_bin_entries": [
+      [
+       "systemInfoManager-0a202f7a.js.bin",
+       5
+      ],
+      [
+       "index-028280ad.js.bin",
+       1
+      ],
+      [
+       "index_h.js.bin",
+       1
+      ],
+      [
+       "vIndex-467baea1.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "systemInfoManager-0a202f7a.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080222501178405.amr",
+   "size": 2851310,
+   "zip_entries": 257,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {}
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080232418330628.amr",
+   "size": 14418150,
+   "zip_entries": 624,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080262605498742.amr",
+   "size": 812742,
+   "zip_entries": 43,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080272425914438.amr",
+   "size": 7309909,
+   "zip_entries": 490,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080272808953200.amr",
+   "size": 4834326,
+   "zip_entries": 285,
+   "model_like_names": [],
+   "asr_named_entries": [
+    "speechTrans.js.bin"
+   ],
+   "markers": {
+    "asr_result": {
+     "total": 2,
+     "js_bin_entries": [
+      [
+       "index.js.bin",
+       1
+      ],
+      [
+       "speechTrans.js.bin",
+       1
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 20,
+     "js_bin_entries": [
+      [
+       "speechTrans.js.bin",
+       8
+      ],
+      [
+       "index.js.bin",
+       7
+      ],
+      [
+       "mediaPlayerService-3748d3a1.js.bin",
+       5
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "ASR": {
+     "total": 9,
+     "js_bin_entries": [
+      [
+       "mediaPlayerService-3748d3a1.js.bin",
+       4
+      ],
+      [
+       "speechTrans.js.bin",
+       3
+      ],
+      [
+       "index.js.bin",
+       2
+      ]
+     ],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080282263329158.amr",
+   "size": 2327775,
+   "zip_entries": 160,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080282888534774.amr",
+   "size": 146497875,
+   "zip_entries": 1944,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "asr": {
+     "total": 58,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [
+      [
+       "images/073081ed5138e969ea29879334b23ddb.png",
+       1
+      ],
+      [
+       "images/090f5b3cb73ae3fa274ebc7b5265d88a.png",
+       1
+      ],
+      [
+       "images/0c8c19ba6a1a931423eda753ce6b6d40.png",
+       1
+      ],
+      [
+       "images/1a12fb8b69937efdb2f84114d2ca842d.png",
+       1
+      ],
+      [
+       "images/1aa2b3321810c13cf15a194a8963f00a.png",
+       1
+      ],
+      [
+       "images/29dd6db17dee725dd951775fb7348702.png",
+       1
+      ],
+      [
+       "images/31e31dcde22f55f050baac1e76488ae1.png",
+       1
+      ],
+      [
+       "images/34102b9507094ff0f537d40579a4cc27.png",
+       1
+      ]
+     ],
+     "other_entry_count": 54
+    },
+    "ASR": {
+     "total": 3,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 0,
+     "other_entries": [
+      [
+       "images/235e334d1d8c6aa68f06d7c053698a68.png",
+       1
+      ],
+      [
+       "images/2744eb6a5f0eec049f3a1102ad38c513.png",
+       1
+      ],
+      [
+       "images/fffd94acd72e7684a423225ed40f3043.png",
+       1
+      ]
+     ],
+     "other_entry_count": 3
+    },
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  },
+  {
+   "dir": "oem/secondary/etc/miniapp/resources/presetpkgs",
+   "file": "8080292157485624.amr",
+   "size": 1545029,
+   "zip_entries": 83,
+   "model_like_names": [],
+   "asr_named_entries": [],
+   "markers": {
+    "speechasr": {
+     "total": 2,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    },
+    "asr": {
+     "total": 4,
+     "js_bin_entries": [],
+     "so_entries_with_build_rpath_context": 2,
+     "other_entries": [],
+     "other_entry_count": 0
+    }
+   }
+  }
+ ]
+}

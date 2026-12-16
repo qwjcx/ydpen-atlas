@@ -1,0 +1,280 @@
+{
+ "app": {
+  "appid": "8001671616562847",
+  "appName": "家长管控",
+  "version": "2.8.10",
+  "category": "PARENTCONTROL"
+ },
+ "amr": {
+  "bytes": 167823,
+  "sha256": "344f2fa4be919415ea758a334dda4ed1417ef8c995c2cf612d7933c5da85c56f",
+  "zip_members": 7,
+  "zip_exts": {
+   "bin": 4,
+   "so": 2,
+   "json": 1
+  }
+ },
+ "extracted": {
+  "files": 7,
+  "js_bin": 4,
+  "so": 2,
+  "manifest": 1,
+  "atom_total": 379,
+  "atom_wide": 0,
+  "atoms_by_file": {
+   "app.js.bin": 50,
+   "index.js.bin": 56,
+   "page.js.bin": 64,
+   "services/parentcontrol-service.js.bin": 209
+  }
+ },
+ "depgraph": {
+  "nodes": 4,
+  "edges": 0,
+  "resolved": 0,
+  "dangling": 0,
+  "roots": 4,
+  "pages": [
+   "pages/index/index.js",
+   "pages/page/page.vue"
+  ],
+  "services": [
+   "services/parentcontrol-service.js"
+  ],
+  "service_names": [
+   "parentcontrol-service",
+   "parentcontrol_service"
+  ]
+ },
+ "manifest": {
+  "keys": 7,
+  "cert_entries": 6,
+  "cert_size_sum": 539170,
+  "cert_ok": 6,
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "otaVersion": "4.8.6",
+  "props": {
+   "supportUnInstall": false,
+   "addDesktop": {
+    "coco_platform": false,
+    "almond_platform": false,
+    "x3s_platform": false,
+    "apollo_platform": false,
+    "plum_platform": false,
+    "melon_platform": false,
+    "exam_platform": false,
+    "olive_platform": false,
+    "hermes_platform": false,
+    "hermes_plus_platform": false,
+    "y06_platform": false
+   }
+  }
+ },
+ "installed": {
+  "dir": "b",
+  "files": 8,
+  "js_bin_md5_same": true,
+  "manifest_md5_same": true,
+  "so_md5": {
+   "libs/libbusiness_parentcontrol_1708211392.so": "3057e7de69755393271370d84bbc6742",
+   "libs/libjsapi_parentcontrol_1708211392.so": "77c003e871bf6e15192fe284bc0997c9"
+  },
+  "so_sizes": {
+   "libs/libbusiness_parentcontrol_1708211392.so": 398272,
+   "libs/libjsapi_parentcontrol_1708211392.so": 386408
+  }
+ },
+ "elf": {
+  "libjsapi": {
+   "bytes": 202648,
+   "sha256": "ca5c4093e84ee1e40bd032bab7b185cf02b14dcdefcd9e5c93c83bdfb401005c",
+   "summary": {
+    "dynsym": 628,
+    "exported": 524,
+    "exported_func": 384,
+    "imported": 103,
+    "js_classes": 1,
+    "js_methods": 21
+   },
+   "needed": 67
+  },
+  "libbusiness": {
+   "bytes": 321432,
+   "sha256": "7c9c31168fbb022f65180665cbdfc56580374d3788d47496151b80fe6037c0da",
+   "summary": {
+    "dynsym": 745,
+    "exported": 574,
+    "exported_func": 422,
+    "imported": 170,
+    "js_classes": 0,
+    "js_methods": 0
+   },
+   "needed": 66
+  }
+ },
+ "jsapi": {
+  "classes": 1,
+  "members": 21,
+  "proto_methods_registered": 12,
+  "proto_names": [
+   "parentControlFinished",
+   "getControlMap",
+   "readyInstallApp",
+   "notifyParentControl",
+   "connectServer",
+   "pullSceneList",
+   "uploadFeatureInfo",
+   "getUserCenterControl",
+   "reportStudyTimeByInternetConnect",
+   "getModleControl",
+   "sendLoginMsg",
+   "sendLogoutMsg"
+  ],
+  "signals_registered": 7,
+  "signal_names": [
+   "operationChanged",
+   "controlNotify",
+   "hasNewApps",
+   "appStateChanged",
+   "onHasPersonTutorNews",
+   "onAppApplyMsg",
+   "appDownloadAuthorityChanged"
+  ],
+  "members_list": [
+   "OnGCCollect",
+   "connectServer",
+   "getControlMap",
+   "getModleControl",
+   "getUserCenterControl",
+   "initObserver",
+   "notifyHasNewApps",
+   "notifyParentControl",
+   "onAppApplyResult",
+   "onAppDownloadAuthorityChanged",
+   "onControlNotify",
+   "onParentControlChanged",
+   "onParentControlChangedByAppid",
+   "onpersonTutorNews",
+   "parentControlFinished",
+   "pullSceneList",
+   "readyInstallApp",
+   "reportStudyTimeByInternetConnect",
+   "sendLoginMsg",
+   "sendLogoutMsg",
+   "uploadFeatureInfo"
+  ]
+ },
+ "native": {
+  "private_members": 40,
+  "module_members": 23,
+  "common": 6,
+  "ws_engine": 5
+ },
+ "endpoints": {
+  "base_urls": [
+   "wss://hardware-push-server-test.youdao.com/device_socket/",
+   "wss://hardware-push-server.youdao.com/device_socket/",
+   "https://hardware-push-server-test.youdao.com/",
+   "https://hardware-push-server.youdao.com/",
+   "http://hardware-app-test2.youdao.com/",
+   "https://hardware-app.youdao.com/"
+  ],
+  "api_paths": [
+   "hardware/report/deviceInfo",
+   "device/getWSToken",
+   "hardware/control/reportSceneList",
+   "hardware/control/controlCallback",
+   "hardware/control/pullSceneList",
+   "hardware/report/dailylogs"
+  ],
+  "base_url_count": 6,
+  "api_path_count": 6
+ },
+ "embedded_appids": {
+  "count": 42,
+  "list": [
+   "8001677577045955",
+   "8001677737967115",
+   "8080252464522508",
+   "8080272808953200",
+   "8080212335092787",
+   "8080282263329158",
+   "8080292001695606",
+   "8080212680903142",
+   "8080232418330628",
+   "8080212483527402",
+   "8001654057944134",
+   "8001649731775833",
+   "8080232030310583",
+   "8001656491465980",
+   "8001657101235091",
+   "8001656903461283",
+   "8001657160767043",
+   "8001659430761211",
+   "8001660789649766",
+   "8001661310449825",
+   "8001675393653076",
+   "8001667273038889",
+   "8001676098683607",
+   "8001677746544702",
+   "8001668165154311",
+   "8001680774523517",
+   "8001673244388308",
+   "8001689233517086",
+   "8001689142645268",
+   "8001693795735455",
+   "8001697006435579",
+   "8001712908385557",
+   "8001671616562847",
+   "8001679380845889",
+   "8001730445555047",
+   "8001732611320145",
+   "8001725935438060",
+   "8001733817189797",
+   "8001739177582551",
+   "8001694509051813",
+   "8001702021338412",
+   "8001742368923727"
+  ]
+ },
+ "storage": {
+  "db_paths": [
+   "/userdisk/database/parentcontrol.db",
+   "/userdisk/database/studytimespan.db",
+   "/userdisk/database/crashdmp.db"
+  ],
+  "corefile": "/userdisk/corefile/",
+  "tables": [
+   "table_parent_control",
+   "table_study_timespan"
+  ],
+  "live_dbs": [
+   {
+    "path": "/userdisk/database/parentcontrol.db",
+    "bytes": 12288,
+    "rows": 24
+   },
+   {
+    "path": "/userdisk/database/studytimespan.db",
+    "bytes": 12288,
+    "rows": 1
+   }
+  ]
+ },
+ "device": {
+  "maps_parentcontrol_lines": 12,
+  "so_loaded": [
+   "libbusiness_parentcontrol_1708211392.so",
+   "libjsapi_parentcontrol_1708211392.so"
+  ],
+  "applog_parentcontrol_hits": 22,
+  "connected_consoles": [
+   "8001650599023931",
+   "8080222437664451"
+  ]
+ }
+}

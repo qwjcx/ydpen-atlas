@@ -1,0 +1,974 @@
+### L2-01 INIT.D FULL TEXT - entries NOT present in evidence/L2-04/03_initd.txt
+entries: .usb_config, S01DisableDebugUart, S10async_commit.sh, S20blocklink, S20urandom, S21mountall.sh, S23sysctl, S40load_modules, S99-auto-reboot, S99_run_test_scripts, S99collect_panic, ninfod.sh
+
+===== /etc/init.d/.usb_config (sha256=4d5968489a2b3d19048c752793be65787ed87e59d07ee02e08a4375f54ebc9ed bytes=11) =====
+usb_mtp_en
+
+===== /etc/init.d/S01DisableDebugUart (sha256=9326c8d50b6a3758d397a501e12a7efa8ad19d3f27a8de30176e624a370f2ff6 bytes=349) =====
+#!/bin/sh
+#
+# Disabled the debug uart i/o
+#
+
+case "$1" in
+start)
+		echo "S01 run=================" > /dev/kmsg
+		single_drm &
+		# set timezone to Asia/Shanghai
+		hwclock -t
+		# disabled debug uart i/o
+		devmem  0xff080018 32 0x110000
+        ;;
+stop)
+        sleep 0.5
+        ;;
+*)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+esac
+
+exit 0
+
+===== /etc/init.d/S10async_commit.sh (sha256=b6ca18fbdbca90fb476369a77b9048bc76c7c9b5b8e5f964810617387b3a806e bytes=428) =====
+#!/bin/sh
+#
+# For new rockchip BSP kernel only.
+# Enable ASYNC_COMMIT by default to keep the same behavior as the old
+# BSP 4.4 kernel.
+#
+
+which modetest || exit 0
+
+case "$1" in
+	start)
+		for p in $(modetest|grep "^Planes:" -A 9999|grep -o "^[0-9]*");
+		do
+			modetest -M rockchip -aw $p:ASYNC_COMMIT:1 &>/dev/null
+		done
+		;;
+	stop)
+		;;
+	restart|reload)
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac
+
+exit $?
+
+===== /etc/init.d/S20blocklink (sha256=0ac6214ca339065fc0311424d9c0598a147b6130f7c903d1cb6f930eaff9b4d1 bytes=626) =====
+#!/bin/sh
+bootmedium=emmc
+linkdev(){
+if [ ! -d "/dev/block/by-name" ];then
+mkdir -p /dev/block/by-name
+cd /dev/block/by-name
+ln -sf /dev/mmcblk0p1 uboot_a
+ln -sf /dev/mmcblk0p2 uboot_b
+ln -sf /dev/mmcblk0p3 trust_a
+ln -sf /dev/mmcblk0p4 trust_b
+ln -sf /dev/mmcblk0p5 misc
+ln -sf /dev/mmcblk0p6 boot_a
+ln -sf /dev/mmcblk0p7 boot_b
+ln -sf /dev/mmcblk0p8 recovery
+ln -sf /dev/mmcblk0p9 system_a
+ln -sf /dev/mmcblk0p10 system_b
+ln -sf /dev/mmcblk0p11 userdata
+ln -sf /dev/mmcblk0p12 userdisk
+fi }
+case $1 in start) linkdev;
+;; linkdev) linkdev ;
+;; stop) printf stop $0 finished\n ;; *) echo Usage: $0 {start|stop} exit 1 ;; esac
+
+===== /etc/init.d/S20urandom (sha256=e9c45a92f7fe94f42fbf730ad9fe2990cd7fdaedbb419260c7f1badd04a060d6 bytes=1684) =====
+#! /bin/sh
+#
+# Preserve the random seed between reboots. See urandom(4).
+#
+
+# Quietly do nothing if /dev/urandom does not exist
+[ -c /dev/urandom ] || exit 0
+
+URANDOM_SEED="/var/lib/random-seed"
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/urandom" ] && . "/etc/default/urandom"
+
+if pool_bits=$(cat /proc/sys/kernel/random/poolsize 2> /dev/null); then
+	pool_size=$((pool_bits/8))
+else
+	pool_size=512
+fi
+
+check_file_size() {
+	[ -f "$URANDOM_SEED" ] || return 1
+	# Try to read two blocks but exactly one will be read if the file has
+	# the correct size.
+	size=$(dd if="$URANDOM_SEED" bs="$pool_size" count=2 2> /dev/null | wc -c)
+	test "$size" -eq "$pool_size"
+}
+
+init_rng() {
+	if check_file_size; then
+		printf 'Initializing random number generator: '
+		dd if="$URANDOM_SEED" bs="$pool_size" of=/dev/urandom count=1 2> /dev/null
+		status=$?
+		if [ "$status" -eq 0 ]; then
+			echo "OK"
+		else
+			echo "FAIL"
+		fi
+		return "$status"
+	fi
+}
+
+save_random_seed() {
+	printf 'Saving random seed: '
+	if touch "$URANDOM_SEED" 2> /dev/null; then
+		old_umask=$(umask)
+		umask 077
+		dd if=/dev/urandom of="$URANDOM_SEED" bs="$pool_size" count=1 2> /dev/null
+		status=$?
+		umask "$old_umask"
+		if [ "$status" -eq 0 ]; then
+			echo "OK"
+		else
+			echo "FAIL"
+		fi
+	else
+		status=$?
+		echo "SKIP (read-only file system detected)"
+	fi
+	return "$status"
+}
+
+case "$1" in
+	start|restart|reload)
+		# Carry a random seed from start-up to start-up
+		# Load and then save the whole entropy pool
+		init_rng && save_random_seed;;
+	stop)
+		# Carry a random seed from shut-down to start-up
+		# Save the whole entropy pool
+		save_random_seed;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+===== /etc/init.d/S21mountall.sh (sha256=8e6dc89f65651b07fb2ee8aac68d70cdb534b0b8c1d8b2d3ab05d3500a77dd8d bytes=11894) =====
+#!/bin/sh
+
+# Uncomment below to see more logs
+# set -x
+
+MISC_DEV=$(realpath /dev/block/by-name/misc)
+#
+BUSYBOX_MOUNT_OPTS="loop (a|)sync (no|)atime (no|)diratime (no|)relatime (no|)dev (no|)exec (no|)suid (r|)shared (r|)slave (r|)private (un|)bindable (r|)bind move remount ro"
+NTFS_3G_MOUNT_OPTS="ro uid=[0-9]* gid=[0-9]* umask=[0-9]* fmask=[0-9]* dmask=[0-9]*"
+
+check_tool()
+{
+	TOOL=$1
+	CONFIG=$2
+
+	type $TOOL >/dev/null && return 0
+
+	[ -n "$CONFIG" ] && echo "You may need to enable $CONFIG"
+	return 1
+}
+
+prepare_ubifs()
+{
+	# Only support ubifs for mtd device
+	[ -f /proc/mtd ] || { echo "Not a mtd device!" && return 1; }
+
+	# Use /dev/ubi$PART_NO for ubifs device
+	[ -n "$PART_NO" ] || { echo "No valid part number!" && return 1; }
+
+	# Prepare ubifs device
+	ubiattach /dev/ubi_ctrl -p $DEV -d $PART_NO
+	grep -w $PART_NAME /sys/class/ubi/ubi${PART_NO}_0/name &>/dev/null && \
+		return 0
+
+	echo "No valid ubifs volume, formatting..."
+
+	format_ubifs
+}
+
+mount_ubifs()
+{
+	echo "Mounting ubifs /dev/ubi${PART_NO}_0 on $2 ${3:+with$3}"
+
+	# Mount /dev/ubi${PART_NO}_0 instead of $DEV
+	mount -t ubifs /dev/ubi${PART_NO}_0 $2 $3
+}
+
+format_ubifs()
+{
+	# Detach first
+	ubidetach -p $DEV
+
+	# Format device
+	check_tool ubiformat BR2_PACKAGE_MTD_UBIFORMAT || return 1
+	ubiformat -yq $DEV || return 1
+
+	# Attach ubifs device
+	check_tool ubiattach BR2_PACKAGE_MTD_UBIATTACH || return 1
+	ubiattach /dev/ubi_ctrl -p $DEV -d $PART_NO || return 1
+
+	# Create ubifs volume
+	check_tool ubimkvol BR2_PACKAGE_MTD_UBIMKVOL || return 1
+	ubimkvol /dev/ubi$PART_NO -N $PART_NAME -m
+}
+
+remount_part()
+{
+	mountpoint -q $MOUNT_POINT || return
+
+	if touch $MOUNT_POINT &>/dev/null; then
+		[ "$1" = ro ] && mount -o remount,ro $MOUNT_POINT
+	else
+		[ "$1" = rw ] && mount -o remount,rw $MOUNT_POINT
+	fi
+}
+
+format_part()
+{
+	echo "Formatting $DEV($FSTYPE)"
+
+	case $FSGROUP in
+		ext2)
+			# Set max-mount-counts to 0, and disable the time-dependent checking.
+			check_tool mke2fs BR2_PACKAGE_E2FSPROGS && \
+			mke2fs -F -L $PART_NAME $DEV && \
+			tune2fs -c 0 -i 0 $DEV
+			;;
+		vfat)
+			# Use fat32 by default
+			check_tool mkfs.vfat BR2_PACKAGE_DOSFSTOOLS_MKFS_FAT && \
+			mkfs.vfat -I -F 32 -n $PART_NAME $DEV
+			;;
+		ntfs)
+			# Enable compression
+			check_tool mkntfs BR2_PACKAGE_NTFS_3G_NTFSPROGS && \
+			mkntfs -FCQ -L $PART_NAME $DEV
+			;;
+		ubifs)
+			format_ubifs
+			;;
+		squashfs)
+			# check_tool mksquashfs BR2_PACKAGE_SQUASHFS && \
+			# mksquashfs $DEV
+			echo "It's pointness to format a squashfs partition..."
+			;;
+		auto)
+			echo "Unable to format a auto partition..."
+			;;
+		*)
+			echo Unsupported file system $FSTYPE for $DEV
+			false
+			;;
+	esac
+}
+
+format_resize()
+{
+	TEMP=$(mktemp -d)
+	$MOUNT $DEV $TEMP || return 1
+
+	USED_SIZE=$(df $TEMP|tail -1|awk '{ print $3 }')
+	TEMP_SIZE=$(df /tmp/|tail -1|awk '{ print $4 }')
+	if [ $USED_SIZE -gt $(($TEMP_SIZE - 4096)) ]; then
+		umount $TEMP
+		return 1
+	fi
+
+	echo "Format-resizing $DEV($FSTYPE)"
+
+	TARBALL=/tmp/${PART_NAME}.tar
+
+	# Backup original data
+	tar cf $TARBALL $TEMP
+	umount $TEMP
+
+	format_part || { rm $TARBALL; return 1; }
+
+	# Restore backup data
+	$MOUNT $DEV $TEMP
+	tar xf $TARBALL -C /
+	rm $TARBALL
+
+	umount $TEMP
+}
+
+resize_ext2()
+{
+	check_tool resize2fs BR2_PACKAGE_E2FSPROGS_RESIZE2FS || return 1
+
+	# Force using online resize, see:
+	# https://bugs.launchpad.net/ubuntu/+source/e2fsprogs/+bug/1796788.
+	TEMP=$(mktemp -d)
+	$MOUNT $DEV $TEMP || return 1
+
+	resize2fs $DEV && tune2fs $DEV -L $PART_NAME
+	RET=$?
+
+	umount $TEMP
+	return $RET
+}
+
+resize_vfat()
+{
+	check_tool fatresize BR2_PACKAGE_FATRESIZE || return 1
+
+	SIZE=$(fatresize -i $DEV | grep "Size:" | grep -o "[0-9]*$")
+
+	# Somehow fatresize only works for 256M+ fat
+	[ $SIZE -gt $((256 * 1024 * 1024)) ] && return 1
+
+	MAX_SIZE=$(( $(cat ${SYS_PATH}/size) * 512))
+	MIN_SIZE=$(($MAX_SIZE - 16 * 1024 * 1024))
+	[ $MIN_SIZE -lt $SIZE ] && return 0 # Large enough!
+	while [ $MAX_SIZE -gt $MIN_SIZE ];do
+		# Somehow fatresize cannot resize to max size
+		MAX_SIZE=$(($MAX_SIZE - 512 * 1024))
+
+		# Try to resize with fatresize, not always work
+		if fatresize -s ${MAX_SIZE} $DEV; then
+			fatlabel $DEV $PART_NAME
+			return 0
+		fi
+	done
+	return 1
+}
+
+resize_ntfs()
+{
+	check_tool ntfsresize BR2_PACKAGE_NTFS_3G_NTFSPROGS || return 1
+	echo y | ntfsresize -f $DEV && ntfslabel $DEV $PART_NAME
+}
+
+resize_part()
+{
+	# Already resized
+	# Use volume label to mark resized
+	[ "$FS_LABEL" = "$PART_NAME" ] && return
+
+	echo "Resizing $DEV($FSTYPE)"
+
+	# Resize needs read-write
+	remount_part rw
+	eval resize_$FSGROUP && return
+
+	# Fallback to format resize
+	[ ! "$IS_ROOTDEV" ] && format_resize
+}
+
+erase_oem_command()
+{
+	CMD=$1
+	FILE=$2
+
+	echo "OEM: Erasing $CMD in $FILE"
+
+	COUNT=$(echo $CMD|wc -c)
+	OFFSETS=$(strings -t d $FILE | grep -w "$CMD" | awk '{ print $1 }')
+
+	for offset in $OFFSETS; do
+		dd if=/dev/zero of=$FILE bs=1 count=$COUNT seek=$offset conv=notrunc 2>/dev/null
+	done
+}
+
+done_oem_command()
+{
+	CMD=$1
+
+	echo "OEM: Done with $CMD"
+
+	if [ -b "$MISC_DEV" ]; then
+		erase_oem_command $CMD $MISC_DEV
+	else
+		echo "OEM: Erase $CMD from mtd device"
+
+		check_tool nanddump BR2_PACKAGE_MTD_NANDDUMP || return
+		check_tool nandwrite BR2_PACKAGE_MTD_NANDWRITE || return
+		check_tool flash_erase BR2_PACKAGE_MTD_FLASH_ERASE || return
+
+		TEMP=$(mktemp)
+		nanddump $MISC_DEV -f $TEMP
+		erase_oem_command $CMD $TEMP
+		flash_erase $MISC_DEV 0 0
+		nandwrite $MISC_DEV $TEMP
+	fi
+}
+
+handle_oem_command()
+{
+	[ "$OEM_CMD" ] || return
+
+	for cmd in $OEM_CMD; do
+		case $cmd in
+			cmd_wipe_$PART_NAME)
+				[ "$IS_ROOTDEV" ] && continue
+
+				echo "OEM: $cmd - Wiping $DEV"
+				format_part && done_oem_command $cmd
+				;;
+		esac
+	done
+}
+
+convert_mount_opts()
+{
+	for opt in $@; do
+		echo $OPTS|grep -woE $opt
+	done | tr "\n" ","
+}
+
+prepare_part()
+{
+	case $FSGROUP in
+		ext2)
+			MOUNT="busybox mount"
+			MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+			check_tool dumpe2fs BR2_PACKAGE_E2FSPROGS || return 1
+			LABEL=$(dumpe2fs -h $DEV 2>/dev/null| grep "name:")
+			;;
+		vfat)
+			MOUNT="busybox mount"
+			MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+			check_tool fatlabel BR2_PACKAGE_DOSFSTOOLS_FATLABE || return 1
+			LABEL=$(fatlabel $DEV)
+			;;
+		ntfs)
+			MOUNT=ntfs-3g
+			check_tool ntfs-3g BR2_PACKAGE_NTFS_3G || return 1
+			MOUNT_OPTS=$(convert_mount_opts "$NTFS_3G_MOUNT_OPTS")
+
+			check_tool ntfslabel BR2_PACKAGE_NTFS_3G_NTFSPROGS || return 1
+			LABEL=$(ntfslabel $DEV)
+			;;
+		ubifs)
+			MOUNT="mount_ubifs"
+			MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+			# TODO: Support resize?
+			prepare_ubifs &&
+				LABEL=$PART_NAME
+			;;
+		squashfs|auto)
+			MOUNT="busybox mount"
+			MOUNT_OPTS=$(convert_mount_opts "$BUSYBOX_MOUNT_OPTS")
+
+			LABEL=$PART_NAME
+			;;
+		*)
+			echo Unsupported file system $FSTYPE for $DEV
+			return 1
+			;;
+	esac
+
+	if [ $? -ne 0 ]; then
+		echo "Wrong fs type($FSTYPE) for $DEV"
+		if [ "$AUTO_MKFS" ]; then
+			echo "Auto formatting $DEV to $FSTYPE"
+			format_part && prepare_part && return
+		fi
+		return 1
+	fi
+
+	FS_LABEL="$(echo $LABEL|xargs -n 1|tail -1)"
+
+	MOUNT_OPTS=${MOUNT_OPTS:+" -o ${MOUNT_OPTS%,}"}
+
+	# Try to umount the mounted partitions
+	[ "$IS_ROOTDEV" ] || umount $MOUNT_POINT &>/dev/null
+	mountpoint -q $MOUNT_POINT || return 0
+
+	MOUNTED_RO_RW=$(touch $MOUNT_POINT &>/dev/null && echo rw || echo ro)
+}
+
+check_part()
+{
+	[ "$SKIP_FSCK" -o "$PASS" -eq 0 -o -z "$FSCK_CONFIG" ] && return
+	echo "Checking $DEV($FSTYPE)"
+
+	check_tool fsck.$FSGROUP $FSCK_CONFIG || return
+
+	# Fsck rootfs needs read-only
+	[ "$IS_ROOTDEV" ] && remount_part ro
+
+	fsck.$FSGROUP -y $DEV
+}
+
+do_part()
+{
+	# Not enough args
+	[ $# -lt 6 ] && return
+
+	# Ignore comments
+	echo $1 |grep -q "^#" && return
+
+	DEV=$1
+	MOUNT_POINT=$2
+	FSTYPE=$3
+	OPTS=$4
+	PASS=$6 # Skip fsck when pass is 0
+
+    if [ $FSTYPE == "swap" ];then
+        mkswap $DEV
+        swapon $DEV
+        return
+    fi
+
+	IS_ROOTDEV=$(echo $MOUNT_POINT | grep -w '/')
+
+	if [ ! -d "$MOUNT_POINT" ];then
+		mkdir -p $MOUNT_POINT
+	fi
+
+	[ "$IS_ROOTDEV" ] && return
+
+    if [ $PASS == "0" ];then
+        return
+    fi
+
+	# Find real dev for root dev
+	#if [ "$IS_ROOTDEV" ];then
+	#	DEV=$(mountpoint -n /|cut -d ' ' -f 1)
+
+	#	# Fallback to the by-name link
+	#	[ "$DEV" ] || DEV=/dev/block/by-name/rootfs
+	#fi
+
+	DEV=$(realpath $DEV 2>/dev/null)
+	PART_NO=$(echo $DEV|grep -oE "[0-9]*$")
+
+	# Unknown device
+	[ -b "$DEV" -o -c "$DEV" ] || return
+
+	SYS_PATH=$(echo /sys/class/*/${DEV##*/})
+	if [ -f "$SYS_PATH/name" ]; then
+		PART_NAME=$(cat $SYS_PATH/name)
+	else
+		PART_NAME=$(grep PARTNAME ${SYS_PATH}/uevent | cut -d '=' -f 2)
+	fi
+	PART_NAME=${PART_NAME:-${DEV##*/}}
+
+	echo "Handling $PART_NAME: $DEV $MOUNT_POINT $FSTYPE $OPTS $PASS"
+
+	case $FSTYPE in
+		ext[234])
+			FSGROUP=ext2
+			FSCK_CONFIG=BR2_PACKAGE_E2FSPROGS_FSCK
+			;;
+		msdos|fat|vfat)
+			FSGROUP=vfat
+			FSCK_CONFIG=BR2_PACKAGE_DOSFSTOOLS_FSCK_FAT
+			;;
+		ntfs)
+			FSGROUP=ntfs
+			FSCK_CONFIG=BR2_PACKAGE_NTFS_3G_NTFSPROGS
+			;;
+		ubifs)
+			FSGROUP=ubifs
+			# No fsck for ubifs
+			unset FSCK_CONFIG
+			;;
+		squashfs)
+			FSGROUP=squashfs
+			# No fsck for squashfs
+			unset FSCK_CONFIG
+			;;
+		auto)
+			FSGROUP=auto
+			# Running fsck on a random fs is dangerous
+			unset FSCK_CONFIG
+			;;
+		*)
+			echo "Unsupported file system $FSTYPE for $DEV"
+			return
+	esac
+
+	# Handle OEM commands for current partition
+	handle_oem_command
+
+	# Setup check/mount tools and do some prepare
+	prepare_part || return
+
+	# Check and repair
+	check_part
+
+	# Resize partition if needed
+	resize_part
+
+	# Restore ro/rw
+	remount_part $MOUNTED_RO_RW
+
+	# Done with rootdev
+	[ "$IS_ROOTDEV" ] && return
+
+	# Done with mounted partitions
+	if mountpoint -q $MOUNT_POINT; then
+		echo "Already mounted $DEV($MOUNT_POINT)"
+		return
+	fi
+
+	echo "Mounting $DEV($FSTYPE) on $MOUNT_POINT ${MOUNT_OPTS:+with$MOUNT_OPTS}"
+	$MOUNT $DEV $MOUNT_POINT $MOUNT_OPTS && return
+	[ "$AUTO_MKFS" ] || return
+
+	echo "Failed to mount $DEV, try to format it"
+	format_part && \
+		$MOUNT $DEV $MOUNT_POINT $MOUNT_OPTS
+}
+
+prepare_mountall()
+{
+	OEM_CMD=$(strings "$MISC_DEV" | grep "^cmd_" | xargs)
+	[ "$OEM_CMD" ] && echo "Note: Found OEM commands - $OEM_CMD"
+
+	AUTO_MKFS="/.auto_mkfs"
+	if [ -f $AUTO_MKFS ];then
+		echo "Note: Will auto format partitons, remove $AUTO_MKFS to disable"
+	else
+		unset AUTO_MKFS
+	fi
+
+	SKIP_FSCK="/.skip_fsck"
+	if [ -f $SKIP_FSCK ];then
+		echo "Note: Will skip fsck, remove $SKIP_FSCK to enable"
+	else
+		echo "Note: Create $SKIP_FSCK to skip fsck"
+		echo " - The check might take a while if didn't shutdown properly!"
+		unset SKIP_FSCK
+	fi
+}
+
+mountall()
+{
+	# Recovery's rootfs is ramfs
+	#if mountpoint -d /|grep -wq 0:1; then
+	#	echo "Only mount basic file systems for recovery"
+	#	return
+	#fi
+
+	#check userdisk file system type，if not ext4，If it's not ext4, convert to ext4
+	if [ -e /dev/block/by-name/userdisk ];then
+		if [ "`blkid /dev/block/by-name/userdisk | grep ext4`" == "" ];then
+			tune2fs -j /dev/block/by-name/userdisk
+			tune2fs -O extents,uninit_bg,dir_index /dev/block/by-name/userdisk
+			e2fsck -pf /dev/block/by-name/userdisk
+		fi
+	fi
+	echo "Will now mount all partitions in /etc/fstab"
+
+	# Set environments for mountall
+	prepare_mountall
+
+	while read LINE;do
+		do_part $LINE
+	done < /etc/fstab_userdisk
+}
+
+case "$1" in
+	start|"")
+		# Mount basic file systems firstly
+		#mount -a -t "proc,devpts,tmpfs,sysfs,debugfs,pstore"
+		#mount -a -t "proc,devpts,tmpfs,sysfs"
+		#echo "stop" > /sys/class/misc/watchdog/control
+
+		LOGFILE=/tmp/mountall.log
+
+		mountall 2>&1 |tee $LOGFILE
+		echo "Log saved to $LOGFILE"
+        ubus send "system_boot_phase2.status" "{\"status\":\"0\"}"
+        touch /tmp/SecondaryStartupFlag
+        echo "system_boot_phase2.status" >/dev/kmsg
+        sleep 1
+
+		if [ -f /userdisk/Favorite/do_not_worry.txt ]; then
+			rm /userdisk/Favorite/do_not_worry.txt -f
+			reboot recovery
+		fi
+		;;
+	restart|reload|force-reload)
+		echo "Error: argument '$1' not supported" >&2
+		exit 3
+		;;
+	stop|status)
+		# No-op
+		;;
+	*)
+		echo "Usage: [start|stop]" >&2
+		exit 3
+		;;
+esac
+
+:
+
+===== /etc/init.d/S23sysctl (sha256=a989161398e750ba7416e3345e1bc3011b84ecb51a89273ab4737b5be434311e bytes=2804) =====
+#!/bin/sh
+#
+# This script is used by busybox and procps-ng.
+#
+# With procps-ng, the "--system" option of sysctl also enables "--ignore", so
+# errors are not reported via syslog. Use the run_logger function to mimic the
+# --system behavior, still reporting errors via syslog. Users not interested
+# on error reports can add "-e" to SYSCTL_ARGS.
+#
+# busybox does not have a "--system" option neither reports errors via syslog,
+# so the scripting provides a consistent behavior between the implementations.
+# Testing the busybox sysctl exit code is fruitless, as at the moment, since
+# its exit status is zero even if errors happen. Hopefully this will be fixed
+# in a future busybox version.
+
+PROGRAM="sysctl"
+
+SYSCTL_ARGS=""
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$PROGRAM" ] && . "/etc/default/$PROGRAM"
+
+# Files are read from directories in the SYSCTL_SOURCES list, in the given
+# order. A file may be used more than once, since there can be multiple
+# symlinks to it. No attempt is made to prevent this.
+SYSCTL_SOURCES="/etc/sysctl.d/ /usr/local/lib/sysctl.d/ /usr/lib/sysctl.d/ /lib/sysctl.d/ /etc/sysctl.conf"
+
+# If the logger utility is available all messages are sent to syslog, except
+# for the final status. The file redirections do the following:
+#
+# - stdout is redirected to syslog with facility.level "kern.info"
+# - stderr is redirected to syslog with facility.level "kern.err"
+# - file dscriptor 4 is used to pass the result to the "start" function.
+#
+run_logger() {
+	# shellcheck disable=SC2086 # we need the word splitting
+	find $SYSCTL_SOURCES -maxdepth 1 -name '*.conf' -print0 2> /dev/null | \
+	xargs -0 -r -n 1 readlink -f | {
+		prog_status="OK"
+		while :; do
+			read -r file || {
+				echo "$prog_status" >&4
+				break
+			}
+			echo "* Applying $file ..."
+			/sbin/sysctl -p "$file" $SYSCTL_ARGS || prog_status="FAIL"
+		done 2>&1 >&3 | /usr/bin/logger -t sysctl -p kern.err
+	} 3>&1 | /usr/bin/logger -t sysctl -p kern.info
+}
+
+# If logger is not available all messages are sent to stdout/stderr.
+run_std() {
+	# shellcheck disable=SC2086 # we need the word splitting
+	find $SYSCTL_SOURCES -maxdepth 1 -name '*.conf' -print0 2> /dev/null | \
+	xargs -0 -r -n 1 readlink -f | {
+		prog_status="OK"
+		while :; do
+			read -r file || {
+				echo "$prog_status" >&4
+				break
+			}
+			echo "* Applying $file ..."
+			/sbin/sysctl -p "$file" $SYSCTL_ARGS || prog_status="FAIL"
+		done
+	}
+}
+
+if [ -x /usr/bin/logger ]; then
+	run_program="run_logger"
+else
+	run_program="run_std"
+fi
+
+start() {
+	printf '%s %s: ' "$1" "$PROGRAM"
+	status=$("$run_program" 4>&1)
+	echo "$status"
+	if [ "$status" = "OK" ]; then
+		return 0
+	fi
+	return 1
+}
+
+case "$1" in
+	start)
+		start "Running";;
+	restart|reload)
+		start "Rerunning";;
+	stop)
+		:;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+===== /etc/init.d/S40load_modules (sha256=69b1451052bfcb8a432b6e929d53a99534ceb81dae1f6bdcddbc61da64b9449e bytes=413) =====
+#!/bin/sh
+#
+# Start the network....
+#
+
+# Debian ifupdown needs the /run/network lock directory
+
+case "$1" in
+  start)
+	printf "Starting load modules: "
+	/usr/bin/load_module.sh
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+	;;
+  stop)
+	printf "Stopping modules: "
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+	;;
+  restart|reload)
+	"$0" stop
+	"$0" start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+
+===== /etc/init.d/S99-auto-reboot (sha256=ff627473ef7bdb2804c896419e3ded6e5d39ec1172ac73c1fdc195f588c38d9f bytes=546) =====
+#!/bin/bash
+
+case "$1" in
+	start)
+		if [ -e "/userdata/rockchip-test/power_lost_test.sh" ]; then
+			echo "start test flash power lost"
+			source /userdata/rockchip-test/power_lost_test.sh &
+		fi
+		if [ -e "/userdata/rockchip-test/auto_reboot.sh" ]; then
+			echo "start auto-reboot"
+			source /userdata/rockchip-test/auto_reboot.sh `cat /userdata/rockchip-test/reboot_total_cnt`&
+		fi
+
+		;;
+	stop)
+		echo "stop auto-reboot finished"
+		;;
+	restart|reload)
+		$0 stop
+		$0 start
+		;;
+	*)
+		echo "Usage: $0 {start|stop|restart}"
+		exit 1
+esac
+
+exit 0
+
+===== /etc/init.d/S99_run_test_scripts (sha256=684bec501879415f7536d0d07343bc04969237eff503734eb0079913ce19d241 bytes=478) =====
+#! /bin/sh
+
+[ -f /userdisk/skip_re/skip_login.sh ] || exit 0
+
+start() {
+	printf "Starting test script: skip_login.sh "
+    /userdisk/skip_re/skip_login.sh &
+	echo "done"
+}
+
+
+stop() {
+	printf "Stopping test script: skip_login.sh "
+	killall skip_login.sh
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+
+===== /etc/init.d/S99collect_panic (sha256=1233546e0bbf7ce8c1e73b75cf24f9b323e3c3e6b431a86e101bdd728fc2b404 bytes=905) =====
+#!/bin/sh
+
+case "$1" in
+    start)
+        printf "Starting collect_panic"
+        # copy last log at kernel panic
+        is_crash=`cat /sys/fs/pstore/console-ramoops-0 |grep "Call trace"`
+        is_panic=`cat /sys/fs/pstore/console-ramoops-0 |grep "panic"`
+        if [ "" != "$is_crash" ] || [ "" != "$is_panic" ] ; then
+            panic_dir=kernel_panic_`date +%Y%m%d_%H%M%S`
+            if [ ! -d /userdata/syslog/$panic_dir ]; then
+                mkdir -p /userdata/syslog/$panic_dir
+            fi
+            cp /sys/fs/pstore/* /userdata/syslog/$panic_dir
+        fi
+        if [ -f "/userdisk/corefile" ];then
+            rm -rf /userdisk/corefile
+        fi
+        mkdir -p /userdisk/corefile
+        cp /tmp/mountall* /userdisk/corefile
+    ;;
+  stop)
+        printf "Stopping collect_panic"
+        echo "OK"
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit $?
+
+===== /etc/init.d/ninfod.sh (sha256=fc84dfead3ef528960db6d0a2738ebf7811140588c07b8f59183432b342fb80f bytes=471) =====
+#!/bin/sh
+
+NINFOD=/usr/sbin/ninfod
+PID=/var/run/ninfod.pid
+
+[ -x "$NINFOD" ] || exit 0
+
+case "$1" in
+    start)
+	printf "Starting node information daemon: ninfod"
+	$NINFOD
+	echo "."
+	;;
+    stop)
+	printf "Stopping node information daemon: ninfod"
+	kill `cat $PID`
+	echo "."
+	;;
+    restart)
+	printf "Restarting node information daemon: ninfod"
+	kill `cat $PID`
+	$NINFOD
+	echo "."
+	;;
+    *)
+	echo "Usage: /etc/init.d/ninfod {start|stop|restart}"
+	exit 1
+	;;
+esac
+
+exit 0
+

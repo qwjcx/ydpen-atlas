@@ -1,0 +1,983 @@
+{
+ "appid_literals_count": 89,
+ "validated_count": 8,
+ "note": "neighbor_name_candidates is an atom-adjacency heuristic only; only validated entries may be quoted as names",
+ "validated": {
+  "8080272425914438": {
+   "name": "Settings",
+   "basis": "self manifest appid; conflicts C-041"
+  },
+  "8080282263329158": {
+   "name": "UserCenter",
+   "basis": "falcon://8080282263329158/userCenter + /unloggedPage; conflicts C-041"
+  },
+  "8001650599023931": {
+   "name": "MediaPlayer",
+   "basis": "falcon://8001650599023931/mediaPlayerService; coverage L5-02"
+  },
+  "8001657592345846": {
+   "name": "AppStore",
+   "basis": "falcon://8001657592345846/appStore; coverage L5-05"
+  },
+  "8001671616562847": {
+   "name": "ParentControl",
+   "basis": "falcon://8001671616562847/parentcontrol-service; coverage L5-11"
+  },
+  "8001736586947101": {
+   "name": "YoudaoOpenEar",
+   "basis": "falcon://8001736586947101/index; coverage L5-25"
+  },
+  "8001670662488112": {
+   "name": "LearningCenter",
+   "basis": "falcon://8001670662488112/learningCenter (route suffix; inferred)"
+  },
+  "8001691980061853": {
+   "name": "AlarmService",
+   "basis": "falcon://8001691980061853/alarm-service (route suffix; inferred)"
+  }
+ },
+ "rows": [
+  {
+   "appid": "8001649731775833",
+   "neighbor_name_candidates": [
+    {
+     "name": "CloudMusic",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001650599023931",
+   "neighbor_name_candidates": [
+    {
+     "name": "MediaPlayer",
+     "count": 1
+    },
+    {
+     "name": "info",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "MediaPlayer",
+    "basis": "falcon://8001650599023931/mediaPlayerService; coverage L5-02"
+   }
+  },
+  {
+   "appid": "8001650875810145",
+   "neighbor_name_candidates": [
+    {
+     "name": "LianZi",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001650875810195",
+   "neighbor_name_candidates": [
+    {
+     "name": "MediaPlayerTest",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001652263736380",
+   "neighbor_name_candidates": [
+    {
+     "name": "ScreenTest",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001654057944134",
+   "neighbor_name_candidates": [
+    {
+     "name": "Reciter",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001656491465980",
+   "neighbor_name_candidates": [
+    {
+     "name": "YdCloudNote",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001656903461283",
+   "neighbor_name_candidates": [
+    {
+     "name": "KaiShu",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001657101235091",
+   "neighbor_name_candidates": [
+    {
+     "name": "Translator",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001657160767043",
+   "neighbor_name_candidates": [
+    {
+     "name": "Raz",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001657592345846",
+   "neighbor_name_candidates": [
+    {
+     "name": "AppStore",
+     "count": 1
+    },
+    {
+     "name": "info",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "AppStore",
+    "basis": "falcon://8001657592345846/appStore; coverage L5-05"
+   }
+  },
+  {
+   "appid": "8001659430761211",
+   "neighbor_name_candidates": [
+    {
+     "name": "AncientPoems",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001660789649766",
+   "neighbor_name_candidates": [
+    {
+     "name": "ChineseBook",
+     "count": 1
+    },
+    {
+     "name": "theme-hermes",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001661310449825",
+   "neighbor_name_candidates": [
+    {
+     "name": "BaiduNetDisk",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001661999525016",
+   "neighbor_name_candidates": [
+    {
+     "name": "VideoPlayer",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001664333026104",
+   "neighbor_name_candidates": [
+    {
+     "name": "GreenScreen",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001666679481944",
+   "neighbor_name_candidates": [
+    {
+     "name": "InputMethod",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001667181267095",
+   "neighbor_name_candidates": [
+    {
+     "name": "DataMigrate",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001667273038889",
+   "neighbor_name_candidates": [
+    {
+     "name": "CloudDisk",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001668165154311",
+   "neighbor_name_candidates": [
+    {
+     "name": "AiSpeaking",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001668587259622",
+   "neighbor_name_candidates": [
+    {
+     "name": "FenjiListening",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001669424950950",
+   "neighbor_name_candidates": [
+    {
+     "name": "GradingTest",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001670042434355",
+   "neighbor_name_candidates": [
+    {
+     "name": "ApolloHome",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001670328199555",
+   "neighbor_name_candidates": [
+    {
+     "name": "XMLYApollo",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001670662488112",
+   "neighbor_name_candidates": [
+    {
+     "name": "info",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "LearningCenter",
+    "basis": "falcon://8001670662488112/learningCenter (route suffix; inferred)"
+   }
+  },
+  {
+   "appid": "8001670668055425",
+   "neighbor_name_candidates": [
+    {
+     "name": "RecordService",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001671616562847",
+   "neighbor_name_candidates": [
+    {
+     "name": "info",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "ParentControl",
+    "basis": "falcon://8001671616562847/parentcontrol-service; coverage L5-11"
+   }
+  },
+  {
+   "appid": "8001673244388308",
+   "neighbor_name_candidates": [
+    {
+     "name": "StudyGroup",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001675393653076",
+   "neighbor_name_candidates": [
+    {
+     "name": "BaiduNetDiskApollo",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001676098683607",
+   "neighbor_name_candidates": [
+    {
+     "name": "Zanzan",
+     "count": 1
+    },
+    {
+     "name": "theme-hermes-plus",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001677737967115",
+   "neighbor_name_candidates": [
+    {
+     "name": "TestGenie",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001677746544702",
+   "neighbor_name_candidates": [
+    {
+     "name": "Multidisciplinary",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001678699362882",
+   "neighbor_name_candidates": [
+    {
+     "name": "TextMemory",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001679380845889",
+   "neighbor_name_candidates": [
+    {
+     "name": "Dictation",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001680085293935",
+   "neighbor_name_candidates": [
+    {
+     "name": "HomeMode",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001680774523517",
+   "neighbor_name_candidates": [
+    {
+     "name": "AiTutor",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001680785180921",
+   "neighbor_name_candidates": [
+    {
+     "name": "WizChat",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001681715472318",
+   "neighbor_name_candidates": [
+    {
+     "name": "PronCorrection",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001681991676945",
+   "neighbor_name_candidates": [
+    {
+     "name": "AnswerQuestions",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001681992616110",
+   "neighbor_name_candidates": [
+    {
+     "name": "MoreLearn",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001684209830578",
+   "neighbor_name_candidates": [
+    {
+     "name": "UniversalScan",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001688355927525",
+   "neighbor_name_candidates": [
+    {
+     "name": "FeedBack",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001689233517086",
+   "neighbor_name_candidates": [
+    {
+     "name": "QuestionTutor",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001691378841008",
+   "neighbor_name_candidates": [
+    {
+     "name": "ListeningTest",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001691389238523",
+   "neighbor_name_candidates": [
+    {
+     "name": "Points",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001691980061853",
+   "neighbor_name_candidates": [
+    {
+     "name": "AlarmService",
+     "count": 1
+    },
+    {
+     "name": "info",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "AlarmService",
+    "basis": "falcon://8001691980061853/alarm-service (route suffix; inferred)"
+   }
+  },
+  {
+   "appid": "8001693795735455",
+   "neighbor_name_candidates": [
+    {
+     "name": "TranslationAssistant",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001694509051813",
+   "neighbor_name_candidates": [
+    {
+     "name": "AudioBook",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001697006435579",
+   "neighbor_name_candidates": [
+    {
+     "name": "ReadingComprehension",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001699004677776",
+   "neighbor_name_candidates": [
+    {
+     "name": "AiCamera",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001701678388024",
+   "neighbor_name_candidates": [
+    {
+     "name": "EdificationListening",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001702021338412",
+   "neighbor_name_candidates": [
+    {
+     "name": "ContentCraze",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001707294117702",
+   "neighbor_name_candidates": [
+    {
+     "name": "LittleP",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001712908385557",
+   "neighbor_name_candidates": [
+    {
+     "name": "HiEcho",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001718963156066",
+   "neighbor_name_candidates": [
+    {
+     "name": "PhotoAlbum",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001725935438060",
+   "neighbor_name_candidates": [
+    {
+     "name": "ReciterPlus",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001729069392689",
+   "neighbor_name_candidates": [
+    {
+     "name": "Phone",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001730445555047",
+   "neighbor_name_candidates": [
+    {
+     "name": "MathTextBook",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001732611320145",
+   "neighbor_name_candidates": [
+    {
+     "name": "NewTextBook",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001733817189797",
+   "neighbor_name_candidates": [
+    {
+     "name": "ChineseArticle",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001733883553973",
+   "neighbor_name_candidates": [
+    {
+     "name": "OcrPreview",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001735023580768",
+   "neighbor_name_candidates": [
+    {
+     "name": "PhotographReading",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001736586947101",
+   "neighbor_name_candidates": [
+    {
+     "name": "YoudaoOpenear",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "YoudaoOpenEar",
+    "basis": "falcon://8001736586947101/index; coverage L5-25"
+   }
+  },
+  {
+   "appid": "8001741850935440",
+   "neighbor_name_candidates": [
+    {
+     "name": "PhotographIdentify",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001742368923727",
+   "neighbor_name_candidates": [
+    {
+     "name": "clouddiskListening",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001742787386290",
+   "neighbor_name_candidates": [
+    {
+     "name": "PhotoBooklistening",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001742875618071",
+   "neighbor_name_candidates": [
+    {
+     "name": "Print",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001742955697074",
+   "neighbor_name_candidates": [
+    {
+     "name": "EchoTeacher",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001747311818360",
+   "neighbor_name_candidates": [
+    {
+     "name": "AIMistakebook",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001749205695977",
+   "neighbor_name_candidates": [
+    {
+     "name": "FenjiLesson",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001754879724694",
+   "neighbor_name_candidates": [
+    {
+     "name": "NetworkChecker",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8001756198676772",
+   "neighbor_name_candidates": [
+    {
+     "name": "Message",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080212246010681",
+   "neighbor_name_candidates": [
+    {
+     "name": "WordBook",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080212335092787",
+   "neighbor_name_candidates": [
+    {
+     "name": "TextBook",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080212483527402",
+   "neighbor_name_candidates": [
+    {
+     "name": "AIReading",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080212680903142",
+   "neighbor_name_candidates": [
+    {
+     "name": "EasayChecker",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080212693101341",
+   "neighbor_name_candidates": [
+    {
+     "name": "RepeatAfter",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080222437664451",
+   "neighbor_name_candidates": [
+    {
+     "name": "Home",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080222501178405",
+   "neighbor_name_candidates": [
+    {
+     "name": "TopPanel",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080232030310583",
+   "neighbor_name_candidates": [
+    {
+     "name": "LeDu",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080232418330628",
+   "neighbor_name_candidates": [
+    {
+     "name": "Listening",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080252464522508",
+   "neighbor_name_candidates": [
+    {
+     "name": "ScanTransl",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080262605498742",
+   "neighbor_name_candidates": [
+    {
+     "name": "Spell",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080272425914438",
+   "neighbor_name_candidates": [
+    {
+     "name": "Settings",
+     "count": 1
+    },
+    {
+     "name": "getStatus",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "Settings",
+    "basis": "self manifest appid; conflicts C-041"
+   }
+  },
+  {
+   "appid": "8080272808953200",
+   "neighbor_name_candidates": [
+    {
+     "name": "VoiceAssistant",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080282263329158",
+   "neighbor_name_candidates": [
+    {
+     "name": "UserCenter",
+     "count": 1
+    },
+    {
+     "name": "info",
+     "count": 1
+    }
+   ],
+   "validated": {
+    "name": "UserCenter",
+    "basis": "falcon://8080282263329158/userCenter + /unloggedPage; conflicts C-041"
+   }
+  },
+  {
+   "appid": "8080282888534774",
+   "neighbor_name_candidates": [
+    {
+     "name": "Verify",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080292001695606",
+   "neighbor_name_candidates": [
+    {
+     "name": "XMLY",
+     "count": 1
+    }
+   ],
+   "validated": null
+  },
+  {
+   "appid": "8080292157485624",
+   "neighbor_name_candidates": [
+    {
+     "name": "History",
+     "count": 1
+    }
+   ],
+   "validated": null
+  }
+ ]
+}

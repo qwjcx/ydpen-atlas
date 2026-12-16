@@ -1,0 +1,170 @@
+﻿===MEDIA0_ENTITIES===
+- entity 1: stream_cif_mipi_id0 (1 pad, 11 links)
+            device node name /dev/video0
+- entity 5: stream_cif_mipi_id1 (1 pad, 11 links)
+            device node name /dev/video1
+- entity 9: stream_cif_mipi_id2 (1 pad, 11 links)
+            device node name /dev/video2
+- entity 13: stream_cif_mipi_id3 (1 pad, 11 links)
+             device node name /dev/video3
+- entity 17: rkcif_scale_ch0 (1 pad, 11 links)
+             device node name /dev/video4
+- entity 21: rkcif_scale_ch1 (1 pad, 11 links)
+             device node name /dev/video5
+- entity 25: rkcif_scale_ch2 (1 pad, 11 links)
+             device node name /dev/video6
+- entity 29: rkcif_scale_ch3 (1 pad, 11 links)
+             device node name /dev/video7
+- entity 33: rkcif_tools_id0 (1 pad, 11 links)
+             device node name /dev/video8
+- entity 37: rkcif_tools_id1 (1 pad, 11 links)
+             device node name /dev/video9
+- entity 41: rkcif_tools_id2 (1 pad, 11 links)
+             device node name /dev/video10
+- entity 45: rockchip-mipi-csi2 (12 pads, 122 links)
+             device node name /dev/v4l-subdev0
+- entity 58: rockchip-csi2-dphy0 (2 pads, 2 links)
+             device node name /dev/v4l-subdev1
+- entity 63: m00_f_sc2356 5-0030 (1 pad, 1 link)
+             device node name /dev/v4l-subdev2
+===MEDIA2_ENTITIES===
+- entity 1: rkisp-isp-subdev (4 pads, 8 links)
+            device node name /dev/v4l-subdev3
+- entity 6: rkisp_mainpath (1 pad, 1 link)
+            device node name /dev/video22
+- entity 12: rkisp_selfpath (1 pad, 1 link)
+             device node name /dev/video23
+- entity 18: rkisp_iqtool (1 pad, 1 link)
+             device node name /dev/video24
+- entity 24: rkisp_rawrd0_m (1 pad, 1 link)
+             device node name /dev/video25
+- entity 30: rkisp_rawrd2_s (1 pad, 1 link)
+             device node name /dev/video26
+- entity 36: rkisp-statistics (1 pad, 1 link)
+             device node name /dev/video27
+- entity 42: rkisp-input-params (1 pad, 1 link)
+             device node name /dev/video28
+- entity 48: rkcif-mipi-lvds (1 pad, 1 link)
+             device node name /dev/v4l-subdev4
+===MEDIA0_PIPELINE===
+		<- "rockchip-csi2-dphy0":1 [ENABLED]
+	pad1: Source
+		-> "stream_cif_mipi_id0":0 [ENABLED]
+		-> "stream_cif_mipi_id1":0 []
+		-> "stream_cif_mipi_id2":0 []
+		-> "stream_cif_mipi_id3":0 []
+		-> "rkcif_scale_ch0":0 []
+		-> "rkcif_scale_ch1":0 []
+		-> "rkcif_scale_ch2":0 []
+		-> "rkcif_scale_ch3":0 []
+		-> "rkcif_tools_id0":0 []
+		-> "rkcif_tools_id1":0 []
+		-> "rkcif_tools_id2":0 []
+	pad2: Source
+		-> "stream_cif_mipi_id0":0 []
+		-> "stream_cif_mipi_id1":0 [ENABLED]
+		-> "stream_cif_mipi_id2":0 []
+		-> "stream_cif_mipi_id3":0 []
+		-> "rkcif_scale_ch0":0 []
+		-> "rkcif_scale_ch1":0 []
+		-> "rkcif_scale_ch2":0 []
+		-> "rkcif_scale_ch3":0 []
+		-> "rkcif_tools_id0":0 []
+		-> "rkcif_tools_id1":0 []
+		-> "rkcif_tools_id2":0 []
+	pad3: Source
+		-> "stream_cif_mipi_id0":0 []
+		-> "stream_cif_mipi_id1":0 []
+		-> "stream_cif_mipi_id2":0 [ENABLED]
+		-> "stream_cif_mipi_id3":0 []
+		-> "rkcif_scale_ch0":0 []
+		-> "rkcif_scale_ch1":0 []
+		-> "rkcif_scale_ch2":0 []
+		-> "rkcif_scale_ch3":0 []
+		-> "rkcif_tools_id0":0 []
+		-> "rkcif_tools_id1":0 []
+		-> "rkcif_tools_id2":0 []
+	pad4: Source
+		-> "stream_cif_mipi_id0":0 []
+		-> "stream_cif_mipi_id1":0 []
+===LIB_META===
+-rwxr-xr-x 1 root root 1210280 Apr 22  2026 /etc/miniapp/jsapis/libjsapi_export_core.so
+88ed844a911d7c0b
+===LIB_SYMS===
+===LIB_STRINGS_CAM===
+754:_ZN13JSGlobalProxy26notifyHeadCameraViewStatusER22JQFunctionCallbackInfo
+1482:_ZN17JSHeadCameraProxy22startCaptureHeadCameraER22JQFunctionCallbackInfo
+1483:_ZN17JSHeadCameraProxy21stopCaptureHeadCameraER22JQFunctionCallbackInfo
+1484:_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI17JSHeadCameraProxyEEvPKcMT_FvS1_EiEUlS1_E_E9_M_invokeERKSt9_Any_dataS1_
+1485:_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI17JSHeadCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E10_M_managerERSt9_Any_dataRKSM_St18_Manager_operation
+1486:_ZTIZN16JQObjectTemplate3SetI17JSHeadCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+1487:_ZNSt17_Function_handlerIFvR22JQFunctionCallbackInfoEZN18JQFunctionTemplate14SetProtoMethodI17JSHeadCameraProxyEEvPKcMT_FvS1_EiEUlS1_E_E10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation
+1488:_ZTIZN18JQFunctionTemplate14SetProtoMethodI17JSHeadCameraProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_
+1490:_ZN17JSHeadCameraProxy22releaseImageDataBufferER22JQFunctionCallbackInfo
+1491:_head_camera_mutex
+1492:_ZN17JSHeadCameraProxy12getOIDHeightER22JQFunctionCallbackInfo
+1493:_ZN17JSHeadCameraProxy11getOIDWidthER22JQFunctionCallbackInfo
+1494:_ZN17JSHeadCameraProxy18setImageDataBufferER22JQFunctionCallbackInfo
+1496:_ZN17JSHeadCameraProxy20controlCameraPreviewER22JQFunctionCallbackInfo
+1497:headCamera_module_init_jsapis
+1500:_ZN18JQFunctionTemplate14SetProtoMethodI17JSHeadCameraProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEi
+1501:_ZN16JQObjectTemplate3SetI17JSHeadCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEi
+1502:_ZNSt17_Function_handlerIFvP12JQBaseObjectjEZN16JQObjectTemplate3SetI17JSHeadCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlS1_jE_E9_M_invokeERKSt9_Any_dataOS1_Oj
+1503:_ZN6JQuick2wpI17JSHeadCameraProxyED2Ev
+1504:_ZN6JQuick2wpI17JSHeadCameraProxyED1Ev
+1505:_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI17JSHeadCameraProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E10_M_managerERSt9_Any_dataRKSI_St18_Manager_operation
+1506:_ZTIZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSHeadCameraProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_
+1507:_ZTV17JSHeadCameraProxy
+1508:_ZN6JQuick2spI17JSHeadCameraProxyED2Ev
+1509:_ZN6JQuick2spI17JSHeadCameraProxyED1Ev
+1510:_ZZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSHeadCameraProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelENKUlS5_E_clES5_
+1511:_ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEZNK8JQSignalIJS5_EE20connect_member_magicI17JSHeadCameraProxyEEiPT_MSB_FvlS5_E16JQSignalConnTypelEUlS5_E_E9_M_invokeERKSt9_Any_dataOS5_
+1513:_ZN17JSHeadCameraProxy11OnGCCollectEv
+1514:_ZN17JSHeadCameraProxyD2Ev
+1515:_ZN17JSHeadCameraProxyD1Ev
+1516:_ZN17JSHeadCameraProxyD0Ev
+1517:_ZTS17JSHeadCameraProxy
+1518:_ZTI17JSHeadCameraProxy
+1519:_ZTSZN18JQFunctionTemplate14SetProtoMethodI17JSHeadCameraProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_
+1520:_ZTSZN16JQObjectTemplate3SetI17JSHeadCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+1521:_ZTSZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSHeadCameraProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_
+2261:_ZN24JSButtonEventModuleProxy30onHeadCameraPreviewButtonPressEv
+2262:_ZN24JSButtonEventModuleProxy32onHeadCameraPreviewButtonReleaseEv
+2263:_ZN24JSButtonEventModuleProxy36onHeadCameraPreviewButtonDoubleClickEv
+2264:_ZN24JSButtonEventModuleProxy30onHeadCameraPreviewButtonClickEv
+4090:notifyHeadCameraViewStatus
+4091:onHeadCameraViewStatus
+4136:notifyHeadCameraViewStatus size:
+4358:headCamera
+4359:startCaptureHeadCamera
+4360:stopCaptureHeadCamera
+4362:onDrawHeadCameraFrame
+4363:controlCameraPreview
+4369:JSHeadCameraProxy
+4371:controlCameraPreview should be bool
+4372:17JSHeadCameraProxy
+4373:ZN18JQFunctionTemplate14SetProtoMethodI17JSHeadCameraProxyEEvPKcMT_FvR22JQFunctionCallbackInfoEiEUlS6_E_
+4374:ZN16JQObjectTemplate3SetI17JSHeadCameraProxyJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEvPKcMT_8JQSignalIJDpT0_EEiEUlP12JQBaseObjectjE_
+4375:ZNK8JQSignalIJNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEE20connect_member_magicI17JSHeadCameraProxyEEiPT_MS9_FvlS5_E16JQSignalConnTypelEUlS5_E_
+4376:*ZL22headCamera_module_initP9JSContextP11JSModuleDefEUlvE_
+4728:headCameraPreviewButtonPress
+4729:headCameraPreviewButtonRelease
+4730:headCameraPreviewButtonDoubleClick
+4731:headCameraPreviewButtonClick
+===LIB_STRINGS_CAM2===
+1482:_ZN17JSHeadCameraProxy22startCaptureHeadCameraER22JQFunctionCallbackInfo
+1483:_ZN17JSHeadCameraProxy21stopCaptureHeadCameraER22JQFunctionCallbackInfo
+1490:_ZN17JSHeadCameraProxy22releaseImageDataBufferER22JQFunctionCallbackInfo
+1494:_ZN17JSHeadCameraProxy18setImageDataBufferER22JQFunctionCallbackInfo
+4359:startCaptureHeadCamera
+4360:stopCaptureHeadCamera
+4361:releaseImageDataBuffer
+4366:JSGlobalProxy::releaseImageDataBuffer
+4367:setImageDataBuffer
+4370:JSGlobalProxy::setImageDataBuffer %zu
+===PM_STATUS===
+active
+auto
+===DEBUGFS===
+===DONE===
+

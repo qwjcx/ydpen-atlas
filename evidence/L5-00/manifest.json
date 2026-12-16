@@ -1,0 +1,240 @@
+{
+ "bucket": "L5-00",
+ "title": "应用通用框架",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-15",
+ "source": {
+  "name": "38 installed miniapp package dirs + framework libraries (refs L3-01..L4-07)",
+  "device_path": "/userdisk/secondary/miniapp/data/mini_app/pkg",
+  "in_repo": false,
+  "note": "固件/应用包原件属 Tier 0，公开证据包只含派生统计与脚本"
+ },
+ "toolchain": {
+  "node": "v26.15.0",
+  "python": "引用前序卡（3.12/3.14）"
+ },
+ "redaction": "无本机绝对路径、设备 SN、密钥值、设备 IP、CRT/KEY 文件名；仅派生统计",
+ "entries": [
+  {
+   "alias": "L5-00#1",
+   "id": "E-b383c3ded5b9",
+   "file": "evidence/L5-00/README.md",
+   "bytes": 5323,
+   "sha256": "b383c3ded5b993952842feb3242410c1f97b459233d3a7e8b1932cb9a729db4b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "证据包说明：口径、复现步骤、产物、限制与脱敏"
+  },
+  {
+   "alias": "L5-00#2",
+   "id": "E-7df935ca6885",
+   "file": "evidence/L5-00/pen_stats.sh",
+   "bytes": 746,
+   "sha256": "7df935ca68855764ddf9eba91043df66c8a920896e320fb748400e032fafffbc",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "设备只读采集：38 app 的 du -sk、活动目录条目、libs 清单、扩展名计数"
+  },
+  {
+   "alias": "L5-00#3",
+   "id": "E-62fc668f1a92",
+   "file": "evidence/L5-00/pen_bins.sh",
+   "bytes": 148,
+   "sha256": "62fc668f1a926bfa99103b500578277f9041f3658ae1941ba227c2c80dd954f4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "设备只读导出：38 app 的 manifest.json 与 *.js.bin（tar 流；二进制不落证据包）"
+  },
+  {
+   "alias": "L5-00#4",
+   "id": "E-ee4299f95ec9",
+   "file": "evidence/L5-00/sanitize_stats.js",
+   "bytes": 501,
+   "sha256": "ee4299f95ec96f245f59ec6786bd4c22c498bbcc3f782369b445b051556905d1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "将设备原始统计中的非 .so libs 文件名替换为 [redacted-non-so]"
+  },
+  {
+   "alias": "L5-00#5",
+   "id": "E-544fd499e85d",
+   "file": "evidence/L5-00/pen_stats.txt",
+   "bytes": 76044,
+   "sha256": "544fd499e85d9801f4912b54ea7a849d21d499d415a066ef743b1b21f7331b05",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "脱敏后的设备统计原文（76KB）"
+  },
+  {
+   "alias": "L5-00#6",
+   "id": "E-bd973b2a21c4",
+   "file": "evidence/L5-00/analyze_apps.js",
+   "bytes": 15320,
+   "sha256": "bd973b2a21c4dd2867938a4a53ccc61d6239e39d56f8d5c4feae07d141cd9cc2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "主分析脚本（manifest/原子表/require 图/页面/生命周期/JSAPI/导航）"
+  },
+  {
+   "alias": "L5-00#7",
+   "id": "E-ce33488cc25e",
+   "file": "evidence/L5-00/derive_jsapi.js",
+   "bytes": 2913,
+   "sha256": "ce33488cc25ec5d379b31629ec1e9ad5bb9afe48bb6718ec1fa666c94afe3354",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "类限定 JSAPI 使用面派生（模块字面量、唯一驼峰成员名）"
+  },
+  {
+   "alias": "L5-00#8",
+   "id": "E-9d5c85fc9ac4",
+   "file": "evidence/L5-00/derive_structure.js",
+   "bytes": 2616,
+   "sha256": "9d5c85fc9ac4a65b0bccb6143a47e62aee275ca78b8f958d0a7a42ca80a25f03",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "主题/Vue/__file/webpack 等结构标记统计"
+  },
+  {
+   "alias": "L5-00#9",
+   "id": "E-bab3cfe36dee",
+   "file": "evidence/L5-00/derive_aggregates.js",
+   "bytes": 5121,
+   "sha256": "bab3cfe36dee36975f7a22f005d81d95aa217105d9a4fca2b27fe2856b0a91a7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "聚合汇总 -> aggregates.json"
+  },
+  {
+   "alias": "L5-00#10",
+   "id": "E-d5a478c9e7b6",
+   "file": "evidence/L5-00/build_manifest.js",
+   "bytes": 3408,
+   "sha256": "d5a478c9e7b6aa0891e46a0619cde61f28364c9a972b5c8c0640c190a5c11ad4",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "description": "生成本 manifest.json"
+  },
+  {
+   "alias": "L5-00#11",
+   "id": "E-e5199295fe31",
+   "file": "evidence/L5-00/apps.json",
+   "bytes": 46068,
+   "sha256": "e5199295fe315d673278b377db4b7aea962623cf41b303b307fffd0f421e5fc6",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "38 app 逐项派生数据（不含清单原件与原子全文）"
+  },
+  {
+   "alias": "L5-00#12",
+   "id": "E-c3807745b194",
+   "file": "evidence/L5-00/apps_table.tsv",
+   "bytes": 3950,
+   "sha256": "c3807745b1942e2cf8dfa82b89e072649a687f8a88fcc40d34fb2c07a2761493",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "38 app 目录表（appid/名称/版本/分类/大小/js.bin/边/页面/.so）"
+  },
+  {
+   "alias": "L5-00#13",
+   "id": "E-91e08a9f67cf",
+   "file": "evidence/L5-00/framework_summary.json",
+   "bytes": 758,
+   "sha256": "91e08a9f67cf6a40e7db6fbc97124bb051694e96e19ca986712141994da767b0",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "跨 app 总量（2164 bin / 55,066,059 B / 483,217 atoms / 11,573 边 / 526 页面）"
+  },
+  {
+   "alias": "L5-00#14",
+   "id": "E-ad6c6bb510d0",
+   "file": "evidence/L5-00/jsapi_usage.json",
+   "bytes": 111750,
+   "sha256": "ad6c6bb510d02bf9786b40fcc01023600bbc9f5f8bb3843cd480633bd2264272",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "逐 app JSAPI 词法命中与聚合（含口径限制）"
+  },
+  {
+   "alias": "L5-00#15",
+   "id": "E-fc0c0bf863c6",
+   "file": "evidence/L5-00/jsapi_class_table.json",
+   "bytes": 13187,
+   "sha256": "fc0c0bf863c69725c07c335c84fd10ad0913b37055034b0b7fdcd39aae8f4c22",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "26 个 JS*Proxy 类的类限定命中表（core 16 + secondary 10）"
+  },
+  {
+   "alias": "L5-00#16",
+   "id": "E-69604cd443a9",
+   "file": "evidence/L5-00/depgraph_all.json",
+   "bytes": 511496,
+   "sha256": "69604cd443a994b79b1f1a2c9fff2e92c4a3cca09a521b412833163ae965939e",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "逐 app 模块依赖图（节点/边/根/悬空；require 边重建）"
+  },
+  {
+   "alias": "L5-00#17",
+   "id": "E-88deedde0de0",
+   "file": "evidence/L5-00/pages.json",
+   "bytes": 26198,
+   "sha256": "88deedde0de009c628dcdaf93e39c71ed14e561a9bb676a1e86fd55459a8714a",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "逐 app 页面数组（app.js.bin 的 pages 原子）与 app.js require"
+  },
+  {
+   "alias": "L5-00#18",
+   "id": "E-c664ec1f27eb",
+   "file": "evidence/L5-00/lifecycle.json",
+   "bytes": 43891,
+   "sha256": "c664ec1f27ebda8be4df8d96d990bb1d12c394ef5c2f06c67a6919db3e7ca89c",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "逐 app 生命周期钩子、框架命令、Vue 标记的模块计数"
+  },
+  {
+   "alias": "L5-00#19",
+   "id": "E-8b2a81bbf810",
+   "file": "evidence/L5-00/nav.json",
+   "bytes": 10750,
+   "sha256": "8b2a81bbf810f5fc570db5c179ff2db6fd6cfbb58d593abf38d2c4f943e63f87",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "逐 app falcon:// 原子、navTo、$service_proxy 与目标计数"
+  },
+  {
+   "alias": "L5-00#20",
+   "id": "E-a4d27a14239b",
+   "file": "evidence/L5-00/structure_summary.json",
+   "bytes": 1031,
+   "sha256": "a4d27a14239bc4533362a7ec7665c5a75ebc4f97db25203ccc796fec456c44e9",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "主题/multi-instance/render/__file 等结构统计"
+  },
+  {
+   "alias": "L5-00#21",
+   "id": "E-7d89efcc590e",
+   "file": "evidence/L5-00/aggregates.json",
+   "bytes": 13438,
+   "sha256": "7d89efcc590e2c08a7e88275a2bec797f3132f924f6dd6c50fd306ee800174b3",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "文档引用的聚合数字（edges/pages/lifecycle/nav/resources）"
+  },
+  {
+   "alias": "L5-00#22",
+   "id": "E-2fb7d28c4ff7",
+   "file": "evidence/L5-00/numbers_refs.json",
+   "bytes": 3074,
+   "sha256": "2fb7d28c4ff73892fc3595513afa20d81b60b0ea7117ad396a261378b6beb813",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "description": "本卡引用的 numbers.json 键对账（一致 / MISMATCH→Proposal）"
+  }
+ ]
+}

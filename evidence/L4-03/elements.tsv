@@ -1,0 +1,13 @@
+tag	elm_api_class	method_count	methods_or_accessors	accessors	fill_template_addr	fill_template_strings	dynsym_crosscheck
+div	DivElmApi	0		-	-		match
+text	TextElmApi	1	innerText (getter/setter)	innerText	-		match
+img	ImgElmApi	1	reload	-	-		match
+image	ImageElmApi	1	reload	-	-		no_out_of_line_symbols
+image-frame	ImgFrameElmApi	4	start; stop; resume; pause	-	-		match
+input	InputElmApi	8	appendText; popBack; commitComplete; commitText; inputMethod; getCursorPosition; setCursorPosition; unFocus	-	-		match
+textarea	TextareaElmApi	13	appendText; popBack; commitComplete; commitText; getValue; getCurrentLineValue; getCurrentLine; setCurrentLineValue; replaceValue; getCursorPosition; setCursorPosition; moveCursor; unFocus	-	-		match
+scroller	ScrollerElmApi	4	scrollLeft; scrollTop; resetLoadmore; cancelGesture	-	-		match
+slider	SliderElmApi	1	slideTo	-	-		match
+lottie	LottieElmApi	4	play; resume; pause; cancel	-	-		match
+surface	SurfaceElmApi	1	getSurface	-	-		match
+video	JQuick::gst::VideoElmApi	10	play; resume; pause; stop; seekto; setSrc; setRate; setAudioDeviceType; setVideoSurface; getRate	-	-		match

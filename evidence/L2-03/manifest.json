@@ -1,0 +1,215 @@
+{
+ "bucket": "L2-03",
+ "title": "run*服务(7个)",
+ "snapshot": "SNAP-2026-12-15",
+ "generated_at": "2026-12-16",
+ "capture": {
+  "method": "笔侧 SSH 只读采集（sh -s 管道，未 kill/未重启/未改配置）+ 服务器解包树 rootfs_x 只读 cat/grep + 本地复算",
+  "device_state": "本次采集为另一次开机：btime=1797344569，uptime≈12971 s（约 3h36m）；与 W1/L2-04 的 btime=1797340550 不同",
+  "static_baseline": "rootfs_x（system_a.img erofs 解包）21 个 /usr/bin/run* 脚本 sha256 与 inventory.json 21/21 一致",
+  "note": "原始输出在入库前已脱敏：SN→MEB0...，设备 IP→<pen-ip>，MAC→<MAC>；本机路径与密钥不写入证据文件。"
+ },
+ "redaction": "scripts/redact_scan.py 对证据目录与 docs/L2-03-run星服务.md 扫描完整 SN/MAC/192.168.x.x/私钥头/本机盘符路径，0 命中。",
+ "entries": [
+  {
+   "id": "E-c6f2321d74a6",
+   "sha256": "c6f2321d74a626c098007a0523545b552d971e7434fcb31966573c2697bb218f",
+   "bytes": 3927,
+   "path": "evidence/L2-03/01_ps_run_services.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "笔侧只读 ps 实测：btime/uptime、14 个 guardian_run、13 个 run* 壳进程、受管业务子进程（SN 脱敏为 MEB0...）；runGsorChger/runLcdEsd 不在 ps",
+   "command": "ssh -p <pen-port> root@<pen-ip> sh -s < scripts/collect_01_ps.sh"
+  },
+  {
+   "id": "E-514659aea6ea",
+   "sha256": "514659aea6ea5493ff4eb4155dd42009aaec57fc38bc1001daa056713f1ab9fa",
+   "bytes": 26563,
+   "path": "evidence/L2-03/02_proc_shell.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "27 个 guardian_run / run* 壳进程的 cmdline、exe、Uid/Gid/CapEff、starttime_ticks、fd0-2、environ",
+   "command": "ssh -p <pen-port> root@<pen-ip> sh -s < scripts/collect_02_proc.sh"
+  },
+  {
+   "id": "E-f09ccbdc307c",
+   "sha256": "f09ccbdc307cbdd0a5174966af6142b265397ce60906fb18968e43e1fdd0ed67",
+   "bytes": 3596,
+   "path": "evidence/L2-03/03_business_children.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "受管业务子进程（miniapp、sysconfig-manager、SoundPlayer、SoundRecord、CaptureFrame、wpa_supplicant、wifi-manager、ueventmon、input_subsytem_monitor、ota_mgr、bluealsa、hciattach、bluetoothd、bt-manager）的 cmdline/exe/status/starttime",
+   "command": "ssh -p <pen-port> root@<pen-ip> sh -s < scripts/collect_03_business.sh"
+  },
+  {
+   "id": "E-805439e713c2",
+   "sha256": "805439e713c25d2c88418d26a1e7c7c7fc2b97de0e1b41b963ce2d6562e70a03",
+   "bytes": 28525,
+   "path": "evidence/L2-03/04_runscripts_snapshot.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "rootfs_x 快照里 21 个 /usr/bin/run* 脚本原文 + sha256sum + ls -l",
+   "command": "ssh -p <server-port> <server-user>@<server-host> 'sudo ROOTFS_X=<rootfs_x> sh -s' < scripts/collect_static.sh"
+  },
+  {
+   "id": "E-f72bed53d21c",
+   "sha256": "f72bed53d21cd4a82b871eef231c8490b9a113998648294a7442c513b6c37a8d",
+   "bytes": 3142,
+   "path": "evidence/L2-03/05_callers.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "init.d/inittab 对 run*/guardian_run 的引用 grep（带行号）+ runGsorChger/runLcdEsd 的全部文本引用",
+   "command": "ssh -p <server-port> <server-user>@<server-host> 'sudo sh -s' < scripts/collect_static_callers.sh"
+  },
+  {
+   "id": "E-3cfdc0d96a1e",
+   "sha256": "3cfdc0d96a1e279521e4db4c02525c2e44b207ed40ab87138bfe3d191c71bb6d",
+   "bytes": 14992,
+   "path": "evidence/L2-03/06_initd_context.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "inittab、S01systeminit 560-700、S22-app-launcher、S50launcher、S99input-event-daemon 60-120 原文与 input-event-daemon_Orange.conf",
+   "command": "ssh -p <server-port> <server-user>@<server-host> 'sudo sh -s' < scripts/collect_static_initd.sh"
+  },
+  {
+   "id": "E-5668f15e276a",
+   "sha256": "5668f15e276a77ef6e84da2a9dcf4f9a6974d2025d74f895e18f4777cb5fb347",
+   "bytes": 3033,
+   "path": "evidence/L2-03/07_script_hash_check.txt",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "21 个 run* 脚本正文 sha256 与 inventory.json 及远端 sha256sum 三方比对（21/21 一致）",
+   "command": "python scripts/verify_script_hashes.py"
+  },
+  {
+   "id": "E-8a47459a81a6",
+   "sha256": "8a47459a81a6af2c1aeab726997fcbc22714f523f86aca0c7d74f2af851f28a4",
+   "bytes": 2370,
+   "path": "evidence/L2-03/08_timeline.txt",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "由 /proc/<pid>/stat 第22字段（starttime_ticks/100，HZ=100 假设）推导的启动时序",
+   "command": "python scripts/derive_timeline.py"
+  },
+  {
+   "id": "E-db2467a095be",
+   "sha256": "db2467a095befd998914668acb00a4d110d547ebde1ffb20dc2d1ddf9cd769e1",
+   "bytes": 959,
+   "path": "evidence/L2-03/09_bootenv_rcs.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "etc/profile.d/bootenv.sh（SN/SLOT/ALSA_LIB_* 环境变量来源）与 etc/init.d/rcS 原文",
+   "command": "ssh -p <server-port> <server-user>@<server-host> 'sudo cat etc/profile.d/bootenv.sh etc/init.d/rcS'"
+  },
+  {
+   "id": "E-b6c93147a4e7",
+   "sha256": "b6c93147a4e7c376735f1c2ac0103d788dc1ca8b41b96a4a8b9fa5bbcce9bb25",
+   "bytes": 652,
+   "path": "evidence/L2-03/10_extra_probe.txt",
+   "tier": "Tier 1",
+   "kind": "recorded",
+   "description": "笔侧只读探针：cmdline 的 androidboot.slot_suffix=_a、/tmp 崩溃计数文件不存在、wpa.log 校验通过、Capframe 校准参数、save_core=0、/tmp/.screen_state 与 charge_cur=6",
+   "command": "ssh -p <pen-port> root@<pen-ip> sh -s < inline probe"
+  },
+  {
+   "id": "E-65861e8b80e3",
+   "sha256": "65861e8b80e3d665a571902d187cb370fa426cc498884255dea54b25543d946a",
+   "bytes": 848,
+   "path": "evidence/L2-03/scripts/collect_01_ps.sh",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "采集脚本：笔侧 ps / uptime（只读）",
+   "command": ""
+  },
+  {
+   "id": "E-0842f6487d60",
+   "sha256": "0842f6487d602fa6424b76e46e063cd4914a3df7aafcc4601dd0949a9ff8e3c8",
+   "bytes": 662,
+   "path": "evidence/L2-03/scripts/collect_02_proc.sh",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "采集脚本：guardian_run 与 run* 壳进程 status/starttime/environ/fd（只读）",
+   "command": ""
+  },
+  {
+   "id": "E-92d39eead68c",
+   "sha256": "92d39eead68c4842484af29b83f8812c4bf13cab128539819d7e35b0a9f4a327",
+   "bytes": 674,
+   "path": "evidence/L2-03/scripts/collect_03_business.sh",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "采集脚本：受管业务子进程 status/starttime（只读）",
+   "command": ""
+  },
+  {
+   "id": "E-4ec6f9577adf",
+   "sha256": "4ec6f9577adfa2334b97067f91b31af2febf12afbe8f9c78a61e44f22d65202f",
+   "bytes": 1078,
+   "path": "evidence/L2-03/scripts/collect_static.sh",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "采集脚本：服务器解包树 rootfs_x 上 run* 原文与 sha256（只读，ROOTFS_X 由环境变量给出）",
+   "command": ""
+  },
+  {
+   "id": "E-94da7e6742e1",
+   "sha256": "94da7e6742e1e1ca634a543f8454da591fb0e6124986c2977ec7ccc728966827",
+   "bytes": 829,
+   "path": "evidence/L2-03/scripts/collect_static_callers.sh",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "采集脚本：init.d/inittab 调用点与 runGsorChger/runLcdEsd 引用 grep（只读）",
+   "command": ""
+  },
+  {
+   "id": "E-5f2d19bbd14e",
+   "sha256": "5f2d19bbd14ef74e1b66da1c3689bf60ca16a46bbbb094e516b85dedf4dd655b",
+   "bytes": 890,
+   "path": "evidence/L2-03/scripts/collect_static_initd.sh",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "采集脚本：init.d 上下文原文摘录（只读）",
+   "command": ""
+  },
+  {
+   "id": "E-373cecbd385a",
+   "sha256": "373cecbd385a6a90de553173d6473518013ac72c1302790f77fa9f38bbec7b01",
+   "bytes": 1215,
+   "path": "evidence/L2-03/scripts/derive_timeline.py",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "复算：starttime_ticks → 启动时序",
+   "command": ""
+  },
+  {
+   "id": "E-29eb2226ec6f",
+   "sha256": "29eb2226ec6f48af82bfe83fe0fabd06d4643300dcbd4d48ae42848315d54150",
+   "bytes": 5515,
+   "path": "evidence/L2-03/scripts/make_manifest.py",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "生成本 manifest（sha256 内容寻址 E 编号）",
+   "command": ""
+  },
+  {
+   "id": "E-731656199109",
+   "sha256": "7316561991097c607b17dcabfdc5f457bfa99b0c272b63e0288a0faf8ef0bc1f",
+   "bytes": 1179,
+   "path": "evidence/L2-03/scripts/redact_scan.py",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "复算：脱敏扫描（本桶 + 文档）",
+   "command": ""
+  },
+  {
+   "id": "E-eaa82704fa04",
+   "sha256": "eaa82704fa0400f60cdc66b30d2608a92c7681cf92c67502a4284bcc2c9bb3af",
+   "bytes": 1486,
+   "path": "evidence/L2-03/scripts/verify_script_hashes.py",
+   "tier": "Tier 1",
+   "kind": "replay",
+   "description": "复算：run* 脚本正文 sha256 三方比对",
+   "command": ""
+  }
+ ]
+}

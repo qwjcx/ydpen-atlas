@@ -1,0 +1,316 @@
+﻿=== grep refs (relative paths) ===
+etc/input-event-daemon_Pineapple.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Pineapple.conf:23:600s = system_sleep_wakeup
+etc/input-event-daemon_Olive.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Olive.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Y02.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y02.conf:26:600s = system_sleep_wakeup
+etc/input-event-daemon_Popcorn.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Popcorn.conf:26:600s = system_sleep_wakeup
+etc/asound.state.VCherry_3566:1:state.rockchiprk817co {
+etc/input-event-daemon_Almond.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Almond.conf:26:600s = system_sleep_wakeup
+etc/input-event-daemon_Y06.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y06.conf:25:1800s = system_power_off;
+etc/asound.conf.VOlive:140:pcm.rk817_dac_rate {
+etc/asound.conf.VOlive:153:    slave.pcm "rk817_dac_rate"
+etc/asound.conf.VOlive:215:pcm.rk817_adc_rate {
+etc/asound.conf.VOlive:223:    slaves.a.pcm "rk817_adc_rate"
+etc/input-event-daemon_Y05.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y05.conf:30:330s = system_sleep_wakeup
+etc/input-event-daemon_Cherry.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Cherry.conf:12:#POWER        = system_sleep_wakeup auto
+etc/input-event-daemon_Cherry.conf:14:#POWER        = system_sleep_wakeup resume 
+etc/input-event-daemon_Cherry.conf:25:600s = killall -9 hilink-server; system_sleep_wakeup
+etc/input-event-daemon_Coco.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Coco.conf:24:600s = system_sleep_wakeup
+etc/input-event-daemon_Apollo.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Apollo.conf:25:330s = system_sleep_wakeup
+etc/input-event-daemon_Cherry-3566.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Cherry-3566.conf:11:#POWER        = system_sleep_wakeup auto
+etc/input-event-daemon_Cherry-3566.conf:13:#POWER        = system_sleep_wakeup resume
+etc/input-event-daemon_Cherry-3566.conf:24:600s = killall -9 hilink-server; system_sleep_wakeup
+etc/input-event-daemon_Y11.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y11.conf:24:600s = system_power_off;
+etc/asound.state.popcorn:1:state.rockchiprk817 {
+etc/input-event-daemon_V4.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_V4.conf:11:#POWER        = system_sleep_wakeup auto
+etc/input-event-daemon_V4.conf:13:#POWER        = system_sleep_wakeup resume 
+etc/input-event-daemon_V4.conf:24:10m = killall -9 hilink-server; system_sleep_wakeup suspend
+etc/input-event-daemon_V4.conf:25:reset = screen_onoff on; sleep 1; killall -9 system_sleep_wakeup
+etc/asound.state.melonpro:1:state.rockchiprk817 {
+etc/input-event-daemon_Peach.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Peach.conf:24:600s = system_power_off;
+etc/asound.state.VExam:1:state.rockchiprk817co {
+etc/input-event-daemon_Orange.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Orange.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Y02-1.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y02-1.conf:27:600s = system_sleep_wakeup
+etc/asound.state.almond:1:state.rockchiprk817co {
+etc/input-event-daemon_Y09.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y09.conf:24:600s = system_power_off;
+etc/input-event-daemon_Y03.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y03.conf:28:600s = system_sleep_wakeup
+etc/input-event-daemon_Y02_dvt2.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y02_dvt2.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Plum.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Plum.conf:24:600s = system_sleep_wakeup
+etc/init.d/S99input-event-daemon:3:[ -f /usr/bin/input-event-daemon ] || exit 0
+etc/init.d/S99input-event-daemon:9:		cp /etc/input-event-daemon_V4.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:11:		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:13:		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:16:        cp /etc/input-event-daemon_Almond.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:18:        cp /etc/input-event-daemon_Melon_pro.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:20:        cp /etc/input-event-daemon_Olive.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:22:        cp /etc/input-event-daemon_Orange.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:27:			cp /etc/input-event-daemon_Y02_dvt2.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:29:			cp /etc/input-event-daemon_Y02.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:35:			cp /etc/input-event-daemon_Y02-1_dvt2.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:37:			cp /etc/input-event-daemon_Y02-1.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:40:        cp /etc/input-event-daemon_Y03.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:42:        cp /etc/input-event-daemon_Y05.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:44:        cp /etc/input-event-daemon_Y07.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:46:        cp /etc/input-event-daemon_Popcorn.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:48:		cp /etc/input-event-daemon_Cherry-3566.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:50:		cp /etc/input-event-daemon_Cherry.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:52:		cp /etc/input-event-daemon_Apollo.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:54:		cp /etc/input-event-daemon_Coco.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:56:		cp /etc/input-event-daemon_Plum.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:58:		cp /etc/input-event-daemon_Exam.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:60:		cp /etc/input-event-daemon_Pineapple.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:62:		cp /etc/input-event-daemon_Y08.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:64:		cp /etc/input-event-daemon_Hermes.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:66:		cp /etc/input-event-daemon_Y24.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:68:		cp /etc/input-event-daemon_Peach.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:70:		cp /etc/input-event-daemon_Pear.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:72:		cp /etc/input-event-daemon_Y09.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:74:		cp /etc/input-event-daemon_Y11.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:76:		cp /etc/input-event-daemon_Y06.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:78:		cp /etc/input-event-daemon_V0.conf /data/cfg/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:80:	printf "Starting input-event-daemon: "
+etc/init.d/S99input-event-daemon:87:	mount --bind /data/cfg/input-event-daemon.conf /etc/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:98:	input-event-daemon -v
+etc/init.d/S99input-event-daemon:104:	umount /etc/input-event-daemon.conf
+etc/init.d/S99input-event-daemon:105:	printf "Stopping input-event-daemon: "
+etc/init.d/S99input-event-daemon:106:	killall input-event-daemon
+etc/input-event-daemon_Hermes.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Hermes.conf:25:1800s = system_power_off;
+etc/syslog.conf:8:user.alert	/userdata/syslog/rk817_battery.log
+etc/syslog.conf:9:kern.alert	/userdata/syslog/rk817_battery.log
+etc/input-event-daemon_Pear.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Pear.conf:23:600s = system_power_off;
+etc/asound.state:1:state.rockchiprk817co {
+etc/asound.state.VApollo:1:state.rockchiprk817co {
+etc/input-event-daemon_Y07.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y07.conf:28:63s = system_sleep_wakeup
+etc/input-event-daemon_Y08.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y08.conf:25:600s = system_power_off
+etc/input-event-daemon_Melon_pro.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Melon_pro.conf:27:600s = system_sleep_wakeup
+etc/input-event-daemon_Y24.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Y24.conf:25:1800s = system_power_off;
+etc/input-event-daemon_Exam.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_Exam.conf:11:#POWER        = system_sleep_wakeup auto
+etc/input-event-daemon_Exam.conf:13:#POWER        = system_sleep_wakeup resume
+etc/input-event-daemon_Exam.conf:24:600s = killall -9 hilink-server; system_sleep_wakeup
+etc/input-event-daemon.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon.conf:25:600s = system_sleep_wakeup
+etc/input-event-daemon_V0.conf:2:# /etc/input-event-daemon.conf
+etc/input-event-daemon_V0.conf:11:#POWER        = system_sleep_wakeup auto
+etc/input-event-daemon_V0.conf:13:#POWER        = system_sleep_wakeup resume 
+etc/input-event-daemon_V0.conf:24:10m = system_sleep_wakeup suspend
+=== init scripts ls ===
+ninfod.sh rcK rcS S01DisableDebugUart S01systeminit S10async_commit.sh S20blocklink S20urandom S21mountall.sh S22-app-launcher S22syslogd S23klogd S23sysctl S40load_modules S41dhcpcd S49ntp S50launcher S80dnsmasq S99-auto-reboot S99collect_panic S99crond S99input-event-daemon S99_run_test_scripts 
+=== rcK ===
+#!/bin/sh
+
+
+# Stop all init scripts in /etc/init.d
+# executing them in reversed numerical order.
+#
+for i in $(ls -r /etc/init.d/S??*) ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set stop
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i stop
+	    ;;
+    esac
+done
+
+=== runGsorChger ===
+#!/bin/sh
+
+# when hal-screen off
+
+power_state=$(cat /sys/class/power_supply/ac/online)
+
+if [ -e /tmp/.screen_state  ]; then
+	screen_state=$(cat /tmp/.screen_state | cut -d"=" -f2)
+	#echo $screen_state
+	if [ $screen_state == "0"  ]; then
+		if [ $power_state == "1"  ]; then
+			echo 6 > /sys/kernel/rk817_cur/charge_cur
+		fi
+	elif [ $screen_state == "1"  ]; then
+		if [ $power_state == "1"  ]; then
+			echo 1 > /sys/kernel/rk817_cur/charge_cur
+		fi
+	fi
+else
+	echo "screen_on=1" > /tmp/.screen_state
+fi
+=== len_onoff.sh ===
+#!/bin/sh
+
+if [ $# != 1 ] && [ $# != 2 ]; then
+    echo "use: $0 on/off [IR]"
+    exit
+fi
+
+switch=$1
+mode=$2
+
+pcba=$(get_pcba_version)
+if [ "" != "$(echo $pcba | grep Cherry-3566-mobiiot)" ]; then
+    led_gpio=5
+    led_IR_gpio=15
+elif [ "" != "$(echo $pcba | grep Cherry-3566)" ] || [ $(get_pcba_version) == "Kiwi-3566_V0" ]; then
+    led_gpio=85
+    led_IR_gpio=84
+elif [ "$pcba" == "Almond_V0" ]; then
+    led_gpio=61
+    led_IR_gpio=62
+elif [ "$pcba" == "RK3562_Melon_V0" ] || [ "$pcba" == "RK3562_Olive_V0" ] || [ "$pcba" == "RK3562_Orange_V0" ] || \
+    [ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ]; then
+    led_gpio=43
+    led_IR_gpio=44
+elif [ "$pcba" == "Cherry_Cvitek_1826_V0" ] || [ "$pcba" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba}" == "CV1826_Melon_V0" ] || [ "${pcba}" == "Plum_V0" ]; then
+    led_gpio=492
+    led_IR_gpio=491
+else
+    led_gpio=0
+    led_IR_gpio=15
+fi
+
+if [ ! -d "/sys/class/gpio/gpio${led_gpio}/" ] && [ "$pcba" != "Pear_RV1106_V0" ] && [ "$pcba" != "Y09_RV1106_V0" ] && [ "$pcba" != "Y09P_RV1106_V0" ] && [ "$pcba" != "Peach_RV1106_V0" ] && [ "$pcba" != "Peach_Demo_RV1106_V0" ] && [ "$pcba" != "Y11_RV1106_V0" ] && [ "$pcba" != "RK3562_Y07_V0" ]; then
+    echo ${led_gpio} >/sys/class/gpio/export
+    echo out >/sys/class/gpio/gpio${led_gpio}/direction
+fi
+
+if [ ! -d "/sys/class/gpio/gpio${led_IR_gpio}/" -a "$pcba" != "Almond_V0" ] && [ "$pcba" != "Pear_RV1106_V0" ] && [ "$pcba" != "Y09_RV1106_V0" ] && [ "$pcba" != "Y09P_RV1106_V0" ] && [ "$pcba" != "Peach_RV1106_V0" ] && [ "$pcba" != "Peach_Demo_RV1106_V0" ] && [ "$pcba" != "Y11_RV1106_V0" ] && [ "$pcba" != "RK3562_Y07_V0" ]; then
+    echo ${led_IR_gpio} >/sys/class/gpio/export
+    echo out >/sys/class/gpio/gpio${led_IR_gpio}/direction
+fi
+
+if [ $switch == "on" ]; then
+    if [ "$mode" == "IR" ]; then
+        if [ "$pcba" == "Almond_V0" ];then
+            echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+            echo 1 >/sys/class/gpio/gpio${led_IR_gpio}/value
+        elif [ "$pcba" == "RK3562_Y07_V0" ];then
+            echo 127 > /sys/class/leds/flash-led-gpio/brightness
+        else
+            echo 1 > /sys/class/gpio/gpio${led_IR_gpio}/value
+        fi
+    else
+        if [ "$pcba" == "Almond_V0" ];then
+            echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            echo 1 >/sys/class/gpio/gpio${led_gpio}/value
+        elif [ "$pcba" == "Peach_RV1106_V0" ] || [ "$pcba" == "Peach_Demo_RV1106_V0" ] || [ "$pcba" == "Pear_RV1106_V0" ] || [ "$pcba" == "Y09_RV1106_V0" ] || [ "$pcba" == "Y09P_RV1106_V0" ] || [ "$pcba" == "Y11_RV1106_V0" ]; then
+            echo 1 > /sys/devices/platform/leds/leds/white/brightness
+        elif [ "$pcba" == "RK3562_Y07_V0" ];then
+            echo 1 > /sys/class/leds/flash-led-gpio/brightness
+        else
+            echo 1 > /sys/class/gpio/gpio${led_gpio}/value
+        fi
+    fi
+else
+    if [ $switch == "off" ]; then
+        if [ "$mode" == "IR" ] ;then
+            if [ "$pcba" == "Almond_V0" ];then
+                echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+                echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            elif [ "$pcba" == "RK3562_Y07_V0" ];then
+                echo 0 > /sys/class/leds/flash-led-gpio/brightness
+            else
+                echo 0 > /sys/class/gpio/gpio${led_IR_gpio}/value
+            fi
+        else
+            if [ "$pcba" == "Almond_V0" ];then
+                echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+                #echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            elif [ "$pcba" == "Peach_RV1106_V0" ] || [ "$pcba" == "Peach_Demo_RV1106_V0" ] || [ "$pcba" == "Pear_RV1106_V0" ] || [ "$pcba" == "Y09_RV1106_V0" ] || [ "$pcba" == "Y09P_RV1106_V0" ] || [ "$pcba" == "Y11_RV1106_V0" ]; then
+                echo 0 > /sys/devices/platform/leds/leds/white/brightness
+            elif [ "$pcba" == "RK3562_Y07_V0" ];then
+                echo 0 > /sys/class/leds/flash-led-gpio/brightness
+            else
+                echo 0 > /sys/class/gpio/gpio${led_gpio}/value
+            fi
+        fi
+    else
+        echo "unkown action"
+    fi
+fi
+
+﻿=== script refs hal-battery/hal-rtc ===
+etc/input-event-daemon_Pineapple.conf:24:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Olive.conf:28:reset = sleep 0.1; freq_adj high; hal-screen reset; system_post_wakeup; hal-gsensor wakeup 0
+etc/input-event-daemon_Y02.conf:27:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Popcorn.conf:27:reset = sleep 0.1; freq_adj high; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Almond.conf:27:reset = sleep 0.1; hal-screen reset; system_post_wakeup; hal-gsensor wakeup 0
+etc/input-event-daemon_Y06.conf:26:reset = sleep 0.1; hal-screen reset; hal-rtc request_wakeup
+etc/input-event-daemon_Y05.conf:31:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Cherry.conf:26:reset = sleep 0.1; hal-screen reset; system_post_wakeup;
+etc/input-event-daemon_Coco.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Apollo.conf:26:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Cherry-3566.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup; 
+etc/input-event-daemon_Orange.conf:28:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y02-1.conf:28:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y03.conf:22:KEYPAD_SLIDE:0 = freq_adj high; sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y03.conf:23:KEYPAD_SLIDE:1 = freq_adj high; sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y03.conf:29:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y02_dvt2.conf:28:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Plum.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Hermes.conf:26:reset = sleep 0.1; hal-screen reset; hal-rtc request_wakeup
+etc/input-event-daemon_Y07.conf:22:KEYPAD_SLIDE:0 = freq_adj high; sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y07.conf:23:KEYPAD_SLIDE:1 = freq_adj high; sleep 0.1; hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Y07.conf:29:reset = hal-screen reset; system_post_wakeup
+etc/input-event-daemon_Melon_pro.conf:28:reset = sleep 0.1; freq_adj high; hal-screen reset; system_post_wakeup; hal-gsensor wakeup 0
+etc/input-event-daemon_Y24.conf:26:reset = sleep 0.1; hal-screen reset; hal-rtc request_wakeup
+etc/input-event-daemon_Exam.conf:25:reset = sleep 0.1; hal-screen reset; system_post_wakeup;
+etc/input-event-daemon.conf:26:reset = sleep 0.1; hal-screen reset; system_post_wakeup
+usr/bin/system_power_off:121:		hal-rtc clear_alarm
+usr/bin/system_power_off:123:        hal-rtc request_sleep
+usr/bin/system_power_off:149:			hal-rtc clear_alarm
+usr/bin/system_post_wakeup:412:			hal-rtc request_wakeup	# interrupt
+usr/bin/system_post_wakeup:428:		hal-rtc request_wakeup	# interrupt
+usr/bin/runGsorChger:12:			echo 6 > /sys/kernel/rk817_cur/charge_cur
+usr/bin/runGsorChger:16:			echo 1 > /sys/kernel/rk817_cur/charge_cur
+usr/bin/system_sleep_wakeup:209:		hal-rtc clear_alarm
+usr/bin/system_sleep_wakeup:211:		hal-rtc request_sleep
+usr/bin/system_sleep_wakeup:230:			hal-rtc set_alarm limit_alarm 3600
+usr/bin/system_sleep_wakeup:235:				hal-rtc set_alarm default_alarm 108000
+usr/bin/system_sleep_wakeup:242:		hal-rtc get_alarm
+usr/bin/system_sleep_wakeup:392:					echo "Y07 wait system_post_wakeup to kill" > /dev/kmsg
+usr/bin/system_sleep_wakeup:471:				hal-rtc request_wakeup
+usr/bin/system_sleep_wakeup:477:			hal-rtc request_wakeup
+=== libs referencing yd_hal_battery_module_new ===
+usr/lib/libydhal_devices.so
+lib/libydhal_devices.so
+=== libs referencing yd_alarm.rtc ===
+usr/lib/libydhal_devices.so
+usr/lib/libydubus_sender.so
+lib/libydhal_devices.so
+lib/libydubus_sender.so

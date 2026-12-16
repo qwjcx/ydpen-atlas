@@ -1,0 +1,37 @@
+==iw_phy==
+	Band 1:
+		Capabilities: 0x87e
+			HT20/HT40
+	Band 2:
+		Capabilities: 0x87e
+			HT20/HT40
+==hcitool_dev==
+Devices:
+==dmesg_count_busy==
+162
+==dmesg_wireless_head==
+==applog==
+ls: cannot access '/data/applog/wifimgr.log': No such file or directory
+ls: cannot access '/data/applog/btmgr.log': No such file or directory
+-rw-r--r-- 1 root root 96 Dec 15 22:22 /data/applog/wpa.log
+==wpa_log==
+wpa_supplicant start ...
+check wpas.conf content format
+check wpa_supplicant.conf successfully!
+==recovery_log==
+-rw-rw-rw- 1 root root 2 Dec 10 14:33 /userdata/syslog/recovery_wifi_bt.log
+2
+==net_sysctl==
+0
+1
+==tool_versions==
+wpa_supplicant v2.6
+hostapd v2.9
+Dnsmasq version 2.85  Copyright (c) 2000-2021 Simon Kelley
+dhcpcd 9.4.1
+v3.0.0
+5.58
+btmgmt: 5.58
+hciattach - HCI UART driver initialization utility
+Usage:
+==end==

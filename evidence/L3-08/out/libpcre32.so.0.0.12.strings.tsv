@@ -1,0 +1,140 @@
+section	offset	vaddr	string
+.rodata	0x20	0x23198	!"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+.rodata	0x120	0x23298	!"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~
+.rodata	0x4d9	0x23651	MARK
+.rodata	0x4de	0x23656	ACCEPT
+.rodata	0x4e5	0x2365d	COMMIT
+.rodata	0x4ee	0x23666	FAIL
+.rodata	0x4f3	0x2366b	PRUNE
+.rodata	0x4f9	0x23671	SKIP
+.rodata	0x4fe	0x23676	THEN
+.rodata	0x5c8	0x23740	alpha
+.rodata	0x5ce	0x23746	lower
+.rodata	0x5d4	0x2374c	upper
+.rodata	0x5da	0x23752	alnum
+.rodata	0x5e0	0x23758	ascii
+.rodata	0x5e6	0x2375e	blank
+.rodata	0x5ec	0x23764	cntrl
+.rodata	0x5f2	0x2376a	digit
+.rodata	0x5f8	0x23770	graph
+.rodata	0x5fe	0x23776	print
+.rodata	0x604	0x2377c	punct
+.rodata	0x60a	0x23782	space
+.rodata	0x610	0x23788	word
+.rodata	0x615	0x2378d	xdigit
+.rodata	0x6d8	0x23850	no error
+.rodata	0x6e1	0x23859	\ at end of pattern
+.rodata	0x6f5	0x2386d	\c at end of pattern
+.rodata	0x70a	0x23882	unrecognized character follows \
+.rodata	0x72b	0x238a3	numbers out of order in {} quantifier
+.rodata	0x751	0x238c9	number too big in {} quantifier
+.rodata	0x771	0x238e9	missing terminating ] for character class
+.rodata	0x79b	0x23913	invalid escape sequence in character class
+.rodata	0x7c6	0x2393e	range out of order in character class
+.rodata	0x7ec	0x23964	nothing to repeat
+.rodata	0x7fe	0x23976	internal error: invalid forward reference offset
+.rodata	0x82f	0x239a7	internal error: unexpected repeat
+.rodata	0x851	0x239c9	unrecognized character after (? or (?-
+.rodata	0x878	0x239f0	POSIX named classes are supported only within a class
+.rodata	0x8ae	0x23a26	missing )
+.rodata	0x8b8	0x23a30	reference to non-existent subpattern
+.rodata	0x8dd	0x23a55	erroffset passed as NULL
+.rodata	0x8f6	0x23a6e	unknown option bit(s) set
+.rodata	0x910	0x23a88	missing ) after comment
+.rodata	0x928	0x23aa0	parentheses nested too deeply
+.rodata	0x946	0x23abe	regular expression is too large
+.rodata	0x966	0x23ade	failed to get memory
+.rodata	0x97b	0x23af3	unmatched parentheses
+.rodata	0x991	0x23b09	internal error: code overflow
+.rodata	0x9af	0x23b27	unrecognized character after (?<
+.rodata	0x9d0	0x23b48	lookbehind assertion is not fixed length
+.rodata	0x9f9	0x23b71	malformed number or name after (?(
+.rodata	0xa1c	0x23b94	conditional group contains more than two branches
+.rodata	0xa4e	0x23bc6	assertion expected after (?( or (?(?C)
+.rodata	0xa75	0x23bed	(?R or (?[+-]digits must be followed by )
+.rodata	0xa9f	0x23c17	unknown POSIX class name
+.rodata	0xab8	0x23c30	POSIX collating elements are not supported
+.rodata	0xae3	0x23c5b	this version of PCRE is compiled without UTF support
+.rodata	0xb18	0x23c90	spare error
+.rodata	0xb24	0x23c9c	character value in \x{} or \o{} is too large
+.rodata	0xb51	0x23cc9	invalid condition (?(0)
+.rodata	0xb69	0x23ce1	\C not allowed in lookbehind assertion
+.rodata	0xb90	0x23d08	PCRE does not support \L, \l, \N{name}, \U, or \u
+.rodata	0xbc2	0x23d3a	number after (?C is > 255
+.rodata	0xbdc	0x23d54	closing ) for (?C expected
+.rodata	0xbf7	0x23d6f	recursive call could loop indefinitely
+.rodata	0xc1e	0x23d96	unrecognized character after (?P
+.rodata	0xc3f	0x23db7	syntax error in subpattern name (missing terminator)
+.rodata	0xc74	0x23dec	two named subpatterns have the same name
+.rodata	0xc9d	0x23e15	invalid UTF-8 string
+.rodata	0xcb2	0x23e2a	support for \P, \p, and \X has not been compiled
+.rodata	0xce3	0x23e5b	malformed \P or \p sequence
+.rodata	0xcff	0x23e77	unknown property name after \P or \p
+.rodata	0xd24	0x23e9c	subpattern name is too long (maximum 32 characters)
+.rodata	0xd58	0x23ed0	too many named subpatterns (maximum 10000)
+.rodata	0xd83	0x23efb	repeated subpattern is too long
+.rodata	0xda3	0x23f1b	octal value is greater than \377 in 8-bit non-UTF-8 mode
+.rodata	0xddc	0x23f54	internal error: overran compiling workspace
+.rodata	0xe08	0x23f80	internal error: previously-checked referenced subpattern not found
+.rodata	0xe4b	0x23fc3	DEFINE group contains more than one branch
+.rodata	0xe76	0x23fee	repeating a DEFINE group is not allowed
+.rodata	0xe9e	0x24016	inconsistent NEWLINE options
+.rodata	0xebb	0x24033	\g is not followed by a braced, angle-bracketed, or quoted name/number or by a plain number
+.rodata	0xf17	0x2408f	a numbered reference must not be zero
+.rodata	0xf3d	0x240b5	an argument is not allowed for (*ACCEPT), (*FAIL), or (*COMMIT)
+.rodata	0xf7d	0x240f5	(*VERB) not recognized or malformed
+.rodata	0xfa1	0x24119	number is too big
+.rodata	0xfb3	0x2412b	subpattern name expected
+.rodata	0xfcc	0x24144	digit expected after (?+
+.rodata	0xfe5	0x2415d	] is an invalid data character in JavaScript compatibility mode
+.rodata	0x1025	0x2419d	different names for subpatterns of the same number are not allowed
+.rodata	0x1068	0x241e0	(*MARK) must have an argument
+.rodata	0x1086	0x241fe	this version of PCRE is not compiled with Unicode property support
+.rodata	0x10c9	0x24241	\c must be followed by an ASCII character
+.rodata	0x10f3	0x2426b	\k is not followed by a braced, angle-bracketed, or quoted name
+.rodata	0x1133	0x242ab	internal error: unknown opcode in find_fixedlength()
+.rodata	0x1168	0x242e0	\N is not supported in a class
+.rodata	0x1187	0x242ff	too many forward references
+.rodata	0x11a3	0x2431b	disallowed Unicode code point (>= 0xd800 && <= 0xdfff)
+.rodata	0x11da	0x24352	invalid UTF-16 string
+.rodata	0x11f0	0x24368	name is too long in (*MARK), (*PRUNE), (*SKIP), or (*THEN)
+.rodata	0x122b	0x243a3	character value in \u.... sequence is too large
+.rodata	0x125b	0x243d3	invalid UTF-32 string
+.rodata	0x1271	0x243e9	setting UTF is disabled by the application
+.rodata	0x129c	0x24414	non-hex character in \x{} (closing brace missing?)
+.rodata	0x12cf	0x24447	non-octal character in \o{} (closing brace missing?)
+.rodata	0x1304	0x2447c	missing opening brace after \o
+.rodata	0x1323	0x2449b	parentheses are too deeply nested
+.rodata	0x1345	0x244bd	invalid range in character class
+.rodata	0x1366	0x244de	group name must start with a non-digit
+.rodata	0x138d	0x24505	parentheses are too deeply nested (stack check)
+.rodata	0x13bd	0x24535	digits missing in \x{} or \o{}
+.rodata	0x13dc	0x24554	regular expression is too complicated
+.rodata	0x1850	0x249c8	Error text not found (please report)
+.rodata	0x1f08	0x25080	[:<:]]
+.rodata	0x1f10	0x25088	[:>:]]
+.rodata	0x1f20	0x25098	DEFINE
+.rodata	0x1f28	0x250a0	UTF32)
+.rodata	0x1f30	0x250a8	UTF)
+.rodata	0x1f38	0x250b0	UCP)
+.rodata	0x1f40	0x250b8	NO_AUTO_POSSESS)
+.rodata	0x1f58	0x250d0	NO_START_OPT)
+.rodata	0x1f68	0x250e0	LIMIT_MATCH=
+.rodata	0x1f78	0x250f0	LIMIT_RECURSION=
+.rodata	0x1fa0	0x25118	CRLF)
+.rodata	0x1fa8	0x25120	ANY)
+.rodata	0x1fb0	0x25128	ANYCRLF)
+.rodata	0x1fc0	0x25138	BSR_ANYCRLF)
+.rodata	0x1fd0	0x25148	BSR_UNICODE)
+.rodata	0x2bd8	0x25d50	\*+?{^.$|()[
+.rodata	0x30f8	0x26270	argument is not a compiled regular expression
+.rodata	0x3128	0x262a0	argument not compiled in 32 bit mode
+.rodata	0x3150	0x262c8	unknown or incorrect option bit(s) set
+.rodata	0x3178	0x262f0	internal error: opcode not recognized
+.rodata	0x31a0	0x26318	internal error: missing capturing bracket
+.rodata	0x31d0	0x26348	failed to get memory
+.rodata	0x3320	0x26498	8.44 2020-02-12
+.rodata	0x3330	0x264a8	8.442020-02-12
+.rodata	0x3360	0x264d8	!"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+.rodata	0x3460	0x265d8	!"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~
+.comment	0x0	0x0	GCC: (Buildroot 2018.02-rc3-gc3fdf5ff66) 9.3.0

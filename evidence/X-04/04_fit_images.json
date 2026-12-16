@@ -1,0 +1,392 @@
+{
+ "scope": "fw_dump partition images: FIT header/timestamp/signature nodes + kernel/U-Boot banner (read-only)",
+ "images": {
+  "boot_a.img": {
+   "bytes": 33554432,
+   "fdt_header_totalsize": 1536,
+   "fit_totalsize": 10506240,
+   "fdt_version": 17,
+   "timestamp": 1776847278,
+   "timestamp_utc": "2026-04-22T08:41:18Z",
+   "timestamp_cst": "2026-04-22 16:41:18 UTC+8",
+   "description": "FIT source file for Linux",
+   "images": {
+    "fdt": {
+     "data-size": 61755,
+     "data-position": 2048,
+     "type": "flat_dt",
+     "arch": "arm64",
+     "compression": "none",
+     "load": 2129920,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "kernel": {
+     "data-size": 10440712,
+     "data-position": 64000,
+     "type": "kernel",
+     "arch": "arm64",
+     "os": "linux",
+     "compression": "none",
+     "entry": 3178496,
+     "load": 3178496,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    }
+   },
+   "configurations": {
+    "conf": {
+     "description": "Boot Linux kernel with FDT blob",
+     "rollback-index": 0,
+     "fdt": "fdt",
+     "kernel": "kernel",
+     "signature": {
+      "algo": "sha256,rsa2048",
+      "padding": "pss",
+      "key-name-hint": "dev",
+      "sign-images": "fdt,kernel",
+      "has_value": false
+     }
+    }
+   }
+  },
+  "boot_b.img": {
+   "bytes": 33554432,
+   "fdt_header_totalsize": 1536,
+   "fit_totalsize": 10506240,
+   "fdt_version": 17,
+   "timestamp": 1776847278,
+   "timestamp_utc": "2026-04-22T08:41:18Z",
+   "timestamp_cst": "2026-04-22 16:41:18 UTC+8",
+   "description": "FIT source file for Linux",
+   "images": {
+    "fdt": {
+     "data-size": 61755,
+     "data-position": 2048,
+     "type": "flat_dt",
+     "arch": "arm64",
+     "compression": "none",
+     "load": 2129920,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "kernel": {
+     "data-size": 10440712,
+     "data-position": 64000,
+     "type": "kernel",
+     "arch": "arm64",
+     "os": "linux",
+     "compression": "none",
+     "entry": 3178496,
+     "load": 3178496,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    }
+   },
+   "configurations": {
+    "conf": {
+     "description": "Boot Linux kernel with FDT blob",
+     "rollback-index": 0,
+     "fdt": "fdt",
+     "kernel": "kernel",
+     "signature": {
+      "algo": "sha256,rsa2048",
+      "padding": "pss",
+      "key-name-hint": "dev",
+      "sign-images": "fdt,kernel",
+      "has_value": false
+     }
+    }
+   }
+  },
+  "uboot_a.img": {
+   "bytes": 4194304,
+   "fdt_header_totalsize": 2048,
+   "fit_totalsize": 978432,
+   "fdt_version": 17,
+   "timestamp": 1776847260,
+   "timestamp_utc": "2026-04-22T08:41:00Z",
+   "timestamp_cst": "2026-04-22 16:41:00 UTC+8",
+   "description": "FIT Image with ATF/OP-TEE/U-Boot/MCU",
+   "images": {
+    "uboot": {
+     "data-size": 785088,
+     "data-position": 4096,
+     "description": "U-Boot",
+     "type": "standalone",
+     "arch": "arm64",
+     "os": "U-Boot",
+     "compression": "none",
+     "load": 2097152,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "atf-1": {
+     "data-size": 163970,
+     "data-position": 789504,
+     "description": "ARM Trusted Firmware",
+     "type": "firmware",
+     "arch": "arm64",
+     "os": "arm-trusted-firmware",
+     "compression": "none",
+     "load": 262144,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "atf-2": {
+     "data-size": 8192,
+     "data-position": 953856,
+     "description": "ARM Trusted Firmware",
+     "type": "firmware",
+     "arch": "arm64",
+     "os": "arm-trusted-firmware",
+     "compression": "none",
+     "load": 4266135552,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "atf-3": {
+     "data-size": 7476,
+     "data-position": 962048,
+     "description": "ARM Trusted Firmware",
+     "type": "firmware",
+     "arch": "arm64",
+     "os": "arm-trusted-firmware",
+     "compression": "none",
+     "load": 4266196992,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "fdt": {
+     "data-size": 7635,
+     "data-position": 969728,
+     "description": "U-Boot dtb",
+     "type": "flat_dt",
+     "arch": "arm64",
+     "compression": "none",
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    }
+   },
+   "configurations": {
+    "conf": {
+     "description": "rk3562-evb",
+     "rollback-index": 0,
+     "firmware": "atf-1",
+     "loadables": "uboot,atf-2,atf-3",
+     "fdt": "fdt",
+     "signature": {
+      "algo": "sha256,rsa2048",
+      "key-name-hint": "dev",
+      "sign-images": "firmware,loadables,fdt",
+      "has_value": false
+     }
+    }
+   }
+  },
+  "uboot_b.img": {
+   "bytes": 4194304,
+   "fdt_header_totalsize": 2048,
+   "fit_totalsize": 978432,
+   "fdt_version": 17,
+   "timestamp": 1722335534,
+   "timestamp_utc": "2024-07-30T10:32:14Z",
+   "timestamp_cst": "2024-07-30 18:32:14 UTC+8",
+   "description": "FIT Image with ATF/OP-TEE/U-Boot/MCU",
+   "images": {
+    "uboot": {
+     "data-size": 784976,
+     "data-position": 4096,
+     "description": "U-Boot",
+     "type": "standalone",
+     "arch": "arm64",
+     "os": "U-Boot",
+     "compression": "none",
+     "load": 2097152,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "atf-1": {
+     "data-size": 163970,
+     "data-position": 789504,
+     "description": "ARM Trusted Firmware",
+     "type": "firmware",
+     "arch": "arm64",
+     "os": "arm-trusted-firmware",
+     "compression": "none",
+     "load": 262144,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "atf-2": {
+     "data-size": 8192,
+     "data-position": 953856,
+     "description": "ARM Trusted Firmware",
+     "type": "firmware",
+     "arch": "arm64",
+     "os": "arm-trusted-firmware",
+     "compression": "none",
+     "load": 4266135552,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "atf-3": {
+     "data-size": 7476,
+     "data-position": 962048,
+     "description": "ARM Trusted Firmware",
+     "type": "firmware",
+     "arch": "arm64",
+     "os": "arm-trusted-firmware",
+     "compression": "none",
+     "load": 4266196992,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "fdt": {
+     "data-size": 7635,
+     "data-position": 969728,
+     "description": "U-Boot dtb",
+     "type": "flat_dt",
+     "arch": "arm64",
+     "compression": "none",
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    }
+   },
+   "configurations": {
+    "conf": {
+     "description": "rk3562-evb",
+     "rollback-index": 0,
+     "firmware": "atf-1",
+     "loadables": "uboot,atf-2,atf-3",
+     "fdt": "fdt",
+     "signature": {
+      "algo": "sha256,rsa2048",
+      "key-name-hint": "dev",
+      "sign-images": "firmware,loadables,fdt",
+      "has_value": false
+     }
+    }
+   }
+  },
+  "recovery.img": {
+   "bytes": 67108864,
+   "fdt_header_totalsize": 2048,
+   "fit_totalsize": 65537536,
+   "fdt_version": 17,
+   "timestamp": 1722345618,
+   "timestamp_utc": "2024-07-30T13:20:18Z",
+   "timestamp_cst": "2024-07-30 21:20:18 UTC+8",
+   "description": "U-Boot FIT source file for arm",
+   "images": {
+    "fdt": {
+     "data-size": 61467,
+     "data-position": 2048,
+     "type": "flat_dt",
+     "arch": "arm64",
+     "compression": "none",
+     "load": 4294967040,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "kernel": {
+     "data-size": 9916424,
+     "data-position": 64000,
+     "type": "kernel",
+     "arch": "arm64",
+     "os": "linux",
+     "compression": "none",
+     "entry": 4294967041,
+     "load": 4294967041,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "ramdisk": {
+     "data-size": 55272426,
+     "data-position": 9980928,
+     "type": "ramdisk",
+     "arch": "arm64",
+     "os": "linux",
+     "compression": "none",
+     "load": 4294967042,
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    },
+    "resource": {
+     "data-size": 283136,
+     "data-position": 65253376,
+     "type": "multi",
+     "arch": "arm64",
+     "compression": "none",
+     "hash": {
+      "algo": "sha256",
+      "value_bytes": 32
+     }
+    }
+   },
+   "configurations": {
+    "conf": {
+     "rollback-index": 0,
+     "fdt": "fdt",
+     "kernel": "kernel",
+     "ramdisk": "ramdisk",
+     "multi": "resource",
+     "signature": {
+      "algo": "sha256,rsa2048",
+      "padding": "pss",
+      "key-name-hint": "dev",
+      "sign-images": "fdt,kernel,ramdisk,multi",
+      "has_value": false
+     }
+    }
+   }
+  }
+ },
+ "banners": {
+  "boot_a.img": "Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026",
+  "boot_b.img": "Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026",
+  "uboot_a.img": "U-Boot 2017.09-g113c9197c1 #root",
+  "uboot_b.img": "U-Boot 2017.09-gb31f912ff3 #root",
+  "recovery.img": "Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #1 SMP Tue Jul 30 18:32:27 CST 2024"
+ },
+ "avb_footer": {
+  "system_a_bytes": 2684354560,
+  "tail_scan_bytes": 65536,
+  "AVBf_magic_in_tail": false,
+  "android_verified_boot_string_in_tail": false
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "scanned": "evidence/*/atom_tables.json, 02_atoms.json",
+ "note": "只统计已存在 atom_tables 的桶；未覆盖尚无派生证据的桶",
+ "caller_count": 5,
+ "apps": [
+  {
+   "bucket": "L5-02",
+   "title": "播放器",
+   "evidence": "evidence/L5-02/atom_tables.json",
+   "module": "wordBookManager-8e368119.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-03",
+   "title": "背单词",
+   "evidence": "evidence/L5-03/atom_tables.json",
+   "module": "wordBookManager-86103848.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-06",
+   "title": "语文同步学",
+   "evidence": "evidence/L5-06/atom_tables.json",
+   "module": "BackButton-71544a3b.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-22",
+   "title": "新课标学习",
+   "evidence": "evidence/L5-22/atom_tables.json",
+   "module": "StrengthenWordResult-b562d05a.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  },
+  {
+   "bucket": "L5-28",
+   "title": "英语同步学",
+   "evidence": "evidence/L5-28/atom_tables.json",
+   "module": "ApolloSoundPlayAnimationButton-9fa49e35.js.bin",
+   "url": "falcon://8080212246010681/wordbook",
+   "commands": [
+    "containsItem",
+    "addToWordBook",
+    "deleteFromWordBook",
+    "handleLoginStatusChanged",
+    "loadItems"
+   ],
+   "events": [
+    "addWordFinish",
+    "deleteWordFinish",
+    "checkWordFinish",
+    "loadItemsFinished",
+    "loadIncItemsFinished"
+   ],
+   "has_service_proxy": true,
+   "has_sendCommand": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+const fs=require('fs'), path=require('path');
+const here=__dirname;
+const raw=fs.readFileSync(path.join(here,'srv_elf_payload.b64'),'utf8').replace(/\s+/g,'');
+const p=JSON.parse(Buffer.from(raw,'base64').toString('utf8'));
+fs.writeFileSync(path.join(here,'elf_report.json'), JSON.stringify(p.elf_report));
+fs.writeFileSync(path.join(here,'jsapi_methods.json'), JSON.stringify(p.jsapi_methods,null,1));
+fs.writeFileSync(path.join(here,'business_classes.json'), JSON.stringify({business_classes:p.business_classes,business_plain:p.business_plain},null,1));
+fs.writeFileSync(path.join(here,'so_strings_filtered.txt'), p.so_strings_filtered);
+fs.unlinkSync(path.join(here,'srv_elf_payload.b64'));
+for (const [k,v] of Object.entries(p.elf_report)) console.log(k, v.size, v.sha256.slice(0,12), 'dynsym',v.dynsym_count,'exp',v.exported_count,'func',v.exported_func,'obj',v.exported_object,'imp',v.imported_count,'needed',v.needed_count,'secs',v.sections.length,'soname',v.soname,'rpath_kind',v.rpath_kind,'rpbuild',v.rpath_contains_build_path,'symtab',v.has_symtab);
+console.log('js classes:', Object.keys(p.jsapi_methods.classes));
+for (const [c,v] of Object.entries(p.jsapi_methods.classes)) console.log(' ',c,'func',v.total_func,'js',v.js_facing_count,'other',v.other_count);
+console.log('plain exports:', JSON.stringify(p.jsapi_methods.plain_exports).slice(0,600));
+const ent=Object.entries(p.business_classes).sort((a,b)=>b[1].count-a[1].count);
+console.log('business classes (top 30):'); for (const [c,v] of ent.slice(0,30)) console.log('  ',c,v.count);
+console.log('business classes total:', ent.length);
+console.log('strings len', p.so_strings_filtered.length);

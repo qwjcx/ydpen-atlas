@@ -1,0 +1,261 @@
+{
+ "bucket": "L4-06",
+ "title": "amr_manifest_cert（rubric B）",
+ "rubric": "B",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-15",
+ "source": {
+  "libfalcon": {
+   "rootfs_rel": "usr/lib/libfalcon.so",
+   "bytes": 10559696,
+   "sha256": "96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5",
+   "in_repo": false,
+   "note": "第三方固件库；公开仓库不收录二进制本体，复现时从快照解包树或设备只读取"
+  },
+  "amr_scope": "rootfs_x: etc/miniapp/resources/presetpkgs/*.amr (2) + oem/secondary/etc/miniapp/resources/presetpkgs/*.amr (37) = 39",
+  "photo_reading_amr": {
+   "rootfs_rel": "oem/secondary/etc/miniapp/resources/presetpkgs/8001735023580768.amr",
+   "bytes": 3984465,
+   "sha256": "7cbe3365b17ad3276ba98d0a5500ee8c5ae53df494bf4c9ce21de091bd99a261",
+   "in_repo": false
+  },
+  "manifests_dump": {
+   "bytes": 2050104,
+   "segments": 38,
+   "in_repo": false,
+   "note": "Tier 0 输入；仅摘要 dump_vs_amr.json 公开"
+  },
+  "custom_amr": "3 个自建/改包样本（Tier 0 输入；仅摘要 custom_amr_check.json 公开）"
+ },
+ "toolchain": {
+  "server_python": "3.12.3",
+  "pyelftools": "0.33",
+  "capstone": "5.0.7",
+  "local_python": "3.14.6"
+ },
+ "redaction": [
+  "不含二进制/固件/私钥/证书主体",
+  "不含完整设备 SN",
+  "不含内网地址",
+  "不含构建路径",
+  "脚本以参数接收 rootfs_x 路径，不固化本机绝对路径"
+ ],
+ "entries": [
+  {
+   "id": "E-6e698c9ee6dd",
+   "sha256": "6e698c9ee6dd3fd7fdd83540d3c7a3d7d1e043f0d55e139ec1892764da2596db",
+   "path": "evidence/L4-06/README.md",
+   "bytes": 7313,
+   "description": "证据包说明（对象/锚定哈希/复现命令/期望值/限制）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e5b7e93b7cf9",
+   "sha256": "e5b7e93b7cf925fdac7f0b73d0a79588e870577371ca6b25327e8dab7f171837",
+   "path": "evidence/L4-06/addrcheck_remote.py",
+   "bytes": 751,
+   "description": "核对 libfalcon .rodata 目标串（libs/、__templibs、extract arch libs 等）的虚拟地址",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ccef52efc8c1",
+   "sha256": "ccef52efc8c198636fae50f856bf999a7935207730eacfe2de0607be5b58c5e6",
+   "path": "evidence/L4-06/amr_scan.json",
+   "bytes": 100719,
+   "description": "39 个预设 .amr 全量扫描：ZIP 结构、manifest 字段、cert 逐条 size+md5 校验；含拍照朗读 166 条 cert 全表",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-20fb3d072e6e",
+   "sha256": "20fb3d072e6eaa8d03a79e662086662987b7bcce0332864ac882929e8fb08055",
+   "path": "evidence/L4-06/amr_table.tsv",
+   "bytes": 6995,
+   "description": "39 个 .amr 清单：appid/名称/版本/字节/sha256/成员数/cert 数/校验通过数/未入 cert 的文件",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fa01337318dd",
+   "sha256": "fa01337318ddc4ba02ea5759a92a4731369e6695b31f5a0e863ca228eb5b5650",
+   "path": "evidence/L4-06/analyze_pms_remote.py",
+   "bytes": 9088,
+   "description": "生成 pms_analysis.json 的服务器脚本（pyelftools+capstone）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-42c178f814f6",
+   "sha256": "42c178f814f610db278e99393aee3d8acdfe01b87eccec8207b8a2613c0e970b",
+   "path": "evidence/L4-06/bl_callers.json",
+   "bytes": 960,
+   "description": "原始 BL 调用者扫描：若干 PMS 方法无直接 BL 调用者（间接/虚派发）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-eaf18931ef2e",
+   "sha256": "eaf18931ef2e7b84d629bd5b702b21d2a45724f6a9e565fef54b2c94545f4d72",
+   "path": "evidence/L4-06/bl_callers_remote.py",
+   "bytes": 969,
+   "description": "生成 bl_callers.json 的服务器脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c951bbf1c770",
+   "sha256": "c951bbf1c7704fac6f6cf4a21eb6d4cda211a7c05efe28d430daf88abdbb3973",
+   "path": "evidence/L4-06/build_manifest.py",
+   "bytes": 4854,
+   "description": "生成本 manifest（计算各文件 sha256/bytes，生成 E-<sha256[:12]>）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-56fee263c14d",
+   "sha256": "56fee263c14d859d3457933fecddea646f7951b831007feafd6ed1f2b411708a",
+   "path": "evidence/L4-06/custom_amr_check.json",
+   "bytes": 1759,
+   "description": "3 个自建/改包 .amr 结构对照（仅计数/摘要，不含密钥/证书文件名）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-fe2c4e9f6981",
+   "sha256": "fe2c4e9f6981d04cea5dfbdc2444c7649ada265670c8572833bac098bdf1b6d1",
+   "path": "evidence/L4-06/custom_amr_check.py",
+   "bytes": 1310,
+   "description": "本地对 3 个自建/改包 .amr 做结构对照（参数为 .amr 路径）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-bb73b2044a78",
+   "sha256": "bb73b2044a78127563b8e809b8302054b0895d4f4ae94553e78cfb834c7c996e",
+   "path": "evidence/L4-06/disasm_pms_remote.py",
+   "bytes": 5770,
+   "description": "生成 pms_disasm.json 的服务器脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-d18e30fa522f",
+   "sha256": "d18e30fa522f3de51c3f6332ddc12560fb271795460713362ff85663952c84bb",
+   "path": "evidence/L4-06/disasm_windows_remote.py",
+   "bytes": 1373,
+   "description": "生成 pms_windows.json 的服务器脚本",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-e8d8d976b23f",
+   "sha256": "e8d8d976b23fcd3c33e836f90f16efc99f2d479f59b8d6ac89ba543a8413a6bb",
+   "path": "evidence/L4-06/dump_vs_amr.json",
+   "bytes": 3023,
+   "description": "已安装 manifest dump（38 段）与 39 个 .amr 内 manifest 的对账摘要",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-b37f369fd447",
+   "sha256": "b37f369fd447d27098e2fe74bce61ce97c6cecc51327c13ec1cea77d1176b57c",
+   "path": "evidence/L4-06/dump_vs_amr.py",
+   "bytes": 2597,
+   "description": "本地对账 dump/manifests.txt 与 amr_scan.json（参数为 dump 路径）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3f92fd415e5a",
+   "sha256": "3f92fd415e5ae1e109ce8e37169eab408a9d6c0f5727d84ec929b4e7d14ad8c2",
+   "path": "evidence/L4-06/local_packages_primary.json",
+   "bytes": 567,
+   "description": "包索引快照 etc/miniapp/resources/local_packages.json（PackageList 2 条）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-df95109dd22d",
+   "sha256": "df95109dd22dde5a9562c7d25d82c4e9805159302801256f777b992ede7987c0",
+   "path": "evidence/L4-06/local_packages_secondary.json",
+   "bytes": 8594,
+   "description": "包索引快照 oem/secondary/etc/miniapp/resources/local_packages.json（PackageList 33 条）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ce54ceef1db8",
+   "sha256": "ce54ceef1db825ee52e78731dc63293c2bea7ab4d8f83675284efbfad0042631",
+   "path": "evidence/L4-06/local_packages_thirdparty.json",
+   "bytes": 2119,
+   "description": "包索引快照 etc/miniapp/resources/local_packages_thirdparty.json（PackageList 8 条）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-5b4110289d39",
+   "sha256": "5b4110289d3952dc52d06d2ea1b46050663ab2341729696d7d89752238e88d5b",
+   "path": "evidence/L4-06/photo_manifest.json",
+   "bytes": 21271,
+   "description": "拍照朗读 8001735023580768 的 manifest.json 原文（纯清单，无可执行内容）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-ea9bec736d3b",
+   "sha256": "ea9bec736d3b0a28bceb212a31480a3466dc99edd99392008726f81b954dc16c",
+   "path": "evidence/L4-06/pms_analysis.json",
+   "bytes": 68934,
+   "description": "libfalcon ELF 元数据、PMS 字符串地址、xref 函数、导出 PMS 相关符号与关键函数引用",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-a2d171100690",
+   "sha256": "a2d1711006900dd1867fffee8360df96356bc6b14d86d09b31f938db64c0ebdd",
+   "path": "evidence/L4-06/pms_disasm.json",
+   "bytes": 19547,
+   "description": "executeInstallPackage/verifyAmrContent/processArchLibs 等关键函数 BL 目标与字符串引用指令窗口",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-97e481dba205",
+   "sha256": "97e481dba205c82be967f49e60cccc9d7487d9c9e0029181692412265bd22b97",
+   "path": "evidence/L4-06/pms_windows.json",
+   "bytes": 14175,
+   "description": "verifyAmrContent cert/md5 引用处与 processArchLibs 改名处的指令窗口",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-c75acfe1f14a",
+   "sha256": "c75acfe1f14a9342198bd12a0095a3f49c0229ed13a57f08f814a7e0fb09281e",
+   "path": "evidence/L4-06/scan_amr_remote.py",
+   "bytes": 5808,
+   "description": "生成 amr_scan.json 的服务器脚本（仅标准库）",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-1fb91cd2a4e0",
+   "sha256": "1fb91cd2a4e06815b992b4ce369ab8a0be9aacae822f9e2abcf5c27577acc307",
+   "path": "evidence/L4-06/summarize_amr.py",
+   "bytes": 4823,
+   "description": "本地复算 summary.json 与 amr_table.tsv",
+   "tier": "Tier 1",
+   "replay": true
+  },
+  {
+   "id": "E-3a56201a94d9",
+   "sha256": "3a56201a94d92fc278734f25773da4c6300ea4c15d267aee86cf651dd25f45d0",
+   "path": "evidence/L4-06/summary.json",
+   "bytes": 2622,
+   "description": "卡内数字复算基线（由 summarize_amr.py 生成）",
+   "tier": "Tier 1",
+   "replay": true
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "bucket": "L5-05",
+ "title": "应用商店",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-15",
+ "source": {
+  "amr": "rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8001657592345846.amr",
+  "appid": "8001657592345846",
+  "bytes": 1548882,
+  "sha256": "dbf2356f3c6181bda997305b56bc31797a07f8fda1e5ef2ad2a67389df28ec8e",
+  "installed_tree": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001657592345846/b (read-only probe)"
+ },
+ "redaction": [
+  "RPATH 构建机绝对路径替换为 <build-path-redacted>",
+  "字符串摘录剔除 _Z 符号与构建路径",
+  "atom 表无硬编码凭据形态",
+  "无完整设备 SN、私钥、固件镜像或完整 .so/.amr 副本"
+ ],
+ "entries": [
+  {
+   "alias": "L5-05#1",
+   "eid": "E-36b8e46d642a",
+   "file": "evidence/L5-05/atom_tables.json",
+   "bytes": 178507,
+   "sha256": "36b8e46d642aeb481f24cfe974dbc19f60a6bca611513ab137ac6b116820f59d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "37 个 js.bin 的 QuickJS atom 表（8659 atom，宽 129；版本字段=1）"
+  },
+  {
+   "alias": "L5-05#2",
+   "eid": "E-4401028503a3",
+   "file": "evidence/L5-05/depgraph.json",
+   "bytes": 7548,
+   "sha256": "4401028503a3a99d751235b10b0426c94f24dba466d5098590863181d26b49ac",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JS 模块 require 依赖图：37 节点 / 127 边 / 8 根"
+  },
+  {
+   "alias": "L5-05#3",
+   "eid": "E-bc2cb6e36e32",
+   "file": "evidence/L5-05/elf_report.json",
+   "bytes": 481633,
+   "sha256": "bc2cb6e36e323ab20d2f27e957dde46cb274e9c453926f0ccb22fbc6a9a2338f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF64 全量解析（ELF 头/section/DT_NEEDED/dynsym 全表/JS 类方法/导入；RPATH 已脱敏）"
+  },
+  {
+   "alias": "L5-05#4",
+   "eid": "E-eae126bd7f3d",
+   "file": "evidence/L5-05/app_audit.txt",
+   "bytes": 1206,
+   "sha256": "eae126bd7f3d3a9cb6faaa970f7e1f80191325b09ac2c67fc1820df4f83000b9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ZIP/manifest/cert 审计：135 成员、133/133 cert 一致、135-133=2 未入 cert"
+  },
+  {
+   "alias": "L5-05#5",
+   "eid": "E-d42449cb16d4",
+   "file": "evidence/L5-05/stats.json",
+   "bytes": 12660,
+   "sha256": "d42449cb16d47833db270c7cf39f2144432d0bf08de1f63ad428f355fa664b57",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "汇总计数（模块/atom/边/宽 atom/图片/scope/appid/ELF 摘要）"
+  },
+  {
+   "alias": "L5-05#6",
+   "eid": "E-b5f427d30791",
+   "file": "evidence/L5-05/tables.txt",
+   "bytes": 17431,
+   "sha256": "b5f427d3079199cbe5e0682a9f57d910a5f261d5e758865e0dbf93a4d19acb8c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "钩子矩阵、桥 atom 矩阵、事件、宽 atom、图片与 appid 清单（机器输出）"
+  },
+  {
+   "alias": "L5-05#7",
+   "eid": "E-c5a42fe46674",
+   "file": "evidence/L5-05/ui_strings.json",
+   "bytes": 4411,
+   "sha256": "c5a42fe466745608a8f8a84fcee8eb33cf8d690188b281e86fb1ad7f8976d489",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "16 个模块的 129 条宽字符 UI atom"
+  },
+  {
+   "alias": "L5-05#8",
+   "eid": "E-d8951fee09c9",
+   "file": "evidence/L5-05/ui_bridge_matrix.json",
+   "bytes": 27540,
+   "sha256": "d8951fee09c9867b74a1c311a115edab7921a918f7fd3051bb19578b96eac95b",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "桥调用点/钩子/事件/源码路径/scopeId/appid 结构化矩阵"
+  },
+  {
+   "alias": "L5-05#9",
+   "eid": "E-c878871ba834",
+   "file": "evidence/L5-05/so_strings_filtered.txt",
+   "bytes": 7155,
+   "sha256": "c878871ba8346e2a196e2868ca2fa2eda3dc3ae71d14372fb8f77e5ae17119b1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的关键词过滤字符串（去 _Z 符号、构建路径）"
+  },
+  {
+   "alias": "L5-05#10",
+   "eid": "E-95b1fbfaffa0",
+   "file": "evidence/L5-05/endpoints.json",
+   "bytes": 4957,
+   "sha256": "95b1fbfaffa0f32b0c48ef10ea35f1e1c44a49df7530467ebd5bbf368877df24",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "端点字符串→capstone xref 函数结构化表（14 串/32 引用）"
+  },
+  {
+   "alias": "L5-05#11",
+   "eid": "E-b5688349bb1e",
+   "file": "evidence/L5-05/endpoints_xref.txt",
+   "bytes": 2594,
+   "sha256": "b5688349bb1ee3e7b3b0e44b4a0634ebcbd3b73b521d954d890706926661e725",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器端 capstone ADRP+ADD xref 原始输出"
+  },
+  {
+   "alias": "L5-05#12",
+   "eid": "E-2f98bb700402",
+   "file": "evidence/L5-05/module_table.tsv",
+   "bytes": 2108,
+   "sha256": "2f98bb7004024aaa1b4007cad96a6fc3425fe89bbf1369d7021925e58a9a47ce",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "37 模块的 bytes/sha256[:12]/atoms/wide/出度/入度"
+  },
+  {
+   "alias": "L5-05#13",
+   "eid": "E-7c3810411ed9",
+   "file": "evidence/L5-05/jsapi_methods.txt",
+   "bytes": 4014,
+   "sha256": "7c3810411ed90fa0f99b199c0e9e49b124647063f24d0a0f910c24b78def5231",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "JSAppStoreIndependentProxy 37 个成员分类与签名（27 JS-callable + 10 回调/GC）"
+  },
+  {
+   "alias": "L5-05#14",
+   "eid": "E-5819f67e291e",
+   "file": "evidence/L5-05/yappstore_exports.tsv",
+   "bytes": 2229,
+   "sha256": "5819f67e291ed4f4eec220e75542495228168af77d3a3f6b3b60109794d89923",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "YAppStoreModule 39 个方法签名与字节大小"
+  },
+  {
+   "alias": "L5-05#15",
+   "eid": "E-503641526774",
+   "file": "evidence/L5-05/installed_diff.json",
+   "bytes": 1682,
+   "sha256": "503641526774c83d934b41555d9a628087107dc08f72ec37502eedf52fd0609f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "预设 2.8.10 与已安装 2.23.1 的 app.js.bin atom 集/manifest 对照"
+  },
+  {
+   "alias": "L5-05#16",
+   "eid": "E-419c138a6555",
+   "file": "evidence/L5-05/device_probe.txt",
+   "bytes": 1976,
+   "sha256": "419c138a65555d61ac2fe4f135c90955e54bd1ab67c59675be018ff2a63bf9be",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "笔上只读探针记录（已安装树 2.23.1、文件计数、libs 改名、jsapi dump）"
+  },
+  {
+   "alias": "L5-05#17",
+   "eid": "E-20cce7fd9a28",
+   "file": "evidence/L5-05/README.md",
+   "bytes": 7929,
+   "sha256": "20cce7fd9a28d2895c8f992770d2829b2bbf2465313c99b6e563a7461965dbec",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "证据说明、方法、复现命令、关键结论、脱敏与限制"
+  },
+  {
+   "alias": "L5-05#18",
+   "eid": "E-900291d289d7",
+   "file": "evidence/L5-05/app_audit.py",
+   "bytes": 3430,
+   "sha256": "900291d289d7580eef523c84f41c820821d2b53b967fbdedb623199403232d76",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/zip 对账脚本（参数：.amr 路径）"
+  },
+  {
+   "alias": "L5-05#19",
+   "eid": "E-7871be342484",
+   "file": "evidence/L5-05/atom_table.py",
+   "bytes": 1844,
+   "sha256": "7871be3424849e9fc1a72e831858915fb511c65aa860e987c1439c76ea0dca0e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "QuickJS atom 表递归解析脚本（参数：解包目录、输出 json）"
+  },
+  {
+   "alias": "L5-05#20",
+   "eid": "E-756220308147",
+   "file": "evidence/L5-05/atom_table_summary.txt",
+   "bytes": 2583,
+   "sha256": "75622030814735557399a0e3e5cfc9d9c3feaaacf897429fafaebe3c1e8d2a05",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "atom_table.py 的逐文件运行输出"
+  },
+  {
+   "alias": "L5-05#21",
+   "eid": "E-e6a22be4963a",
+   "file": "evidence/L5-05/depgraph.py",
+   "bytes": 1193,
+   "sha256": "e6a22be4963af30a6cde68e9612142e705b526ae320188ba50c7fac1dcc207c7",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图重建脚本（参数：atoms.json、输出 json）"
+  },
+  {
+   "alias": "L5-05#22",
+   "eid": "E-1a2a5eee1ca3",
+   "file": "evidence/L5-05/depgraph_summary.txt",
+   "bytes": 802,
+   "sha256": "1a2a5eee1ca34f6d763d3b33f539864b859889ee15006698531738f8987c7764",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "depgraph.py 的运行输出（节点/边/根/入度 Top）"
+  },
+  {
+   "alias": "L5-05#23",
+   "eid": "E-df7d1ba2ba9e",
+   "file": "evidence/L5-05/elf_dump.py",
+   "bytes": 5968,
+   "sha256": "df7d1ba2ba9e3a6d4077452c5bfc3215f65c0047e4e645fcafa2885b361636fd",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "纯标准库 ELF64 解析脚本（复用 L5-24 版本；参数：.so ... --json 输出）"
+  },
+  {
+   "alias": "L5-05#24",
+   "eid": "E-c36bc320b2a4",
+   "file": "evidence/L5-05/elf_summary.txt",
+   "bytes": 4613,
+   "sha256": "c36bc320b2a490f1e397be2cff70bc822aceea58791f36ead173ef78e0dee5ea",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脱敏后的 ELF 摘要（sha256/summary/jsapi/NEEDED 计数）"
+  },
+  {
+   "alias": "L5-05#25",
+   "eid": "E-663d9adb82a4",
+   "file": "evidence/L5-05/installed_diff.py",
+   "bytes": 1766,
+   "sha256": "663d9adb82a43d73f52d25c38712d2920e8598f19c52ad291eceb9b3a8996ea2",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "预设 vs 已安装 app.js.bin atom 集与 manifest 对照脚本"
+  },
+  {
+   "alias": "L5-05#26",
+   "eid": "E-8dc34a05bcc0",
+   "file": "evidence/L5-05/installed_diff_stdout.txt",
+   "bytes": 1684,
+   "sha256": "8dc34a05bcc02d8a8e1703fdafc2bb1f80c5222d3c032a18362f9c55c2cc1499",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "installed_diff.py 的运行输出"
+  },
+  {
+   "alias": "L5-05#27",
+   "eid": "E-216e2630e1d8",
+   "file": "evidence/L5-05/redact_scan.py",
+   "bytes": 848,
+   "sha256": "216e2630e1d8f4c07609be1e3bb04d54fa82c9112af75a99562904dc3de75fa1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "文档与证据文本的禁词/模式自检脚本"
+  },
+  {
+   "alias": "L5-05#28",
+   "eid": "E-3dcb799c291a",
+   "file": "evidence/L5-05/redact_scan.txt",
+   "bytes": 174,
+   "sha256": "3dcb799c291a58cb19e7c6d16dcb9cf2f32dc102238cac1d7fca8f001af32803",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "redact_scan.py 对本卡与证据数据文件的自检输出"
+  },
+  {
+   "alias": "L5-05#29",
+   "eid": "E-46968db2e562",
+   "file": "evidence/L5-05/strings_scan.py",
+   "bytes": 1770,
+   "sha256": "46968db2e562da8fc1b54ab2af5c83cca11378d0b91c265bce58250306fed423",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "ASCII/UTF-16LE 字符串过滤脚本（去构建路径与符号噪声）"
+  },
+  {
+   "alias": "L5-05#30",
+   "eid": "E-095efc74924e",
+   "file": "evidence/L5-05/summary_tables.py",
+   "bytes": 7345,
+   "sha256": "095efc74924eaad0a0c817fb1f8716c4b4e8981e238d73a77bb35fe6d532b915",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "模块表/钩子/桥/宽 atom/图片统计脚本"
+  },
+  {
+   "alias": "L5-05#31",
+   "eid": "E-45367f4a3c60",
+   "file": "evidence/L5-05/xref_endpoints.py",
+   "bytes": 3851,
+   "sha256": "45367f4a3c60e97f671f3849838acd8db132724b28f91406deb1dc5b74035b77",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "服务器端 capstone 5.0.7 ADRP+ADD 端点 xref 脚本（只读 .amr）"
+  }
+ ]
+}

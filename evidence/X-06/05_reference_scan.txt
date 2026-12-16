@@ -1,0 +1,233 @@
+# X-06 05 — 调用者/引用面只读扫描（rootfs_x 文本目录 + 选定库/二进制串）
+# 范围：grep -rlF <名称> etc usr/bin usr/sbin usr/lib usr/share；再对 oem/YoudaoDictPen/output/libs、output/*.so、output/miniapp 做一次合并正则。
+# 局限：grep 非反汇编、不含 /userdisk、/userdata（SNAP 未采内容）；“0 命中”只说明 rootfs 文本/所选库串中未见，不等于无调用者。
+
+## A. 脚本名引用扫描
+--- REF check_ota_version
+--- REF check_ota_space
+--- REF check_updata_result
+--- REF check_stop_input_deamon_times.sh
+--- REF check_lost_found_dir.sh
+--- REF tar_syslog
+--- REF start_logging
+--- REF adbd_auth.sh
+usr/bin/adbd
+--- REF dropbear_service
+usr/bin/sshd_sevice
+--- REF sshd_sevice
+--- REF factory_reset
+etc/input-event-daemon_Pineapple.conf
+etc/input-event-daemon_Olive.conf
+etc/input-event-daemon_Y02.conf
+etc/input-event-daemon_Popcorn.conf
+etc/input-event-daemon_Almond.conf
+etc/input-event-daemon_Y06.conf
+etc/input-event-daemon_Y05.conf
+etc/input-event-daemon_Cherry.conf
+etc/input-event-daemon_Coco.conf
+etc/input-event-daemon_Apollo.conf
+etc/input-event-daemon_Cherry-3566.conf
+etc/input-event-daemon_Y11.conf
+etc/input-event-daemon_V4.conf
+etc/input-event-daemon_Peach.conf
+etc/input-event-daemon_Orange.conf
+etc/input-event-daemon_Y02-1.conf
+etc/input-event-daemon_Y09.conf
+etc/input-event-daemon_Y03.conf
+etc/input-event-daemon_Y02_dvt2.conf
+etc/input-event-daemon_Plum.conf
+--- REF factory_clear
+--- REF factory_and_clear
+usr/bin/factory_reset
+usr/bin/factory_and_clear
+--- REF save_sys_cfg
+usr/bin/hal-base
+--- REF load_sys_cfg
+usr/bin/hal-base
+--- REF input-event-handle
+etc/init.d/S99input-event-daemon
+usr/lib/libydhal_devices.so
+--- REF watchdog
+etc/init.d/S01systeminit
+etc/init.d/S21mountall.sh
+usr/bin/busybox
+usr/bin/btmon
+usr/bin/dhd
+usr/bin/wl
+usr/bin/rtlbtmp
+usr/bin/stress-ng
+usr/bin/perf
+usr/bin/gdb
+usr/bin/trace
+usr/bin/pi_stress
+usr/lib/libydhal_devices.so
+usr/lib/perl5/5.32.1/IPC/Cmd.pm
+usr/lib/gstreamer-1.0/libgstdebugutilsbad.so
+--- REF recovery_wifi_bt
+etc/mdev.conf
+usr/bin/recovery_wifi_bt
+usr/lib/udev/rules.d/61-bes.rules
+--- REF wifi_start.sh
+--- REF bt_init.sh
+etc/init.d/S50launcher
+usr/bin/rk_wifibt_init
+usr/bin/system_post_wakeup
+usr/bin/bes_recovery
+usr/bin/runBluez
+usr/bin/system_sleep_wakeup
+usr/bin/bt-manager
+usr/lib/pm-utils/sleep.d/03wifibt
+--- REF reconnect_saved_bt.sh
+--- REF system_power_off
+etc/input-event-daemon_Y06.conf
+etc/input-event-daemon_Y11.conf
+etc/input-event-daemon_Peach.conf
+etc/input-event-daemon_Y09.conf
+etc/input-event-daemon_Hermes.conf
+etc/input-event-daemon_Pear.conf
+etc/input-event-daemon_Y08.conf
+etc/input-event-daemon_Y24.conf
+usr/bin/input-event-handle
+--- REF system_sleep_wakeup
+etc/input-event-daemon_Pineapple.conf
+etc/input-event-daemon_Olive.conf
+etc/input-event-daemon_Y02.conf
+etc/input-event-daemon_Popcorn.conf
+etc/input-event-daemon_Almond.conf
+etc/input-event-daemon_Y05.conf
+etc/input-event-daemon_Cherry.conf
+etc/input-event-daemon_Coco.conf
+etc/input-event-daemon_Apollo.conf
+etc/input-event-daemon_Cherry-3566.conf
+etc/input-event-daemon_V4.conf
+etc/input-event-daemon_Orange.conf
+etc/input-event-daemon_Y02-1.conf
+etc/input-event-daemon_Y03.conf
+etc/input-event-daemon_Y02_dvt2.conf
+etc/input-event-daemon_Plum.conf
+etc/input-event-daemon_Y07.conf
+etc/input-event-daemon_Melon_pro.conf
+etc/input-event-daemon_Exam.conf
+etc/input-event-daemon.conf
+--- REF system_post_wakeup
+etc/input-event-daemon_Pineapple.conf
+etc/input-event-daemon_Olive.conf
+etc/input-event-daemon_Y02.conf
+etc/input-event-daemon_Popcorn.conf
+etc/input-event-daemon_Almond.conf
+etc/input-event-daemon_Y05.conf
+etc/input-event-daemon_Cherry.conf
+etc/input-event-daemon_Coco.conf
+etc/input-event-daemon_Apollo.conf
+etc/input-event-daemon_Cherry-3566.conf
+etc/input-event-daemon_Orange.conf
+etc/input-event-daemon_Y02-1.conf
+etc/input-event-daemon_Y03.conf
+etc/input-event-daemon_Y02_dvt2.conf
+etc/input-event-daemon_Plum.conf
+etc/input-event-daemon_Y07.conf
+etc/input-event-daemon_Melon_pro.conf
+etc/input-event-daemon_Exam.conf
+etc/input-event-daemon.conf
+usr/bin/system_sleep_wakeup
+--- REF safe_powerdown
+usr/bin/hal-base
+usr/lib/libydhal_base.so
+--- REF usbmount
+etc/usbmount/umount.d/00_remove_model_symlink
+etc/usbmount/mount.d/00_create_model_symlink
+etc/usbmount/usbmount.conf
+usr/lib/udev/rules.d/usbmount.rules
+usr/share/usbmount/usbmount
+--- REF on_ac_power
+usr/sbin/pm-powersave
+usr/lib/pm-utils/functions
+--- REF reset_input-event
+--- REF check_user_space.sh
+etc/init.d/S99crond
+=== OEM libs combined ===
+oem/YoudaoDictPen/output/libs/libyddal_adapter_core.so
+
+## B. miniapp/库串补充扫描（libyddal_adapter_core.so、libydhal_devices.so）
+=== miniapp dirs ===
+jsapis
+messageknife
+resources
+oem/YoudaoDictPen/output
+oem/YoudaoDictPen/output/ocr
+oem/YoudaoDictPen/output/nmt
+oem/YoudaoDictPen/output/nmt/transformer_c2e
+oem/YoudaoDictPen/output/nmt/llmModel
+oem/YoudaoDictPen/output/nmt/transformer_e2c
+oem/YoudaoDictPen/output/asr
+oem/YoudaoDictPen/output/asr/cnnblock
+oem/YoudaoDictPen/output/configs
+oem/YoudaoDictPen/output/configs/audiogain
+oem/YoudaoDictPen/output/configs/poemrecite
+oem/YoudaoDictPen/output/configs/speechasr
+oem/YoudaoDictPen/output/libs
+oem/YoudaoDictPen/output/vhuman
+oem/YoudaoDictPen/output/vhuman/cnnblock
+oem/YoudaoDictPen/output/localres
+oem/YoudaoDictPen/output/tts
+oem/YoudaoDictPen/output/tts/Fontsyd
+=== text grep in oem output & etc/miniapp ===
+=== adapter_core strings around check_ota ===
+874:nanosleep
+906:yd_ota_handler_destory
+949:yd_ota_handler_new
+1107:_ZN11YADAPTERAPI8Internal25YSystemInfoAdapterPrivate6rebootEv
+1108:youdao_safe_reboot
+1109:_ZN11YADAPTERAPI18YSystemInfoAdapter6rebootEv
+1125:_ZN11YADAPTERAPI8Internal25YSystemInfoAdapterPrivate12rotateScreenEi
+1127:_ZN11YADAPTERAPI18YSystemInfoAdapter12rotateScreenEi
+1337:libydhal_ota.so
+1912:ota_setDownloadStatu--->recovery
+1913:ota_init failed. 
+1918:YOtaAdapterPrivate::otaDlControl:
+1923:otaSyncPartitionThread
+1925:otaUpdateThread
+1933:ota_setDownloadStatu--->
+1934:ota_checkVersion--->
+1936:ota_startDownload--->
+1938:check_ota_space 
+1940:Check_ota_space cpCmd:
+1941:Check_ota_space reply:
+1945:#YOtaAdapterPrivate::otaMgrControl:
+1950:ota_init failed
+1956:ota--->base64_decode_str:--->
+1964:ota 
+1965:ota 
+2003:YSystemInfoAdapterPrivate === user click factory_reset.
+2004:factory_reset
+2005:factory_reset: 
+2006:YSystemInfoAdapterPrivate === user click factory_and_clear.
+2007:factory_and_clear
+2008:factory_and_clear: 
+2012:YSystemInfoAdapterPrivate::reboot========youdao_safe_reboot
+2031:echo "output:all:rotate%d" > /tmp/.weston_spin_drm.conf
+2032:rotateScreen
+2033:YSystemInfoAdapterPrivate::rotateScreen===
+2095:totalSpace
+=== libydhal_devices watchdog/input strings ===
+585:/usr/bin/input-event-handle set %d
+1428:Set factory_reset
+1435:reset to factory config ,wait %d sec for reboot
+1436:reboot recovery
+1437:Set factory and clear userdisk
+1454:echo stop > /sys/class/misc/watchdog/control
+1485:feed_watchdog
+1799:system_sleep
+=== refs to watchdog in init.d ===
+etc/init.d/S01systeminit:616:        # close watchdog
+etc/init.d/S01systeminit:617:        echo "stop" > /sys/class/misc/watchdog/control
+etc/init.d/S21mountall.sh:523:		#echo "stop" > /sys/class/misc/watchdog/control
+=== refs to pm-suspend / pm-utils / sleep.d ===
+usr/bin/pm-is-supported:19:. "/usr/lib/pm-utils/pm-functions"
+usr/sbin/pm-powersave:28:. "/usr/lib/pm-utils/pm-functions"
+usr/sbin/pm-powersave:46:You can change these variables using pm-utils config files.
+usr/sbin/pm-powersave:47:(see the pm-utils README for more information)
+usr/lib/pm-utils/bin/pm-action:28:export STASHNAME=pm-suspend
+usr/lib/pm-utils/bin/pm-action:30:. "/usr/lib/pm-utils/pm-functions"
+usr/lib/pm-utils/bin/pm-action:76:	log "pm-utils does not know how to $METHOD on this system."
+usr/lib/pm-utils/bin/pm-action:88:	*)		echo "Cannot happen.  Please file a bug against pm-utils."

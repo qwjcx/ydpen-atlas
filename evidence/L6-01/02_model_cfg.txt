@@ -1,0 +1,16 @@
+scope: oem/YoudaoDictPen/output/nmt/llmModel/model.cfg
+bytes: 64
+sha256: 72d64a4075952c0b49c5e2f6cee0bc27dfd86f4dd04215ba2c52aa8d88eed6a1
+format: UTF-8/ASCII plain text, LF line endings (3 lines = 64 bytes including 3 newline bytes)
+--- begin model.cfg (verbatim) ---
+model-path=model.npz
+tokenizer-path=tokenizer.txt
+num-threads=8
+--- end model.cfg ---
+
+key / value / value_bytes:
+model-path      model.npz        9
+tokenizer-path  tokenizer.txt   13
+num-threads     8                1
+
+Note: no layer count, hidden size, head count, vocab size or version field is present in model.cfg.

@@ -1,0 +1,118 @@
+# L1-05 / 01 调试 UART 与内核 console（recorded，SNAP-2026-12-15）
+# 来源：rootfs_x 解包树只读 cat；fw_dump/meta/cmdline.txt、dmesg.txt。命令见 scripts/collect.sh。
+
+[1] etc/init.d/S01DisableDebugUart（sha256 9326c8d50b6a…，349 B，0755）
+
+#!/bin/sh
+#
+# Disabled the debug uart i/o
+#
+
+case "$1" in
+start)
+		echo "S01 run=================" > /dev/kmsg
+		single_drm &
+		# set timezone to Asia/Shanghai
+		hwclock -t
+		# disabled debug uart i/o
+		devmem  0xff080018 32 0x110000
+        ;;
+stop)
+        sleep 0.5
+        ;;
+*)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+esac
+
+exit 0
+
+[2] etc/init.d/rcS（sha256 75103f450cea…）——S??* 按 shell glob（字典序）依次执行
+
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+
+[3] etc/inittab（sha256 9b22c6927551…）——ttyFIQ0 的 getty 行被注释
+
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+
+[4] /proc/cmdline（fw_dump/meta/cmdline.txt）
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+
+[5] dmesg 摘录：earlycon / bootconsole / ttyFIQ0 / fiq_debugger
+    5: [    0.157950] printk: bootconsole [uart8250] enabled
+   35: [    0.205045] Kernel command line: earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+   76: [    0.304092] Registered FIQ tty driver
+   93: [    0.356633] fiq_debugger fiq_debugger.0: IRQ fiq not found
+   94: [    0.357156] fiq_debugger fiq_debugger.0: IRQ wakeup not found
+   95: [    0.357693] fiq_debugger_probe: could not install nmi irq handler
+   96: [    0.358330] printk: console [ttyFIQ0] enabled
+   97: [    0.359132] printk: bootconsole [uart8250] disabled
+   98: [    0.359746] Registered fiq debugger ttyFIQ0
+
+[6] 备注
+- devmem 参数：0xff080018 32 0x110000 = 对物理地址 0xff080018 做 32 位写，值 0x00110000（bit20 与 bit16 置位）。
+- 寄存器归属与位定义未从 DT/dmesg 得到直接证据；按 Rockchip GRF 常见的 hi16 写掩码+lo16 值格式，等价于低 16 位 bit0、bit4 清零（推断）。
+- S01DisableDebugUart 在 rcS glob 中先于 S01systeminit 执行（'D' < 's'）。
+- inittab 仅有 ::respawn:-/bin/login（/dev/console）；ttyFIQ0 getty 行被 '#ttyFIQ0…' 注释。

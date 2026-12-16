@@ -1,0 +1,89 @@
+# L0-08 dmesg wireless excerpt (source: fw_dump/meta/dmesg.txt, SNAP-2026-12-15)
+# filtering: wireless/BT/rfkill/SDIO lines; repetitive "pwr_set_busy_event_with_timeout_async" lines collapsed to count below
+# redaction: AP BSSID -> <ap-bssid>; device Wi-Fi MAC retained (see card).
+# total dmesg lines: 3575 ; wireless-filtered lines kept: 82 ; busy-lines collapsed: 122
+# first busy line: [   14.048125] bes2600_pwr_set_busy_event_with_timeout_async lock device by event:3
+# last busy line: [ 1688.873200] bes2600_pwr_set_busy_event_with_timeout_async lock device by event:4
+
+[    0.989949] [BT_RFKILL]: Enter rfkill_rk_init
+[    0.989974] [WLAN_RFKILL]: Enter rfkill_wlan_init
+[    0.990614] [WLAN_RFKILL]: Enter rfkill_wlan_probe
+[    0.990783] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi_chip_type = bes2600
+[    0.990794] [WLAN_RFKILL]: wlan_platdata_parse_dt: enable wifi power control.
+[    0.990801] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi power controled by gpio.
+[    0.990825] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,poweren_gpio = 116 flags = 0.
+[    0.990945] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,host_wake_irq = 65, flags = 0.
+[    0.990957] [WLAN_RFKILL]: wlan_platdata_parse_dt: The ref_wifi_clk not found !
+[    0.990963] [WLAN_RFKILL]: rfkill_wlan_probe: init gpio
+[    0.990971] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: 1
+[    0.990976] [WLAN_RFKILL]: Exit rfkill_wlan_probe
+[    0.991927] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: uart_rts_gpios = 59.
+[    0.991964] [BT_RFKILL]: bluetooth_platdata_parse_dt: get property: BT,reset_gpio = 62.
+[    0.997242] [BT_RFKILL]: bt_default device registered.
+[    1.010836] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    1.018065] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
+[    1.018093] cfg80211: failed to load regulatory.db
+[    1.077095] insmod bes2600.ko with no_dpd=1
+[    1.091231] ------Driver: bes2600.ko version :bes2600_0.3.4_2025.0102
+[    1.092701] bes2600_chrdev_init done
+[    1.092723] bes2600_sdio_on enter
+[    1.092729] [WLAN_RFKILL]: rockchip_wifi_power: 0
+[    1.092736] [WLAN_RFKILL]: rockchip_wifi_power: toggle = false
+[    1.092742] wifi power off
+[    1.106899] name=bes2600 action=add do not match bes2600 change return
+[    1.198094] [WLAN_RFKILL]: wifi shut off power [GPIO116-0]
+[    1.198115] [WLAN_RFKILL]: rockchip_wifi_power: 1
+[    1.198121] [WLAN_RFKILL]: rockchip_wifi_power: toggle = false
+[    1.304684] [WLAN_RFKILL]: wifi turn on power [GPIO116-1]
+[    1.311238] name=bes2600 action=add do not match bes2600 change return
+[    1.821359] mmc1: new ultra high speed SDR50 SDIO card at address 0001
+[    1.928079] reading /data/cfg/bes2600_factory.txt 
+[    1.958396] bes2600_load_firmware_sdio fw_type:0.
+[    1.959999] read dpd data from /data/cfg/bes2600_dpd_golden.bin
+[    1.960007] bes2600 download firmware with dpd.
+[    1.990106] ------Firmware: best2002_fw_sdio.bin version :Dec 30 2024 17:09:41 e333c3675:best2002_fw
+[    2.194861] firmware is downloaded successfully and is already running
+[    2.639828] runwpa---------------
+[    2.721379] download finished ,wifi_state:1 result is 0
+[    2.721487] [WLAN_RFKILL]: rockchip_wifi_mac_addr: enter.
+[    2.721501] [WLAN_RFKILL]: get_wifi_addr_vendor: rk_vendor_read wifi mac address: 60:7d:09:98:b4:1b
+[    2.721512] [WLAN_RFKILL]: falsh wifi_custom_mac_addr=[60:7d:09:98:b4:1b]
+[    2.739772] ieee80211 phy0: Selected rate control algorithm 'minstrel_ht'
+[    2.899099] bes2600_start
+[    3.469174] bes2600_start 60:7d:09:98:b4:1b.
+[    3.484711]  !!! bes2600_add_interface: type 2 p2p 0 addr 60:7d:09:98:b4:1b
+[    3.484754] bes2600_vif_setup: enabling priv
+[    3.608436] bes2600_pwr_set_busy_event lock device by event:1
+[    3.635900] bes2600_hw_scan 261 if_id:0,num_channel:14.
+[    4.524530] Bluetooth: Core ver 2.22
+[    4.524786] Bluetooth: HCI device and connection manager initialized
+[    4.524867] Bluetooth: HCI socket layer initialized
+[    4.524877] Bluetooth: L2CAP socket layer initialized
+[    4.524894] Bluetooth: SCO socket layer initialized
+[    4.533967] Bluetooth: RFCOMM TTY layer initialized
+[    4.533996] Bluetooth: RFCOMM socket layer initialized
+[    4.534021] Bluetooth: RFCOMM ver 1.11
+[    4.825684] Bluetooth: HCI UART driver ver 2.3
+[    4.825705] Bluetooth: HCI UART protocol H4 registered
+[    5.123612] ieee80211 phy0: bes2600_scan_complete_cb status: 0
+[    5.127883] ieee80211 phy0: [SCAN] Scan completed.
+[    5.127952] bes2600_scan_work 564 0.
+[    5.129317] bes2600_hw_scan 261 if_id:0,num_channel:13.
+[    5.225626] bes2600_chrdev_write cmd=ifname:none cmd:BT_ON
+[    5.225666] bes2600 activate bt.
+[    6.505833] ieee80211 phy0: bes2600_scan_complete_cb status: 0
+[    6.505924] ieee80211 phy0: [SCAN] Scan completed.
+[    6.505945] bes2600_scan_work 564 0.
+[    6.523416] wlan0: authenticate with <ap-bssid>
+[    6.523906] wlan0: send auth to <ap-bssid> (try 1/3)
+[    6.570790] wlan0: authenticated
+[    6.574624] wlan0: associate with <ap-bssid> (try 1/3)
+[    6.576983] wlan0: RX AssocResp from <ap-bssid> (capab=0x1511 status=0 aid=6)
+[    6.577015] bes2600_sta_add mode:2, MFP:0
+[    6.613217] bes2600_update_pwr_table pwr_tbl_idx=1
+[    6.622473] wlan0: associated
+[    6.675767] wlan0: Limiting TX power to 35 (35 - 0) dBm as advertised by <ap-bssid>
+[    6.782593] bes2600_set_key, cmd:0 cipher:0x000fac04 idx:0
+[    6.783226] bes2600_set_key, cmd:0 cipher:0x000fac04 idx:1
+[    7.090861] bes2600_chrdev_write cmd=ifname:none cmd:BT_SLEEP
+[    7.090896] bes2600 allow bt sleep.

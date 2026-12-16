@@ -1,0 +1,20 @@
+# L5-01 运行期日志摘录（源：/userdata/applog/YD_PEN_APP.log.9，2026-12-14 21:45 段）
+# 脱敏处理：去掉设备主机名、pid 之外的会话号、media_id_key 等用户标识。原文只读，未修改设备。
+
+[1] 媒体播放服务切到 cloudmusic provider（console(8001650599023931)）
+Dec 14 21:45:07 miniapp: mediaPlayerService.js === startNextProvider: params={"playInfo":"{\"media_list_type\":\"cloudmusic_media_list\",\"provider_info\":{...}}"}   (截断)
+Dec 14 21:45:07 miniapp: [YCloudMusicAudioListModule] [wipeData]  wipeData 194 m_sAudioType: 
+Dec 14 21:45:07 miniapp: [YCloudMusicAudioListModule] [entryAlbum]  entryAlbum 120 m_sAudioType: music
+Dec 14 21:45:07 miniapp: [YCloudMusicAudioListModule] [entryAlbum]  entryAlbum 125 m_sAudioType: music
+Dec 14 21:45:07 miniapp: [YCloudMusicAudioListModule] [loadAudioMedia]  loadAudioMedia 459 m_sAudioType: music
+Dec 14 21:45:07 miniapp: [YCloudMusicAudioListModule] [loadAudioMedia]  loadAudioMedia 468 m_sAudioType: music
+Dec 14 21:45:07 miniapp: [YMediaPlayerImp] [onMediaPositionChange]  position report timeout: report_elapsed_time_ms=43263 media_source=cloudmusic media_id_key=<redacted>
+Dec 14 21:45:31 miniapp: [YMediaPlayerImp] [onMediaPositionChange]  position report timeout: report_elapsed_time_ms=23662 media_source=cloudmusic media_id_key=<redacted>
+（同一序列在 21:45:07 / 21:45:31 / 21:45:57 重复出现；均为 warn 级）
+
+[2] 命中计数（grep -i -c cloudmusic）
+YD_PEN_APP.log = 0, .9 = 74, .8 = 96, .7 = 31, DictPen_20261216_020725.log = 1
+
+[3] 含义
+- 2026-12-14 21:45 有运行证据：miniapp 内云音乐 native 播放列表模块被 MediaPlayer 应用（8001650599023931）拉起，media_source=cloudmusic。
+- 该证据为设备既有日志的只读摘录（recorded），不是本次受控实验；页面/生命周期/网络未覆盖。

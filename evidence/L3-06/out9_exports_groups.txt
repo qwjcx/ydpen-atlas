@@ -1,0 +1,293 @@
+==== oem_libyoudao_afe_lim.so defined=39
+  GLOBAL  FUNC    LimiterGetDelay
+  GLOBAL  FUNC    LimiterMono
+  GLOBAL  FUNC    LimiterProcess
+  GLOBAL  FUNC    YouDaoAfeLim_UpdateConfig
+  GLOBAL  FUNC    moranGetIntParamValue
+  GLOBAL  FUNC    YouDaoAfeLim_GetFrameSize
+  GLOBAL  NOTYPE  __bss_start__
+  GLOBAL  FUNC    LimiterSetRelease
+  GLOBAL  NOTYPE  _bss_end__
+  GLOBAL  NOTYPE  _edata
+  GLOBAL  NOTYPE  __bss_end__
+  GLOBAL  FUNC    getfilesize
+  GLOBAL  FUNC    LimiterFree
+  GLOBAL  FUNC    MsToTc
+  GLOBAL  FUNC    YouDaoAfeLim_Create
+  GLOBAL  FUNC    moranUpdateParamValue
+  GLOBAL  FUNC    Log2
+  GLOBAL  FUNC    YouDaoAfeLim_New
+  GLOBAL  FUNC    TcToMs
+  GLOBAL  FUNC    LimiterInit
+  GLOBAL  FUNC    YouDaoAfeLim_Free
+  GLOBAL  NOTYPE  _end
+  GLOBAL  FUNC    LimiterGetAtten
+  GLOBAL  FUNC    DbToGain
+  GLOBAL  NOTYPE  __end__
+  GLOBAL  FUNC    LimiterStereo
+  GLOBAL  NOTYPE  __bss_start
+  GLOBAL  FUNC    MorFileDec
+  GLOBAL  FUNC    YouDaoAfeLim_Start
+  GLOBAL  FUNC    LimiterOutput16
+  GLOBAL  FUNC    YouDaoAfeLim_SetDefaultConfig
+  GLOBAL  FUNC    moranGetDoubleParamValue
+  GLOBAL  FUNC    YouDaoAfeLim_Delete
+  GLOBAL  FUNC    YouDaoAfeLim_Init
+  GLOBAL  OBJECT  STRBUF
+  GLOBAL  FUNC    YouDaoAfeLim_Process
+  GLOBAL  FUNC    LimiterSetGain
+  GLOBAL  FUNC    YouDaoAfeLim_Version
+  GLOBAL  FUNC    GainToDb
+==== oem_libyoudao_player_lim.so defined=39
+  GLOBAL  FUNC    LimiterGetDelay
+  GLOBAL  FUNC    LimiterMono
+  GLOBAL  FUNC    LimiterProcess
+  GLOBAL  FUNC    moranGetIntParamValue
+  GLOBAL  NOTYPE  __bss_start__
+  GLOBAL  FUNC    YouDaoPlayerLim_UpdateConfig
+  GLOBAL  FUNC    LimiterSetRelease
+  GLOBAL  FUNC    YouDaoPlayerLim_SetDefaultConfig
+  GLOBAL  NOTYPE  _bss_end__
+  GLOBAL  NOTYPE  _edata
+  GLOBAL  NOTYPE  __bss_end__
+  GLOBAL  FUNC    getfilesize
+  GLOBAL  FUNC    YouDaoPlayerLim_Free
+  GLOBAL  FUNC    YouDaoPlayerLim_Delete
+  GLOBAL  FUNC    LimiterFree
+  GLOBAL  FUNC    MsToTc
+  GLOBAL  FUNC    moranUpdateParamValue
+  GLOBAL  FUNC    Log2
+  GLOBAL  FUNC    YouDaoPlayerLim_Init
+  GLOBAL  FUNC    TcToMs
+  GLOBAL  FUNC    LimiterInit
+  GLOBAL  FUNC    YouDaoPlayerLim_Process
+  GLOBAL  NOTYPE  _end
+  GLOBAL  FUNC    YouDaoAfeLim_GetTargetLevel
+  GLOBAL  FUNC    LimiterGetAtten
+  GLOBAL  FUNC    DbToGain
+  GLOBAL  NOTYPE  __end__
+  GLOBAL  FUNC    LimiterStereo
+  GLOBAL  NOTYPE  __bss_start
+  GLOBAL  FUNC    MorFileDec
+  GLOBAL  FUNC    LimiterOutput16
+  GLOBAL  FUNC    moranGetDoubleParamValue
+  GLOBAL  FUNC    YouDaoPlayerLim_Start
+  GLOBAL  FUNC    YouDaoPlayerLim_Create
+  GLOBAL  OBJECT  STRBUF
+  GLOBAL  FUNC    LimiterSetGain
+  GLOBAL  FUNC    YouDaoPlayerLim_Version
+  GLOBAL  FUNC    YouDaoPlayerLim_New
+  GLOBAL  FUNC    GainToDb
+==== oem_libytts.so defined=10
+  GLOBAL  FUNC    _Z9push_textRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES4_b
+  GLOBAL  FUNC    _Z8tts_initNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES4_PKc
+  GLOBAL  FUNC    _Z10synth_stopv
+  GLOBAL  FUNC    _Z12tts_get_wavePsif
+  GLOBAL  FUNC    _Z13wavfile_writeP8_IO_FILEPsi
+  GLOBAL  FUNC    _Z13wavfile_closeP8_IO_FILE
+  GLOBAL  FUNC    _Z11tts_releasev
+  GLOBAL  FUNC    _Z11tts_preInitPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+  GLOBAL  FUNC    _Z19tts_release_backendv
+  GLOBAL  FUNC    _Z12wavfile_openRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEi
+==== alsa-lib_libasound_module_rate_speexrate.so defined=23
+  GLOBAL  FUNC    alsa_lib_resampler_process_interleaved_int
+  GLOBAL  FUNC    alsa_lib_resampler_get_quality
+  GLOBAL  FUNC    alsa_lib_resampler_reset_mem
+  GLOBAL  FUNC    alsa_lib_resampler_init_frac
+  GLOBAL  FUNC    alsa_lib_resampler_set_quality
+  GLOBAL  FUNC    _snd_pcm_rate_speexrate_best_open
+  GLOBAL  FUNC    alsa_lib_resampler_destroy
+  GLOBAL  FUNC    _snd_pcm_rate_speexrate_open
+  GLOBAL  FUNC    _snd_pcm_rate_speexrate_medium_open
+  GLOBAL  FUNC    alsa_lib_resampler_init
+  GLOBAL  FUNC    alsa_lib_resampler_get_output_stride
+  GLOBAL  FUNC    alsa_lib_resampler_skip_zeros
+  GLOBAL  FUNC    alsa_lib_resampler_set_output_stride
+  GLOBAL  FUNC    alsa_lib_resampler_get_rate
+  GLOBAL  FUNC    alsa_lib_resampler_process_float
+  GLOBAL  FUNC    alsa_lib_resampler_get_ratio
+  GLOBAL  FUNC    alsa_lib_resampler_set_input_stride
+  GLOBAL  FUNC    alsa_lib_resampler_set_rate
+  GLOBAL  FUNC    alsa_lib_resampler_process_int
+  GLOBAL  FUNC    alsa_lib_resampler_set_rate_frac
+  GLOBAL  FUNC    alsa_lib_resampler_process_interleaved_float
+  GLOBAL  FUNC    alsa_lib_resampler_get_input_stride
+  GLOBAL  FUNC    alsa_lib_resampler_strerror
+==== alsa-lib_libasound_module_pcm_rockaa.so defined=2
+  GLOBAL  OBJECT  __snd_pcm_rockaa_open_dlsym_pcm_001
+  GLOBAL  FUNC    _snd_pcm_rockaa_open
+==== librkaudio_effect_eqdrc.so defined=86
+  GLOBAL  FUNC    MultiBandDRC_DRC_AdjustPara
+  GLOBAL  FUNC    DeEsser_PrintPara
+  GLOBAL  FUNC    Filters_Crossover_filterDestroy
+  GLOBAL  FUNC    BassEnhancer_GetPara
+  GLOBAL  FUNC    EQ10_GetData
+  GLOBAL  FUNC    EQ10_Init
+  GLOBAL  FUNC    biquad_processAudioSample
+  GLOBAL  FUNC    Filters_Crossover_filterSetParam
+  GLOBAL  FUNC    LevelDetector_Init
+  GLOBAL  FUNC    Exciter_Process
+  GLOBAL  FUNC    LevelDetector_SetPara
+  GLOBAL  FUNC    AudioPost_SetPara
+  GLOBAL  FUNC    AudioPost_MultiBandDRC_DRC_AdjustPara
+  GLOBAL  FUNC    filter_calculateCoeffs
+  GLOBAL  FUNC    AudioPost_GetPara
+  GLOBAL  FUNC    biquad_destroy
+  GLOBAL  FUNC    DeEsser_GetPara
+  GLOBAL  FUNC    table_caculate
+  GLOBAL  FUNC    AutoGain_Init
+  GLOBAL  FUNC    Exciter_Destroy
+  GLOBAL  FUNC    table_search
+  GLOBAL  FUNC    AudioPost_Maximizer_AdjustPara
+  GLOBAL  FUNC    biquad_init
+  GLOBAL  FUNC    BassEnhancer_Init
+  GLOBAL  FUNC    AudioPost_Init
+  GLOBAL  FUNC    BassEnhancer_Process
+  GLOBAL  FUNC    Filters_Crossover_paramInit
+  GLOBAL  FUNC    MultiBandDRC_Destroy
+  GLOBAL  FUNC    biquad_reset
+  GLOBAL  FUNC    LevelDetector_GetRes
+  GLOBAL  FUNC    AudioPost_Agc_AdjustPara
+  GLOBAL  FUNC    Exciter_GetPara
+  GLOBAL  FUNC    AutoGain_Destroy
+  GLOBAL  FUNC    LevelDetector_Process
+  GLOBAL  FUNC    AudioPost_EQ10_SetPara
+  GLOBAL  FUNC    EQ10_Destroy
+  GLOBAL  FUNC    AudioPost_Process
+  GLOBAL  FUNC    AudioPost_EQ10_GetPara
+  GLOBAL  FUNC    ebur128_destroy
+  GLOBAL  FUNC    Maximizer_SetPara
+  GLOBAL  FUNC    Filters_Crossover_filterProcess
+  GLOBAL  FUNC    LevelDetector_Destroy
+  GLOBAL  FUNC    Maximizer_GetPara
+  GLOBAL  FUNC    MultiBandDRC_SetPara
+  GLOBAL  FUNC    MultiBandDRC_GetPara
+  GLOBAL  FUNC    ebur128_init
+  GLOBAL  FUNC    AutoGain_SetPara
+  GLOBAL  FUNC    Agc_AdjustPara
+  GLOBAL  FUNC    EQ10_GetPara
+  GLOBAL  FUNC    AutoGain_GetPara
+  GLOBAL  FUNC    Exciter_Init
+  GLOBAL  FUNC    Maximizer_Init
+  GLOBAL  FUNC    biquad_setCoefficients
+  GLOBAL  FUNC    DeEsser_SetPara
+  GLOBAL  FUNC    Agc_Process
+  GLOBAL  FUNC    Exciter_PrintPara
+  GLOBAL  FUNC    EQ10_PrintPara
+  GLOBAL  FUNC    MultiBandDRC_Init
+  GLOBAL  FUNC    MultiBandDRC_PrintPara
+  GLOBAL  FUNC    Maximizer_Process
+  GLOBAL  FUNC    AutoGain_PrintPara
+  GLOBAL  FUNC    MultiBandDRC_Process
+  GLOBAL  FUNC    AudioPost_MultiBandDRC_Crossover_AdjustPara
+  GLOBAL  FUNC    main
+  GLOBAL  FUNC    biquad_1st_processAudioSample
+  GLOBAL  FUNC    Maximizer_Destroy
+  GLOBAL  FUNC    AutoGain_Process
+  GLOBAL  FUNC    EQ10_Process
+  GLOBAL  FUNC    DeEsser_Init
+  GLOBAL  FUNC    BassEnhancer_PrintPara
+  GLOBAL  FUNC    max_table_caculate
+  GLOBAL  FUNC    ebur128_gatedloudness
+  GLOBAL  FUNC    Exciter_SetPara
+  GLOBAL  FUNC    BassEnhancer_Destroy
+  GLOBAL  FUNC    Maximizer_PrintPara
+  GLOBAL  FUNC    MultiBandDRC_Crossover_AdjustPara
+  GLOBAL  FUNC    DeEsser_Process
+  GLOBAL  FUNC    update_biquad_filter
+  GLOBAL  FUNC    AudioPost_EQ10_GetData
+  GLOBAL  FUNC    Filters_Crossover_filterInit
+  GLOBAL  FUNC    Maximizer_AdjustPara
+  GLOBAL  FUNC    ebur128_addframes
+  GLOBAL  FUNC    AudioPost_Destroy
+  GLOBAL  FUNC    DeEsser_Destroy
+  GLOBAL  FUNC    EQ10_SetPara
+  GLOBAL  FUNC    BassEnhancer_SetPara
+==== libspeex.so.1.5.1 defined=57
+  speex_bits_unpack_signed | speex_bits_read_whole_bytes | speex_encoder_ctl | speex_decode_stereo_int | speex_default_user_handler | speex_decode | speex_std_high_mode_request_handler | speex_lib_ctl | speex_encoder_destroy | speex_std_mode_request_handler | speex_decode_stereo | speex_std_char_handler | speex_std_low_mode_request_handler | speex_init_header | speex_bits_nbytes | speex_uwb_mode | speex_packet_to_header | speex_header_free | speex_bits_pack | speex_bits_unpack_unsigned | speex_mode_list | speex_stereo_state_destroy | speex_encode_stereo | speex_std_vbr_request_handler | speex_header_to_packet | speex_bits_advance | speex_std_vbr_quality_request_handler | speex_bits_set_bit_buffer | speex_bits_write | speex_bits_read_from | speex_bits_rewind | speex_stereo_state_init | speex_decode_int | speex_encoder_init | speex_bits_remaining | speex_std_enh_request_handler | speex_mode_query | speex_std_stereo_request_handler | speex_bits_init | speex_bits_init_buffer | speex_encode | speex_bits_reset | speex_wb_mode | speex_encode_stereo_int | speex_decoder_init | speex_decoder_destroy | speex_decoder_ctl | speex_bits_peek | speex_bits_write_whole_bytes | speex_bits_peek_unsigned | speex_encode_int | speex_lib_get_mode | speex_stereo_state_reset | speex_bits_insert_terminator | speex_nb_mode | speex_bits_destroy | speex_inband_handler
+==== libopus.so.0.8.0 defined=67
+  opus_multistream_packet_unpad | opus_repacketizer_get_size | opus_encoder_create | opus_decoder_destroy | opus_projection_encoder_ctl | opus_projection_decoder_create | opus_encode_float | opus_multistream_surround_encoder_get_size | opus_packet_get_nb_frames | opus_encoder_ctl | opus_packet_get_bandwidth | opus_encode | opus_get_version_string | opus_decoder_get_nb_samples | opus_encoder_get_size | opus_multistream_decoder_ctl | opus_multistream_encoder_create | opus_multistream_surround_encoder_create | opus_packet_parse | opus_projection_ambisonics_encoder_get_size | opus_repacketizer_get_nb_frames | opus_packet_unpad | opus_multistream_packet_pad | opus_multistream_decoder_init | opus_multistream_decoder_get_size | opus_projection_ambisonics_encoder_create | opus_decoder_create | opus_repacketizer_create | opus_projection_encoder_destroy | opus_packet_get_samples_per_frame | opus_multistream_decode_float | opus_multistream_decode | opus_projection_decoder_get_size | opus_repacketizer_out_range | opus_packet_get_nb_samples | opus_projection_decode | opus_repacketizer_init | opus_multistream_decoder_create | opus_projection_encode_float | opus_multistream_encoder_destroy | opus_decoder_init | opus_multistream_encode | opus_repacketizer_out | opus_multistream_encoder_init | opus_projection_ambisonics_encoder_init | opus_multistream_encoder_get_size | opus_projection_decoder_destroy | opus_encoder_destroy | opus_projection_decoder_init | opus_projection_encode | opus_decode_float | opus_packet_get_nb_channels | opus_repacketizer_cat | opus_multistream_encode_float | opus_projection_decoder_ctl | opus_projection_decode_float | opus_decoder_get_size | opus_pcm_soft_clip | opus_decoder_ctl | opus_packet_pad | opus_strerror | opus_multistream_decoder_destroy | opus_multistream_surround_encoder_init | opus_multistream_encoder_ctl | opus_encoder_init | opus_repacketizer_destroy | opus_decode
+==== libFLAC.so.8.3.0 defined=291
+  FLAC__stream_encoder_set_compression_level | FLAC__stream_encoder_get_state | FLAC__metadata_object_vorbiscomment_find_entry_from | FLAC__stream_encoder_new | FLAC__stream_encoder_get_do_qlp_coeff_prec_search | FLAC__format_cuesheet_is_legal | FLAC__stream_decoder_get_total_samples | FLAC__STREAM_METADATA_PICTURE_WIDTH_LEN | FLAC__metadata_chain_check_if_tempfile_needed | FLAC__metadata_object_vorbiscomment_insert_comment | FLAC__metadata_object_cuesheet_set_track | FLAC__STREAM_SYNC | FLAC_API_SUPPORTS_OGG_FLAC | FLAC__metadata_chain_read_ogg_with_callbacks | FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE_RAW_LEN | FLAC__Metadata_SimpleIteratorStatusString | FLAC__ENTROPY_CODING_METHOD_PARTITIONED_RICE_ORDER_LEN | FLAC__SUBFRAME_TYPE_LPC_BYTE_ALIGNED_MASK | FLAC__STREAM_METADATA_CUESHEET_TRACK_OFFSET_LEN | FLAC__stream_decoder_get_sample_rate | FLAC__stream_encoder_process | FLAC__FrameNumberTypeString | FLAC__STREAM_METADATA_CUESHEET_TRACK_ISRC_LEN | FLAC__StreamDecoderStateString | FLAC__stream_encoder_set_apodization | FLAC__format_seektable_sort | FLAC__ENTROPY_CODING_METHOD_TYPE_LEN | FLAC__stream_encoder_set_do_mid_side_stereo | FLAC__metadata_object_vorbiscomment_append_comment | FLAC__stream_encoder_get_sample_rate | FLAC__STREAM_METADATA_STREAMINFO_MAX_FRAME_SIZE_LEN | FLAC__StreamDecoderReadStatusString | FLAC__metadata_iterator_set_block | FLAC__SUBFRAME_WASTED_BITS_FLAG_LEN | FLAC__metadata_iterator_get_block | FLAC__metadata_simple_iterator_init | FLAC__stream_encoder_set_channels | FLAC__metadata_iterator_get_block_type | FLAC__stream_encoder_get_blocksize | FLAC__metadata_object_seektable_template_append_placeholders | FLAC__StreamEncoderWriteStatusString | FLAC__metadata_object_cuesheet_calculate_cddb_id | FLAC__STREAM_METADATA_PICTURE_HEIGHT_LEN | FLAC__metadata_iterator_prev | FLAC__stream_encoder_get_total_samples_estimate | FLAC__stream_encoder_get_resolved_state_string | FLAC__metadata_simple_iterator_get_block_length | FLAC__STREAM_METADATA_PICTURE_TYPE_LEN | FLAC__SUBFRAME_TYPE_CONSTANT_BYTE_ALIGNED_MASK | FLAC__metadata_object_is_equal | FLAC__stream_encoder_set_loose_mid_side_stereo | FLAC__metadata_chain_write_with_callbacks_and_tempfile | FLAC__STREAM_METADATA_STREAMINFO_MAX_BLOCK_SIZE_LEN | FLAC__STREAM_METADATA_VORBIS_COMMENT_NUM_COMMENTS_LEN | FLAC__metadata_object_application_set_data | FLAC__stream_encoder_init_ogg_FILE | FLAC__stream_encoder_init_FILE | FLAC__stream_encoder_set_ogg_serial_number | FLAC__metadata_object_picture_set_data | FLAC__STREAM_METADATA_PICTURE_DATA_LENGTH_LEN | FLAC__stream_encoder_set_max_lpc_order | FLAC__stream_encoder_set_do_qlp_coeff_prec_search | FLAC__stream_decoder_get_md5_checking | FLAC__FRAME_HEADER_BLOCKING_STRATEGY_LEN | FLAC__metadata_object_seektable_template_append_points | FLAC__SUBFRAME_LPC_QLP_COEFF_PRECISION_LEN | FLAC__metadata_simple_iterator_new | FLAC__StreamEncoderReadStatusString | FLAC__format_sample_rate_is_valid | FLAC__stream_decoder_get_state
+  ... (221 more in exports tsv)
+==== libFLAC++.so.6.3.0 defined=457
+  _ZN4FLAC8Metadata14SimpleIteratorC2Ev | _ZTSN4FLAC7Encoder4FileE | _ZN4FLAC8Metadata13VorbisComment5EntryC2EPKcS4_ | _ZN4FLAC8Metadata5Chain5writeEbPv17FLAC__IOCallbacks | _ZNK4FLAC8Metadata13VorbisComment5Entry16get_field_lengthEv | _ZN4FLAC7Decoder6Stream8init_oggEv | _ZTVN4FLAC8Metadata7PaddingE | _ZN4FLAC7Encoder6Stream15write_callback_EPK19FLAC__StreamEncoderPKhmjjPv | _ZTIN4FLAC8Metadata9SeekTableE | _ZN4FLAC8Metadata10StreamInfo17set_max_blocksizeEj | _ZNK4FLAC7Encoder6Stream26get_total_samples_estimateEv | _ZN4FLAC7Encoder6Stream30set_do_exhaustive_model_searchEb | _ZNK4FLAC8Metadata7Picture10get_heightEv | _ZN4FLAC8Metadata10StreamInfoC2Ev | _ZN4FLAC8Metadata13VorbisComment5Entry15set_field_valueEPKc | _ZNK4FLAC8Metadata7Picture8get_dataEv | _ZN4FLAC8Metadata8CueSheetD2Ev | _ZNK4FLAC8Metadata10StreamInfo10get_md5sumEv | _ZN4FLAC8Metadata7PictureC1Ev | _ZN4FLAC7Encoder6Stream14seek_callback_EPK19FLAC__StreamEncodermPv | _ZN4FLAC7Encoder4File17progress_callbackEmmjj | _ZN4FLAC8Metadata14SimpleIterator12delete_blockEb | _ZN4FLAC7Encoder6Stream12set_metadataEPP20FLAC__StreamMetadataj | _ZTVN4FLAC8Metadata7PictureE | _ZN4FLAC8Metadata8Iterator4initERNS0_5ChainE | _ZTSN4FLAC8Metadata13VorbisCommentE | _ZN4FLAC8Metadata8CueSheet5TrackC2EPK35FLAC__StreamMetadata_CueSheet_Track | _ZN4FLAC8Metadata10StreamInfo15set_sample_rateEj | _ZN4FLAC8Metadata13VorbisCommentD2Ev | _ZTVN4FLAC8Metadata9SeekTableE | _ZN4FLAC7Encoder6Stream17metadata_callbackEPK20FLAC__StreamMetadata | _ZTVN4FLAC8Metadata10StreamInfoE | _ZNK4FLAC8Metadata13VorbisComment5Entry15get_field_valueEv | _ZN4FLAC7Encoder6Stream23set_qlp_coeff_precisionEj | _ZN4FLAC8Metadata13VorbisComment5EntryaSERKS2_ | _ZNK4FLAC8Metadata7Unknown8get_dataEv | _ZTSN4FLAC7Decoder6StreamE | _ZTIN4FLAC8Metadata13VorbisCommentE | _ZN4FLAC8Metadata13VorbisComment14append_commentERKNS1_5EntryE | _ZN4FLAC8Metadata13VorbisComment5Entry9set_fieldEPKcj | _ZNK4FLAC7Encoder6Stream15get_sample_rateEv | _ZN4FLAC8Metadata13VorbisComment5EntryC1EPKc | _ZN4FLAC8Metadata7Picture13set_mime_typeEPKc | _ZN4FLAC7Encoder6Stream8init_oggEv | _ZNK4FLAC8Metadata7Picture15get_descriptionEv | _ZN4FLAC8Metadata7PaddingD1Ev | _ZN4FLAC8Metadata9SeekTable13resize_pointsEj | _ZN4FLAC7Decoder4File13read_callbackEPhPm | _ZN4FLAC7Encoder4FileC2Ev | _ZN4FLAC8Metadata10StreamInfo10set_md5sumEPKh | _ZN4FLAC8Metadata13VorbisComment5Entry16clear_field_nameEv | _ZN4FLAC7Encoder6Stream7processEPKPKij | _ZN4FLAC7Decoder6StreamD0Ev | _ZN4FLAC7Decoder4FileD2Ev | _ZN4FLAC7Encoder6Stream18metadata_callback_EPK19FLAC__StreamEncoderPK20FLAC__StreamMetadataPv | _ZN4FLAC8Metadata7UnknownD0Ev | _ZNK4FLAC8Metadata9SeekTable9get_pointEj | _ZNK4FLAC8Metadata11Application8get_dataEv | _ZNK4FLAC8Metadata13VorbisComment5Entry9get_entryEv | _ZN4FLAC8Metadata8Iterator9set_blockEPNS0_9PrototypeE | _ZTIN4FLAC8Metadata5ChainE | _ZTIN4FLAC8Metadata10StreamInfoE | _ZN4FLAC8Metadata13VorbisComment5Entry11clear_entryEv | _ZNK4FLAC8Metadata7Picture13get_mime_typeEv | _ZN4FLAC8Metadata8IteratorD0Ev | _ZN4FLAC8Metadata13VorbisComment21remove_entry_matchingEPKc | _ZN4FLAC8Metadata9PrototypeC1EP20FLAC__StreamMetadatab | _ZN4FLAC8Metadata5ChainD0Ev | _ZN4FLAC8Metadata8CueSheet12delete_trackEj | _ZN4FLAC8Metadata14SimpleIterator18insert_block_afterEPNS0_9PrototypeEb
+  ... (387 more in exports tsv)
+==== libmad.so.0.2.1 defined=46
+  mad_version | mad_timer_zero | mad_frame_decode | mad_f_div | mad_decoder_message | mad_synth_init | mad_timer_negate | mad_header_init | mad_frame_finish | mad_frame_init | mad_decoder_run | mad_copyright | mad_stream_finish | mad_bit_nextbyte | mad_timer_abs | mad_stream_buffer | mad_timer_compare | mad_layer_III | mad_timer_count | mad_stream_init | mad_decoder_init | mad_header_decode | mad_f_abs | mad_layer_I | mad_bit_read | mad_synth_frame | mad_bit_length | mad_bit_init | mad_bit_crc | mad_synth_mute | mad_timer_multiply | mad_timer_string | mad_stream_skip | mad_stream_errorstr | mad_timer_add | mad_build | mad_frame_mute | mad_decoder_finish | mad_author | mad_huff_quad_table | mad_timer_set | mad_timer_fraction | mad_stream_sync | mad_layer_II | mad_bit_skip | mad_huff_pair_table
+==== libsndfile.so.1.0.31 defined=41
+  sf_write_double | sf_open_fd | sf_command | sf_read_int | sf_perror | sf_write_raw | sf_error_str | sf_error | sf_next_chunk_iterator | sf_format_check | sf_open | libsndfile.so.1.0 | sf_set_chunk | sf_write_sync | sf_read_double | sf_write_float | sf_current_byterate | sf_write_short | sf_writef_float | sf_writef_short | sf_read_raw | sf_writef_double | sf_strerror | sf_seek | sf_set_string | sf_read_float | sf_read_short | sf_close | sf_get_chunk_iterator | sf_readf_int | sf_open_virtual | sf_version_string | sf_readf_float | sf_get_string | sf_write_int | sf_readf_short | sf_readf_double | sf_get_chunk_size | sf_writef_int | sf_error_number | sf_get_chunk_data
+==== libogg.so.0.8.5 defined=71
+  ogg_stream_reset | ogg_page_pageno | ogg_stream_packetout | oggpack_reset | oggpackB_look1 | ogg_page_continued | oggpack_write | ogg_stream_flush | ogg_page_packets | ogg_stream_iovecin | ogg_stream_destroy | oggpack_writeinit | ogg_sync_init | oggpack_writealign | oggpackB_adv | ogg_stream_pageout_fill | oggpackB_get_buffer | oggpackB_adv1 | ogg_page_eos | oggpackB_read1 | oggpackB_read | ogg_stream_packetpeek | oggpack_bits | oggpack_writecheck | oggpackB_reset | oggpackB_writetrunc | ogg_page_granulepos | oggpack_readinit | ogg_sync_clear | oggpackB_write | oggpackB_writecopy | ogg_stream_clear | ogg_sync_destroy | ogg_page_checksum_set | ogg_stream_packetin | ogg_page_serialno | ogg_page_bos | oggpackB_writeclear | ogg_sync_buffer | oggpackB_look | ogg_sync_wrote | oggpack_adv1 | oggpack_get_buffer | oggpack_read | ogg_page_version | oggpack_adv | oggpack_writecopy | oggpackB_readinit | oggpack_writetrunc | ogg_sync_check | ogg_stream_reset_serialno | oggpack_bytes | ogg_sync_pageout | ogg_stream_flush_fill | oggpackB_writealign | ogg_stream_check | oggpackB_writeinit | oggpack_look1 | ogg_sync_pageseek | oggpackB_bits | oggpackB_writecheck | ogg_stream_eos | ogg_stream_init | oggpack_writeclear | ogg_stream_pagein | oggpack_look | oggpackB_bytes | ogg_sync_reset | ogg_packet_clear | oggpack_read1
+  ... (1 more in exports tsv)
+==== libvorbis.so.0.4.9 defined=116
+  res1_forward | _float32_pack | vorbis_synthesis_idheader | vorbis_comment_add_tag | res2_forward | vorbis_lpc_from_data | _ve_envelope_shift | vorbis_block_clear | res0_inverse | vorbis_lsp_to_curve | _vp_psy_init | ov_ilog | vorbis_synthesis_blockin | vorbis_synthesis_restart | vorbis_lpc_predict | res0_look | mdct_backward | vorbis_book_codeword | vorbis_bitrate_addblock | res1_class | vorbis_synthesis_lapout | _vi_gpsy_free | floor0_exportbundle | vorbis_synthesis_trackonly | vorbis_comment_query_count | vorbis_info_blocksize | _make_words | residue1_exportbundle | _vp_global_look | vorbis_book_init_encode | vorbis_packet_blocksize | floor1_encode | vorbis_synthesis_init | _vp_couple_quantize_normalize | _ve_envelope_mark | vorbis_book_decodev_set | _mapping_P | vorbis_info_init | mdct_clear | _ve_envelope_init | vorbis_synthesis_halfrate | vorbis_bitrate_init | vorbis_book_clear | _vorbis_window_get | vorbis_version_string | res0_free_look | vorbis_synthesis_pcmout | _vp_tonemask | vorbis_analysis_blockout | _float32_unpack | _vorbis_block_alloc | vorbis_book_decode | vorbis_comment_init | vorbis_book_codelen | mdct_init | vorbis_book_decodevv_add | residue0_exportbundle | _vp_noisemask | vorbis_staticbook_pack | vorbis_book_decodevs_add | _vi_psy_free | vorbis_dsp_clear | _vorbis_apply_window | vorbis_staticbook_destroy | _vp_global_free | _ve_envelope_clear | res2_class | res0_unpack | vorbis_comment_add | vorbis_bitrate_clear
+  ... (46 more in exports tsv)
+==== libvorbisfile.so.3.3.8 defined=36
+  ov_pcm_seek_page | ov_crosslap | ov_raw_seek | ov_read_filter | ov_time_tell | ov_pcm_seek | ov_read | ov_serialnumber | ov_pcm_seek_lap | ov_pcm_seek_page_lap | ov_test_callbacks | ov_pcm_total | ov_raw_seek_lap | ov_read_float | ov_halfrate | ov_open | ov_time_seek_page_lap | ov_raw_total | ov_test_open | ov_halfrate_p | ov_time_seek_lap | ov_bitrate_instant | ov_info | ov_time_seek | ov_seekable | ov_open_callbacks | ov_streams | ov_clear | ov_pcm_tell | ov_comment | ov_raw_tell | ov_bitrate | ov_time_total | ov_fopen | ov_time_seek_page | ov_test
+==== libvorbisenc.so.2.0.12 defined=6
+  vorbis_encode_setup_vbr | vorbis_encode_setup_managed | vorbis_encode_ctl | vorbis_encode_setup_init | vorbis_encode_init_vbr | vorbis_encode_init
+==== libmpg123.so.0.44.12 defined=115
+  mpg123_clip | mpg123_volume_change | mpg123_decode_frame | mpg123_meta_free | mpg123_feature | mpg123_open_handle_64 | mpg123_framebyframe_decode_64 | mpg123_plain_strerror | mpg123_decode | mpg123_open_fd | mpg123_chomp_string | mpg123_getstate | mpg123_set_filesize_64 | mpg123_reset_eq | mpg123_framebyframe_next | mpg123_format_all | mpg123_new_pars | mpg123_add_substring | mpg123_decoder | mpg123_framepos_64 | mpg123_timeframe | mpg123_set_string | mpg123_format | mpg123_errcode | mpg123_grow_string | mpg123_open_64 | mpg123_seek_64 | mpg123_open_handle | mpg123_index_64 | mpg123_info | mpg123_tell_stream | mpg123_open | mpg123_strerror | mpg123_free_string | mpg123_delete_pars | mpg123_length | mpg123_replace_reader_handle_64 | mpg123_feed | mpg123_getformat2 | mpg123_init | mpg123_format_support | mpg123_supported_decoders | mpg123_framebyframe_decode | mpg123_timeframe_64 | mpg123_fmt_all | mpg123_spf | mpg123_set_index_64 | mpg123_getparam | mpg123_tellframe | mpg123_open_feed | mpg123_tell_64 | mpg123_decoders | mpg123_set_index | mpg123_index | mpg123_tellframe_64 | mpg123_add_string | mpg123_id3 | mpg123_current_decoder | mpg123_seek_frame_64 | mpg123_getformat | mpg123_decode_frame_64 | mpg123_getvolume | mpg123_fmt | mpg123_safe_buffer | mpg123_tell | mpg123_parnew | mpg123_position | mpg123_delete | mpg123_volume | mpg123_tpf
+  ... (45 more in exports tsv)
+==== libmp3lame.so.0.0.0 defined=233
+  lame_get_in_samplerate | lame_bitrate_block_type_hist | lame_get_nogap_total | id3tag_set_fieldvalue | lame_get_RadioGain | lame_get_ATHtype | lame_get_ATHshort | lame_get_quant_comp | lame_set_error_protection | lame_bitrate_kbps | id3tag_set_album | hip_decode_headers | lame_get_ReplayGain_input | lame_set_errorf | lame_get_VBR_mean_bitrate_kbps | lame_set_exp_nspsytune | lame_get_force_short_blocks | lame_get_brate | lame_get_ReplayGain_decode | lame_set_debugf | lame_set_VBR_q | lame_get_free_format | lame_set_athaa_loudapprox | lame_set_decode_only | lame_set_emphasis | hip_decode | hip_decode1 | lame_get_id3v2_tag | lame_get_version | lame_get_write_id3tag_automatic | lame_set_strict_ISO | lame_get_ogg | lame_get_mode | lame_get_athaa_type | lame_stereo_mode_hist | lame_get_VBR_min_bitrate_kbps | hip_decode_init | lame_decode1_headers | id3tag_set_comment_ucs2 | lame_get_cwlimit | lame_set_ATHshort | id3tag_set_year | lame_print_internals | id3tag_space_v1 | lame_get_out_samplerate | id3tag_set_track | get_lame_version | lame_set_ReplayGain_decode | lame_get_quant_comp_short | lame_set_VBR_quality | lame_get_disable_reservoir | lame_set_ATHtype | id3tag_set_comment_latin1 | lame_get_id3v1_tag | lame_set_copyright | lame_set_scale | lame_get_padding_type | lame_get_PeakSample | id3tag_set_textinfo_utf16 | lame_get_noATH | lame_encode_buffer_long2 | lame_get_lowpassfreq | lame_set_findPeakSample | lame_get_athaa_sensitivity | lame_close | lame_get_lowpasswidth | lame_set_highpassfreq | lame_get_exp_nspsytune | lame_set_disable_reservoir | id3tag_set_artist
+  ... (163 more in exports tsv)
+==== libfaad.so.2.0.0 defined=13
+  NeAACDecClose | NeAACDecGetCurrentConfiguration | NeAACDecSetConfiguration | NeAACDecInit2 | NeAACDecDecode | NeAACDecAudioSpecificConfig | NeAACDecDecode2 | NeAACDecGetVersion | NeAACDecOpen | NeAACDecGetErrorMessage | NeAACDecInit | NeAACDecGetCapabilities | NeAACDecPostSeekReset
+==== libsbc.so.1.3.0 defined=18
+  sbc_reinit_msbc | sbc_init | sbc_get_codesize | sbc_init_a2dp | sbc_get_frame_duration | sbc_decode | sbc_get_frame_length | SBC_1.0 | sbc_parse | SBC_1.1 | sbc_reinit_a2dp | SBC_1.2 | SBC_1.3 | sbc_init_msbc | sbc_reinit | sbc_finish | sbc_encode | sbc_get_implementation_info
+==== libout123.so.0.2.2 defined=30
+  out123_close | out123_drain | out123_stop | out123_plain_strerror | out123_enc_name | out123_param | out123_errcode | out123_play | out123_enc_list | out123_strerror | out123_getparam | out123_encodings | out123_getformat | out123_del | out123_set_buffer | out123_open | out123_buffered | out123_start | out123_continue | out123_enc_longname | out123_param_from | out123_new | out123_enc_byname | out123_pause | out123_formats | out123_drop | out123_drivers | out123_ndrain | out123_encsize | out123_driver_info
+==== libasound.so.2.0.0 defined=1952
+  other                513
+  snd_pcm              405
+  snd_seq              261
+  snd_ctl              197
+  snd_mixer            123
+  __snd                120
+  snd_timer            89
+  snd_config           74
+  snd_rawmidi          54
+  snd_hwdep            47
+  snd_use_case         12
+  snd_async            11
+  snd_output           10
+  snd_pcm_ioplug       10
+  snd_pcm_extplug      8
+  snd_input            8
+  snd_dl               4
+  snd_lib              3
+  snd_device_name      3
+  HAS snd_pcm_open
+  HAS snd_pcm_writei
+  HAS snd_pcm_readi
+  HAS snd_pcm_hw_params
+  HAS snd_pcm_sw_params
+  HAS snd_pcm_set_params
+  HAS snd_pcm_get_params
+  HAS snd_pcm_start
+  HAS snd_pcm_drain
+  HAS snd_pcm_drop
+  HAS snd_pcm_prepare
+  HAS snd_pcm_close
+  HAS snd_pcm_recover
+  HAS snd_pcm_wait
+  HAS snd_pcm_poll_descriptors
+  HAS snd_ctl_open
+  HAS snd_ctl_elem_read
+  HAS snd_ctl_elem_write
+  HAS snd_ctl_elem_info
+  HAS snd_ctl_elem_list
+  HAS snd_config_search
+  HAS snd_config_update
+  HAS snd_config_update_free_global
+  HAS snd_device_name_hint
+==== librockaa.so defined=149
+  cJSON_CreateRaw | pcm_avail_update | pcm_get_format | cJSON_PrintPreallocated | pcm_frames_to_bytes | pcm_get_buffer_size | pcm_get_poll_fd | pcm_get_config | snd_utils_get_str | pcm_get_htimestamp | cJSON_AddItemToArray | cJSON_CreateObject | cJSON_CreateBool | cJSON_SetValuestring | cJSON_Print | cJSON_InsertItemInArray | cJSON_malloc | cJSON_PrintUnformatted | cJSON_IsTrue | cJSON_CreateNull | cJSON_IsRaw | cJSON_GetObjectItemCaseSensitive | pcm_get_rate | cJSON_GetObjectItem | pcm_get_subdevice | pcm_params_get | cJSON_GetErrorPtr | pcm_params_get_mask | createSkvConfigs | snd_utils_open_pcm | pcm_params_format_test | cJSON_DetachItemFromObject | pcm_set_config | cJSON_DeleteItemFromObject | cJSON_CreateDoubleArray | cJSON_CreateIntArray | dumpSkvAecConfig | pcm_get_file_descriptor | pcm_start | cJSON_CreateObjectReference | cJSON_IsInvalid | cJSON_ParseWithLength | cJSON_DetachItemViaPointer | cJSON_AddNullToObject | cJSON_CreateArray | pcm_mmap_avail | rockaa_capt_effect_results | cJSON_CreateFloatArray | cJSON_SetNumberHelper | pcm_writei | rockaa_capt_effect_create | pcm_wait | pcm_get_error | cJSON_AddArrayToObject | pcm_open | rockaa_capt_effect_process | pcm_ioctl | cJSON_CreateTrue | cJSON_CreateFalse | cJSON_IsNumber | cJSON_InitHooks | snd_utils_get_node_type | cJSON_PrintBuffered | pcm_link | cJSON_GetNumberValue | cJSON_CreateString | cJSON_DeleteItemFromArray | pcm_mmap_get_hw_ptr | snd_utils_get_int | cJSON_AddNumberToObject | pcm_mmap_begin | cJSON_Duplicate | pcm_stop | pcm_mmap_read | cJSON_Parse | cJSON_AddTrueToObject | cJSON_AddStringToObject | rockaa_symbols_load | pcm_format_to_bits | pcm_bytes_to_frames | cJSON_ParseWithLengthOpts | cJSON_GetStringValue | snd_utils_close_dev_node | parseSkvConfigs | cJSON_IsObject | cJSON_CreateStringReference | pcm_mmap_write | cJSON_IsArray | cJSON_AddBoolToObject | dumpSkvBeamFormConfig | cJSON_ReplaceItemInArray | rockaa_play_effect_process | cJSON_ReplaceItemViaPointer | cJSON_IsFalse | rockaa_symbols_close | rockaa_capt_effect_destroy | pcm_params_get_min | pcm_state | cJSON_ReplaceItemInObjectCaseSensitive | cJSON_AddRawToObject | cJSON_Compare | pcm_prepare | cJSON_free | snd_utils_open_mixer | pcm_open_by_name | cJSON_AddItemToObjectCS | pcm_params_get_max | pcm_params_to_string | destroySkvConfig | rockaa_common_handle_wav | cJSON_AddItemToObject | cJSON_Minify | rockaa_play_effect_get_para | cJSON_Delete | cJSON_Version | cJSON_ParseWithOpts | cJSON_AddItemReferenceToArray | cJSON_GetArrayItem | cJSON_DeleteItemFromObjectCaseSensitive | cJSON_ReplaceItemInObject
+==== libydhal_devices.so defined=165
+  delay_task_deinit | yd_hal_rtc_request_sleep | gsensor_get_angle | yd_hal_save_license | _console_run | ccamera_set_scene_paper_mode | get_network_type | cvitek_hpfilter_create | ubus_sender_method | yd_hal_rtc_set_start_sleep | lte_action_str | yd_hal_gsensor_module_new | yd_hal_rtc_get_uboot_support | get_airplane | lte_get_sleep_mode | lte_get_revision_info | yd_hal_pedestal_module_new | delay_task_init | yd_hal_quectel_handler_destory | yd_hal_tap | yd_get_passphrase_by_ssid | _trans_hex_ssid | ccamera_get_jpeg_image | yd_hal_audio_module_new | b64_decode_ex | send_msg | yd_hal_key_module_destory | rga_imconvert_nv12_to_rgb | set_volume | cvitek_hpfilter_get_freq | transform_coordinates | hangup | sku_region | yd_hal_verify_license | yd_hal_battery_module_destory | yd_hal_screen_module_new | yd_lte_handler_destory | imrotate_nv12 | lte_get_csq_info | ccamera_set_manual_focus_mode | gsensor_report_enable | get_oper_name | yd_hal_bt_handler_new | rga_imrotate_rgb | s_kAACVersionNumber | lte_set_lte_open | yd_hal_store_module_destory | yd_hal_get_battery_info | b64_encode | gsensor_wakeup_state | amixer_find_numid_by_name_needle | yd_lte_handler_new | yd_hal_rtc_module_new | yd_hal_quectel_handler_new | yd_hal_activator_module_destory | hangup_second_call | call | vts | convert_nv12_to_rgb | sku_ip | answer | b64_decode | enter_sim_puk | enter_sim_pin | delay_task_start | yd_hal_motor_module_new | yd_hal_camera_module_new | ccamera_set_auto_focus_mode | lte_get_imei_info | lte_set_sleep_mode | yd_hal_rtc_clear_wakealarm | gsensor_report_angle | imresize_nv12 | cleanup_dynamic_library | ctrl_msg_sender_init | set_data_flow | answer_first_call | cvitek_hpfilter_set_params | hal_lte_sender | yd_hal_gsensor_module_destroy | gsensor_report_state | yd_hal_motor_module_destory | get_company_id | ctrl_msg_send | amixer_cset | get_device_id | lte_entry_airplane_mode | ctrl_msg_sender_destroy | yd_hal_screen_module_destory | gsensor_get_data | yd_hal_audio_module_destory | get_cnum_id | yd_hal_store_module_new | ccamera_set_preview_format | lte_get_iccid_info | lte_get_airplane_mode | hangup_first_call | _add_partition | deinit_awinic_dlsym | ccamera_get_preview_image_size | delay_task_set_pri | ubus_sender_method3 | yd_hal_rtc_request_wakeup | lte_exit_airplane_mode | get_signal_strength | yd_hal_led_module_destory | imrotate_rgb | sku_hwcfg | yd_hal_ccamera_destroy | set_calling_wait_open | gsensor_get_orient | ccamera_get_picture_image_size | init_awinic_dlsym | yd_hal_ccamera_module_new | yd_hal_battery_module_new | sku_serial | yd_hal_rtc_get_wakealarm | s_kAACVersionString | ccamera_set_picture_format | set_volume_lock
+==== oem_libyddal_common_soundplayer.so defined=114
+  _ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EED2Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterface9playMediaENSt7__cxx1112basic_stringIcSt11char_tr | _ZN13YDALCOMMONAPI21YSoundPlayerInterface22onHeadSetStatusChangedEiNSt7__cxx1112basic_stri | _ZN13YDALCOMMONAPI21YSoundPlayerInterface23playAudioDataFromMemoryENSt7__cxx1112basic_stri | _ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED1Ev | _ZTSSt17_Weak_result_typeIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_ | _ZN13YDALCOMMONAPI21YSoundPlayerInterface11getDurationEv | _ZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj0 | _ZNK9rapidjson8internal5DiyFpmlERKS1_ | _ZN13YDALCOMMONAPI21YSoundPlayerInterface26onSoundPlayerStatusChangedERKNSt7__cxx1112basic | _ZN9rapidjson19MemoryPoolAllocatorINS_12CrtAllocatorEE6MallocEm | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE11ShrinkToFitEv | _ZNK9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE9GetStringEv | _ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE3PutEc | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandIcEEvm | _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseArrayILj0ENS_19Gener | _ZZN9rapidjson8internal21GetCachedPowerByIndexEmE15kCachedPowers_E | _ZN13YDALCOMMONAPI21YSoundPlayerInterface13playStreamTtsERKNSt7__cxx1112basic_stringIcSt11 | _ZN13YDALCOMMONAPI21YSoundPlayerInterface8playFileENSt7__cxx1112basic_stringIcSt11char_tra | _ZZN9rapidjson8internal21GetCachedPowerByIndexEmE15kCachedPowers_F | _ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4 | _ZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj0 | _ZN13YDALCOMMONAPI21YSoundPlayerInterface21switchTtsAutoPronTypeERKi | _ZN13YDALCOMMONAPI12WriteShmTaskC2ERKNS0_7MsgTypeEPKcmPci | _ZN9rapidjson8internal13WriteExponentEiPc | _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceD1Ev | _ZNSt14_Function_baseD1Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterface12setPlaySpeedENSt7__cxx1112basic_stringIcSt11cha | _ZNSt7__cxx119to_stringEi | _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIF | _ZTISt17_Weak_result_typeIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_ | _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseObjectILj0ENS_19Gene | _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterface8writeMsgEPcmS1_ | _ZNSt5mutex4lockEv | _ZN9rapidjson8internal15StreamLocalCopyINS_19GenericStringStreamINS_4UTF8IcEEEELi1EED2Ev | _ZNSt7__cxx119to_stringEm | _ZZNSt8__detail18__to_chars_10_implImEEvPcjT_E8__digits | _ZZN9rapidjson8internal5Pow10EiE1e | _ZN13YDALCOMMONAPI12WriteShmTask3runEv | _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseStringILj0ENS_19Gene | _ZZN9rapidjson8internal8DigitGenERKNS0_5DiyFpES3_mPcPiS5_E6kPow10 | _ZZN9rapidjson8internal12GetDigitsLutEvE10cDigitsLut | _ZN13YDALCOMMONAPI12WriteShmTaskC1ERKNS0_7MsgTypeEPKcmPci | _ZZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj | _ZNK9rapidjson12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEE6Ac | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandINS_12GenericValueINS_4UTF8IcEENS_1 | _ZN11YDALBASEAPI8observer7Dispose7disposeEv | _ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE4PushEm | _ZTSN13YDALCOMMONAPI12WriteShmTaskE | _ZNSt14_Function_baseD2Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceD2Ev | _ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4 | _ZN13YDALCOMMONAPI12WriteShmTaskD0Ev | _ZTISt5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11 | _ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4 | _ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EED1Ev | _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED2Ev | _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIF | _ZNK11YDALBASEAPI8observer6detail10Disposable5addToINS0_7DisposeEEEvRT_ | _ZZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE19ParseStringToStreamILj0E | _ZNSt8_Rb_treeIjSt4pairIKjS0_ISt8functionIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcES | _ZN9rapidjson8internal8FastPathEdi | _ZNSt10lock_guardISt5mutexED1Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterface15setPlayTTSParamENSt7__cxx1112basic_stringIcSt11 | _ZN13YDALCOMMONAPI21YSoundPlayerInterface16onNetWorkChangedEv | _ZN13YDALCOMMONAPI21YSoundPlayerInterface15initShareMemSemEv | _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits | _ZN13YDALCOMMONAPI21YSoundPlayerInterface41registerSoundPlayerStatusReceivedCallbackESt8fu | _ZTSSt24_Weak_result_type_memfunIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx111 | _ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4 | _ZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj0 | _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseValueILj0ENS_19Gener | _ZN13YDALCOMMONAPI21YSoundPlayerInterface9quickStopEv | _ZZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj | _ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_ | _ZN13YDALCOMMONAPI21YSoundPlayerInterface8InstanceEv | _ZN13YDALCOMMONAPI12WriteShmTaskD1Ev | _ZN9rapidjson8internal6u32toaEjPc | _ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4 | _ZNSt12__weak_countILN9__gnu_cxx12_Lock_policyE2EED2Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterface8toStringB5cxx11ERKN9rapidjson15GenericDocumentIN | _ZN13YDALCOMMONAPI21YSoundPlayerInterface15playOnlineAudioENSt7__cxx1112basic_stringIcSt11 | _ZTSSt5_BindIFMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx1112basic_stringIcSt11 | _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE23_M_add_ref_lock_nothrowEv | _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceC1Ev | _ZN9rapidjson15GenericDocumentINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEES4 | _ZN13YDALCOMMONAPI21YSoundPlayerInterface4stopEv | _ZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj0 | _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE15_M_weak_add_refEv | _ZNSt10lock_guardISt5mutexED2Ev | _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE9ParseHex4INS_19GenericStri | _ZN9rapidjson6WriterINS_19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEEES3_S3_S4_Lj0 | _ZN9rapidjson8internal8PrettifyEPciii | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ResizeEm | _ZN9__gnu_cxx12__to_xstringINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEcEET_PFiPT | _ZTISt24_Weak_result_type_memfunIMN13YDALCOMMONAPI21YSoundPlayerInterfaceEFvRKNSt7__cxx111 | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE7DestroyEv | _ZNSt17_Function_handlerIFvNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt5_BindIF | _ZN13YDALCOMMONAPI21YSoundPlayerInterface7playTtsENSt7__cxx1112basic_stringIcSt11char_trai | _ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EED1Ev | _ZTVN13YDALCOMMONAPI12WriteShmTaskE | _ZN9rapidjson8internal10GrisuRoundEPcimmmm | _ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE7ReserveEm | _ZN9rapidjson8internal6u64toaEmPc | _ZN9rapidjson8internal6Grisu2EdPcPiS2_ | _ZN13YDALCOMMONAPI12WriteShmTaskD2Ev | _ZN13YDALCOMMONAPI21YSoundPlayerInterfaceC2Ev | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ExpandINS_6WriterINS_19GenericStringBuffe | _ZN9rapidjson4UTF8IcE6EncodeINS_13GenericReaderIS1_S1_NS_12CrtAllocatorEE11StackStreamIcEE | _ZTIN13YDALCOMMONAPI12WriteShmTaskE | _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIF | _ZNSt6vectorIN11YDALBASEAPI8observer6detail10DisposableESaIS3_EE17_M_realloc_insertIJS3_EE | _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE11ParseNumberILj0ENS_19Gene
+==== oem_libyddal_common_soundrecord.so defined=222
+  _ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateD1Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface28fetchSpeechShortServiceStateEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate18sendSpeechTextDataERKNSt7__cxx1 | _ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED2Ev | _ZNSt15__exception_ptr12__dest_thunkISt12future_errorEEvPv | _ZNSt13__future_base13_State_baseV29_M_do_setEPSt8functionIFSt10unique_ptrINS_12_Result_ba | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate15startPoemReciteERKNSt7__cxx1112 | _ZNSt10unique_ptrINSt13__future_base7_ResultIbEENS0_12_Result_base8_DeleterEED2Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface22startPoemReciteServiceEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17setUseYDOnlineASRENSt7__cxx1112 | _ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EED1Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface37registerBinaryMessageReceivedCallbackESt8functi | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate14startRemoteWkpEv | _ZTISt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerI | _ZN13YDALCOMMONAPI21YSoundRecordInterface16startCaptServiceEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate10stopFollowENSt7__cxx1112basic_s | _ZN13YDALCOMMONAPI21YSoundRecordInterfaceD1Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface9setAccentERKNSt7__cxx1112basic_stringIcSt11char_ | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerIS | _ZNSt14_Function_baseD2Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface19startSpeechAsrTransENSt7__cxx1112basic_stringIc | _ZN13YDALCOMMONAPI21YSoundRecordInterface18sendSpeechTextDataERKNSt7__cxx1112basic_stringI | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateC2Ev | _ZZNSt9once_flag18_Prepare_executionC4IZSt9call_onceIMNSt13__future_base13_State_baseV2EFv | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerIS | _ZN13YDALCOMMONAPI21YSoundRecordInterface8InstanceEv | _ZTVNSt13__future_base7_ResultIbEE | _ZTINSt13__future_base7_ResultIbEE | _ZN13YDALCOMMONAPI21YSoundRecordInterface23fetchSpeechServiceStateEv | _ZZN9rapidjson8internal12GetDigitsLutEvE10cDigitsLut | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17resetSelfWkpCountEv | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5 | _ZN13YDALCOMMONAPI21YSoundRecordInterface25stopSpeechAsrTransServiceEv | _ZNKSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Int | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate9setAccentERKNSt7__cxx1112basic_s | _ZNSt12__shared_ptrINSt13__future_base13_State_baseV2ELN9__gnu_cxx12_Lock_policyE2EE5reset | _ZN13YDALCOMMONAPI21YSoundRecordInterface15startPoemReciteERKNSt7__cxx1112basic_stringIcSt | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerIS | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate22startPoemReciteServiceEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate19startSpeechAsrTransENSt7__cxx11 | _ZN9rapidjson19GenericStringBufferINS_4UTF8IcEENS_12CrtAllocatorEE3PutEc | _ZSt5asyncIMN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateEFbvEJPS2_EESt6futureIN | _ZN13YDALCOMMONAPI21YSoundRecordInterface18startSpeechServiceEv | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5 | _ZN13YDALCOMMONAPI21YSoundRecordInterface21fetchCaptServiceStateEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate11startRecordEv | _ZN13YDALCOMMONAPI21YSoundRecordInterfaceC2Ev | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate25stopSpeechAsrTransServiceEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate21stopPoemReciteServiceEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface17resetSelfWkpCountEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate10stopSpeechENSt7__cxx1112basic_s | _ZN13YDALCOMMONAPI21YSoundRecordInterface14setSpeechParamENSt7__cxx1112basic_stringIcSt11c | _ZN13YDALCOMMONAPI21YSoundRecordInterface12badwordsSentEf | _ZNSt10unique_ptrINSt13__future_base12_Result_baseENS1_8_DeleterEED2Ev | _ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implI | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE7DestroyEv | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate25startSpeechXunfeiAsrTransENSt7_ | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate23startSpeechShortServiceEv | _ZTVSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerI | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17stopSpeechServiceEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface22startSpeechLongServiceEv | _ZN9rapidjson8internal5StackINS_12CrtAllocatorEE6ResizeEm | _ZNKSt9type_infoeqERKS_ | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate22setSpeechAsrTransParamENSt7__cx | _ZNSt13__future_base7_ResultIbED0Ev | _ZTSNSt13__future_base13_State_baseV2E | _ZN13YDALCOMMONAPI21YSoundRecordInterface26startSpeechAsrTransServiceEv | _ZTSNSt13__future_base21_Async_state_commonV2E | _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8In | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5 | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate13stopRemoteWkpEv | _ZNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Inte | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate19speechResultMonitorEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface11startFollowERKNSt7__cxx1112basic_stringIcSt11ch | _ZTSSt19_Sp_make_shared_tag | _ZNSt10unique_ptrINSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEESt8functionIF | _ZNSt13__future_base7_ResultIbED2Ev | _ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJMNSt13__future_base17_Async_state_implINS | _ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface17stopSpeechServiceEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface21stopPoemReciteServiceEv | _ZTSSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt | _ZNSt13__future_base13_State_baseV2D0Ev | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerIS | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base17_Async_state_implINSt6thread8_InvokerIS | _ZNKSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_Delet | _ZNSt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5 | _ZNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8Inte | _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8In | _ZNSt13__future_base21_Async_state_commonV2D1Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface9wordScoreERKNSt7__cxx1112basic_stringIcSt11char_ | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate18startSpeechServiceEv | _ZNSt13__future_base13_State_baseV2D2Ev | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate13setSpeechInfoERKNSt7__cxx1112ba | _ZNKSt6atomicIbEcvbEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface22setSpeechAsrTransParamENSt7__cxx1112basic_strin | _ZN13YDALCOMMONAPI21YSoundRecordInterface28setPoemReciteAppKeyAndSecretERKNSt7__cxx1112bas | _ZTINSt13__future_base12_Task_setterISt10unique_ptrINS_7_ResultIbEENS_12_Result_base8_Dele | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate21stopSpeechLongServiceEv | _ZTVNSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8In | _ZNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8In | _ZTSNSt13__future_base17_Async_state_implINSt6thread8_InvokerISt5tupleIJMN13YDALCOMMONAPI8 | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate14stopPoemReciteENSt7__cxx1112bas | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate14setSpeechParamENSt7__cxx1112bas | _ZNSt15__exception_ptr13exception_ptrD2Ev | _ZNSt17_Function_handlerIFSt10unique_ptrINSt13__future_base12_Result_baseENS2_8_DeleterEEv | _ZNSt8functionIFvPcmPvEEC2ERKS3_ | _ZNSt10unique_ptrINSt6thread6_StateESt14default_deleteIS1_EED1Ev | _ZN13YDALCOMMONAPI21YSoundRecordInterface13stopRemoteWkpEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface27fetchSpeechLongServiceStateEv | _ZN13YDALCOMMONAPI21YSoundRecordInterface17breakStreamResultENSt7__cxx1112basic_stringIcSt | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate21fetchCaptServiceStateEv | _ZTSSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivate17setThresholdScoreERKNSt7__cxx11 | _ZNSt13__future_base13_State_baseV217_M_complete_asyncEv | _ZNSt8functionIFvPcmPvEEC1ERKS3_ | _ZTISt23_Sp_counted_ptr_inplaceINSt13__future_base15_Deferred_stateINSt6thread8_InvokerISt | _ZNSt10unique_ptrINSt13__future_base7_ResultIbEENS0_12_Result_base8_DeleterEED1Ev | _ZN13YDALCOMMONAPI8Internal28YSoundRecordInterfacePrivateD2Ev

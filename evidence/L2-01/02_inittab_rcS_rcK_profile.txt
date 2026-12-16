@@ -1,0 +1,222 @@
+===== /etc/inittab (sha256=9b22c6927551b2084be1447287f8e2f8bfcaa107cb7078edb16fe50996138ee1 bytes=1056) =====
+# /etc/inittab
+#
+# Copyright (C) 2001 Erik Andersen <andersen@codepoet.org>
+#
+# Note: BusyBox init doesn't support runlevels.  The runlevels field is
+# completely ignored by BusyBox init. If you want runlevels, use
+# sysvinit.
+#
+# Format for each entry: <id>:<runlevels>:<action>:<process>
+#
+# id        == tty to run on, or empty for /dev/console
+# runlevels == ignored
+# action    == one of sysinit, respawn, askfirst, wait, and once
+# process   == program to run
+
+# Startup the system
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts
+::sysinit:/bin/mkdir -p /dev/shm
+::sysinit:/bin/mount -a 2>/dev/null
+::sysinit:/bin/hostname -F /etc/hostname
+# now run any rc scripts
+::respawn:-/bin/login
+::sysinit:/etc/init.d/rcS
+#::respawn:/usr/bin/guardian
+
+# Put a getty on the serial port
+#ttyFIQ0::respawn:/sbin/getty -L  ttyFIQ0 0 vt100 # GENERIC_SERIAL
+
+# Stuff to do for the 3-finger salute
+#::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/etc/init.d/rcK
+::shutdown:/sbin/swapoff -a
+::shutdown:/bin/umount -a -r
+
+===== /etc/init.d/rcS (sha256=75103f450cea8003a88a3ccbdba4d40d67e0243bb10525d14fd9145b80eaadff bytes=428) =====
+#!/bin/sh
+
+
+# Start all init scripts in /etc/init.d
+# executing them in numerical order.
+#
+source /etc/profile
+
+for i in /etc/init.d/S??* ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set start
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i start
+	    ;;
+    esac
+done
+
+===== /etc/init.d/rcK (sha256=29f26aa195e47ceaf9b505961f47227675127ce9837ff1b0139a5b49ba43e266 bytes=423) =====
+#!/bin/sh
+
+
+# Stop all init scripts in /etc/init.d
+# executing them in reversed numerical order.
+#
+for i in $(ls -r /etc/init.d/S??*) ;do
+
+     # Ignore dangling symlinks (if any).
+     [ ! -f "$i" ] && continue
+
+     case "$i" in
+	*.sh)
+	    # Source shell script for speed.
+	    (
+		trap - INT QUIT TSTP
+		set stop
+		. $i
+	    )
+	    ;;
+	*)
+	    # No sh extension, so fork subprocess.
+	    $i stop
+	    ;;
+    esac
+done
+
+===== /etc/profile (sha256=a02b6ead1be1ee4ccc17ad71774bf18c146c2316abefea0f7a41ffc9d6f5c3fe bytes=469) =====
+export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+export COLUMNS=512
+alias ydps='ps -o pid -o ppid -o nice -o vsz -o args'
+
+if [ "$PS1" ]; then
+        if [ "`id -u`" -eq 0 ]; then
+                export PS1='[\u@\h:\w]# '
+        else
+                export PS1='[\u@\h:\w]$ '
+        fi
+fi
+
+export EDITOR='/bin/vi'
+
+# Source configuration files from /etc/profile.d
+for i in /etc/profile.d/*.sh ; do
+        if [ -r "$i" ]; then
+                . $i
+        fi
+done
+unset i
+
+===== /etc/profile.d/adbd_shell.sh (sha256=3ed19efdcd10f59b7bf534c0236ef2efde5d60a49707873b587c5b7b3814d979 bytes=44) =====
+[ -x /bin/sh ] && export ADBD_SHELL=/bin/sh
+
+===== /etc/profile.d/adbd_tcp_port.sh (sha256=eb7ef958392b1bb9ce8b5ce37d70d3259e140fbe820cfb2a0e25f9dff5094170 bytes=25) =====
+export ADB_TCP_PORT=5555
+
+===== /etc/profile.d/bootenv.sh (sha256=d5ee821d4e460eb4e85db6eed03598bd670721938abc9f1c000c5920b72b78ba bytes=268) =====
+#!/bin/sh
+STR=$(cat /proc/cmdline)
+
+export SN=$(expr "$STR" : ".*serialno=\(\S*\)")
+export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")
+
+board=`get_pcba_version`
+export ALSA_LIB_ADD_GAIN=1
+if [ "${board}" == "RK3562_Orange_V0" ];then
+    export ALSA_LIB_IS_DMIC=1
+fi
+
+===== /etc/profile.d/gst.sh (sha256=95aa29cc6c6cca7ecb5a37dbf2416f3c6c9f3748f2e34204f11e92fe6d8b7794 bytes=2542) =====
+export GST_DEBUG_NO_COLOR=1
+export GST_INSPECT_NO_COLORS=1
+
+# Skip vstride aligning, which is not required when using RKVENC.
+# export GST_MPP_ENC_UNALIGNED_VSTRIDE=1
+
+# Convert to NV12(using RGA) when output format is NV12_10.
+# export GST_MPP_DEC_DISABLE_NV12_10=1
+
+# Convert to NV12(using RGA) when output format is not NV12.
+# export GST_MPP_VIDEODEC_DEFAULT_FORMAT=NV12
+
+# Try to use ARM AFBC to get better performance, but not work for all sinks.
+# export GST_MPP_VIDEODEC_DEFAULT_ARM_AFBC=1
+
+# Use below env variables to configure kmssink plane ZPOS.
+# export KMSSINK_PLANE_ZPOS=0
+# export KMSSINK_PLANE_ON_TOP=1
+# export KMSSINK_PLANE_ON_BOTTOM=1
+
+# There's an extra vsync waiting in kmssink, which is only needed for BSP 4.4
+# kernel(due to ecac2033831e FROMLIST: drm: skip wait on vblank for set plane).
+# Skip it would bring better performance with frame dropping.
+# export KMSSINK_DISABLE_VSYNC=1
+
+# The waylandsink is async by default, which allows frame dropping.
+# export WAYLANDSINK_SYNC_FRAME=1
+
+# Put video surface above UI window in waylandsink.
+# export WAYLANDSINK_PLACE_ABOVE=1
+
+# Preferred formats for V4L2
+export GST_V4L2_PREFERRED_FOURCC=NV12:YU12:NV16:YUY2
+
+# Preferred formats for videoconvert
+export GST_VIDEO_CONVERT_PREFERRED_FORMAT=NV12:NV16:I420:YUY2
+
+# Using libv4l2 for V4L2
+export GST_V4L2_USE_LIBV4L2=1
+
+# Default device for v4l2src
+export GST_V4L2SRC_DEFAULT_DEVICE=/dev/video-camera0
+
+# Available RK devices for v4l2src
+export GST_V4L2SRC_RK_DEVICES=_mainpath:_selfpath:_bypass:_scale
+
+# Max resolution for v4l2src
+export GST_V4L2SRC_MAX_RESOLUTION=3840x2160
+
+# Min buffers for V4L2 plugins
+# export GST_V4L2_MIN_BUFS=64
+
+# Preferred sinks for playbin3(autoaudiosink/autovideosink) and playbin.
+export AUTOAUDIOSINK_PREFERRED=pulsesink
+# export AUTOVIDEOSINK_PREFERRED=waylandsink
+export PLAYBIN2_PREFERRED_AUDIOSINK=pulsesink
+# export PLAYBIN2_PREFERRED_VIDEOSINK=waylandsink
+
+# Try RGA 2D accel in videoconvert, videoscale and videoflip.
+# NOTE: Might not success, and might behave different from the official plugin.
+export GST_VIDEO_CONVERT_USE_RGA=1
+export GST_VIDEO_FLIP_USE_RGA=1
+
+# Default rotation for camerabin2:
+# clockwise(90)|rotate-180|counterclockwise(270)|horizontal-flip|vertical-flip
+# export CAMERA_FLIP=clockwise
+if [ $CAMERA_FLIP ]; then
+	CAMERA_FILTER="videoflip method=$CAMERA_FLIP"
+	export CAMERABIN2_PREVIEW_FILTER=$CAMERA_FILTER
+	export CAMERABIN2_IMAGE_FILTER=$CAMERA_FILTER
+	export CAMERABIN2_VIDEO_FILTER=$CAMERA_FILTER
+	export CAMERABIN2_VIEWFINDER_FILTER=$CAMERA_FILTER
+fi
+
+===== /etc/profile.d/lang.sh (sha256=0478484034040b5122639b5ead20f6641dac323faf4a8115b0a0405a36bd532b bytes=23) =====
+export LANG=en_US.utf8
+
+===== /etc/profile.d/umask.sh (sha256=9b7dae25ad0e172974b7d845a5d3d76e2f62a06b6556fd9c523031419c78d16a bytes=10) =====
+umask 022
+
+===== /etc/profile.d/xdg.sh (sha256=4bdad9c81fdfa8da3e3dd69c55bd80210a0c25da789c1d6decb9eae8befa1436 bytes=52) =====
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/var/run}
+

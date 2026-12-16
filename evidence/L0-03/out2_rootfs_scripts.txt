@@ -1,0 +1,317 @@
+=== files
+-- usr/bin/hal-screen
+-rwxr-xr-x 1 root root 14480 Apr 22  2026 rootfs_x/usr/bin/hal-screen
+-- usr/bin/screen_switch_drmmode
+-rwxr-xr-x 1 root root 1000 Apr 22  2026 rootfs_x/usr/bin/screen_switch_drmmode
+-- usr/bin/screen_switch_nodrm
+-rwxr-xr-x 1 root root 9264 Apr 22  2026 rootfs_x/usr/bin/screen_switch_nodrm
+-- usr/bin/screen_onoff
+-rwxr-xr-x 1 root root 1657 Apr 22  2026 rootfs_x/usr/bin/screen_onoff
+-- usr/bin/len_onoff.sh
+-rwxr-xr-x 1 root root 4165 Apr 22  2026 rootfs_x/usr/bin/len_onoff.sh
+-- usr/bin/runLcdEsd
+-rwxr-xr-x 1 root root 46 Apr 22  2026 rootfs_x/usr/bin/runLcdEsd
+-- usr/bin/single_drm
+-rwxr-xr-x 1 root root 10016 Apr 22  2026 rootfs_x/usr/bin/single_drm
+-- usr/bin/drmdevice
+-rwxr-xr-x 1 root root 10016 Apr 22  2026 rootfs_x/usr/bin/drmdevice
+-- usr/bin/input-event-handle
+-rwxr-xr-x 1 root root 3675 Apr 22  2026 rootfs_x/usr/bin/input-event-handle
+-- system/lib/modules/hynitron_touch.ko
+-rw-r--r-- 1 root root 288728 Apr 22  2026 rootfs_x/system/lib/modules/hynitron_touch.ko
+-- etc/input-event-daemon_Orange.conf
+-rw-r--r-- 1 root root 761 Apr 22  2026 rootfs_x/etc/input-event-daemon_Orange.conf
+-- usr/lib/udev/rules.d/60-drm.rules
+-rw-r--r-- 1 root root 413 Apr 22  2026 rootfs_x/usr/lib/udev/rules.d/60-drm.rules
+=== Orange conf
+#
+# /etc/input-event-daemon.conf
+#
+
+[Global]
+listen = /dev/input/by-path/led_control
+listen = /dev/input/by-path/hyn_ts
+listen = /dev/input/by-path/adc-keys
+listen = /dev/input/by-path/fake-keys
+exlisten = /tmp/.screen_state
+inputlisten = /dev/input/by-path/lcd_gamma
+
+[Keys]
+#POWER        =  screen_onoff switch
+#POWER         = screen_onoff switch
+#POWER        = screen_onoff switch
+#MUTE         = amixer -q set Master mute
+#FN+VOLUMEUP  = factory_reset_cfg
+#CTRL+ALT+ESC = beep
+
+[Switches]
+RADIO:0 = ifconfig wlan0 down
+
+[Idle]
+30s = hal-screen down
+60s = len_onoff.sh off; hal-screen off; freq_adj low
+600s = system_sleep_wakeup
+reset = hal-screen reset; system_post_wakeup
+
+[Extend]
+gsensor = /usr/bin/runGsorChger
+
+[InputSh]
+lcdesd = /usr/bin/runLcdEsd
+=== screen_onoff
+#!/bin/sh
+
+do_screen_on()
+{
+	#echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+	#echo 332000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+	screen_switch on
+	send_event screen_off release
+}
+
+do_screen_off()
+{
+	screen_switch off
+	send_event screen_off press
+	#echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+	#echo 194000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+}
+
+do_brightness_down()
+{
+	if [ ! -f /tmp/screen_status ] && [ ! -f /tmp/audio_key_active ]; then 
+		echo `cat /sys/class/backlight/backlight/brightness` >/tmp/brightness
+		echo 5 > /sys/class/backlight/backlight/brightness
+	fi
+	logger -t [DictPenAction] -p local1.notice "Reduce screen brightness"
+}
+if [ "switch" == "$1" ] ;then
+	if [ ! -f /tmp/screen_status ];then #screen is on
+		echo switch_off > /tmp/screen_status
+		do_screen_off
+	else	#screen is off
+		if [ -f /tmp/brightness ]; then
+			echo `cat /tmp/brightness` > /sys/class/backlight/backlight/brightness
+		fi
+		do_screen_on
+		rm /tmp/screen_status -f
+	fi
+fi
+if [ "off" == "$1" ] ;then
+	if [ ! -f /tmp/screen_status ] && [ ! -f /tmp/audio_key_active ] ;then
+		echo off > /tmp/screen_status 
+		do_screen_off
+	fi
+fi
+
+if [ "on" == "$1" ] ;then
+	if [ -f /tmp/brightness ]; then
+		echo `cat /tmp/brightness` > /sys/class/backlight/backlight/brightness
+	fi
+	if [ -f /tmp/screen_status ] ;then
+		#change flag
+		if [ "switch_off" == "`cat /tmp/screen_status`" ]; then
+			echo off > /tmp/screen_status
+		fi
+		if [ "off" == `cat /tmp/screen_status` ]; then
+			do_screen_on
+			rm /tmp/screen_status -f
+		fi
+	fi
+fi
+
+if [ "backlight_down" == "$1" ] ; then
+	do_brightness_down
+fi
+=== runLcdEsd
+#!/bin/sh
+hal-screen off
+sleep 1
+hal-screen on=== len_onoff.sh
+#!/bin/sh
+
+if [ $# != 1 ] && [ $# != 2 ]; then
+    echo "use: $0 on/off [IR]"
+    exit
+fi
+
+switch=$1
+mode=$2
+
+pcba=$(get_pcba_version)
+if [ "" != "$(echo $pcba | grep Cherry-3566-mobiiot)" ]; then
+    led_gpio=5
+    led_IR_gpio=15
+elif [ "" != "$(echo $pcba | grep Cherry-3566)" ] || [ $(get_pcba_version) == "Kiwi-3566_V0" ]; then
+    led_gpio=85
+    led_IR_gpio=84
+elif [ "$pcba" == "Almond_V0" ]; then
+    led_gpio=61
+    led_IR_gpio=62
+elif [ "$pcba" == "RK3562_Melon_V0" ] || [ "$pcba" == "RK3562_Olive_V0" ] || [ "$pcba" == "RK3562_Orange_V0" ] || \
+    [ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ]; then
+    led_gpio=43
+    led_IR_gpio=44
+elif [ "$pcba" == "Cherry_Cvitek_1826_V0" ] || [ "$pcba" == "Cherry_Cvitek_1826_V1_5G" ] || [ "${pcba}" == "CV1826_Melon_V0" ] || [ "${pcba}" == "Plum_V0" ]; then
+    led_gpio=492
+    led_IR_gpio=491
+else
+    led_gpio=0
+    led_IR_gpio=15
+fi
+
+if [ ! -d "/sys/class/gpio/gpio${led_gpio}/" ] && [ "$pcba" != "Pear_RV1106_V0" ] && [ "$pcba" != "Y09_RV1106_V0" ] && [ "$pcba" != "Y09P_RV1106_V0" ] && [ "$pcba" != "Peach_RV1106_V0" ] && [ "$pcba" != "Peach_Demo_RV1106_V0" ] && [ "$pcba" != "Y11_RV1106_V0" ] && [ "$pcba" != "RK3562_Y07_V0" ]; then
+    echo ${led_gpio} >/sys/class/gpio/export
+    echo out >/sys/class/gpio/gpio${led_gpio}/direction
+fi
+
+if [ ! -d "/sys/class/gpio/gpio${led_IR_gpio}/" -a "$pcba" != "Almond_V0" ] && [ "$pcba" != "Pear_RV1106_V0" ] && [ "$pcba" != "Y09_RV1106_V0" ] && [ "$pcba" != "Y09P_RV1106_V0" ] && [ "$pcba" != "Peach_RV1106_V0" ] && [ "$pcba" != "Peach_Demo_RV1106_V0" ] && [ "$pcba" != "Y11_RV1106_V0" ] && [ "$pcba" != "RK3562_Y07_V0" ]; then
+    echo ${led_IR_gpio} >/sys/class/gpio/export
+    echo out >/sys/class/gpio/gpio${led_IR_gpio}/direction
+fi
+
+if [ $switch == "on" ]; then
+    if [ "$mode" == "IR" ]; then
+        if [ "$pcba" == "Almond_V0" ];then
+            echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+            echo 1 >/sys/class/gpio/gpio${led_IR_gpio}/value
+        elif [ "$pcba" == "RK3562_Y07_V0" ];then
+            echo 127 > /sys/class/leds/flash-led-gpio/brightness
+        else
+            echo 1 > /sys/class/gpio/gpio${led_IR_gpio}/value
+        fi
+    else
+        if [ "$pcba" == "Almond_V0" ];then
+            echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            echo 1 >/sys/class/gpio/gpio${led_gpio}/value
+        elif [ "$pcba" == "Peach_RV1106_V0" ] || [ "$pcba" == "Peach_Demo_RV1106_V0" ] || [ "$pcba" == "Pear_RV1106_V0" ] || [ "$pcba" == "Y09_RV1106_V0" ] || [ "$pcba" == "Y09P_RV1106_V0" ] || [ "$pcba" == "Y11_RV1106_V0" ]; then
+            echo 1 > /sys/devices/platform/leds/leds/white/brightness
+        elif [ "$pcba" == "RK3562_Y07_V0" ];then
+            echo 1 > /sys/class/leds/flash-led-gpio/brightness
+        else
+            echo 1 > /sys/class/gpio/gpio${led_gpio}/value
+        fi
+    fi
+else
+    if [ $switch == "off" ]; then
+        if [ "$mode" == "IR" ] ;then
+            if [ "$pcba" == "Almond_V0" ];then
+                echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+                echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            elif [ "$pcba" == "RK3562_Y07_V0" ];then
+                echo 0 > /sys/class/leds/flash-led-gpio/brightness
+            else
+                echo 0 > /sys/class/gpio/gpio${led_IR_gpio}/value
+            fi
+        else
+            if [ "$pcba" == "Almond_V0" ];then
+                echo 0 >/sys/class/gpio/gpio${led_gpio}/value
+                #echo 0 >/sys/class/gpio/gpio${led_IR_gpio}/value
+            elif [ "$pcba" == "Peach_RV1106_V0" ] || [ "$pcba" == "Peach_Demo_RV1106_V0" ] || [ "$pcba" == "Pear_RV1106_V0" ] || [ "$pcba" == "Y09_RV1106_V0" ] || [ "$pcba" == "Y09P_RV1106_V0" ] || [ "$pcba" == "Y11_RV1106_V0" ]; then
+                echo 0 > /sys/devices/platform/leds/leds/white/brightness
+            elif [ "$pcba" == "RK3562_Y07_V0" ];then
+                echo 0 > /sys/class/leds/flash-led-gpio/brightness
+            else
+                echo 0 > /sys/class/gpio/gpio${led_gpio}/value
+            fi
+        fi
+    else
+        echo "unkown action"
+    fi
+fi
+=== screen_switch_drmmode
+#!/bin/sh
+
+if [ `get_pcba_version` == "Dictpen2.0_V0" ] || [ `get_pcba_version` == "Dictpen2.0_V4" ] ;then
+	TP_SUSPEND=/sys/kernel/debug/touch3427/suspend
+	USE_WESTON=0
+	Connectors=`modetest -M rockchip | grep Connectors -A2 | tail -n 1 | awk '{print $1}'`
+else
+	TP_SUSPEND=/sys/kernel/debug/touchscreen/suspend
+	USE_WESTON=1
+fi
+
+if [ "on" == "$1"  ]; then
+	if [ "$USE_WESTON" == "1" ] ;then
+		#modetest -M rockchip  -w $Connectors:DPMS:0
+		#echo "output:DSI-1:unfreeze" > /tmp/.weston_drm.conf
+		echo "compositor:state:on" > /tmp/.weston_drm.conf
+	else
+		modetest -M rockchip  -w $Connectors:DPMS:0
+	fi
+	echo  0 > $TP_SUSPEND
+else
+	if [ "off" == "$1" ]; then
+		echo  1 > $TP_SUSPEND
+		if [ "$USE_WESTON" == "1" ] ;then
+			#echo "output:DSI-1:freeze" > /tmp/.weston_drm.conf
+			#modetest -M rockchip  -w $Connectors:DPMS:3
+			echo "compositor:state:off" > /tmp/.weston_drm.conf
+		else
+			modetest -M rockchip  -w $Connectors:DPMS:3
+		fi
+	else
+		echo "use : $0 mode "
+		echo "  mode: on / off"
+	fi
+fi
+=== run_screen_test
+export LD_LIBRARY_PATH=/oem/YoudaoDictPen/output/libs:$LD_LIBRARY_PATH
+export QT_QPA_FB_DRM=1
+
+killall -9 guardian_run
+killall -9 YoudaoDictPen
+echo 0 > /sys/kernel/debug/touchscreen/suspend
+(/oem/YoudaoDictPen/output/tools/ScreenClickTest -platform linuxfb &)
+
+=== 60-drm.rules
+# do not edit this file, it will be overwritten on update
+
+ACTION!="remove", SUBSYSTEM=="drm", SUBSYSTEMS=="pci|usb|platform", IMPORT{builtin}="path_id"
+
+# by-path
+ENV{ID_PATH}=="?*", KERNEL=="card*", SYMLINK+="dri/by-path/$env{ID_PATH}-card"
+ENV{ID_PATH}=="?*", KERNEL=="controlD*", SYMLINK+="dri/by-path/$env{ID_PATH}-control"
+ENV{ID_PATH}=="?*", KERNEL=="renderD*", SYMLINK+="dri/by-path/$env{ID_PATH}-render"
+=== S99 tail
+		[ "$pcba" == "RK3562_Y02_V0" ] || [ "$pcba" == "RK3562_Y02-1_V0" ] || [ "$pcba" == "RK3562_Y03_V0" ] || [ "$pcba" == "RK3562_Y07_V0" ];then
+        /usr/bin/runGsorChger
+    else
+	    touch /tmp/.screen_state
+    fi
+
+	input-event-daemon -v
+	echo "done"
+}
+
+
+stop() {
+	umount /etc/input-event-daemon.conf
+	printf "Stopping input-event-daemon: "
+	killall input-event-daemon
+	echo "done"
+}
+
+restart() {
+	stop
+	start
+}
+
+# See how we were called.
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	restart
+	;;
+  *)
+	echo "Usage: $0 {start|stop|reload|restart}"
+	exit 1
+esac
+
+exit $?
+=== done

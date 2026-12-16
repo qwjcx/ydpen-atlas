@@ -1,0 +1,18 @@
+native API atom -> JS modules:
+queryScanTypeResult              3  index, services/universalscan, universalScanManager-69fe3d9a
+queryFirstResult                 2  services/universalscan, universalScanManager-69fe3d9a
+querySubResult                   2  services/universalscan, universalScanManager-69fe3d9a
+startWebScoket                   3  question, services/universalscan, universalScanManager-69fe3d9a
+stopWebScoket                    3  question, services/universalscan, universalScanManager-69fe3d9a
+sendQuestion                     6  StartQuestion-6893d0da, index, inputAudio, question, services/universalscan, universalScanManager-69fe3d9a
+requestOnlineTTS                 5  index, inputAudio, question, services/universalscan, universalScanManager-69fe3d9a
+clearTTSFiles                    4  index, question, services/universalscan, universalScanManager-69fe3d9a
+feedback                         3  StartQuestion-6893d0da, services/universalscan, universalScanManager-69fe3d9a
+onScanTypeResultFinished         3  StartQuestion-6893d0da, index, services/universalscan
+onFirstQueryResultFinished       1  services/universalscan
+onSubQueryResultFinished         1  services/universalscan
+onWebSocketResultFinished        2  question, services/universalscan
+onTtsResultFinished              5  StartQuestion-6893d0da, index, inputAudio, question, services/universalscan
+onFeedbackFinished               2  StartQuestion-6893d0da, services/universalscan
+OnGCCollect                      0  
+getUniversalScanManager          6  StartQuestion-6893d0da, index, inputAudio, question, services/universalscan, universalScanManager-69fe3d9a

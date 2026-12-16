@@ -1,0 +1,109 @@
+# L0-08 JS API surface: JSWifiProxy / JSBlueToothProxy / JSLteProxy
+# source: etc/miniapp/jsapis/libjsapi_export_core.so, sha256 88ed844a911d7c0b318808fb6109fd8159563ebfba36978ecab678167c572535 (1210280 B)
+# method extraction: Itanium mangled symbols in the binary string table (PC Python); build-path strings omitted.
+# protocol: 方法 = JQFunctionCallbackInfo 注册方法；回调/生命周期 = on* + OnGCCollect + initObserver 符号；总数去重。
+
+## JSWifiProxy : 21 项（方法 14 + 回调/生命周期 7，去重后 21）
+方法(14): close connect disconnect getIP getState getWifiQual isConnected isOpen onGetWifiPassWd open scan startWifiQualTimer stopWifiQualTimer wifiPageBackButtonClicked
+回调/生命周期(7): OnGCCollect initObserver onInternetConnectChanged onWifiListChanged onWifiQualChanged onWifiScanError onWifiStatusChanged
+
+## JSBlueToothProxy : 39 项（方法 20 + 回调/生命周期 19，去重后 39）
+方法(20): bleClose bleDisconnect bleOpen bleWrite btGetBattery btGetColor btGetInfo btStatus checkDoing close connect disconnect isBleOpen isBtOpen isConnectBle isConnected open remove scanStart scanStop
+回调/生命周期(19): OnGCCollect initObserver onBluetoothA2dpVolumeChanged onBluetoothBleStatusChanged onBluetoothBleSwitchChanged onBluetoothColorChanged onBluetoothConnectStatusChanged onBluetoothDeviceListChanged onBluetoothHfpBatteryChanged onBluetoothInitStatusChanged onBluetoothPairedListChanged onBluetoothScanChanged onBluetoothSwitchChanged onBtErrorSend onBvraWakeUp onConnectDevice onDisconnectBleDevice onDisconnectDevice onRemoveDevice
+
+## JSLteProxy : 16 项（方法 12 + 回调/生命周期 4，去重后 16）
+方法(12): close entryAirplaneMode exitAirplaneMode getIccid getLteImei getLteProvider getLteQual getRevision getStatus open startLteQualTimer stopLteQualTimer
+回调/生命周期(4): OnGCCollect initObserver onLteQualChanged onLteStatusChanged
+
+## YDALAPI::YWifiModule symbols: 15
+Instance close connect disconnect getIP getState getWifiPassWd getWifiQual internetConnect isConnected isOpen open scan startWifiQualTimer stopWifiQualTimer
+
+## YDALAPI::YBluetoothModule symbols: 22
+Instance bleClose bleDisconnect bleOpen bleWrite btGetBattery btGetColor btGetInfo btStatus checkActionable close connect disconnect getCurrentTips isBleConnected isBleOpen isBtOpen isConnected open remove scanStart scanStop
+
+## YDALAPI LTE backend: 字符串表中未见 YDALAPI::*Lte* 符号（后端可能经 ydubus sender，待验证）
+
+## module init & literal tokens
+found: wifi_module_init_jsapis
+found: bluetooth_module_init_jsapis
+found: lte_module_init_jsapis
+found: wifi_module_init SetProtoMethod open
+found: lte_module_init SetProtoMethod open
+literal 'wifi' exact-line count: 1
+literal 'bluetooth' exact-line count: 1
+literal 'BlueTooth' exact-line count: 1
+literal 'lte' exact-line count: 0
+
+## JSWifiProxy rodata log strings
+JSWifiProxy::close
+JSWifiProxy::isOpen
+JSWifiProxy::isConnected
+@@@@ JSWifiProxy::open
+JSWifiProxy::startWifiQualTimer-->
+JSWifiProxy::stopWifiQualTimer-->
+JSWifiProxy::getState-->
+JSWifiProxy::getWifiQual-->
+JSWifiProxy::getWifiPassWd-->
+JSWifiProxy::getIP-->
+
+## JSBlueToothProxy rodata log/error strings (first 40)
+JSBlueToothProxy::scanStart
+JSBlueToothProxy::scanStop
+JSBlueToothProxy::btStatus
+JSBlueToothProxy::bleOpen
+JSBlueToothProxy::btGetBattery
+JSBlueToothProxy::btGetColor
+JSBlueToothProxy::bleClose
+JSBlueToothProxy::btGetInfo
+JSBlueToothProxy::checkDoing
+JSBlueToothProxy::isConnected--->
+JSBlueToothProxy::isConnectBle---->
+JSBlueToothProxy::isBleOpen--->
+JSBlueToothProxy::bleWrite uuid: %s, data: %s
+JSBlueToothProxy::open
+JSBlueToothProxy::close
+JSBlueToothProxy::connect mac %s
+JSBlueToothProxy::connect name %s
+JSBlueToothProxy::connect mac should be string
+JSBlueToothProxy::connect name should be string
+JSBlueToothProxy::disconnect mac %s
+JSBlueToothProxy::disconnect name %s
+JSBlueToothProxy::disconnect mac should be string
+JSBlueToothProxy::remove mac: %s
+JSBlueToothProxy::remove name %s
+JSBlueToothProxy::remove mac should be string
+JSBlueToothProxy::bleDisconnect %s
+JSBlueToothProxy::onBluetoothBleStatusChanged, status:%s
+JSBlueToothProxy::onBluetoothDeviceListChanged, deviceList:%s
+JSBlueToothProxy::onBluetoothPairedListChanged, pairedList:%s
+JSBlueToothProxy::onBluetoothA2dpVolumeChanged, volume:%s
+JSBlueToothProxy::onBluetoothHfpBatteryChanged, volume:%s
+JSBlueToothProxy::onBluetoothColorChanged, volume:%s
+JSBlueToothProxy::onBvraWakeUp == info:
+JSBlueToothProxy::onBluetoothSwitchChanged, status:%d
+JSBlueToothProxy::onBluetoothScanChanged, onoff:%d
+JSBlueToothProxy::onBluetoothBleSwitchChanged, onoff:%d
+JSBlueToothProxy::onBlueInitStatusChanged == onoff==
+JSBlueToothProxy::onBluetoothConnectStatusChanged == onoff==
+JSBlueToothProxy::onConnectDevice, name:%s, addr:%s
+JSBlueToothProxy::onDisconnectDevice, name:%s, addr:%s
+
+## JSLteProxy rodata log strings
+JSLteProxy::close
+JSLteProxy::entryAirplaneMode
+JSLteProxy::exitAirplaneMode
+JSLteProxy::startLteQualTimer-->
+JSLteProxy::stopLteQualTimer-->
+
+## JSGlobalProxy / JSystemInfoProxy 相关符号（同一 libjsapi_export_core.so）
+onInternetConnectChangedWifi
+onLteStatusChanged
+requestLteCardDetails
+requestLteRealNameStatus
+requestLteRealNameUrlCode
+sendWifiConnectedOperateResult
+# getMacInfo string hits: 4
+# JSystemInfoProxy::getMacInfo==
+# _ZN16JSystemInfoProxy10getMacInfoER22JQFunctionCallbackInfo
+# _ZN7YDALAPI17YSystemInfoModule10getMacInfoB5cxx11Ev
+# getMacInfo

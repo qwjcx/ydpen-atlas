@@ -1,0 +1,86 @@
+{
+ "pages": [
+  {
+   "n": 1,
+   "path": "pages/index/index.js",
+   "entry": "index.js.bin",
+   "atoms": 42,
+   "wide": [],
+   "bytes": 1452,
+   "indeg": 0,
+   "outdeg": 2,
+   "requires": [
+    "ApolloIndex-6c18035c.js.bin",
+    "DictPenIndex-190fe936.js.bin"
+   ]
+  },
+  {
+   "n": 2,
+   "path": "pages/list/list.js",
+   "entry": "list.js.bin",
+   "atoms": 509,
+   "wide": [
+    "点击按钮将清空所有历史记录",
+    "全部清空",
+    "取消",
+    "清空全部搜索记录",
+    "最近搜索",
+    "清空全部"
+   ],
+   "bytes": 80765,
+   "indeg": 0,
+   "outdeg": 5,
+   "requires": [
+    "ApolloStudyGroupPage-462dc8df.js.bin",
+    "Constant-40dbe3c7.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "globalManager-22078003.js.bin",
+    "logManager-ae4935c9.js.bin"
+   ]
+  },
+  {
+   "n": 3,
+   "path": "pages/page/page.vue",
+   "entry": "page.js.bin",
+   "atoms": 17,
+   "wide": [],
+   "bytes": 345,
+   "indeg": 0,
+   "outdeg": 0,
+   "requires": []
+  },
+  {
+   "n": 4,
+   "path": "pages/index/DictPenIndex.js",
+   "entry": "DictPenIndex.js.bin",
+   "atoms": 23,
+   "wide": [],
+   "bytes": 790,
+   "indeg": 0,
+   "outdeg": 5,
+   "requires": [
+    "Constant-40dbe3c7.js.bin",
+    "DictPenIndex-190fe936.js.bin",
+    "VerticalScroller-2736f438.js.bin",
+    "globalManager-22078003.js.bin",
+    "logManager-ae4935c9.js.bin"
+   ]
+  }
+ ],
+ "themeDispatch": {
+  "source": "index.js.bin atoms（索引 23-40）",
+  "rule": "index.js loadRootPage -> themeName -> root component",
+  "mapping": {
+   "theme-coco / theme-x3s / theme-almond / theme-melon / theme-plum / theme-olive / theme-popcorn / theme-y02-1": "./DictPenIndex-190fe936.js",
+   "theme-apollo / theme-y06 / theme-hermes-plus / theme-hermes": "./ApolloIndex-6c18035c.js"
+  },
+  "note": "theme 分组与判据由 atom 顺序推得【推断】"
+ },
+ "appJsPagesCount": 4,
+ "pageNameAliases": [
+  "list",
+  "page",
+  "DictPenIndex"
+ ],
+ "note": "pages/index/DictPenIndex.js 经 DictPenIndex.js.bin 壳直接 setRootComponent(DictPenIndex-190fe936)；Apollo 主题经 ApolloIndex -> navTo(list) -> list.js.bin"
+}

@@ -1,0 +1,798 @@
+### META
+Wed Dec 16 04:33:22 CST 2026
+22233.14 81825.14
+Linux 5.10.160 aarch64
+6ded27c1-5a1e-4cc0-81e1-8652c475111d
+### LIB_HASHES
+da2788c7336557543fe6078ad6240719b3cb79b95d7fb7db6436458002d4b9e4  /usr/lib/libubus.so
+31340645a513d05c4b7dd929129990e348c40528974970b17474d661771fa507  /usr/lib/libubox.so
+44c1d35464ff45dfcfeb1c58db18e9a5996d7b8a1a59f899c0399d9830295748  /usr/lib/libblobmsg_json.so
+0e129f198fa0bd3993d022b9e1203110f59b9531a4fc24a2538de3a3506c310e  /usr/lib/libydubus_sender.so
+cb00845d4bc73f00d8e406c06ce7950fb1db4f726d9ae355564f0a91b43205f8  /usr/lib/libydubus_center.so
+9113a5ea096e30dd0a3a72217dd948c8934e2c1d07adc37dd95bc72467a9a9f8  /usr/lib/libev.so.4.0.0
+20a5b300ac4a13e97cc934170e3aa7434417bbdfa798bf27758da5c7904b0b27  /usr/lib/libdbus-1.so.3.19.4
+96f5b1f99c4c69edf8237ffe9f0bd64dfca74a0d34f2b81a6b7b5b4316fcb7e5  /usr/lib/libfalcon.so
+02178b4b37676c4549f50236e2bc870e6d572156a54888c32fd17ce9dfa360fe  /usr/bin/dbus-daemon
+9efd4e05534e0493b5bd78d382cc63a7cef451a9ebc8d884ae42e85b4e2dedfb  /usr/sbin/ubusd
+79127860d5c0db7a7b58414cc3300773e23f347a57e3ad03c868eafbafd8961e  /usr/bin/miniapp
+ae29e40181aa26280153bb2d7b10975e2779a3a157a323df5a0d2d73528fc6cb  /usr/bin/miniapp_cli
+e88bfdf32df9465d4e9ed635a663365c04d220d2fdc762ba420ee7a286d383f3  /usr/bin/CaptureFrame
+ed0c397fe3de65bb4c81f889ec1b0d3da58a3aff47f2cdc632ac9e0cf0b5535d  /usr/bin/guardian_run
+cbc5fe9fad2cfbcecd6325062a0d70f7b10fc3b01e503bb85f554df790df1140  /oem/YoudaoDictPen/output/SoundPlayer
+e3761cf97cb94db8f1df071394a5d7c257ad47a0860c5d830ccb62354197f7c6  /oem/YoudaoDictPen/output/SoundRecord
+fa66966d965fd26ce1145a9d5d932a0041919411e6901b9b85ee7792e9074d5a  /oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+### KEY_PROCESSES
+--- PID 1036 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	1036
+Pid:	1036
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     168 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/run_uevent_monitor 
+threads:
+  tid=1036 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1050 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	1050
+Pid:	1050
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     180 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/run_input_event_monitor 
+threads:
+  tid=1050 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1059 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	1059
+Pid:	1059
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     184 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runBluez 
+threads:
+  tid=1059 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1072 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	1072
+Pid:	1072
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     180 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runBlueAlsa 
+threads:
+  tid=1072 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1085 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	1085
+Pid:	1085
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     184 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runBtMgr 
+threads:
+  tid=1085 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1100 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	1100
+Pid:	1100
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     168 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runOtaMgr 
+threads:
+  tid=1100 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1144 comm=ota_mgr exe=/usr/bin/ota_mgr
+Name:	ota_mgr
+State:	S (sleeping)
+Tgid:	1144
+Pid:	1144
+PPid:	1106
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	    3188 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001004
+SigCgt:	0000000100014a02
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/ota_mgr 
+threads:
+  tid=1144 comm=ota_mgr state=S wchan=do_epoll_wait
+maps_ipc:
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+  fd=8 -> socket:[2894]
+--- PID 137 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	137
+Pid:	137
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     140 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run ubusd 
+threads:
+  tid=137 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 146 comm=ubusd exe=/usr/sbin/ubusd
+Name:	ubusd
+State:	S (sleeping)
+Tgid:	146
+Pid:	146
+PPid:	137
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	    1408 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000014001
+CapEff:	000001ffffffffff
+cmdline: ubusd 
+threads:
+  tid=146 comm=ubusd state=S wchan=do_epoll_wait
+maps_ipc:
+      4 /usr/lib/libubox.so
+fds_ipc:
+  fd=10 -> socket:[2543]
+  fd=11 -> socket:[3423]
+  fd=12 -> socket:[3459]
+  fd=13 -> socket:[2895]
+  fd=14 -> socket:[9850]
+  fd=15 -> socket:[10574]
+  fd=7 -> socket:[2281]
+  fd=8 -> socket:[2310]
+  fd=9 -> socket:[1527]
+--- PID 159 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	159
+Pid:	159
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     140 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runDictPen 
+threads:
+  tid=159 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 1641 comm=bt-manager exe=/usr/bin/bt-manager
+Name:	bt-manager
+State:	S (sleeping)
+Tgid:	1641
+Pid:	1641
+PPid:	1088
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	    1988 kB
+Threads:	3
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000100014000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/bt-manager 0 
+threads:
+  tid=1641 comm=bt-manager state=S wchan=do_epoll_wait
+  tid=1657 comm=bt-manager state=S wchan=futex_wait_queue_me
+  tid=1658 comm=bt-manager state=S wchan=do_sys_poll
+maps_ipc:
+      4 /usr/lib/libdbus-1.so.3.19.4
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+  fd=10 -> socket:[11318]
+  fd=5 -> socket:[3807]
+  fd=6 -> socket:[3813]
+--- PID 222 comm=miniapp exe=/usr/bin/miniapp
+Name:	miniapp
+State:	S (sleeping)
+Tgid:	222
+Pid:	222
+PPid:	162
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	  331720 kB
+Threads:	51
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000011004
+SigCgt:	00000001000064f8
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/miniapp 
+threads:
+  tid=1049 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=1094 comm=ocrStartThread state=S wchan=futex_wait_queue_me
+  tid=1168 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=1622 comm=asio_for_ws state=S wchan=futex_wait_queue_me
+  tid=1670 comm=AppUpdater state=S wchan=futex_wait_queue_me
+  tid=1671 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=1755 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=1757 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=1758 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=222 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=265 comm=WinInputLoop state=S wchan=do_sys_poll
+  tid=267 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=282 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=283 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=284 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=285 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=286 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=287 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=288 comm=UbusCenter state=S wchan=do_epoll_wait
+  tid=289 comm=asio_for_timer state=S wchan=do_epoll_wait
+  tid=290 comm=SoundPlayer_1 state=S wchan=futex_wait_queue_me
+  tid=291 comm=AppUpdater state=S wchan=futex_wait_queue_me
+  tid=298 comm=threadpool_1 state=S wchan=futex_wait_queue_me
+  tid=299 comm=threadpool_2 state=S wchan=futex_wait_queue_me
+  tid=300 comm=threadpool_3 state=S wchan=futex_wait_queue_me
+  tid=301 comm=main state=S wchan=futex_wait_queue_me
+  tid=309 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=312 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=313 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=320 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=321 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=699 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=700 comm=homeKey state=S wchan=do_select
+  tid=701 comm=powerKey state=S wchan=do_select
+  tid=702 comm=headKey state=S wchan=do_select
+  tid=703 comm=lookupThread state=S wchan=futex_wait_queue_me
+  tid=708 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=713 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=723 comm=delay_close_au state=S wchan=futex_wait_queue_me
+  tid=724 comm=volume_ctrl state=S wchan=futex_wait_queue_me
+  tid=727 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=729 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=731 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=733 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=734 comm=asio_for_ws state=S wchan=do_epoll_wait
+  tid=735 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=763 comm=miniapp state=S wchan=do_select
+  tid=835 comm=miniapp state=S wchan=inet_csk_accept
+  tid=836 comm=miniapp state=S wchan=__skb_wait_for_more_packets
+  tid=837 comm=miniapp state=S wchan=futex_wait_queue_me
+  tid=838 comm=miniapp state=S wchan=futex_wait_queue_me
+maps_ipc:
+      4 /oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+      4 /usr/lib/libev.so.4.0.0
+      4 /usr/lib/libfalcon.so
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+  fd=10 -> socket:[9291]
+  fd=58 -> socket:[1880]
+  fd=71 -> socket:[9553]
+  fd=73 -> socket:[1884]
+  fd=88 -> socket:[457084]
+--- PID 322 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	322
+Pid:	322
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     132 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runSysconfigMgr 
+threads:
+  tid=322 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 323 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	323
+Pid:	323
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     140 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runSoundPlayer start 
+threads:
+  tid=323 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 343 comm=main exe=/oem/YoudaoDictPen/output/SoundPlayer
+Name:	main
+State:	S (sleeping)
+Tgid:	343
+Pid:	343
+PPid:	326
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	  121576 kB
+Threads:	11
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000100000000
+CapEff:	000001ffffffffff
+cmdline: /oem/YoudaoDictPen/output/SoundPlayer 
+threads:
+  tid=2869 comm=tts state=S wchan=futex_wait_queue_me
+  tid=343 comm=main state=S wchan=futex_wait_queue_me
+  tid=531 comm=audSycThread state=S wchan=futex_wait_queue_me
+  tid=532 comm=delay_close_au state=S wchan=futex_wait_queue_me
+  tid=533 comm=volume_ctrl state=S wchan=futex_wait_queue_me
+  tid=534 comm=YAudioOutput state=S wchan=futex_wait_queue_me
+  tid=535 comm=MediaPlayer_1 state=S wchan=futex_wait_queue_me
+  tid=540 comm=sp_data_monito state=S wchan=futex_wait_queue_me
+  tid=541 comm=sp_read_shm state=S wchan=futex_wait_queue_me
+  tid=642 comm=asio_for_ws state=S wchan=do_epoll_wait
+  tid=643 comm=asio_for_timer state=S wchan=do_epoll_wait
+maps_ipc:
+      4 /oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+      4 /usr/lib/libev.so.4.0.0
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+  fd=3 -> socket:[11344]
+--- PID 373 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	373
+Pid:	373
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     140 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runCapFrame 
+threads:
+  tid=373 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 414 comm=dbus-daemon exe=/usr/bin/dbus-daemon
+Name:	dbus-daemon
+State:	S (sleeping)
+Tgid:	414
+Pid:	414
+PPid:	1
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+VmRSS:	     692 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000000000
+SigCgt:	0000000000004001
+CapEff:	0000000000000000
+cmdline: dbus-daemon --system 
+threads:
+  tid=414 comm=dbus-daemon state=S wchan=do_epoll_wait
+maps_ipc:
+      4 /usr/lib/libdbus-1.so.3.19.4
+fds_ipc:
+  fd=10 -> socket:[10083]
+  fd=4 -> socket:[1550]
+  fd=6 -> socket:[9321]
+  fd=7 -> socket:[9322]
+  fd=8 -> socket:[10334]
+  fd=9 -> socket:[10541]
+--- PID 423 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	423
+Pid:	423
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     140 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runWpas 
+threads:
+  tid=423 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 424 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	424
+Pid:	424
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     140 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runWifiMgr 
+threads:
+  tid=424 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 483 comm=CaptureFrame exe=/usr/bin/CaptureFrame
+Name:	CaptureFrame
+State:	S (sleeping)
+Tgid:	483
+Pid:	483
+PPid:	379
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	    2272 kB
+Threads:	3
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001004
+SigCgt:	0000000100006002
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/CaptureFrame 
+threads:
+  tid=4042 comm=CaptureFrame state=S wchan=do_select
+  tid=483 comm=CaptureFrame state=S wchan=do_select
+  tid=588 comm=CaptureFrame state=S wchan=futex_wait_queue_me
+maps_ipc:
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+--- PID 618 comm=wifi-manager exe=/usr/bin/wifi-manager
+Name:	wifi-manager
+State:	S (sleeping)
+Tgid:	618
+Pid:	618
+PPid:	427
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	    2352 kB
+Threads:	3
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000100014000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/wifi-manager 1 
+threads:
+  tid=1420 comm=wifi-manager state=S wchan=hrtimer_nanosleep
+  tid=618 comm=wifi-manager state=S wchan=do_epoll_wait
+  tid=639 comm=wifi-manager state=S wchan=futex_wait_queue_me
+maps_ipc:
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+  fd=12 -> socket:[3594]
+  fd=3 -> socket:[2977]
+  fd=5 -> socket:[2978]
+  fd=6 -> socket:[3592]
+--- PID 746 comm=guardian_run exe=/usr/bin/guardian_run
+Name:	guardian_run
+State:	S (sleeping)
+Tgid:	746
+Pid:	746
+PPid:	1
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	     144 kB
+Threads:	1
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	0000000000000000
+CapEff:	000001ffffffffff
+cmdline: /usr/bin/guardian_run /usr/bin/runSoundRecord start 
+threads:
+  tid=746 comm=guardian_run state=S wchan=do_wait
+maps_ipc:
+fds_ipc:
+--- PID 780 comm=main exe=/oem/YoudaoDictPen/output/SoundRecord
+Name:	main
+State:	S (sleeping)
+Tgid:	780
+Pid:	780
+PPid:	748
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+VmRSS:	   81744 kB
+Threads:	20
+SigQ:	0/3453
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000001006
+SigCgt:	00000001000144f8
+CapEff:	000001ffffffffff
+cmdline: /oem/YoudaoDictPen/output/SoundRecord 
+threads:
+  tid=1065 comm=UbusCenter state=S wchan=do_epoll_wait
+  tid=1079 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=1080 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=2956 comm=asio_for_ws state=S wchan=futex_wait_queue_me
+  tid=2958 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=2959 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=2960 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=2961 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=2962 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=2963 comm=UbusCenter state=S wchan=futex_wait_queue_me
+  tid=780 comm=main state=S wchan=futex_wait_queue_me
+  tid=864 comm=asio_for_ws state=S wchan=do_epoll_wait
+  tid=865 comm=asio_for_timer state=S wchan=do_epoll_wait
+  tid=866 comm=SoundRecord state=S wchan=futex_wait_queue_me
+  tid=867 comm=RecordAdapter_ state=S wchan=futex_wait_queue_me
+  tid=872 comm=delay_close_au state=S wchan=futex_wait_queue_me
+  tid=873 comm=volume_ctrl state=S wchan=futex_wait_queue_me
+  tid=874 comm=UbusCenter state=S wchan=do_epoll_wait
+  tid=877 comm=SoundRecord state=S wchan=futex_wait_queue_me
+  tid=879 comm=SoundRecord state=S wchan=futex_wait_queue_me
+maps_ipc:
+      4 /oem/YoudaoDictPen/output/libs/libyddal_base_ipc.so
+      4 /usr/lib/libev.so.4.0.0
+      4 /usr/lib/libubox.so
+      4 /usr/lib/libubus.so
+      4 /usr/lib/libydubus_center.so
+      4 /usr/lib/libydubus_sender.so
+fds_ipc:
+  fd=15 -> socket:[9581]
+  fd=5 -> socket:[1892]
+### PROC_NET_UNIX_NAMED
+      1 type=0001 st=01 inode=10546 path=/var/run/sdp
+      1 type=0001 st=01 inode=1550 path=/var/run/dbus/system_bus_socket
+      1 type=0001 st=01 inode=1648 path=/tmp/UNIX.domain0
+      1 type=0001 st=01 inode=1884 path=/var/run/miniapp-dbg.socket
+      1 type=0001 st=01 inode=2281 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=01 inode=3403 path=/var/run/dhcpcd/sock
+      1 type=0001 st=01 inode=3404 path=/var/run/dhcpcd/unpriv.sock
+      1 type=0001 st=01 inode=9446 path=/tmp/UNIX.domain1
+      1 type=0001 st=03 inode=10083 path=/var/run/dbus/system_bus_socket
+      1 type=0001 st=03 inode=10334 path=/var/run/dbus/system_bus_socket
+      1 type=0001 st=03 inode=10541 path=/var/run/dbus/system_bus_socket
+      1 type=0001 st=03 inode=10574 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=1527 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=2310 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=2543 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=2895 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=3423 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=3459 path=/var/run/ubus/ubus.sock
+      1 type=0001 st=03 inode=9850 path=/var/run/ubus/ubus.sock
+      1 type=0002 st=01 inode=2977 path=/tmp/wpa_ctrl_618-2
+      1 type=0002 st=01 inode=2978 path=/tmp/wpa_ctrl_618-3
+      1 type=0002 st=01 inode=3304 path=/var/run/wpa_supplicant/wlan0
+      1 type=0002 st=01 inode=3326 path=/dev/log
+### PROC_NET_UNIX_COUNTS
+0001/01 8
+0001/03 29
+0002/01 28
+### SOCKET_FILES
+srw-rw-rw- 1 root root  0 Dec 15 22:22 /dev/log
+srwxr-xr-x 1 root root  0 Dec 16 02:07 /run/miniapp-dbg.socket
+srw-rw---- 1 root root  0 Dec 15 22:22 /run/sdp
+srwxr-xr-x 1 root root  0 Dec 15 22:22 /tmp/UNIX.domain0
+srwxr-xr-x 1 root root  0 Dec 15 22:22 /tmp/UNIX.domain1
+
+/run/dbus:
+total 0
+drwxr-xr-x 2 root root  60 Dec 15 22:22 .
+drwxr-xr-x 8 root root 320 Dec 16 02:07 ..
+srwxrwxrwx 1 root root   0 Dec 15 22:22 system_bus_socket
+
+/run/ubus:
+total 0
+drwxr-xr-x 2 root root  40 Dec 16 02:17 .
+drwxr-xr-x 8 root root 320 Dec 16 02:07 ..
+### SOCKET_OWNERS
+PID 1016 dhcpcd inode=3403 /var/run/dhcpcd/sock
+PID 1016 dhcpcd inode=3404 /var/run/dhcpcd/unpriv.sock
+PID 146 ubusd inode=2543 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=3423 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=3459 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=2895 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=9850 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=10574 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=2281 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=2310 /var/run/ubus/ubus.sock
+PID 146 ubusd inode=1527 /var/run/ubus/ubus.sock
+PID 1623 bluetoothd inode=10546 /var/run/sdp
+PID 222 miniapp inode=1884 /var/run/miniapp-dbg.socket
+PID 411 rkaiq_3A_server inode=1648 /tmp/UNIX.domain0
+PID 411 rkaiq_3A_server inode=9446 /tmp/UNIX.domain1
+PID 414 dbus-daemon inode=10083 /var/run/dbus/system_bus_socket
+PID 414 dbus-daemon inode=1550 /var/run/dbus/system_bus_socket
+PID 414 dbus-daemon inode=10334 /var/run/dbus/system_bus_socket
+PID 414 dbus-daemon inode=10541 /var/run/dbus/system_bus_socket
+PID 545 wpa_supplicant inode=3304 /var/run/wpa_supplicant/wlan0
+PID 618 wifi-manager inode=2977 /tmp/wpa_ctrl_618-2
+PID 618 wifi-manager inode=2978 /tmp/wpa_ctrl_618-3
+PID 751 syslogd inode=3326 /dev/log
+### SHM_DEV
+total 56
+drwxrwxrwx 2 root root  320 Dec 15 22:22 .
+drwxr-xr-x 9 root root 3000 Dec 16 00:38 ..
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.AudioOutputSemMutex
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.AudioOutputSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.AudioOutputSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.IsPlaying
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.Miniapp2SoundRecordSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.Miniapp2SoundRecordSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.ShareRing_434f4352
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.ShareRing_434f4944
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundPlayerSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundPlayerSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundRecord2MiniappSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundRecord2MiniappSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.camera_mode
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.camera_reinit
+### SHM_USERDATA
+total 2
+drwxr-xr-x  2 root root 1024 Nov 27 19:33 .
+drwxr-xr-x 12 root root 1024 Dec 15 10:13 ..
+-rw-r--r--  1 root root    0 Nov 27 19:33 Miniapp2SoundRecord
+-rw-r--r--  1 root root    0 Nov 27 19:33 SoundRecord2Miniapp
+### SYSVIPC_SHM
+       key      shmid perms                  size  cpid  lpid nattch   uid   gid  cuid  cgid      atime      dtime      ctime                   rss                  swap
+  17369216          0   644                 33816   222  2788      2     0     0     0     0 1797358047 1797358674 1797344570                 36864                     0
+1953789044          1   640                    80   297  2974      1     0     0     0     0 1797358060 1797358060 1797344570                  4096                     0
+  17515536          2   644                 16416   222  2788      2     0     0     0     0 1797358048 1797358674 1797344570                 20480                     0
+  17515537          3   644                 16416   222  2788      2     0     0     0     0 1797358048 1797358674 1797344570                     0                  4096
+1131636045          4   640                  4096   222  2788      2     0     0     0     0 1797358048 1797358674 1797344571                  4096                     0
+1129269572          5   640               4285984   483  2788      2     0     0     0     0 1797358053 1797358674 1797344571                  4096               4284416
+1129268050          6   640               6201376   483  2788      2     0     0     0     0 1797358053 1797358674 1797344571                  4096               6201344
+### SYSVIPC_SEM
+       key      semid perms      nsems   uid   gid  cuid  cgid      otime      ctime
+  34146432          0   644          1     0     0     0     0 1797366830 1797344570
+  34292752          1   644          1     0     0     0     0 1797366830 1797344570
+  34292753          2   644          1     0     0     0     0 1797366830 1797344570
+### UBUS_LIST
+Failed to connect to ubus
+### UBUS_LIST_V
+Failed to connect to ubus
+### END
+sh: 
+: not found

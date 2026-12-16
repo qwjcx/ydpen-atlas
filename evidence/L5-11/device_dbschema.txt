@@ -1,0 +1,18 @@
+=== parentcontrol.db schema ===
+CREATE TABLE table_parent_control (user_id TEXT DEFAULT '',sceneId TEXT DEFAULT '',sceneName TEXT DEFAULT '',status INTEGER DEFAULT 0,sceneData TEXT DEFAULT '',appid TEXT DEFAULT '',CONSTRAINT user_id_sceneId PRIMARY KEY (user_id, sceneId));
+=== parentcontrol.db counts ===
+table|table_parent_control|CREATE TABLE table_parent_control (user_id TEXT DEFAULT '',sceneId TEXT DEFAULT '',sceneName TEXT DEFAULT '',status INTEGER DEFAULT 0,sceneData TEXT DEFAULT '',appid TEXT DEFAULT '',CONSTRAINT user_id_sceneId PRIMARY KEY (user_id, sceneId))
+index|sqlite_autoindex_table_parent_control_1|
+=== studytimespan.db schema ===
+CREATE TABLE table_study_timespan (user_id TEXT DEFAULT '',date  INTEGER DEFAULT 0,timespan INTEGER DEFAULT 0,CONSTRAINT date PRIMARY KEY (user_id));
+=== page_count/journal_mode/encoding ===
+3
+delete
+UTF-8
+3
+delete
+UTF-8
+=== row counts only (no content) ===
+Error: in prepare, no such table: parentcontroltable
+Error: in prepare, no such table: studytimespantable
+done

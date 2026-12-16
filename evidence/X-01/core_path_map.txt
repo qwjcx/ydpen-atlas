@@ -1,0 +1,35 @@
+# X-01 · 核心库/系统二进制持久化路径静态串扫描（rootfs_x，只读）
+# 来源：server_probe_01.sh / server_probe_02.sh。仅列路径与键名字面量，无运行时值；构建路径已剔除。
+oem/YoudaoDictPen/output/libs/libyddal_business_core.so:
+  /userdata/cfg/license
+  /userdata/cfg/loginCookie
+  /userdata/DictPenData/CapData/
+  /userdata/DictPenData/CapData/FailedOcr
+  /userdata/DictPenData/CapData/FailedOcr/RealPic
+  /userdata/DictPenData/.logSpyCache_
+  /userdata/DictPenData/userAvatarPath
+  /userdata/DictPenData/userAvatar_%s.jpg
+  /userdata/DictPenData/userGender
+  /userdata/DictPenData/userId
+  /userdata/DictPenData/userIdentity
+  /userdata/DictPenData/userName
+  /userdata/DictPenData/userPublisherKey
+  /userdata/DictPenData/userPublisherName
+  /userdata/DictPenData/userTag
+  /userdata/.testOptionsOn
+oem/YoudaoDictPen/output/libs/libyddal_adapter.so:
+  /userdisk/record/audioResultOutData.wav (mv /userdisk/record/audioResultOutData.wav ...)
+  /userdisk/record/audioAfeLimOutData.pcm / audioBfInData.pcm / audioBfOutData.pcm
+  /userdisk/record/audioRawData.pcm / packageData.pcm / resampleData.pcm
+oem/YoudaoDictPen/output/libs/libyddal_common_soundrecord.so:
+  /userdata/shm/Miniapp2SoundRecord
+  /userdata/shm/SoundRecord2Miniapp
+oem/YoudaoDictPen/output/libs/libYoudaoStitch.so:
+  /userdata/cfg/log_config.cfg
+  /userdata/DictPenData/CapData/result_
+oem/YoudaoDictPen/output/libs/libyddal_base_core.so: mockLogin
+usr/bin/CaptureFrame: /userdata/DictPenData/CapData/NotOidData/%02d.yuyv (+ mkdir -p)
+usr/bin/runCapFrame, usr/bin/runDictPen: mkdir -p /userdata/DictPenData/CapData
+usr/bin/ota_mgr, usr/bin/ota_download, usr/bin/system_power_off, usr/bin/system_sleep_wakeup: ota_shm_data
+usr/bin/factory_and_clear, usr/bin/factory_reset: mockLogin
+usr/bin/check_ota_space, usr/bin/check_ota_version, usr/bin/check_user_space.sh, usr/bin/runDictPen: DictPenData

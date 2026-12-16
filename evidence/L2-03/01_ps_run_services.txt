@@ -1,0 +1,52 @@
+===== /proc/stat btime + /proc/uptime
+btime 1797344569
+12971.36 47358.94
+===== ps guardian_run / run*  (pid,ppid,user,pgid,etime,stat,args)
+  137     1 root       108  3h36   S    /usr/bin/guardian_run ubusd
+  159     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runDictPen
+  162   159 root       108  3h36   S    {runDictPen} /bin/sh /usr/bin/runDictPen
+  322     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  323     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  325   322 root       108  3h36   S    {runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+  326   323 root       108  3h36   S    {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  373     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runCapFrame
+  379   373 root       108  3h36   S    {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  423     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runWpas
+  424     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runWifiMgr
+  427   424 root       108  3h36   S    {runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+  428   423 root       108  3h36   S    {runWpas} /bin/sh /usr/bin/runWpas
+  746     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  748   746 root       108  3h36   S    {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+ 1036     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/run_uevent_monitor
+ 1041  1036 root       108  3h36   S    {run_uevent_moni} /bin/sh /usr/bin/run_uevent_monitor
+ 1050     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/run_input_event_monitor
+ 1052  1050 root       108  3h36   S    {run_input_event} /bin/sh /usr/bin/run_input_event_monitor
+ 1059     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runBluez
+ 1061  1059 root       108  3h36   S    {runBluez} /bin/sh /usr/bin/runBluez
+ 1072     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1075  1072 root       108  3h36   S    {runBlueAlsa} /bin/sh /usr/bin/runBlueAlsa
+ 1085     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runBtMgr
+ 1088  1085 root       108  3h36   S    {runBtMgr} /bin/sh /usr/bin/runBtMgr
+ 1100     1 root       108  3h36   S    /usr/bin/guardian_run /usr/bin/runOtaMgr
+ 1106  1100 root       108  3h36   S    {runOtaMgr} /bin/sh /usr/bin/runOtaMgr
+===== ps 受管业务子进程
+  222   162 root      3h36   S<   /usr/bin/miniapp
+  323     1 root      3h36   S    /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  326   323 root      3h36   S    {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  343   326 root      3h36   S    {main} /oem/YoudaoDictPen/output/SoundPlayer
+  351   325 root      3h36   S    /usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO
+  483   379 root      3h36   S    /usr/bin/CaptureFrame
+  545   428 root      3h36   S    /usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf
+  618   427 root      3h36   S    /usr/bin/wifi-manager 1
+  746     1 root      3h36   S    /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  748   746 root      3h36   S    {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  780   748 root      3h36   S    {main} /oem/YoudaoDictPen/output/SoundRecord
+ 1057  1041 root      3h36   S    /usr/bin/ueventmon
+ 1070  1052 root      3h36   S    /usr/bin/input_subsytem_monitor
+ 1144  1106 root      3h36   S    /usr/bin/ota_mgr
+ 1147  1075 root      3h36   S    /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+ 1591     1 root      3h36   S    hciattach -s 1500000 /dev/ttyS1 bes 1500000 flow nosleep
+ 1623  1061 root      3h36   S    /usr/libexec/bluetooth/bluetoothd -C -n -d -E
+ 1641  1088 root      3h36   S    /usr/bin/bt-manager 0
+===== ps 中 runGsorChger / runLcdEsd（期望为空：非常驻）
+(end)

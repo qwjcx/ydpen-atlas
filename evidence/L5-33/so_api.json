@@ -1,0 +1,638 @@
+{
+ "libs/arm64-orange/libbusiness_spell.so": {
+  "soname": "libbusiness_spell.so",
+  "needed": [
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "summary": {
+   "dynsym": 732,
+   "exported": 617,
+   "exported_func": 490,
+   "imported": 114,
+   "mangled_classes": 5,
+   "mangled_methods": 23
+  },
+  "classes": {
+   "YDALAPI": [
+    "Internal",
+    "Spell",
+    "YSpellModule"
+   ],
+   "YDALBASEAPI": [
+    "observer"
+   ],
+   "YSpellManager": [
+    "connectSoundPlayerObserver",
+    "disconnectSoundPlayerObserver",
+    "getPinYinPhonetic",
+    "haveSpell",
+    "onMediaPlayEndChange",
+    "relaese",
+    "replay",
+    "reset",
+    "setContent",
+    "setDisableReplay",
+    "setPhonics",
+    "setRichContent",
+    "spell",
+    "startSpeech",
+    "stop"
+   ],
+   "YSpellManagerPrivate": [
+    "getPinYinPhonetic",
+    "haveSpell"
+   ],
+   "nlohmann": [
+    "basic_json",
+    "detail"
+   ]
+  },
+  "nested_groups": {
+   "YDALAPI": [
+    "YSpellModule"
+   ],
+   "YDALAPI::Internal": [
+    "YSpellModulePrivate"
+   ],
+   "YDALAPI::Internal::YSpellModulePrivate": [
+    "haveSpell",
+    "spell",
+    "stop"
+   ],
+   "YDALAPI::Spell": [
+    "YPinYinSpellSubTask",
+    "YSpellSubTask",
+    "YSpellTaskManager",
+    "YSpellTaskQuene",
+    "YWaitSpellSubTask",
+    "YWordSpellSubTask"
+   ],
+   "YDALAPI::Spell::YPinYinSpellSubTask": [
+    "cancel",
+    "execute"
+   ],
+   "YDALAPI::Spell::YSpellSubTask": [
+    "cancel",
+    "execute"
+   ],
+   "YDALAPI::Spell::YSpellTaskCallback": [
+    "onRichContentChanged",
+    "onSpellFinished"
+   ],
+   "YDALAPI::Spell::YSpellTaskFactory": [
+    "createTask"
+   ],
+   "YDALAPI::Spell::YSpellTaskManager": [
+    "cancelAllTasks",
+    "startTask",
+    "workerThread"
+   ],
+   "YDALAPI::Spell::YSpellTaskQuene": [
+    "cancel",
+    "createPinYinSpellTasks",
+    "createWordSpellTasks",
+    "execute",
+    "initSubTasks"
+   ],
+   "YDALAPI::Spell::YSpellUtils": [
+    "getPinYinPhonetic",
+    "haveSpell"
+   ],
+   "YDALAPI::Spell::YWordSpellSubTask": [
+    "cancel",
+    "execute"
+   ],
+   "YDALAPI::YSpellModule": [
+    "haveSpell",
+    "spell",
+    "stop"
+   ],
+   "YDALBASEAPI::observer": [
+    "Dispose"
+   ],
+   "YDALBASEAPI::observer::Dispose": [
+    "clear",
+    "dispose"
+   ],
+   "YDALBASEAPI::observer::detail": [
+    "ObserverImpl"
+   ],
+   "YSpellManager": [
+    "connectSoundPlayerObserver",
+    "disconnectSoundPlayerObserver",
+    "getPinYinPhonetic",
+    "haveSpell",
+    "onMediaPlayEndChange",
+    "relaese",
+    "replay",
+    "reset",
+    "setContent",
+    "setDisableReplay",
+    "setPhonics",
+    "setRichContent",
+    "spell",
+    "startSpeech",
+    "stop"
+   ],
+   "YSpellManagerPrivate": [
+    "getPinYinPhonetic",
+    "haveSpell"
+   ],
+   "nlohmann": [
+    "basic_json"
+   ],
+   "nlohmann::detail": [
+    "exception",
+    "from_json",
+    "invalid_iterator",
+    "iter_impl",
+    "json_ref",
+    "json_sax_dom_callback_parser",
+    "json_sax_dom_parser",
+    "lexer",
+    "lexer_base",
+    "other_error",
+    "out_of_range",
+    "output_string_adapter",
+    "parse_error",
+    "parser",
+    "serializer",
+    "type_error"
+   ],
+   "nlohmann::detail::dtoa_impl": [
+    "format_buffer",
+    "grisu2",
+    "grisu2_digit_gen",
+    "grisu2_round"
+   ],
+   "nlohmann::detail::dtoa_impl::diyfp": [
+    "mul"
+   ],
+   "nlohmann::detail::exception": [
+    "name"
+   ],
+   "nlohmann::detail::out_of_range": [
+    "create"
+   ],
+   "nlohmann::detail::parse_error": [
+    "create",
+    "position_string"
+   ],
+   "nlohmann::detail::type_error": [
+    "create"
+   ]
+  },
+  "imported": [
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "_Unwind_Resume",
+   "_ZN11YDALBASEAPI6YTimer5startEv",
+   "_ZN11YDALBASEAPI6YTimerC1EiiSt8functionIFvvEEPN4asio10io_contextE",
+   "_ZN11YDALBASEAPI6YTimerD1Ev",
+   "_ZN11YDALBASEAPI8StrUtils13UTF8ToUnicodeERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN11YDALBASEAPI8StrUtils13UnicodeToUTF8ERKNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEEE",
+   "_ZN11YDALBASEAPI9FileUtils10fileExistsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI18YSoundPlayerModule4playERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_S8_i",
+   "_ZN7YDALAPI18YSoundPlayerModule8InstanceEv",
+   "_ZN7YDALAPI18YSoundPlayerModule8playFileENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEmfbm",
+   "_ZN7YDALAPI20YDictQueryConnection6lookUpERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_bRKbSA_",
+   "_ZN7YDALAPI20YDictQueryConnection8InstanceEv",
+   "_ZN7YDALAPI21YSettingManagerModule8InstanceEv",
+   "_ZN7YLogger8InstanceEv",
+   "_ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv",
+   "_ZNK7YDALAPI21YSettingManagerModule17autoPronounceTypeEv",
+   "_ZNKSt13runtime_error4whatEv",
+   "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEPKc",
+   "_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareERKS4_",
+   "_ZNKSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE6substrEmm",
+   "_ZNSo9_M_insertImEERSoT_",
+   "_ZNSolsEb",
+   "_ZNSolsEi",
+   "_ZNSt12bad_weak_ptrD1Ev",
+   "_ZNSt13runtime_errorC1EPKc",
+   "_ZNSt13runtime_errorC1ERKS_",
+   "_ZNSt13runtime_errorD1Ev",
+   "_ZNSt18condition_variable10notify_oneEv",
+   "_ZNSt18condition_variable4waitERSt11unique_lockISt5mutexE",
+   "_ZNSt18condition_variableC1Ev",
+   "_ZNSt18condition_variableD1Ev",
+   "_ZNSt6chrono3_V212steady_clock3nowEv",
+   "_ZNSt6thread15_M_start_threadESt10unique_ptrINS_6_StateESt14default_deleteIS1_EEPFvvE",
+   "_ZNSt6thread4joinEv",
+   "_ZNSt6thread6_StateD2Ev",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructEmc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmPKc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6insertEmRKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6resizeEmc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9push_backEc",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_",
+   "_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEE10_M_disposeEv",
+   "_ZNSt8ios_base4InitC1Ev",
+   "_ZNSt8ios_base4InitD1Ev",
+   "_ZNSt9exceptionD2Ev",
+   "_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l",
+   "_ZSt17__throw_bad_allocv",
+   "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base",
+   "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base",
+   "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base",
+   "_ZSt19__throw_logic_errorPKc",
+   "_ZSt20__throw_length_errorPKc",
+   "_ZSt20__throw_system_errori",
+   "_ZSt24__throw_out_of_range_fmtPKcz",
+   "_ZSt25__throw_bad_function_callv",
+   "_ZSt28_Rb_tree_rebalance_for_erasePSt18_Rb_tree_node_baseRS_",
+   "_ZSt28__throw_bad_array_new_lengthv",
+   "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+   "_ZSt9terminatev",
+   "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+   "_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE",
+   "_ZTINSt6thread6_StateE",
+   "_ZTISt12bad_weak_ptr",
+   "_ZTISt9exception",
+   "_ZTVN10__cxxabiv117__class_type_infoE",
+   "_ZTVN10__cxxabiv120__si_class_type_infoE",
+   "_ZTVN10__cxxabiv121__vmi_class_type_infoE",
+   "_ZTVSt12bad_weak_ptr",
+   "_ZdlPvm",
+   "_Znwm",
+   "__cxa_allocate_exception",
+   "__cxa_atexit",
+   "__cxa_begin_catch",
+   "__cxa_end_catch",
+   "__cxa_finalize",
+   "__cxa_free_exception",
+   "__cxa_rethrow",
+   "__cxa_throw",
+   "__errno_location",
+   "__getauxval",
+   "__gmon_start__",
+   "__gxx_personality_v0",
+   "__libc_single_threaded",
+   "__stack_chk_fail",
+   "__stack_chk_guard",
+   "localeconv",
+   "memcmp",
+   "memcpy",
+   "memmove",
+   "memset",
+   "pthread_cond_clockwait",
+   "pthread_mutex_lock",
+   "pthread_mutex_unlock",
+   "snprintf",
+   "strcmp",
+   "strlen",
+   "strtod",
+   "strtoll",
+   "strtoull"
+  ]
+ },
+ "libs/arm64-orange/libjsapi_spell.so": {
+  "soname": "libjsapi_spell.so",
+  "needed": [
+   "libbusiness_spell.so",
+   "libyddal_business.so",
+   "libyddal_business_core.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libgetdevicename.so",
+   "libblobmsg_json.so",
+   "libubox.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libyddal_adapter_core.so",
+   "libydhal_base.so",
+   "libydhal_ota.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libyddal_base_controls.so",
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "summary": {
+   "dynsym": 308,
+   "exported": 212,
+   "exported_func": 157,
+   "imported": 95,
+   "mangled_classes": 8,
+   "mangled_methods": 24
+  },
+  "classes": {
+   "C11FuncTask": [
+    "run"
+   ],
+   "JQBaseObject": [
+    "OnCtor",
+    "OnGCMark",
+    "OnInit",
+    "_OnSignalMagic"
+   ],
+   "JQFunctionTemplate": [
+    "SetProtoMethod"
+   ],
+   "JQReturnValue": [
+    "ThrowTypeError"
+   ],
+   "JQString": [
+    "_convert"
+   ],
+   "JQuick": [
+    "Mutex",
+    "REF_BASE",
+    "Task",
+    "apply_cxx11",
+    "sp",
+    "weakref_impl",
+    "wp"
+   ],
+   "JSSpellProxy": [
+    "OnGCCollect",
+    "haveSpell",
+    "initObserver",
+    "richContentChanged",
+    "spell",
+    "spellFinished",
+    "stop"
+   ],
+   "YDALBASEAPI": [
+    "Reference",
+    "observer"
+   ]
+  },
+  "nested_groups": {
+   "C11FuncTask": [
+    "run"
+   ],
+   "JQBaseObject": [
+    "OnCtor",
+    "OnGCMark",
+    "OnInit",
+    "_OnSignalMagic"
+   ],
+   "JQFunctionTemplate": [
+    "SetProtoMethod"
+   ],
+   "JQReturnValue": [
+    "ThrowTypeError"
+   ],
+   "JQString": [
+    "_convert"
+   ],
+   "JQuick": [
+    "Mutex",
+    "apply_cxx11",
+    "sp",
+    "wp"
+   ],
+   "JQuick::REF_BASE": [
+    "REF",
+    "UNREF"
+   ],
+   "JQuick::Task": [
+    "tryCleanup"
+   ],
+   "JQuick::weakref_impl": [
+    "attempt_refStrong",
+    "deref_weak"
+   ],
+   "JSSpellProxy": [
+    "OnGCCollect",
+    "haveSpell",
+    "initObserver",
+    "richContentChanged",
+    "spell",
+    "spellFinished",
+    "stop"
+   ],
+   "YDALBASEAPI": [
+    "Reference"
+   ],
+   "YDALBASEAPI::observer::Dispose": [
+    "dispose"
+   ]
+  },
+  "imported": [
+   "JS_AddModuleExport",
+   "JS_FreeAtom",
+   "JS_FreeCString",
+   "JS_NewAtom",
+   "JS_NewCModule",
+   "JS_NewObject",
+   "JS_NewStringLen",
+   "JS_SetModuleExport",
+   "JS_SetPropertyStr",
+   "JS_ThrowTypeError",
+   "JS_ToCStringLen2",
+   "_ITM_deregisterTMCloneTable",
+   "_ITM_registerTMCloneTable",
+   "_Unwind_Resume",
+   "_ZN12JQBaseObject12FromJSObjectE7JSValue",
+   "_ZN12JQBaseObject16_SignalDoPublishEPS_jP9JSContextRSt6vectorI7JSValueSaIS4_EE",
+   "_ZN12JQBaseObjectC2EP9JSContext7JSValue",
+   "_ZN12JQBaseObjectD2Ev",
+   "_ZN16JQObjectPropertyC1Ev",
+   "_ZN16JQObjectPropertyD1Ev",
+   "_ZN16JQObjectTemplate12_setPropertyEjRK16JQObjectProperty",
+   "_ZN16JQObjectTemplate4_SetEPKcSt8functionIFvR22JQFunctionCallbackInfoEEi",
+   "_ZN18JQFunctionTemplate11GetFunctionEv",
+   "_ZN18JQFunctionTemplate16InstanceTemplateEv",
+   "_ZN18JQFunctionTemplate17PrototypeTemplateEv",
+   "_ZN18JQFunctionTemplate3NewEP9JSContextRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN6JQuick6Looper8myLooperEv",
+   "_ZN6JQuick7Handler3runEPNS_4TaskE",
+   "_ZN6JQuick7HandlerC1ENS_2spINS_6LooperEEE",
+   "_ZN7YDALAPI12YSpellModule4stopEv",
+   "_ZN7YDALAPI12YSpellModule5spellERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES8_",
+   "_ZN7YDALAPI12YSpellModule9haveSpellERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+   "_ZN7YDALAPI12YSpellModuleC1Ev",
+   "_ZN7YDALAPI12YSpellModuleD1Ev",
+   "_ZN7YLogger8InstanceEv",
+   "_ZN7YLogger9LogStreamB5cxx11EPKc12ylog_level_tS1_mS1_mlPv",
+   "_ZNK6JQuick6Looper11getThreadIdEv",
+   "_ZNK6JQuick7Handler9getLooperEv",
+   "_ZNSt12bad_weak_ptrD1Ev",
+   "_ZNSt13runtime_errorC1EPKc",
+   "_ZNSt13runtime_errorD1Ev",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE13_S_copy_charsEPcPKcS7_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1EOS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC1ERKS4_",
+   "_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED1Ev",
+   "_ZNSt8ios_base4InitC1Ev",
+   "_ZNSt8ios_base4InitD1Ev",
+   "_ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base",
+   "_ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base",
+   "_ZSt19__throw_logic_errorPKc",
+   "_ZSt20__throw_length_errorPKc",
+   "_ZSt20__throw_system_errori",
+   "_ZSt25__throw_bad_function_callv",
+   "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+   "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc",
+   "_ZTI12JQBaseObject",
+   "_ZTISt12bad_weak_ptr",
+   "_ZTISt13runtime_error",
+   "_ZTVN10__cxxabiv117__class_type_infoE",
+   "_ZTVN10__cxxabiv120__si_class_type_infoE",
+   "_ZTVSt12bad_weak_ptr",
+   "_ZdlPvm",
+   "_Znwm",
+   "__JS_FreeValue",
+   "__cxa_allocate_exception",
+   "__cxa_atexit",
+   "__cxa_begin_catch",
+   "__cxa_end_catch",
+   "__cxa_finalize",
+   "__cxa_free_exception",
+   "__cxa_rethrow",
+   "__cxa_throw",
+   "__getauxval",
+   "__gmon_start__",
+   "__gxx_personality_v0",
+   "__libc_single_threaded",
+   "__stack_chk_fail",
+   "__stack_chk_guard",
+   "jquick_atomic_dec",
+   "jquick_atomic_inc",
+   "jquick_mutex_create",
+   "jquick_mutex_destroy",
+   "jquick_mutex_lock",
+   "jquick_mutex_unlock",
+   "jquick_thread_get_current",
+   "memcpy",
+   "memmove",
+   "memset",
+   "pthread_mutex_lock",
+   "pthread_mutex_unlock",
+   "registerCModuleLoader",
+   "strcmp",
+   "strlen"
+  ]
+ }
+}

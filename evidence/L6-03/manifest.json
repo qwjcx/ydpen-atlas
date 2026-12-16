@@ -1,0 +1,171 @@
+{
+  "bucket": "L6-03",
+  "title": "ASR 模型与数据（wenet pipeline）",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-16",
+  "tier": "Tier 1 公开脱敏摘录",
+  "note": "只读静态采集（服务器 rootfs_x + inventory.json 基线）与笔上只读探针；不含模型权重本体、固件、密钥/凭据值、完整 SN、设备 IP、本机绝对路径或构建路径。",
+  "capture_method": "ssh 只读（stat/sha256sum/md5sum/xxd/strings/readelf/wc）+ python3 解析（zipfile/npy 头/自写 protobuf/struct）+ 39 个 .amr zipfile 扫描 + 笔上只读 sh -s",
+  "items": [
+    {
+      "id": "E-2d4efdfe5205",
+      "sha256": "2d4efdfe5205de13c50d79cc815fbafce9086c1442fbce41e0b7fc8a44cb95bd",
+      "size_bytes": 1917,
+      "path": "evidence/L6-03/01_inventory.txt",
+      "description": "inventory.json 基线：asr/ 7 文件 + libyasr2/SoundRecord/speechasr.json 等的 bytes/mode/sha256 与合计",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-1e210e300889",
+      "sha256": "1e210e300889329ae3b009cc1aaadc2bcfe8ecb44fbdde0b3c7573bea71ddaa0",
+      "size_bytes": 2302,
+      "path": "evidence/L6-03/02_conf.json",
+      "description": "output/asr/conf.json 原文（wenet pipeline 模型配置，2302 B）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-31a3f0209f4f",
+      "sha256": "31a3f0209f4fc8f66ebec52ea5dbc905fe8742d25842efc99d36660de036267d",
+      "size_bytes": 122,
+      "path": "evidence/L6-03/03_speechasr_redacted.txt",
+      "description": "speechasr.json 字段名（值全部脱敏）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-2ad2fbfee129",
+      "sha256": "2ad2fbfee129ac246c87b33cde89ec3d50b66945bcf5303f507121ca6579cdf5",
+      "size_bytes": 3412,
+      "path": "evidence/L6-03/04_headers.txt",
+      "description": "4gram/onnx/npz/ncnn_bin 前 128 B hexdump 与 cnnblock/model.param 原文",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-0444986cae49",
+      "sha256": "0444986cae49b2e2773848b3fdb905506e3e91ad738e82e82eeae5ff77ab26db",
+      "size_bytes": 54713,
+      "path": "evidence/L6-03/05_npz_structure.json",
+      "description": "model-weight.npz 全部 293 个 .npy 条目（name/dtype/shape/size）与汇总（dtype/形状/层号/scale）",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-a1a33e737765",
+      "sha256": "a1a33e737765e46cab72d96677d963fcbf2d5c3f89d2bfc034887f49c83c1bcc",
+      "size_bytes": 2995,
+      "path": "evidence/L6-03/06_onnx_graph.json",
+      "description": "cnn.onnx protobuf 解析：ir/opset/输入输出/4 initializer/4 node/属性",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-9f0bbc677631",
+      "sha256": "9f0bbc67763167868e67322ca9617c11c9d8891aa124ed80220ffffb5184c72b",
+      "size_bytes": 1241,
+      "path": "evidence/L6-03/07_ncnn_model.json",
+      "description": "cnnblock/model.model 布局、与 ONNX initializer 字节匹配、float 统计",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-6592e504e238",
+      "sha256": "6592e504e23842366290b6ad5b76898d12e51b3c7889d3ef1c434733481b3399",
+      "size_bytes": 1065,
+      "path": "evidence/L6-03/08_kenlm_header.txt",
+      "description": "4gram.bin KenLM magic/头字段/计数/排序哈希段观察",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-998a617cd3f1",
+      "sha256": "998a617cd3f103f59dc9f2ee5166ce287a0853f0673f596c89836b1710541a77",
+      "size_bytes": 675,
+      "path": "evidence/L6-03/09_words_txt.txt",
+      "description": "words.txt 11639 行、id 0..11638 连续、特殊 token 与首尾样本",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-f149b43a59b6",
+      "sha256": "f149b43a59b6bc0bbe522e29666a2a73d5745dfcd79d1d2c4fe880087eed08dc",
+      "size_bytes": 6955,
+      "path": "evidence/L6-03/10_libyasr2_strings.txt",
+      "description": "libyasr2.so NEEDED/dynsym(ydasroffline 18) 与脱敏后的配置键/加载字符串",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-6558e5d84214",
+      "sha256": "6558e5d84214626429aaafd623d984efafdbf2e976ab9945ff06c84304b448c1",
+      "size_bytes": 8943,
+      "path": "evidence/L6-03/11_soundrecord_probe.txt",
+      "description": "SoundRecord NEEDED、导入的 12 个 ydasroffline 符号与相关路径/模式串",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-099bd1fad1ff",
+      "sha256": "099bd1fad1ffca6e00a8f1510941a287825a9322d3ef5444eb209877bea7ad96",
+      "size_bytes": 5722,
+      "path": "evidence/L6-03/12_live_pen.txt",
+      "description": "笔上只读：asr 目录/md5/libyasr2 maps/SoundRecord.log loader 行/已安装树查找",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-2dfe31e58b25",
+      "sha256": "2dfe31e58b25a6a4ea02d9e2b3b49b45195ddeed88874ed2db934075376de9b5",
+      "size_bytes": 32447,
+      "path": "evidence/L6-03/13_amr_scan_summary.json",
+      "description": "39 个预设 .amr ZIP 扫描：无 ASR 模型文件；JS 原子/构建期串计数",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-0abbcf6d894d",
+      "sha256": "0abbcf6d894dd78e19597cbd42484584471d037910f756183d00b00d42326cbe",
+      "size_bytes": 4433,
+      "path": "evidence/L6-03/README.md",
+      "description": "证据包说明、复现命令、口径与限制",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-1bb608a2c799",
+      "sha256": "1bb608a2c7998710448377ed56bab71e825f66390d234cff0ba22a1c5615f55b",
+      "size_bytes": 2163,
+      "path": "evidence/L6-03/scripts/gen_inventory.py",
+      "description": "本地脚本：从 inventory.json 产出 01",
+      "replay": "replay"
+    },
+    {
+      "id": "E-679f869c44b9",
+      "sha256": "679f869c44b9318f73e0fc1bba77ca8f267d14688524e6a627bdfa34315197e7",
+      "size_bytes": 4053,
+      "path": "evidence/L6-03/scripts/gen_manifest.py",
+      "description": "生成本 manifest 的脚本",
+      "replay": "replay"
+    },
+    {
+      "id": "E-361a77d9e8d3",
+      "sha256": "361a77d9e8d3aefb4ffb230307918ab9109149858adf2d876135d5fc1e392620",
+      "size_bytes": 2846,
+      "path": "evidence/L6-03/scripts/live_pen.sh",
+      "description": "笔上只读探针（stdin 执行）：产出 12",
+      "replay": "replay"
+    },
+    {
+      "id": "E-0194343277f1",
+      "sha256": "0194343277f10d0cffde65cbc98bd704e303cc602deeb6178fb71efc2c513b29",
+      "size_bytes": 13164,
+      "path": "evidence/L6-03/scripts/probe_asr_static.py",
+      "description": "服务器只读采集脚本：产出 02-09（conf/npz/onnx/ncnn/kenlm/words）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-ecc53c30b94c",
+      "sha256": "ecc53c30b94c19ffb86f42cfc600a5e7503a916d18e4360e25485eb7a94936e5",
+      "size_bytes": 5416,
+      "path": "evidence/L6-03/scripts/probe_elf_strings.sh",
+      "description": "服务器只读 ELF 采集脚本：产出 10-11（含构建路径剔除）",
+      "replay": "replay"
+    },
+    {
+      "id": "E-633bf57c0481",
+      "sha256": "633bf57c04812b0cb7f240a38dad4463b646032c85d9191121f36bf7a87e457c",
+      "size_bytes": 4306,
+      "path": "evidence/L6-03/scripts/scan_amr.py",
+      "description": "服务器只读脚本：扫描 39 个预设 .amr，产出 13",
+      "replay": "replay"
+    }
+  ]
+}

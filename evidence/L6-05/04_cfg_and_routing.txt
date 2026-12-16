@@ -1,0 +1,40 @@
+# L6-05 rk3562.cfg 全文与路由表（recorded）
+snapshot: SNAP-2026-12-15
+设备路径: /oem/YoudaoDictPen/output/ocr/rk3562.cfg（1030 B, sha256 d5e42df54b7e76de83b9b7696ebddafc0179fd84e49f3a4da1865b4688525f47）
+
+## 1. 原文
+{
+  "det_model" : "orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt",
+  "paragraph_model" : "orange-parag-fp16-v6.0.2.2.rknn.encrypt",
+  "formula_model" : "orange-formula_det-v9.0.1.0.rknn.encrypt",
+  "ocr_model_standard" : ["int8_model_lpdarknet_rs512_fc512_hybirdctc_32x640_iter56w_v2.7rm_spp3x3-sim-b20.rknn", "int8_model_lpdarknet_rs512_fc512_hybirdctc_32x1600_iter56w_v2.7rm_spp3x3-sim-b20.rknn"],
+  "ocr_model_standard_label" : ["label.skq.23500", "label.skq.23500"],
+  "ocr_model_pro" : ["orange-rec-32x1280-v9.0.1.2.rknn.encrypt", "orange-rec-32x640-v9.0.1.2.rknn.encrypt", "orange-rec-32x320-v9.0.1.2.rknn.encrypt"],
+  "ocr_model_std_lite" : ["orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt", "orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt", "orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt"],
+  "ocr_model_pro_label" : ["label.skq.23377", "label.skq.23377", "label.skq.23377"],
+  "ocr_model_std_lite_label" : ["label.skq.23377", "label.skq.23377", "label.skq.23377"],
+  "torn_line": "orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt"
+}
+
+## 2. 路由键 → 模型 → 标签 → 在盘
+| cfg 键 | 模型文件名 | 标签键/值 | 在盘 | 角色 |
+|---|---|---|---|---|
+| det_model | orange-detect-v1.0.1-v6.0.2.2.rknn.encrypt | — | 是 | 检测 |
+| paragraph_model | orange-parag-fp16-v6.0.2.2.rknn.encrypt | — | 是 | 段落 |
+| formula_model | orange-formula_det-v9.0.1.0.rknn.encrypt | — | 是 | 公式检测 |
+| ocr_model_standard[0] | int8_model_lpdarknet_rs512_fc512_hybirdctc_32x640_iter56w_v2.7rm_spp3x3-sim-b20.rknn | ocr_model_standard_label: label.skq.23500 | **否** | 标准识别（旧/未随包） |
+| ocr_model_standard[1] | int8_model_lpdarknet_rs512_fc512_hybirdctc_32x1600_iter56w_v2.7rm_spp3x3-sim-b20.rknn | ocr_model_standard_label: label.skq.23500 | **否** | 标准识别（旧/未随包） |
+| ocr_model_pro[0] | orange-rec-32x1280-v9.0.1.2.rknn.encrypt | ocr_model_pro_label: label.skq.23377 | 是 | 识别 pro 1280 |
+| ocr_model_pro[1] | orange-rec-32x640-v9.0.1.2.rknn.encrypt | ocr_model_pro_label: label.skq.23377 | 是 | 识别 pro 640 |
+| ocr_model_pro[2] | orange-rec-32x320-v9.0.1.2.rknn.encrypt | ocr_model_pro_label: label.skq.23377 | 是 | 识别 pro 320 |
+| ocr_model_std_lite[0] | orange-rec-flow-32x1600-v6.0.2.2.rknn.encrypt | ocr_model_std_lite_label: label.skq.23377 | 是 | 识别 std_lite/flow 1600 |
+| ocr_model_std_lite[1] | orange-rec-flow-32x640-v6.0.2.2.rknn.encrypt | ocr_model_std_lite_label: label.skq.23377 | 是 | 识别 std_lite/flow 640 |
+| ocr_model_std_lite[2] | orange-rec-flow-32x320-v6.0.2.2.rknn.encrypt | ocr_model_std_lite_label: label.skq.23377 | 是 | 识别 std_lite/flow 320 |
+| torn_line | orange-torn-line-v1.0-v6.0.2.2.rknn.encrypt | — | 是 | 断行判定 |
+
+## 3. 计数口径
+- cfg 中 .rknn 文件名出现 12 次且互异：在盘 10 + 不在盘 2（OCR_model_standard 两个宽度档）。
+- cfg 中标签文件引用 label.skq.23377（6 次：pro 3 + std_lite 3）与 label.skq.23500（2 次，不在盘）。
+- 与 numbers.json 的 ocr_models_referenced_by_cfg=11 不一致 → 见卡片 Proposal。
+- 与 numbers.json 的 ocr_models_on_disk=10 一致。
+- 观察到的类维不一致：std_lite(flow) 输出类维 23247，但 cfg 绑定 label.skq.23377（23376 条+隐含 0）→ 语义未知，见卡片未知项。

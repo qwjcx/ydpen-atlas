@@ -1,0 +1,210 @@
+{
+ "bucket": "L5-12",
+ "title": "学习营",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001673244388308",
+  "installed_tree": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001673244388308/a (fetched read-only via ssh tar; kept in raw/a, not published)",
+  "preset_amr": "oem/secondary/etc/miniapp/resources/presetpkgs/8001673244388308.amr (8,369,947 B, sha256 4e2c1808c3b9..., 813 members; matches installed manifest.json sha256 1ceffc3b69a5...)"
+ },
+ "redaction": [
+  "无完整 SN / 无设备 IP（<pen-ip>）/ 无本机绝对路径",
+  ".so 内构建机源码路径串已剔除（22 条）",
+  "device_probe 只含路径/大小/计数/表名，不含表行与用户内容",
+  "未收录任何密钥/凭据值；仅保留签名字段与函数符号名"
+ ],
+ "entries": [
+  {
+   "alias": "L5-12#1",
+   "eid": "E-9b99e854438b",
+   "file": "evidence/L5-12/stats.json",
+   "bytes": 610,
+   "sha256": "9b99e854438b14bc326091a761a01aacdf0b2bc09105413bbde22fcb65dbbf2d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本桶计数汇总：文件/字节/js.bin/atom/require 边/页/图片/cert/UI 文案"
+  },
+  {
+   "alias": "L5-12#2",
+   "eid": "E-2795c624b185",
+   "file": "evidence/L5-12/atom_tables.json",
+   "bytes": 375914,
+   "sha256": "2795c624b185a147397fa46a7eb4c985ac8cae70d4b75f933669e7eaf831457a",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "97 个 js.bin 的 QuickJS atom 表（20571 atom，宽字符 372）"
+  },
+  {
+   "alias": "L5-12#3",
+   "eid": "E-41b823485e77",
+   "file": "evidence/L5-12/depgraph.json",
+   "bytes": 28908,
+   "sha256": "41b823485e7713e75e693c66c713368e11ed871d4e66839706944a6a5eddd748",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：97 节点 / 548 边 / 27 根 / 0 悬空"
+  },
+  {
+   "alias": "L5-12#4",
+   "eid": "E-0e15aceeefce",
+   "file": "evidence/L5-12/pages.json",
+   "bytes": 7208,
+   "sha256": "0e15aceeefceced4e54f5a34d440e2154ef4bc77f6f684aa7b79fc0568f50309",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "25 条页面路由 → 实现模块 / 主题壳（dictpen·apollo·y06）映射"
+  },
+  {
+   "alias": "L5-12#5",
+   "eid": "E-a48dd577778e",
+   "file": "evidence/L5-12/jsapi_usage.json",
+   "bytes": 14141,
+   "sha256": "a48dd577778ee1c534563bc5ed46f831a02604be1f60af0e0315cb746ffe26b1",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本 app JS*Proxy 成员在 JS atom 中的引用面（104/234）+ 框架模块字面量 + 基础设施 atom"
+  },
+  {
+   "alias": "L5-12#6",
+   "eid": "E-1b02191ed126",
+   "file": "evidence/L5-12/ui_strings.json",
+   "bytes": 10788,
+   "sha256": "1b02191ed126ed85f49def17b2df9d55eec0adf227cc334de456f6f9635df98e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "54 个模块的宽字符中文 UI 文案 371 条"
+  },
+  {
+   "alias": "L5-12#7",
+   "eid": "E-c90c03ef83cd",
+   "file": "evidence/L5-12/img_audit.json",
+   "bytes": 10887,
+   "sha256": "c90c03ef83cdd877cd566f2852a5d3fe28b39e30cf88edd809f32abe0a8be71f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "图片对账：盘上 713（png 655/jpg 56/gif 1/jpeg 1），atom 引用 189"
+  },
+  {
+   "alias": "L5-12#8",
+   "eid": "E-4c4107085a00",
+   "file": "evidence/L5-12/so_endpoints.json",
+   "bytes": 7607,
+   "sha256": "4c4107085a005af5c6ad56d066f9f7c92c205fc81af9e7c8d9262c121428b7b0",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的可读串提取：URL、39 条 /studygroup API、47 张表、注册串、init 导出、签名符号名"
+  },
+  {
+   "alias": "L5-12#9",
+   "eid": "E-58c9efb3feee",
+   "file": "evidence/L5-12/elf_report.json",
+   "bytes": 699654,
+   "sha256": "58c9efb3feeea94f1e50ddd365468f3fbfe5f506fda75955ae7df6c478e9088e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF64 全量解析：段/DT_NEEDED/dynsym 全表/6 个 JS*Proxy 类成员"
+  },
+  {
+   "alias": "L5-12#10",
+   "eid": "E-d3e5162e3a7b",
+   "file": "evidence/L5-12/app_audit.txt",
+   "bytes": 1393,
+   "sha256": "d3e5162e3a7ba45f7e1181afa445444238e0564284ca3d68cef79a6137921925",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert 对盘上逐条 size+md5 对账（811 条，809 一致，2 条 .so 路径改名）"
+  },
+  {
+   "alias": "L5-12#11",
+   "eid": "E-334e35f28836",
+   "file": "evidence/L5-12/appid_constants.json",
+   "bytes": 5838,
+   "sha256": "334e35f288363db19005118409fdf5e696992ab973000c7a2a19cc3382c1e2ae",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "Constant 模块内 87 组 appid↔别名（含自身 StudyGroup）"
+  },
+  {
+   "alias": "L5-12#12",
+   "eid": "E-87cad04d0e35",
+   "file": "evidence/L5-12/device_probe.txt",
+   "bytes": 2852,
+   "sha256": "87cad04d0e352ce1a5e080b15aef1726831a4011a8060cadedaa0f4b9eba1c68",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针（recorded）：安装树/数据目录/studygroup.db 413696 B/47 张表名/进程映射"
+  },
+  {
+   "alias": "L5-12#13",
+   "eid": "E-647fbea6690a",
+   "file": "evidence/L5-12/README.md",
+   "bytes": 3151,
+   "sha256": "647fbea6690ad9dafeddca55e34662a0ac874aece7114bccb3bcba107c66163c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现步骤、口径与保密边界"
+  },
+  {
+   "alias": "L5-12#14",
+   "eid": "E-30481f760279",
+   "file": "evidence/L5-12/elf_scan.mjs",
+   "bytes": 4782,
+   "sha256": "30481f7602798c028884469ac597ba1c0454fbbca51ac34b9d7dae4c9ec4800f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：ELF64 解析器（dynsym/NEEDED/RUNPATH/JS*Proxy 成员）"
+  },
+  {
+   "alias": "L5-12#15",
+   "eid": "E-ce6ee410524c",
+   "file": "evidence/L5-12/build_evidence.mjs",
+   "bytes": 10872,
+   "sha256": "ce6ee410524c659cd25796395a0484335ee7c58c9a282ccda3871e1508e029cd",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：atom 解析、require 图、页面映射、JSAPI 使用面、图片对账、.so 串提取、stats"
+  },
+  {
+   "alias": "L5-12#16",
+   "eid": "E-bab65a91919e",
+   "file": "evidence/L5-12/build_extras.mjs",
+   "bytes": 3681,
+   "sha256": "bab65a91919e6ca914c511e38d637ae2f145b3d266e98d52f1da6658d33331b9",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：appid 常量表、签名符号名、device_probe.txt"
+  },
+  {
+   "alias": "L5-12#17",
+   "eid": "E-2a185bf2c1e7",
+   "file": "evidence/L5-12/make_manifest.mjs",
+   "bytes": 3503,
+   "sha256": "2a185bf2c1e774598b824801588465c10b118375fecaa9b20ef44639d057dc0e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：生成本 manifest.json"
+  },
+  {
+   "alias": "L5-12#18",
+   "eid": "E-1828e5cff1f1",
+   "file": "evidence/L5-12/fetch_a.sh",
+   "bytes": 534,
+   "sha256": "1828e5cff1f1b6fe74e6f5d56c4925fb0f75b1773c1916b711903a586e992a25",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "脚本：设备只读 tar 取回 a/ 树到 raw/a（需传 pen-ip 与密钥路径）"
+  },
+  {
+   "alias": "L5-12#19",
+   "eid": "E-b52f328ea160",
+   "file": "evidence/L5-12/probe_tree.sh",
+   "bytes": 1136,
+   "sha256": "b52f328ea16084483e9460f15fc4dbf399a76ad400f96ff95425ee374c39937b",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "脚本：设备只读探针（ls/du/find/ps/maps/表名）"
+  }
+ ]
+}

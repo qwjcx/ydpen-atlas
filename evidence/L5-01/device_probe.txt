@@ -1,0 +1,40 @@
+# L5-01 网易云音乐 — 只读设备探针记录（2026-12-16 执行；SNAP-2026-12-15 窗口）
+# 方法：本地只读脚本经 stdin 交给 ssh 'sh -s'（命令仅 ls/find/du/stat/md5sum/grep/ps/cat /proc）。
+# 脱敏：不收录设备主机名、SN、用户内容文件名/ID。
+
+[1] 安装树（appid=8001649731775833）
+path = /userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833
+top  = a/ , data/   （a/ 为代码资源树；L4-06 §7.1 的 dump 38 段已证实该 appid 仅已安装、不在 39 预设 .amr）
+a/ 文件数 = 395 ；字节合计（逐文件求和）= 9,715,755
+a/ du -sb = 9,785,387
+a/ 扩展分布 = .js.bin 119, .png 273, .so 2, .json 1
+a/ 目录 = libs/ (2 .so) , providers/ (1 .js.bin) , assets/images/ (4 png) , images/ (268 png)
+a/manifest.json md5 = 37a6ea55bb3edbe38bf4101b7ec8f62a
+a/libs/libbusiness_cloudmusic_601418936.so  1,556,304 B md5 4c72b85767f1aca43c186e4315f40660
+a/libs/libjsapi_cloudmusic_601418936.so    1,430,976 B md5 759d7b1d3333e88893b5626987c6d834
+（以上 md5 与本地解包 raw/a 完全一致）
+
+[2] data/（用户数据；只取计数/结构，不取内容）
+data/database/cloudmusic.db  860,160 B  (mtime 2026-12-14 22:32)
+data/resource/cloudMusic/online/music/ : 119 个子目录；52 个 .lrc；无音频文件入树
+find data -type f = 53（1 .db + 52 .lrc）；find data/resource -type d = 124；du -sb data = 1,448,839
+
+[3] .so 字符串中的固定路径 vs 设备实况
+/userdisk/database/ 存在，含 5 个其它业务 db（history/parentcontrol/studytimespan/translator/wordbook），无 cloudmusic.db
+/userdisk/resource/ 不存在 → 与 .so 内 /userdisk/database/cloudmusic.db、/userdisk/resource/cloudMusic/ 两串不一致
+实际实例数据在 pkg 目录 data/ 下（见 [2]）。路径解析规则【未知】
+
+[4] 进程与映射（探针时点）
+/usr/bin/miniapp 运行中，pid=222（/proc/222/exe -> /usr/bin/miniapp），cmdline=/usr/bin/miniapp
+/proc/222/maps : libfalcon 4 段、libquickjs 4 段、cloudmusic 0 段 → 探针时点 app 未加载
+
+[5] 其它
+/userdisk/secondary/miniapp/data/mini_app/pkg 下共 38 个包目录（含本 appid）
+
+[6] 日志（轮转，只做命中计数）
+/userdata/applog/YD_PEN_APP.log     142,963 B  cloudmusic 命中 0
+/userdata/applog/YD_PEN_APP.log.7 1,228,815 B  命中 31
+/userdata/applog/YD_PEN_APP.log.8 1,228,805 B  命中 96
+/userdata/applog/YD_PEN_APP.log.9 1,228,857 B  命中 74
+/userdata/applog/DictPen_20261216_020725.log 49,789 B 命中 1
+→ 最近一次可见 cloudmusic 活动时间：2026-12-14 21:45（日志 .9，见 runtime_logs.txt）

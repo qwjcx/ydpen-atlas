@@ -1,0 +1,1122 @@
+{
+ "meta": {
+  "spec": "SPEC.md",
+  "created": "2026-12-15",
+  "buckets": 100,
+  "cross_chapters": 7,
+  "w0_delivered": "6/6 (2026-12-15)",
+  "w0_reviewed": "2026-12-15 (G6 issues fixed; gate PASS; redact 0)",
+  "frozen": "v1 2026-12-15 (after M1 inventory)",
+  "snapshot": "SNAP-2026-12-15",
+  "m1": "inventory.json: 4035 files, 1114 links, 2.31GB; snapshot sha 24/24 OK",
+  "w1_delivered": "11/11 (2026-12-16)",
+  "w1_reviewed": "2026-12-16 (G6 sampled 3/3 PASS; P-1/P-2/P-3 fixed by Lead)",
+  "w2_delivered": "9/9 (2026-12-16)",
+  "w2_reviewed": "2026-12-16 (G6 2/3 PASS; L1-03 FAIL→返工修正 uid/gid 2374/2376 + 新证据 E-ae6198575596 → 复核 PASS)",
+  "w3_delivered": "8/8 (2026-12-16)",
+  "w3_reviewed": "2026-12-16 (G6 3/3 PASS; 低 O-4 接受：设备自身 RFC1918 dnsmasq 地址)",
+  "w4_delivered": "7/7 (2026-12-16)",
+  "w4_reviewed": "2026-12-16 (G6 3/3 PASS; O-1/O-6 返工已复核; 勘误 C-037/C-038 已改)",
+  "w5_delivered": "12/12 (2026-12-16)",
+  "w5_reviewed": "2026-12-16 (G6 3/3 PASS; Q-1 中危返工=__dirname 修复; Q-2/Q-3 已改; C-041 勘误 L5-24)",
+  "w6_delivered": "12/12 (2026-12-16)",
+  "w6_reviewed": "2026-12-16 (G6 3/3 PASS; Q-1 口径注/Q-2 raw 6 个未登记文件移出; Tier0 raw L5-12/L5-18 已移 vault)",
+  "excluded": [
+   {
+    "id": "L5-26",
+    "title": "小P控制台",
+    "appid": "8001788800000012",
+    "wave": "W7",
+    "rubric": "A",
+    "reason": "用户裁定拿掉（2026-12-16）：自装研究件（我们自己的软件），不属于厂面解剖范围",
+    "date": "2026-12-16"
+   }
+  ],
+  "buckets_note": "101→100：L5-26 小P控制台 已拿掉，见 meta.excluded",
+  "w7_delivered": "11/11 (2026-12-16)",
+  "w7_layers_normalized": "L5-* layer 规范化：37 桶 layer(appid 串)→\"L5\" 并新增 appid 字段保存原值；L5-00 layer null→\"L5\"（无 appid）；其余桶未动",
+  "w7_reviewed": "2026-12-16 (G6 3/3 PASS; Q-1 L5-22 YAML 修; Q-2 L0-09 4 ELF 移 vault; Q-3 措辞; Q-4 L4-02 scripts 14 个未登记移出; L5-26 已拿掉)",
+  "w8_delivered": "12/12 (2026-12-16)",
+  "w8_reviewed": "2026-12-16 (G6 4/4 PASS, G1 4/4 PASS; 低 2: Q-1 接受, Q-2 L6-08 补 libYoudaoStitch NEEDED 行)",
+  "w9_delivered": "8/8 (2026-12-16)",
+  "w9_reviewed": "2026-12-16 (G6: L7-05/X-01/X-02 PASS, L8-03 有条件→Q-M1 返工完成; Q-H1 修, Q-L2 修; Q-L1/Q-L3 接受)",
+  "w10_delivered": "4/4 buckets + 7/7 chapters (2026-12-16)",
+  "chapters": [
+   {
+    "id": "C1",
+    "title": "启动链到 UI",
+    "path": "docs/cross/C1-启动链到UI.md"
+   },
+   {
+    "id": "C2",
+    "title": "扫描→OCR→翻译→TTS",
+    "path": "docs/cross/C2-扫描OCR翻译TTS.md"
+   },
+   {
+    "id": "C3",
+    "title": "云端请求与签名生命周期",
+    "path": "docs/cross/C3-云端请求与签名生命周期.md"
+   },
+   {
+    "id": "C4",
+    "title": "更新与回滚",
+    "path": "docs/cross/C4-更新与回滚.md"
+   },
+   {
+    "id": "C5",
+    "title": "数据与持久化",
+    "path": "docs/cross/C5-数据与持久化.md"
+   },
+   {
+    "id": "C6",
+    "title": "安全边界",
+    "path": "docs/cross/C6-安全边界.md"
+   },
+   {
+    "id": "C7",
+    "title": "构建与溯源",
+    "path": "docs/cross/C7-构建与溯源.md"
+   }
+  ],
+  "w10_reviewed": "2026-12-16 (G6 5/6 PASS + X-04 Q-M1 修后 PASS; Lead 收尾; 100/100 reviewed, 7 chapters)"
+ },
+ "buckets": [
+  {
+   "id": "L0-01",
+   "layer": "L0",
+   "title": "SoC与总线",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-02",
+   "layer": "L0",
+   "title": "存储(eMMC/分区)",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-03",
+   "layer": "L0",
+   "title": "显示与触摸",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-04",
+   "layer": "L0",
+   "title": "摄像头A·扫描头",
+   "rubric": "C",
+   "wave": "W0",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-05",
+   "layer": "L0",
+   "title": "摄像头B·拍照",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-06",
+   "layer": "L0",
+   "title": "音频",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-07",
+   "layer": "L0",
+   "title": "传感器与按键",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-08",
+   "layer": "L0",
+   "title": "无线与蜂窝",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-09",
+   "layer": "L0",
+   "title": "电源与电池",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L0-10",
+   "layer": "L0",
+   "title": "设备树与驱动映射",
+   "rubric": "C",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L1-01",
+   "layer": "L1",
+   "title": "引导链",
+   "rubric": "F",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L1-02",
+   "layer": "L1",
+   "title": "cmdline与内核模块",
+   "rubric": "F",
+   "wave": "W1",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L1-03",
+   "layer": "L1",
+   "title": "A/B与recovery",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L1-04",
+   "layer": "L1",
+   "title": "文件系统与挂载",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L1-05",
+   "layer": "L1",
+   "title": "调试与日志接口",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-01",
+   "layer": "L2",
+   "title": "init体系与init.d脚本",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-02",
+   "layer": "L2",
+   "title": "guardian_run守护模型",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-03",
+   "layer": "L2",
+   "title": "run*服务(7个)",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-04",
+   "layer": "L2",
+   "title": "常驻进程逐个",
+   "rubric": "F",
+   "wave": "W0",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-05",
+   "layer": "L2",
+   "title": "启动时序与自启",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-06",
+   "layer": "L2",
+   "title": "用户权限与进程模型",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L2-07",
+   "layer": "L2",
+   "title": "工厂测试调试模式",
+   "rubric": "F",
+   "wave": "W2",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-01",
+   "layer": "L3",
+   "title": "libfalcon",
+   "rubric": "B",
+   "wave": "W0",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-02",
+   "layer": "L3",
+   "title": "libquickjs",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-03",
+   "layer": "L3",
+   "title": "libyddal平台层",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-04",
+   "layer": "L3",
+   "title": "引擎库(8)",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-05",
+   "layer": "L3",
+   "title": "图像库",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-06",
+   "layer": "L3",
+   "title": "音频前端",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-07",
+   "layer": "L3",
+   "title": "网络库",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-08",
+   "layer": "L3",
+   "title": "检索文本",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L3-09",
+   "layer": "L3",
+   "title": "/usr/lib全清点",
+   "rubric": "B",
+   "wave": "W3",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-01",
+   "layer": "L4",
+   "title": "JSAPI_core",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-02",
+   "layer": "L4",
+   "title": "JSAPI_secondary",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-03",
+   "layer": "L4",
+   "title": "falcon_API事件样式",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-04",
+   "layer": "L4",
+   "title": "jq模块",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-05",
+   "layer": "L4",
+   "title": "页面栈与路由",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-06",
+   "layer": "L4",
+   "title": "amr_manifest_cert",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L4-07",
+   "layer": "L4",
+   "title": "IPC线程模型",
+   "rubric": "B",
+   "wave": "W4",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L5-00",
+   "layer": "L5",
+   "title": "应用通用框架",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L5-01",
+   "layer": "L5",
+   "title": "网易云音乐",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001649731775833"
+  },
+  {
+   "id": "L5-02",
+   "layer": "L5",
+   "title": "播放器",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001650599023931"
+  },
+  {
+   "id": "L5-03",
+   "layer": "L5",
+   "title": "背单词",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001654057944134"
+  },
+  {
+   "id": "L5-04",
+   "layer": "L5",
+   "title": "小语种翻译",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001657101235091"
+  },
+  {
+   "id": "L5-05",
+   "layer": "L5",
+   "title": "应用商店",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001657592345846"
+  },
+  {
+   "id": "L5-06",
+   "layer": "L5",
+   "title": "语文同步学",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001660789649766"
+  },
+  {
+   "id": "L5-07",
+   "layer": "L5",
+   "title": "视频播放器",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001661999525016"
+  },
+  {
+   "id": "L5-08",
+   "layer": "L5",
+   "title": "有道输入法",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001666679481944"
+  },
+  {
+   "id": "L5-09",
+   "layer": "L5",
+   "title": "有道云盘",
+   "rubric": "A",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001667273038889"
+  },
+  {
+   "id": "L5-10",
+   "layer": "L5",
+   "title": "录音服务",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001670668055425"
+  },
+  {
+   "id": "L5-11",
+   "layer": "L5",
+   "title": "家长管控",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001671616562847"
+  },
+  {
+   "id": "L5-12",
+   "layer": "L5",
+   "title": "学习营",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001673244388308"
+  },
+  {
+   "id": "L5-13",
+   "layer": "L5",
+   "title": "全科知识点",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001677746544702"
+  },
+  {
+   "id": "L5-14",
+   "layer": "L5",
+   "title": "背诵",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001678699362882"
+  },
+  {
+   "id": "L5-15",
+   "layer": "L5",
+   "title": "听写",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001679380845889"
+  },
+  {
+   "id": "L5-16",
+   "layer": "L5",
+   "title": "查词问答",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001684209830578"
+  },
+  {
+   "id": "L5-17",
+   "layer": "L5",
+   "title": "53中高考",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001689142645268"
+  },
+  {
+   "id": "L5-18",
+   "layer": "L5",
+   "title": "AI拍照",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001699004677776"
+  },
+  {
+   "id": "L5-19",
+   "layer": "L5",
+   "title": "小P老师",
+   "rubric": "A",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001707294117702"
+  },
+  {
+   "id": "L5-20",
+   "layer": "L5",
+   "title": "HiEcho",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001712908385557"
+  },
+  {
+   "id": "L5-21",
+   "layer": "L5",
+   "title": "数学同步学",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001730445555047"
+  },
+  {
+   "id": "L5-22",
+   "layer": "L5",
+   "title": "新课标学习",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001732611320145"
+  },
+  {
+   "id": "L5-23",
+   "layer": "L5",
+   "title": "语文写作",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001733817189797"
+  },
+  {
+   "id": "L5-24",
+   "layer": "L5",
+   "title": "拍照朗读",
+   "rubric": "A",
+   "wave": "W0",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001735023580768"
+  },
+  {
+   "id": "L5-25",
+   "layer": "L5",
+   "title": "YoudaoOpenEar",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8001736586947101"
+  },
+  {
+   "id": "L5-27",
+   "layer": "L5",
+   "title": "单词本",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080212246010681"
+  },
+  {
+   "id": "L5-28",
+   "layer": "L5",
+   "title": "英语同步学",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080212335092787"
+  },
+  {
+   "id": "L5-29",
+   "layer": "L5",
+   "title": "英语写作",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080212680903142"
+  },
+  {
+   "id": "L5-30",
+   "layer": "L5",
+   "title": "跟读",
+   "rubric": "A",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080212693101341"
+  },
+  {
+   "id": "L5-31",
+   "layer": "L5",
+   "title": "下拉菜单",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080222501178405"
+  },
+  {
+   "id": "L5-32",
+   "layer": "L5",
+   "title": "听力精选",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080232418330628"
+  },
+  {
+   "id": "L5-33",
+   "layer": "L5",
+   "title": "拼读",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080262605498742"
+  },
+  {
+   "id": "L5-34",
+   "layer": "L5",
+   "title": "设置",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080272425914438"
+  },
+  {
+   "id": "L5-35",
+   "layer": "L5",
+   "title": "个人中心",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080282263329158"
+  },
+  {
+   "id": "L5-36",
+   "layer": "L5",
+   "title": "验证引导",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080282888534774"
+  },
+  {
+   "id": "L5-37",
+   "layer": "L5",
+   "title": "喜马拉雅少儿",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080292001695606"
+  },
+  {
+   "id": "L5-38",
+   "layer": "L5",
+   "title": "历史记录",
+   "rubric": "A",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null,
+   "appid": "8080292157485624"
+  },
+  {
+   "id": "L6-01",
+   "layer": "L6",
+   "title": "NMT-LLM",
+   "rubric": "D",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-02",
+   "layer": "L6",
+   "title": "Transformer NMT",
+   "rubric": "D",
+   "wave": "W5",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-03",
+   "layer": "L6",
+   "title": "ASR",
+   "rubric": "D",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-04",
+   "layer": "L6",
+   "title": "TTS",
+   "rubric": "D",
+   "wave": "W6",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-05",
+   "layer": "L6",
+   "title": "OCR",
+   "rubric": "D",
+   "wave": "W0",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-06",
+   "layer": "L6",
+   "title": "vhuman",
+   "rubric": "D",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-07",
+   "layer": "L6",
+   "title": "localdict",
+   "rubric": "D",
+   "wave": "W7",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L6-08",
+   "layer": "L6",
+   "title": "configs与推理调用链",
+   "rubric": "D",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L7-01",
+   "layer": "L7",
+   "title": "域名与端点",
+   "rubric": "E",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L7-02",
+   "layer": "L7",
+   "title": "四套签名栈",
+   "rubric": "E",
+   "wave": "W0",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L7-03",
+   "layer": "L7",
+   "title": "生产测试开关",
+   "rubric": "E",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L7-04",
+   "layer": "L7",
+   "title": "协议细节",
+   "rubric": "E",
+   "wave": "W8",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L7-05",
+   "layer": "L7",
+   "title": "上报与埋点",
+   "rubric": "E",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L8-01",
+   "layer": "L8",
+   "title": "权限模型审计",
+   "rubric": "F",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L8-02",
+   "layer": "L8",
+   "title": "命令执行通道",
+   "rubric": "F",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L8-03",
+   "layer": "L8",
+   "title": "凭据硬编码态",
+   "rubric": "F",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L8-04",
+   "layer": "L8",
+   "title": "攻击面矩阵",
+   "rubric": "F",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "L8-05",
+   "layer": "L8",
+   "title": "披露建议",
+   "rubric": "F",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "X-01",
+   "layer": "X",
+   "title": "用户数据与持久化",
+   "rubric": "D",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "X-02",
+   "layer": "X",
+   "title": "OTA更新安装",
+   "rubric": "F",
+   "wave": "W9",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "X-03",
+   "layer": "X",
+   "title": "资源与本地化",
+   "rubric": "D",
+   "wave": "W10",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "X-04",
+   "layer": "X",
+   "title": "构建与溯源",
+   "rubric": "B",
+   "wave": "W10",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "X-05",
+   "layer": "X",
+   "title": "外设固件",
+   "rubric": "C",
+   "wave": "W10",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  },
+  {
+   "id": "X-06",
+   "layer": "X",
+   "title": "init以外脚本与自动化",
+   "rubric": "F",
+   "wave": "W10",
+   "status": "reviewed",
+   "depth": "II",
+   "owner": null
+  }
+ ]
+}

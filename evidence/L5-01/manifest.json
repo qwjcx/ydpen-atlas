@@ -1,0 +1,230 @@
+{
+ "bucket": "L5-01",
+ "title": "网易云音乐",
+ "rubric": "A",
+ "snapshot": "SNAP-2026-12-15",
+ "generated": "2026-12-16",
+ "source": {
+  "appid": "8001649731775833",
+  "installed_tree": "/userdisk/secondary/miniapp/data/mini_app/pkg/8001649731775833/a (project-relative: raw/a after fetch_a.sh)",
+  "preset_amr": "absent from rootfs_x 39 preset .amr (L4-06 §7.1)"
+ },
+ "redaction": [
+  "无完整 SN / 无设备 IP / 无本机绝对路径",
+  ".so 内构建路径与源码路径已剔除",
+  "device_probe/runtime_logs 已去除主机名与用户标识（media_id_key 等）",
+  "data/ 只记计数与结构，不收录用户内容文件名与内容"
+ ],
+ "entries": [
+  {
+   "alias": "L5-01#1",
+   "eid": "E-d4087afe2e70",
+   "file": "evidence/L5-01/atom_tables.json",
+   "bytes": 614447,
+   "sha256": "d4087afe2e70f43505299d81ec22074d1a3ae5dfb156e92f38e6d12472e1f216",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "119 个 js.bin 的 QuickJS atom 表（27773 atom，宽字符 429；含 table_end）"
+  },
+  {
+   "alias": "L5-01#2",
+   "eid": "E-40f59e6da5ca",
+   "file": "evidence/L5-01/depgraph.json",
+   "bytes": 39599,
+   "sha256": "40f59e6da5ca1e590cb91517457a178b1b9dd0e87707f40399b4dd0c4f40060f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "require 依赖图：119 节点 / 755 边 / 24 根 / 0 悬空"
+  },
+  {
+   "alias": "L5-01#3",
+   "eid": "E-0e6349bccd47",
+   "file": "evidence/L5-01/elf_report.json",
+   "bytes": 801164,
+   "sha256": "0e6349bccd47663cc36dd17b73da3debbd89727628e392d501520df754760d46",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "两个 .so 的 ELF64 全量解析：头/section/DT_NEEDED/dynsym 全表/JS*Proxy 类成员"
+  },
+  {
+   "alias": "L5-01#4",
+   "eid": "E-710a3a583f76",
+   "file": "evidence/L5-01/app_audit.txt",
+   "bytes": 1875,
+   "sha256": "710a3a583f76b67aa9f71322592ad5800f92760b0dbbc7cb08d1081fd73c2e46",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "manifest/cert/已安装树逐文件 size+md5 对账"
+  },
+  {
+   "alias": "L5-01#5",
+   "eid": "E-e7da5fe98fac",
+   "file": "evidence/L5-01/so_endpoints.json",
+   "bytes": 3599,
+   "sha256": "e7da5fe98face13331c9c1eb4ecea0ab4ffb51b667e2188005fb8561e9c7fe02",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "libbusiness/libjsapi 字符串提取：URL、/music/yun API 路径、websocket 串、协议键（已去构建路径）"
+  },
+  {
+   "alias": "L5-01#6",
+   "eid": "E-c0943f8b8077",
+   "file": "evidence/L5-01/kw_matrix.txt",
+   "bytes": 11368,
+   "sha256": "c0943f8b8077a446a514f90ef3c635981f933f8c22b6ec8a1c53def4fcbc6d4d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "关键词 -> JS 模块命中矩阵"
+  },
+  {
+   "alias": "L5-01#7",
+   "eid": "E-f9382afdb4a9",
+   "file": "evidence/L5-01/ui_strings.json",
+   "bytes": 17475,
+   "sha256": "f9382afdb4a96b765c6c5c8d039f6296d2c96ed8b2ca6d9ae26d83b83246bc6f",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "52 模块宽字符 UI 文案 429 条"
+  },
+  {
+   "alias": "L5-01#8",
+   "eid": "E-df8b491c1df9",
+   "file": "evidence/L5-01/img_audit.json",
+   "bytes": 2656,
+   "sha256": "df8b491c1df9cbf06d2d289d8183e9c73969aba4b9c1cdf7701f7a15e6e1fe52",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "png 引用对账：242 被引用 / 273 盘上 / 31 未静态引用"
+  },
+  {
+   "alias": "L5-01#9",
+   "eid": "E-866703600541",
+   "file": "evidence/L5-01/stats.json",
+   "bytes": 1548,
+   "sha256": "866703600541742bddf77b398f7f96d4ff6868d52dbee13ff43c095c912d4986",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "本桶计数汇总"
+  },
+  {
+   "alias": "L5-01#10",
+   "eid": "E-ed71ac5fd82b",
+   "file": "evidence/L5-01/device_probe.txt",
+   "bytes": 2598,
+   "sha256": "ed71ac5fd82b94aabbbb6d84bc34d03337a768be6358359643ce41115e1bbdfd",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备只读探针：安装树/data 计数/进程映射/日志命中（已脱敏）"
+  },
+  {
+   "alias": "L5-01#11",
+   "eid": "E-2b693928d5a2",
+   "file": "evidence/L5-01/runtime_logs.txt",
+   "bytes": 1860,
+   "sha256": "2b693928d5a269ccba0414f6178d74612a22635b9f6c14cb392d01d60591ea65",
+   "tier": "Tier 1",
+   "mode": "recorded",
+   "desc": "设备既有日志脱敏摘录（2026-12-14 cloudmusic 播放链）"
+  },
+  {
+   "alias": "L5-01#12",
+   "eid": "E-2fa467b3e2f1",
+   "file": "evidence/L5-01/README.md",
+   "bytes": 4756,
+   "sha256": "2fa467b3e2f17bc9eafd376fdedbe94d96b0e12809f8b8b86e58ade697921b75",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "方法、复现步骤、口径与保密边界"
+  },
+  {
+   "alias": "L5-01#13",
+   "eid": "E-abfa95527bf6",
+   "file": "evidence/L5-01/parse_atoms.py",
+   "bytes": 2047,
+   "sha256": "abfa95527bf6aca3fc42959086566f72f946497144f4bf1763b99895405f2445",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：解析 js.bin atom 表"
+  },
+  {
+   "alias": "L5-01#14",
+   "eid": "E-4da6dd698a89",
+   "file": "evidence/L5-01/build_depgraph.py",
+   "bytes": 1469,
+   "sha256": "4da6dd698a89b70636998e4d51aef651978a14a074566308ca742c3900665746",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：重建 require 图"
+  },
+  {
+   "alias": "L5-01#15",
+   "eid": "E-41886722a854",
+   "file": "evidence/L5-01/build_evidence.py",
+   "bytes": 10155,
+   "sha256": "41886722a85448ba86b0cbf5562bf30c270490a50960a383f3b587ad98241c5d",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：manifest/cert 对账 + ELF + 端点 + 关键词 + stats"
+  },
+  {
+   "alias": "L5-01#16",
+   "eid": "E-d5687d974239",
+   "file": "evidence/L5-01/elf_scan.py",
+   "bytes": 3573,
+   "sha256": "d5687d9742398c9466068b4b2aa6a69a4d33efedfe175033c772d565cad00c61",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：ELF64 解析器（dynsym/NEEDED/RUNPATH）"
+  },
+  {
+   "alias": "L5-01#17",
+   "eid": "E-86cd1d53eb3d",
+   "file": "evidence/L5-01/img_audit.py",
+   "bytes": 1205,
+   "sha256": "86cd1d53eb3d4dc3262203112e9a2e1571dec03a39408be6b1b58fbc3b093b85",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：图片引用对账"
+  },
+  {
+   "alias": "L5-01#18",
+   "eid": "E-afd4deed96fb",
+   "file": "evidence/L5-01/make_manifest.py",
+   "bytes": 4022,
+   "sha256": "afd4deed96fb97b6ea2d44e96fe0b765d570cbf57b0f0ee9726ba38a6628be6c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：生成本 manifest"
+  },
+  {
+   "alias": "L5-01#19",
+   "eid": "E-43052c8949fa",
+   "file": "evidence/L5-01/fetch_a.sh",
+   "bytes": 87,
+   "sha256": "43052c8949fad602c1f53b123ed8c525c280f4cf42704bdcbef1e4e76d30189e",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：设备只读 tar|base64 取 a/ 树到 raw/a"
+  },
+  {
+   "alias": "L5-01#20",
+   "eid": "E-e04c850c71a2",
+   "file": "evidence/L5-01/probe_tree.sh",
+   "bytes": 865,
+   "sha256": "e04c850c71a2232b99785f29f3f5d7d4bb80a7c08eda25d20938a9bfae4dcfe8",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：设备只读安装树探针"
+  },
+  {
+   "alias": "L5-01#21",
+   "eid": "E-711defe247f8",
+   "file": "evidence/L5-01/probe_live.sh",
+   "bytes": 947,
+   "sha256": "711defe247f8d5e06f59c20c0ffdab9f7fad92c34b581ce06ed720502e4ae65c",
+   "tier": "Tier 1",
+   "mode": "replay",
+   "desc": "脚本：设备只读进程/日志/路径探针"
+  }
+ ]
+}

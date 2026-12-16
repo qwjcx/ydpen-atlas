@@ -1,0 +1,225 @@
+# L1-05 / 02 syslogd / klogd 与 /etc/syslog.conf（recorded，SNAP-2026-12-15）
+# 来源：rootfs_x + L2-04 运行态证据（ps/socket/日志目录列表）。
+
+[1] etc/init.d/S22syslogd（sha256 02ebed213a7d…，0755）
+
+#!/bin/sh
+
+DAEMON="syslogd"
+PIDFILE="/var/run/$DAEMON.pid"
+
+SYSLOGD_ARGS=" -s 1200 -b 10 -l 7 -O /userdata/syslog/messages"
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
+
+# BusyBox' syslogd does not create a pidfile, so pass "-n" in the command line
+# and use "-m" to instruct start-stop-daemon to create one.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	# shellcheck disable=SC2086 # we need the word splitting
+	if [ ! -d /userdata/syslog ]; then
+		mkdir -p /userdata/syslog
+	fi
+	start-stop-daemon -b -m -S -q -p "$PIDFILE" -x "/sbin/$DAEMON" \
+		-- -n $SYSLOGD_ARGS
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -q -p "$PIDFILE"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		rm -f "$PIDFILE"
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+restart() {
+	stop
+	sleep 1
+	start
+}
+
+case "$1" in
+	start|stop|restart)
+		"$1";;
+	reload)
+		# Restart, since there is no true "reload" feature.
+		restart;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+[2] etc/init.d/S23klogd（sha256 e2f967bf7859…，0755）
+
+#!/bin/sh
+
+DAEMON="klogd"
+PIDFILE="/var/run/$DAEMON.pid"
+
+KLOGD_ARGS=""
+
+# shellcheck source=/dev/null
+[ -r "/etc/default/$DAEMON" ] && . "/etc/default/$DAEMON"
+
+# BusyBox' klogd does not create a pidfile, so pass "-n" in the command line
+# and use "-m" to instruct start-stop-daemon to create one.
+start() {
+	printf 'Starting %s: ' "$DAEMON"
+	# shellcheck disable=SC2086 # we need the word splitting
+	start-stop-daemon -b -m -S -q -p "$PIDFILE" -x "/sbin/$DAEMON" \
+		-- -n $KLOGD_ARGS
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+stop() {
+	printf 'Stopping %s: ' "$DAEMON"
+	start-stop-daemon -K -q -p "$PIDFILE"
+	status=$?
+	if [ "$status" -eq 0 ]; then
+		rm -f "$PIDFILE"
+		echo "OK"
+	else
+		echo "FAIL"
+	fi
+	return "$status"
+}
+
+restart() {
+	stop
+	sleep 1
+	start
+}
+
+case "$1" in
+	start|stop|restart)
+		"$1";;
+	reload)
+		# Restart, since there is no true "reload" feature.
+		restart;;
+	*)
+		echo "Usage: $0 {start|stop|restart|reload}"
+		exit 1
+esac
+
+[3] etc/syslog.conf（sha256 03b13becc823…，315 B）
+
+#; /etc/syslog.conf
+#; Recommended syslog configuration.
+
+cron.info	/userdata/syslog/cron.log
+local1.*	/userdata/applog/UserAction.log
+local2.*        /userdata/applog/OfflineRM.log
+local7.*	/userdata/applog/YD_PEN_APP.log
+user.alert	/userdata/syslog/rk817_battery.log
+kern.alert	/userdata/syslog/rk817_battery.log
+
+[4] /usr/bin/start_logging（sha256 c5bec4b877ec…）——替代脚本；rootfs 文本内未检出对其的引用
+
+#!/bin/sh
+#
+# Start logging
+#
+
+SYSLOGD_ARGS=-n
+KLOGD_ARGS=-n
+[ -r /etc/default/logging ] && . /etc/default/logging
+
+start() {
+	printf "Starting logging: "
+	echo 1 > /sys/module/snd_soc_rk817/parameters/dbg_level
+#	echo userspace > /sys/devices/platform/dmc/devfreq/dmc/governor
+#	echo 666000000 > /sys/devices/platform/dmc/devfreq/dmc/userspace/set_freq
+	start-stop-daemon -b -S -q -m -p /var/run/syslogd.pid --exec /sbin/syslogd -- $SYSLOGD_ARGS -s 1200 -b 10 -O /userdata/syslog/messages
+	start-stop-daemon -b -S -q -m -p /var/run/klogd.pid --exec /sbin/klogd -- $KLOGD_ARGS
+	echo "OK"
+}
+
+stop() {
+	printf "Stopping logging: "
+	start-stop-daemon -K -q -p /var/run/syslogd.pid
+	start-stop-daemon -K -q -p /var/run/klogd.pid
+	echo "OK"
+}
+
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	stop
+	start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit $?
+
+[5] /usr/bin/tar_syslog（sha256 1967ddd2815f…）——打包 /data/syslog/* 到 /data/save_syslog_<SN>.tar；未检出调用者
+
+#!/bin/sh
+
+SN=`vendor_storage -r VENDOR_SN_ID | grep VENDOR_SN_ID | awk  '{print $2}'`
+tar_pkg_name="/data/save_syslog_$SN.tar"
+tar cvf $tar_pkg_name /data/syslog/*
+echo "create $tar_pkg_name success"
+
+[6] etc/default 目录不存在（S22/S23 中 [ -r /etc/default/$DAEMON ] 不生效，无参数覆盖）
+
+[7] 运行态 ps（evidence/L2-04/01_ps.txt）
+  766     1 root       765 S    24:33   /sbin/syslogd -n -s 1200 -b 10 -l 7 -O /userdata/syslog/messages
+  771     1 root       770 S    24:33   /sbin/klogd -n
+
+[8] 目录与权限（L2-04/10_probe.txt、02_sockets.txt；rootfs_x ls -ld）
+  srw-rw-rw- 1 root root 0 Dec 15 21:15 /dev/log
+  var/log -> ../tmp ; var/run -> ../run ; bin -> usr/bin ; sbin -> usr/sbin ; data -> userdata
+
+[9] /userdata/syslog 目录列表摘录（L2-04/06_logs.txt SYSLOG_LS）
+drwxr-xr-x 12 root root    1024 Dec 15 10:13 ..
+-rw-r--r--  1 root root  246391 Dec 15 21:47 cron.log
+-rw-r--r--  1 root root 1228919 Dec 14 12:48 cron.log.0
+-rw-r--r--  1 root root 1228821 Dec  5 12:08 cron.log.1
+-rw-r--r--  1 root root  605338 Dec 15 21:47 messages
+-rw-r--r--  1 root root 1228891 Dec 15 16:05 messages.0
+-rw-r--r--  1 root root 1228839 Dec 14 23:49 messages.1
+-rw-r--r--  1 root root 1228847 Dec 14 18:33 messages.2
+-rw-r--r--  1 root root 1228820 Dec 14 04:46 messages.3
+-rw-r--r--  1 root root 1228803 Dec 13 18:08 messages.4
+-rw-r--r--  1 root root 1228907 Dec 12 19:15 messages.5
+-rw-r--r--  1 root root 1228846 Dec 12 11:19 messages.6
+-rw-r--r--  1 root root 1228876 Dec 11 19:10 messages.7
+-rw-r--r--  1 root root 1228874 Dec 11 12:43 messages.8
+-rw-r--r--  1 root root 1228838 Dec 11 01:53 messages.9
+-rw-r--r--  1 root root      43 Dec 14 22:23 powerdown.log
+-rw-rw-rw-  1 root root       2 Dec 10 14:33 recovery_wifi_bt.log
+-rw-r--r--  1 root root   11321 Dec 15 21:47 rk817_battery.log
+5459 /userdata/syslog/messages
+  5459 /userdata/syslog/messages（wc -l）
+
+[10] 备注
+- syslogd 参数：-n 前台、-s 1200（轮转阈值 KB）、-b 10（保留 10 份轮转）、-l 7（记录到 debug）、-O /userdata/syslog/messages。
+- 落盘目标在 /userdata（ext4，p11），不是 /var/log；/var/log 指向 tmpfs 的 /tmp。
+- /etc/syslog.conf 路由：cron.info→/userdata/syslog/cron.log；local1.*→/userdata/applog/UserAction.log；local2.*→/userdata/applog/OfflineRM.log；local7.*→/userdata/applog/YD_PEN_APP.log；user.alert 与 kern.alert→/userdata/syslog/rk817_battery.log。

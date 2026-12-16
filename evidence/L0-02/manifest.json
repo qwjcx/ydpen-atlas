@@ -1,0 +1,286 @@
+{
+ "bucket": "L0-02",
+ "title": "存储(eMMC/分区)",
+ "rubric": "C",
+ "snapshot": "SNAP-2026-12-15",
+ "captured_at": "2026-12-16T00:20+08:00",
+ "capture_condition": "设备运行态（Linux 5.10.160 #6 SMP aarch64）；root 只读 SSH 2222 执行 probe_storage.sh / probe_storage2.sh（sh -s，exit 0）；另在 PC 对 fw_dump 快照做静态头部/哈希分析；未写块设备、未 mount/umount、未 fsck。",
+ "replay_command": "Get-Content -Raw evidence/L0-02/probe_storage.sh | ssh -i <key> -p 2222 root@<pen-ip> \"sh -s\"（cwd=仓库根）；静态复算见 EVIDENCE.md §2",
+ "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+ "redaction": "无设备 SN、无完整密钥、无本机绝对路径、无 192.168.x.x；探针主机名替换为 <hostname>，blkid UUID 替换为 <redacted>；未复制含 CPU Serial / WLAN MAC 的原始 dmesg 与 cpuinfo。",
+ "entries": [
+  {
+   "id": "E-ba6341a7756b",
+   "sha256": "ba6341a7756b6d627f2e73036097af5f6ccdaf8fc0129875605f81140942d9ef",
+   "path": "evidence/L0-02/EVIDENCE.md",
+   "kind": "doc",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "本桶证据说明：采集条件、复现命令、脱敏与局限"
+  },
+  {
+   "id": "E-bf2c4ff3f614",
+   "sha256": "bf2c4ff3f614fafb74f8e97b873b2a278f00a57f0e6cfd721418cf18d418c039",
+   "path": "evidence/L0-02/calc_numbers.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "容量/分区大小换算脚本"
+  },
+  {
+   "id": "E-25c30e1c89e1",
+   "sha256": "25c30e1c89e179ee4b01e737ab38cb7dd62143539af5aeeed4f40126c5fb634f",
+   "path": "evidence/L0-02/gen_manifest.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "生成本 manifest：逐文件 sha256 与 E 编号"
+  },
+  {
+   "id": "E-ad6ae075e7e3",
+   "sha256": "ad6ae075e7e3d9f0bed9f43d2e923e32efd7b45e20a7343d96b5eacafde65311",
+   "path": "evidence/L0-02/inspect_blanks.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "统计零区与 ext4 superblock 的 Python 脚本"
+  },
+  {
+   "id": "E-82f60682d2bd",
+   "sha256": "82f60682d2bd14e01969e4e663aa8111840e822139cf63dc9218b51d4fd0661d",
+   "path": "evidence/L0-02/inspect_images.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "读取镜像头部的 Python 脚本"
+  },
+  {
+   "id": "E-f3ee426cfd70",
+   "sha256": "f3ee426cfd70ca598f0957b6bfb59cacd5faa1d1fadb4660cd32bc1781d93bd3",
+   "path": "evidence/L0-02/inspect_strings.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "提取镜像头部字符串/FDT totalsize 的 Python 脚本"
+  },
+  {
+   "id": "E-933a898de409",
+   "sha256": "933a898de409b063492c35eeb16bcf229296929c4c1a6a38c3ea773bac559d42",
+   "path": "evidence/L0-02/out1_storage_runtime.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "探针 1 输出：eMMC 容量/sysfs、12 分区、by-name、mounts、df、blkid、dumpe2fs -h p11/p12、fdisk GPT"
+  },
+  {
+   "id": "E-48d47472f00e",
+   "sha256": "48d47472f00ec700611ede0683650631ff38c54eeb3aec22c27209c68b970306",
+   "path": "evidence/L0-02/out2_boot_rpmb.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "探针 2 输出：boot0/boot1 force_ro、rpmb 节点、queue、/proc/swaps、fstab/fstab_userdisk 原文"
+  },
+  {
+   "id": "E-5be89f3cfc0c",
+   "sha256": "5be89f3cfc0caf0f364b8e52ab42c3c7990eb2a665974a5b1ea4dcaf08b46319",
+   "path": "evidence/L0-02/out3_image_headers.json",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "镜像头部：FIT magic d00dfeed、erofs superblock magic 0xe0f5e1e2、ext4 参数、大小"
+  },
+  {
+   "id": "E-e04b9d1a97a2",
+   "sha256": "e04b9d1a97a25b4d6db47c80053caeb009e17ff344f7110ae2835aecedfa1771",
+   "path": "evidence/L0-02/out4_image_blank_check.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "镜像零区检查：trust_b 全零、misc 非零区、userdata ext4 superblock 0xef53"
+  },
+  {
+   "id": "E-991229763799",
+   "sha256": "99122976379939f1683976b4a1aa60232a6bdf8c5c905e6da6531f73fc183fae",
+   "path": "evidence/L0-02/out5_image_strings.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "镜像头部可打印字符串与 FDT totalsize：FIT 描述、misc version_a/version_b"
+  },
+  {
+   "id": "E-889e0a3ec6f9",
+   "sha256": "889e0a3ec6f980bcf3b6da9b0b1823a26676ef324809af6f436dc258b90c0e30",
+   "path": "evidence/L0-02/out6_sha256_verify.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "SHA256SUMS 逐项复算：24/24 OK，mismatch=0，elapsed 206.3s"
+  },
+  {
+   "id": "E-3b27ea768909",
+   "sha256": "3b27ea768909af8d5f01b4711fe53cba614ea63b912bb27ae8f41023a13bb277",
+   "path": "evidence/L0-02/out7_size_calc.txt",
+   "kind": "output",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "由 512B 扇区与 GPT 复算各分区字节/KiB/MiB/GiB 与间隙"
+  },
+  {
+   "id": "E-b2d0c9c10889",
+   "sha256": "b2d0c9c10889dac2ec17c9fdb34c212d910cd24a0ad79c2daddb8ff4ad2d94d7",
+   "path": "evidence/L0-02/probe_storage.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 1：sysfs/queue/分区/by-name/mounts/df/blkid/dumpe2fs/fdisk"
+  },
+  {
+   "id": "E-9a33ce9d9fc2",
+   "sha256": "9a33ce9d9fc218b39996dea0eb198218d86fa2c282fd56db0c5060f8c0422d2c",
+   "path": "evidence/L0-02/probe_storage2.sh",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "只读探针 2：boot0/boot1/rpmb、sysfs 分区 size/start/ro、/proc/mounts、/proc/swaps、fstab"
+  },
+  {
+   "id": "E-f24cc3564693",
+   "sha256": "f24cc356469376602d014b2ece84aa8fc7aea28c76d4953d07cfb68c8fafa290",
+   "path": "evidence/L0-02/query_inventory.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "inventory.json 中存储相关路径查询脚本"
+  },
+  {
+   "id": "E-015cd5ffef68",
+   "sha256": "015cd5ffef68655bd862ee87677db3b2f35da21860c3f2e36d275233454ff6e7",
+   "path": "evidence/L0-02/sources/SHA256SUMS",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/SHA256SUMS 的未改动副本（24 行）"
+  },
+  {
+   "id": "E-d828e597d18f",
+   "sha256": "d828e597d18f64e0685690a06e6752ae817f83ad6e6c9c021b18e8da8bf92842",
+   "path": "evidence/L0-02/sources/by_name.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/by_name.txt 未改动副本（/dev/block/by-name 12 条软链）"
+  },
+  {
+   "id": "E-2263f748c396",
+   "sha256": "2263f748c3963cba93e82ea4d1cc866ac23039c5bfd87f88b26b65a580a195fc",
+   "path": "evidence/L0-02/sources/meta/cmdline.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/meta/cmdline.txt 未改动副本"
+  },
+  {
+   "id": "E-7e0adfd32171",
+   "sha256": "7e0adfd32171c80a13894d0698a3f5c8a76dc153f625d24db82a2288b478b399",
+   "path": "evidence/L0-02/sources/meta/devices.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/meta/devices.txt 未改动副本（含 248 rpmb）"
+  },
+  {
+   "id": "E-1359d88deca2",
+   "sha256": "1359d88deca24fc1cecec94a29abbc7b8d087452908cc8cbac2855fa6bda7554",
+   "path": "evidence/L0-02/sources/meta/df.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/meta/df.txt 未改动副本"
+  },
+  {
+   "id": "E-b88680e842bb",
+   "sha256": "b88680e842bbf99510e84e581b92570488f93156892edb19e05e643eac997a6c",
+   "path": "evidence/L0-02/sources/meta/initd_ls.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/meta/initd_ls.txt 未改动副本（含 S20blocklink、S21mountall、S10async_commit）"
+  },
+  {
+   "id": "E-0331053cc12e",
+   "sha256": "0331053cc12e7ce48d7edfc2203c01138a3b9e53b1ba6c2e2546f1fc76ad21d4",
+   "path": "evidence/L0-02/sources/meta/mounts.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/meta/mounts.txt 未改动副本"
+  },
+  {
+   "id": "E-8d2698a116c6",
+   "sha256": "8d2698a116c62ba8012080b92d099a9fbc462fdf4305ed82d32f726a61b052bd",
+   "path": "evidence/L0-02/sources/meta_storage_dmesg_excerpt.txt",
+   "kind": "excerpt",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/meta/dmesg.txt 的存储相关行摘录（已剔除 Serial/MAC 行）"
+  },
+  {
+   "id": "E-c72008c8172b",
+   "sha256": "c72008c8172baa80dcaf2469f07f4a573fe62e64765cab324d091e8f15d8a84c",
+   "path": "evidence/L0-02/sources/proc_partitions.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "fw_dump/proc_partitions.txt 未改动副本（/proc/partitions 实测）"
+  },
+  {
+   "id": "E-22785ceb5d36",
+   "sha256": "22785ceb5d36d08da5d95f5447473de1b42a79e6a005c3d489c4dec1159ca9bf",
+   "path": "evidence/L0-02/sources/rootfs_fstab_blocklink_excerpt.txt",
+   "kind": "excerpt",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "从 rootfs.tar 提取的 /etc/fstab、fstab_userdisk、S20blocklink 全文与 S21mountall 关键行"
+  },
+  {
+   "id": "E-d032062fccc4",
+   "sha256": "d032062fccc4f43be5b97c4a3751112fe20d7dfb6db4d2531039c269ccd0c3bf",
+   "path": "evidence/L0-02/verify_sha256.py",
+   "kind": "script",
+   "tier": "Tier1",
+   "replay": "replayable",
+   "description": "对 SHA256SUMS 24 项逐文件 sha256 复算的 Python 脚本"
+  },
+  {
+   "id": "E-f917ebc4662c",
+   "sha256": "f917ebc4662ce97050d9883a5511db9cb43f9c997c58c4c4a1df6f742ed15825",
+   "path": "inventory.json",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "根文件树清单：fstab、S20blocklink、S21mountall、/usr/bin/mount 等路径与哈希（本桶未改动）",
+   "owned_by_bucket": false
+  },
+  {
+   "id": "E-2a3e7a9b23a0",
+   "sha256": "2a3e7a9b23a0a9cafde4a94efefdc23e9504ee92889cc2bd0e501db921a0e939",
+   "path": "report/preflight.md",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "P0.5 预检报告（本桶未改动）",
+   "owned_by_bucket": false
+  },
+  {
+   "id": "E-374f25a7750c",
+   "sha256": "374f25a7750cfc87548b330283d6e053f6d223a1511ff40523cfb4313be5e515",
+   "path": "report/preflight.txt",
+   "kind": "source",
+   "tier": "Tier1",
+   "replay": "recorded",
+   "description": "P0.5 预检原始输出（含分区/by-name/df/mounts；本桶未改动）",
+   "owned_by_bucket": false
+  }
+ ]
+}

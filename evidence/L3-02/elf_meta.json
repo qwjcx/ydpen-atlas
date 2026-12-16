@@ -1,0 +1,258 @@
+{
+ "file": "usr/lib/libquickjs.so",
+ "sha256": "17629d248379edc992dcc6e3a06071186f20b0e244c282ca1fbe9452856d2d01",
+ "size": 952192,
+ "elf": {
+  "class": 64,
+  "little_endian": true,
+  "e_type": "ET_DYN",
+  "e_machine": "EM_AARCH64",
+  "e_entry": 0,
+  "e_flags": 0
+ },
+ "phnum": 6,
+ "shnum": 25,
+ "sections": [
+  {
+   "name": "",
+   "type": "SHT_NULL",
+   "addr": 0,
+   "offset": 0,
+   "size": 0,
+   "flags": 0
+  },
+  {
+   "name": ".hash",
+   "type": "SHT_HASH",
+   "addr": 400,
+   "offset": 400,
+   "size": 2988,
+   "flags": 2
+  },
+  {
+   "name": ".gnu.hash",
+   "type": "SHT_GNU_HASH",
+   "addr": 3392,
+   "offset": 3392,
+   "size": 3184,
+   "flags": 2
+  },
+  {
+   "name": ".dynsym",
+   "type": "SHT_DYNSYM",
+   "addr": 6576,
+   "offset": 6576,
+   "size": 11568,
+   "flags": 2
+  },
+  {
+   "name": ".dynstr",
+   "type": "SHT_STRTAB",
+   "addr": 18144,
+   "offset": 18144,
+   "size": 7108,
+   "flags": 2
+  },
+  {
+   "name": ".gnu.version",
+   "type": "SHT_GNU_versym",
+   "addr": 25252,
+   "offset": 25252,
+   "size": 964,
+   "flags": 2
+  },
+  {
+   "name": ".gnu.version_r",
+   "type": "SHT_GNU_verneed",
+   "addr": 26216,
+   "offset": 26216,
+   "size": 64,
+   "flags": 2
+  },
+  {
+   "name": ".rela.dyn",
+   "type": "SHT_RELA",
+   "addr": 26280,
+   "offset": 26280,
+   "size": 32976,
+   "flags": 2
+  },
+  {
+   "name": ".rela.plt",
+   "type": "SHT_RELA",
+   "addr": 59256,
+   "offset": 59256,
+   "size": 7824,
+   "flags": 66
+  },
+  {
+   "name": ".init",
+   "type": "SHT_PROGBITS",
+   "addr": 67080,
+   "offset": 67080,
+   "size": 24,
+   "flags": 6
+  },
+  {
+   "name": ".plt",
+   "type": "SHT_PROGBITS",
+   "addr": 67104,
+   "offset": 67104,
+   "size": 5248,
+   "flags": 6
+  },
+  {
+   "name": ".text",
+   "type": "SHT_PROGBITS",
+   "addr": 72352,
+   "offset": 72352,
+   "size": 702512,
+   "flags": 6
+  },
+  {
+   "name": ".fini",
+   "type": "SHT_PROGBITS",
+   "addr": 774864,
+   "offset": 774864,
+   "size": 20,
+   "flags": 6
+  },
+  {
+   "name": ".rodata",
+   "type": "SHT_PROGBITS",
+   "addr": 774896,
+   "offset": 774896,
+   "size": 64488,
+   "flags": 2
+  },
+  {
+   "name": ".eh_frame_hdr",
+   "type": "SHT_PROGBITS",
+   "addr": 839384,
+   "offset": 839384,
+   "size": 8836,
+   "flags": 2
+  },
+  {
+   "name": ".eh_frame",
+   "type": "SHT_PROGBITS",
+   "addr": 848224,
+   "offset": 848224,
+   "size": 78644,
+   "flags": 2
+  },
+  {
+   "name": ".init_array",
+   "type": "SHT_INIT_ARRAY",
+   "addr": 993384,
+   "offset": 927848,
+   "size": 16,
+   "flags": 3
+  },
+  {
+   "name": ".fini_array",
+   "type": "SHT_FINI_ARRAY",
+   "addr": 993400,
+   "offset": 927864,
+   "size": 8,
+   "flags": 3
+  },
+  {
+   "name": ".data.rel.ro",
+   "type": "SHT_PROGBITS",
+   "addr": 993408,
+   "offset": 927872,
+   "size": 19072,
+   "flags": 3
+  },
+  {
+   "name": ".dynamic",
+   "type": "SHT_DYNAMIC",
+   "addr": 1012480,
+   "offset": 946944,
+   "size": 592,
+   "flags": 3
+  },
+  {
+   "name": ".got",
+   "type": "SHT_PROGBITS",
+   "addr": 1013072,
+   "offset": 947536,
+   "size": 2736,
+   "flags": 3
+  },
+  {
+   "name": ".data",
+   "type": "SHT_PROGBITS",
+   "addr": 1015808,
+   "offset": 950272,
+   "size": 72,
+   "flags": 3
+  },
+  {
+   "name": ".bss",
+   "type": "SHT_NOBITS",
+   "addr": 1015880,
+   "offset": 950344,
+   "size": 24,
+   "flags": 3
+  },
+  {
+   "name": ".comment",
+   "type": "SHT_PROGBITS",
+   "addr": 0,
+   "offset": 950344,
+   "size": 37,
+   "flags": 48
+  },
+  {
+   "name": ".shstrtab",
+   "type": "SHT_STRTAB",
+   "addr": 0,
+   "offset": 950381,
+   "size": 206,
+   "flags": 0
+  }
+ ],
+ "dynamic": {
+  "SONAME": "libquickjs.so",
+  "BIND_NOW": true,
+  "FLAGS_1": 1,
+  "DT_RPATH": "<redacted:build-path len=198 sha256_12=4015de678ea5>",
+  "NEEDED": [
+   "libJQuickBase.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ]
+ },
+ "debug_symbols": false,
+ "debug_sections": [],
+ "build_id_section": false,
+ "comment": "GCC: (Buildroot -g2da3584d01) 11.3.0",
+ "verneed": {
+  "ld-linux-aarch64.so.1": [
+   "GLIBC_2.17"
+  ],
+  "libc.so.6": [
+   "GLIBC_2.17"
+  ]
+ },
+ "verdef_section": false,
+ "dynsym": {
+  "total": 482,
+  "named": 479,
+  "defined": 401,
+  "undefined": 78,
+  "bind_counts": {
+   "STB_GLOBAL": 475,
+   "STB_WEAK": 4
+  },
+  "type_counts": {
+   "STT_FUNC": 441,
+   "STT_NOTYPE": 32,
+   "STT_OBJECT": 6
+  }
+ }
+}

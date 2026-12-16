@@ -1,0 +1,63 @@
+==dt_names==
+sh: can't open /proc/device-tree/wireless-wlan/clock-names: no such file
+wireless-wlan compatible=wlan-platdata status=okay pinctrl-names=default clock-names=
+wireless-bluetooth compatible=bluetooth-platdata status=okay pinctrl-names=defaultrts_gpio clock-names=ext_clock
+==dt_wlan_strings==
+wireless-wlan/wifi_chip_type=bes2600
+wireless-wlan/compatible=wlan-platdata
+wireless-wlan/status=okay
+wireless-wlan/pinctrl-names=default
+wireless-wlan/name=wireless-wlan
+==dt_bt_strings==
+wireless-bluetooth/compatible=bluetooth-platdata
+wireless-bluetooth/status=okay
+wireless-bluetooth/pinctrl-names=defaultrts_gpio
+wireless-bluetooth/clock-names=ext_clock
+wireless-bluetooth/name=wireless-bluetooth
+==dt_wlan_hex==
+wireless-wlan/WIFI,host_wake_irq=000000df0000000100000000
+wireless-wlan/WIFI,host_wakeup_wifi=000000ce0000001700000001
+wireless-wlan/WIFI,poweren_gpio=000000520000001400000000
+wireless-wlan/pinctrl-0=000000dc000000dd000000de
+==dt_bt_hex==
+wireless-bluetooth/BT,reset_gpio=000000ce0000001e00000000
+wireless-bluetooth/uart_rts_gpios=000000ce0000001b00000001
+wireless-bluetooth/clocks=000000da00000001
+wireless-bluetooth/pinctrl-0=000000e0000000e1
+wireless-bluetooth/pinctrl-1=000000e2
+==sdio_drv==
+bes2600_wlan
+DRIVER=bes2600_wlan
+SDIO_CLASS=00
+SDIO_ID=BE57:2002
+SDIO_REVISION=0.0
+MODALIAS=sdio:c00vBE57d2002
+==tty_drv==
+lrwxrwxrwx 1 root root 0 Dec 16 00:56 /sys/class/tty/ttyS1/device/driver -> ../../../bus/platform/drivers/dw-apb-uart
+24000000
+==bes_holders==
+==syscfg==
+1
+0
+==cmdlines==
+/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/userdata/cfg/wpa_supplicant.conf 
+/usr/sbin/dnsmasq 
+/usr/bin/bt-manager 0 
+==udp_ports_hex==
+00000000:0035
+00000000:0043
+00000000:0044
+==dbus_ubus==
+srwxrwxrwx 1 root root 0 Dec 15 22:22 /var/run/dbus/system_bus_socket
+  137 root      0:00 /usr/bin/guardian_run ubusd
+  146 root      0:00 ubusd
+  414 dbus      0:00 dbus-daemon --system
+==ubus_list==
+uevent.digital_audio_device.status
+uevent.input_subsystem.status
+uevent.mtp.status
+uevent.power_supply.status
+==symlinks==
+lrwxrwxrwx 1 root root 8 Apr 22  2026 /data -> userdata
+/userdata
+==end==

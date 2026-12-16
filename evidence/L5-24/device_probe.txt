@@ -1,0 +1,35 @@
+# L5-24 设备只读探针记录（Tier 1，脱敏）
+# 采集时间：2026-12-15 21:48–22:06 CST（设备 date 输出）
+# 通道：只读 SSH（root@<device>:2222），未写入设备、未启动/切换任何小程序
+# 说明：设备路径为设备端绝对路径，不属于本机密文路径；仅用于确认部署态与解包证据一致。
+
+[P1] 包目录与计数
+$ ssh ... root@<device> 'P=/userdisk/secondary/miniapp/data/mini_app/pkg/8001735023580768/b; find $P -maxdepth 2 -type f | wc -l; ls $P/*.js.bin | wc -l; ls $P/images/*.png | wc -l; ls $P/libs/*.so | wc -l'
+files=168 jsbin=39 png=125 so=2
+
+[P2] 设备文件 md5（与本地解包证据逐一相同，见 stats.json md5 字段）
+9d9e85a137f277071447017c2e543da4  .../b/manifest.json
+4318d1c50f41491572cef601c04fec5f  .../b/app.js.bin
+c09c1e0d28462a9d45da2ba110b9c21e  .../b/libs/libbusiness_photograph_reading_841018504.so
+ba1156b44e13e24e6e2aaf680ddae847  .../b/libs/libjsapi_photograph_reading_841018504.so
+
+[P3] 运行时进程与映射（只读 /proc）
+$ ssh ... 'ps | grep miniapp; pidof miniapp; grep -c photograph /proc/$(pidof miniapp)/maps; grep -c libfalcon ...; grep -c libquickjs ...'
+  214 root      6:16 /usr/bin/miniapp
+MINIAPP_PID=214
+LIBPHOTO_MAPPED=0
+FALCON_MAPPED=4
+KERNEL=5.10.160 ARCH=aarch64
+/proc/214/maps 含 /usr/lib/libfalcon.so（4 段映射）与 /usr/lib/libquickjs.so
+结论：miniapp 运行时在跑，但本桶小程序的 libjsapi_*.so 当前未映射（应用未打开）。未做打开动作，故无页面/生命周期运行证据。
+
+[P4] 日志与数据目录
+$ ssh ... 'ls /var/log; ls /userdisk/secondary/miniapp/data; ls .../b/data'
+/var/log 仅见 zlog_miniapp.lock 等锁文件，无明文日志；无 /var/log/zlog 目录；logread 命令不存在。
+.../b/data 为空目录（0 文件）。
+
+[范围与方法限制]
+- 未抓包、未打开小程序、未执行字节码；JS 断言来自 *.js.bin 的 atom 表静态解析。
+- 依赖图边=某模块 atom 表中出现 './<模块名>.js' 且命中同包文件名；未做运行时加载验证（深度 II）。
+[脱敏]
+- 本文件不含完整密钥/凭据、不含本机绝对路径、不含完整 SN。

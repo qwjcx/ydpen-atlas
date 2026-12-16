@@ -1,0 +1,94 @@
+=== fw_dump/meta snapshot misc: uname/cmdline/modules/devices/device_tree_ls/input-event mount ===
+## uname.txt
+Linux <pen-host> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+## cmdline.txt
+earlycon=uart8250,mmio32,0xff210000 console=ttyFIQ0 ro rootwait loglevel=8 driver_async_probe=sdhci-dwcmshc,dwmmc_rockchip,rockchip-drm androidboot.slot_suffix=_a root=/dev/mmcblk0p9
+## modules.txt
+fake_keys 16384 0 - Live 0xffffffc000974000
+gs_da267 28672 0 - Live 0xffffffc00094f000
+dio4480 16384 0 - Live 0xffffffc0008bb000
+rk_vcodec 110592 0 - Live 0xffffffc000958000
+hci_uart 20480 1 - Live 0xffffffc000902000
+usb_device_notify 16384 0 - Live 0xffffffc0008d8000
+xhci_plat_hcd 16384 0 - Live 0xffffffc00087c000
+xhci_hcd 122880 1 xhci_plat_hcd, Live 0xffffffc000930000
+uvcvideo 86016 0 - Live 0xffffffc00091a000
+usbmon 28672 0 - Live 0xffffffc0008b3000
+usbhid 24576 0 - Live 0xffffffc00090e000
+dwc3_of_simple 16384 0 - Live 0xffffffc000909000
+dwc3 81920 0 - Live 0xffffffc0008ed000
+gspca_main 24576 0 - Live 0xffffffc0008e1000
+usb_f_uvc 61440 0 - Live 0xffffffc0008c8000
+usb_f_mtp 24576 0 - Live 0xffffffc000863000
+snd_usb_audio 200704 0 - Live 0xffffffc000881000
+snd_usbmidi_lib 24576 1 snd_usb_audio, Live 0xffffffc000875000
+snd_seq_midi 16384 0 - Live 0xffffffc000699000
+snd_seq_midi_event 16384 1 snd_seq_midi, Live 0xffffffc000870000
+snd_rawmidi 28672 2 snd_usbmidi_lib,snd_seq_midi, Live 0xffffffc00085b000
+snd_hwdep 16384 1 snd_usb_audio, Live 0xffffffc000840000
+tcpc_husb320_cc 32768 0 - Live 0xffffffc000852000
+tcpci_core_cc 45056 1 tcpc_husb320_cc, Live 0xffffffc0007a6000
+roles 16384 1 dwc3, Live 0xffffffc00083b000
+typec_displayport 16384 0 - Live 0xffffffc00086b000
+usb_f_fs 32768 0 - Live 0xffffffc000832000
+libcomposite 40960 3 usb_f_uvc,usb_f_mtp,usb_f_fs, Live 0xffffffc000847000
+udc_core 20480 5 dwc3,usb_f_uvc,usb_f_mtp,usb_f_fs,libcomposite, Live 0xffffffc0007a0000
+usbcore 176128 8 xhci_plat_hcd,xhci_hcd,uvcvideo,usbmon,usbhid,gspca_main,snd_usb_audio,snd_usbmidi_lib, Live 0xffffffc000806000
+rfcomm 40960 2 - Live 0xffffffc0006f7000
+bluetooth 327680 27 hci_uart,rfcomm, Live 0xffffffc0007b5000
+typec 32768 1 typec_displayport, Live 0xffffffc000703000
+bes2600 229376 0 - Live 0xffffffc000767000
+mac80211 348160 1 bes2600, Live 0xffffffc000711000
+libarc4 16384 1 mac80211, Live 0xffffffc00070c000
+cfg80211 258048 2 bes2600,mac80211, Live 0xffffffc0006b7000
+rfkill_rk 28672 1 bes2600, Live 0xffffffc0006aa000
+rfkill 20480 5 bluetooth,cfg80211,rfkill_rk, Live 0xffffffc00069f000
+hynitron_touch 233472 0 - Live 0xffffffc00065f000
+dw9714 20480 2 - Live 0xffffffc000655000
+gc05a2 32768 2 - Live 0xffffffc000648000
+## devices.txt
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 81 video4linux
+ 89 i2c
+116 alsa
+128 ptm
+136 pts
+180 usb
+189 usb_device
+216 rfcomm
+226 drm
+245 mpp_service
+246 usbmon
+247 bes2600_chrdev
+248 rpmb
+249 watchdog
+250 iio
+251 media
+252 rtc
+253 ttyFIQ
+254 gpiochip
+
+Block devices:
+  1 ramdisk
+  7 loop
+179 mmc
+259 blkext
+## device_tree_ls.txt (relevant lines)
+backlight
+display-subsystem
+dsi@ffb10000
+pwm@ff230030
+tsadc@ffa70000
+vop@ff400000
+## mounts.txt (input-event-daemon lines)
+/dev/mmcblk0p11 on /etc/input-event-daemon.conf type ext4 (rw,relatime)

@@ -1,0 +1,80 @@
+=== libs/arm64-orange/libbusiness_spell.so (matched 53 of 1194 printable strings) ===
+libyddal_common_soundrecord.so
+libyddal_common_soundplayer.so
+libbusiness_spell.so
+sound
+phonetic
+/oem/YoudaoDictPen/output/localsound/phonic/
+YSpellManager
+::YSpellManager()
+replay
+===replay==p->m_nPos==
+==p->m_oVecPhonics.size==
+===replay==p->m_json== text get error
+===replay==p->m_json== phonetic get error
+===p->m_oVecPhonics.size() > p->m_nPos==p->m_oVecPhonics.size()==
+.mp3
+high_A
+high_B
+pinYinPos
+pinyinWithNum
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+dictpen-pinyin-word-dict.dat
+getPinYinPhonetic
+==DICTQUERYMANANGER->queryPinYin==key==
+==sResult==
+pinyin
+==sResultJson[i][text].get<std::string>()==key==
+spell
+==getPinYinPhonetic==
+vector::_M_default_append
+13YSpellManager
+false*ZN13YSpellManagerC4EvEUlvE_
+~YSpellModulePrivate
+YSpellModulePrivate::~YSpellModulePrivate()
+haveSpell
+YSpellModulePrivate::haveSpell(const std::string &word)
+~YSpellModule
+~YSpellModule()
+YSpellModulePrivate::YSpellModulePrivate(YSpellModule *ptr)
+*ZN7YDALAPI8Internal19YSpellModulePrivateC4EPNS_12YSpellModuleEEUlbE_
+*ZN7YDALAPI8Internal19YSpellModulePrivateC4EPNS_12YSpellModuleEEUlRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE0_
+YSpellTask
+ playPhonetic: 
+execute === richContent: 
+N7YDALAPI5Spell10YSpellTaskE
+N7YDALAPI5Spell13YSpellSubTaskE
+N7YDALAPI5Spell17YWaitSpellSubTaskE
+N7YDALAPI5Spell19YPinYinSpellSubTaskE
+N7YDALAPI5Spell17YWordSpellSubTaskE
+N7YDALAPI5Spell15YSpellTaskQueneE
+YSpellTaskManager
+NSt6thread11_State_implINS_8_InvokerISt5tupleIJMN7YDALAPI5Spell17YSpellTaskManagerEFvvEPS5_EEEEEE
+YSpellUtils
+
+=== libs/arm64-orange/libjsapi_spell.so (matched 23 of 476 printable strings) ===
+libbusiness_spell.so
+libyddal_common_soundrecord.so
+libyddal_common_soundplayer.so
+libjsapi_spell.so
+spell
+default
+content should be string
+phonics should be string
+OnGCCollect
+JSSpellProxy
+::OnGCCollect()
+_spellModule.release()
+haveSpell
+spellFinished
+richContentChanged
+_spellFinished.emit(isOK);
+_richContentChanged.emit(richContent);
+pinYinPos
+pinyinWithNum
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+12JSSpellProxy
+*ZL17spell_module_initP9JSContextP11JSModuleDefEUlvE_
+

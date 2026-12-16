@@ -1,0 +1,181 @@
+L5-38 历史记录 — amr 与安装版 .so 的脱敏非 mangled 字符串摘录
+
+脱敏规则：构建机绝对路径/共享源码仓路径整行剔除；内嵌凭据字面量剔除（不入库、不留指纹）；mangled 符号不收录；仅保留端点/协议模板/SQL/路径/日志文案。
+
+== libjsapi_history.so == (kept 27 / raw 578; 剔除: 构建路径=2, 凭据样式=0, mangled=391)
+basic_string::_M_construct null not valid
+custom_init_jsapis: history
+++++add history: %s, %s, %s, %s++++
+startUploadHistory
+JSHistoryProxy
+addHistory
+removeHistory
+removeAll
+loadMore
+wipeData
+containHistory
+addHistoryFinish
+removeHistoryFinish
+clearHistoryFinish
+loadHistoryFinish
+checkHistoryFinish
+success
+failed
+clear history %s
+load history: %s
+add %s: %s, %s to history %s
+remove %s: %s, %s from history %s
+check %s: %s, %s in history %s
+setObjectCreator cppObj:%x 
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+Reference lifecycle error
+
+== libbusiness_history.so == (kept 57 / raw 633; 剔除: 构建路径=3, 凭据样式=5, mangled=367)
+basic_string::_M_construct null not valid
+/userdisk/database/history.db
+CREATE TABLE IF NOT EXISTS table_history(word TEXT,translate TEXT,dict_type SMALLINT,src_lang TEXT,dst_lang TEXT,wordgroup_type TINYINT,timestamp BIGINT,uploaded TINYINT DEFAULT 0,primary key (word, src_lang, dst_lang));
+++++open dbPath : 
+, isValid : 
+SELECT timestamp FROM table_history WHERE word='%s' AND src_lang='%s' AND dst_lang='%s';
+REPLACE INTO table_history VALUES(:word, :translate, %d, :src_lang, :dst_lang, %d, :timestamp, :uploaded);
+DELETE FROM table_history WHERE word=:word AND src_lang=:src_lang AND dst_lang=:dst_lang;
+DELETE FROM table_history;
+SELECT count(*) FROM table_history;
+SELECT * FROM table_history;
+SELECT * FROM table_history WHERE timestamp < :timestamp ORDER BY timestamp DESC LIMIT :pagesize;
+SELECT count(*) as count FROM table_history WHERE uploaded = 0;
+SELECT * FROM table_history WHERE uploaded = 0 AND timestamp > :startTimestamp AND timestamp < :endTimestamp ORDER BY timestamp ASC LIMIT :pagesize;
+UPDATE table_history SET uploaded=1 WHERE timestamp <= :startTimestamp;
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+upload result:
+::YHistoryModulePrivate(YHistoryModule *ptr)
+init mutex failed, errMsg: 
+init cond failed, errMsg: 
+update state error, errCode: 
+uploadNotUploadedData success... 
+uploadNotUploadedData failed 
+loadMore
+startUploadHistory
+isLogin: 
+, UploadItemstampEnd: 
+poor internet or unlogin or wrong timestamp 
+addHistory
+YHistoryModuleImp::addHistory 
+word : 
+, src : 
+, sDst : 
+query notUploadedItemCount error, errCode: 
+no data to upload 
+no history items to upload 
+data transfer error, errMsg: 
+++++ load finish : 
+ rows : 
+ cols: 
+generateBody error: 
+uploadNotUploadedData body:
+uploadNotUploadedData body no data:
+keyid=%s&mysticTime=%s&product=%s&sn=%s&userid=%s&key=%s
+uploadNotUploadedData, in eventloop: 
+uploadNotUploadedData out eventloop: 
+query notUploadedItems error, errCode: 
+fail to upload data to server 
+upload history items success... 
+ready to upload next page... 
+http://hardware-app-test2.youdao.com
+https://hardware-app.youdao.com
+/hardware/report/searchWordlogs
+dictpen
+dictpen_keyid
+keyid,mysticTime,product,sn,userid
+
+== libjsapi_history_404547366.so == (kept 28 / raw 584; 剔除: 构建路径=1, 凭据样式=4, mangled=391)
+basic_string::_M_construct null not valid
+custom_init_jsapis: history
+++++add history: %s, %s, %s, %s++++
+startUploadHistory
+JSHistoryProxy
+addHistory
+removeHistory
+removeAll
+loadMore
+wipeData
+containHistory
+addHistoryFinish
+removeHistoryFinish
+clearHistoryFinish
+loadHistoryFinish
+checkHistoryFinish
+success
+failed
+clear history %s
+load history: %s
+add %s: %s, %s to history %s
+remove %s: %s, %s from history %s
+check %s: %s, %s in history %s
+setObjectCreator cppObj:%x 
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+Reference lifecycle error
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs/
+
+== libbusiness_history_404547366.so == (kept 58 / raw 637; 剔除: 构建路径=2, 凭据样式=8, mangled=367)
+basic_string::_M_construct null not valid
+/userdisk/database/history.db
+CREATE TABLE IF NOT EXISTS table_history(word TEXT,translate TEXT,dict_type SMALLINT,src_lang TEXT,dst_lang TEXT,wordgroup_type TINYINT,timestamp BIGINT,uploaded TINYINT DEFAULT 0,primary key (word, src_lang, dst_lang));
+++++open dbPath : 
+, isValid : 
+SELECT timestamp FROM table_history WHERE word='%s' AND src_lang='%s' AND dst_lang='%s';
+REPLACE INTO table_history VALUES(:word, :translate, %d, :src_lang, :dst_lang, %d, :timestamp, :uploaded);
+DELETE FROM table_history WHERE word=:word AND src_lang=:src_lang AND dst_lang=:dst_lang;
+DELETE FROM table_history;
+SELECT count(*) FROM table_history;
+SELECT * FROM table_history;
+SELECT * FROM table_history WHERE timestamp < :timestamp ORDER BY timestamp DESC LIMIT :pagesize;
+SELECT count(*) as count FROM table_history WHERE uploaded = 0;
+SELECT * FROM table_history WHERE uploaded = 0 AND timestamp > :startTimestamp AND timestamp < :endTimestamp ORDER BY timestamp ASC LIMIT :pagesize;
+UPDATE table_history SET uploaded=1 WHERE timestamp <= :startTimestamp;
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts='https://www.w3.org/2001/mstts' xml:lang="%s"><voice xml:lang='%s' xml:gender='Female' name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="%s"><voice name="%s"><prosody rate="%s">%s</prosody></voice></speak>
+upload result:
+::YHistoryModulePrivate(YHistoryModule *ptr)
+init mutex failed, errMsg: 
+init cond failed, errMsg: 
+update state error, errCode: 
+uploadNotUploadedData success... 
+uploadNotUploadedData failed 
+loadMore
+startUploadHistory
+isLogin: 
+, UploadItemstampEnd: 
+poor internet or unlogin or wrong timestamp 
+addHistory
+YHistoryModuleImp::addHistory 
+word : 
+, src : 
+, sDst : 
+query notUploadedItemCount error, errCode: 
+no data to upload 
+no history items to upload 
+data transfer error, errMsg: 
+++++ load finish : 
+ rows : 
+ cols: 
+generateBody error: 
+uploadNotUploadedData body:
+uploadNotUploadedData body no data:
+keyid=%s&mysticTime=%s&product=%s&sn=%s&userid=%s&key=%s
+uploadNotUploadedData, in eventloop: 
+uploadNotUploadedData out eventloop: 
+query notUploadedItems error, errCode: 
+fail to upload data to server 
+upload history items success... 
+ready to upload next page... 
+http://hardware-app-test2.youdao.com
+https://hardware-app.youdao.com
+/hardware/report/searchWordlogs
+dictpen
+dictpen_keyid
+keyid,mysticTime,product,sn,userid
+/userdisk/secondary/miniapp/data/mini_app/pkg/8080292157485624/a/libs/

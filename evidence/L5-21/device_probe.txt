@@ -1,0 +1,73 @@
+# L5-21 只读设备探针（recorded；经 ssh stdin 执行 device_probe.sh）
+# 设备 IP 以 <pen-ip> 记；输出为原始记录，未改数字。
+
+## probe A
+== id ==
+uid=0(root) gid=0(root) groups=0(root),10(wheel)
+== pkg dir ==
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001730445555047
+== tree top ==
+b
+data
+== tree files count ==
+202
+== du ==
+6568	/userdisk/secondary/miniapp/data/mini_app/pkg/8001730445555047
+== manifest md5 ==
+2ab31f50c44160b360cb67b62a0c490a  /userdisk/secondary/miniapp/data/mini_app/pkg/8001730445555047/b/manifest.json
+== so ==
+-rw-r--r-- 1 root root 143992 Jul 24 16:12 /userdisk/secondary/miniapp/data/mini_app/pkg/8001730445555047/b/libs/libjsapi_mathbook_270881865.so
+-rw-r--r-- 1 root root 82400 Jul 24 16:12 /userdisk/secondary/miniapp/data/mini_app/pkg/8001730445555047/b/libs/libbusiness_mathbook_270881865.so
+== js.bin count ==
+13
+== miniapp maps ==
+pid=260
+(no mathbook line in /proc/260/maps)
+== data dirs ==
+(no /userdata/*mathbook* match)
+
+## probe B
+== top ==
+total 16
+drwxr-xr-x  4 root root 4096 Jul 24 16:12 .
+drwxr-xr-x 40 root root 4096 Dec 15 10:44 ..
+drwxr-xr-x  5 root root 4096 Jul 24 16:12 b
+drwxr-xr-x  2 root root 4096 Feb 24  2026 data
+== b dir ==
+BasePage-c14978a7.js.bin
+LoadingDataTips-67724d77.js.bin
+VerticalScroller-8db4421e.js.bin
+app.js.bin
+app_icon.png
+assets
+globalManager-3d6cf71e.js.bin
+images
+index-4f2be3fb.js.bin
+index.js.bin
+libs
+logManager-54f7d441.js.bin
+manifest.json
+quesExercises.js.bin
+routeStore-29fab433.js.bin
+selectBook.js.bin
+selectPoint.js.bin
+textbook_finish_icon-9b93adb2.js.bin
+== b files count ==
+202
+== data dir ==
+total 8
+drwxr-xr-x 2 root root 4096 Feb 24  2026 .
+drwxr-xr-x 4 root root 4096 Jul 24 16:12 ..
+/userdisk/secondary/miniapp/data/mini_app/pkg/8001730445555047/data
+== so hashes ==
+7e17e0aeeef5330e58093a9644ef1710  libbusiness_mathbook_270881865.so
+f2b8ecb09a0c42eeda556d79fe5175be  libjsapi_mathbook_270881865.so
+189c00c8f4a9c309ba762eaf7de490f71995a953ec9aac916bb38d6ae4aa8714  libbusiness_mathbook_270881865.so
+eb75e969c687d6b12ff49dcbd7a22728a37332b559e12c7314cf14da8a3d8c86  libjsapi_mathbook_270881865.so
+== jsapi_dump ==
+-rw-r--r-- 1 root root  143992 Dec 15 18:11 8001730445555047__libjsapi_mathbook_270881865.so
+== app log greps ==
+(no match)
+== miniapp maps count ==
+pid=260
+929 maps lines; no mathbook entry; sample device libs: libjsapi_export_core.so, libgetdevicename.so, libYoudaoStitch.so, libbf.so, libcpr.so, libfuzzy_search.so, libmini-llm.so, libmini-nmt.so, libopencc.so, libopencv_*.so, libqwen2translate.so, librknnrt.so

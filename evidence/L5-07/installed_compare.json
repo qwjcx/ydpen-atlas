@@ -1,0 +1,51 @@
+{
+ "source": "preset: rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8001661999525016.amr; installed: /userdisk/secondary/miniapp/data/mini_app/pkg/8001661999525016/a/",
+ "preset_amr": {
+  "bytes": 981174,
+  "sha256": "35e7c91bb27d1e74931d300a9859943c68186de76b2650b0911d8a62958b151d",
+  "members": 85,
+  "uncompressed_bytes": 1637110
+ },
+ "manifest_identical": true,
+ "js_bin_identical_count": 8,
+ "png_identical_count": 75,
+ "png_note": "设备端未逐张比较 md5；文件数与文件名集合由 find 输出核对为 75 张，未做逐张哈希",
+ "so": {
+  "preset": {
+   "path": "libs/arm64-orange/libjsapi_softvideo.so",
+   "bytes": 169880,
+   "md5": "0fd1156d7d54ba9e696ad18fa867762c",
+   "sha256": "27d21db54563b64167e9cf066ab793813750003623fa473815732f1932213ff2",
+   "soname": "libjsapi_softvideo.so",
+   "rpath_entries": 1,
+   "runpath": []
+  },
+  "installed": {
+   "path": "libs/libjsapi_softvideo_1957935931.so",
+   "bytes": 237608,
+   "md5": "e263e309bfb8742b11f11fc8c010dde5",
+   "sha256": "b94fafff1481be5ce60dc4dc008a451fab350133ddcca9a86ae9a0ae468c6403",
+   "soname": "libjsapi_softvideo_1957935931.so",
+   "rpath_entries": 0,
+   "runpath": [
+    "/userdisk/secondary/miniapp/data/mini_app/pkg/8001661999525016/a/libs/"
+   ]
+  },
+  "manifest_cert_entry": {
+   "path": "libs/arm64-orange/libjsapi_softvideo.so",
+   "size": 169880,
+   "md5": "0fd1156d7d54ba9e696ad18fa867762c"
+  },
+  "cert_matches_preset_so": true,
+  "cert_matches_installed_so": false,
+  "dynsym_counts_equal": true,
+  "js_class_and_methods_equal": true,
+  "needed_list_equal": true
+ },
+ "process_maps": {
+  "pid": 222,
+  "comm": "/usr/bin/miniapp",
+  "softvideo_mappings": 6
+ },
+ "open_question": "已安装 .so 与同包 manifest cert/预设 .amr 不一致（大小 +67728 B、哈希不同、SONAME 带 _1957935931 后缀），原因未在运行期取得直接证据"
+}

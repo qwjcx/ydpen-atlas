@@ -1,0 +1,272 @@
+{
+  "bucket": "L3-05",
+  "title": "图像库（rubric B）",
+  "snapshot": "SNAP-2026-12-15",
+  "generated_at": "2026-12-15",
+  "tier": "Tier 1 公开脱敏证据包",
+  "note": "只读静态采集（rootfs_x + 既有 /proc maps 快照）；不含二进制本体、SN、密钥、本机路径、构建机绝对路径。中间大文件（elf_scan.json 等）不入包，可由 srv_*.py 重建。",
+  "capture_method": "服务器 sudo python3 + pyelftools 0.33 只读解析 rootfs_x；本地 Windows Python 3.14 汇总；运行态 maps 复用 evidence/L2-04、L0-06 既有只读快照",
+  "items": [
+    {
+      "id": "E-5531176d3fcf",
+      "sha256": "5531176d3fcf6a380236b34b8b5e3eff8a5f010d501b825ca8f6624448b56f60",
+      "bytes": 13904,
+      "path": "evidence/L3-05/01_image_inventory.tsv",
+      "description": "图像相关 inventory 项 95 条（54 文件 + 41 链接）：路径/类型/大小/sha256/SONAME/NEEDED/导出/导入",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-e18f055558b3",
+      "sha256": "e18f055558b3a45b37b439c81fd540b99167ae5794b37575a7dda5c9950217ec",
+      "bytes": 7521,
+      "path": "evidence/L3-05/02_revdeps.tsv",
+      "description": "图像 SONAME 的 DT_NEEDED 反向依赖（1,069 ELF 全树扫描）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-d3b72f18bcd7",
+      "sha256": "d3b72f18bcd7102b38b8effde6cd29a73b628e2f5db30c399348d7ab4fdea552",
+      "bytes": 271152,
+      "path": "evidence/L3-05/03_dynsym_opencv343_core.tsv",
+      "description": "OEM libopencv_core.so.3.4.3 全量 .dynsym（2,166 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-459544b41f71",
+      "sha256": "459544b41f71921a16b7970a7022dcfbf68d640aa5e27822d9ca6c6ab2412f61",
+      "bytes": 104932,
+      "path": "evidence/L3-05/04_dynsym_opencv343_imgproc.tsv",
+      "description": "OEM libopencv_imgproc.so.3.4.3 全量 .dynsym（793 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-c6112236b440",
+      "sha256": "c6112236b440aa7424fde5140420a5ee517b5a656f010861ebcd29213c362421",
+      "bytes": 34746,
+      "path": "evidence/L3-05/05_dynsym_opencv343_imgcodecs.tsv",
+      "description": "OEM libopencv_imgcodecs.so.3.4.3 全量 .dynsym（346 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-ff1c66b0f663",
+      "sha256": "ff1c66b0f663aabb2244a7e15f469f307c46646536d9e59b2524d0ff2312e76f",
+      "bytes": 51037,
+      "path": "evidence/L3-05/06_dynsym_opencv343_objdetect.tsv",
+      "description": "OEM libopencv_objdetect.so.3.4.3 全量 .dynsym（375 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-b277fc8ad89d",
+      "sha256": "b277fc8ad89d6ac6fee8087b847c7f684764922a8c3275c95b807885f4a71ebf",
+      "bytes": 9496,
+      "path": "evidence/L3-05/07_dynsym_jpeg8.tsv",
+      "description": "usr/lib/libjpeg.so.8.2.2 全量 .dynsym（161 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-d3272aaf2df0",
+      "sha256": "d3272aaf2df0258ebecf3ba90961a3ec38f9f73b9d9a5fe6b22386bf85fe25f8",
+      "bytes": 17328,
+      "path": "evidence/L3-05/08_dynsym_png16.tsv",
+      "description": "usr/lib/libpng16.so.16.37.0 全量 .dynsym（292 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-f09b24a54dbb",
+      "sha256": "f09b24a54dbb74c210e6365891e612254a00a8be1acf3f2b6406d8c25b2af0af",
+      "bytes": 4830,
+      "path": "evidence/L3-05/09_dynsym_turbojpeg0.tsv",
+      "description": "usr/lib/libturbojpeg.so.0.2.0 全量 .dynsym（89 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-8e3b9ed14b60",
+      "sha256": "8e3b9ed14b605713511ad7fad3c208ce10f9a404fc1d188eed18df22e081d8c1",
+      "bytes": 5644,
+      "path": "evidence/L3-05/10_dynsym_qrencode4.tsv",
+      "description": "usr/lib/libqrencode.so.4.1.1 全量 .dynsym（94 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-fb7b3d6c6240",
+      "sha256": "fb7b3d6c624009094429904fd5122af414d58c5862a0ab7b31dd2508ac770183",
+      "bytes": 267553,
+      "path": "evidence/L3-05/11_dynsym_opencv3415_core.tsv",
+      "description": "系统 libopencv_core.so.3.4.15 全量 .dynsym（2,177 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-402e95e4f5ec",
+      "sha256": "402e95e4f5ec297b2654f5b22866feee5d9bb46380ce71439cd4f87e39d84de9",
+      "bytes": 97448,
+      "path": "evidence/L3-05/12_dynsym_opencv3415_imgproc.tsv",
+      "description": "系统 libopencv_imgproc.so.3.4.15 全量 .dynsym（732 项）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-d51f2ffa57ef",
+      "sha256": "d51f2ffa57ef7d93b20e29301b19b26cb5ba34d52fd677da474a30d77de689c0",
+      "bytes": 106495,
+      "path": "evidence/L3-05/13_exports_grouped_opencv.tsv",
+      "description": "6 个 OpenCV 模块导出按类/命名空间分组计数与样本",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-9624d339adcf",
+      "sha256": "9624d339adcf825dd74c7a954fcce3dc5afd4223fb88b85f563238b2c21ca5d2",
+      "bytes": 40153,
+      "path": "evidence/L3-05/14_version_diff_core.tsv",
+      "description": "core 导出符号差集 3.4.3 vs 3.4.15（only_3.4.3 152 / only_3.4.15 178）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-3a6c3cebb3a8",
+      "sha256": "3a6c3cebb3a8dd80e95adc9c8b695379ffdb222d8522a4c9b1d2bc5bfddd3080",
+      "bytes": 10396,
+      "path": "evidence/L3-05/15_version_diff_imgproc.tsv",
+      "description": "imgproc 导出符号差集 3.4.3 vs 3.4.15（only_3.4.3 52 / only_3.4.15 21）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-f01aeb38f8a2",
+      "sha256": "f01aeb38f8a2ac78fdef7535be412516b6279ef31a5f7b0fcddf752def589245",
+      "bytes": 4991,
+      "path": "evidence/L3-05/16_symbol_users.tsv",
+      "description": "全树 ELF 中有 cv/jpeg/png/QRcode/tj 未定义符号引用的 27 个文件与计数",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-c9660fcc90d7",
+      "sha256": "c9660fcc90d71a70225d85aed4ad01a6ef509523a39b8a90dca553883ea8cde0",
+      "bytes": 24374,
+      "path": "evidence/L3-05/17_dep_imports.tsv",
+      "description": "9 个关键使用者（libyocr/libYoudaoStitch/libyscreen_class/yuyv2bmp/libvhumanoffline/libfalcon/miniapp/hal-ccamera/libydhal_devices）图像符号明细",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-bd1c04c7bae1",
+      "sha256": "bd1c04c7bae1156b466cbd5d4aa798062a9cf985072a62d345c2794570f66f29",
+      "bytes": 879,
+      "path": "evidence/L3-05/18_runtime_maps_opencv.tsv",
+      "description": "逐 PID libopencv 映射（引自 L2-04/01_ps.txt 与 L0-06/out3，附行号）",
+      "tier": "Tier 1",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-cb705a4391a3",
+      "sha256": "cb705a4391a3c411190fae79d9654989abf29bcf57e1deda2b3681d3597fa042",
+      "bytes": 3324,
+      "path": "evidence/L3-05/19_version_strings.txt",
+      "description": "版本串摘录（构建机路径替换为 <build-src>）",
+      "tier": "Tier 1",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-21dca6c3a9e5",
+      "sha256": "21dca6c3a9e5710f128721c9b1e795f40187ef838710e406c9645be90f7e1ebf",
+      "bytes": 2947,
+      "path": "evidence/L3-05/20_codec_and_format_strings.txt",
+      "description": "编解码源码名/格式标识/导出 API 摘录",
+      "tier": "Tier 1",
+      "replay": "recorded"
+    },
+    {
+      "id": "E-30d5e2147ab8",
+      "sha256": "30d5e2147ab8b19a4c473af97217eadb4ede6d37b1d23d5ac7ee814c5973af25",
+      "bytes": 2282,
+      "path": "evidence/L3-05/elf_scan_srv.py",
+      "description": "服务器只读：全树 ELF 元数据扫描（argv[1]=rootfs_x）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-95783e0766d7",
+      "sha256": "95783e0766d740b079fc9c6c5223db7820d41c9c37d2e7dc386c52fb82846374",
+      "bytes": 3040,
+      "path": "evidence/L3-05/dump_libs_srv.py",
+      "description": "服务器只读：11 主库 + 9 使用者 .dynsym 导出（argv[1]=rootfs_x）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-a758b68af5f0",
+      "sha256": "a758b68af5f031b19be81b393b01ba2e40f558311107ec22a9e1854c2ff38989",
+      "bytes": 1671,
+      "path": "evidence/L3-05/symusers_srv.py",
+      "description": "服务器只读：全树 ELF 图像符号引用扫描（argv[1]=rootfs_x）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-21677c6cd4e5",
+      "sha256": "21677c6cd4e5eab84b8f39ebe36e6cbf4d586af32d1a2eb27f0e29b74d80aa47",
+      "bytes": 1293,
+      "path": "evidence/L3-05/srv_strings_probe.py",
+      "description": "服务器只读：版本/格式串过滤（argv[1]=rootfs_x；剔除构建路径）",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-ca3cd640460b",
+      "sha256": "ca3cd640460b46d4c14e5a57d1f644776a56b40961b3ed74d2cf15da00c8da72",
+      "bytes": 3700,
+      "path": "evidence/L3-05/build_evidence.py",
+      "description": "本地：inventory + 扫描 JSON → 01/02 + dynsym 表",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-4b3926398c82",
+      "sha256": "4b3926398c82ffbad44d110e7cc8c6094bf086a347b60dc7fee0d86b0a645f14",
+      "bytes": 3043,
+      "path": "evidence/L3-05/analyze_exports.py",
+      "description": "本地：导出分组 + 版本差集",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-70af046f1997",
+      "sha256": "70af046f1997a21b084e05e822bc95cdfb67529f5353692ba600ccc3f0085c3e",
+      "bytes": 4301,
+      "path": "evidence/L3-05/finalize_evidence.py",
+      "description": "本地：编号改名 + 16/17/18",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-58cb10cba5b7",
+      "sha256": "58cb10cba5b7bcf08b255e4587c73343f9f110803ff8994dcf26220fb6da56f0",
+      "bytes": 4274,
+      "path": "evidence/L3-05/make_manifest.py",
+      "description": "本地：生成本 manifest.json",
+      "tier": "Tier 1",
+      "replay": "replay"
+    },
+    {
+      "id": "E-b42a658452c1",
+      "sha256": "b42a658452c1ac29bccd74d49fd2c9b77d97a06b03cf56aad5db6b5465361204",
+      "bytes": 4608,
+      "path": "evidence/L3-05/README.md",
+      "description": "证据包说明与复现步骤",
+      "tier": "Tier 1",
+      "replay": "replay"
+    }
+  ]
+}

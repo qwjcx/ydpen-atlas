@@ -1,0 +1,3687 @@
+{
+ "libyddal_adapter.so": {
+  "sha256": "7e69b35c81cad99fb6d3a90a0318123ab4c7bbec0a127f8ff894d280bf6fcf60",
+  "size": 247824,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 4996
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 5400,
+    "size": 4724
+   },
+   {
+    "name": ".dynsym",
+    "addr": 10128,
+    "size": 17424
+   },
+   {
+    "name": ".dynstr",
+    "addr": 27552,
+    "size": 53456
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 81008,
+    "size": 1452
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 82464,
+    "size": 352
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 82816,
+    "size": 7080
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 89896,
+    "size": 9432
+   },
+   {
+    "name": ".init",
+    "addr": 99328,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 99360,
+    "size": 6320
+   },
+   {
+    "name": ".text",
+    "addr": 105680,
+    "size": 87120
+   },
+   {
+    "name": ".fini",
+    "addr": 192800,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 192824,
+    "size": 20932
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 213756,
+    "size": 3156
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 216912,
+    "size": 15572
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 232484,
+    "size": 4576
+   },
+   {
+    "name": ".init_array",
+    "addr": 304424,
+    "size": 88
+   },
+   {
+    "name": ".fini_array",
+    "addr": 304512,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 304520,
+    "size": 1784
+   },
+   {
+    "name": ".dynamic",
+    "addr": 306304,
+    "size": 1152
+   },
+   {
+    "name": ".got",
+    "addr": 307456,
+    "size": 3840
+   },
+   {
+    "name": ".data",
+    "addr": 311296,
+    "size": 136
+   },
+   {
+    "name": ".bss",
+    "addr": 311432,
+    "size": 4256
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_adapter.so",
+  "needed": [
+   "libyddal_base.so",
+   "libev.so.4",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libyddal_adapter_core.so",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libydhal_base.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 723,
+  "exports_named": 528,
+  "imports_named": 195,
+  "exports_func": 405,
+  "exports_object": 116,
+  "imports_func": 184
+ },
+ "libyddal_adapter_core.so": {
+  "sha256": "5de9e0bb67ba41f84adfb23c1244369c4e7ab242c015dc4e2480fb7b76c84977",
+  "size": 464832,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 9272
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 9672,
+    "size": 9532
+   },
+   {
+    "name": ".dynsym",
+    "addr": 19208,
+    "size": 30840
+   },
+   {
+    "name": ".dynstr",
+    "addr": 50048,
+    "size": 111893
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 161942,
+    "size": 2570
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 164512,
+    "size": 304
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 164816,
+    "size": 15120
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 179936,
+    "size": 13752
+   },
+   {
+    "name": ".init",
+    "addr": 193688,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 193712,
+    "size": 9200
+   },
+   {
+    "name": ".text",
+    "addr": 202912,
+    "size": 165424
+   },
+   {
+    "name": ".fini",
+    "addr": 368336,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 368360,
+    "size": 31704
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 400064,
+    "size": 6996
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 407064,
+    "size": 33212
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 440276,
+    "size": 10954
+   },
+   {
+    "name": ".init_array",
+    "addr": 517216,
+    "size": 112
+   },
+   {
+    "name": ".fini_array",
+    "addr": 517328,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 517336,
+    "size": 4008
+   },
+   {
+    "name": ".dynamic",
+    "addr": 521344,
+    "size": 928
+   },
+   {
+    "name": ".got",
+    "addr": 522272,
+    "size": 6112
+   },
+   {
+    "name": ".data",
+    "addr": 528384,
+    "size": 56
+   },
+   {
+    "name": ".bss",
+    "addr": 528440,
+    "size": 5856
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_adapter_core.so",
+  "needed": [
+   "libyddal_base_core.so",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 1282,
+  "exports_named": 1092,
+  "imports_named": 190,
+  "exports_func": 855,
+  "exports_object": 237,
+  "imports_func": 173
+ },
+ "libyddal_base.so": {
+  "sha256": "295335c048e4581b2e0e5bd672383a29bd031ead416f77819762795c80032ef4",
+  "size": 968704,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 18260
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 18664,
+    "size": 18764
+   },
+   {
+    "name": ".dynsym",
+    "addr": 37432,
+    "size": 60240
+   },
+   {
+    "name": ".dynstr",
+    "addr": 97672,
+    "size": 347125
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 444798,
+    "size": 5020
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 449824,
+    "size": 480
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 450304,
+    "size": 34176
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 484480,
+    "size": 27720
+   },
+   {
+    "name": ".init",
+    "addr": 512200,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 512224,
+    "size": 18480
+   },
+   {
+    "name": ".text",
+    "addr": 530704,
+    "size": 284464
+   },
+   {
+    "name": ".fini",
+    "addr": 815168,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 815200,
+    "size": 37999
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 853200,
+    "size": 12636
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 865840,
+    "size": 62612
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 928452,
+    "size": 14773
+   },
+   {
+    "name": ".init_array",
+    "addr": 1009848,
+    "size": 128
+   },
+   {
+    "name": ".fini_array",
+    "addr": 1009976,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 1009984,
+    "size": 8688
+   },
+   {
+    "name": ".dynamic",
+    "addr": 1018672,
+    "size": 928
+   },
+   {
+    "name": ".got",
+    "addr": 1019600,
+    "size": 12592
+   },
+   {
+    "name": ".data",
+    "addr": 1032192,
+    "size": 120
+   },
+   {
+    "name": ".bss",
+    "addr": 1032312,
+    "size": 3160
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_base.so",
+  "needed": [
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_db.so",
+   "libydhal_devices.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libyddal_base_ipc.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcurl.so.4",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libev.so.4",
+   "libcpr.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libsqlite3.so.0",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 2507,
+  "exports_named": 2122,
+  "imports_named": 385,
+  "exports_func": 1707,
+  "exports_object": 415,
+  "imports_func": 352
+ },
+ "libyddal_base_controls.so": {
+  "sha256": "104eae6457360cf60a298b41db590c1ff32a4e93075826421c78e5eee9e0efd8",
+  "size": 14064,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 24,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 88
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 488,
+    "size": 40
+   },
+   {
+    "name": ".dynsym",
+    "addr": 528,
+    "size": 408
+   },
+   {
+    "name": ".dynstr",
+    "addr": 936,
+    "size": 1339
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 2276,
+    "size": 34
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 2312,
+    "size": 112
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 2424,
+    "size": 264
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 2688,
+    "size": 192
+   },
+   {
+    "name": ".init",
+    "addr": 2880,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 2912,
+    "size": 160
+   },
+   {
+    "name": ".text",
+    "addr": 3072,
+    "size": 4020
+   },
+   {
+    "name": ".fini",
+    "addr": 7092,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 7112,
+    "size": 152
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 7264,
+    "size": 68
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 7336,
+    "size": 236
+   },
+   {
+    "name": ".init_array",
+    "addr": 77040,
+    "size": 16
+   },
+   {
+    "name": ".fini_array",
+    "addr": 77056,
+    "size": 8
+   },
+   {
+    "name": ".dynamic",
+    "addr": 77064,
+    "size": 608
+   },
+   {
+    "name": ".got",
+    "addr": 77672,
+    "size": 152
+   },
+   {
+    "name": ".data",
+    "addr": 77824,
+    "size": 8
+   },
+   {
+    "name": ".bss",
+    "addr": 77832,
+    "size": 32
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 193
+   }
+  ],
+  "soname": "libyddal_base_controls.so",
+  "needed": [
+   "libydhal_devices.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 14,
+  "exports_named": 2,
+  "imports_named": 12,
+  "exports_func": 1,
+  "exports_object": 1,
+  "imports_func": 8
+ },
+ "libyddal_base_core.so": {
+  "sha256": "9bb76133b57c091c2731e6fba09269fe732fbf94e094b567c617eb62ef5817e8",
+  "size": 1126672,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 20932
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 21336,
+    "size": 21144
+   },
+   {
+    "name": ".dynsym",
+    "addr": 42480,
+    "size": 76272
+   },
+   {
+    "name": ".dynstr",
+    "addr": 118752,
+    "size": 298036
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 416788,
+    "size": 6356
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 423144,
+    "size": 576
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 423720,
+    "size": 43800
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 467520,
+    "size": 38208
+   },
+   {
+    "name": ".init",
+    "addr": 505728,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 505760,
+    "size": 25472
+   },
+   {
+    "name": ".text",
+    "addr": 531232,
+    "size": 396528
+   },
+   {
+    "name": ".fini",
+    "addr": 927760,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 927784,
+    "size": 46168
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 973952,
+    "size": 16860
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 990816,
+    "size": 84396
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 1075212,
+    "size": 18707
+   },
+   {
+    "name": ".init_array",
+    "addr": 1160688,
+    "size": 176
+   },
+   {
+    "name": ".fini_array",
+    "addr": 1160864,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 1160872,
+    "size": 9800
+   },
+   {
+    "name": ".dynamic",
+    "addr": 1170672,
+    "size": 880
+   },
+   {
+    "name": ".got",
+    "addr": 1171552,
+    "size": 16288
+   },
+   {
+    "name": ".data",
+    "addr": 1187840,
+    "size": 2392
+   },
+   {
+    "name": ".bss",
+    "addr": 1190240,
+    "size": 12456
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 84
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_base_core.so",
+  "needed": [
+   "libssl.so.1.1",
+   "libcrypto.so.1.1",
+   "libev.so.4",
+   "libcpr.so",
+   "libuuid.so.1",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libydhal_devices.so",
+   "libz.so.1",
+   "libcurl.so.4",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 3175,
+  "exports_named": 2717,
+  "imports_named": 458,
+  "exports_func": 2216,
+  "exports_object": 501,
+  "imports_func": 423
+ },
+ "libyddal_base_dict.so": {
+  "sha256": "bd9f4c8d8e5fb79db3b39f27c093e0c674e25282a1e3fc21c92ec08c07fe595a",
+  "size": 71576,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 1312
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 1712,
+    "size": 940
+   },
+   {
+    "name": ".dynsym",
+    "addr": 2656,
+    "size": 4680
+   },
+   {
+    "name": ".dynstr",
+    "addr": 7336,
+    "size": 10938
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 18274,
+    "size": 390
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 18664,
+    "size": 224
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 18888,
+    "size": 792
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 19680,
+    "size": 3360
+   },
+   {
+    "name": ".init",
+    "addr": 23040,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 23072,
+    "size": 2272
+   },
+   {
+    "name": ".text",
+    "addr": 25344,
+    "size": 30352
+   },
+   {
+    "name": ".fini",
+    "addr": 55696,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 55716,
+    "size": 3640
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 59356,
+    "size": 900
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 60256,
+    "size": 5116
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 65372,
+    "size": 1296
+   },
+   {
+    "name": ".init_array",
+    "addr": 132848,
+    "size": 40
+   },
+   {
+    "name": ".fini_array",
+    "addr": 132888,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 132896,
+    "size": 120
+   },
+   {
+    "name": ".dynamic",
+    "addr": 133016,
+    "size": 912
+   },
+   {
+    "name": ".got",
+    "addr": 133928,
+    "size": 1240
+   },
+   {
+    "name": ".data",
+    "addr": 135168,
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": 135184,
+    "size": 464
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_base_dict.so",
+  "needed": [
+   "libyddal_base_core.so",
+   "libfuzzy_search.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libydhal_devices.so",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 192,
+  "exports_named": 102,
+  "imports_named": 90,
+  "exports_func": 89,
+  "exports_object": 6,
+  "imports_func": 83
+ },
+ "libyddal_base_ipc.so": {
+  "sha256": "fa66966d965fd26ce1145a9d5d932a0041919411e6901b9b85ee7792e9074d5a",
+  "size": 422384,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 8720
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 9120,
+    "size": 6768
+   },
+   {
+    "name": ".dynsym",
+    "addr": 15888,
+    "size": 27528
+   },
+   {
+    "name": ".dynstr",
+    "addr": 43416,
+    "size": 101809
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 145226,
+    "size": 2294
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 147520,
+    "size": 384
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 147904,
+    "size": 16056
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 163960,
+    "size": 16536
+   },
+   {
+    "name": ".init",
+    "addr": 180496,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 180528,
+    "size": 11056
+   },
+   {
+    "name": ".text",
+    "addr": 191584,
+    "size": 153936
+   },
+   {
+    "name": ".fini",
+    "addr": 345520,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 345544,
+    "size": 17022
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 362568,
+    "size": 5812
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 368384,
+    "size": 30460
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 398844,
+    "size": 6534
+   },
+   {
+    "name": ".init_array",
+    "addr": 473568,
+    "size": 56
+   },
+   {
+    "name": ".fini_array",
+    "addr": 473624,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 473632,
+    "size": 2040
+   },
+   {
+    "name": ".dynamic",
+    "addr": 475672,
+    "size": 720
+   },
+   {
+    "name": ".got",
+    "addr": 476392,
+    "size": 6936
+   },
+   {
+    "name": ".data",
+    "addr": 483328,
+    "size": 2664
+   },
+   {
+    "name": ".bss",
+    "addr": 485992,
+    "size": 1304
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_base_ipc.so",
+  "needed": [
+   "libev.so.4",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libcurl.so.4",
+   "libcrypto.so.1.1",
+   "libydhal_logging.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 1144,
+  "exports_named": 911,
+  "imports_named": 233,
+  "exports_func": 764,
+  "exports_object": 147,
+  "imports_func": 213
+ },
+ "libyddal_base_log.so": {
+  "sha256": "6a8233bd1021fa72ca92f4d514737f0b09b13411636bc5e312c2d6d31256270d",
+  "size": 30616,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 844
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 1248,
+    "size": 376
+   },
+   {
+    "name": ".dynsym",
+    "addr": 1624,
+    "size": 2688
+   },
+   {
+    "name": ".dynstr",
+    "addr": 4312,
+    "size": 6452
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 10764,
+    "size": 224
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 10992,
+    "size": 272
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 11264,
+    "size": 624
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 11888,
+    "size": 1728
+   },
+   {
+    "name": ".init",
+    "addr": 13616,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 13648,
+    "size": 1184
+   },
+   {
+    "name": ".text",
+    "addr": 14832,
+    "size": 5772
+   },
+   {
+    "name": ".fini",
+    "addr": 20604,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 20624,
+    "size": 2740
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 23364,
+    "size": 364
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 23728,
+    "size": 1764
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 25492,
+    "size": 348
+   },
+   {
+    "name": ".init_array",
+    "addr": 92792,
+    "size": 32
+   },
+   {
+    "name": ".fini_array",
+    "addr": 92824,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 92832,
+    "size": 80
+   },
+   {
+    "name": ".dynamic",
+    "addr": 92912,
+    "size": 608
+   },
+   {
+    "name": ".got",
+    "addr": 93520,
+    "size": 688
+   },
+   {
+    "name": ".data",
+    "addr": 94208,
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": 94224,
+    "size": 296
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_base_log.so",
+  "needed": [
+   "libydhal_logging.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 109,
+  "exports_named": 45,
+  "imports_named": 64,
+  "exports_func": 42,
+  "exports_object": 3,
+  "imports_func": 56
+ },
+ "libyddal_base_nmt.so": {
+  "sha256": "9bbc147ccc7f11d99e2d0d28871d4794c4d16b6c439649f839c057f57993c9b3",
+  "size": 153512,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 2960
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 3360,
+    "size": 2692
+   },
+   {
+    "name": ".dynsym",
+    "addr": 6056,
+    "size": 11400
+   },
+   {
+    "name": ".dynstr",
+    "addr": 17456,
+    "size": 48171
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 65628,
+    "size": 950
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 66584,
+    "size": 400
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 66984,
+    "size": 5448
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 72432,
+    "size": 5760
+   },
+   {
+    "name": ".init",
+    "addr": 78192,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 78224,
+    "size": 3840
+   },
+   {
+    "name": ".text",
+    "addr": 82064,
+    "size": 41024
+   },
+   {
+    "name": ".fini",
+    "addr": 123088,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 123112,
+    "size": 9084
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 132196,
+    "size": 1836
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 134032,
+    "size": 8972
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 143004,
+    "size": 2064
+   },
+   {
+    "name": ".init_array",
+    "addr": 212200,
+    "size": 24
+   },
+   {
+    "name": ".fini_array",
+    "addr": 212224,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 212232,
+    "size": 1392
+   },
+   {
+    "name": ".dynamic",
+    "addr": 213624,
+    "size": 960
+   },
+   {
+    "name": ".got",
+    "addr": 214584,
+    "size": 2504
+   },
+   {
+    "name": ".data",
+    "addr": 217088,
+    "size": 32
+   },
+   {
+    "name": ".bss",
+    "addr": 217120,
+    "size": 472
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_base_nmt.so",
+  "needed": [
+   "libmini-nmt.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libydhal_devices.so",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 472,
+  "exports_named": 342,
+  "imports_named": 130,
+  "exports_func": 258,
+  "exports_object": 84,
+  "imports_func": 111
+ },
+ "libyddal_business.so": {
+  "sha256": "ea4f9da4ece70c23d3bc8a5b49ee04399d853bf35f0378b40c9670e82dcb8de7",
+  "size": 2026552,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 37792
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 38192,
+    "size": 40004
+   },
+   {
+    "name": ".dynsym",
+    "addr": 78200,
+    "size": 128328
+   },
+   {
+    "name": ".dynstr",
+    "addr": 206528,
+    "size": 367517
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 574046,
+    "size": 10694
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 584744,
+    "size": 528
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 585272,
+    "size": 94848
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 680120,
+    "size": 53064
+   },
+   {
+    "name": ".init",
+    "addr": 733184,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 733216,
+    "size": 35376
+   },
+   {
+    "name": ".text",
+    "addr": 768592,
+    "size": 697856
+   },
+   {
+    "name": ".fini",
+    "addr": 1466448,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 1466472,
+    "size": 190267
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 1656740,
+    "size": 28236
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 1684976,
+    "size": 138820
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 1823796,
+    "size": 44537
+   },
+   {
+    "name": ".init_array",
+    "addr": 1936360,
+    "size": 488
+   },
+   {
+    "name": ".fini_array",
+    "addr": 1936848,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 1936856,
+    "size": 30072
+   },
+   {
+    "name": ".dynamic",
+    "addr": 1966928,
+    "size": 1552
+   },
+   {
+    "name": ".got",
+    "addr": 1968480,
+    "size": 22176
+   },
+   {
+    "name": ".data",
+    "addr": 1990656,
+    "size": 99504
+   },
+   {
+    "name": ".bss",
+    "addr": 2090160,
+    "size": 8280
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_business.so",
+  "needed": [
+   "libyddal_business_core.so",
+   "libgetdevicename.so",
+   "libev.so.4",
+   "libssl.so.1.1",
+   "libcrypto.so.1.1",
+   "libydhal_base.so",
+   "libydhal_devices.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libblobmsg_json.so",
+   "libubus.so",
+   "libubox.so",
+   "libydhal_comm.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libyddal_adapter.so",
+   "libjsapi_proxy.so",
+   "libavdevice.so.58",
+   "libavformat.so.58",
+   "libavfilter.so.7",
+   "libavcodec.so.58",
+   "libmagic.so.1",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libyddal_base_nmt.so",
+   "libyddal_common_resourcemanager.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libyddal_base.so",
+   "libyddal_db.so",
+   "libsqlite3.so.0",
+   "libyddal_adapter_core.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libz.so.1",
+   "libydhal_ota.so",
+   "libyoudao_player_lim.so",
+   "libfuzzy_search.so",
+   "libyoudao_afe_lim.so",
+   "libbf.so",
+   "libswresample.so.3",
+   "libavutil.so.56",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 5344,
+  "exports_named": 4874,
+  "imports_named": 470,
+  "exports_func": 3798,
+  "exports_object": 1069,
+  "imports_func": 441
+ },
+ "libyddal_business_core.so": {
+  "sha256": "c49e2c065bb51b449f69892e0da0b64cdfa613b7f4093216de48e2d2886f7983",
+  "size": 1716232,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 33952
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 34352,
+    "size": 27412
+   },
+   {
+    "name": ".dynsym",
+    "addr": 61768,
+    "size": 105288
+   },
+   {
+    "name": ".dynstr",
+    "addr": 167056,
+    "size": 423305
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 590362,
+    "size": 8774
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 599136,
+    "size": 464
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 599600,
+    "size": 51288
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 650888,
+    "size": 54240
+   },
+   {
+    "name": ".init",
+    "addr": 705128,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 705152,
+    "size": 36160
+   },
+   {
+    "name": ".text",
+    "addr": 741312,
+    "size": 647712
+   },
+   {
+    "name": ".fini",
+    "addr": 1389024,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 1389048,
+    "size": 91584
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 1480632,
+    "size": 24700
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 1505336,
+    "size": 122116
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 1627452,
+    "size": 48157
+   },
+   {
+    "name": ".init_array",
+    "addr": 1741696,
+    "size": 280
+   },
+   {
+    "name": ".fini_array",
+    "addr": 1741976,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 1741984,
+    "size": 11496
+   },
+   {
+    "name": ".dynamic",
+    "addr": 1753480,
+    "size": 1264
+   },
+   {
+    "name": ".got",
+    "addr": 1754744,
+    "size": 22920
+   },
+   {
+    "name": ".data",
+    "addr": 1777664,
+    "size": 2176
+   },
+   {
+    "name": ".bss",
+    "addr": 1779840,
+    "size": 13152
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_business_core.so",
+  "needed": [
+   "libydhal_base.so",
+   "libydhal_devices.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libydhal_comm.so",
+   "libyddal_common_soundrecord.so",
+   "libyddal_common_soundplayer.so",
+   "libjsapi_proxy.so",
+   "libquickjs.so",
+   "libJQuickBase.so",
+   "libfalcon.so",
+   "libgomp.so.1",
+   "libwpa_client.so",
+   "libyddal_common_videoplayer.so",
+   "libyddal_base_nmt.so",
+   "libyddal_base_dict.so",
+   "libmini-nmt.so",
+   "libyocr.so",
+   "libYoudaoStitch.so",
+   "libyddal_common_resourcemanager.so",
+   "libyddal_adapter_core.so",
+   "libydhal_ota.so",
+   "libubus.so",
+   "libmini-llm.so",
+   "libqwen2translate.so",
+   "libyddal_base_core.so",
+   "libyddal_base_controls.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libfuzzy_search.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 4384,
+  "exports_named": 3772,
+  "imports_named": 612,
+  "exports_func": 3041,
+  "exports_object": 724,
+  "imports_func": 583
+ },
+ "libyddal_common_resourcemanager.so": {
+  "sha256": "7c4cc15cf2445ce2cbca6f9247b3a41b2a6450e4b2999fa3b06644b7fe2d21cd",
+  "size": 161688,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 2612
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 3016,
+    "size": 2500
+   },
+   {
+    "name": ".dynsym",
+    "addr": 5520,
+    "size": 9312
+   },
+   {
+    "name": ".dynstr",
+    "addr": 14832,
+    "size": 45420
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 60252,
+    "size": 776
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 61032,
+    "size": 304
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 61336,
+    "size": 4392
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 65728,
+    "size": 4992
+   },
+   {
+    "name": ".init",
+    "addr": 70720,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 70752,
+    "size": 3360
+   },
+   {
+    "name": ".text",
+    "addr": 74112,
+    "size": 52816
+   },
+   {
+    "name": ".fini",
+    "addr": 126928,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 126952,
+    "size": 12904
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 139856,
+    "size": 1892
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 141752,
+    "size": 9660
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 151412,
+    "size": 2886
+   },
+   {
+    "name": ".init_array",
+    "addr": 221040,
+    "size": 24
+   },
+   {
+    "name": ".fini_array",
+    "addr": 221064,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 221072,
+    "size": 1208
+   },
+   {
+    "name": ".dynamic",
+    "addr": 222280,
+    "size": 896
+   },
+   {
+    "name": ".got",
+    "addr": 223176,
+    "size": 2104
+   },
+   {
+    "name": ".data",
+    "addr": 225280,
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": 225296,
+    "size": 264
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_common_resourcemanager.so",
+  "needed": [
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libydhal_devices.so",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 385,
+  "exports_named": 294,
+  "imports_named": 91,
+  "exports_func": 225,
+  "exports_object": 69,
+  "imports_func": 80
+ },
+ "libyddal_common_soundplayer.so": {
+  "sha256": "823b0be54be1e5a13e89c51a22076f36f2cdf1b377d63488308797b78b36cbc3",
+  "size": 83864,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 1308
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 1712,
+    "size": 988
+   },
+   {
+    "name": ".dynsym",
+    "addr": 2704,
+    "size": 4656
+   },
+   {
+    "name": ".dynstr",
+    "addr": 7360,
+    "size": 14184
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 21544,
+    "size": 388
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 21936,
+    "size": 240
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 22176,
+    "size": 1176
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 23352,
+    "size": 2976
+   },
+   {
+    "name": ".init",
+    "addr": 26328,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 26352,
+    "size": 2016
+   },
+   {
+    "name": ".text",
+    "addr": 28368,
+    "size": 33040
+   },
+   {
+    "name": ".fini",
+    "addr": 61408,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 61432,
+    "size": 9760
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 71192,
+    "size": 804
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 72000,
+    "size": 4684
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 76684,
+    "size": 1298
+   },
+   {
+    "name": ".init_array",
+    "addr": 145072,
+    "size": 24
+   },
+   {
+    "name": ".fini_array",
+    "addr": 145096,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 145104,
+    "size": 128
+   },
+   {
+    "name": ".dynamic",
+    "addr": 145232,
+    "size": 976
+   },
+   {
+    "name": ".got",
+    "addr": 146208,
+    "size": 1248
+   },
+   {
+    "name": ".data",
+    "addr": 147456,
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": 147472,
+    "size": 232
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_common_soundplayer.so",
+  "needed": [
+   "libyddal_adapter_core.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libydhal_logging.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 191,
+  "exports_named": 114,
+  "imports_named": 77,
+  "exports_func": 95,
+  "exports_object": 19,
+  "imports_func": 67
+ },
+ "libyddal_common_soundrecord.so": {
+  "sha256": "862e9f5dc0be017dd0986b6f17cf7941cea93059884a757c6a2a4d6e853bceea",
+  "size": 108456,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 2300
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 2704,
+    "size": 1948
+   },
+   {
+    "name": ".dynsym",
+    "addr": 4656,
+    "size": 7440
+   },
+   {
+    "name": ".dynstr",
+    "addr": 12096,
+    "size": 27817
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 39914,
+    "size": 620
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 40536,
+    "size": 336
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 40872,
+    "size": 2760
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 43632,
+    "size": 3696
+   },
+   {
+    "name": ".init",
+    "addr": 47328,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 47360,
+    "size": 2464
+   },
+   {
+    "name": ".text",
+    "addr": 49824,
+    "size": 33808
+   },
+   {
+    "name": ".fini",
+    "addr": 83632,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 83656,
+    "size": 6848
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 90504,
+    "size": 1492
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 92000,
+    "size": 7324
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 99324,
+    "size": 1944
+   },
+   {
+    "name": ".init_array",
+    "addr": 168824,
+    "size": 24
+   },
+   {
+    "name": ".fini_array",
+    "addr": 168848,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 168856,
+    "size": 640
+   },
+   {
+    "name": ".dynamic",
+    "addr": 169496,
+    "size": 976
+   },
+   {
+    "name": ".got",
+    "addr": 170472,
+    "size": 1560
+   },
+   {
+    "name": ".data",
+    "addr": 172032,
+    "size": 32
+   },
+   {
+    "name": ".bss",
+    "addr": 172064,
+    "size": 232
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_common_soundrecord.so",
+  "needed": [
+   "libyddal_adapter_core.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libydhal_logging.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 307,
+  "exports_named": 222,
+  "imports_named": 85,
+  "exports_func": 186,
+  "exports_object": 36,
+  "imports_func": 70
+ },
+ "libyddal_common_videoplayer.so": {
+  "sha256": "fd2383d182358ce7c2bad5360d4309666dd7fe1c9020c1a36cb29e247baa185c",
+  "size": 26520,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 592
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 992,
+    "size": 352
+   },
+   {
+    "name": ".dynsym",
+    "addr": 1344,
+    "size": 1896
+   },
+   {
+    "name": ".dynstr",
+    "addr": 3240,
+    "size": 6558
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 9798,
+    "size": 158
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 9960,
+    "size": 208
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 10168,
+    "size": 1080
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 11248,
+    "size": 816
+   },
+   {
+    "name": ".init",
+    "addr": 12064,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 12096,
+    "size": 576
+   },
+   {
+    "name": ".text",
+    "addr": 12672,
+    "size": 2400
+   },
+   {
+    "name": ".fini",
+    "addr": 15072,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 15096,
+    "size": 3016
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 18112,
+    "size": 196
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 18312,
+    "size": 852
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 19164,
+    "size": 47
+   },
+   {
+    "name": ".init_array",
+    "addr": 88440,
+    "size": 24
+   },
+   {
+    "name": ".fini_array",
+    "addr": 88464,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 88472,
+    "size": 264
+   },
+   {
+    "name": ".dynamic",
+    "addr": 88736,
+    "size": 976
+   },
+   {
+    "name": ".got",
+    "addr": 89712,
+    "size": 400
+   },
+   {
+    "name": ".data",
+    "addr": 90112,
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": 90128,
+    "size": 232
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_common_videoplayer.so",
+  "needed": [
+   "libyddal_adapter_core.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libubus.so",
+   "libydhal_comm.so",
+   "libydhal_logging.so",
+   "libyddal_base_core.so",
+   "libssl.so.1.1",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libev.so.4",
+   "libuuid.so.1",
+   "libyddal_base_log.so",
+   "libcrypto.so.1.1",
+   "libz.so.1",
+   "libydhal_ota.so",
+   "libydhal_devices.so",
+   "libydhal_base.so",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 76,
+  "exports_named": 39,
+  "imports_named": 37,
+  "exports_func": 21,
+  "exports_object": 18,
+  "imports_func": 29
+ },
+ "libyddal_db.so": {
+  "sha256": "5ac71f754c96dadfb7ff938c5ab0000e86dc7de1b50a0fdf44333151b67cc39c",
+  "size": 145304,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 26,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 2532
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 2936,
+    "size": 2408
+   },
+   {
+    "name": ".dynsym",
+    "addr": 5344,
+    "size": 8832
+   },
+   {
+    "name": ".dynstr",
+    "addr": 14176,
+    "size": 28241
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 42418,
+    "size": 736
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 43160,
+    "size": 272
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 43432,
+    "size": 3480
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 46912,
+    "size": 5136
+   },
+   {
+    "name": ".init",
+    "addr": 52048,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 52080,
+    "size": 3456
+   },
+   {
+    "name": ".text",
+    "addr": 55536,
+    "size": 52560
+   },
+   {
+    "name": ".fini",
+    "addr": 108096,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 108120,
+    "size": 13198
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 121320,
+    "size": 2164
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 123488,
+    "size": 11108
+   },
+   {
+    "name": ".gcc_except_table",
+    "addr": 134596,
+    "size": 2784
+   },
+   {
+    "name": ".init_array",
+    "addr": 205064,
+    "size": 32
+   },
+   {
+    "name": ".fini_array",
+    "addr": 205096,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 205104,
+    "size": 904
+   },
+   {
+    "name": ".dynamic",
+    "addr": 206008,
+    "size": 912
+   },
+   {
+    "name": ".got",
+    "addr": 206920,
+    "size": 1976
+   },
+   {
+    "name": ".data",
+    "addr": 208896,
+    "size": 16
+   },
+   {
+    "name": ".bss",
+    "addr": 208912,
+    "size": 440
+   },
+   {
+    "name": ".comment",
+    "addr": 0,
+    "size": 37
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 224
+   }
+  ],
+  "soname": "libyddal_db.so",
+  "needed": [
+   "libev.so.4",
+   "libyddal_base_core.so",
+   "libsqlite3.so.0",
+   "libcpr.so",
+   "libcurl.so.4",
+   "libssl.so.1.1",
+   "libopencc.so",
+   "libyddal_base_controls.so",
+   "libiconv.so.2",
+   "libFLAC.so.8",
+   "libspeex.so.1",
+   "libyddal_base_ipc.so",
+   "libyddal_base_log.so",
+   "libydhal_logging.so",
+   "libydubus_center.so",
+   "libydubus_sender.so",
+   "libuuid.so.1",
+   "libcrypto.so.1.1",
+   "libydhal_devices.so",
+   "libz.so.1",
+   "libstdc++.so.6",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 365,
+  "exports_named": 271,
+  "imports_named": 94,
+  "exports_func": 223,
+  "exports_object": 48,
+  "imports_func": 87
+ },
+ "libydhal_base.so": {
+  "sha256": "d7c83e4c2f4ac3db43aacef1405b8223937bad1bb9a743ce2678d596d7f12bdc",
+  "size": 33288,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 23,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 616
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 1016,
+    "size": 192
+   },
+   {
+    "name": ".dynsym",
+    "addr": 1208,
+    "size": 2040
+   },
+   {
+    "name": ".dynstr",
+    "addr": 3248,
+    "size": 1098
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 4346,
+    "size": 170
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 4520,
+    "size": 80
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 4600,
+    "size": 216
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 4816,
+    "size": 1488
+   },
+   {
+    "name": ".init",
+    "addr": 6304,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 6336,
+    "size": 1024
+   },
+   {
+    "name": ".text",
+    "addr": 7360,
+    "size": 10300
+   },
+   {
+    "name": ".fini",
+    "addr": 17660,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 17680,
+    "size": 2599
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 20280,
+    "size": 484
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 20768,
+    "size": 1984
+   },
+   {
+    "name": ".init_array",
+    "addr": 88992,
+    "size": 8
+   },
+   {
+    "name": ".fini_array",
+    "addr": 89000,
+    "size": 8
+   },
+   {
+    "name": ".dynamic",
+    "addr": 89008,
+    "size": 528
+   },
+   {
+    "name": ".got",
+    "addr": 89536,
+    "size": 576
+   },
+   {
+    "name": ".data",
+    "addr": 90112,
+    "size": 7052
+   },
+   {
+    "name": ".bss",
+    "addr": 97168,
+    "size": 16
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 184
+   }
+  ],
+  "soname": "libydhal_base.so",
+  "needed": [
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 82,
+  "exports_named": 23,
+  "imports_named": 59,
+  "exports_func": 23,
+  "exports_object": 0,
+  "imports_func": 48
+ },
+ "libydhal_comm.so": {
+  "sha256": "6a28f7f717fc46cbe8cc9db49a7fb61e2f1e5bdc7d2bd0f2f2d16414f337e1e4",
+  "size": 18048,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 23,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 416
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 816,
+    "size": 228
+   },
+   {
+    "name": ".dynsym",
+    "addr": 1048,
+    "size": 1560
+   },
+   {
+    "name": ".dynstr",
+    "addr": 2608,
+    "size": 888
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 3496,
+    "size": 130
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 3632,
+    "size": 80
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 3712,
+    "size": 216
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 3928,
+    "size": 864
+   },
+   {
+    "name": ".init",
+    "addr": 4792,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 4816,
+    "size": 608
+   },
+   {
+    "name": ".text",
+    "addr": 5424,
+    "size": 6416
+   },
+   {
+    "name": ".fini",
+    "addr": 11840,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 11864,
+    "size": 527
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 12392,
+    "size": 260
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 12656,
+    "size": 1844
+   },
+   {
+    "name": ".init_array",
+    "addr": 81008,
+    "size": 8
+   },
+   {
+    "name": ".fini_array",
+    "addr": 81016,
+    "size": 8
+   },
+   {
+    "name": ".dynamic",
+    "addr": 81024,
+    "size": 528
+   },
+   {
+    "name": ".got",
+    "addr": 81552,
+    "size": 368
+   },
+   {
+    "name": ".data",
+    "addr": 81920,
+    "size": 8
+   },
+   {
+    "name": ".bss",
+    "addr": 81928,
+    "size": 16
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 184
+   }
+  ],
+  "soname": "libydhal_comm.so",
+  "needed": [
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 62,
+  "exports_named": 28,
+  "imports_named": 34,
+  "exports_func": 27,
+  "exports_object": 1,
+  "imports_func": 29
+ },
+ "libydhal_devices.so": {
+  "sha256": "4e7474b427426702ce93fa5bac1e231264a0bac9a05bc7494c206a78d8d192c4",
+  "size": 266192,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 24,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 2708
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 3112,
+    "size": 1328
+   },
+   {
+    "name": ".dynsym",
+    "addr": 4440,
+    "size": 9888
+   },
+   {
+    "name": ".dynstr",
+    "addr": 14328,
+    "size": 7748
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 22076,
+    "size": 824
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 22904,
+    "size": 208
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 23112,
+    "size": 19584
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 42696,
+    "size": 6528
+   },
+   {
+    "name": ".init",
+    "addr": 49224,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 49248,
+    "size": 4384
+   },
+   {
+    "name": ".text",
+    "addr": 53632,
+    "size": 138216
+   },
+   {
+    "name": ".fini",
+    "addr": 191848,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 191872,
+    "size": 42141
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 234016,
+    "size": 3276
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 237296,
+    "size": 13120
+   },
+   {
+    "name": ".init_array",
+    "addr": 317008,
+    "size": 8
+   },
+   {
+    "name": ".fini_array",
+    "addr": 317016,
+    "size": 8
+   },
+   {
+    "name": ".data.rel.ro",
+    "addr": 317024,
+    "size": 2848
+   },
+   {
+    "name": ".dynamic",
+    "addr": 319872,
+    "size": 752
+   },
+   {
+    "name": ".got",
+    "addr": 320624,
+    "size": 2960
+   },
+   {
+    "name": ".data",
+    "addr": 323584,
+    "size": 6408
+   },
+   {
+    "name": ".bss",
+    "addr": 329992,
+    "size": 18168
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 197
+   }
+  ],
+  "soname": "libydhal_devices.so",
+  "needed": [
+   "libydhal_comm.so",
+   "libydubus_sender.so",
+   "libjpeg.so.8",
+   "librga.so.2",
+   "libcjson.so.1",
+   "libstdc++.so.6",
+   "libydhal_base.so",
+   "libssl.so.1.1",
+   "libcrypto.so.1.1",
+   "libwpa_client.so",
+   "libasound.so.2",
+   "libcam_media.so",
+   "libm.so.6",
+   "libgcc_s.so.1",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 409,
+  "exports_named": 165,
+  "imports_named": 244,
+  "exports_func": 153,
+  "exports_object": 12,
+  "imports_func": 238
+ },
+ "libydhal_logging.so": {
+  "sha256": "ef4033c9b05dacded839da96a97e1d2c7c73fc92a0eaba110c7232fffd5569da",
+  "size": 5760,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 23,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 96
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 496,
+    "size": 48
+   },
+   {
+    "name": ".dynsym",
+    "addr": 544,
+    "size": 456
+   },
+   {
+    "name": ".dynstr",
+    "addr": 1000,
+    "size": 313
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 1314,
+    "size": 38
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 1352,
+    "size": 64
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 1416,
+    "size": 192
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 1608,
+    "size": 240
+   },
+   {
+    "name": ".init",
+    "addr": 1848,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 1872,
+    "size": 192
+   },
+   {
+    "name": ".text",
+    "addr": 2064,
+    "size": 740
+   },
+   {
+    "name": ".fini",
+    "addr": 2804,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 2824,
+    "size": 241
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 3068,
+    "size": 68
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 3136,
+    "size": 232
+   },
+   {
+    "name": ".init_array",
+    "addr": 68920,
+    "size": 8
+   },
+   {
+    "name": ".fini_array",
+    "addr": 68928,
+    "size": 8
+   },
+   {
+    "name": ".dynamic",
+    "addr": 68936,
+    "size": 544
+   },
+   {
+    "name": ".got",
+    "addr": 69480,
+    "size": 152
+   },
+   {
+    "name": ".data",
+    "addr": 69632,
+    "size": 8
+   },
+   {
+    "name": ".bss",
+    "addr": 69640,
+    "size": 16
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 184
+   }
+  ],
+  "soname": "libydhal_logging.so",
+  "needed": [
+   "libzlog.so.1.2",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 16,
+  "exports_named": 3,
+  "imports_named": 13,
+  "exports_func": 3,
+  "exports_object": 0,
+  "imports_func": 9
+ },
+ "libydhal_ota.so": {
+  "sha256": "e930168ec70f303acfa601c2fda4312fc54403d65ab811483f2dfe8c7c71359a",
+  "size": 10000,
+  "class": "ELF64",
+  "data": "LE",
+  "e_type": 3,
+  "machine": 183,
+  "entry": 0,
+  "phnum": 6,
+  "shnum": 23,
+  "flags": 0,
+  "sections": [
+   {
+    "name": "",
+    "addr": 0,
+    "size": 0
+   },
+   {
+    "name": ".hash",
+    "addr": 400,
+    "size": 228
+   },
+   {
+    "name": ".gnu.hash",
+    "addr": 632,
+    "size": 176
+   },
+   {
+    "name": ".dynsym",
+    "addr": 808,
+    "size": 912
+   },
+   {
+    "name": ".dynstr",
+    "addr": 1720,
+    "size": 702
+   },
+   {
+    "name": ".gnu.version",
+    "addr": 2422,
+    "size": 76
+   },
+   {
+    "name": ".gnu.version_r",
+    "addr": 2504,
+    "size": 64
+   },
+   {
+    "name": ".rela.dyn",
+    "addr": 2568,
+    "size": 936
+   },
+   {
+    "name": ".rela.plt",
+    "addr": 3504,
+    "size": 336
+   },
+   {
+    "name": ".init",
+    "addr": 3840,
+    "size": 24
+   },
+   {
+    "name": ".plt",
+    "addr": 3872,
+    "size": 256
+   },
+   {
+    "name": ".text",
+    "addr": 4128,
+    "size": 1144
+   },
+   {
+    "name": ".fini",
+    "addr": 5272,
+    "size": 20
+   },
+   {
+    "name": ".rodata",
+    "addr": 5296,
+    "size": 478
+   },
+   {
+    "name": ".eh_frame_hdr",
+    "addr": 5776,
+    "size": 180
+   },
+   {
+    "name": ".eh_frame",
+    "addr": 5960,
+    "size": 548
+   },
+   {
+    "name": ".init_array",
+    "addr": 72848,
+    "size": 8
+   },
+   {
+    "name": ".fini_array",
+    "addr": 72856,
+    "size": 8
+   },
+   {
+    "name": ".dynamic",
+    "addr": 72864,
+    "size": 560
+   },
+   {
+    "name": ".got",
+    "addr": 73424,
+    "size": 304
+   },
+   {
+    "name": ".data",
+    "addr": 73728,
+    "size": 152
+   },
+   {
+    "name": ".bss",
+    "addr": 73880,
+    "size": 8
+   },
+   {
+    "name": ".shstrtab",
+    "addr": 0,
+    "size": 184
+   }
+  ],
+  "soname": "libydhal_ota.so",
+  "needed": [
+   "libcjson.so.1",
+   "libydubus_sender.so",
+   "libc.so.6",
+   "ld-linux-aarch64.so.1"
+  ],
+  "rpath_present": false,
+  "runpath_present": false,
+  "dt_flags": null,
+  "dt_flags_1": 1,
+  "dynsym_total": 35,
+  "exports_named": 19,
+  "imports_named": 16,
+  "exports_func": 17,
+  "exports_object": 2,
+  "imports_func": 12
+ }
+}

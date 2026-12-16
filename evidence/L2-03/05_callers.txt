@@ -1,0 +1,48 @@
+===== init.d 中对 run*/guardian_run 的引用
+etc/init.d/S01systeminit:578:    /usr/bin/guardian_run /usr/bin/runDictPen &
+etc/init.d/S01systeminit:582:    /usr/bin/guardian_run /usr/bin/runSysconfigMgr &
+etc/init.d/S01systeminit:584:    /usr/bin/guardian_run /usr/bin/runSoundPlayer start &
+etc/init.d/S01systeminit:595:	/usr/bin/guardian_run /usr/bin/runCapFrame &
+etc/init.d/S01systeminit:603:    kill_services runCapFrame
+etc/init.d/S01systeminit:641:        /usr/bin/guardian_run ubusd &
+etc/init.d/S01systeminit:670:        /usr/bin/guardian_run /usr/bin/runWpas &
+etc/init.d/S01systeminit:671:        /usr/bin/guardian_run /usr/bin/runWifiMgr &
+etc/init.d/S01systeminit:682:        killall runSoundRecord
+etc/init.d/S01systeminit:683:        killall runDictPen
+etc/init.d/S22-app-launcher:4:    /usr/bin/guardian_run /usr/bin/runSoundRecord start &
+etc/init.d/S22-app-launcher:7:    killall guardian_run
+etc/init.d/S50launcher:6:guardian_run_service()
+etc/init.d/S50launcher:10:		/usr/bin/guardian_run $service_name &
+etc/init.d/S50launcher:19:	guardian_run_service /usr/bin/run_uevent_monitor
+etc/init.d/S50launcher:20:	guardian_run_service /usr/bin/run_input_event_monitor
+etc/init.d/S50launcher:21:	#guardian_run_service /usr/bin/runWpas
+etc/init.d/S50launcher:22:	guardian_run_service /usr/bin/runBluez
+etc/init.d/S50launcher:23:	guardian_run_service /usr/bin/runBlueAlsa
+etc/init.d/S50launcher:24:	#guardian_run_service /usr/bin/runWifiMgr
+etc/init.d/S50launcher:25:	guardian_run_service /usr/bin/runBtMgr
+etc/init.d/S50launcher:26:	guardian_run_service /usr/bin/runOtaMgr
+etc/init.d/S50launcher:45:	kill_services guardian_run
+etc/init.d/S99input-event-daemon:93:        /usr/bin/runGsorChger
+===== runGsorChger / runLcdEsd 的全部文本引用（etc usr/bin usr/sbin usr/lib oem）
+etc/input-event-daemon_Olive.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y02.conf:30:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y02.conf:33:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Almond.conf:30:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y05.conf:34:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y05.conf:37:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Orange.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Orange.conf:34:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Y02-1.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y02-1.conf:34:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Y03.conf:32:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y03.conf:35:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Y02_dvt2.conf:31:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y02_dvt2.conf:34:lcdesd = /usr/bin/runLcdEsd
+etc/init.d/S99input-event-daemon:93:        /usr/bin/runGsorChger
+etc/input-event-daemon_Y07.conf:32:gsensor = /usr/bin/runGsorChger
+etc/input-event-daemon_Y07.conf:35:lcdesd = /usr/bin/runLcdEsd
+etc/input-event-daemon_Melon_pro.conf:31:gsensor = /usr/bin/runGsorChger
+===== etc/input-event-daemon_Orange.conf 中 gsensor/lcdesd 行
+31:gsensor = /usr/bin/runGsorChger
+34:lcdesd = /usr/bin/runLcdEsd
+(end)

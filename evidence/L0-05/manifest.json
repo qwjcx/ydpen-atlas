@@ -1,0 +1,163 @@
+{
+  "bucket": "L0-05",
+  "title": "摄像头B·拍照",
+  "rubric": "C",
+  "snapshot": "SNAP-2026-12-15",
+  "captured_at": "2026-12-16T00:39+08:00",
+  "capture_condition": "设备运行态，Linux 5.10.160 #6 SMP aarch64；root 只读 SSH 执行 probe_gc05a2*.sh；未写设备、未开流、未调用 miniapp API；服务器只读解包树 rootfs_x 上 strings/nm/sha256sum/capstone；快照 fw_dump/meta/dmesg.txt 只读过滤。",
+  "replay_command": "设备：base64 -d | sh 管道（脚本见 evidence/L0-05/probe_*.sh）；服务器：cd <rootfs_x> && python3 <script> <args>；快照摘录：过滤 fw_dump/meta/dmesg.txt。",
+  "address_rule": "证据 ID = E-<sha256[:12]>；sha256 为对应文件整文件哈希；path 相对仓库根。",
+  "redaction": "无设备 SN、无完整密钥、无本机绝对路径、无厂商构建路径、无设备网段 IP；hostname 替换为 <pen-host>，厂商路径行已删除。",
+  "entries": [
+    {
+      "id": "E-8b67ca221552",
+      "sha256": "8b67ca221552a736ee0fc9fbabfad46d35aff79bfc6bd6d0da3bda9bc9306592",
+      "path": "evidence/L0-05/EVIDENCE.md",
+      "bytes": 4011,
+      "kind": "doc",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "本桶证据说明：采集条件、复现命令、脱敏与局限"
+    },
+    {
+      "id": "E-b4334561d941",
+      "sha256": "b4334561d941af1ba072104f1da521caa9a6106d193bdda5baef76f62e665d8d",
+      "path": "evidence/L0-05/disasm_camera_proxy.py",
+      "bytes": 1644,
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "capstone 反汇编 camera_module_init_jsapis 并解析字符串引用"
+    },
+    {
+      "id": "E-2f847e2c6eb5",
+      "sha256": "2f847e2c6eb508a76b348620366e21729b9968d9eefe63e5032e603b49929fe2",
+      "path": "evidence/L0-05/out1_gc05a2_sysfs_dt_media_fd.txt",
+      "bytes": 22201,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针1输出：gc05a2/dw9714 i2c+DT、18 个 B 路 video 节点、media1/media3 拓扑与启用链接、fd 占用（已脱敏）"
+    },
+    {
+      "id": "E-c52f635a41d1",
+      "sha256": "c52f635a41d14d6be9239e90969f40a1c383fd58c5bf89bc40ef4a30e1bcee14",
+      "path": "evidence/L0-05/out2_dmesg_formats_dt_apps.txt",
+      "bytes": 5660,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "探针2输出：实时 dmesg 残余、DT endpoint/lens-focus/vcm 字节、video29/30/11 格式枚举、video29 默认帧、subdev7 控制、应用目录"
+    },
+    {
+      "id": "E-22b08d00e1b5",
+      "sha256": "22b08d00e1b5e56a6c84caa1bce92077f08f92ab78cbf8805e0e5165ac752d29",
+      "path": "evidence/L0-05/out3_jscamera_disasm.txt",
+      "bytes": 3122,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "camera_module_init 字符串交叉引用（含 getCameraList/setTakepictureRusult/getTakepictureRusult/onCameraChange/onTakepictureFinish；已删厂商路径行）"
+    },
+    {
+      "id": "E-3f0da656dbaf",
+      "sha256": "3f0da656dbaffe841a91fb62d69a0807e2ba36097a867529e0b3c823af939993",
+      "path": "evidence/L0-05/out4_ydal_camera_scan.txt",
+      "bytes": 1702,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "libyddal_business.so / libjsapi_export.so 含 YCcCameraModule；hal-ccamera 字符串含 /dev/video29 等"
+    },
+    {
+      "id": "E-199ae967c64a",
+      "sha256": "199ae967c64a9e5d723b506d401a37336e71cbcc53b4acbc540df2a4507fe5d3",
+      "path": "evidence/L0-05/out5_halccamera_ydal_strings.txt",
+      "bytes": 56394,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "hal-ccamera NEEDED/全字符串；libyddal_business.so camera 相关字符串与 NEEDED（已过滤厂商路径行）"
+    },
+    {
+      "id": "E-3baa333ca8b8",
+      "sha256": "3baa333ca8b8b8d305fddc3e8efb4931931bac03e3abc29cbf0396d35aa3d392",
+      "path": "evidence/L0-05/out6_dmesg_snapshot_gc05a2.txt",
+      "bytes": 5386,
+      "kind": "excerpt",
+      "tier": "Tier1",
+      "replay": "recorded",
+      "description": "快照 fw_dump/meta/dmesg.txt 的 B 路 72 行逐行摘录（gc05a2/dw9714/dphy3/lvds2/vir1/mipi2-csi2）"
+    },
+    {
+      "id": "E-b07280a04932",
+      "sha256": "b07280a049324539945bdde95b249f1275782a81e057912fceb56c93a80b7fcf",
+      "path": "evidence/L0-05/out7_apps_camera_atoms.txt",
+      "bytes": 10848,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "38 个 app 的 appName、含 camera manager atom 的 js.bin 清单、AI拍照 camera atoms 与 libs"
+    },
+    {
+      "id": "E-43ee824dceee",
+      "sha256": "43ee824dceeee605ff48bf4135bbbdf71034a3c7ea0a1665c2b1192248d4ab89",
+      "path": "evidence/L0-05/out8_binary_hashes.txt",
+      "bytes": 2352,
+      "kind": "output",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "6 个库/二进制的 size 与 sha256（libjsapi_export.so 等）"
+    },
+    {
+      "id": "E-ca30816a5f45",
+      "sha256": "ca30816a5f4560553b4bb81eb6fbbb78237322b7ee469738bfc27601529137f3",
+      "path": "evidence/L0-05/probe_gc05a2.sh",
+      "bytes": 3403,
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备只读探针 1（sysfs/DT/media/fd/modules）"
+    },
+    {
+      "id": "E-e0b623a7f81c",
+      "sha256": "e0b623a7f81cffa885329517ca87bceeedd93b2c06af5211deaad0088dd99a97",
+      "path": "evidence/L0-05/probe_gc05a2_apps.sh",
+      "bytes": 1139,
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备只读探针 3（appName、camera atoms、AI拍照 libs）"
+    },
+    {
+      "id": "E-af13ee02c155",
+      "sha256": "af13ee02c155fe5d47efa8101a07a6d00de3ba56703fb6102518824a52f95af5",
+      "path": "evidence/L0-05/probe_gc05a2_extra.sh",
+      "bytes": 1460,
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "设备只读探针 2（dmesg 环/DT 补充/格式与 subdev 控制/应用目录）"
+    },
+    {
+      "id": "E-388000203fe2",
+      "sha256": "388000203fe219c40c147b4f7546bf40ebc39b1974294027b79118f19de27f12",
+      "path": "evidence/L0-05/scan_ydal_camera.py",
+      "bytes": 935,
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "定位 YDAL camera 库并抽取 hal-camera/hal-ccamera 字符串"
+    },
+    {
+      "id": "E-6fe8d2c6666e",
+      "sha256": "6fe8d2c6666e922967e07c9580ac02669bc32ca8a03f25aa482e9b1019ebe7f7",
+      "path": "evidence/L0-05/scan_ydal_camera2.py",
+      "bytes": 794,
+      "kind": "script",
+      "tier": "Tier1",
+      "replay": "replayable",
+      "description": "hal-ccamera 全字符串与 libyddal_business.so camera 相关字符串"
+    }
+  ]
+}

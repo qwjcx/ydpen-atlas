@@ -1,0 +1,271 @@
+# L1-03 06 rootfs 侧 A/B 与 OTA 脚本（replay）
+# 来源: rootfs_x（system_a erofs 解包树）; 快照: SNAP-2026-12-15
+
+## rootfs /Version
+Firmware:
+DictPen_APP:
+Build_Time:Wed Apr 22 16:45:06 CST 2026
+Version: 4.8.7
+
+## /usr/bin/runOtaMgr（原文）
+#!/bin/sh
+LOG_FILE=/userdata/applog/ota.log
+/usr/bin/killall -9 ota_mgr
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+	ulimit -c 10485760
+	echo 1 > /proc/sys/kernel/core_uses_pid
+	echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+	ulimit -c 0
+fi
+
+if [ -e /etc/client.crt ];then
+    cp /etc/client.crt /tmp
+fi
+/usr/bin/ota_mgr >> $LOG_FILE 2>&1
+
+
+## /usr/bin/runDictPen（原文；崩溃计数 >5 时 update_engine --misc=clear; reboot）
+#!/bin/sh
+APP_PATH=/oem/YoudaoDictPen/output
+cd $APP_PATH
+export LD_LIBRARY_PATH=$APP_PATH/libs:$LD_LIBRARY_PATH:/etc/miniapp/jsapis:/etc/miniapp/messageknife
+
+if [ ! -d /userdata/applog ] ;then
+	mkdir /userdata/applog
+fi
+
+#enable core dump
+if [ ! -d /userdisk/corefile ] ;then
+	mkdir /userdisk/corefile
+fi
+
+save_core=`cat /userdata/cfg/debug.cfg | grep "save_core=" | awk -F= '{print $2}'`
+if [ "1" == "$save_core" ] ;then
+    ulimit -c 10485760
+    echo 1 > /proc/sys/kernel/core_uses_pid
+    echo "/userdisk/corefile/core-%e-%p-%t" > /proc/sys/kernel/core_pattern
+else
+    ulimit -c 0
+fi
+
+if [ ! -d /userdata/DictPenData/CapData ] ;then
+	mkdir -p /userdata/DictPenData/CapData
+fi
+
+
+#log_num=`find /userdata/applog/ -name "DictPen*" | wc -l`
+#log_num=`expr $log_num - 10`
+#
+#log_file=`find /userdata/applog/ -name "DictPen*"`
+#if [ "${log_file}" ];then
+#	echo ${log_file} | xargs ls -tr | head -1 | xargs rm
+#fi
+
+#find /data/applog/ -name "DictPen*" | xargs ls -tr | head -1 | xargs rm
+
+rm -rf /data/applog/DictPen*
+
+LOG_FILE=/userdata/applog/DictPen_`date +%Y%m%d_%H%M%S`.log
+
+#export ENABLE_BOOT_TIME_TRACK=1
+/usr/bin/switchPartition > /dev/null 2>&1
+echo "before miniapp" >/dev/kmsg
+/usr/bin/miniapp > $LOG_FILE 2>&1
+
+now_time=`date +%s`
+if [ ! -f /tmp/app_crash_time ] || [ "" == "`cat /tmp/app_crash_time`" ] ;then
+        echo $now_time > /tmp/app_crash_time
+fi
+if [ ! -f /tmp/app_crash_count ] || [ "" == "`cat /tmp/app_crash_count`" ] ;then
+        echo 0 > /tmp/app_crash_count
+fi
+last_crash_time=`cat /tmp/app_crash_time`
+
+if [ `expr $now_time - $last_crash_time` -lt 15 ]; then
+        app_crash_cnt=`cat /tmp/app_crash_count`
+        echo `expr $app_crash_cnt + 1` > /tmp/app_crash_count
+else
+	echo 0 > /tmp/app_crash_count
+fi
+echo $now_time > /tmp/app_crash_time
+
+if [ `cat /tmp/app_crash_count` -gt 5 -a "$SLOT" != "_r" ] ; then
+        /usr/bin/update_engine --misc=clear
+        reboot
+fi
+
+
+## /usr/bin/switchPartition.sh（原文）
+#!/bin/sh
+del_pkg_dir_first="/userdata/miniapp/data/mini_app/pkg"
+del_pkg_dir_second="/userdisk/secondary/miniapp/data/mini_app/pkg"
+del_pkg_dir="/userdisk/miniapp/data/mini_app/pkg"
+del_dir="/userdata/miniapp/data/mini_app/sharedpreferences"
+del_chache_file="/userdata/cfg/system_info.bin"
+del_second_env_file="/userdata/miniapp/resources/env.json"
+del_env_file="/userdisk/miniapp/resources/env.json"
+del_cache_lru_dir="/userdata/miniapp/data/mini_app/cache/lru/*"
+a_slot_remaining=0
+b_slot_remaining=0
+other_slot_tries_remaining=0
+delete=0
+diff_partition=0
+slot=`echo $SLOT`
+if [ -f "/userdata/miniapp/resources/slot_info.sh" ]; then
+  old_slot=`cat /userdata/miniapp/resources/slot_info.sh`
+else
+  old_slot=""
+fi
+# 如果 当前分区和上次运行分区不一样 执行 rm -f
+if [ "$SLOT" != "$old_slot" ]; then
+  diff_partition=1
+  rm -rf ${del_chache_file}
+  rm -rf ${del_cache_lru_dir}
+  echo $SLOT > /userdata/miniapp/resources/slot_info.sh
+fi 
+
+if [ "$slot" == "_a" ];then
+    other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+    if [ ${other_slot_tries_remaining} == 0 -a $diff_partition == 1 ];then
+      delete=1
+    fi
+elif [ "$slot" == "_b" ];then
+    other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+    if [ ${other_slot_tries_remaining} == 0 -a ${diff_partition} == 1 ];then
+      delete=1
+    fi
+elif [ "$slot" == "_r" -o "$slot" == "" ];then
+    a_slot_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+    b_slot_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+   if [  ${a_slot_remaining} == 0 -a ${b_slot_remaining} == 0 ];then
+      rm -rf ${del_pkg_dir_first}
+      rm -rf ${del_pkg_dir_second}
+      rm -rf ${del_pkg_dir}
+      delete=1 
+   fi
+fi
+if [ ${delete} == 1 ];then
+   rm -rf ${del_dir}
+   rm -rf ${del_chache_file}
+   rm -rf ${del_second_env_file}
+   rm -rf ${del_env_file}
+   exit 1
+fi
+
+## /usr/bin/recovery_other_system（原文）
+#!/bin/sh
+
+if [ "$SLOT" == "_a" ]; then
+  OTHER="_b"
+else
+  OTHER="_a"
+fi
+
+rm -f /data/cfg/OtherVersion
+
+if [ `get_pcba_version` == "RK3562_Orange_V0" ] || [ `get_pcba_version` == "RK3562_Y02_V0" ] || \
+    [ `get_pcba_version` == "RK3562_Y03_V0" ] || [ `get_pcba_version` == "RK3562_Y07_V0" ] || [ `get_pcba_version` == "RK3326S_Y05_V0" ];then
+    if [ "$SLOT" == "_a" ]; then
+        dd if=/dev/mmcblk0p6 of=/dev/mmcblk0p7 bs=1M
+        dd if=/dev/mmcblk0p9 of=/dev/mmcblk0p10 bs=1M
+    else
+        dd if=/dev/mmcblk0p7 of=/dev/mmcblk0p6 bs=1M
+        dd if=/dev/mmcblk0p10 of=/dev/mmcblk0p9 bs=1M
+    fi
+elif [ `get_pcba_version` == "RK3562_Y02-1_V0" ];then
+    if [ "$SLOT" == "_a" ]; then
+        dd if=/dev/mmcblk0p7 of=/dev/mmcblk0p8 bs=1M
+        dd if=/dev/mmcblk0p10 of=/dev/mmcblk0p11 bs=1M
+    else
+        dd if=/dev/mmcblk0p8 of=/dev/mmcblk0p7 bs=1M
+        dd if=/dev/mmcblk0p11 of=/dev/mmcblk0p10 bs=1M
+    fi
+elif [ `get_pcba_version` == "Y09P_RV1106_V0" ] || [ `get_pcba_version` == "Y09_RV1106_V0" ] || [ `get_pcba_version` == "Y11_RV1106_V0" ];then
+    if [ "$SLOT" == "_a" ]; then
+        dd if=/dev/mmcblk0p6 of=/dev/mmcblk0p7 bs=1M
+        dd if=/dev/mmcblk0p9 of=/dev/mmcblk0p10 bs=1M
+    else
+        dd if=/dev/mmcblk0p7 of=/dev/mmcblk0p6 bs=1M
+        dd if=/dev/mmcblk0p10 of=/dev/mmcblk0p9 bs=1M
+    fi
+else
+    if [ "$SLOT" == "_a" ]; then
+        dd if=/dev/mmcblk0p5 of=/dev/mmcblk0p6 bs=1M
+        dd if=/dev/mmcblk0p8 of=/dev/mmcblk0p9 bs=1M
+    else
+        dd if=/dev/mmcblk0p6 of=/dev/mmcblk0p5 bs=1M
+        dd if=/dev/mmcblk0p9 of=/dev/mmcblk0p8 bs=1M
+    fi
+fi
+
+cp -f /Version /data/cfg/OtherVersion
+sync
+
+exit 0
+
+
+## /etc/profile.d/bootenv.sh（原文）
+#!/bin/sh
+STR=$(cat /proc/cmdline)
+
+export SN=$(expr "$STR" : ".*serialno=\(\S*\)")
+export SLOT=$(expr "$STR" : ".*slot_suffix=\(\S*\)")
+
+board=`get_pcba_version`
+export ALSA_LIB_ADD_GAIN=1
+if [ "${board}" == "RK3562_Orange_V0" ];then
+    export ALSA_LIB_IS_DMIC=1
+fi
+
+
+## /etc/init.d/S50launcher 中 ota 相关行
+  17: 	# delete ota log file
+  18: 	rm -rf /data/applog/ota.log
+  26: 	guardian_run_service /usr/bin/runOtaMgr
+  54: 	killall ota_mgr
+  60: 	kill_services ota_mgr
+
+## /usr/bin/ota_download 关键命令串（证明 update_engine 调用形态）
+  /tmp/install_ota/update_engine --%s="version_a=%s version_b=%s status=%d"
+  /tmp/install_ota/update_engine --misc=other
+  update_engine --misc=display | grep '0]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+  update_engine --misc=display | grep '1]->priority' | awk -F "= " '{print $2}' | awk -F "." '{print $1}'
+  /tmp/install_ota/update_engine --misc=init
+  /tmp/install_ota/update_engine --misc=other_clear
+  ./youdao_ota_download recovery 10
+  ./youdao_ota_download ab_update 10
+  recovery
+  update_engine --misc=display > /userdisk/corefile/sys_version
+
+## /usr/bin/ota_mgr 关键命令串
+  /tmp/install_ota
+  /ota_download recovery
+  %s%s %s > /userdata/applog/ota_download_%s.log 2>&1 %c
+  /ota_download ab_update
+  rm /userdisk/update_ota.img
+
+## rootfs 脚本中对 update_engine / SLOT 的引用（文本 grep 结果）
+  usr/bin/switchPartition.sh:15: slot=`echo $SLOT`
+  usr/bin/switchPartition.sh:22: if [ "$SLOT" != "$old_slot" ]; then
+  usr/bin/switchPartition.sh:26: echo $SLOT > /userdata/miniapp/resources/slot_info.sh
+  usr/bin/switchPartition.sh:30: other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+  usr/bin/switchPartition.sh:35: other_slot_tries_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+  usr/bin/switchPartition.sh:40: a_slot_remaining=`update_engine --misc=display|grep "slot\.\[0\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+  usr/bin/switchPartition.sh:41: b_slot_remaining=`update_engine --misc=display|grep "slot\.\[1\]->tries_remaining"|awk '{print $3}'|awk -F \. '{print $1}'`
+  usr/bin/runDictPen:65: if [ `cat /tmp/app_crash_count` -gt 5 -a "$SLOT" != "_r" ] ; then
+  usr/bin/runDictPen:66: /usr/bin/update_engine --misc=clear
+
+## 与 recovery ramdisk 对照的关键结论
+  usr/bin/update_engine                rootfs=f74a0a30c138f7f1 ramdisk=e771ad66fb731cea equal=False
+  usr/bin/ota_mgr                      rootfs=f66d73eb37ba476b ramdisk=a783b54ff9147357 equal=False
+  usr/bin/ota_download                 rootfs=085f7a0cf9b8ddec ramdisk=d2eeac993f12e180 equal=False
+  usr/bin/runOtaMgr                    rootfs=dde47fd3738fd698 ramdisk=b25f44ef1eefeee0 equal=False
+  usr/bin/runDictPen                   rootfs=d24479f284fc6042 ramdisk=1aa3aed3736ca4e3 equal=False
+  usr/bin/switchPartition              rootfs=a44a0961bfb97f5f ramdisk=1d3d3f956f299512 equal=False
+  usr/bin/switchPartition.sh           rootfs=e45d2917c2e11f04 ramdisk=083b03a6ea75188c equal=False
+  usr/bin/recovery_other_system        rootfs=12c9fa4e43e1d5cc ramdisk=18a135b4b87aac73 equal=False
+  usr/lib/libydhal_ota.so              rootfs=e930168ec70f303a ramdisk=610e16ff625c677b equal=False
+  recovery ramdisk 独有：/usr/bin/force_go_back_system_a（rootfs 中不存在，实测活体 sha256sum 报 No such file）

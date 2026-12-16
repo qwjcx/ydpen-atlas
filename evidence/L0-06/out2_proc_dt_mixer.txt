@@ -1,0 +1,534 @@
+=== dmesg check ===
+[ 5100.141623] rk817-bat: info: voltage = 3841
+[ 5100.141645] rk817-bat: info: voltage_sys = 3817
+[ 5100.141663] rk817-bat: info: current = -251
+lines=4341
+0
+=== aplay -l ===
+**** List of PLAYBACK Hardware Devices ****
+card 0: ff800000sairk81 [ff800000.sai-rk817-hifi], device 0: ff800000.sai-rk817-hifi rk817-hifi-0 [ff800000.sai-rk817-hifi rk817-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== arecord -l ===
+**** List of CAPTURE Hardware Devices ****
+card 0: ff800000sairk81 [ff800000.sai-rk817-hifi], device 0: ff800000.sai-rk817-hifi rk817-hifi-0 [ff800000.sai-rk817-hifi rk817-hifi-0]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+card 0: ff800000sairk81 [ff800000.sai-rk817-hifi], device 1: ff830000.pdm-rk817-hifi rk817-hifi-1 [ff830000.pdm-rk817-hifi rk817-hifi-1]
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+=== amixer -c 0 scontrols ===
+Simple mixer control 'Master',0
+Simple mixer control 'Master / Slave Mode Select',0
+Simple mixer control 'Playback Path',0
+Simple mixer control 'Capture MIC Path',0
+Simple mixer control 'Clk Auto',0
+Simple mixer control 'Frame Edge',0
+Simple mixer control 'Frame Sync Polarity',0
+Simple mixer control 'Frame Sync Pulse Width',0
+Simple mixer control 'Frame Width Ratio',0
+Simple mixer control 'Receive Edge Shift',0
+Simple mixer control 'Receive First Bit Mode',0
+Simple mixer control 'Receive Frame Shift Select',0
+Simple mixer control 'Receive Mono',0
+Simple mixer control 'Receive Mono Slot Select',0
+Simple mixer control 'Receive PATH0 Source Select',0
+Simple mixer control 'Receive PATH1 Source Select',0
+Simple mixer control 'Receive PATH2 Source Select',0
+Simple mixer control 'Receive PATH3 Source Select',0
+Simple mixer control 'Receive SDIx Select',0
+Simple mixer control 'Receive Slot Bit Width',0
+Simple mixer control 'Receive Store Justified Mode',0
+Simple mixer control 'Receive Valid Data Justified',0
+Simple mixer control 'SDI0 Loopback',0
+Simple mixer control 'SDI0 Loopback Src Select',0
+Simple mixer control 'SDI1 Loopback',0
+Simple mixer control 'SDI1 Loopback Src Select',0
+Simple mixer control 'SDI2 Loopback',0
+Simple mixer control 'SDI2 Loopback Src Select',0
+Simple mixer control 'SDI3 Loopback',0
+Simple mixer control 'SDI3 Loopback Src Select',0
+Simple mixer control 'Sclk Polarity',0
+Simple mixer control 'Sync In',0
+Simple mixer control 'Sync Out',0
+Simple mixer control 'Transmit Edge Shift',0
+Simple mixer control 'Transmit First Bit Mode',0
+Simple mixer control 'Transmit Frame Shift Select',0
+Simple mixer control 'Transmit Mono',0
+Simple mixer control 'Transmit PATH0 Sink Select',0
+Simple mixer control 'Transmit PATH1 Sink Select',0
+Simple mixer control 'Transmit PATH2 Sink Select',0
+Simple mixer control 'Transmit PATH3 Sink Select',0
+Simple mixer control 'Transmit SDOx Select',0
+Simple mixer control 'Transmit Slot Bit Width',0
+Simple mixer control 'Transmit Store Justified Mode',0
+Simple mixer control 'Transmit Valid Data Justified',0
+=== amixer -c 0 contents ===
+numid=19,iface=MIXER,name='Master / Slave Mode Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Slave'
+  ; Item #1 'Master'
+  : values=1
+numid=49,iface=MIXER,name='Master Playback Volume'
+  ; type=INTEGER,access=rw---RW-,values=2,min=0,max=255,step=0
+  : values=30,30
+  | dBscale-min=-46.08dB,step=0.18dB,mute=0
+numid=46,iface=MIXER,name='Capture MIC Path'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'MIC OFF'
+  ; Item #1 'Main Mic'
+  ; Item #2 'Hands Free Mic'
+  ; Item #3 'BT Sco Mic'
+  : values=0
+numid=45,iface=MIXER,name='Playback Path'
+  ; type=ENUMERATED,access=rw------,values=1,items=11
+  ; Item #0 'OFF'
+  ; Item #1 'RCV'
+  ; Item #2 'SPK'
+  ; Item #3 'HP'
+  ; Item #4 'HP_NO_MIC'
+  ; Item #5 'BT'
+  ; Item #6 'SPK_HP'
+  ; Item #7 'RING_SPK'
+  ; Item #8 'RING_HP'
+  ; Item #9 'RING_HP_NO_MIC'
+  ; Item #10 'RING_SPK_HP'
+  : values=0
+numid=42,iface=MIXER,name='Clk Auto Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=13,iface=MIXER,name='Frame Edge Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Rising Edge'
+  ; Item #1 'Dual Edge'
+  : values=1
+numid=21,iface=MIXER,name='Frame Sync Polarity'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Inverted'
+  : values=0
+numid=14,iface=MIXER,name='Frame Sync Pulse Width'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'One Bclk Width'
+  ; Item #1 'One Slot Width'
+  ; Item #2 'Half Frame Width'
+  : values=2
+numid=15,iface=MIXER,name='Frame Width Ratio'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 '1'
+  ; Item #1 '2'
+  ; Item #2 '3'
+  ; Item #3 '4'
+  ; Item #4 '5'
+  ; Item #5 '6'
+  ; Item #6 '7'
+  ; Item #7 '8'
+  : values=0
+numid=7,iface=MIXER,name='Receive Edge Shift'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Shift 1 Edge'
+  : values=1
+numid=10,iface=MIXER,name='Receive First Bit Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'MSB'
+  ; Item #1 'LSB'
+  : values=0
+numid=41,iface=MIXER,name='Receive Frame Shift Select'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=8192,step=0
+  : values=2
+  | dBscale-min=0.00dB,step=81.92dB,mute=0
+numid=16,iface=MIXER,name='Receive Mono Slot Select'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=128,step=0
+  : values=0
+  | dBscale-min=0.00dB,step=1.28dB,mute=0
+numid=17,iface=MIXER,name='Receive Mono Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=35,iface=MIXER,name='Receive PATH0 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=0
+numid=34,iface=MIXER,name='Receive PATH1 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=1
+numid=33,iface=MIXER,name='Receive PATH2 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=2
+numid=32,iface=MIXER,name='Receive PATH3 Source Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDI0'
+  ; Item #1 'From SDI1'
+  ; Item #2 'From SDI2'
+  ; Item #3 'From SDI3'
+  : values=3
+numid=8,iface=MIXER,name='Receive SDIx Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=5
+  ; Item #0 'Auto'
+  ; Item #1 'SDIx1'
+  ; Item #2 'SDIx2'
+  ; Item #3 'SDIx3'
+  ; Item #4 'SDIx4'
+  : values=0
+numid=12,iface=MIXER,name='Receive Slot Bit Width'
+  ; type=ENUMERATED,access=rw------,values=1,items=32
+  ; Item #0 '0'
+  ; Item #1 '0'
+  ; Item #2 '0'
+  ; Item #3 '0'
+  ; Item #4 '0'
+  ; Item #5 '0'
+  ; Item #6 '0'
+  ; Item #7 '8'
+  ; Item #8 '9'
+  ; Item #9 '10'
+  ; Item #10 '11'
+  ; Item #11 '12'
+  ; Item #12 '13'
+  ; Item #13 '14'
+  ; Item #14 '15'
+  ; Item #15 '16'
+  ; Item #16 '17'
+  ; Item #17 '18'
+  ; Item #18 '19'
+  ; Item #19 '20'
+  ; Item #20 '21'
+  ; Item #21 '22'
+  ; Item #22 '23'
+  ; Item #23 '24'
+  ; Item #24 '25'
+  ; Item #25 '26'
+  ; Item #26 '27'
+  ; Item #27 '28'
+  ; Item #28 '29'
+  ; Item #29 '30'
+  ; Item #30 '31'
+  ; Item #31 '32'
+  : values=31
+numid=9,iface=MIXER,name='Receive Store Justified Mode'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right J'
+  ; Item #1 'Left J'
+  : values=0
+numid=11,iface=MIXER,name='Receive Valid Data Justified'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right J'
+  ; Item #1 'Left J'
+  : values=1
+numid=25,iface=MIXER,name='SDI0 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=29,iface=MIXER,name='SDI0 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=24,iface=MIXER,name='SDI1 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=28,iface=MIXER,name='SDI1 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=23,iface=MIXER,name='SDI2 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=27,iface=MIXER,name='SDI2 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=22,iface=MIXER,name='SDI3 Loopback Src Select'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'From SDO0'
+  ; Item #1 'From SDO1'
+  ; Item #2 'From SDO2'
+  ; Item #3 'From SDO3'
+  : values=0
+numid=26,iface=MIXER,name='SDI3 Loopback Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Disable'
+  ; Item #1 'Enable'
+  : values=0
+numid=20,iface=MIXER,name='Sclk Polarity'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Normal'
+  ; Item #1 'Inverted'
+  : values=0
+numid=31,iface=MIXER,name='Sync In Switch'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'External'
+=== ps audio ===
+  323 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  326 root      0:00 {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  343 root      0:03 {main} /oem/YoudaoDictPen/output/SoundPlayer
+  746 root      0:00 /usr/bin/guardian_run /usr/bin/runSoundRecord start
+  748 root      0:00 {runSoundRecord} /bin/sh /usr/bin/runSoundRecord start
+  780 root      0:12 {main} /oem/YoudaoDictPen/output/SoundRecord
+ 1072 root      0:00 /usr/bin/guardian_run /usr/bin/runBlueAlsa
+ 1075 root      0:00 {runBlueAlsa} /bin/sh /usr/bin/runBlueAlsa
+ 1147 root      0:00 /usr/bin/bluealsa --profile=a2dp-source --profile=hfp-ag --a2dp-volume --sbc-quality=0
+=== ps all (pid/args) ===
+PID   PPID  USER     COMMAND
+    1     0 root     init
+    2     0 root     [kthreadd]
+    3     2 root     [rcu_gp]
+    4     2 root     [rcu_par_gp]
+    7     2 root     [kworker/u8:0-be]
+    8     2 root     [mm_percpu_wq]
+    9     2 root     [ksoftirqd/0]
+   10     2 root     [rcu_sched]
+   11     2 root     [migration/0]
+   12     2 root     [cpuhp/0]
+   13     2 root     [cpuhp/1]
+   14     2 root     [migration/1]
+   15     2 root     [ksoftirqd/1]
+   18     2 root     [cpuhp/2]
+   19     2 root     [migration/2]
+   20     2 root     [ksoftirqd/2]
+   23     2 root     [cpuhp/3]
+   24     2 root     [migration/3]
+   25     2 root     [ksoftirqd/3]
+   28     2 root     [kdevtmpfs]
+   33     2 root     [oom_reaper]
+   34     2 root     [writeback]
+   63     2 root     [kblockd]
+   64     2 root     [kconsole]
+   65     2 root     [devfreq_wq]
+   66     2 root     [watchdogd]
+   69     2 root     [irq/55-rockchip]
+   70     2 root     [kswapd0]
+   71     2 root     [kworker/u9:0-hu]
+   73     2 root     [hwrng]
+   76     2 root     [irq/64-rk817]
+   80     2 root     [sdhci]
+   81     2 root     [irq/45-mmc0]
+   83     2 root     [mmc_complete]
+   86     2 root     [kworker/u8:3-be]
+   87     2 root     [irq/39-rga2]
+   88     2 root     [irq/89-rockchip]
+   89     2 root     [irq/90-rockchip]
+   90     2 root     [irq/91-rockchip]
+   91     2 root     [irq/92-rockchip]
+   92     2 root     [card0-crtc0]
+   93     2 root     [rk817-dc-wq]
+   94     2 root     [rk817-usb-wq]
+   95     2 root     [irq/93-left_inp]
+   96     2 root     [irq/94-right_in]
+   97     2 root     [rk817-bat-monit]
+   98     2 root     [rknpu_power_off]
+   99     2 root     [kworker/2:1H+be]
+  105     2 root     [jbd2/mmcblk0p11]
+  106     2 root     [ext4-rsv-conver]
+  137     1 root     /usr/bin/guardian_run ubusd
+  146   137 root     ubusd
+  159     1 root     /usr/bin/guardian_run /usr/bin/runDictPen
+  162   159 root     {runDictPen} /bin/sh /usr/bin/runDictPen
+  202     2 root     [cfg80211]
+  222   162 root     /usr/bin/miniapp
+  233     2 root     [hyn_wq]
+  235     2 root     [irq/95-Hynitron]
+  255     2 root     [hyn_esd_workque]
+  322     1 root     /usr/bin/guardian_run /usr/bin/runSysconfigMgr
+  323     1 root     /usr/bin/guardian_run /usr/bin/runSoundPlayer start
+  325   322 root     {runSysconfigMgr} /bin/sh /usr/bin/runSysconfigMgr
+  326   323 root     {runSoundPlayer} /bin/sh /usr/bin/runSoundPlayer start
+  343   326 root     {main} /oem/YoudaoDictPen/output/SoundPlayer
+  351   325 root     /usr/bin/sysconfig-manager MEB0... OVERHEAD_Y01_SKU_CHN_PRO
+  373     1 root     /usr/bin/guardian_run /usr/bin/runCapFrame
+  379   373 root     {runCapFrame} /bin/sh /usr/bin/runCapFrame
+  407     1 root     /bin/sh -c /usr/bin/rkaiq_3A_server 2>&1 | logger -t rkaiq_3A
+  411   407 root     /usr/bin/rkaiq_3A_server
+  413   407 root     logger -t rkaiq_3A
+  414     1 dbus     dbus-daemon --system
+  423     1 root     /usr/bin/guardian_run /usr/bin/runWpas
+  424     1 root     /usr/bin/guardian_run /usr/bin/runWifiMgr
+  427   424 root     {runWifiMgr} /bin/sh /usr/bin/runWifiMgr
+  428   423 root     {runWpas} /bin/sh /usr/bin/runWpas
+  483   379 root     /usr/bin/CaptureFrame
+  503     2 root     [bes2600_wq]
+  504     2 root     [bes2600_bh]
+  508     2 root     [bes_sdio]
+=== /proc/asound hw_params ===
+--- /proc/asound/card0/pcm0p/sub0
+closed
+closed
+--- /proc/asound/card0/pcm0c/sub0
+closed
+closed
+--- /proc/asound/card0/pcm1c/sub0
+closed
+closed
+=== DT top audio names ===
+pdm@ff830000
+rk817-sound
+sai@ff800000
+=== DT rk817-sound props ===
+--- /proc/device-tree/rk817-sound/compatible
+simple-audio-card
+--- /proc/device-tree/rk817-sound/name
+rk817-sound
+--- /proc/device-tree/rk817-sound/rockchip,card-name
+rockchip-rk817
+--- /proc/device-tree/rk817-sound/rockchip,mclk-fs
+
+--- /proc/device-tree/rk817-sound/simple-audio-card,dai-link@0
+
+--- /proc/device-tree/rk817-sound/simple-audio-card,dai-link@1
+
+=== DT sai props ===
+### /proc/device-tree/sai@ff800000
+#sound-dai-cells
+clock-names
+clocks
+compatible
+dma-names
+dmas
+interrupts
+name
+phandle
+pinctrl-0
+pinctrl-names
+reg
+reset-names
+resets
+status
+--- /proc/device-tree/sai@ff800000/#sound-dai-cells
+
+--- /proc/device-tree/sai@ff800000/clock-names
+mclkhclk
+--- /proc/device-tree/sai@ff800000/clocks
+xt
+--- /proc/device-tree/sai@ff800000/compatible
+rockchip,rk3562-sairockchip,sai-v1
+--- /proc/device-tree/sai@ff800000/dma-names
+txrx
+--- /proc/device-tree/sai@ff800000/dmas
+TT
+--- /proc/device-tree/sai@ff800000/interrupts
+N
+--- /proc/device-tree/sai@ff800000/name
+sai
+--- /proc/device-tree/sai@ff800000/phandle
+�
+--- /proc/device-tree/sai@ff800000/pinctrl-0
+����
+--- /proc/device-tree/sai@ff800000/pinctrl-names
+default
+--- /proc/device-tree/sai@ff800000/reg
+��
+--- /proc/device-tree/sai@ff800000/reset-names
+mh
+--- /proc/device-tree/sai@ff800000/resets
+# 
+--- /proc/device-tree/sai@ff800000/status
+okay
+=== DT pdm props ===
+### /proc/device-tree/pdm@ff830000
+#sound-dai-cells
+clock-names
+clocks
+compatible
+dma-names
+dmas
+name
+phandle
+pinctrl-0
+pinctrl-names
+reg
+rockchip,path-map
+status
+=== platform device links ===
+### rk817-sound
+lrwxrwxrwx 1 root root 0 Dec 16 00:39 /sys/bus/platform/devices/rk817-sound -> ../../../devices/platform/rk817-sound
+driver -> ../../../bus/platform/drivers/asoc-simple-card
+of_node -> ../../../firmware/devicetree/base/rk817-sound
+### rk817-codec
+lrwxrwxrwx 1 root root 0 Dec 16 00:39 /sys/bus/platform/devices/rk817-codec -> ../../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-codec
+driver -> ../../../../../../bus/platform/drivers/rk817-codec
+of_node -> ../../../../../../firmware/devicetree/base/i2c@ff200000/pmic@20/codec
+### ff800000.sai
+lrwxrwxrwx 1 root root 0 Dec 16 00:39 /sys/bus/platform/devices/ff800000.sai -> ../../../devices/platform/ff800000.sai
+driver -> ../../../bus/platform/drivers/rockchip-sai
+of_node -> ../../../firmware/devicetree/base/sai@ff800000
+### ff830000.pdm
+lrwxrwxrwx 1 root root 0 Dec 16 00:39 /sys/bus/platform/devices/ff830000.pdm -> ../../../devices/platform/ff830000.pdm
+driver -> ../../../bus/platform/drivers/rockchip-pdm
+of_node -> ../../../firmware/devicetree/base/pdm@ff830000
+=== platform drivers audio binds ===
+### rockchip-sai
+total 0
+drwxr-xr-x  2 root root    0 Dec 16 00:39 .
+drwxr-xr-x 97 root root    0 Dec 16 00:37 ..
+--w-------  1 root root 4096 Dec 16 00:39 bind
+lrwxrwxrwx  1 root root    0 Dec 16 00:39 ff800000.sai -> ../../../../devices/platform/ff800000.sai
+--w-------  1 root root 4096 Dec 16 00:39 uevent
+--w-------  1 root root 4096 Dec 16 00:39 unbind
+### rk817-codec
+total 0
+drwxr-xr-x  2 root root    0 Dec 16 00:39 .
+drwxr-xr-x 97 root root    0 Dec 16 00:37 ..
+--w-------  1 root root 4096 Dec 16 00:39 bind
+lrwxrwxrwx  1 root root    0 Dec 16 00:39 rk817-codec -> ../../../../devices/platform/ff200000.i2c/i2c-0/0-0020/rk817-codec
+--w-------  1 root root 4096 Dec 16 00:39 uevent
+--w-------  1 root root 4096 Dec 16 00:39 unbind
+### rk-multicodecs
+sh: redir error
+total 0
+drwxr-xr-x  2 root root    0 Dec 16 00:39 .
+drwxr-xr-x 97 root root    0 Dec 16 00:37 ..
+--w-------  1 root root 4096 Dec 16 00:39 bind
+--w-------  1 root root 4096 Dec 16 00:39 uevent
+--w-------  1 root root 4096 Dec 16 00:39 unbind
+=== debugfs asoc ===
+components
+dais
+ff800000.sai-rk817-hifi
+aclk_bus
+aclk_bus_gic400
+aclk_bus_spinlock
+=== /dev/shm all ===
+total 56
+drwxrwxrwx 2 root root  320 Dec 15 22:22 .
+drwxr-xr-x 9 root root 3000 Dec 16 00:38 ..
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.AudioOutputSemMutex
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.AudioOutputSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.AudioOutputSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.IsPlaying
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.Miniapp2SoundRecordSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.Miniapp2SoundRecordSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.ShareRing_434f4352
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.ShareRing_434f4944
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundPlayerSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundPlayerSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundRecord2MiniappSemRead
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.SoundRecord2MiniappSemWrite
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.camera_mode
+-rw-r--r-- 1 root root   32 Dec 15 22:22 sem.camera_reinit
+=== /proc/meminfo sound? ===

@@ -1,0 +1,13 @@
+# uname -a (fw_dump/meta/uname.txt)
+Linux YoudaoDictionaryPen-<suffix> 5.10.160 #6 SMP Thu Apr 16 19:42:14 CST 2026 aarch64 GNU/Linux
+
+# /proc/version (fw_dump/meta/version.txt)
+Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+
+# dmesg line 2
+[    0.148667] Linux version 5.10.160 (root@jenkins-2) (aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 10.3.1 20210621, GNU ld (GNU Toolchain for the A-profile Architecture 10.3-2021.07 (arm-10.29)) 2.36.1.20210621) #6 SMP Thu Apr 16 19:42:14 CST 2026
+# dmesg line 3
+[    0.153763] Machine model: Rockchip RK3562 ORANGE LP4 V10 Board
+
+# sha256(meta/uname.txt)    = 6239f69ca1ac7232469ff8fd5ff1cd63b7f6d03c45be5ad957298db91fa28e35
+# sha256(meta/version.txt)  = 3ac7a57a3d375bb75b9c2b7d7275e081757a90b6abfaf90f492b422d93c2a929

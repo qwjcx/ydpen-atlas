@@ -1,0 +1,32 @@
+L5-27 单词本 appid=8080212246010681 — manifest / cert / 文件清单对账
+快照 SNAP-2026-12-15；amr 预设包 = rootfs_x/oem/secondary/etc/miniapp/resources/presetpkgs/8080212246010681.amr；设备安装树 = /userdisk/secondary/miniapp/data/mini_app/pkg/8080212246010681/b
+
+[1] amr 解包树（2.8.10）
+manifest keys: appName, version, appid, icon, quickjs, meta, props, cert
+appName=单词本 version=2.8.10 appid=8080212246010681 icon=app_icon.png
+quickjs={"version":"20200705","bigNum":false} meta={"otaVersion":"4.8.6"}
+props keys: supportUnInstall, addDesktop, Icons supportUnInstall=false
+addDesktop true: coco_platform, almond_platform, x3s_platform, apollo_platform, hermes_plus_platform, y06_platform, y05_platform
+addDesktop false: hermes_platform
+Icons themes: theme-hermes, theme-hermes-plus, theme-y06, theme-olive-orange, theme-popcorn, theme-y02-1, theme-y09p, theme-y03, theme-y07, theme-y05, theme-y08
+manifest.json size=22262 bytes sha256=a1f389367e4f22fb9b9d8741db6312eb2fd38d234751cdeca59f7c6ccf79ab6d md5=e6099c5a2d3064df94f27bf4d5f8404f
+files=172 total_bytes=5004049
+groups: root=56/1283941B  assets=10/131096B  images=103/2692337B  libs=2/893768B  services=1/2907B
+ext: {".bin":55,".png":111,".jpg":3,".so":2,".json":1}
+js.bin=55 bytes=1251811 root=54 nested=services/wordbook.js.bin
+cert entries=170 cert_size_sum=4969012 cert_ext={".bin":55,".png":110,".jpg":3,".so":2}
+cert matched(size+md5)=170 mismatch=0 cert_not_on_disk=[] disk_not_in_cert=["app_icon.png","manifest.json"]
+so libs in amr: libs/arm64-orange/libbusiness_wordbook.so 637872B sha256=aa460c9c95c2e820df20365383aa69def12f3072f36f1bacad9eb5131278ddbd ; libs/arm64-orange/libjsapi_wordbook.so 255896B sha256=28e8347076a7167552228c7619e64574ef3c669a07cc2025fd42d41f059006e6
+
+[2] 设备安装树（2.8.11）
+appName=单词本 version=2.8.11 appid=8080212246010681 manifestSha256=c5744dfc6c1d19db76c1b8131aca4ffe3827e6016c7abc30d2db97d9e978796d md5=847f9a4e34a5a5c5f5340d728b471480
+files=172 total_bytes=5399841 groups=root=56/1283941B assets=10/131096B images=103/2692337B libs=2/1289560B services=1/2907B
+cert matched=168 mismatch=0 cert_not_on_disk=["libs/arm64-orange/libbusiness_wordbook.so","libs/arm64-orange/libjsapi_wordbook.so"] disk_not_in_cert=["app_icon.png","libs/libbusiness_wordbook_2113184942.so","libs/libjsapi_wordbook_2113184942.so","manifest.json"]
+installed .so: libs/libbusiness_wordbook_2113184942.so 826584B sha256=f09c63a90e08857116558e26278a556496da9e0022cc673b48a3c66389eaad82 ; libs/libjsapi_wordbook_2113184942.so 462976B sha256=713ab6f627198781239d0ebd7958aef7bbbcd4a67a306b8bb0d9987a7ab733f5
+
+[3] amr 2.8.10 vs 安装 2.8.11
+only in amr: ["libs/arm64-orange/libbusiness_wordbook.so","libs/arm64-orange/libjsapi_wordbook.so"]
+only in installed: ["libs/libbusiness_wordbook_2113184942.so","libs/libjsapi_wordbook_2113184942.so"]
+same-name files identical sha256=168 differing=2
+  DIFF app.js.bin amr_sha256=e9faf430061af0f4 dev_sha256=e8047ecaa1a31cd0
+  DIFF manifest.json amr_sha256=a1f389367e4f22fb dev_sha256=c5744dfc6c1d19db

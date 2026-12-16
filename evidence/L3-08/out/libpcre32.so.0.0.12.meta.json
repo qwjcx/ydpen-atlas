@@ -1,0 +1,248 @@
+{
+  "file": "libpcre32.so.0.0.12",
+  "sha256": "cdf2b6ce2a93adf5dbfa4292ed55c1a170b6fe67798782e4c0578eec04fe1921",
+  "bytes": 165816,
+  "e_type": 3,
+  "e_machine": 183,
+  "e_entry": 4448,
+  "e_flags": 0,
+  "phnum": 6,
+  "shnum": 24,
+  "build_id": null,
+  "soname": "libpcre32.so.0",
+  "needed": [
+    "libc.so.6"
+  ],
+  "rpath_redacted": null,
+  "runpath_redacted": null,
+  "flags": "0x0",
+  "flags_1": "0x0",
+  "bind_now": false,
+  "version_needs": [
+    {
+      "lib": "libc.so.6",
+      "versions": [
+        "GLIBC_2.17"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": ".hash",
+      "type": 5,
+      "flags": "0x2",
+      "addr": "0x190",
+      "offset": "0x190",
+      "size": 380,
+      "entsize": 4
+    },
+    {
+      "name": ".dynsym",
+      "type": 11,
+      "flags": "0x2",
+      "addr": "0x310",
+      "offset": "0x310",
+      "size": 1344,
+      "entsize": 24
+    },
+    {
+      "name": ".dynstr",
+      "type": 3,
+      "flags": "0x2",
+      "addr": "0x850",
+      "offset": "0x850",
+      "size": 905,
+      "entsize": 0
+    },
+    {
+      "name": ".gnu.version",
+      "type": 1879048191,
+      "flags": "0x2",
+      "addr": "0xbda",
+      "offset": "0xbda",
+      "size": 112,
+      "entsize": 2
+    },
+    {
+      "name": ".gnu.version_r",
+      "type": 1879048190,
+      "flags": "0x2",
+      "addr": "0xc50",
+      "offset": "0xc50",
+      "size": 32,
+      "entsize": 0
+    },
+    {
+      "name": ".rela.dyn",
+      "type": 4,
+      "flags": "0x2",
+      "addr": "0xc70",
+      "offset": "0xc70",
+      "size": 480,
+      "entsize": 24
+    },
+    {
+      "name": ".rela.plt",
+      "type": 4,
+      "flags": "0x42",
+      "addr": "0xe50",
+      "offset": "0xe50",
+      "size": 432,
+      "entsize": 24
+    },
+    {
+      "name": ".init",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x1000",
+      "offset": "0x1000",
+      "size": 20,
+      "entsize": 0
+    },
+    {
+      "name": ".plt",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x1020",
+      "offset": "0x1020",
+      "size": 320,
+      "entsize": 16
+    },
+    {
+      "name": ".text",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x1160",
+      "offset": "0x1160",
+      "size": 139268,
+      "entsize": 0
+    },
+    {
+      "name": ".fini",
+      "type": 1,
+      "flags": "0x6",
+      "addr": "0x23164",
+      "offset": "0x23164",
+      "size": 16,
+      "entsize": 0
+    },
+    {
+      "name": ".rodata",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0x23178",
+      "offset": "0x23178",
+      "size": 14208,
+      "entsize": 0
+    },
+    {
+      "name": ".eh_frame_hdr",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0x268f8",
+      "offset": "0x268f8",
+      "size": 668,
+      "entsize": 0
+    },
+    {
+      "name": ".eh_frame",
+      "type": 1,
+      "flags": "0x2",
+      "addr": "0x26b98",
+      "offset": "0x26b98",
+      "size": 2476,
+      "entsize": 0
+    },
+    {
+      "name": ".init_array",
+      "type": 14,
+      "flags": "0x3",
+      "addr": "0x37d98",
+      "offset": "0x27d98",
+      "size": 8,
+      "entsize": 8
+    },
+    {
+      "name": ".fini_array",
+      "type": 15,
+      "flags": "0x3",
+      "addr": "0x37da0",
+      "offset": "0x27da0",
+      "size": 8,
+      "entsize": 8
+    },
+    {
+      "name": ".dynamic",
+      "type": 6,
+      "flags": "0x3",
+      "addr": "0x37da8",
+      "offset": "0x27da8",
+      "size": 464,
+      "entsize": 16
+    },
+    {
+      "name": ".got",
+      "type": 1,
+      "flags": "0x3",
+      "addr": "0x37f78",
+      "offset": "0x27f78",
+      "size": 112,
+      "entsize": 8
+    },
+    {
+      "name": ".got.plt",
+      "type": 1,
+      "flags": "0x3",
+      "addr": "0x37fe8",
+      "offset": "0x27fe8",
+      "size": 168,
+      "entsize": 8
+    },
+    {
+      "name": ".data",
+      "type": 1,
+      "flags": "0x3",
+      "addr": "0x38090",
+      "offset": "0x28090",
+      "size": 48,
+      "entsize": 0
+    },
+    {
+      "name": ".bss",
+      "type": 8,
+      "flags": "0x3",
+      "addr": "0x380c0",
+      "offset": "0x280c0",
+      "size": 24,
+      "entsize": 0
+    },
+    {
+      "name": ".comment",
+      "type": 1,
+      "flags": "0x30",
+      "addr": "0x0",
+      "offset": "0x280c0",
+      "size": 47,
+      "entsize": 1
+    },
+    {
+      "name": ".shstrtab",
+      "type": 3,
+      "flags": "0x0",
+      "addr": "0x0",
+      "offset": "0x280ef",
+      "size": 198,
+      "entsize": 0
+    }
+  ],
+  "dynsym": {
+    "total": 56,
+    "named": 53,
+    "defined": 39,
+    "undefined": 14,
+    "defined_func": 26,
+    "defined_object": 6,
+    "defined_func_unique_addr": 26
+  },
+  "comment": "GCC: (Buildroot 2018.02-rc3-gc3fdf5ff66) 9.3.0"
+}

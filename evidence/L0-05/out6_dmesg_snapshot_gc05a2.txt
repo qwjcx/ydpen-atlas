@@ -1,0 +1,76 @@
+# source: fw_dump/meta/dmesg.txt (snapshot SNAP-2026-12-15)
+# filter: gc05a2|dw9714|csi2-dphy3|rkcif-mipi-lvds2|rkisp-vir1|mipi2-csi2
+# total snapshot dmesg lines: 3574; matched: 72 (verbatim excerpt)
+
+[    0.407442] rockchip-csi2-dphy csi2-dphy3: csi2 dphy3 probe successfully!
+[    0.475863] rkcif rkcif-mipi-lvds2: rkcif driver version: v00.02.00
+[    0.475926] rkcif rkcif-mipi-lvds2: attach to cif hw node
+[    0.475933] rkcif rkcif-mipi-lvds2: rkcif wait line 0
+[    0.476746] rkcif rkcif-mipi-lvds2: No memory-region-thunderboot specified
+[    0.477831] rockchip-mipi-csi2-hw ff3a0000.mipi2-csi2-hw: enter mipi csi2 hw probe!
+[    0.477895] rockchip-mipi-csi2-hw ff3a0000.mipi2-csi2-hw: probe success, v4l2_dev:mipi2-csi2-hw!
+[    0.478524] rockchip-mipi-csi2 mipi2-csi2: attach to csi2 hw node
+[    0.478544] rkcif rkcif-mipi-lvds2: Entity type for entity rockchip-mipi-csi2 was not initialized!
+[    0.478559] rockchip-mipi-csi2: probe success, v4l2_dev:rkcif-mipi-lvds2!
+[    0.480043] rkisp rkisp-vir1: rkisp driver version: v02.05.00
+[    0.480127] rkisp rkisp-vir1: No memory-region-thunderboot specified
+[    0.480188] rkisp rkisp-vir1: Entity type for entity rkisp-isp-subdev was not initialized!
+[    0.923707] dw9714 2-000c: probing...
+[    0.923743] dw9714 2-000c: could not get module rockchip,vcm-dlc-enable from dts!
+[    0.923751] dw9714 2-000c: could not get module rockchip,vcm-mclk from dts!
+[    0.923758] dw9714 2-000c: could not get module rockchip,vcm-t-src from dts!
+[    0.923766] dw9714 2-000c: could not get module rockchip,vcm-adcanced-mode from dts!
+[    0.923774] dw9714 2-000c: could not get module rockchip,vcm-sac-mode from dts!
+[    0.923779] gc05a2 2-0037: driver version: 00.01.01
+[    0.923788] dw9714 2-000c: could not get module rockchip,vcm-sac-time from dts!
+[    0.923796] dw9714 2-000c: could not get module rockchip,vcm-prescl from dts!
+[    0.923803] dw9714 2-000c: could not get module rockchip,vcm-nrc-en from dts!
+[    0.923811] dw9714 2-000c: could not get module rockchip,vcm-nrc-mode from dts!
+[    0.923818] dw9714 2-000c: could not get module rockchip,vcm-nrc-preset from dts!
+[    0.923820] gc05a2 2-0037: Failed to get reset-gpios
+[    0.923831] dw9714 2-000c: could not get module rockchip,vcm-nrc-infl from dts!
+[    0.923838] dw9714 2-000c: could not get module rockchip,vcm-nrc-time from dts!
+[    0.923858] dw9714 2-000c: Failed to get xsd-gpios
+[    0.924208] dw9714 2-000c: dw9714_set_power(1060) on(1)
+[    0.924437] gc05a2 2-0037: lane_num(2)  pixel_rate(180400000)
+[    0.924473] gc05a2 2-0037: could not get default pinstate
+[    0.924481] gc05a2 2-0037: could not get sleep pinstate
+[    0.941336] dw9714 2-000c: check dw9714 connection OK!
+[    0.941397] dw9714 2-000c: probing successful
+[    1.098410] gc05a2 2-0037: detected gc05a2 sensor
+[    1.111167] gc05a2 2-0037: vendor flag :40
+[    1.112047] gc05a2 2-0037: show opt flag info: 1, addr 0x2000
+[    1.112863] gc05a2 2-0037: show block id 0, addr 0x2048
+[    1.140158] gc05a2 2-0037: fasic info: supplier_id(0x1) lens(0x1) time(24_11_2) module id 0
+[    1.140944] gc05a2 2-0037: show block id 1, addr 0x2188
+[    1.173455] gc05a2 2-0037: awb version:0x109
+[    1.173475] gc05a2 2-0037: awb cur:(r 0x231, b 0x272, g 0x3fc)
+[    1.173482] gc05a2 2-0037: awb gol:(r 0x233, b 0x266, g 0x400),
+[    1.174290] gc05a2 2-0037: show block id 2, addr 0x2308
+[    1.600768] gc05a2 2-0037: lsc info:(version 0x10b, checksum 0xc6)
+[    1.601604] gc05a2 2-0037: show block id 3, addr 0x6c88
+[    1.622911] gc05a2 2-0037: af info:(version 0x109, checksum 0xa)
+[    1.622929] gc05a2 2-0037: rkotp read successful!
+[    1.623300] rockchip-csi2-dphy csi2-dphy3: dphy3 matches m01_b_gc05a2 2-0037:bus type 5
+[    1.624140] rkcif-mipi-lvds2: Async subdev notifier completed
+[    1.624486] rkisp-vir1: Async subdev notifier completed
+[    2.523148] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    2.523259] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    2.835889] dw9714 2-000c: dw9714_set_power(1060) on(1)
+[    3.201247] rkisp rkisp-vir1: first params buf queue
+[    3.214583] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[    3.214633] gc05a2 2-0037: gc05a2_enum_frame_interval:enum_frame_interval enter!
+[ 1387.194924] rkcif-mipi-lvds2: stream[0] start streaming
+[ 1387.194977] rkcif-mipi-lvds2: set csi idx 2 fail
+[ 1387.195396] rockchip-mipi-csi2 mipi2-csi2: stream on, src_sd: 0000000033d31b34, sd_name:rockchip-csi2-dphy3
+[ 1387.195405] rockchip-mipi-csi2 mipi2-csi2: stream ON
+[ 1387.195449] rockchip-csi2-dphy3: dphy3, data_rate_mbps 902
+[ 1387.195470] rockchip-csi2-dphy csi2-dphy3: csi2_dphy_s_stream stream on:1, dphy3
+[ 1387.195478] rockchip-csi2-dphy csi2-dphy3: csi2_dphy_s_stream stream on:1, dphy3
+[ 1391.088018] rkcif-mipi-lvds2: stream[0] start stopping, total mode 0x1, cur 0x1
+[ 1391.097451] rockchip-mipi-csi2 mipi2-csi2: stream off, src_sd: 0000000033d31b34, sd_name:rockchip-csi2-dphy3
+[ 1391.097477] rockchip-mipi-csi2 mipi2-csi2: stream OFF
+[ 1391.099562] rockchip-csi2-dphy csi2-dphy3: csi2_dphy_s_stream_stop stream stop, dphy3
+[ 1391.099573] rockchip-csi2-dphy csi2-dphy3: csi2_dphy_s_stream stream on:0, dphy3
+[ 1391.099608] rockchip-csi2-dphy csi2-dphy3: csi2_dphy_s_stream stream on:0, dphy3
+[ 1391.106605] rkcif-mipi-lvds2: stream[0] stopping finished, dma_en 0x0

@@ -1,0 +1,124 @@
+{
+ "amr": {
+  "size": 3907732,
+  "sha256": "c1b78bd77f9c0a41fce441520f24bbbfadcea095846438e4510bc8ae25d329f9",
+  "md5": "d73a4f42d27af75bc4090c3faba48df1",
+  "entries": 45,
+  "uncompressed_bytes": 4418342
+ },
+ "files": {
+  "count": 45,
+  "groups": {
+   "root": 13,
+   "images": 29,
+   "libs": 2,
+   "services": 1
+  },
+  "group_bytes": {
+   "root": 266166,
+   "images": 3727878,
+   "libs": 421696,
+   "services": 2602
+  }
+ },
+ "js": {
+  "js_bin": 12,
+  "atoms": 3499,
+  "wide_atoms": 45,
+  "js_bin_bytes": 246501
+ },
+ "depgraph": {
+  "nodes": 12,
+  "edges": 22,
+  "dangling": 18
+ },
+ "images": {
+  "png_total": 26,
+  "gif": 4,
+  "under_images_dir": 29
+ },
+ "manifest": {
+  "keys": [
+   "appName",
+   "version",
+   "appid",
+   "icon",
+   "quickjs",
+   "meta",
+   "props",
+   "cert"
+  ],
+  "appName": "查词问答",
+  "version": "2.8.10",
+  "appid": "8001684209830578",
+  "otaVersion": "4.8.6",
+  "quickjs": {
+   "version": "20200705",
+   "bigNum": false
+  },
+  "cert_entries": 43,
+  "cert_size_sum": 4396075
+ },
+ "elf": {
+  "libjsapi_universal_scan.so": {
+   "size": 165784,
+   "sha256": "0183430128962ce00c3ea0976d573b60c1f3fdf1d65b0d01046d7988fab8885b",
+   "md5": "afbdc458fe919b8ddf1331ee0418b308",
+   "soname": "libjsapi_universal_scan.so",
+   "needed": 67,
+   "summary": {
+    "dynsym": 501,
+    "exported": 378,
+    "exported_func": 292,
+    "imported": 122,
+    "js_classes": 1,
+    "js_methods": 15
+   }
+  },
+  "libbusiness_universal_scan.so": {
+   "size": 255912,
+   "sha256": "dd3ffd7656df3742837e795febd10ff83da3e0d57b7b2838f574d2d12b53fef7",
+   "md5": "ead95cb6515e82e04bacf9a8ea454584",
+   "soname": "libbusiness_universal_scan.so",
+   "needed": 66,
+   "summary": {
+    "dynsym": 737,
+    "exported": 550,
+    "exported_func": 405,
+    "imported": 186,
+    "js_classes": 0,
+    "js_methods": 0
+   }
+  },
+  "libjsapi_universal_scan_1244313591.so": {
+   "size": 307544,
+   "sha256": "ecf0eb62bd2e3967fb0f8a7bcbc036d259dca4ebedb7c430f195fb9beadcdcba",
+   "md5": "58856651081d52c80fa62ea6c6ed14f4",
+   "soname": "libjsapi_universal_scan_1244313591.so",
+   "needed": 67,
+   "summary": {
+    "dynsym": 501,
+    "exported": 378,
+    "exported_func": 292,
+    "imported": 122,
+    "js_classes": 1,
+    "js_methods": 15
+   }
+  },
+  "libbusiness_universal_scan_1244313591.so": {
+   "size": 347632,
+   "sha256": "dd2df7a907aa5d956f586db43aa4f78ef55706cd1611e1379019ab559db0ef7c",
+   "md5": "ac28f40d4ec8b6836dce51bac2be0ba0",
+   "soname": "libbusiness_universal_scan_1244313591.so",
+   "needed": 66,
+   "summary": {
+    "dynsym": 737,
+    "exported": 550,
+    "exported_func": 405,
+    "imported": 186,
+    "js_classes": 0,
+    "js_methods": 0
+   }
+  }
+ }
+}

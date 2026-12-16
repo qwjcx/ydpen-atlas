@@ -1,0 +1,13 @@
+L5-25 脱敏 / 敏感字面量扫描（派生计数；不输出疑似凭据原值）
+masked_atoms_total=1 masked_by_file={'index.js.bin': 1}
+credential_adjacent_field_names=['appId', 'dictpen_keyid', 'keyId', 'secretKey']
+atoms_with_http_ws_falcon_url=0 []
+atoms_long_hex(>=24)=0
+raw_ipv4_distinct=0 []
+raw_email_distinct=0 []
+raw_privkey_marker_files=0
+raw_hex24_distinct=305 (masked)
+domains_in_js_bins=['hardware-os-server.youdao.com']
+web_paths_in_js_bins=['/purchase/earphone/info']
+so_build_path_strings={'libbusiness_youdao_openear.so': 2, 'libjsapi_youdao_openear.so': 2}
+note=疑似 OpenAPI 凭据字段（keyId/secretKey/dictpen_keyid）与 1 条疑似字面量出现在 index.js.bin；该字面量已替换为 [REDACTED]，原值/前缀不进入公开证据与卡片。

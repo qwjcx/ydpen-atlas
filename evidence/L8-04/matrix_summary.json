@@ -1,0 +1,395 @@
+{
+ "schema": "L8-04 attack surface summary v1",
+ "snapshot": "SNAP-2026-12-15",
+ "sources": {
+  "rows": "evidence/L8-04/matrix_rows.json",
+  "listeners": "evidence/L2-04/02_sockets.txt (SNAP window)",
+  "jsapi_usage": "evidence/L5-00/jsapi_usage.json + apps.json",
+  "switches": "evidence/L7-03/switch_hits.json (meta)",
+  "amr": "evidence/L4-06/summary.json"
+ },
+ "counts": {
+  "rows_total": 32,
+  "by_layer": {
+   "物理/USB": 4,
+   "本地": 8,
+   "系统服务": 4,
+   "网络": 6,
+   "应用层": 6,
+   "更新": 4
+  },
+  "by_confidence": {
+   "确证": 3,
+   "确证+推断": 7,
+   "含未知": 22
+  },
+  "cia_rows": {
+   "c": 20,
+   "i": 28,
+   "a": 21
+  },
+  "distinct_cited_numbers_keys": 41
+ },
+ "listeners": {
+  "tcp_listen_total": 5,
+  "tcp_wildcard": 4,
+  "tcp_loopback_only": 1,
+  "udp_listen_total": 3,
+  "factory_tcp_listen": 2,
+  "project_injected_tcp_listen": 3,
+  "factory_udp_listen": 3
+ },
+ "numbers_crosscheck": {
+  "falcon_export_symbols": {
+   "value": 19828,
+   "source": "libfalcon.so .dynsym"
+  },
+  "falcon_jsapi": {
+   "value": 261,
+   "source": "libfalcon.so"
+  },
+  "jsapi_core_classes": {
+   "value": 16,
+   "source": "libjsapi_export_core.so"
+  },
+  "jsapi_core_methods": {
+   "value": 493,
+   "source": "libjsapi_export_core.so dynsym（去重方法名）"
+  },
+  "jsapi_secondary_classes": {
+   "value": 10,
+   "source": "libjsapi_export.so"
+  },
+  "jsapi_secondary_methods": {
+   "value": 122,
+   "source": "libjsapi_export.so"
+  },
+  "l1_04_mounts_entries": {
+   "value": 18,
+   "source": "evidence/L1-04/01_mounts_snapshot.txt"
+  },
+  "l1_05_adb_js_methods": {
+   "value": 2,
+   "source": "evidence/L1-05/06_adb_disasm.txt"
+  },
+  "l1_05_ramoops_total_bytes": {
+   "value": 917504,
+   "source": "evidence/L1-05/08_pstore.txt；fw_dump/meta/dmesg.txt 0.307–0.315"
+  },
+  "l2_04_guardian_run_instances": {
+   "value": 14,
+   "source": "evidence/L2-04/01_ps.txt"
+  },
+  "l2_04_guardian_supervised_targets": {
+   "value": 14,
+   "source": "evidence/L2-04/01_ps.txt"
+  },
+  "l2_06_capeff_full_tasks": {
+   "value": 168,
+   "source": "evidence/L2-06/out_summary.txt"
+  },
+  "l2_06_sock_mode_dbus_system": {
+   "value": "0777",
+   "source": "evidence/L2-06/out_live_runtime.txt"
+  },
+  "l2_06_sock_mode_miniapp_dbg": {
+   "value": "0755",
+   "source": "evidence/L2-06/out_live_runtime.txt"
+  },
+  "l2_06_sock_mode_ubus": {
+   "value": "0666",
+   "source": "evidence/L2-06/out_live_runtime.txt"
+  },
+  "l2_06_suid_files": {
+   "value": 9,
+   "source": "evidence/L2-06/out_live_runtime.txt；evidence/L2-06/out_image_inode_bytes.txt"
+  },
+  "l2_06_tasks_nonroot": {
+   "value": 4,
+   "source": "evidence/L2-06/out_summary.txt"
+  },
+  "l2_06_tasks_snapshot": {
+   "value": 172,
+   "source": "evidence/L2-06/out_summary.txt"
+  },
+  "l2_06_tasks_uid0": {
+   "value": 168,
+   "source": "evidence/L2-06/out_summary.txt"
+  },
+  "l2_07_debug_cfg_bytes": {
+   "value": 112,
+   "source": "evidence/L2-07/03_userdata_snapshot.txt；evidence/L2-07/01_rootfs_scripts.txt"
+  },
+  "l2_07_ota_shm_bytes": {
+   "value": 8192,
+   "source": "evidence/L2-07/03_userdata_snapshot.txt"
+  },
+  "l4_06_preset_amr_cert_entries": {
+   "value": 17170,
+   "source": "evidence/L4-06/summary.json (E-3a56201a94d9)"
+  },
+  "l4_06_preset_amr_cert_md5_ok": {
+   "value": 17170,
+   "source": "evidence/L4-06/summary.json (E-3a56201a94d9)"
+  },
+  "l4_06_preset_amr_total": {
+   "value": 39,
+   "source": "evidence/L4-06/summary.json (E-3a56201a94d9)、amr_scan.json (E-ccef52efc8c1)"
+  },
+  "l4_07_dev_shm_sem_files_live": {
+   "value": 14,
+   "source": "evidence/L4-07/01_live_probe.txt /dev/shm (E-36f0daffec30)"
+  },
+  "l4_07_sysv_sem_arrays_live": {
+   "value": 3,
+   "source": "evidence/L4-07/01_live_probe.txt /proc/sysvipc/sem (E-36f0daffec30)"
+  },
+  "l4_07_sysv_shm_bytes_live": {
+   "value": 10558184,
+   "source": "evidence/L4-07/01_live_probe.txt /proc/sysvipc/shm (E-36f0daffec30)"
+  },
+  "l4_07_sysv_shm_segments_live": {
+   "value": 7,
+   "source": "evidence/L4-07/01_live_probe.txt /proc/sysvipc/shm (E-36f0daffec30)"
+  },
+  "l4_07_ydubus_sender_topics": {
+   "value": 31,
+   "source": "evidence/L4-07/06_disasm_shims.txt (E-3f8fb78de1f5)"
+  },
+  "l5_00_apps_jsbin_total": {
+   "value": 2164,
+   "source": "evidence/L5-00/apps.json、framework_summary.json"
+  },
+  "l5_00_apps_require_edges_total": {
+   "value": 11573,
+   "source": "evidence/L5-00/depgraph_all.json"
+  },
+  "l6_07_total_bytes": {
+   "value": 1928240634,
+   "source": "evidence/L6-07/out/summary.json"
+  },
+  "l7_01_hosts_total": {
+   "value": 70,
+   "source": "evidence/L7-01/endpoints.tsv、hosts.tsv、curated_endpoints.tsv、summary.json、verify_report.json"
+  },
+  "l7_01_urls_total": {
+   "value": 117,
+   "source": "evidence/L7-01/endpoints.tsv、hosts.tsv、curated_endpoints.tsv、summary.json、verify_report.json"
+  },
+  "l7_03_corp_hosts_so": {
+   "value": 3,
+   "source": "evidence/L7-03/switch_hits.json"
+  },
+  "l7_03_http_test_corp_urls": {
+   "value": 11,
+   "source": "evidence/L7-03/switch_hits.json"
+  },
+  "l7_03_plain_http_urls": {
+   "value": 8,
+   "source": "evidence/L7-03/switch_hits.json"
+  },
+  "l7_03_settings_debug_use_flags": {
+   "value": 59,
+   "source": "evidence/L7-03/switch_matrix.tsv"
+  },
+  "ocr_dir_files_total": {
+   "value": 22,
+   "source": "evidence/L6-05/01_inventory.txt"
+  },
+  "quickjs_export_symbols_defined": {
+   "value": 401,
+   "source": "evidence/L3-02/verify_report.json"
+  },
+  "quickjs_undefined_imports": {
+   "value": 78,
+   "source": "evidence/L3-02/verify_report.json"
+  }
+ },
+ "numbers_keys_missing": [],
+ "jsapi_sensitive_usage": {
+  "execShell": {
+   "core_apps": 1
+  },
+  "setAdbEnable": {
+   "core_apps": 3
+  },
+  "getAdbEnable": {
+   "core_apps": 1
+  },
+  "getEnvValue": {
+   "core_apps": 1
+  },
+  "resetFactory": {
+   "core_apps": 2
+  },
+  "reboot": {
+   "core_apps": 1
+  },
+  "powerOff": {
+   "core_apps": 3
+  },
+  "feedWatchdog": {
+   "core_apps": 2
+  },
+  "md5sum": {
+   "core_apps": 2
+  },
+  "fileExists": {
+   "core_apps": 7
+  },
+  "httpBridge": {
+   "core_apps": 8
+  },
+  "startService": {
+   "secondary_apps": 2
+  },
+  "stopService": {
+   "secondary_apps": 1
+  },
+  "playMedia": {
+   "secondary_apps": 3
+  }
+ },
+ "jsapi_sensitive_apps": {
+  "8001649731775833": {
+   "appName": "网易云音乐",
+   "methods": [
+    "fileExists"
+   ]
+  },
+  "8001650599023931": {
+   "appName": "播放器",
+   "methods": [
+    "fileExists"
+   ]
+  },
+  "8001657101235091": {
+   "appName": "小语种翻译",
+   "methods": [
+    "resetFactory"
+   ]
+  },
+  "8001657592345846": {
+   "appName": "应用商店",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8001660789649766": {
+   "appName": "语文同步学",
+   "methods": [
+    "md5sum"
+   ]
+  },
+  "8001679380845889": {
+   "appName": "听写",
+   "methods": [
+    "md5sum",
+    "httpBridge"
+   ]
+  },
+  "8001699004677776": {
+   "appName": "AI拍照",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8001707294117702": {
+   "appName": "小P老师",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8001712908385557": {
+   "appName": "Hi Echo",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8001732611320145": {
+   "appName": "新课标学习",
+   "methods": [
+    "fileExists"
+   ]
+  },
+  "8001733817189797": {
+   "appName": "语文写作",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8001735023580768": {
+   "appName": "拍照朗读",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8001736586947101": {
+   "appName": "Youdao OpenEar",
+   "methods": [
+    "httpBridge"
+   ]
+  },
+  "8080212335092787": {
+   "appName": "英语同步学",
+   "methods": [
+    "fileExists"
+   ]
+  },
+  "8080222501178405": {
+   "appName": "下拉菜单",
+   "methods": [
+    "fileExists"
+   ]
+  },
+  "8080232418330628": {
+   "appName": "听力精选",
+   "methods": [
+    "fileExists"
+   ]
+  },
+  "8080272425914438": {
+   "appName": "设置",
+   "methods": [
+    "execShell",
+    "setAdbEnable",
+    "getAdbEnable",
+    "getEnvValue",
+    "resetFactory",
+    "powerOff"
+   ]
+  },
+  "8080282263329158": {
+   "appName": "个人中心",
+   "methods": [
+    "setAdbEnable",
+    "powerOff"
+   ]
+  },
+  "8080282888534774": {
+   "appName": "验证引导",
+   "methods": [
+    "setAdbEnable",
+    "reboot",
+    "powerOff",
+    "feedWatchdog",
+    "fileExists"
+   ]
+  }
+ },
+ "derived": {
+  "switch_meta": {
+   "elf_scanned": 1068,
+   "amr_scanned": 39,
+   "test_urls": 47,
+   "plain_http_urls": 8,
+   "corp_strings": 3
+  },
+  "l4_06": {
+   "amr_count": 39,
+   "zip_members_total": 17238,
+   "zip_abs_or_dotdot_any": false,
+   "zip_zip64_any": false
+  }
+ }
+}

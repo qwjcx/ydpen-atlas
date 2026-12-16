@@ -1,0 +1,1091 @@
+==== camera_module_init_jsapis @0x441f0 size=20
+441f0: adrp     x1, #0x43000                             
+441f4: add      x1, x1, #0xecc                           
+441f8: adrp     x0, #0x6f000                             
+441fc: add      x0, x0, #0x308                           STR@6f308 'camera'
+44200: b        #0x42230                                 
+==== screenCast_module_init_jsapis @0x49a04 size=20
+49a04: adrp     x1, #0x49000                             
+49a08: add      x1, x1, #0x848                           
+49a0c: adrp     x0, #0x70000                             
+49a10: add      x0, x0, #0x5a5                           STR@705a5 'screenCast'
+49a14: b        #0x42230                                 
+==== ota_module_init_jsapis @0x57748 size=48
+57748: stp      x29, x30, [sp, #-0x10]!                  
+5774c: mov      w0, #0x80                                
+57750: adrp     x1, #0x72000                             
+57754: add      x1, x1, #0x2d2                           STR@722d2 'ota_module_init_jsapis\n\n'
+57758: mov      x29, sp                                  
+5775c: bl       #0x42240                                 
+57760: ldp      x29, x30, [sp], #0x10                    
+57764: adrp     x1, #0x56000                             
+57768: add      x1, x1, #0xa88                           
+5776c: adrp     x0, #0x72000                             
+57770: add      x0, x0, #0x116                           STR@72116 'ota'
+57774: b        #0x42230                                 
+==== pin_module_init_jsapis @0x4ffec size=204
+4ffec: sub      sp, sp, #0x60                            
+4fff0: adrp     x0, #0x9b000                             
+4fff4: stp      x29, x30, [sp, #0x10]                    
+4fff8: add      x29, sp, #0x10                           
+4fffc: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+50000: stp      x19, x20, [sp, #0x20]                    
+50004: add      x20, sp, #0x30                           
+50008: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+5000c: str      x1, [sp, #0x58]                          
+50010: mov      x1, #0                                   
+50014: bl       #0x40b10                                 
+50018: str      xzr, [sp]                                
+5001c: mov      x8, x20                                  
+50020: mov      x7, #0x61                                
+50024: mov      x6, #0x16                                
+50028: adrp     x5, #0x71000                             
+5002c: add      x5, x5, #0x24e                           STR@7124e 'pin_module_init_jsapis'
+50030: mov      x4, #0x60                                
+50034: adrp     x3, #0x71000                             
+50038: add      x3, x3, #0x1ae                           STR@711ae '<build-path>'
+5003c: mov      w2, #0x80                                
+50040: adrp     x1, #0x71000                             
+50044: add      x1, x1, #0x20f                           STR@7120f 'JSPinnessProxy'
+50048: bl       #0x413b0                                 
+5004c: ldr      x0, [sp, #0x50]                          
+50050: adrp     x1, #0x71000                             
+50054: add      x1, x1, #0x265                           STR@71265 'pin_module_init_jsapis\n'
+50058: bl       #0x40c20                                 
+5005c: mov      x0, x20                                  
+50060: bl       #0x402e0                                 
+50064: adrp     x0, #0x9b000                             
+50068: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+5006c: ldr      x2, [sp, #0x58]                          
+50070: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+50074: subs     x2, x2, x1                               
+50078: mov      x1, #0                                   
+5007c: b.eq     #0x50084                                 
+50080: bl       #0x420b0                                 
+50084: ldp      x29, x30, [sp, #0x10]                    
+50088: adrp     x1, #0x4f000                             
+5008c: add      x1, x1, #0xd4c                           
+50090: adrp     x0, #0x71000                             
+50094: add      x0, x0, #0x19d                           STR@7119d 'pin'
+50098: ldp      x19, x20, [sp, #0x20]                    
+5009c: add      sp, sp, #0x60                            
+500a0: b        #0x42230                                 
+500a4: mov      x19, x0                                  
+500a8: mov      x0, x20                                  
+500ac: bl       #0x402e0                                 
+500b0: mov      x0, x19                                  
+500b4: bl       #0x40fd0                                 
+==== resource_module_init_jsapis @0x5c038 size=48
+5c038: stp      x29, x30, [sp, #-0x10]!                  
+5c03c: mov      w0, #0x80                                
+5c040: adrp     x1, #0x73000                             
+5c044: add      x1, x1, #7                               STR@73007 'resource_module_init_jsapis\n\n'
+5c048: mov      x29, sp                                  
+5c04c: bl       #0x42240                                 
+5c050: ldp      x29, x30, [sp], #0x10                    
+5c054: adrp     x1, #0x5b000                             
+5c058: add      x1, x1, #0xe30                           
+5c05c: adrp     x0, #0x72000                             
+5c060: add      x0, x0, #0xffe                           STR@72ffe 'resource'
+5c064: b        #0x42230                                 
+==== uploadapplog_module_init_jsapis @0x5137c size=48
+5137c: stp      x29, x30, [sp, #-0x10]!                  
+51380: mov      w0, #0x80                                
+51384: adrp     x1, #0x71000                             
+51388: add      x1, x1, #0x510                           STR@71510 'uploadapplog_module_init_jsapis\n\n'
+5138c: mov      x29, sp                                  
+51390: bl       #0x42240                                 
+51394: ldp      x29, x30, [sp], #0x10                    
+51398: adrp     x1, #0x51000                             
+5139c: add      x1, x1, #0x2e8                           
+513a0: adrp     x0, #0x71000                             
+513a4: add      x0, x0, #0x503                           STR@71503 'uploadapplog'
+513a8: b        #0x42230                                 
+==== cvplayer_module_init_jsapis @0x6af0c size=44
+6af0c: stp      x29, x30, [sp, #-0x10]!                  
+6af10: adrp     x0, #0x75000                             
+6af14: add      x0, x0, #0x1f7                           STR@751f7 'cvplayer_module_init_jsapis'
+6af18: mov      x29, sp                                  
+6af1c: bl       #0x41560                                 
+6af20: ldp      x29, x30, [sp], #0x10                    
+6af24: adrp     x1, #0x6a000                             
+6af28: add      x1, x1, #0x500                           
+6af2c: adrp     x0, #0x75000                             
+6af30: add      x0, x0, #0xa                             STR@7500a 'cvplayer'
+6af34: b        #0x42230                                 
+==== videoplayer_module_init_jsapis @0x6da30 size=48
+6da30: stp      x29, x30, [sp, #-0x10]!                  
+6da34: mov      w0, #8                                   
+6da38: adrp     x1, #0x75000                             
+6da3c: add      x1, x1, #0x722                           STR@75722 'videoplayer_module_init_jsapis:register videoplayer module \n\n'
+6da40: mov      x29, sp                                  
+6da44: bl       #0x42240                                 
+6da48: ldp      x29, x30, [sp], #0x10                    
+6da4c: adrp     x1, #0x6d000                             
+6da50: add      x1, x1, #0x680                           
+6da54: adrp     x0, #0x75000                             
+6da58: add      x0, x0, #0x6d9                           STR@756d9 'videoPlayer'
+6da5c: b        #0x42230                                 
+==== streamtts_module_init_jsapis @0x53480 size=48
+53480: stp      x29, x30, [sp, #-0x10]!                  
+53484: mov      w0, #8                                   
+53488: adrp     x1, #0x71000                             
+5348c: add      x1, x1, #0xa4a                           STR@71a4a 'streamtts_module_init_jsapis:register streamtts module \n\n'
+53490: mov      x29, sp                                  
+53494: bl       #0x42240                                 
+53498: ldp      x29, x30, [sp], #0x10                    
+5349c: adrp     x1, #0x53000                             
+534a0: add      x1, x1, #0x3ec                           
+534a4: adrp     x0, #0x71000                             
+534a8: add      x0, x0, #0xa40                           STR@71a40 'streamTTS'
+534ac: b        #0x42230                                 
+==== vhuman_module_init_jsapis @0x5fdbc size=20
+5fdbc: adrp     x1, #0x5f000                             
+5fdc0: add      x1, x1, #0xaa0                           
+5fdc4: adrp     x0, #0x74000                             
+5fdc8: add      x0, x0, #0x15a                           STR@7415a 'vhuman'
+5fdcc: b        #0x42230                                 
+==== vhumanonline_module_init_jsapis @0x6a450 size=20
+6a450: adrp     x1, #0x6a000                             
+6a454: add      x1, x1, #0x1a8                           
+6a458: adrp     x0, #0x74000                             
+6a45c: add      x0, x0, #0xf5f                           STR@74f5f 'vhumanonline'
+6a460: b        #0x42230                                 
+==== batteryInfo_module_init_jsapis @0x4d9c0 size=52
+4d9c0: stp      x29, x30, [sp, #-0x10]!                  
+4d9c4: adrp     x1, #0x70000                             
+4d9c8: add      x1, x1, #0xd61                           STR@70d61 'batteryInfo_module_init_jsapis\n\n'
+4d9cc: mov      w0, #0x80                                
+4d9d0: mov      x29, sp                                  
+4d9d4: bl       #0x42240                                 
+4d9d8: bl       #0x41850                                 
+4d9dc: ldp      x29, x30, [sp], #0x10                    
+4d9e0: adrp     x1, #0x4d000                             
+4d9e4: add      x1, x1, #0x8e8                           
+4d9e8: adrp     x0, #0x70000                             
+4d9ec: add      x0, x0, #0xd2c                           STR@70d2c 'batteryInfo'
+4d9f0: b        #0x42230                                 
+==== custom_init_jsapis @0x4928c size=380
+4928c: sub      sp, sp, #0x80                            
+49290: adrp     x0, #0x9b000                             
+49294: stp      x29, x30, [sp, #0x10]                    
+49298: add      x29, sp, #0x10                           
+4929c: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+492a0: stp      x19, x20, [sp, #0x20]                    
+492a4: add      x19, sp, #0x50                           
+492a8: str      x21, [sp, #0x30]                         
+492ac: adrp     x20, #0x70000                            
+492b0: add      x20, x20, #0x49a                         STR@7049a 'custom_init_jsapis'
+492b4: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+492b8: str      x1, [sp, #0x78]                          
+492bc: mov      x1, #0                                   
+492c0: bl       #0x40b10                                 
+492c4: str      xzr, [sp]                                
+492c8: mov      w2, #0x10                                
+492cc: mov      x8, x19                                  
+492d0: mov      x5, x20                                  
+492d4: mov      x7, #0x27                                
+492d8: mov      x6, #0x12                                
+492dc: mov      x4, #0x54                                
+492e0: adrp     x3, #0x70000                             
+492e4: add      x3, x3, #0x4ad                           STR@704ad '<build-path>'
+492e8: adrp     x1, #0x70000                             
+492ec: add      x1, x1, #0x502                           STR@70502 'jsapi'
+492f0: bl       #0x413b0                                 
+492f4: ldr      x0, [sp, #0x70]                          
+492f8: mov      x1, x20                                  
+492fc: mov      x2, #0x12                                
+49300: bl       #0x41c50                                 
+49304: mov      x0, x19                                  
+49308: bl       #0x402e0                                 
+4930c: bl       #0x41a60                                 
+49310: bl       #0x40fe0                                 
+49314: bl       #0x3f9e0                                 
+49318: bl       #0x40da0                                 
+4931c: bl       #0x417b0                                 
+49320: bl       #0x40910                                 
+49324: bl       #0x409d0                                 
+49328: bl       #0x411f0                                 
+4932c: bl       #0x40110                                 
+49330: bl       #0x3fe40                                 
+49334: bl       #0x41260                                 
+49338: bl       #0x423a0                                 
+4933c: bl       #0x40000                                 
+49340: bl       #0x41f50                                 
+49344: ldp      x21, x0, [x0]                            
+49348: stp      x21, x0, [sp, #0x40]                     
+4934c: cbz      x0, #0x49354                             
+49350: bl       #0x40760                                 
+49354: adrp     x1, #0x70000                             
+49358: add      x1, x1, #0x50d                           STR@7050d 'SecondaryStartupReady'
+4935c: add      x20, sp, #0x48                           
+49360: mov      x0, x21                                  
+49364: bl       #0x42260                                 
+49368: mov      x0, x20                                  
+4936c: bl       #0x40280                                 
+49370: mov      w0, #1                                   
+49374: bl       #0x40880                                 
+49378: add      x2, sp, #0x40                            
+4937c: adrp     x1, #0x70000                             
+49380: add      x1, x1, #0x508                           STR@70508 '/tmp/SecondaryStartupReady'
+49384: mov      x0, x19                                  
+49388: bl       #0x40c70                                 
+4938c: mov      x0, x19                                  
+49390: bl       #0x413c0                                 
+49394: mov      x0, x19                                  
+49398: bl       #0x415e0                                 
+4939c: adrp     x0, #0x9b000                             
+493a0: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+493a4: ldr      x2, [sp, #0x78]                          
+493a8: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+493ac: subs     x2, x2, x1                               
+493b0: mov      x1, #0                                   
+493b4: b.eq     #0x493f4                                 
+493b8: bl       #0x420b0                                 
+493bc: mov      x20, x0                                  
+493c0: mov      x0, x19                                  
+493c4: bl       #0x402e0                                 
+493c8: mov      x0, x20                                  
+493cc: b        #0x493e0                                 
+493d0: mov      x19, x0                                  
+493d4: mov      x0, x20                                  
+493d8: bl       #0x40280                                 
+493dc: mov      x0, x19                                  
+493e0: bl       #0x40fd0                                 
+493e4: mov      x20, x0                                  
+493e8: mov      x0, x19                                  
+493ec: bl       #0x415e0                                 
+493f0: b        #0x493c8                                 
+493f4: ldp      x29, x30, [sp, #0x10]                    
+493f8: ldp      x19, x20, [sp, #0x20]                    
+493fc: ldr      x21, [sp, #0x30]                         
+49400: add      sp, sp, #0x80                            
+49404: ret                                               
+==== @0x43ecc:0x110 @0x43ecc size=272
+43ecc: stp      x29, x30, [sp, #-0x20]!                  
+43ed0: mov      x29, sp                                  
+43ed4: stp      x19, x20, [sp, #0x10]                    
+43ed8: mov      x19, x1                                  
+43edc: mov      x20, x0                                  
+43ee0: adrp     x1, #0x6f000                             
+43ee4: add      x1, x1, #0x308                           STR@6f308 'camera'
+43ee8: mov      x0, x19                                  
+43eec: bl       #0x417c0                                 
+43ef0: cbnz     w0, #0x43f34                             
+43ef4: mov      x1, x19                                  
+43ef8: mov      x0, x20                                  
+43efc: adrp     x2, #0x44000                             
+43f00: add      x2, x2, #0x434                           
+43f04: bl       #0x3f9f0                                 
+43f08: mov      x19, x0                                  
+43f0c: cbz      x0, #0x43f24                             
+43f10: mov      x1, x0                                   
+43f14: adrp     x2, #0x6f000                             
+43f18: add      x2, x2, #0x30f                           STR@6f30f 'default'
+43f1c: mov      x0, x20                                  
+43f20: bl       #0x41110                                 
+43f24: mov      x0, x19                                  
+43f28: ldp      x19, x20, [sp, #0x10]                    
+43f2c: ldp      x29, x30, [sp], #0x20                    
+43f30: ret                                               
+43f34: mov      x19, #0                                  
+43f38: b        #0x43f24                                 
+43f3c: stp      x29, x30, [sp, #-0x30]!                  
+43f40: mov      x29, sp                                  
+43f44: stp      x19, x20, [sp, #0x10]                    
+43f48: mov      x20, x0                                  
+43f4c: mov      x19, x2                                  
+43f50: str      x21, [sp, #0x20]                         
+43f54: mov      x21, x1                                  
+43f58: cmp      x20, x21                                 
+43f5c: b.ne     #0x43f74                                 
+43f60: mov      x0, x19                                  
+43f64: ldp      x19, x20, [sp, #0x10]                    
+43f68: ldr      x21, [sp, #0x20]                         
+43f6c: ldp      x29, x30, [sp], #0x30                    
+43f70: ret                                               
+43f74: mov      x1, x20                                  
+43f78: mov      x0, x19                                  
+43f7c: bl       #0x41a20                                 
+43f80: add      x1, x20, #0x20                           
+43f84: add      x0, x19, #0x20                           
+43f88: bl       #0x41a20                                 
+43f8c: add      x1, x20, #0x40                           
+43f90: add      x0, x19, #0x40                           
+43f94: bl       #0x41a20                                 
+43f98: add      x1, x20, #0x60                           
+43f9c: add      x0, x19, #0x60                           
+43fa0: bl       #0x41a20                                 
+43fa4: add      x1, x20, #0x80                           
+43fa8: add      x0, x19, #0x80                           
+43fac: add      x20, x20, #0xa0                          
+43fb0: add      x19, x19, #0xa0                          
+43fb4: bl       #0x41a20                                 
+43fb8: b        #0x43f58                                 
+43fbc: cbz      w2, #0x43fd0                             
+43fc0: cmp      w2, #1                                   
+43fc4: b.eq     #0x43fd8                                 
+43fc8: mov      w0, #0                                   
+43fcc: ret                                               
+43fd0: adrp     x1, #0x98000                             
+43fd4: add      x1, x1, #0x18                            RELOC _ZTVN10__cxxabiv117__class_type_infoE
+43fd8: str      x1, [x0]                                 
+==== @0x49848:0x110 @0x49848 size=272
+49848: stp      x29, x30, [sp, #-0x20]!                  
+4984c: mov      x29, sp                                  
+49850: stp      x19, x20, [sp, #0x10]                    
+49854: mov      x19, x1                                  
+49858: mov      x20, x0                                  
+4985c: adrp     x1, #0x70000                             
+49860: add      x1, x1, #0x5a5                           STR@705a5 'screenCast'
+49864: mov      x0, x19                                  
+49868: bl       #0x417c0                                 
+4986c: cbnz     w0, #0x498b0                             
+49870: mov      x1, x19                                  
+49874: mov      x0, x20                                  
+49878: adrp     x2, #0x49000                             
+4987c: add      x2, x2, #0xe50                           
+49880: bl       #0x3f9f0                                 
+49884: mov      x19, x0                                  
+49888: cbz      x0, #0x498a0                             
+4988c: mov      x1, x0                                   
+49890: adrp     x2, #0x6f000                             
+49894: add      x2, x2, #0x30f                           STR@6f30f 'default'
+49898: mov      x0, x20                                  
+4989c: bl       #0x41110                                 
+498a0: mov      x0, x19                                  
+498a4: ldp      x19, x20, [sp, #0x10]                    
+498a8: ldp      x29, x30, [sp], #0x20                    
+498ac: ret                                               
+498b0: mov      x19, #0                                  
+498b4: b        #0x498a0                                 
+498b8: cbz      w2, #0x498cc                             
+498bc: cmp      w2, #1                                   
+498c0: b.eq     #0x498d4                                 
+498c4: mov      w0, #0                                   
+498c8: ret                                               
+498cc: adrp     x1, #0x98000                             
+498d0: add      x1, x1, #0x1a0                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+498d4: str      x1, [x0]                                 
+498d8: b        #0x498c4                                 
+498dc: stp      x29, x30, [sp, #-0x60]!                  
+498e0: mov      x29, sp                                  
+498e4: stp      x19, x20, [sp, #0x10]                    
+498e8: mov      x19, x0                                  
+498ec: adrp     x0, #0x9b000                             
+498f0: ldr      x3, [x1, #0x10]                          GOT-> _ZTVN10__cxxabiv117__class_type_infoE
+498f4: str      x21, [sp, #0x20]                         
+498f8: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+498fc: add      x21, sp, #0x38                           
+49900: ldr      x2, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+49904: str      x2, [sp, #0x58]                          
+49908: mov      x2, #0                                   
+4990c: stp      xzr, xzr, [sp, #0x38]                    
+49910: stp      xzr, xzr, [sp, #0x48]                    
+49914: cbz      x3, #0x49938                             
+49918: mov      x20, x1                                  
+4991c: mov      x0, x21                                  
+49920: mov      w2, #2                                   
+49924: blr      x3                                       
+49928: ldr      x0, [x20, #0x18]                         
+4992c: str      x0, [sp, #0x50]                          
+49930: ldr      x0, [x20, #0x10]                         
+49934: str      x0, [sp, #0x48]                          
+49938: ldp      x0, x1, [sp, #0x38]                      
+4993c: ldp      x2, x3, [x19]                            
+49940: stp      x0, x1, [x19]                            
+49944: ldr      x1, [x19, #0x10]                         
+49948: stp      x2, x3, [sp, #0x38]                      
+4994c: ldr      x0, [sp, #0x48]                          
+49950: str      x1, [sp, #0x48]                          
+49954: ldr      x1, [x19, #0x18]                         
+==== @0x56a88:0x110 @0x56a88 size=272
+56a88: stp      x29, x30, [sp, #-0x20]!                  
+56a8c: mov      x29, sp                                  
+56a90: stp      x19, x20, [sp, #0x10]                    
+56a94: mov      x19, x1                                  
+56a98: mov      x20, x0                                  
+56a9c: adrp     x1, #0x72000                             
+56aa0: add      x1, x1, #0x116                           STR@72116 'ota'
+56aa4: mov      x0, x19                                  
+56aa8: bl       #0x417c0                                 
+56aac: cbnz     w0, #0x56af0                             
+56ab0: mov      x1, x19                                  
+56ab4: mov      x0, x20                                  
+56ab8: adrp     x2, #0x57000                             
+56abc: add      x2, x2, #0x8c0                           
+56ac0: bl       #0x3f9f0                                 
+56ac4: mov      x19, x0                                  
+56ac8: cbz      x0, #0x56ae0                             
+56acc: mov      x1, x0                                   
+56ad0: adrp     x2, #0x6f000                             
+56ad4: add      x2, x2, #0x30f                           STR@6f30f 'default'
+56ad8: mov      x0, x20                                  
+56adc: bl       #0x41110                                 
+56ae0: mov      x0, x19                                  
+56ae4: ldp      x19, x20, [sp, #0x10]                    
+56ae8: ldp      x29, x30, [sp], #0x20                    
+56aec: ret                                               
+56af0: mov      x19, #0                                  
+56af4: b        #0x56ae0                                 
+56af8: cbz      w2, #0x56b0c                             
+56afc: cmp      w2, #1                                   
+56b00: b.eq     #0x56b14                                 
+56b04: mov      w0, #0                                   
+56b08: ret                                               
+56b0c: adrp     x1, #0x98000                             
+56b10: add      x1, x1, #0x7b8                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+56b14: str      x1, [x0]                                 
+56b18: b        #0x56b04                                 
+56b1c: stp      x29, x30, [sp, #-0x40]!                  
+56b20: mov      x29, sp                                  
+56b24: stp      x19, x20, [sp, #0x10]                    
+56b28: mov      x19, x0                                  
+56b2c: adrp     x0, #0x9b000                             
+56b30: str      x21, [sp, #0x20]                         
+56b34: mov      x20, x1                                  
+56b38: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+56b3c: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+56b40: str      x1, [sp, #0x38]                          
+56b44: mov      x1, #0                                   
+56b48: add      x0, x19, #0x10                           
+56b4c: str      x0, [x19]                                
+56b50: cbz      x20, #0x56bc8                            
+56b54: mov      x0, x20                                  
+56b58: bl       #0x41cb0                                 
+56b5c: str      x0, [sp, #0x30]                          
+56b60: add      x21, x20, x0                             
+56b64: cmp      x0, #0xf                                 
+56b68: b.ls     #0x56b88                                 
+56b6c: add      x1, sp, #0x30                            
+56b70: mov      x0, x19                                  
+56b74: mov      x2, #0                                   
+56b78: bl       #0x41150                                 
+56b7c: str      x0, [x19]                                
+56b80: ldr      x0, [sp, #0x30]                          
+56b84: str      x0, [x19, #0x10]                         
+56b88: ldr      x0, [x19]                                
+56b8c: mov      x2, x21                                  
+56b90: mov      x1, x20                                  
+56b94: bl       #0x3fa90                                 
+==== @0x4fd4c:0x110 @0x4fd4c size=272
+4fd4c: stp      x29, x30, [sp, #-0x20]!                  
+4fd50: mov      x29, sp                                  
+4fd54: stp      x19, x20, [sp, #0x10]                    
+4fd58: mov      x19, x1                                  
+4fd5c: mov      x20, x0                                  
+4fd60: adrp     x1, #0x71000                             
+4fd64: add      x1, x1, #0x19d                           STR@7119d 'pin'
+4fd68: mov      x0, x19                                  
+4fd6c: bl       #0x417c0                                 
+4fd70: cbnz     w0, #0x4fdb4                             
+4fd74: mov      x1, x19                                  
+4fd78: mov      x0, x20                                  
+4fd7c: adrp     x2, #0x50000                             
+4fd80: add      x2, x2, #0x104                           
+4fd84: bl       #0x3f9f0                                 
+4fd88: mov      x19, x0                                  
+4fd8c: cbz      x0, #0x4fda4                             
+4fd90: mov      x1, x0                                   
+4fd94: adrp     x2, #0x6f000                             
+4fd98: add      x2, x2, #0x30f                           STR@6f30f 'default'
+4fd9c: mov      x0, x20                                  
+4fda0: bl       #0x41110                                 
+4fda4: mov      x0, x19                                  
+4fda8: ldp      x19, x20, [sp, #0x10]                    
+4fdac: ldp      x29, x30, [sp], #0x20                    
+4fdb0: ret                                               
+4fdb4: mov      x19, #0                                  
+4fdb8: b        #0x4fda4                                 
+4fdbc: cbz      w2, #0x4fdd0                             
+4fdc0: cmp      w2, #1                                   
+4fdc4: b.eq     #0x4fdd8                                 
+4fdc8: mov      w0, #0                                   
+4fdcc: ret                                               
+4fdd0: adrp     x1, #0x98000                             
+4fdd4: add      x1, x1, #0x390                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+4fdd8: str      x1, [x0]                                 
+4fddc: b        #0x4fdc8                                 
+4fde0: stp      x29, x30, [sp, #-0x40]!                  
+4fde4: mov      x29, sp                                  
+4fde8: stp      x19, x20, [sp, #0x10]                    
+4fdec: mov      x19, x0                                  
+4fdf0: adrp     x0, #0x9b000                             
+4fdf4: str      x21, [sp, #0x20]                         
+4fdf8: mov      x20, x1                                  
+4fdfc: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+4fe00: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+4fe04: str      x1, [sp, #0x38]                          
+4fe08: mov      x1, #0                                   
+4fe0c: add      x0, x19, #0x10                           
+4fe10: str      x0, [x19]                                
+4fe14: cbz      x20, #0x4fe8c                            
+4fe18: mov      x0, x20                                  
+4fe1c: bl       #0x41cb0                                 
+4fe20: str      x0, [sp, #0x30]                          
+4fe24: add      x21, x20, x0                             
+4fe28: cmp      x0, #0xf                                 
+4fe2c: b.ls     #0x4fe4c                                 
+4fe30: add      x1, sp, #0x30                            
+4fe34: mov      x0, x19                                  
+4fe38: mov      x2, #0                                   
+4fe3c: bl       #0x41150                                 
+4fe40: str      x0, [x19]                                
+4fe44: ldr      x0, [sp, #0x30]                          
+4fe48: str      x0, [x19, #0x10]                         
+4fe4c: ldr      x0, [x19]                                
+4fe50: mov      x2, x21                                  
+4fe54: mov      x1, x20                                  
+4fe58: bl       #0x3fa90                                 
+==== @0x5be30:0x110 @0x5be30 size=272
+5be30: stp      x29, x30, [sp, #-0x20]!                  
+5be34: mov      x29, sp                                  
+5be38: stp      x19, x20, [sp, #0x10]                    
+5be3c: mov      x19, x1                                  
+5be40: mov      x20, x0                                  
+5be44: adrp     x1, #0x72000                             
+5be48: add      x1, x1, #0xffe                           STR@72ffe 'resource'
+5be4c: mov      x0, x19                                  
+5be50: bl       #0x417c0                                 
+5be54: cbnz     w0, #0x5be98                             
+5be58: mov      x1, x19                                  
+5be5c: mov      x0, x20                                  
+5be60: adrp     x2, #0x5c000                             
+5be64: add      x2, x2, #0xc4                            
+5be68: bl       #0x3f9f0                                 
+5be6c: mov      x19, x0                                  
+5be70: cbz      x0, #0x5be88                             
+5be74: mov      x1, x0                                   
+5be78: adrp     x2, #0x6f000                             
+5be7c: add      x2, x2, #0x30f                           STR@6f30f 'default'
+5be80: mov      x0, x20                                  
+5be84: bl       #0x41110                                 
+5be88: mov      x0, x19                                  
+5be8c: ldp      x19, x20, [sp, #0x10]                    
+5be90: ldp      x29, x30, [sp], #0x20                    
+5be94: ret                                               
+5be98: mov      x19, #0                                  
+5be9c: b        #0x5be88                                 
+5bea0: mov      x3, x1                                   
+5bea4: ldr      x2, [x1, #8]                             
+5bea8: ldr      x1, [x0, #8]                             
+5beac: cmp      x2, x1                                   
+5beb0: b.ne     #0x5bedc                                 
+5beb4: cbz      x2, #0x5bee4                             
+5beb8: stp      x29, x30, [sp, #-0x10]!                  
+5bebc: mov      x29, sp                                  
+5bec0: ldr      x1, [x0]                                 
+5bec4: ldr      x0, [x3]                                 
+5bec8: bl       #0x421a0                                 
+5becc: cmp      w0, #0                                   
+5bed0: cset     w0, eq                                   
+5bed4: ldp      x29, x30, [sp], #0x10                    
+5bed8: ret                                               
+5bedc: mov      w0, #0                                   
+5bee0: ret                                               
+5bee4: mov      w0, #1                                   
+5bee8: ret                                               
+5beec: cbz      w2, #0x5bf00                             
+5bef0: cmp      w2, #1                                   
+5bef4: b.eq     #0x5bf08                                 
+5bef8: mov      w0, #0                                   
+5befc: ret                                               
+5bf00: adrp     x1, #0x98000                             
+5bf04: add      x1, x1, #0x970                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+5bf08: str      x1, [x0]                                 
+5bf0c: b        #0x5bef8                                 
+5bf10: stp      x29, x30, [sp, #-0x60]!                  
+5bf14: mov      x29, sp                                  
+5bf18: stp      x19, x20, [sp, #0x10]                    
+5bf1c: mov      x19, x0                                  
+5bf20: adrp     x0, #0x9b000                             
+5bf24: ldr      x3, [x1, #0x10]                          GOT-> _ZTVN10__cxxabiv117__class_type_infoE
+5bf28: str      x21, [sp, #0x20]                         
+5bf2c: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+5bf30: add      x21, sp, #0x38                           
+5bf34: ldr      x2, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+5bf38: str      x2, [sp, #0x58]                          
+5bf3c: mov      x2, #0                                   
+==== @0x512e8:0x110 @0x512e8 size=272
+512e8: stp      x29, x30, [sp, #-0x20]!                  
+512ec: mov      x29, sp                                  
+512f0: stp      x19, x20, [sp, #0x10]                    
+512f4: mov      x19, x1                                  
+512f8: mov      x20, x0                                  
+512fc: adrp     x1, #0x71000                             
+51300: add      x1, x1, #0x503                           STR@71503 'uploadapplog'
+51304: mov      x0, x19                                  
+51308: bl       #0x417c0                                 
+5130c: cbnz     w0, #0x51350                             
+51310: mov      x1, x19                                  
+51314: mov      x0, x20                                  
+51318: adrp     x2, #0x51000                             
+5131c: add      x2, x2, #0x60c                           
+51320: bl       #0x3f9f0                                 
+51324: mov      x19, x0                                  
+51328: cbz      x0, #0x51340                             
+5132c: mov      x1, x0                                   
+51330: adrp     x2, #0x6f000                             
+51334: add      x2, x2, #0x30f                           STR@6f30f 'default'
+51338: mov      x0, x20                                  
+5133c: bl       #0x41110                                 
+51340: mov      x0, x19                                  
+51344: ldp      x19, x20, [sp, #0x10]                    
+51348: ldp      x29, x30, [sp], #0x20                    
+5134c: ret                                               
+51350: mov      x19, #0                                  
+51354: b        #0x51340                                 
+51358: cbz      w2, #0x5136c                             
+5135c: cmp      w2, #1                                   
+51360: b.eq     #0x51374                                 
+51364: mov      w0, #0                                   
+51368: ret                                               
+5136c: adrp     x1, #0x98000                             
+51370: add      x1, x1, #0x4a8                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+51374: str      x1, [x0]                                 
+51378: b        #0x51364                                 
+5137c: stp      x29, x30, [sp, #-0x10]!                  
+51380: mov      w0, #0x80                                
+51384: adrp     x1, #0x71000                             
+51388: add      x1, x1, #0x510                           STR@71510 'uploadapplog_module_init_jsapis\n\n'
+5138c: mov      x29, sp                                  
+51390: bl       #0x42240                                 
+51394: ldp      x29, x30, [sp], #0x10                    
+51398: adrp     x1, #0x51000                             
+5139c: add      x1, x1, #0x2e8                           
+513a0: adrp     x0, #0x71000                             
+513a4: add      x0, x0, #0x503                           STR@71503 'uploadapplog'
+513a8: b        #0x42230                                 
+513ac: stp      x29, x30, [sp, #-0xa0]!                  
+513b0: adrp     x0, #0x9b000                             
+513b4: mov      x29, sp                                  
+513b8: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+513bc: stp      x19, x20, [sp, #0x10]                    
+513c0: str      x21, [sp, #0x20]                         
+513c4: ldr      x2, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+513c8: str      x2, [sp, #0x98]                          
+513cc: mov      x2, #0                                   
+513d0: ldr      w0, [x1, #8]                             
+513d4: ldr      x2, [x1]                                 
+513d8: cmp      w0, #0                                   
+513dc: b.gt     #0x51430                                 
+513e0: mov      x1, #0                                   
+513e4: mov      x0, #3                                   
+513e8: stp      x2, x1, [sp, #0x40]                      
+513ec: cmn      w0, #7                                   
+513f0: add      x20, sp, #0x40                           
+513f4: str      x0, [sp, #0x50]                          
+==== @0x6a500:0x110 @0x6a500 size=272
+6a500: stp      x29, x30, [sp, #-0x20]!                  
+6a504: mov      x29, sp                                  
+6a508: stp      x19, x20, [sp, #0x10]                    
+6a50c: mov      x19, x1                                  
+6a510: mov      x20, x0                                  
+6a514: adrp     x1, #0x75000                             
+6a518: add      x1, x1, #0xa                             STR@7500a 'cvplayer'
+6a51c: mov      x0, x19                                  
+6a520: bl       #0x417c0                                 
+6a524: cbnz     w0, #0x6a568                             
+6a528: mov      x1, x19                                  
+6a52c: mov      x0, x20                                  
+6a530: adrp     x2, #0x6a000                             
+6a534: add      x2, x2, #0xf38                           
+6a538: bl       #0x3f9f0                                 
+6a53c: mov      x19, x0                                  
+6a540: cbz      x0, #0x6a558                             
+6a544: mov      x1, x0                                   
+6a548: adrp     x2, #0x6f000                             
+6a54c: add      x2, x2, #0x30f                           STR@6f30f 'default'
+6a550: mov      x0, x20                                  
+6a554: bl       #0x41110                                 
+6a558: mov      x0, x19                                  
+6a55c: ldp      x19, x20, [sp, #0x10]                    
+6a560: ldp      x29, x30, [sp], #0x20                    
+6a564: ret                                               
+6a568: mov      x19, #0                                  
+6a56c: b        #0x6a558                                 
+6a570: cbz      w2, #0x6a584                             
+6a574: cmp      w2, #1                                   
+6a578: b.eq     #0x6a58c                                 
+6a57c: mov      w0, #0                                   
+6a580: ret                                               
+6a584: adrp     x1, #0x99000                             
+6a588: add      x1, x1, #0x260                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+6a58c: str      x1, [x0]                                 
+6a590: b        #0x6a57c                                 
+6a594: cmp      w0, #0                                   
+6a598: ccmp     w0, #7, #4, ne                           
+6a59c: cset     w0, eq                                   
+6a5a0: ret                                               
+6a5a4: stp      x29, x30, [sp, #-0x60]!                  
+6a5a8: mov      x29, sp                                  
+6a5ac: stp      x19, x20, [sp, #0x10]                    
+6a5b0: mov      x19, x0                                  
+6a5b4: adrp     x0, #0x9b000                             
+6a5b8: ldr      x3, [x1, #0x10]                          GOT-> _ZTVN10__cxxabiv117__class_type_infoE
+6a5bc: str      x21, [sp, #0x20]                         
+6a5c0: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+6a5c4: add      x21, sp, #0x38                           
+6a5c8: ldr      x2, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+6a5cc: str      x2, [sp, #0x58]                          
+6a5d0: mov      x2, #0                                   
+6a5d4: stp      xzr, xzr, [sp, #0x38]                    
+6a5d8: stp      xzr, xzr, [sp, #0x48]                    
+6a5dc: cbz      x3, #0x6a600                             
+6a5e0: mov      x20, x1                                  
+6a5e4: mov      x0, x21                                  
+6a5e8: mov      w2, #2                                   
+6a5ec: blr      x3                                       
+6a5f0: ldr      x0, [x20, #0x18]                         
+6a5f4: str      x0, [sp, #0x50]                          
+6a5f8: ldr      x0, [x20, #0x10]                         
+6a5fc: str      x0, [sp, #0x48]                          
+6a600: ldp      x0, x1, [sp, #0x38]                      
+6a604: ldp      x2, x3, [x19]                            
+6a608: stp      x0, x1, [x19]                            
+6a60c: ldr      x1, [x19, #0x10]                         
+==== @0x6d680:0x110 @0x6d680 size=272
+6d680: stp      x29, x30, [sp, #-0x20]!                  
+6d684: mov      x29, sp                                  
+6d688: stp      x19, x20, [sp, #0x10]                    
+6d68c: mov      x19, x1                                  
+6d690: mov      x20, x0                                  
+6d694: adrp     x1, #0x75000                             
+6d698: add      x1, x1, #0x6d9                           STR@756d9 'videoPlayer'
+6d69c: mov      x0, x19                                  
+6d6a0: bl       #0x417c0                                 
+6d6a4: cbnz     w0, #0x6d6e8                             
+6d6a8: mov      x1, x19                                  
+6d6ac: mov      x0, x20                                  
+6d6b0: adrp     x2, #0x6d000                             
+6d6b4: add      x2, x2, #0xa60                           
+6d6b8: bl       #0x3f9f0                                 
+6d6bc: mov      x19, x0                                  
+6d6c0: cbz      x0, #0x6d6d8                             
+6d6c4: mov      x1, x0                                   
+6d6c8: adrp     x2, #0x6f000                             
+6d6cc: add      x2, x2, #0x30f                           STR@6f30f 'default'
+6d6d0: mov      x0, x20                                  
+6d6d4: bl       #0x41110                                 
+6d6d8: mov      x0, x19                                  
+6d6dc: ldp      x19, x20, [sp, #0x10]                    
+6d6e0: ldp      x29, x30, [sp], #0x20                    
+6d6e4: ret                                               
+6d6e8: mov      x19, #0                                  
+6d6ec: b        #0x6d6d8                                 
+6d6f0: cbz      w2, #0x6d704                             
+6d6f4: cmp      w2, #1                                   
+6d6f8: b.eq     #0x6d70c                                 
+6d6fc: mov      w0, #0                                   
+6d700: ret                                               
+6d704: adrp     x1, #0x99000                             
+6d708: add      x1, x1, #0x358                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+6d70c: str      x1, [x0]                                 
+6d710: b        #0x6d6fc                                 
+6d714: stp      x29, x30, [sp, #-0x30]!                  
+6d718: mov      x29, sp                                  
+6d71c: stp      x19, x20, [sp, #0x10]                    
+6d720: adrp     x19, #0x9b000                            
+6d724: ldr      x0, [x19, #0xaa8]                        GOT-> _videoplayer_mutex
+6d728: ldr      x0, [x0]                                 
+6d72c: str      x21, [sp, #0x20]                         
+6d730: bl       #0x406f0                                 
+6d734: adrp     x1, #0x75000                             
+6d738: add      x1, x1, #0x6e5                           STR@756e5 'JSVideoPlayerProxy OnGCCollect() \n\n'
+6d73c: mov      w0, #0x80                                
+6d740: bl       #0x42240                                 
+6d744: adrp     x20, #0x9c000                            
+6d748: add      x1, x20, #0xd70                          
+6d74c: ldr      w0, [x1, #8]                             
+6d750: cmp      w0, #0                                   
+6d754: b.le     #0x6d784                                 
+6d758: sub      w0, w0, #1                               
+6d75c: str      w0, [x1, #8]                             
+6d760: cbnz     w0, #0x6d784                             
+6d764: ldr      x21, [x20, #0xd70]                       
+6d768: cbz      x21, #0x6d780                            
+6d76c: mov      x0, x21                                  
+6d770: bl       #0x401a0                                 
+6d774: mov      x0, x21                                  
+6d778: mov      x1, #0x18                                
+6d77c: bl       #0x3fc20                                 
+6d780: str      xzr, [x20, #0xd70]                       
+6d784: adrp     x1, #0x75000                             
+6d788: add      x1, x1, #0x709                           STR@75709 '_videoModule.release()\n\n'
+6d78c: mov      w0, #0x80                                
+==== @0x533ec:0x110 @0x533ec size=272
+533ec: stp      x29, x30, [sp, #-0x20]!                  
+533f0: mov      x29, sp                                  
+533f4: stp      x19, x20, [sp, #0x10]                    
+533f8: mov      x19, x1                                  
+533fc: mov      x20, x0                                  
+53400: adrp     x1, #0x71000                             
+53404: add      x1, x1, #0xa40                           STR@71a40 'streamTTS'
+53408: mov      x0, x19                                  
+5340c: bl       #0x417c0                                 
+53410: cbnz     w0, #0x53454                             
+53414: mov      x1, x19                                  
+53418: mov      x0, x20                                  
+5341c: adrp     x2, #0x53000                             
+53420: add      x2, x2, #0x9f8                           
+53424: bl       #0x3f9f0                                 
+53428: mov      x19, x0                                  
+5342c: cbz      x0, #0x53444                             
+53430: mov      x1, x0                                   
+53434: adrp     x2, #0x6f000                             
+53438: add      x2, x2, #0x30f                           STR@6f30f 'default'
+5343c: mov      x0, x20                                  
+53440: bl       #0x41110                                 
+53444: mov      x0, x19                                  
+53448: ldp      x19, x20, [sp, #0x10]                    
+5344c: ldp      x29, x30, [sp], #0x20                    
+53450: ret                                               
+53454: mov      x19, #0                                  
+53458: b        #0x53444                                 
+5345c: cbz      w2, #0x53470                             
+53460: cmp      w2, #1                                   
+53464: b.eq     #0x53478                                 
+53468: mov      w0, #0                                   
+5346c: ret                                               
+53470: adrp     x1, #0x98000                             
+53474: add      x1, x1, #0x5c0                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+53478: str      x1, [x0]                                 
+5347c: b        #0x53468                                 
+53480: stp      x29, x30, [sp, #-0x10]!                  
+53484: mov      w0, #8                                   
+53488: adrp     x1, #0x71000                             
+5348c: add      x1, x1, #0xa4a                           STR@71a4a 'streamtts_module_init_jsapis:register streamtts module \n\n'
+53490: mov      x29, sp                                  
+53494: bl       #0x42240                                 
+53498: ldp      x29, x30, [sp], #0x10                    
+5349c: adrp     x1, #0x53000                             
+534a0: add      x1, x1, #0x3ec                           
+534a4: adrp     x0, #0x71000                             
+534a8: add      x0, x0, #0xa40                           STR@71a40 'streamTTS'
+534ac: b        #0x42230                                 
+534b0: stp      x29, x30, [sp, #-0x1a0]!                 
+534b4: adrp     x0, #0x9b000                             
+534b8: mov      x29, sp                                  
+534bc: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+534c0: stp      x19, x20, [sp, #0x10]                    
+534c4: mov      x19, x1                                  
+534c8: stp      x21, x22, [sp, #0x20]                    
+534cc: add      x20, sp, #0x70                           
+534d0: stp      x23, x24, [sp, #0x30]                    
+534d4: add      x24, x19, #0x50                          
+534d8: stp      x25, x26, [sp, #0x40]                    
+534dc: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+534e0: str      x1, [sp, #0x198]                         
+534e4: mov      x1, #0                                   
+534e8: mov      x0, x19                                  
+534ec: bl       #0x421e0                                 
+534f0: mov      x2, x0                                   
+534f4: ldr      x23, [x19]                               
+534f8: mov      x3, x1                                   
+==== @0x5faa0:0x110 @0x5faa0 size=272
+5faa0: stp      x29, x30, [sp, #-0x20]!                  
+5faa4: mov      x29, sp                                  
+5faa8: stp      x19, x20, [sp, #0x10]                    
+5faac: mov      x19, x1                                  
+5fab0: mov      x20, x0                                  
+5fab4: adrp     x1, #0x74000                             
+5fab8: add      x1, x1, #0x15a                           STR@7415a 'vhuman'
+5fabc: mov      x0, x19                                  
+5fac0: bl       #0x417c0                                 
+5fac4: cbnz     w0, #0x5fb08                             
+5fac8: mov      x1, x19                                  
+5facc: mov      x0, x20                                  
+5fad0: adrp     x2, #0x60000                             
+5fad4: add      x2, x2, #0x620                           
+5fad8: bl       #0x3f9f0                                 
+5fadc: mov      x19, x0                                  
+5fae0: cbz      x0, #0x5faf8                             
+5fae4: mov      x1, x0                                   
+5fae8: adrp     x2, #0x6f000                             
+5faec: add      x2, x2, #0x30f                           STR@6f30f 'default'
+5faf0: mov      x0, x20                                  
+5faf4: bl       #0x41110                                 
+5faf8: mov      x0, x19                                  
+5fafc: ldp      x19, x20, [sp, #0x10]                    
+5fb00: ldp      x29, x30, [sp], #0x20                    
+5fb04: ret                                               
+5fb08: mov      x19, #0                                  
+5fb0c: b        #0x5faf8                                 
+5fb10: cbz      w2, #0x5fb24                             
+5fb14: cmp      w2, #1                                   
+5fb18: b.eq     #0x5fb2c                                 
+5fb1c: mov      w0, #0                                   
+5fb20: ret                                               
+5fb24: adrp     x1, #0x99000                             
+5fb28: add      x1, x1, #0xb0                            RELOC _ZTVN10__cxxabiv117__class_type_infoE
+5fb2c: str      x1, [x0]                                 
+5fb30: b        #0x5fb1c                                 
+5fb34: stp      x29, x30, [sp, #-0x40]!                  
+5fb38: mov      x29, sp                                  
+5fb3c: stp      x19, x20, [sp, #0x10]                    
+5fb40: mov      x19, x0                                  
+5fb44: adrp     x0, #0x9b000                             
+5fb48: str      x21, [sp, #0x20]                         
+5fb4c: mov      x20, x1                                  
+5fb50: ldr      x0, [x0, #0xd88]                         GOT-> __stack_chk_guard
+5fb54: mov      x21, x2                                  
+5fb58: ldr      x1, [x0]                                 GOT-> _ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits
+5fb5c: str      x1, [sp, #0x38]                          
+5fb60: mov      x1, #0                                   
+5fb64: cbnz     x20, #0x5fb78                            
+5fb68: cbz      x2, #0x5fb78                             
+5fb6c: adrp     x0, #0x6f000                             
+5fb70: add      x0, x0, #0xddd                           STR@6fddd 'basic_string::_M_construct null not valid'
+5fb74: bl       #0x3fad0                                 
+5fb78: sub      x0, x21, x20                             
+5fb7c: str      x0, [sp, #0x30]                          
+5fb80: cmp      x0, #0xf                                 
+5fb84: b.ls     #0x5fba4                                 
+5fb88: add      x1, sp, #0x30                            
+5fb8c: mov      x0, x19                                  
+5fb90: mov      x2, #0                                   
+5fb94: bl       #0x41150                                 
+5fb98: str      x0, [x19]                                
+5fb9c: ldr      x0, [sp, #0x30]                          
+5fba0: str      x0, [x19, #0x10]                         
+5fba4: ldr      x0, [x19]                                
+5fba8: mov      x2, x21                                  
+5fbac: mov      x1, x20                                  
+==== @0x6a1a8:0x110 @0x6a1a8 size=272
+6a1a8: stp      x29, x30, [sp, #-0x20]!                  
+6a1ac: mov      x29, sp                                  
+6a1b0: stp      x19, x20, [sp, #0x10]                    
+6a1b4: mov      x19, x1                                  
+6a1b8: mov      x20, x0                                  
+6a1bc: adrp     x1, #0x74000                             
+6a1c0: add      x1, x1, #0xf5f                           STR@74f5f 'vhumanonline'
+6a1c4: mov      x0, x19                                  
+6a1c8: bl       #0x417c0                                 
+6a1cc: cbnz     w0, #0x6a210                             
+6a1d0: mov      x1, x19                                  
+6a1d4: mov      x0, x20                                  
+6a1d8: adrp     x2, #0x6a000                             
+6a1dc: add      x2, x2, #0x2b0                           
+6a1e0: bl       #0x3f9f0                                 
+6a1e4: mov      x19, x0                                  
+6a1e8: cbz      x0, #0x6a200                             
+6a1ec: mov      x1, x0                                   
+6a1f0: adrp     x2, #0x6f000                             
+6a1f4: add      x2, x2, #0x30f                           STR@6f30f 'default'
+6a1f8: mov      x0, x20                                  
+6a1fc: bl       #0x41110                                 
+6a200: mov      x0, x19                                  
+6a204: ldp      x19, x20, [sp, #0x10]                    
+6a208: ldp      x29, x30, [sp], #0x20                    
+6a20c: ret                                               
+6a210: mov      x19, #0                                  
+6a214: b        #0x6a200                                 
+6a218: stp      x29, x30, [sp, #-0x20]!                  
+6a21c: mov      x0, #0xd0                                
+6a220: mov      x29, sp                                  
+6a224: stp      x19, x20, [sp, #0x10]                    
+6a228: bl       #0x3fd80                                 
+6a22c: mov      x2, #0xd0                                
+6a230: mov      x19, x0                                  
+6a234: mov      w1, #0                                   
+6a238: bl       #0x40470                                 
+6a23c: mov      x0, x19                                  
+6a240: mov      x2, #0                                   
+6a244: mov      x3, #3                                   
+6a248: mov      x1, #0                                   
+6a24c: bl       #0x42010                                 
+6a250: b        #0x6a26c                                 
+6a254: mov      x1, #0xd0                                
+6a258: mov      x20, x0                                  
+6a25c: mov      x0, x19                                  
+6a260: bl       #0x3fc20                                 
+6a264: mov      x0, x20                                  
+6a268: bl       #0x40fd0                                 
+6a26c: adrp     x0, #0x9b000                             
+6a270: ldr      x0, [x0, #0xf18]                         GOT-> _ZTV7JSProxy
+6a274: add      x0, x0, #0x10                            RELOC _ITM_deregisterTMCloneTable
+6a278: str      x0, [x19]                                
+6a27c: mov      x0, x19                                  
+6a280: ldp      x19, x20, [sp, #0x10]                    
+6a284: ldp      x29, x30, [sp], #0x20                    
+6a288: ret                                               
+6a28c: cbz      w2, #0x6a2a0                             
+6a290: cmp      w2, #1                                   
+6a294: b.eq     #0x6a2a8                                 
+6a298: mov      w0, #0                                   
+6a29c: ret                                               
+6a2a0: adrp     x1, #0x99000                             
+6a2a4: add      x1, x1, #0x168                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+6a2a8: str      x1, [x0]                                 
+6a2ac: b        #0x6a298                                 
+6a2b0: stp      x29, x30, [sp, #-0xa0]!                  
+6a2b4: mov      x29, sp                                  
+==== @0x4d8e8:0x110 @0x4d8e8 size=272
+4d8e8: stp      x29, x30, [sp, #-0x20]!                  
+4d8ec: mov      x29, sp                                  
+4d8f0: stp      x19, x20, [sp, #0x10]                    
+4d8f4: mov      x19, x1                                  
+4d8f8: mov      x20, x0                                  
+4d8fc: adrp     x1, #0x70000                             
+4d900: add      x1, x1, #0xd2c                           STR@70d2c 'batteryInfo'
+4d904: mov      x0, x19                                  
+4d908: bl       #0x417c0                                 
+4d90c: cbnz     w0, #0x4d950                             
+4d910: mov      x1, x19                                  
+4d914: mov      x0, x20                                  
+4d918: adrp     x2, #0x4d000                             
+4d91c: add      x2, x2, #0xb34                           
+4d920: bl       #0x3f9f0                                 
+4d924: mov      x19, x0                                  
+4d928: cbz      x0, #0x4d940                             
+4d92c: mov      x1, x0                                   
+4d930: adrp     x2, #0x6f000                             
+4d934: add      x2, x2, #0x30f                           STR@6f30f 'default'
+4d938: mov      x0, x20                                  
+4d93c: bl       #0x41110                                 
+4d940: mov      x0, x19                                  
+4d944: ldp      x19, x20, [sp, #0x10]                    
+4d948: ldp      x29, x30, [sp], #0x20                    
+4d94c: ret                                               
+4d950: mov      x19, #0                                  
+4d954: b        #0x4d940                                 
+4d958: cbz      w2, #0x4d96c                             
+4d95c: cmp      w2, #1                                   
+4d960: b.eq     #0x4d974                                 
+4d964: mov      w0, #0                                   
+4d968: ret                                               
+4d96c: adrp     x1, #0x98000                             
+4d970: add      x1, x1, #0x2b8                           RELOC _ZTVN10__cxxabiv117__class_type_infoE
+4d974: str      x1, [x0]                                 
+4d978: b        #0x4d964                                 
+4d97c: stp      x29, x30, [sp, #-0x20]!                  
+4d980: mov      x29, sp                                  
+4d984: stp      x19, x20, [sp, #0x10]                    
+4d988: mov      x20, x1                                  
+4d98c: bl       #0x40970                                 
+4d990: bl       #0x41710                                 
+4d994: and      w2, w0, #0xff                            
+4d998: mov      w19, w2                                  
+4d99c: mov      w0, #0x80                                
+4d9a0: adrp     x1, #0x70000                             
+4d9a4: add      x1, x1, #0xd38                           STR@70d38 'JBatteryInfoProxy::getBatteryStatus %d\n\n'
+4d9a8: bl       #0x42240                                 
+4d9ac: mov      w1, w19                                  
+4d9b0: add      x0, x20, #0x50                           
+4d9b4: ldp      x19, x20, [sp, #0x10]                    
+4d9b8: ldp      x29, x30, [sp], #0x20                    
+4d9bc: b        #0x422e0                                 
+4d9c0: stp      x29, x30, [sp, #-0x10]!                  
+4d9c4: adrp     x1, #0x70000                             
+4d9c8: add      x1, x1, #0xd61                           STR@70d61 'batteryInfo_module_init_jsapis\n\n'
+4d9cc: mov      w0, #0x80                                
+4d9d0: mov      x29, sp                                  
+4d9d4: bl       #0x42240                                 
+4d9d8: bl       #0x41850                                 
+4d9dc: ldp      x29, x30, [sp], #0x10                    
+4d9e0: adrp     x1, #0x4d000                             
+4d9e4: add      x1, x1, #0x8e8                           
+4d9e8: adrp     x0, #0x70000                             
+4d9ec: add      x0, x0, #0xd2c                           STR@70d2c 'batteryInfo'
+4d9f0: b        #0x42230                                 
+4d9f4: sub      sp, sp, #0x70                            
