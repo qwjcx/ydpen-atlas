@@ -4,7 +4,7 @@
 
 ## 一眼看全（先看这个）
 
-- **[MINDMAP.html](MINDMAP.html)** — 离线自包含、可折叠可搜索的**超大整体思维导图**（底层 → 顶层，100 桶 + 7 章 + 318 条要点）
+- **[MINDMAP.html](MINDMAP.html)** — 离线自包含、可折叠可搜索的**超大整体思维导图**（底层 → 顶层，100 桶 + 7 章 + 317 条要点）
 - **[MINDMAP.md](MINDMAP.md)** — 同内容的 markmap 兼容大纲
 - **[index.md](index.md)** — 全书总目录（按层列全部卡片与跨层章）
 - 跨层综合章：[docs/cross/](docs/cross/)（启动链到 UI｜扫描→OCR→翻译→TTS｜云端请求与签名生命周期｜更新与回滚｜数据与持久化｜安全边界｜构建与溯源）
@@ -19,7 +19,7 @@
 | 冲突台账 | 165 条 | conflicts.md |
 | 术语 | 175 条 | glossary.md |
 | 证据条目（Tier 1 文本/JSON/脚本） | 2421 条 / 100 桶 | evidence_index.json |
-| 导图要点 | 318 条 | MINDMAP.md |
+| 导图要点 | 317 条 | MINDMAP.md |
 
 设备侧：RK3562（4×Cortex-A53）· 1 GiB 内存 · eMMC 29.125 GiB · 480×960 屏 · 双摄（SC2356 扫描头 + gc05a2 拍照）· 固件 2.8.11 · 快照 `SNAP-2026-12-15`。
 
@@ -50,6 +50,7 @@ python tools/coverage_report.py     # 100 桶状态统计
 python tools/redact_scan.py         # docs+evidence 敏感模式扫描（正则，无字面量密钥）
 python tools/evidence_index.py      # 重建 evidence_index.json
 python tools/gen_mindmap.py         # 重建 MINDMAP.md / MINDMAP.html / report/mindmap-data.json
+python tools/gen_index.py          # 重建 index.md 总目录
 ```
 
 ## 读法建议

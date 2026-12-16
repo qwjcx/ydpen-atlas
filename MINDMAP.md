@@ -3,7 +3,7 @@
 > X7 · Rockchip RK3562 · 4×Cortex-A53 · 固件 2.8.11 · 快照 SNAP-2026-12-15
 > 生成：tools/gen_mindmap.py · 2026-12-16 · 桶 100 · 章 7 · 数字 1833 · 冲突 165 · 术语 175 · 证据条目 2421
 
-怎么读：自下而上（L0 硬件 → L8 安全 → X 横切 → 跨层章）。每个桶节点下是该卡 §0 结论的前 3 条（已截断）；回原看 docs/<桶>.md。可直接拖进 markmap 渲染。
+怎么读：自下而上（L0 硬件 → L8 安全 → X 横切 → 跨层章）。每个桶节点下是该卡结论段的前 3 条（优先 §0；已截断）；回原看 docs/<桶>.md。可直接拖进 markmap 渲染。
 
 ## 总览 · 数字底座
 
@@ -386,9 +386,8 @@
     - 纳入：appKey/appSecret、keyId/secretKey、固定签名盐/密钥、key= 值、高熵随机串、设备口令哈希（adbd_auth.sh MD5、/etc/shadow root 哈希）、以及硬编码凭据形态的配置项。
     - 不纳入：公开标识（appid、app 名、端点域名）、仅字段名/参数名、运行期生成值（salt/curtime/sign/token）、证书与 manifest 签名、普通构建/资源哈希。
   - **L8-04 攻击面矩阵** · rubric F
-    - 深度 II（rubric F）：本卡是综合矩阵，关键主张（权限、依赖、状态机、服务时序）全部由既有桶的静态/记录态证据支撑；本波未做任何新的动态实验（未改设备、未触发 ADB/OTA/recovery、未对 9307 抓包），按 SPEC §2.1 卡级深度取关键项最低值 II。【确证】
-    - rubric F 必交项：服务时序（§4.1、§4.4）、依赖（矩阵与 §4）、权限（§5 与矩阵鉴权列）、状态机（A/B + recovery + misc，§4.4）。【确证】
-    - 规模：矩阵 32 行 = 物理/USB 4 + 本地 8 + 系统服务 4 + 网络 6 + 应用层 6 + 更新 4；置信分布：纯确证 3、确证+推断 7、含未知 22（每一行都写出仍未知的前提）。【确证】（L8-04#3、#4）
+    - 合计：TCP 5 + UDP 3；其中原厂 5 个（TCP 2：dnsmasq:53、miniapp:9307；UDP 3：dnsmasq:53/67、dhcpcd:68），项目期注入 TCP 3 个（sshd:2222、node:443、127.0.0.1:8849）。TCP6/UDP6 段为空（0 行）。【确证】（L2-0…
+    - 剔除项目期注入后，原厂默认的网络监听面就是：miniapp 全接口 TCP 9307、dnsmasq 53/67、dhcpcd 68。9307 是其中唯一非网络基础服务的端口，且进程为 root。【确证】（监听/归属）+【未知】（用途/鉴权）
   - **L8-05 披露建议** · rubric F
     - 【确证】快照与现场中的以下状态属于项目期研究注入，不计入厂商缺陷、不进入对外披露：/userdata/rockchip-test/power_lost_test.sh 的替换钩子与 /userdisk/skip_re/skip_login.sh（L2-04 §0 #6、L2-07 §0 #2–#4）；/userdisk 上的…
     - 【确证】剥离后仍属厂商设计面的残留：原厂 S99 钩子会 source 可写分区文件（L2-07 §9）；信任文件（hosts、CA 包、input-event-daemon.conf）由可写分区文件级 bind（L1-04 §4.5、L0-02 §2）；inventory/rootfs_x 丢 SUID 位（C-018 工具…

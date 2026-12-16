@@ -53,9 +53,12 @@ def first_summary(t, limit=3):
     hs = [i for i in range(start, len(lines)) if lines[i].startswith("## ")]
     pick = None
     for i in hs:
-        h = lines[i].lower()
-        if any(k in h for k in ["结论", "速览", "摘要", "一句话", "tldr"]):
-            pick = i; break
+        if re.match(r'^##\s*0[\.、\s]', lines[i]): pick = i; break
+    if pick is None:
+        for i in hs[:6]:
+            h = lines[i].lower()
+            if any(k in h for k in ["结论", "速览", "摘要", "一句话", "tldr", "总览"]):
+                pick = i; break
     if pick is None:
         pick = hs[0] if hs else start
     out = []
@@ -125,7 +128,7 @@ def main():
     data = {"meta": {"title": "词典笔全系统解剖 · 超大整体思维导图（底层 → 顶层）",
                      "subtitle": "X7 · Rockchip RK3562 · 4×Cortex-A53 · 固件 2.8.11 · 快照 SNAP-2026-12-15",
                      "generated": "2026-12-16", "by": "tools/gen_mindmap.py", "stats": stats},
-            "root": {"id": "root", "label": "词典笔全系统解剖", "note": "从 SoC 到云端：100 张部件卡 + 7 篇跨层章的全景图（每卡取 §0 前 3 条结论）", "children": kids}}
+            "root": {"id": "root", "label": "词典笔全系统解剖", "note": "从 SoC 到云端：100 张部件卡 + 7 篇跨层章的全景图（每卡取结论段前 3 条要点：优先 §0，无 §0 取结论/摘要/总览段，再退化为正文前 3 条）", "children": kids}}
     os.makedirs(os.path.join(ROOT, "report"), exist_ok=True)
     json.dump(data, open(os.path.join(ROOT, "report", "mindmap-data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -135,7 +138,7 @@ def main():
     md.append("> " + data["meta"]["subtitle"])
     md.append("> 生成：tools/gen_mindmap.py · " + data["meta"]["generated"] + " · 桶 " + str(stats["buckets"]) + " · 章 " + str(stats["chapters"]) + " · 数字 " + str(stats["numbers"]) + " · 冲突 " + str(stats["conflicts"]) + " · 术语 " + str(stats["glossary"]) + " · 证据条目 " + str(stats["evidence"]))
     md.append("")
-    md.append("怎么读：自下而上（L0 硬件 → L8 安全 → X 横切 → 跨层章）。每个桶节点下是该卡 §0 结论的前 3 条（已截断）；回原看 docs/<桶>.md。可直接拖进 markmap 渲染。")
+    md.append("怎么读：自下而上（L0 硬件 → L8 安全 → X 横切 → 跨层章）。每个桶节点下是该卡结论段的前 3 条（优先 §0；已截断）；回原看 docs/<桶>.md。可直接拖进 markmap 渲染。")
     md.append("")
     md.append("## 总览 · 数字底座")
     md.append("")
@@ -201,7 +204,7 @@ document.getElementById('q').addEventListener('input', function(){
     H.append("<header><h1>" + html.escape(data["meta"]["title"]) + "</h1>")
     H.append("<div class='sub'>" + html.escape(data["meta"]["subtitle"]) + " · 桶 " + str(stats["buckets"]) + " · 章 " + str(stats["chapters"]) + " · 数字 " + str(stats["numbers"]) + " · 冲突 " + str(stats["conflicts"]) + " · 证据 " + str(stats["evidence"]) + "</div>")
     H.append("<div class='bar'><input id='q' placeholder='搜索…（桶号 / 关键词，如 RK3562、签名、localdict）'><button id='all'>全部展开</button><button id='none'>全部折叠</button><button id='reset'>层展开</button><span class='stat'>离线自包含 · tools/gen_mindmap.py</span></div></header>")
-    H.append("<div id='tree'></div><footer>《词典笔全系统解剖》· 自下而上 L0 → L8 → X → 跨层章 · 每桶节选 §0 前 3 条结论 · 详见 docs/</footer>")
+    H.append("<div id='tree'></div><footer>《词典笔全系统解剖》· 自下而上 L0 → L8 → X → 跨层章 · 每桶节选结论段前 3 条 · 详见 docs/</footer>")
     H.append("<script>" + js + "</script></body></html>")
     open(os.path.join(ROOT, "MINDMAP.html"), "w", encoding="utf-8").write(chr(10).join(H))
     print("buckets", len(buckets), "chapters", len(chapters), "stats", stats)

@@ -27,14 +27,16 @@
    "note": "W6 口径注记（L5-15/L5-16/L5-19）：38 为设备已安装 app 目录数（W1 口径）；39 为预设 .amr 计数（l4_06_preset_amr_total），两者口径不同不冲突。"
   },
   "app_buckets_L5": {
-   "value": 39,
+   "value": 38,
    "source": "38 apps + L5-00 通用框架",
-   "status": "seed"
+   "status": "seed",
+   "note": "2026-12-16 更新：L5-26 小P控制台按用户裁定剔除（101→100；L5 39→38），与 coverage.json 一致"
   },
   "total_buckets": {
-   "value": 101,
+   "value": 100,
    "source": "coverage.json",
-   "status": "seed"
+   "status": "seed",
+   "note": "2026-12-16 更新：L5-26 小P控制台按用户裁定剔除（101→100；L5 39→38），与 coverage.json 一致"
   },
   "cross_chapters": {
    "value": 7,
